@@ -202,6 +202,10 @@
   // Screens 19 and 20: mixed.
   const A_P19 = +(1.75 * 2.2 / 0.625).toFixed(2);          // 6.16 bar
   const A_P20 = Math.round(600 * kel(75) / kel(15));       // 725 kPa
+  const EFF_F = A_FZ / 3;                                  // 1.36 kW ÷ 3 kW = 0.453
+  const B_R = 200 / 500, V9_R = 400 / 1000;               // pressure ratios, smaller on top: 0.4 and 0.4
+  const C11_R = 0.03 / 0.02, P19_R = 2.2 / 0.625, HT_R = 360 / 300;   // 1.5, 3.52, 1.2
+  const TR_STRAIN = A_ST * TR_DT;                          // 0.00162
   // Screen 21, spot the slip: a test rig's air cylinder, 0.15 m³ at 140 kPa and 7 °C, squeezed to 0.06 m³
   // and warmed to 63 °C. Slipped, line 3 takes the temperature ratio in Celsius; line 4 multiplies the
   // figures above it as they are written.
@@ -292,31 +296,31 @@
         { value: 100 * (FZ2.q1 + FZ2.q3) / 300 / 3000, hint: 'Freezing takes most of the heat. Use the full 1.36 kW.' },
         { value: FZ2.W / 3000, hint: 'That is the fraction. Multiply by 100 for a percentage.' }],
       task: 'The 1 kg ice maker from before removes ' + num(A_FZ, 2) + ' kW and draws 3 kW. What is its efficiency, as a percentage to the nearest whole number?',
-      hint: 'Put both powers in watts. Then divide the useful heat out by the power in.',
-      why: 'First, put both in watts: ' + num(FZ2.W, 0) + ' W out and 3000 W in.\nNext, divide: ' + num(FZ2.W, 0) + ' ÷ 3000 = ' + num(FZ2.W / 3000, 3) + '.\nLast, times 100: ' + A_EFF + '%.' }),
+      hint: 'Both powers are in kW, so just divide: the useful heat out over the power in. Then times 100.',
+      why: 'First, divide the useful heat out by the power in. Both are in kW already: ' + num(A_FZ, 2) + ' ÷ 3 = ' + num(EFF_F, 3) + '.\nLast, times 100 for a percentage: ' + num(EFF_F, 3) + ' × 100 = ' + num(100 * EFF_F, 1) + '. To the nearest whole number, that is ' + A_EFF + '%.' }),
     { show: true, pic: 'boyle', name: "Boyle's law", vb: 426, dur: 3.6, act: 'Squeeze',
       text: "Squeeze a gas into less room. What happens to its pressure? It climbs, because its molecules hit each bit of wall more often. Half the room, twice the pressure. This is *Boyle's law*: at a fixed temperature, p × V stays the same. So p₁V₁ = p₂V₂. Read it as: pressure times volume before equals pressure times volume after. Here the piston moves in slowly, so the gas stays at 300 K." },
     { show: true, pic: 'steps', name: "Boyle's law worked", vb: 290, dur: 3.6, act: 'Play again',
       work: { sub: '0.08 m³ at 200 kPa, squeezed to 500 kPa', head: 'p₁V₁ = p₂V₂',
-        steps: [['Write the rule for V₂', 'V₂ = p₁V₁ ÷ p₂'], ['Put the numbers in', 'V₂ = 200 × 0.08 ÷ 500'], ['Work out the top', 'V₂ = ' + num(PV_B) + ' ÷ 500'], ['Divide', 'V₂ = ' + num(V_B2) + ' m³']] },
-      text: 'Find the new volume when 0.08 m³ at 200 kPa is squeezed to 500 kPa. To find V₂, the rule turns round to V₂ = p₁V₁ ÷ p₂. Read it as: the old pressure times the old volume, over the new pressure. First, write that rule. Next, put the numbers in: V₂ = 200 × 0.08 ÷ 500. Then work out the top: 200 × 0.08 = ' + num(PV_B) + '. Last, divide: ' + num(PV_B) + ' ÷ 500 = ' + num(V_B2) + ' m³. Both pressures must be in the same unit.' },
+        steps: [['Start from the old volume', 'V₂ = 0.08 × pressure ratio'], ['Put the smaller pressure on top', 'V₂ = 0.08 × 200 ÷ 500'], ['Work out the ratio', 'V₂ = 0.08 × ' + num(B_R)], ['Multiply', 'V₂ = ' + num(V_B2) + ' m³']] },
+      text: 'Find the new volume when 0.08 m³ at 200 kPa is squeezed to 500 kPa. Just scale the old value: new value = old value × a ratio. First, start from the old volume. Next, check the direction. More pressure means less room, so the volume shrinks. So put the smaller pressure on top: V₂ = 0.08 × 200 ÷ 500. Then work out the ratio: 200 ÷ 500 = ' + num(B_R) + '. Last, multiply: 0.08 × ' + num(B_R) + ' = ' + num(V_B2) + ' m³. Both pressures must be in the same unit.' },
     typed({ pic: 'gas', name: 'Squeezed to 1 MPa', vb: 232, rdur: 1.6, ans: 'v9', alabel: 'New volume', unit: 'm³', answer: A_V9, decimals: 2,
       gas: { held: 'Held: the temperature', vmax: 0.06, pmax: 1200, from: { V: 0.05, p: 400 }, to: { V: A_V9, p: 1000 },
         vT: ['0.05 m³', num(A_V9, 2) + ' m³'], pT: ['400 kPa', '1 MPa'], tT: ['temperature steady', 'temperature steady'], res: ['New volume: ', ' m³'] },
       slips: [{ value: 0.05 * 1000 / 400, hint: 'Squeezed harder, it must get smaller.' }, { value: 0.05 * 400 / 1, hint: '1 MPa is 1,000 kPa.' }],
       task: 'Gas fills 0.05 m³ at 400 kPa. It is squeezed at a fixed temperature until its pressure is 1 MPa. What is its new volume, in m³ to two decimal places?',
-      hint: 'First put both pressures in kPa. Each rung of the prefix ladder is × 1000, and M is one rung above k. Then V₂ = p₁V₁ ÷ p₂: the old pressure times the old volume, over the new pressure.' + MORE3,
-      why: 'First, make the units match: each rung of the prefix ladder is × 1000, and M is one rung above k, so 1 MPa = 1000 kPa.\nNext, write the rule for V₂: V₂ = p₁V₁ ÷ p₂ = 400 × 0.05 ÷ 1000.\nThen work out the top: 400 × 0.05 = ' + num(400 * 0.05) + '.\nLast, divide: ' + num(400 * 0.05) + ' ÷ 1000 = ' + num(A_V9, 2) + ' m³.' }),
+      hint: 'First put both pressures in kPa. Each rung of the prefix ladder is × 1000, and M is one rung above k. Then scale the old volume by the pressure ratio. More pressure means less room, so put the smaller pressure on top.' + MORE3,
+      why: 'First, make the units match: each rung of the prefix ladder is × 1000, and M is one rung above k, so 1 MPa = 1000 kPa.\nNext, check the direction: more pressure means less room, so the volume shrinks. Put the smaller pressure on top: V₂ = 0.05 × 400 ÷ 1000.\nThen work out the ratio: 400 ÷ 1000 = ' + num(V9_R) + ', so V₂ = 0.05 × ' + num(V9_R) + '.\nLast, multiply: V₂ = ' + num(A_V9, 2) + ' m³.' }),
     { show: true, pic: 'charles', name: "Charles' law", vb: 374, dur: 3.6, act: 'Heat again',
       text: "Now let the piston rise freely, so the pressure stays fixed. Warm the gas: what happens to its volume? Hotter molecules hit harder, so the gas spreads out until the pressure is back. Its volume grows in step with its kelvin temperature. This is *Charles' law*: at a fixed pressure, V ÷ T stays the same. Read it as: volume over temperature before equals volume over temperature after." },
     { show: true, pic: 'kelvin', name: 'Temperatures in kelvin', vb: 206, dur: 3.4,
       text: 'Why kelvin? Kelvin counts from *absolute zero*, −273 °C, the coldest anything can be. Carry the gas\'s line back and it reaches zero volume there. Celsius starts at melting ice instead, so a ratio of Celsius readings means nothing for a gas. To turn °C into kelvin, just add 273. So 17 °C is ' + kel(17) + ' K. A step of 1 °C is the same size as a step of 1 K.' },
     { show: true, pic: 'steps', name: "Charles' law worked", vb: 314, dur: 4.2, act: 'Play again',
       work: { sub: '0.04 m³ at 17 °C, heated until it fills 0.05 m³', head: 'V₁ ÷ T₁ = V₂ ÷ T₂',
-        steps: [['Turn °C into kelvin', 'T₁ = 17 + 273 = ' + CH_T1 + ' K'], ['Grow T₁ by V₂ ÷ V₁', 'T₂ = T₁ × V₂ ÷ V₁'],
-          ['Put the numbers in', 'T₂ = ' + CH_T1 + ' × 0.05 ÷ 0.04 = ' + num(CH_T2) + ' K'], ['Take off 273 for °C', 'T₂ = ' + num(CH_T2 - ABS) + ' °C']],
+        steps: [['Turn °C into kelvin', 'T₁ = 17 + 273 = ' + CH_T1 + ' K'], ['Put the bigger volume on top', 'T₂ = ' + CH_T1 + ' × 0.05 ÷ 0.04'],
+          ['Work out the ratio', 'T₂ = ' + CH_T1 + ' × ' + num(0.05 / 0.04) + ' = ' + num(CH_T2) + ' K'], ['Take off 273 for °C', 'T₂ = ' + num(CH_T2 - ABS) + ' °C']],
         warn: 'In °C: 17 × 1.25 = ' + num(CH_BAD) + ' °C, far too cool.' },
-      text: "Find the gas's new temperature. First, turn 17 °C into kelvin. Just add 273: 17 + 273 = " + CH_T1 + ' K. Next, the kelvin temperature grows by the same factor as the volume, V₂ ÷ V₁. So T₂ = T₁ × V₂ ÷ V₁. Then put the numbers in: ' + CH_T1 + ' × 0.05 ÷ 0.04 = ' + num(CH_T2) + ' K. Last, take off 273 to get back to Celsius: ' + num(CH_T2 - ABS) + ' °C. Skip the kelvin and you get ' + num(CH_BAD) + ' °C, far too cool.' },
+      text: "Find the gas's new temperature. First, turn 17 °C into kelvin. Just add 273: 17 + 273 = " + CH_T1 + ' K. Next, check the direction. The gas spread out at a fixed pressure, so it got hotter. Put the bigger volume on top: T₂ = ' + CH_T1 + ' × 0.05 ÷ 0.04. Then work out the ratio: 0.05 ÷ 0.04 = ' + num(0.05 / 0.04) + ', so T₂ = ' + CH_T1 + ' × ' + num(0.05 / 0.04) + ' = ' + num(CH_T2) + ' K. Last, take off 273 for Celsius: ' + num(CH_T2 - ABS) + ' °C. Skip the kelvin and you get ' + num(CH_BAD) + ' °C, far too cool.' },
     typed({ pic: 'gas', name: 'Heated at 1 MPa', vb: 232, rdur: 1.6, ans: 'c11', alabel: 'Final temperature', unit: '°C', answer: A_C11, decimals: 0,
       gas: { held: 'Held: the pressure', mode: 'float', heat: true, vmax: 0.04, pmax: 1200, tlo: 250, thi: 500,
         from: { V: 0.02, p: 1000, T: kel(27) }, to: { V: 0.03, p: 1000, T: T_11 },
@@ -325,17 +329,17 @@
         { value: kel(27) * 0.03 / 0.05 - ABS, hint: 'Start from the volume after the squeeze, 0.02 m³.' },
         { value: kel(27) * 0.02 / 0.03 - ABS, hint: 'It grew at a fixed pressure, so it got hotter.' }],
       task: 'That gas, now 0.02 m³ at 1 MPa and 27 °C, is heated at that fixed pressure until it fills 0.03 m³. What is its final temperature, in °C to the nearest degree?',
-      hint: 'First turn 27 °C into kelvin: just add 273. Then V ÷ T stays the same.' + MORE3,
-      why: 'First, turn °C into kelvin: T₁ = 27 + 273 = ' + kel(27) + ' K.\nNext, put the numbers into T₂ = T₁ × V₂ ÷ V₁: ' + kel(27) + ' × 0.03 ÷ 0.02 = ' + num(T_11) + ' K.\nLast, take off 273: ' + A_C11 + ' °C.' }),
+      hint: 'First turn 27 °C into kelvin: just add 273. Then scale it by the volume ratio. It grew, so it got hotter: put the bigger volume on top.' + MORE3,
+      why: 'First, turn °C into kelvin: T₁ = 27 + 273 = ' + kel(27) + ' K.\nNext, check the direction: it grew, so it got hotter. Put the bigger volume on top: T₂ = ' + kel(27) + ' × 0.03 ÷ 0.02.\nThen work out the ratio: 0.03 ÷ 0.02 = ' + num(C11_R) + ', so T₂ = ' + kel(27) + ' × ' + num(C11_R) + ' = ' + num(T_11) + ' K.\nLast, take off 273: ' + A_C11 + ' °C.' }),
     { show: true, pic: 'main', name: 'pV ÷ T stays fixed', vb: 378, dur: 4.0, act: 'Play again',
       text: 'What if pressure, volume and temperature all change at once? Boyle and Charles each hold one thing fixed. Put them together, and for a fixed mass of gas pV ÷ T stays the same. So p₁V₁ ÷ T₁ = p₂V₂ ÷ T₂. Read it as: pressure times volume over temperature is the same before and after. Here 1 kg of air at 0.861 m³ and 300 K is squeezed to 0.3 m³ and heated to 418 K. Its pV ÷ T stays at ' + num(M_AIR * R_AIR) + ' J/K, wherever you set the sliders.',
       read: 'What if pressure, volume and temperature all change at once? Boyle and Charles each hold one thing fixed. Put them together, and for a fixed mass of gas pV ÷ T stays the same. So p₁V₁ ÷ T₁ = p₂V₂ ÷ T₂. Read it as: pressure times volume over temperature is the same before and after. Here 1 kg of air at 0.861 m³ and ' + tK(300) + ' is squeezed to 0.3 m³ and heated to ' + tK(418) + '. Its pV ÷ T stays at ' + num(M_AIR * R_AIR) + ' J/K.',
       still: () => stillWork({ vol: 0.3, temp: 418 }) },
     { show: true, pic: 'steps', name: 'All three change, worked', vb: 290, dur: 4.0, act: 'Play again',
       work: { sub: '100 kPa, 0.861 m³, 300 K to 0.3 m³, 418 K', head: 'p₁V₁ ÷ T₁ = p₂V₂ ÷ T₂',
-        steps: [['Scale p₁ by each change', 'p₂ = p₁ × V₁ ÷ V₂ × T₂ ÷ T₁'], ['Work out the volume ratio', 'p₂ = 100 × ' + num(0.861 / 0.3) + ' × T₂ ÷ T₁'],
-          ['Put the kelvin temperatures in', 'p₂ = 100 × ' + num(0.861 / 0.3) + ' × 418 ÷ 300'], ['Work it out', 'p₂ = ' + num(pAir(0.3, 418) / 1000, 1) + ' kPa']] },
-      text: 'The air starts at 100 kPa, 0.861 m³ and 300 K. It is squeezed to 0.3 m³ and heated to 418 K. Find its new pressure. First, scale p₁ by each change. Less room multiplies by V₁ ÷ V₂, more heat by T₂ ÷ T₁. So p₂ = p₁ × V₁ ÷ V₂ × T₂ ÷ T₁. Next, work out the volume ratio: 0.861 ÷ 0.3 = ' + num(0.861 / 0.3) + '. Then put the kelvin temperatures in: p₂ = 100 × ' + num(0.861 / 0.3) + ' × 418 ÷ 300. Last, work it out: ' + num(pAir(0.3, 418) / 1000, 1) + ' kPa.' },
+        steps: [['Put the bigger volume on top', 'p₂ = 100 × 0.861 ÷ 0.3'], ['Work out the volume ratio', 'p₂ = 100 × ' + num(0.861 / 0.3)],
+          ['Put the bigger temperature on top', 'p₂ = 100 × ' + num(0.861 / 0.3) + ' × 418 ÷ 300'], ['Work it out', 'p₂ = ' + num(pAir(0.3, 418) / 1000, 1) + ' kPa']] },
+      text: 'The air starts at 100 kPa, 0.861 m³ and 300 K. It is squeezed to 0.3 m³ and heated to 418 K. Find its new pressure. Scale it by each change. First, less room means more pressure, so put the bigger volume on top: p₂ = 100 × 0.861 ÷ 0.3. Next, work out that ratio: p₂ = 100 × ' + num(0.861 / 0.3) + '. Then more heat raises it too, so put the bigger temperature on top: p₂ = 100 × ' + num(0.861 / 0.3) + ' × 418 ÷ 300. Last, work it out: ' + num(pAir(0.3, 418) / 1000, 1) + ' kPa.' },
     { show: true, pic: 'rule', name: 'The gas equation', vb: 270, dur: 3.6,
       rule: { eq: 'pV = mRT', sym: [['p', 'absolute pressure, in Pa'], ['V', 'volume, in m³'], ['m', 'mass, in kg'], ['R', 'gas constant, in J/kg K'], ['T', 'temperature, in K']],
         foot: ['1 kg of air at 100 kPa, 0.861 m³ and 300 K:', 'R = 100,000 × 0.861 ÷ (1 × 300)', '= ' + num(R_FROM, 0) + ' J/kg K'] },
@@ -378,8 +382,8 @@
     { show: true, pic: 'steps', name: 'Stress worked', vb: 182, dur: 3.6, act: 'Play again',
       work: { sub: 'copper, cooled by 50 °C while held', head: 'σ = E × αΔT',
         steps: [['Find the strain the walls deny', 'αΔT = 17 × 10⁻⁶ × 50 = ' + num(CL_STRAIN)],
-          ['Times E for the stress', 'σ = 120 GPa × ' + num(CL_STRAIN) + ' = ' + num(CL_SIG / 1e6, 0) + ' MPa']] },
-      text: "Now find the stress in the bar. Take copper's E as 120 GPa. You don't need the bar's length. First, find the strain the walls deny: αΔT = 17 × 10⁻⁶ × 50 = " + num(CL_STRAIN) + '. Next, multiply by E for the stress: σ = 120 × 10⁹ × ' + num(CL_STRAIN) + ' = ' + num(CL_SIG / 1e6, 0) + ' × 10⁶ Pa. That is ' + num(CL_SIG / 1e6, 0) + ' MPa. This holds while the bar stays elastic.' },
+          ['Times E in MPa for the stress', 'σ = ' + grp(E_CU / 1e6) + ' × ' + num(CL_STRAIN) + ' = ' + num(CL_SIG / 1e6, 0) + ' MPa']] },
+      text: "Now find the stress in the bar. Take copper's E as 120 GPa. You don't need the bar's length. First, find the strain the walls deny: αΔT = 17 × 10⁻⁶ × 50 = " + num(CL_STRAIN) + '. Next, multiply by E for the stress. Put E in MPa first. Each GPa is 1000 MPa, so 120 GPa is ' + grp(E_CU / 1e6) + ' MPa. Then σ = ' + grp(E_CU / 1e6) + ' × ' + num(CL_STRAIN) + ' = ' + num(CL_SIG / 1e6, 0) + ' MPa. This holds while the bar stays elastic.' },
     { show: true, pic: 'steps', name: 'From stress to force', vb: 236, dur: 4.0, act: 'Play again',
       work: { sub: 'copper, 20 mm across, at ' + num(CL_SIG / 1e6, 0) + ' MPa', head: 'σ = F ÷ A', tri: { top: 'F', bot: ['σ', 'A'], cover: 'F', at: 0 },
         steps: [['Cover F in the triangle', 'F = σ × A'],
@@ -393,27 +397,27 @@
         { value: E_ST * A_ST * 150 * TR_A / 1000, hint: 'The change is 150 − 15 = 135 °C.' },
         { value: Math.round(TR_F), hint: 'That is in newtons. Divide by 1,000 for kN.' }],
       task: "A steel tie rod is 10 mm in diameter and 200 mm long. It is heated from 15 °C to 150 °C and fixed between two rigid plates. Then it cools back to 15 °C. Steel's α is 12 × 10⁻⁶ per °C and its E is 200 GPa. What is the pull on the plates, in kN to one decimal place?",
-      hint: 'First find the stress with σ = EαΔT. Then cover F in the triangle: F = σ × A. More in Mechanics and materials, lesson 3.',
-      why: 'First, find the fall: ΔT = 150 − 15 = ' + TR_DT + ' °C.\nNext, find the stress: σ = 200 × 10⁹ × 12 × 10⁻⁶ × ' + TR_DT + ' = ' + num(TR_SIG / 1e6, 0) + ' MPa.\nThen find the area: A = π × 10² ÷ 4 = ' + num(TR_A * 1e6, 2) + ' mm².\nLast, cover F in the triangle and multiply: F = σ × A = ' + num(TR_SIG / 1e6, 0) + ' × ' + num(TR_A * 1e6, 2) + ' = ' + grp(TR_F, 0) + ' N, or ' + num(A_TR, 1) + ' kN.' }),
+      hint: 'First find the stress with σ = EαΔT, with E in MPa: each GPa is 1000 MPa. Then cover F in the triangle: F = σ × A. More in Mechanics and materials, lesson 3.',
+      why: 'First, find the fall: ΔT = 150 − 15 = ' + TR_DT + ' °C.\nNext, find the strain: αΔT = 12 × 10⁻⁶ × ' + TR_DT + ' = ' + num(TR_STRAIN) + '.\nThen find the stress, with E in MPa. 200 GPa is ' + grp(E_ST / 1e6) + ' MPa, so σ = ' + grp(E_ST / 1e6) + ' × ' + num(TR_STRAIN) + ' = ' + num(TR_SIG / 1e6, 0) + ' MPa.\nThen find the area: A = π × 10² ÷ 4 = ' + num(TR_A * 1e6, 2) + ' mm².\nLast, cover F in the triangle: F = σ × A. A MPa is a newton on each mm², so MPa × mm² gives newtons straight away: F = ' + num(TR_SIG / 1e6, 0) + ' × ' + num(TR_A * 1e6, 2) + ' = ' + grp(TR_F, 0) + ' N, or ' + num(A_TR, 1) + ' kN.' }),
     typed({ pic: 'gas', name: 'Mixed: squeezed gas', vb: 232, rdur: 1.6, ans: 'p19', alabel: 'New pressure', unit: 'bar', answer: A_P19, decimals: 2,
       gas: { held: 'Held: the temperature', vmax: 2.5, pmax: 9, from: { V: 2.2, p: 1.75 }, to: { V: 0.625, p: A_P19 },
         vT: ['2.2 m³', '0.625 m³'], pT: ['1.75 bar', num(A_P19, 2) + ' bar'], tT: ['temperature steady', 'temperature steady'], res: ['New pressure: ', ' bar'] },
-      slips: [{ value: 1.75 * 0.625 / 2.2, hint: 'Squeezed smaller, its pressure must rise.' }, { value: 1.75 * 2.2, hint: 'p₂ = p₁V₁ ÷ V₂.' }],
+      slips: [{ value: 1.75 * 0.625 / 2.2, hint: 'Squeezed smaller, its pressure must rise.' }, { value: 1.75 * 2.2, hint: 'Times 1.75 by the volume ratio, 2.2 ÷ 0.625, not by 2.2 alone.' }],
       task: '2.2 m³ of gas at 1.75 bar is squeezed at a fixed temperature until it fills 0.625 m³. What is its new pressure, in bar to two decimal places?',
-      hint: "It is Boyle's law, turned round for p₂: p₂ = p₁V₁ ÷ V₂. That is the old pressure times the old volume, over the new volume." + MORE3,
-      why: "First, write Boyle's law: p₁V₁ = p₂V₂.\nNext, write the rule for p₂: p₂ = p₁V₁ ÷ V₂ = 1.75 × 2.2 ÷ 0.625.\nThen work out the top: 1.75 × 2.2 = " + num(1.75 * 2.2) + '.\nLast, divide: ' + num(1.75 * 2.2) + ' ÷ 0.625 = ' + num(A_P19, 2) + ' bar. Less room means more pressure.' }),
+      hint: 'Scale the old pressure by the volume ratio. Squeezed smaller, its pressure rises, so put the bigger volume on top.' + MORE3,
+      why: 'First, check the direction: squeezed smaller, its pressure rises. So put the bigger volume on top: p₂ = 1.75 × 2.2 ÷ 0.625.\nNext, work out the ratio: 2.2 ÷ 0.625 = ' + num(P19_R) + ', so p₂ = 1.75 × ' + num(P19_R) + '.\nLast, multiply: p₂ = ' + num(A_P19, 2) + ' bar.' }),
     { show: true, pic: 'steps', name: 'A held volume, worked', vb: 232, dur: 3.6, act: 'Play again',
       work: { sub: '100 kPa held at 0.861 m³, 300 K to 360 K', head: 'p₁ ÷ T₁ = p₂ ÷ T₂',
-        steps: [['Get p₂ on its own', 'p₂ = p₁ × T₂ ÷ T₁'], ['Put the numbers in', 'p₂ = 100 × 360 ÷ 300'], ['Work it out', 'p₂ = ' + num(P_HT) + ' kPa']] },
-      text: 'In a rigid receiver the volume cannot change. So V drops out of the rule, and p ÷ T stays the same. Hotter gas in the same space presses harder. Take the air at 100 kPa, held at 0.861 m³ and heated from 300 K to 360 K. First, get p₂ on its own: p₂ = p₁ × T₂ ÷ T₁. Next, put the numbers in: 100 × 360 ÷ 300. Last, work it out: ' + num(P_HT) + ' kPa.' },
+        steps: [['Put the bigger temperature on top', 'p₂ = 100 × 360 ÷ 300'], ['Work out the ratio', 'p₂ = 100 × ' + num(HT_R)], ['Multiply', 'p₂ = ' + num(P_HT) + ' kPa']] },
+      text: 'In a rigid receiver the volume cannot change. So V drops out of the rule, and p ÷ T stays the same. Hotter gas in the same space presses harder. Take the air at 100 kPa, held at 0.861 m³ and heated from 300 K to 360 K. First, check the direction: hotter, so the pressure rises. Put the bigger temperature on top: p₂ = 100 × 360 ÷ 300. Next, work out the ratio: p₂ = 100 × ' + num(HT_R) + '. Last, multiply: ' + num(P_HT) + ' kPa.' },
     typed({ pic: 'gas', name: 'Mixed: a warm receiver', vb: 232, rdur: 1.6, ans: 'p20', alabel: 'New pressure', unit: 'kPa', answer: A_P20, decimals: 0,
       gas: { held: 'Held: the volume', mode: 'tank', vmax: 1, pmax: 900, tlo: 250, thi: 400, from: { p: 600, T: kel(15) }, to: { p: A_P20, T: kel(75) },
         pT: ['600 kPa', A_P20 + ' kPa'], tT: [tK(kel(15)), tK(kel(75))], res: ['New pressure: ', ' kPa'] },
       slips: [{ value: 600 * 75 / 15, hint: 'Gas ratios need kelvin: 15 °C is 288 K and 75 °C is 348 K.' },
         { value: 600 * kel(15) / kel(75), hint: 'Hotter gas in the same space presses harder.' }],
       task: 'A rigid air receiver holds air at 600 kPa absolute and 15 °C. It warms to 75 °C. What is its new pressure, in kPa to the nearest whole number?',
-      hint: 'First turn both temperatures into kelvin: just add 273 to each. With the volume fixed, p ÷ T stays the same.' + MORE3,
-      why: 'First, turn °C into kelvin: T₁ = 15 + 273 = ' + kel(15) + ' K and T₂ = 75 + 273 = ' + kel(75) + ' K.\nNext, get p₂ on its own: p₂ = p₁ × T₂ ÷ T₁.\nLast, put the numbers in: 600 × ' + kel(75) + ' ÷ ' + kel(15) + ' = ' + A_P20 + ' kPa.' }),
+      hint: 'First turn both temperatures into kelvin: just add 273 to each. Then scale the old pressure by the temperature ratio. Hotter gas in the same space presses harder, so put the bigger temperature on top.' + MORE3,
+      why: 'First, turn °C into kelvin: T₁ = 15 + 273 = ' + kel(15) + ' K and T₂ = 75 + 273 = ' + kel(75) + ' K.\nNext, check the direction: hotter gas in the same space presses harder. So put the bigger temperature on top: p₂ = 600 × ' + kel(75) + ' ÷ ' + kel(15) + '.\nLast, work it out: p₂ = ' + A_P20 + ' kPa.' }),
     { kind: 'pick', pic: 'spot', name: 'Spot the slip', vb: (sv) => (sv ? 404 : 364), rdur: 0.8,
       task: 'Which line holds the slip?', read: 'Which line holds the slip?',
       opts: SPOT.lines.map((x, k) => 'Line ' + (k + 1)), want: 'Line ' + SLIP,
@@ -1286,6 +1290,14 @@
       SPOT.lines.every((s) => a.texts.indexOf(s) >= 0) && !a.slipBox && b.slipBox && !a.fixed && b.fixed &&
       !a.texts.some((t) => t.indexOf(grp(SPOT_OK.p2) + ' kPa') >= 0) && b.texts.some((t) => t.indexOf(grp(SPOT_OK.p2) + ' kPa') >= 0);
   });
+  K.check('Every gas sum scales the old value by a ratio put the way up its direction says, and stress uses E in MPa: 1.36 ÷ 3 = 0.453 gives 45%; 0.08 × 0.4 = 0.032 m³ and 0.05 × 0.4 = 0.02 m³; 290 × 1.25 = 362.5 K and 300 × 1.5 = 450 K; 100 × 2.87 × 418 ÷ 300 = 399.9 kPa; 1.75 × 3.52 = 6.16 bar; 100 × 1.2 = 120 kPa; 600 × 348 ÷ 288 = 725 kPa; 120,000 × 0.00085 = 102 MPa; 200,000 × 0.00162 = 324 MPa and 324 × 78.54 = 25,447 N', () =>
+    num(EFF_F, 3) === '0.453' && num(100 * EFF_F, 1) === '45.3' && Math.round(100 * EFF_F) === A_EFF &&
+    num(B_R) === '0.4' && B_R < 1 && num(0.08 * B_R) === num(V_B2) && num(V9_R) === '0.4' && V9_R < 1 && num(0.05 * V9_R, 2) === num(A_V9, 2) &&
+    num(0.05 / 0.04) === '1.25' && near(CH_T1 * 1.25, CH_T2, 1e-9) && num(C11_R) === '1.5' && C11_R > 1 && near(kel(27) * C11_R, T_11, 1e-9) &&
+    num(100 * 0.861 / 0.3 * 418 / 300, 1) === num(pAir(0.3, 418) / 1000, 1) && num(P19_R) === '3.52' && P19_R > 1 && num(1.75 * P19_R, 2) === num(A_P19, 2) &&
+    num(HT_R) === '1.2' && HT_R > 1 && near(100 * HT_R, P_HT, 1e-9) && Math.round(600 * kel(75) / kel(15)) === 725 && kel(75) > kel(15) &&
+    grp(E_CU / 1e6) === '120,000' && num(E_CU / 1e6 * CL_STRAIN, 0) === '102' && num(TR_STRAIN) === '0.00162' && grp(E_ST / 1e6) === '200,000' &&
+    num(E_ST / 1e6 * TR_STRAIN, 0) === '324' && near(E_ST / 1e6 * TR_STRAIN, TR_SIG / 1e6, 1e-9) && grp(324 * 78.54, 0) === grp(TR_F, 0));
   K.check('Every showing screen keeps to about 90 words', () => STEPS.every((d) => !d.show || (words(d.text) <= 90 && (!d.read || words(d.read) <= 90))));
 
   K.ready();

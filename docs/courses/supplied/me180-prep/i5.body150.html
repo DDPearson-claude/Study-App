@@ -1,0 +1,1415 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* Labels carry a halo of the page colour, so a line passing behind one never strikes through it. */
+  .scene text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .scene .ttl { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }
+  .scene .nv { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .scene .w { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .scene .big { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .ts { font: 400 12px var(--k-font); fill: var(--k-ink); }
+  /* Formula triangles (SOH CAH TOA, M = F × d, stress, E and strain): the outline, and the part covered. */
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  /* The bracket, its holes, the pivot ring at A, sizes, angles and reference lines. */
+  .scene .brk { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .scene .hole { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .pv { fill: none; stroke: var(--k-accent); stroke-width: 2; }
+  .scene .dim { fill: none; stroke: var(--k-accent); stroke-width: 1.3; }
+  .scene .arc { fill: none; stroke: var(--k-accent); stroke-width: 1.6; }
+  .scene .ref { fill: none; stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .scene .odot { fill: var(--k-ink); }
+  /* Arrows: a force (ink); the resultant and whatever turns (navy); each force's parts (four colours,
+     keyed by the rows under the picture); a total (bold ink); a part through A (muted); a mistake (red);
+     a force swapped for its parts (dashed). */
+  .scene .a-ink { stroke: var(--k-ink); stroke-width: 2.4; } .scene .h-ink { fill: var(--k-ink); }
+  .scene .a-nv { stroke: var(--k-accent2); stroke-width: 3; } .scene .h-nv { fill: var(--k-accent2); }
+  .scene .a-c1 { stroke: var(--k-cat1); stroke-width: 2.8; } .scene .h-c1 { fill: var(--k-cat1); }
+  .scene .a-c2 { stroke: var(--k-cat2); stroke-width: 2.8; } .scene .h-c2 { fill: var(--k-cat2); }
+  .scene .a-c3 { stroke: var(--k-cat3); stroke-width: 2.8; } .scene .h-c3 { fill: var(--k-cat3); }
+  .scene .a-c4 { stroke: var(--k-cat4); stroke-width: 2.8; } .scene .h-c4 { fill: var(--k-cat4); }
+  .scene .a-mut { stroke: var(--k-muted); stroke-width: 2.2; } .scene .h-mut { fill: var(--k-muted); }
+  .scene .a-warn { stroke: var(--k-warn); stroke-width: 3; } .scene .h-warn { fill: var(--k-warn); }
+  .scene .a-tot { stroke: var(--k-ink); stroke-width: 3.4; } .scene .h-tot { fill: var(--k-ink); }
+  .scene .a-dsh { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-dasharray: 5 4; } .scene .h-dsh { fill: var(--k-ink); }
+  .scene .a-sm { stroke: var(--k-ink); stroke-width: 1.4; } .scene .h-sm { fill: var(--k-ink); }
+  .scene .h-tl { fill: var(--k-accent); }
+  /* The beam, its supports, the spread load and the metre marks. */
+  .scene .beam { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .sup { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .band { fill: var(--k-fill3); stroke: var(--k-ink); stroke-width: 1.2; }
+  .scene .tick { stroke: var(--k-muted); stroke-width: 1.2; }
+  /* The bar, its end face and the square metre; the joint's plates, rivets and cut face. */
+  .scene .wall { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.4; }
+  .scene .barf, .scene .face { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.6; }
+  .scene .face2 { fill: var(--k-fill2); stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .sqm { fill: none; stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .dot { fill: var(--k-accent2); }
+  .scene .pl1 { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .pl2 { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .rv { fill: var(--k-strong); stroke: var(--k-ink); stroke-width: 1.2; }
+  .scene .shear { stroke: var(--k-accent); stroke-width: 2.4; stroke-dasharray: 4 3; }
+  .scene .track { fill: var(--k-sunk); }
+  .scene .bar0 { fill: var(--k-strong); }
+  .scene .bar1 { fill: var(--k-accent2); }
+  /* The working under a picture, row by row; a swatch keys each force's colour. */
+  .ro { border-left: 3px solid var(--k-accent2); padding: 4px 0 4px 12px; }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .sw { display: inline-block; width: .8em; height: .8em; border-radius: 3px; margin-right: 8px; vertical-align: -0.05em; }
+  .ro .sw.c1 { background: var(--k-cat1); } .ro .sw.c2 { background: var(--k-cat2); }
+  .ro .sw.c3 { background: var(--k-cat3); } .ro .sw.c4 { background: var(--k-cat4); }
+  .tg { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 8px 12px; }
+  #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  /* Answer choices sit one under another, each label whole. */
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; line-height: 1.35; padding-top: 8px; padding-bottom: 8px; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">A T-shaped bracket carrying four forces, a beam on two supports, a pulled aluminium bar and a riveted lap joint.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 300" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="tg" id="c-tog"></div>
+    <div class="tg" id="c-togb"></div>
+    <div id="c-sl"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every load and size is an example. Right, up and anticlockwise count as positive.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = '\u00a0';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const calm = () => REDUCE || testing();
+  const FADE = 0.35, GROW = 0.8, D2R = Math.PI / 180;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  const sgn = (v, dp) => (v > 1e-9 ? '+' : '') + num(v, dp);
+  // Sources the checks restate (the lesson's own).
+  const SRC = {
+    stress: 'http://www.uah.edu/images/ssc_ada_compliant_handouts/mechanics_of_materials_-_stress_and_strain_08-2026.pdf',
+    mit: 'https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter26.pdf',
+    shear: 'https://ndl.ethernet.edu.et/server/api/core/bitstreams/0ccb5317-75e2-4268-bf3b-9eb2df8586c7/content',
+  };
+
+  // ---------- the rules (pure) ----------
+  // The T-bracket: each force's hole in metres from A (right and up positive) and its x and y parts in kN.
+  // The 5 kN pulls on the bar's left end, on A's own line.
+  const BR = [
+    { k: 'f6', name: '6 kN', at: [0, 0.5], v: [-6 * Math.cos(45 * D2R), 6 * Math.sin(45 * D2R)], c: 'c1' },
+    { k: 'f5', name: '5 kN', at: [-0.31, 0], v: [-5, 0], c: 'c2', whole: true },
+    { k: 'f1', name: '1 kN', at: [0, 0], v: [0, -1], c: 'c3', whole: true },
+    { k: 'f2', name: '2 kN', at: [0.25, 0], v: [2 * Math.cos(30 * D2R), 2 * Math.sin(30 * D2R)], c: 'c4' },
+  ];
+  const FK = BR.map((f) => f.k);
+  const ALL = { f6: true, f5: true, f1: true, f2: true };
+  const sumOf = (on) => BR.reduce((s, f) => (on[f.k] ? [s[0] + f.v[0], s[1] + f.v[1]] : s), [0, 0]);
+  const SUM = sumOf(ALL);                                   // ΣFx = −7.51, ΣFy = +4.24
+  const RES = Math.hypot(SUM[0], SUM[1]);                   // 8.63 kN
+  const ANG = Math.atan2(SUM[1], -SUM[0]) / D2R;            // 29.5° above the leftward horizontal
+  const momOf = (f) => f.at[0] * f.v[1] - f.at[1] * f.v[0]; // turn about A, anticlockwise positive
+  const MOM = BR.reduce((s, f) => s + momOf(f), 0);         // 2.37 kN m
+  const ARM = MOM / RES;                                    // 0.275 m
+  const FOOT = [ARM * SUM[1] / RES, -ARM * SUM[0] / RES];   // where the perpendicular from A meets the resultant's line, m
+  // The beam: supports A at 0 and B at 4 m; each load [kN, m from A]. A spread load acts at its middle.
+  const SPAN = 4, LOADS = { udl: [2 * 2, 1], p3: [3, 3], p6: [6, 5] };
+  // x3 moves the 3 kN (the demonstration's slider); it sits at 3 m otherwise.
+  function reac(w, x3) {
+    let W = 0, M = 0;
+    Object.keys(LOADS).forEach((k) => { const g = +(w[k] || 0), xk = k === 'p3' && x3 != null ? x3 : LOADS[k][1]; W += LOADS[k][0] * g; M += LOADS[k][0] * xk * g; });
+    const rb = M / SPAN;
+    return { ra: W - rb, rb, W, M };
+  }
+  const BEAM = reac({ udl: 1, p3: 1, p6: 1 });
+  // The aluminium bar and the riveted joint. Stress in MPa: N over the area in m².
+  const stressOf = (N, mm2) => N / (mm2 * 1e-6) / 1e6;
+  const AREA = Math.PI * 20 * 20, E_AL = 90e9, LEN = 1500, PULL = 30000;
+  const STRESS = stressOf(PULL, AREA), STRAIN = STRESS * 1e6 / E_AL, STRETCH = STRAIN * LEN;
+  const RIV = Math.PI * 4.5 * 4.5, NRIV = 10, LOADJ = 20000, ULT = 300;
+  const TAU = stressOf(LOADJ, NRIV * RIV), FOS = ULT / TAU;
+  const N = {
+    c45: num(-BR[0].v[0], 2), x2: num(BR[3].v[0], 2), y2: num(BR[3].v[1], 2), sx: num(SUM[0], 2), sy: num(SUM[1], 2),
+    R: num(RES, 2), ang: num(ANG, 1), steep: num(90 - ANG, 1), m6: num(momOf(BR[0]), 2), m2: num(momOf(BR[3]), 2), M: num(MOM, 2), arm: num(ARM, 3),
+    area: num(AREA, 0), st: num(STRESS, 1), strain: num(STRAIN * 1e4, 2), dl: num(STRETCH, 3),
+    a1: num(RIV, 1), a10: num(NRIV * RIV, 0), tau: num(TAU, 1), fos: num(FOS, 2), rb: num(BEAM.rb, 2), ra: num(BEAM.ra, 2),
+  };
+  const NS = num(+N.st * 1e6 / E_AL * 1e4, 3);   // the strain worked from the stress as typed, 23.9 MPa: 2.656 × 10⁻⁴
+  const pv = (f, j) => (Math.abs(f.v[j]) < 1e-9 ? '0' : (f.whole ? num(f.v[j]) : sgn(f.v[j], 2)) + ' kN');
+
+  // ---------- the worked examples on the demonstration screens: their own numbers, never a question's ----------
+  const SUPS = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  function sci(v, dp) { const e = Math.floor(Math.log10(Math.abs(v))); return num(v / Math.pow(10, e), dp) + ' × 10' + String(e).split('').map((ch) => SUPS[ch]).join(''); }
+  const grp = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  // Two totals, from which a resultant's size and angle are found.
+  const XT = [-6, 2.5], XR = Math.hypot(XT[0], XT[1]), XANG = Math.atan2(XT[1], -XT[0]) / D2R;       // 6.50 kN, 22.6°
+  // A plate: 4 kN up, 0.5 m right of A, and 3 kN right, 0.3 m above A.
+  const PLF = [{ at: [0.5, 0], v: [0, 4] }, { at: [0, 0.3], v: [3, 0] }];
+  const PLS = PLF.reduce((s, f) => [s[0] + f.v[0], s[1] + f.v[1]], [0, 0]), PLR = Math.hypot(PLS[0], PLS[1]);
+  const PLM = PLF.reduce((s, f) => s + momOf(f), 0), PLARM = PLM / PLR, PLANG = Math.atan2(PLS[1], PLS[0]) / D2R; // 1.10 kN m, 0.220 m, 53.1°
+  // A beam on supports 5 m apart, running on to 7 m: 3 kN at 2 m and 2 kN on the end, past B.
+  const B2 = { span: 5, loads: [[3, 2], [2, 7]] };
+  const B2W = B2.loads.reduce((s, l) => s + l[0], 0), B2M = B2.loads.reduce((s, l) => s + l[0] * l[1], 0), B2RB = B2M / B2.span, B2RA = B2W - B2RB; // 20, 4.00, 1.00
+  // Spot the slip: a test rig's beam on supports 6 m apart, a tank spreading 1.5 kN/m over its first 4 m
+  // and a 4.5 kN winch 5 m from A. The working is built from a rule: put the tank's load at `at` m from A.
+  // The right rule puts it at its middle; the slipped rule (the classic slip) at its end.
+  const SB = { span: 6, w: 1.5, len: 4, winch: [4.5, 5] };
+  function sbWork(at) {
+    const W1 = SB.w * SB.len, M = W1 * at + SB.winch[0] * SB.winch[1], rb = M / SB.span, ra = W1 + SB.winch[0] - +num(rb, 2);
+    return { W1, M, rb, ra, at, rows: [
+      `Tank: ${num(SB.w)} × ${num(SB.len)} = ${num(W1)} kN`,
+      `About A: RB × ${num(SB.span)} = ${num(W1)} × ${num(at)} + ${num(SB.winch[0])} × ${num(SB.winch[1])} = ${num(M)}`,
+      `RB = ${num(M)} ÷ ${num(SB.span)} = ${num(rb, 2)} kN`,
+      `RA = ${num(W1)} + ${num(SB.winch[0])} − ${num(rb, 2)} = ${num(ra, 2)} kN`] };
+  }
+  const SBOK = sbWork(SB.len / 2), SBSLIP = sbWork(SB.len), SBLINE = 1;   // right 34.5, 5.75, 4.75; slipped 46.5, 7.75, 2.75
+  const SBSHOW = SBOK.rows.map((r, k) => (k === SBLINE ? SBSLIP.rows[k] : k > SBLINE ? SBSLIP.rows[k] : r));
+  const SBOPTS = SBSHOW.map((r, k) => 'Line ' + (k + 1));
+  // A steel bar 20 mm across and 2 m long, pulled by 10 kN, with E taken as 200 GPa; and the question's own bar.
+  const barOf = (o) => { const b = Object.assign({}, o); b.area = Math.PI * (b.dia / 2) * (b.dia / 2); b.st = stressOf(b.kN * 1000, b.area); b.strain = b.st * 1e6 / b.E; b.dl = b.strain * b.len; return b; };
+  const EXB = barOf({ mat: 'steel', dia: 20, kN: 10, len: 2000, E: 200e9, sd: 2 });
+  const BAR0 = barOf({ mat: 'aluminium', dia: 40, kN: PULL / 1000, len: LEN, E: E_AL, sd: 3 });
+  // Six 12 mm rivets sharing 18 kN, failing in shear at 400 MPa; and the question's own joint.
+  const jointOf = (o) => { const j = Object.assign({}, o); j.a1 = Math.PI * (j.dia / 2) * (j.dia / 2); j.aN = j.n * j.a1; j.tau = stressOf(j.kN * 1000, j.aN); j.fos = j.ult / j.tau; return j; };
+  const EXJ = jointOf({ n: 6, dia: 12, kN: 18, ult: 400 });
+  const JNT0 = jointOf({ n: NRIV, dia: 9, kN: LOADJ / 1000, ult: ULT });
+  const WORD = { 6: 'six', 10: 'ten' };
+  const X = {
+    t0: num(XT[0], 2), t0s: num(-XT[0], 2), t1: num(XT[1], 2), tR: num(XR, 2), tAng: num(XANG, 1),
+    pR: num(PLR, 2), pM: num(PLM, 2), pArm: num(PLARM, 3), pAng: num(PLANG, 1),
+    bRB: num(B2RB, 2), bRA: num(B2RA, 2),
+    sArea: num(EXB.area, 0), sSt: num(EXB.st, 1), sStrain: sci(EXB.strain, 2), sDl: num(EXB.dl, 3), sE: num(EXB.E / 1e9), sLen: num(EXB.len / 1000),
+    jA1: num(EXJ.a1, 1), jAN: num(EXJ.aN, 1), jTau: num(EXJ.tau, 1), jFos: num(EXJ.fos, 1),
+  };
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // A spread load on the main beam: 2 kN/m over its first 2 m, acting as one load at its middle.
+  const UDL = { w: 2, len: 2 }, UW = UDL.w * UDL.len, UMID = UDL.len / 2;
+  const R1 = reac({ udl: 1 }), R2 = reac({ udl: 1, p3: 1 });
+  const C30 = num(Math.cos(30 * D2R), 3);
+  const SQ = { x0: num(XT[0] * XT[0], 2), y0: num(XT[1] * XT[1], 2), s0: num(XR * XR, 2), x: num(SUM[0] * SUM[0], 2), y: num(SUM[1] * SUM[1], 2), s: num(RES * RES, 2) };
+  const T2 = 'Which single force would do the same job as all four? Swap each force for its two parts. Add every x part: that total is ΣFx. Σ means "the sum of". Add every y part to get ΣFy. Lay the two totals tip to tail. The arrow from start to end is the *resultant*. You add AC phasors the same way.';
+  const T6 = 'What does each support push up with? Call the pushes RA and RB, the *reactions*. The beam stays still, so two balances find them. The turns about A balance. RA turns nothing there, so this gives RB. Then up equals down: RA + RB is the total load.';
+  const MOR = 'More in Mechanics and materials, in the lesson ';
+  const KINDS = ['same', 'right', 'atA', 'sameA'];
+  const OPTS = [
+    `${N.R} kN, ${N.ang}° above the horizontal to the left, on the resultant's line`,
+    `${N.R} kN, ${N.ang}° below the horizontal to the right, on the resultant's line`,
+    `${N.R} kN, ${N.ang}° below the horizontal to the right, acting at A`,
+    `${N.R} kN, ${N.ang}° above the horizontal to the left, acting at A`,
+  ];
+  const STEPS = [
+    { show: true, id: 'soh', pic: 'soh', name: 'SOH CAH TOA', vb: 266, dur: 4.3,
+      text: 'Splitting a slanted force is a job for sin and cos. To pick the right one, use *SOH CAH TOA*. S, C and T are sin, cos and tan. O, A and H name the sides. O is opposite the angle θ. A, adjacent, is next to it. H, the hypotenuse, is the long side. Each part is a triangle, just like VIR, with its middle letter on top. Cover the side you want. Side by side means multiply. One over the other means divide.' },
+    { show: true, pic: 'split', name: 'Split a force', vb: 244, dur: 3.6,
+      text: `How much of a slanted pull acts sideways, and how much up? Split it into an *x part* and a *y part*, the triangle's two short sides. The force is H, with θ from the horizontal. Take the 6 kN at 45°. First, cover A in CAH: x part = cos 45° × 6 = ${N.c45} kN. Next, cover O in SOH: y part = sin 45° × 6 = ${N.c45} kN. Last, give each a sign: left is minus, up is plus. So −${N.c45} kN and +${N.c45} kN.` },
+    { kind: 'typed', id: 'x2', pic: 'x2', name: 'The 2 kN\'s x part', vb: 384, rdur: 0.9,
+      ans: 'x2', alabel: 'x part', unit: 'kN', answer: +N.x2, decimals: 2, want: N.x2 + ' kN', mark: N.x2,
+      slips: [{ value: 1, hint: 'That is 2 sin 30°, the y part. The x part sits next to the angle, so cover A in CAH and use cos.' },
+        { value: 2, hint: 'That is the whole force. Only part of it acts sideways.' },
+        { value: 2 * Math.cos(30), hint: 'Your calculator is in radians. Set it to degrees, and 2 cos 30° gives ' + N.x2 + '.' },
+        { value: -BR[3].v[0], hint: 'It points right, and right counts as positive.' }],
+      task: 'The 2 kN pulls up and to the right at 30° to the horizontal. What is its x part, in kN?',
+      hint: 'The x part sits next to the 30° angle, so cover A in CAH: x part = cos θ × H. More in Trigonometry, in the lesson Finding angles, and splitting a force.',
+      why: `First, pick the triangle. The x part sits next to the 30° angle, so cover A in CAH: x part = cos θ × H. Next, work it: cos 30° × 2 = ${C30} × 2 = ${N.x2} kN. Last, give it a sign. It points right, so it is +${N.x2} kN.` },
+    { show: true, id: 'sums', pic: 'sums', name: 'Add the parts', vb: 392, dur: 4.1, tog: FK, sched: [[0.6, 'f6'], [1.5, 'f5'], [2.4, 'f1'], [3.3, 'f2']],
+      outs: ['rSx', 'rSy', 'rR'], say: true,
+      text: T2 + ' Switch each force into parts and watch the totals build it.',
+      read: T2 + ` With all four forces in parts, ΣFx is ${N.sx} kN and ΣFy is +${N.sy} kN. So the resultant points up and to the left.`,
+      still: { f6: true, f5: true, f1: true, f2: true } },
+    { show: true, id: 'tsize', pic: 'tri', name: 'Size from the totals', vb: 186, dur: 3.9,
+      text: `How big is the resultant? The two totals meet at a right angle. So the resultant is the long side of a right-angled triangle, and Pythagoras gives it: R = √(ΣFx² + ΣFy²). Squaring drops the minus signs. Take ΣFx = ${X.t0} kN and ΣFy = +${X.t1} kN. First, square each: ${X.t0s}² = ${SQ.x0} and ${X.t1}² = ${SQ.y0}. Next, add them: ${SQ.x0} + ${SQ.y0} = ${SQ.s0}. Last, take the square root: R = √${SQ.s0} = ${X.tR} kN.` },
+    { kind: 'typed', id: 'res', pic: 'sums', name: 'The resultant\'s size', vb: 392, rdur: 1.0, outs: ['rSx', 'rSy', 'rR'],
+      ans: 'res', alabel: 'Resultant', unit: 'kN', answer: +N.R, accept: [8.62], decimals: 2, want: N.R + ' kN', mark: N.R,
+      slips: [{ value: 14, hint: 'That adds the four sizes. Forces at angles do not add like plain numbers, so add their parts.' },
+        { value: Math.hypot(SUM[0] + 10, SUM[1]), hint: 'The 5 kN pulls left, so its x part is −5, not +5.' },
+        { value: Math.hypot(SUM[0] - BR[3].v[0] + BR[3].v[1], SUM[1] - BR[3].v[1] + BR[3].v[0]), hint: 'That swaps sin and cos on the 2 kN. Its x part is 2 cos 30° = ' + N.x2 + ' kN.' },
+        { value: 11.75, hint: 'That adds the two totals. They sit at right angles, so use Pythagoras.' }],
+      task: `With all four forces in parts, ΣFx = ${N.sx} kN and ΣFy = +${N.sy} kN. How big is the resultant, in kN?`,
+      hint: 'The two totals meet at a right angle. Square each, add them, then take the square root. ' + MOR + 'Forces in balance.',
+      why: `First, square each total, kept unrounded: ${num(-SUM[0], 3)}² = ${SQ.x} and ${num(SUM[1], 3)}² = ${SQ.y}. Next, add them: ${SQ.x} + ${SQ.y} = ${SQ.s}. Last, take the square root: √${SQ.s} = ${N.R} kN. Worked from 7.51 and 4.24, it comes to 8.62, which also counts.` },
+    { show: true, id: 'tang', pic: 'tri', name: 'Angle from the totals', vb: 186, dur: 3.9,
+      text: `Which way does the resultant point? Give its angle θ from the horizontal. ΣFy is opposite θ and ΣFx is next to it, so use TOA. Cover T: tan θ = O ÷ A, using their sizes. tan⁻¹ means "the angle whose tan is". Set your calculator to degrees. First, divide: ${X.t1} ÷ ${X.t0s} = ${num(XT[1] / -XT[0], 3)}. Next, take tan⁻¹: tan⁻¹(${num(XT[1] / -XT[0], 3)}) = ${X.tAng}°. Last, read the signs. ΣFx is minus and ΣFy plus, so it points ${X.tAng}° above the horizontal, to the left.` },
+    { kind: 'typed', id: 'ang', pic: 'sums', name: 'The resultant\'s angle', vb: 392, rdur: 1.0, outs: ['rSx', 'rSy', 'rR'],
+      ans: 'ang', alabel: 'Angle', unit: '°', answer: +N.ang, accept: [29.4], decimals: 1, want: N.ang + '°', mark: N.ang,
+      slips: [{ value: 90 - ANG, hint: 'That is tan⁻¹(7.51 ÷ 4.24), the ratio upside down. In TOA, O sits over A: ΣFy, opposite the angle, over ΣFx, next to it.' },
+        { value: -ANG, hint: 'That keeps the minus sign from ΣFx. Work the angle from the sizes, 4.24 and 7.51, then read the direction from the signs.' },
+        { value: 180 - ANG, hint: 'That is measured round from the horizontal on the right. Measure from the horizontal on the left, where the resultant points.' },
+        { value: ANG * D2R, hint: 'Your calculator is in radians. Set it to degrees.' }],
+      task: `The resultant points up and to the left. What angle does it make with the horizontal, in degrees?`,
+      hint: 'ΣFy is opposite the angle and ΣFx next to it, so cover T in TOA: tan θ = ΣFy ÷ ΣFx. Divide the sizes, then take tan⁻¹. More in Trigonometry, in the lesson Finding angles, and splitting a force.',
+      why: `First, cover T in TOA: tan θ = O ÷ A = ΣFy ÷ ΣFx. Next, divide the sizes, kept unrounded: ${num(SUM[1], 3)} ÷ ${num(-SUM[0], 3)} = ${num(SUM[1] / -SUM[0], 3)}. Then take tan⁻¹: tan⁻¹(${num(SUM[1] / -SUM[0], 3)}) = ${N.ang}°. Worked from 4.24 and 7.51, it comes to 29.4°, which also counts. Last, read the signs. ΣFx is minus and ΣFy plus, so the resultant points ${N.ang}° above the horizontal, to the left.` },
+    { show: true, id: 'mom', pic: 'mom', name: 'Moments about A', vb: 282, dur: 4.3,
+      text: `How hard does a force turn the bracket about A? That turn is its *moment*, M = F × d: force × perpendicular distance from A. Perpendicular means square to the force's line. First, drop the four parts whose lines run through A. Each gives F × 0 = 0. Next, take the 6 kN's x part: ${N.c45} × 0.5 = ${N.m6} kN m, kilonewton metres. Last, take the 2 kN's y part: ${N.y2} × 0.25 = ${N.m2} kN m. Both turn the bracket anticlockwise.` },
+    { show: true, id: 'mtri', pic: 'mtri', name: 'The moment triangle', vb: 250, dur: 3.6,
+      text: 'M = F × d works just like V = IR, so it makes a triangle too. M sits at the top, with F and d side by side below. Cover the one you want. Side by side means multiply. One over the other means divide. Cover M: M = F × d. Cover d: d = M ÷ F, how far out a force acts. Cover F: F = M ÷ d, the force a turn needs.' },
+    { show: true, id: 'where', pic: 'plate', name: 'Where its line runs', vb: 262, dur: 4.0,
+      text: `Where does the resultant act? Take a plate: ${num(PLF[0].v[1])} kN pushes up ${num(PLF[0].at[0])} m right of A, and ${num(PLF[1].v[0])} kN pushes right ${num(PLF[1].at[1])} m above A. Its resultant must turn the plate just as much. So cover d: d = M ÷ F, with F the resultant. Anticlockwise counts plus, clockwise minus. First, add the turns: ${num(PLF[0].v[1])} × ${num(PLF[0].at[0])} − ${num(PLF[1].v[0])} × ${num(PLF[1].at[1])} = +${X.pM} kN m. Next, find the resultant: √(${num(PLS[0])}² + ${num(PLS[1])}²) = ${X.pR} kN. Last, divide: d = ${X.pM} ÷ ${X.pR} = ${X.pArm} m from A.` },
+    { kind: 'typed', id: 'arm', pic: 'line', name: 'Where it acts', vb: 220, rdur: 2.1, outs: ['rR', 'rM'],
+      ans: 'arm', alabel: 'Distance from A', unit: 'm', answer: +N.arm, decimals: 3, want: N.arm + ' m', mark: N.arm,
+      slips: [{ value: 3.5 / RES, hint: 'That takes whole forces times distances, 6 × 0.5 + 2 × 0.25. Only the part square to each distance turns.' },
+        { value: (momOf(BR[0]) + BR[3].v[0] * 0.25) / RES, hint: 'The 2 kN\'s x part runs through A, so it turns nothing. Its y part, 1.00 kN, has the 0.25 m arm.' },
+        { value: (momOf(BR[3]) - momOf(BR[0])) / RES, hint: 'Both turns are anticlockwise, so both count as positive. The 6 kN\'s x part pulls left above A, and the 2 kN\'s y part pulls up to the right of A.' },
+        { value: (momOf(BR[0]) - momOf(BR[3])) / RES, hint: 'Both turns are anticlockwise, so both count as positive. The 6 kN\'s x part pulls left above A, and the 2 kN\'s y part pulls up to the right of A.' },
+        { value: momOf(BR[0]) / RES, hint: 'That leaves out the 2 kN\'s turn. Its y part adds 1.00 × 0.25 = 0.25 kN m.' }],
+      task: 'The resultant must turn the bracket as much as all four forces do. How far from A is its line, in m?',
+      hint: 'Add the two turns about A first. Then cover d in the moment triangle: d = M ÷ F, with the resultant as F. ' + MOR + 'Moments and beams.',
+      why: `First, add the turns: ${N.m6} + ${N.m2} = ${N.M} kN m, both anticlockwise. Next, the resultant must give that same turn, so cover d in the moment triangle: d = M ÷ F. Last, divide by the resultant: d = ${N.M} ÷ ${N.R} = ${N.arm} m from A.` },
+    { show: true, id: 'udl', pic: 'udl', name: 'A spread load', vb: 248, dur: 3.4,
+      text: `Some loads spread along a beam, like a tank resting on it. They come in kN/m, kilonewtons on each metre. For moments, treat a spread load as one load at its middle. Take ${num(UDL.w)} kN/m over the first ${num(UDL.len)} m. First, find its total: ${num(UDL.w)} × ${num(UDL.len)} = ${num(UW)} kN. Next, find its middle: halfway along ${num(UDL.len)} m is ${num(UMID)} m from A. Last, swap it for one ${num(UW)} kN load, ${num(UMID)} m from A.` },
+    { show: true, pic: 'beam', name: 'A beam\'s reactions', vb: 248, dur: 3.4, tog: ['udl', 'p3'], sched: [[0.6, 'udl'], [2.2, 'p3']], outs: ['rRA', 'rRB'], say: true,
+      text: T6 + ' Switch the loads on, then slide the 3 kN to watch the share move.',
+      read: T6 + ` With both loads on, RB = ${num(R2.M)} ÷ ${SPAN} = ${num(R2.rb, 2)} kN and RA = ${num(R2.ra, 2)} kN. The 3 kN sits nearer B, so B carries more of it.`,
+      still: { udl: true, p3: true } },
+    { show: true, id: 'past', pic: 'beam2', name: 'A load past B', vb: 262, dur: 3.6,
+      text: `What if a load hangs past B? It turns the beam the same way, so it adds. B is ${num(B2.span)} m from A. ${num(B2.loads[0][0])} kN acts at ${num(B2.loads[0][1])} m, and ${num(B2.loads[1][0])} kN at the end, ${num(B2.loads[1][1])} m. First, take moments about A: RB × ${num(B2.span)} = ${B2.loads.map((l) => num(l[0]) + ' × ' + num(l[1])).join(' + ')} = ${num(B2M)}. Next, cover F: RB = ${num(B2M)} ÷ ${num(B2.span)} = ${X.bRB} kN. Last, up equals down: the loads total ${B2.loads.map((l) => num(l[0])).join(' + ')} = ${num(B2W)} kN, so RA = ${num(B2W)} − ${X.bRB} = ${X.bRA} kN.` },
+    { kind: 'typed', id: 'rb', pic: 'beam', name: 'Add the end load', vb: 248, rdur: 1.8, outs: ['rRA', 'rRB'],
+      ans: 'rb', alabel: 'RB', unit: 'kN', answer: +N.rb, decimals: 2, want: N.rb + ' kN', mark: N.rb,
+      slips: [{ value: (4 * 2 + 3 * 3 + 6 * 5) / 4, hint: 'That puts the spread load at its end, 2 m from A. It acts at its middle, 1 m from A.' },
+        { value: (2 * 1 + 3 * 3 + 6 * 5) / 4, hint: 'The spread load is 2 kN/m over 2 m, so it totals 4 kN, not 2 kN.' },
+        { value: (4 * 1 + 3 * 3) / 4, hint: 'That leaves out the 6 kN on the end.' }],
+      task: 'Now the 6 kN hangs on the end, 5 m from A and past B. What is RB, in kN?',
+      hint: 'Take moments about A, the 6 kN on the end included. Then cover F in the moment triangle: RB = M ÷ d, with d the 4 m to B. ' + MOR + 'Moments and beams.',
+      why: `First, take moments about A: RB × ${SPAN} = ${Object.keys(LOADS).map((k) => num(LOADS[k][0]) + ' × ' + num(LOADS[k][1])).join(' + ')} = ${num(BEAM.M)}. Next, cover F in the moment triangle: RB = M ÷ d = ${num(BEAM.M)} ÷ ${SPAN} = ${N.rb} kN. Last, up equals down. The loads total ${num(BEAM.W)} kN, so RA = ${num(BEAM.W)} − ${N.rb} = ${N.ra} kN.` },
+    { show: true, id: 'stri', pic: 'stri', name: 'Stress', vb: 256, dur: 3.6,
+      text: 'How hard is each bit of a pulled bar working? That is its *stress*: the force F over the area A that carries it. Its triangle works like VIR: F on top, stress and A side by side below. Cover stress: stress = F ÷ A. Cover A: A = F ÷ stress. Stress comes in megapascals, MPa. The rule to remember: a newton on a square millimetre is a megapascal. So N ÷ mm² gives MPa. A mm² is a millionth of a m², so the answer is a million times bigger: mega.' },
+    { show: true, id: 'sst', pic: 'bar', bar: EXB, name: 'Work out a stress', vb: 300, dur: 4.3,
+      text: `What stress does a steel bar ${EXB.dia} mm across carry when ${grp(EXB.kN * 1000)} N pulls it? First, cover stress in the triangle: stress = F ÷ A. Next, find its face: the radius is half of ${EXB.dia} mm, so ${EXB.dia / 2} mm, and π × ${EXB.dia / 2}² = ${X.sArea} mm². Last, divide. N ÷ mm² gives MPa, so ${grp(EXB.kN * 1000)} ÷ ${X.sArea} = ${X.sSt} MPa.` },
+    { kind: 'typed', id: 'st', pic: 'bar', name: 'The bar\'s stress', vb: 300, rdur: 1.2,
+      ans: 'st', alabel: 'Stress', unit: 'MPa', answer: +N.st, decimals: 1, want: N.st + ' MPa', mark: N.st,
+      slips: [{ value: stressOf(PULL, Math.PI * 40 * 40), hint: 'That uses the 40 mm diameter as the radius. The radius is 20 mm.' },
+        { value: PULL / (AREA * 1e-3) / 1e6, hint: 'Use newtons: 30 kN is 30 000 N.' },
+        { value: PULL / 400, hint: 'That leaves out π. The face is π × 20², not 20².' }],
+      task: 'The 40 mm bar carries 30 kN. What is its stress, in MPa?',
+      hint: 'Cover stress in the triangle: stress = F ÷ A. Put the force in newtons and find the face in mm². Then N ÷ mm² gives MPa. ' + MOR + 'Stress, strain and how materials fail.',
+      why: `First, cover stress in the triangle: stress = F ÷ A. Next, find the face: the radius is half of 40 mm, so 20 mm, and π × 20² = ${N.area} mm². Last, divide, with the force in newtons. N ÷ mm² gives MPa, so ${grp(PULL)} ÷ ${N.area} = ${N.st} MPa.` },
+    { show: true, id: 'shr', pic: 'joint', joint: EXJ, name: 'Shear stress', vb: 302, dur: 4.4,
+      text: `A rivet in a lap joint is pushed sideways across its face, where the plates meet. That is *shear*, the way scissors cut. Cover stress again: shear stress = load ÷ total face area. Take ${WORD[EXJ.n]} ${EXJ.dia} mm rivets sharing ${EXJ.kN} kN. First, find one face: the radius is half of ${EXJ.dia} mm, so π × ${EXJ.dia / 2}² = ${X.jA1} mm². Next, add every face: ${EXJ.n} × ${X.jA1} = ${X.jAN} mm². Last, divide. N ÷ mm² gives MPa, so ${grp(EXJ.kN * 1000)} ÷ ${X.jAN} = ${X.jTau} MPa.` },
+    { show: true, id: 'sfos', pic: 'joint', joint: Object.assign({ bars: true }, EXJ), name: 'Failing over working', vb: 388, dur: 3.4,
+      text: `How much margin does a part have before it fails? The *factor of safety* tells you. Divide the failing stress by the working stress. Both are in MPa, so the units cancel and it has none. The bigger it is, the more margin. Take the ${WORD[EXJ.n]} rivets. First, their working stress: ${X.jTau} MPa, as you just found. Next, their failing stress: say they fail in shear at ${EXJ.ult} MPa. Last, divide: ${EXJ.ult} ÷ ${X.jTau} = ${X.jFos}.` },
+    { kind: 'typed', id: 'fos', pic: 'joint', name: 'Factor of safety', vb: 388, rdur: 1.8,
+      ans: 'fos', alabel: 'Factor of safety', unit: '', answer: +N.fos, accept: [9.55], decimals: 2, want: N.fos, mark: N.fos,
+      slips: [{ value: +N.tau, hint: 'That is the working shear stress. Now divide 300 MPa by it.' },
+        { value: TAU, hint: 'That is the working shear stress. Now divide 300 MPa by it.' },
+        { value: ULT / stressOf(LOADJ, RIV), hint: 'That puts the whole 20 kN on one rivet. All ten share it.' },
+        { value: 38.2, hint: 'That uses the 9 mm diameter as the radius. The radius is 4.5 mm.' },
+        { value: ULT / stressOf(LOADJ, NRIV * Math.PI * 81), hint: 'That uses the 9 mm diameter as the radius. The radius is 4.5 mm.' },
+        { value: TAU / ULT, hint: 'That is the ratio upside down. Divide the failing stress by the working stress.' }],
+      task: 'Ten 9 mm rivets share 20 kN, and they fail in shear at 300 MPa. What is the factor of safety?',
+      hint: 'Find the shear stress over all ten faces first: cover stress in the triangle, stress = F ÷ A. N ÷ mm² gives MPa. ' + MOR + 'Stress, strain and how materials fail.',
+      why: `First, find one face: half of 9 mm is 4.5 mm, so π × 4.5² = ${N.a1} mm². Next, add the faces: 10 × ${N.a1} = ${N.a10} mm². Then cover stress in the triangle. N ÷ mm² gives MPa, so ${grp(LOADJ)} ÷ ${N.a10} = ${N.tau} MPa. Last, divide ${num(ULT)} MPa by it, kept unrounded: ${num(ULT)} ÷ ${num(TAU, 3)} = ${N.fos}. Worked from ${N.tau}, ${num(ULT)} ÷ ${N.tau} = ${num(ULT / +N.tau, 2)}, which also counts.` },
+    { show: true, id: 'sstrain', pic: 'strtri', name: 'Strain', vb: 272, dur: 3.4,
+      text: 'Pull a bar and it stretches a little. How much, for its length? That is its *strain*: stretch ÷ original length. It is a length over a length, so it has no unit. It makes a triangle, just like VIR: stretch on top, strain and length side by side below. Cover strain: strain = stretch ÷ length. Cover stretch: stretch = strain × length, how far the bar stretches.' },
+    { show: true, id: 'syoung', pic: 'etri', name: 'Young\'s modulus', vb: 272, dur: 3.4,
+      text: 'How stiff is the metal? That is its *Young\'s modulus*, E. In metals at small stresses, stress rises in step with strain, just as V rises with I. So E = stress ÷ strain works just like R = V ÷ I. A stiff metal has a big E, and each metal has its own. It makes a triangle too: stress on top, E and strain side by side below. Cover strain: strain = stress ÷ E.' },
+    { show: true, id: 'sstr', pic: 'bar', bar: EXB, name: 'Strain and stretch', vb: 300, dur: 4.3,
+      text: `How far does the steel bar stretch? It is ${X.sLen} m long, which is ${num(EXB.len)} mm, and carries ${X.sSt} MPa, with E = ${X.sE} GPa. First, cover strain in the E triangle: strain = stress ÷ E. Next, put E in MPa, one rung down the prefix ladder: \`${X.sE} × 1000 = ${grp(EXB.E / 1e6)} MPa\`. Then find the strain: ${X.sSt} ÷ \`${grp(EXB.E / 1e6)}\` = ${X.sStrain}. Last, cover stretch in the strain triangle: stretch = strain × length = ${X.sStrain} × ${num(EXB.len)} mm = ${X.sDl} mm.` },
+    { kind: 'typed', id: 'dl', pic: 'bar', name: 'How far it stretches', vb: 290, rdur: 1.0,
+      ans: 'dl', alabel: 'Stretch', unit: 'mm', answer: +N.dl, decimals: 3, want: N.dl + ' mm', mark: N.dl,
+      slips: [{ value: 398, hint: 'That leaves E as 90. In MPa, 90 GPa is 90 000 MPa.' },
+        { value: STRESS / 90 * LEN, hint: 'That leaves E as 90. In MPa, 90 GPa is 90 000 MPa.' },
+        { value: STRETCH / 1000, hint: 'That is the stretch in metres. Times it by 1000 for mm.' }],
+      task: `The same aluminium bar is 1.5 m long and carries ${N.st} MPa, with E = 90 GPa. How far does it stretch, in mm?`,
+      hint: 'Cover strain in the E triangle first: strain = stress ÷ E. Put E in MPa to match: one rung down the ladder, so × 1000. ' + MOR + 'Stress, strain and how materials fail.',
+      why: `First, cover strain in the E triangle: strain = stress ÷ E. Next, put E in MPa, one rung down the ladder: 90 × 1000 = \`90 000 MPa\`. So strain = ${N.st} ÷ \`90 000\` = ${NS} × 10⁻⁴, with no unit. Last, cover stretch in the strain triangle: stretch = strain × length. ${num(LEN / 1000)} m is ${num(LEN)} mm, so stretch = ${NS} × 10⁻⁴ × ${num(LEN)} mm = ${N.dl} mm.` },
+    { show: true, id: 'equil', pic: 'plate', name: 'Equal and opposite', vb: 262, dur: 3.3,
+      text: `What single force would hold a part still? It must cancel the push and the turn together. That force is the *equilibrant*. It has the resultant's size and sits on the resultant's line, but points the opposite way. Take the plate. First, its resultant: ${X.pR} kN at tan⁻¹(${num(PLS[1])} ÷ ${num(PLS[0])}) = ${X.pAng}° above the horizontal, to the right, ${X.pArm} m from A. Next, keep that size and that line. Last, reverse it: ${X.pR} kN, ${X.pAng}° below the horizontal to the left.` },
+    { kind: 'pick', id: 'hold', pic: 'hold', name: 'Hold it still', vb: 218, rdur: 0.9, kinds: KINDS,
+      opts: OPTS, want: OPTS[1],
+      hints: { [OPTS[0]]: 'That is the resultant itself, so it would double the push. The holding force points the opposite way.',
+        [OPTS[2]]: `At A it turns nothing about A, so the ${N.M} kN m turn is left over. It must act on the resultant's line. ` + MOR + 'Moments and beams.',
+        [OPTS[3]]: `That points the same way as the resultant, so it doubles the push. At A it also leaves the ${N.M} kN m turn over.` },
+      task: 'Which single force would hold the bracket still?',
+      why: `The holding force is the *equilibrant*. First, it takes the resultant's size: ${N.R} kN. Next, it sits on the resultant's line, ${N.arm} m from A, so it cancels the turn. Last, it points the opposite way: ${N.ang}° below the horizontal, to the right.` },
+    { kind: 'pick', id: 'slip', pic: 'slip', name: 'Spot the slip', vb: (sv) => (sv ? 300 : 274), rdur: 1.2,
+      opts: SBOPTS, want: SBOPTS[SBLINE],
+      hints: { [SBOPTS[0]]: `Line 1 is right. ${num(SB.w)} kN/m over ${num(SB.len)} m makes ${num(SB.w)} × ${num(SB.len)} = ${num(SBOK.W1)} kN in all.`,
+        [SBOPTS[2]]: `Line 3 is right. It divides line 2's total by the ${num(SB.span)} m to B, as it should.`,
+        [SBOPTS[3]]: `Line 4 is right. Up equals down, so RA is the ${num(SBOK.W1 + SB.winch[0])} kN of load less RB.` },
+      task: `A test rig's beam rests on supports A and B, ${num(SB.span)} m apart. A tank spreads ${num(SB.w)} kN/m over its first ${num(SB.len)} m. A ${num(SB.winch[0])} kN winch hangs ${num(SB.winch[1])} m from A. Which line holds the slip?`,
+      read: 'Which line holds the slip?',
+      why: `First, find the slip. Line 2 puts the tank's ${num(SBOK.W1)} kN at the end of its spread, ${num(SB.len)} m from A. A spread load acts at its middle, ${num(SBOK.at)} m from A. Next, put line 2 right: ${SBOK.rows[SBLINE].replace(/^About A: /, '')}. Last, carry it through: RB = ${num(SBOK.M)} ÷ ${num(SB.span)} = ${num(SBOK.rb, 2)} kN, and RA = ${num(SBOK.W1 + SB.winch[0])} − ${num(SBOK.rb, 2)} = ${num(SBOK.ra, 2)} kN.` },
+  ];
+  const FINISH = 'Split each force with SOH CAH TOA: cover A in CAH for its x part, O in SOH for its y part. Add each set. Pythagoras gives the resultant\'s size, and TOA its angle. Moments about one point give its line and a beam\'s reactions: cover d or F in the M = F × d triangle. Stress is force over area in m². Strain is stress over E, and stretch is strain times length.';
+  const PICK = 'Tap one of the answers.';
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or 'empty'.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity, SCHED = null;
+  // Which switches are on (ON) and how far each one's parts have joined the picture (G, 0 to 1).
+  const ON = { f6: false, f5: false, f1: false, f2: false, udl: false, p3: false };
+  const G = { f6: 0, f5: 0, f1: 0, f2: 0, udl: 0, p3: 0 };
+  const IX = (id) => STEPS.findIndex((d) => d.id === id);
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const TOG = {};
+  BR.forEach((f) => { TOG[f.k] = K.toggle({ id: f.k, label: f.name + ' in parts', value: false, into: '#c-tog' }); });
+  TOG.udl = K.toggle({ id: 'udl', label: 'Spread load, 2 kN/m', value: false, into: '#c-togb' });
+  TOG.p3 = K.toggle({ id: 'p3', label: '3 kN load', value: false, into: '#c-togb' });
+  const SL = K.control({ id: 'x3', label: 'Where the 3 kN sits', min: 2.5, max: 5, step: 0.5, value: 3, unit: 'm', into: '#c-sl' });
+  let X3 = 3;
+  function setTog(k, v) { TOG[k].set(v, true); ON[k] = v; }
+  const kn = (v) => sgn(v, 2) + ' kN';
+  const RO = {
+    rSx: K.readout({ id: 'rSx', label: 'ΣFx', fmt: kn, into: '#outs' }),
+    rSy: K.readout({ id: 'rSy', label: 'ΣFy', fmt: kn, into: '#outs' }),
+    rR: K.readout({ id: 'rR', label: 'Resultant', unit: 'kN', decimals: 2, into: '#outs' }),
+    rM: K.readout({ id: 'rM', label: 'Total moment about A', unit: 'kN m', decimals: 2, into: '#outs' }),
+    rRA: K.readout({ id: 'rRA', label: 'Reaction at A, RA', unit: 'kN', decimals: 2, into: '#outs' }),
+    rRB: K.readout({ id: 'rRB', label: 'Reaction at B, RB', unit: 'kN', decimals: 2, into: '#outs' }),
+  };
+  const roLast = {};
+  // The pure model: the switches -> the bracket's running totals and the beam's two reactions.
+  K.model((p) => {
+    const s = sumOf(p), r = reac({ udl: p.udl ? 1 : 0, p3: p.p3 ? 1 : 0 }, p.x3);
+    return { sumX: s[0], sumY: s[1], ra: r.ra, rb: r.rb };
+  });
+
+  const pickBtns = [0, 1, 2, 3].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    st.tries += 1;
+    phase = 'run'; play(d.rdur);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    phase = 'open'; SCHED = null;
+    if (d.tog) { d.tog.forEach((k) => { setTog(k, false); G[k] = 0; }); SCHED = d.sched.map((e) => ({ t: e[0], k: e[1], done: false })); }
+    if (d.pic === 'beam') { SL.set(3, true); X3 = 3; }
+    play(d.dur);
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration, the switches' parts joining the picture and the motion
+  // after an answer; with reduced motion (and while the self-test looks) everything opens finished.
+  const growing = () => Object.keys(G).some((k) => G[k] !== (ON[k] ? 1 : 0));
+  function settleAll() {
+    if (SCHED) { SCHED.forEach((e) => { if (!e.done) { e.done = true; setTog(e.k, true); } }); SCHED = null; }
+    Object.keys(G).forEach((k) => { G[k] = ON[k] ? 1 : 0; });
+    T = Infinity;
+  }
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    let busy = false, fired = false;
+    if (SCHED) {
+      SCHED.forEach((e) => { if (!e.done && T >= e.t) { e.done = true; setTog(e.k, true); fired = true; } });
+      if (SCHED.every((e) => e.done)) SCHED = null; else busy = true;
+    }
+    Object.keys(G).forEach((k) => {
+      const g = ON[k] ? 1 : 0;
+      if (G[k] === g) return;
+      G[k] = g > G[k] ? Math.min(g, G[k] + dt / GROW) : Math.max(g, G[k] - dt / GROW);
+      busy = true;
+    });
+    if (fired) K.refresh(); else paint();
+    return busy || T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && (T !== Infinity || SCHED || growing())) K.refresh(); });
+  function play(dur) {
+    if (calm()) { anim.pause(); settleAll(); return; }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.getBoundingClientRect();
+    box.classList.add('enter');
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    lastStep = i; enter('stepbox'); phase = 'open'; SCHED = null; anim.pause(); T = Infinity;
+    if (d.tog) d.tog.forEach((k) => { setTog(k, false); G[k] = 0; });
+    if (d.pic === 'beam') { SL.set(3, true); X3 = 3; }
+    if (d.show && d.dur) { if (d.sched) SCHED = d.sched.map((e) => ({ t: e[0], k: e[1], done: false })); play(d.dur); }
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, d) { d = d == null ? 0.5 : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  // Eased travel from a to b seconds.
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  function part(a, rise, draw) {
+    if (!(a > 0.001)) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  function tx(x, y, s, cls, anchor) { return add(K.svg('text', { class: cls || 't', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s))); }
+  // An arrow: a shaft and a filled head with its tip at (x2, y2); c names its colour role.
+  function arrow(x1, y1, x2, y2, c) {
+    const L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 2) return 0;
+    const ux = (x2 - x1) / L, uy = (y2 - y1) / L, hl = Math.min(c === 'sm' ? 6 : 10, L * 0.7), hw = hl * 0.5, bx = x2 - ux * hl, by = y2 - uy * hl;
+    ln(x1, y1, x2 - ux * hl * 0.6, y2 - uy * hl * 0.6, 'a-' + c);
+    pth('M' + r1(x2) + ' ' + r1(y2) + 'L' + r1(bx - uy * hw) + ' ' + r1(by + ux * hw) + 'L' + r1(bx + uy * hw) + ' ' + r1(by - ux * hw) + 'Z', 'h-' + c);
+    return L;
+  }
+  // An arc about c from screen angle a0 to a1 (degrees, y down).
+  function arcAt(c, a0, a1, r) {
+    const p = (a) => [c[0] + r * Math.cos(a * D2R), c[1] + r * Math.sin(a * D2R)], s = p(a0), e = p(a1);
+    pth('M' + r1(s[0]) + ' ' + r1(s[1]) + 'A' + r + ' ' + r + ' 0 ' + (Math.abs(a1 - a0) > 180 ? 1 : 0) + ' ' + (a1 > a0 ? 1 : 0) + ' ' + r1(e[0]) + ' ' + r1(e[1]), 'arc');
+  }
+  function dimV(x, y0, y1, s) { ln(x, y0, x, y1, 'dim'); ln(x - 5, y0, x + 5, y0, 'dim'); ln(x - 5, y1, x + 5, y1, 'dim'); tx(x + 7, (y0 + y1) / 2 + 4, s, 'tl', 'start'); }
+  // A formula triangle, as for V = IR: the top part over the two side by side. `cover` hides one part (-1 none);
+  // o.off sets how far the bottom parts sit from the middle, o.ty how far down the top part sits (word labels need room).
+  function tri3(cx, top, w, h, ks, cover, cls, o) {
+    o = o || {};
+    const mid = top + h * 0.5, bot = top + h, off = w * (o.off || 0.17), ty = top + h * (o.ty || 0.42);
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(cx + w / 2) + ' ' + r1(bot) + ' L' + r1(cx - w / 2) + ' ' + r1(bot) + ' Z', 'tri');
+    ln(cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    ln(cx, mid, cx, bot, 'tri');
+    const sz = cls === 'big' ? [9, 8, 28, 26, 20] : cls === 'ts' ? [5.4, 2, 18, 16, 12] : [7.5, 6, 22, 20, 15];
+    [[cx, ty], [cx - off, bot - h * 0.14], [cx + off, bot - h * 0.14]].forEach((p, j) => {
+      const k = ks[j], bw = Math.max(sz[2], k.length * sz[0] + sz[1]);
+      const fw = j === 0 && o.fit ? Math.min(bw, Math.max(sz[2], w * (p[1] - sz[4] - top) / h - 8)) : bw;
+      if (j === cover) box(p[0] - fw / 2, p[1] - sz[4], fw, sz[3], 'cover', 4);
+      else tx(p[0], p[1], k, cls);
+    });
+  }
+  function dimH(x0, x1, y, s) { ln(x0, y, x1, y, 'dim'); ln(x0, y - 5, x0, y + 5, 'dim'); ln(x1, y - 5, x1, y + 5, 'dim'); tx((x0 + x1) / 2, y + 17, s, 'tl'); }
+
+  // ---------- the bracket: 200 units a metre, 16 units a kN ----------
+  const PXM = 200, FS = 16, AX = 196, AY = 186;
+  const PT = (m) => [AX + PXM * m[0], AY - PXM * m[1]];
+  const tailOf = (f) => PT(f.at);
+  const tipOf = (f) => { const t = tailOf(f); return [t[0] + FS * f.v[0], t[1] - FS * f.v[1]]; };
+  const LABP = { f6: [170, 44, 'start'], f5: [94, 176, 'middle'], f1: [188, 207, 'end'], f2: [283, 162, 'start'] };
+  function bracket(o) {
+    o = o || {};
+    pth('M134 178H188V74H204V178H258V194H134Z', 'brk');
+    [[AX, AY], [AX, AY - 100], [AX + 50, AY]].forEach((h) => circ(h[0], h[1], 4, 'hole'));
+    const aL = o.aLab || [183, 173, 'end'];
+    tx(aL[0], aL[1], 'A', 'tb', aL[2]);
+    if (o.dims) { dimV(218, AY - 100, AY, o.dims === 'm' ? '0.5 m' : '500 mm'); dimH(AX, AX + 50, AY + 30, o.dims === 'm' ? '0.25 m' : '250 mm'); }
+    if (o.axes) { arrow(288, 50, 314, 50, 'sm'); arrow(288, 50, 288, 24, 'sm'); tx(318, 54, '+x', 'mu', 'start'); tx(294, 30, '+y', 'mu', 'start'); }
+  }
+  function forceLabel(f) { const q = LABP[f.k]; tx(q[0], q[1], f.name, 'tb', q[2]); }
+  function whole(f, c) { const t = tailOf(f), e = tipOf(f); arrow(t[0], t[1], e[0], e[1], c || 'ink'); }
+  // A force swapped for its parts (g of the way): the force fades to a dashed long side, and its x and
+  // y parts, tip to tail, take its place in its own colour.
+  function split(f, g) {
+    const t = tailOf(f), e = tipOf(f), cn = [e[0], t[1]], hx = Math.abs(f.v[0]) > 1e-9, hy = Math.abs(f.v[1]) > 1e-9;
+    part(1 - g, 0, () => arrow(t[0], t[1], e[0], e[1], 'ink'));
+    part(g, 0, () => {
+      if (hx && hy) ln(t[0], t[1], e[0], e[1], 'a-dsh');
+      if (hx) arrow(t[0], t[1], cn[0], cn[1], f.c);
+      if (hy) arrow(cn[0], cn[1], e[0], e[1], f.c);
+    });
+  }
+  // The resultant's line: its direction on the page, its length and the foot of A's perpendicular.
+  const RU = [SUM[0] / RES, -SUM[1] / RES], RL = RES * FS, RP = PT(FOOT);
+  const RTIP = [RP[0] + RU[0] * RL / 2, RP[1] + RU[1] * RL / 2], RTAIL = [RP[0] - RU[0] * RL / 2, RP[1] - RU[1] * RL / 2];
+  function perpendicular(lx, ly, anchor) {
+    const w0 = AX - RP[0], w1 = AY - RP[1], wl = Math.hypot(w0, w1), w = [w0 / wl, w1 / wl];
+    ln(AX, AY, RP[0], RP[1], 'dim');
+    pth('M' + r1(RP[0] + RU[0] * 7) + ' ' + r1(RP[1] + RU[1] * 7) + 'L' + r1(RP[0] + RU[0] * 7 + w[0] * 7) + ' ' + r1(RP[1] + RU[1] * 7 + w[1] * 7) + 'L' + r1(RP[0] + w[0] * 7) + ' ' + r1(RP[1] + w[1] * 7), 'dim');
+    tx(lx, ly, N.arm + ' m', 'tl', anchor);
+  }
+
+  // ---------- screen 1: the bracket, and the 6 kN split into its parts ----------
+  function drawSplit() {
+    bracket({ dims: 'mm', axes: true });
+    const f6 = BR[0], t = tailOf(f6), e = tipOf(f6), cn = [e[0], t[1]];
+    BR.forEach((f) => { if (f.k !== 'f6') whole(f); forceLabel(f); });
+    const aA = arr(0.5), gx = trav(0.9, 1.7), gy = trav(1.7, 2.5), sw = arr(2.5), aX = arr(1.7), aY = arr(2.5);
+    part(aA, 0, () => { ln(t[0] - 6, t[1], 118, t[1], 'ref'); arcAt(t, 180, 225, 30); tx(153.5, 73, '45°', 'tl'); });
+    part(1 - sw, 0, () => arrow(t[0], t[1], e[0], e[1], 'ink'));
+    part(sw, 0, () => ln(t[0], t[1], e[0], e[1], 'a-dsh'));
+    if (gx > 0.02) arrow(t[0], t[1], t[0] + (cn[0] - t[0]) * gx, t[1], 'nv');
+    if (gy > 0.02) arrow(cn[0], cn[1], cn[0], cn[1] + (e[1] - cn[1]) * gy, 'nv');
+    part(aX, 0, () => tx(160, 104, N.c45 + ' kN', 'nv'));
+    part(aY, 0, () => tx(122, 56, N.c45 + ' kN', 'nv', 'end'));
+    REC.rows = [{ s: '1. Cover A in CAH: x part = cos 45° × 6 = ' + N.c45 + ' kN', a: aX }, { s: '2. Cover O in SOH: y part = sin 45° × 6 = ' + N.c45 + ' kN', a: aY },
+      { s: '3. Give each a sign: x part −' + N.c45 + ' kN, to the left; y part +' + N.c45 + ' kN, up', a: arr(3.0) }];
+    REC.said = 'A T-shaped bracket. At A, 1 kN pulls straight down, and 5 kN pulls left along A\'s line. 6 kN pulls up and to the left at 45° from a hole 500 mm above A. 2 kN pulls up and to the right from a hole 250 mm right of A. The 6 kN is split into ' + N.c45 + ' kN to the left and ' + N.c45 + ' kN up, the short sides of a right-angled triangle.';
+  }
+
+  // ---------- screen 2: the 2 kN, drawn larger ----------
+  function drawX2(d, st, c) {
+    bracket({ dims: 'mm', axes: true });
+    BR.forEach((f) => { whole(f); forceLabel(f); });
+    tx(40, 270, 'the 2 kN, drawn larger', 'ttl', 'start');
+    const O = [60, 352], L = 130, e = [O[0] + L * Math.cos(30 * D2R), O[1] - L * Math.sin(30 * D2R)], cn = [e[0], O[1]];
+    arrow(O[0], O[1], e[0], e[1], 'ink');
+    tx(109, 307, '2 kN', 'tb', 'end');
+    arcAt(O, 0, -30, 34); tx(110, 342, '30°', 'tl');
+    arrow(O[0], O[1], cn[0], cn[1], 'nv');
+    ln(cn[0], cn[1], e[0], e[1] + 3, 'ref');
+    if (!c.sv) { tx(116, 372, 'x part ?', 'nv'); tx(180, 324, 'y part', 'nv', 'start'); }
+    else part(arr(0.2), 0, () => { tx(116, 372, 'x part ' + N.x2 + ' kN', 'nv'); tx(180, 324, 'y part ' + N.y2 + ' kN', 'nv', 'start'); });
+    REC.said = 'The bracket with its four forces. Below, the 2 kN drawn larger: it leans 30° up from the horizontal, with its x part along the bottom ' + (c.sv ? 'reading ' + N.x2 + ' kN' : 'as the question') + ' and its y part up the side.';
+  }
+
+  // ---------- screens 3 and 4: every force in parts, and the totals tip to tail ----------
+  const OX = 300, YB = 344, ROWY = { f6: 1, f5: 2, f2: 3 }, COLX = { f6: 1, f1: 2, f2: 3 };
+  function dirOf(s) {
+    const h = s[0] < -1e-9 ? 'to the left' : s[0] > 1e-9 ? 'to the right' : '', v = s[1] > 1e-9 ? 'up' : s[1] < -1e-9 ? 'down' : '';
+    return v && h ? v + ' and ' + h : v ? 'straight ' + v : h ? 'straight ' + h : 'nowhere';
+  }
+  function drawSums(d, st, c) {
+    bracket({ axes: true });
+    const live = !!d.show, gk = {};
+    BR.forEach((f) => { gk[f.k] = live ? K.ease(G[f.k]) : 1; split(f, gk[f.k]); forceLabel(f); });
+    if (live) d.sched.forEach((e) => reg(e[0], e[0] + GROW));
+    ln(12, 236, 32, 236, 'a-dsh'); tx(38, 240, 'dashed: a force swapped for its parts', 'mu', 'start');
+    tx(12, 266, 'the totals, tip to tail', 'ttl', 'start');
+    circ(OX, YB, 3, 'odot');
+    // the x parts in rows along the bottom, then the y parts in columns up the side
+    let x = OX;
+    BR.forEach((f) => { const g = gk[f.k]; if (!ROWY[f.k] || !(g > 0.001)) return; const x2 = x + FS * f.v[0] * g, y = YB + 13 * ROWY[f.k]; arrow(x, y, x2, y, f.c); x = x2; });
+    const xT = x;
+    let y = YB;
+    BR.forEach((f) => { const g = gk[f.k]; if (!COLX[f.k] || !(g > 0.001)) return; const y2 = y - FS * f.v[1] * g, xx = xT - 13 * COLX[f.k]; arrow(xx, y, xx, y2, f.c); y = y2; });
+    const yT = y;
+    REC.sumPx = [xT - OX, YB - yT];
+    if (Math.abs(xT - OX) > 2) { arrow(OX, YB, xT, YB, 'tot'); if (xT < OX) tx(OX + 7, YB + 4, 'ΣFx', 'tb', 'start'); else tx((OX + xT) / 2, YB + 17, 'ΣFx', 'tb'); }
+    if (Math.abs(yT - YB) > 2) { arrow(xT, YB, xT, yT, 'tot'); tx(xT + 7, (YB + yT) / 2 + 4, 'ΣFy', 'tb', 'start'); }
+    const L = Math.hypot(xT - OX, yT - YB);
+    REC.resPx = L > 3 ? [xT - OX, yT - YB] : null;
+    if (L > 3) {
+      arrow(OX, YB, xT, yT, 'nv');
+      const ux = (xT - OX) / L, uy = (yT - YB) / L, mx = (OX + xT) / 2, my = (YB + yT) / 2;
+      let nx = -uy, ny = ux;
+      if (nx * (xT - mx) + ny * (YB - my) > 0) { nx = -nx; ny = -ny; }
+      tx(mx + nx * 12, my + ny * 12 + 4, 'resultant', 'nv', nx > 0.3 ? 'start' : nx < -0.3 ? 'end' : 'middle');
+    } else tx(200, 318, 'no parts added yet', 'mu');
+    // once its size is checked, the resultant's angle above the leftward horizontal
+    if (!live && c.sv && d.id === 'ang') part(arr(0.2), 0, () => { arcAt([OX, YB], 180, 180 + ANG, 34); tx(227, 329, N.ang + '°', 'tl'); });
+    const on = live ? ON : ALL, s = sumOf(on), n = FK.filter((k) => on[k]).length;
+    REC.rows = BR.filter((f) => gk[f.k] > 0.001).map((f) => ({ s: f.name + ': x part ' + pv(f, 0) + ', y part ' + pv(f, 1), a: gk[f.k], sw: f.c }));
+    REC.outs = { rSx: s[0], rSy: s[1], rR: (live ? solved(S[IX('res')]) : d.id === 'res' ? c.sv : true) ? Math.hypot(s[0], s[1]) : '?' };
+    const word = ['No force is', 'One of the four forces is', 'Two of the four forces are', 'Three of the four forces are', 'All four forces are'][n];
+    REC.say = n === 0 ? 'No force is in parts yet, so both totals are zero and there is no resultant.'
+      : n === 4 ? 'All four forces are in parts. ΣFx is negative and ΣFy is positive, so the resultant points up and to the left.'
+      : word + ' in parts. So far the resultant points ' + dirOf(s) + '.';
+    REC.said = 'The bracket with its four forces. ' + word + ' swapped for x and y parts. Below, the x parts add along the bottom to ΣFx and the y parts add up the side to ΣFy. ' +
+      (L > 3 ? 'The resultant runs from the start to the end, pointing ' + dirOf(s) + '.' : 'Nothing is added yet.');
+  }
+
+  // ---------- screen 5: moments about A ----------
+  function drawMom() {
+    bracket({ dims: 'm' });
+    circ(AX, AY, 8, 'pv');
+    pth('M304 40A14 14 0 1 0 290 54', 'arc'); pth('M298 54L290 50L290 58Z', 'h-tl');
+    tx(290, 45, '+', 'tl'); tx(290, 78, 'anticlockwise', 'tl');
+    const a1 = arr(0.5), a2 = arr(1.3), a3 = arr(2.0);
+    const H6 = PT([0, 0.5]), H2 = PT([0.25, 0]), f6 = BR[0], f2 = BR[3];
+    const segs = [
+      { p: H6, q: [H6[0] + FS * f6.v[0], H6[1]], turn: true, lab: [160, 78, N.c45 + ' kN', 'middle'] },
+      { p: H6, q: [H6[0], H6[1] - FS * f6.v[1]], turn: false, thru: [AX, H6[1] + 6, AX, AY - 10] },
+      { p: tailOf(BR[1]), q: tipOf(BR[1]), turn: false, thru: [138, AY, AX - 10, AY] },
+      { p: [AX, AY], q: tipOf(BR[2]), turn: false },
+      { p: H2, q: [H2[0] + FS * f2.v[0], H2[1]], turn: false, thru: [H2[0] - 6, AY, AX + 10, AY] },
+      { p: H2, q: [H2[0], H2[1] - FS * f2.v[1]], turn: true, lab: [252, 166, N.y2 + ' kN', 'start'] },
+    ];
+    REC.turners = segs.map((s) => {
+      const r = [(s.p[0] - AX) / PXM, (AY - s.p[1]) / PXM], F = [(s.q[0] - s.p[0]) / FS, (s.p[1] - s.q[1]) / FS];
+      part(a1 * (1 - a2), 0, () => arrow(s.p[0], s.p[1], s.q[0], s.q[1], 'ink'));
+      part(a2, 0, () => { if (s.thru) ln(s.thru[0], s.thru[1], s.thru[2], s.thru[3], 'ref'); arrow(s.p[0], s.p[1], s.q[0], s.q[1], s.turn ? 'nv' : 'mut'); });
+      if (s.lab) part(a3, 0, () => tx(s.lab[0], s.lab[1], s.lab[2], 'nv', s.lab[3]));
+      return { M: r[0] * F[1] - r[1] * F[0], turn: s.turn };
+    });
+    part(a2, 0, () => {
+      arrow(12, 250, 30, 250, 'mut'); ln(30, 250, 44, 250, 'ref'); tx(50, 254, 'runs through A, so it turns nothing', 'mu', 'start');
+      arrow(12, 272, 44, 272, 'nv'); tx(50, 276, 'turns the bracket about A', 'mu', 'start');
+    });
+    REC.rows = [
+      { s: '1. Drop the parts through A: they turn nothing', a: arr(2.6) },
+      { s: `2. Take the 6 kN's x part: ${N.c45} × 0.5 = ${N.m6} kN m, anticlockwise`, a: arr(3.2) },
+      { s: `3. Take the 2 kN's y part: ${N.y2} × 0.25 = ${N.m2} kN m, anticlockwise`, a: arr(3.8) },
+    ];
+    REC.said = 'The bracket with every force drawn as parts at its own hole, and A ringed. The 6 kN\'s x part, ' + N.c45 + ' kN, acts 0.5 m above A, and the 2 kN\'s y part, ' + N.y2 + ' kN, acts 0.25 m right of A: both turn the bracket anticlockwise. The other parts run through A and turn nothing.';
+  }
+
+  // ---------- screen 6: the resultant slides onto its line ----------
+  function drawLine(d, st, c) {
+    bracket({ aLab: [186, 210, 'end'] });
+    circ(AX, AY, 8, 'pv');
+    // the two parts that turn the bracket, at their own holes
+    const H6 = PT(BR[0].at), H2 = PT(BR[3].at);
+    arrow(H6[0], H6[1], H6[0] + FS * BR[0].v[0], H6[1], BR[0].c); tx(160, 78, N.c45 + ' kN', 'tb');
+    arrow(H2[0], H2[1], H2[0], H2[1] - FS * BR[3].v[1], BR[3].c); tx(H2[0], 210, N.y2 + ' kN', 'tb');
+    REC.rows = [{ s: `6 kN's x part: ${N.c45} kN, 0.5 m above A`, a: 1, sw: BR[0].c }, { s: `2 kN's y part: ${N.y2} kN, 0.25 m right of A`, a: 1, sw: BR[3].c }];
+    const s = c.sv ? (c.run ? trav(0.2, 1.4) : 1) : 0;
+    const t0 = [K.lerp(AX, RTAIL[0], s), K.lerp(AY, RTAIL[1], s)], t1 = [t0[0] + RU[0] * RL, t0[1] + RU[1] * RL];
+    REC.resTail = t0;
+    if (c.sv) part(c.run ? arr(1.4) : 1, 0, () => ln(RTAIL[0] - RU[0] * 46, RTAIL[1] - RU[1] * 46, RTAIL[0] + RU[0] * (RL + 20), RTAIL[1] + RU[1] * (RL + 20), 'ref'));
+    arrow(t0[0], t0[1], t1[0], t1[1], 'nv');
+    const mx = (t0[0] + t1[0]) / 2, my = (t0[1] + t1[1]) / 2;
+    if (s < 0.5) tx(mx + RU[1] * 14, my - RU[0] * 14 + 4, 'resultant', 'nv', 'end');
+    else tx(mx - RU[1] * 12, my + RU[0] * 12 + 4, 'resultant', 'nv', 'start');
+    if (c.sv) part(c.run ? arr(1.6) : 1, 0, () => perpendicular(180, 152, 'end'));
+    REC.outs = { rR: RES, rM: c.sv ? MOM : '?' };
+    REC.said = 'The bracket with A ringed. The 6 kN\'s x part, ' + N.c45 + ' kN, pulls left 0.5 m above A. The 2 kN\'s y part, ' + N.y2 + ' kN, pulls up 0.25 m right of A. ' +
+      (c.sv ? 'The resultant has slid onto its own line, up and to the left, ' + N.arm + ' m from A, measured square to the line.'
+        : 'The resultant drawn from A, pointing up and to the left. Drawn there, it would turn nothing about A. How far its line sits from A is the question.');
+  }
+
+  // ---------- screens 7 and 8: the beam ----------
+  const XL = 34, PPM = 56, BY = 112, LS = 6;
+  const XB = (m) => XL + PPM * m;
+  function drawBeam(d, st, c) {
+    const live = !!d.show;
+    const w = live ? { udl: K.ease(G.udl), p3: K.ease(G.p3), p6: 0 } : { udl: 1, p3: 1, p6: 1 };
+    if (live) d.sched.forEach((e) => reg(e[0], e[0] + GROW));
+    box(XB(0) - 6, BY - 6, PPM * 5 + 12, 12, 'beam', 2);
+    [[0, 'A', -14, 'end'], [4, 'B', 14, 'start']].forEach((s) => {
+      const x = XB(s[0]);
+      pth('M' + x + ' ' + (BY + 6) + 'L' + (x - 12) + ' ' + (BY + 24) + 'H' + (x + 12) + 'Z', 'sup');
+      tx(x + s[2], BY + 22, s[1], 'tb', s[3]);
+    });
+    ln(XB(0), 226, XB(5), 226, 'tick');
+    for (let m = 0; m <= 5; m++) { ln(XB(m), 222, XB(m), 230, 'tick'); tx(XB(m), 244, m === 5 ? '5 m' : String(m), 'mu'); }
+    part(w.udl, 0, () => {
+      box(XB(0), 80, PPM * 2, 6, 'band');
+      for (let j = 0; j < 8; j++) { const x = XB(0.125 + 0.25 * j); arrow(x, 86, x, BY - 7, 'sm'); }
+      arrow(XB(1), 50, XB(1), 50 + 4 * LS, 'dsh');
+      tx(XB(0), 74, '2 kN/m', 'tb', 'start'); tx(XB(1) + 6, 62, '4 kN', 'tb', 'start');
+    });
+    const x3 = live ? X3 : 3;
+    part(w.p3, 0, () => { arrow(XB(x3), BY - 6 - 3 * LS, XB(x3), BY - 7, 'ink'); tx(XB(x3) + (x3 > 4.5 ? -7 : 7), BY - 12, '3 kN', 'tb', x3 > 4.5 ? 'end' : 'start'); });
+    if (w.p6) { arrow(XB(5), BY - 6 - 6 * LS, XB(5), BY - 7, 'ink'); tx(XB(5) - 7, BY - 24, '6 kN', 'tb', 'end'); }
+    const R = live ? reac(w, x3) : BEAM, sR = live ? 1 : c.sv ? (c.run ? trav(0.2, 1.2) : 1) : 0;
+    REC.rPx = { ra: null, rb: null };
+    [['ra', 0, 'RA'], ['rb', 4, 'RB']].forEach((q) => {
+      const x = XB(q[1]), len = R[q[0]] * LS * sR, y0 = BY + 28;
+      if (!live && !c.sv) { tx(x + 10, y0 + 16, '?', 'tb', 'start'); return; }
+      if (len > 2) { arrow(x, y0 + len, x, y0, 'nv'); REC.rPx[q[0]] = len; }
+      const aL = live ? (len > 2 ? 1 : 0) : c.run ? arr(1.2) : 1;
+      part(aL, 0, () => tx(x + 8, y0 + Math.max(len, 12) / 2 + 8, q[2], 'nv', 'start'));
+    });
+    const on = { udl: ON.udl ? 1 : 0, p3: ON.p3 ? 1 : 0 }, Ron = reac(on, x3);
+    REC.outs = live ? { rRA: Ron.ra, rRB: Ron.rb } : c.sv ? { rRA: BEAM.ra, rRB: BEAM.rb } : { rRA: '?', rRB: '?' };
+    if (live) {
+      const terms = [], loads = [];
+      if (ON.udl) { terms.push('4 × 1'); loads.push(4); }
+      if (ON.p3) { terms.push('3 × ' + num(x3)); loads.push(3); }
+      REC.rows = terms.length ? [{ s: 'About A: RB × 4 = ' + terms.join(' + ') + ' = ' + num(Ron.M), a: 1 }, { s: 'So RB = ' + num(Ron.M) + ' ÷ ' + SPAN + ' = ' + num(Ron.rb, 2) + ' kN', a: 1 },
+        { s: 'RA + RB = ' + loads.join(' + ') + ' = ' + num(Ron.W), a: 1 }, { s: 'So RA = ' + num(Ron.W) + ' − ' + num(Ron.rb, 2) + ' = ' + num(Ron.ra, 2) + ' kN', a: 1 }] : [];
+      REC.say = !ON.udl && !ON.p3 ? 'With no load on the beam, neither support needs to push up.'
+        : ON.udl && !ON.p3 ? 'The spread load sits nearer A, so A carries more of it than B.'
+        : !ON.udl ? (x3 > 4 ? 'Past B, the 3 kN tips the beam about B, so A has to hold its end down.' : x3 === 4 ? 'Right over B, the 3 kN rests on B alone.' : 'The 3 kN sits nearer B, so B carries more of it than A.')
+        : x3 > 4 ? 'Past B, the 3 kN puts more than itself on B and lifts some load off A.'
+        : 'The 3 kN sits nearer B, so adding it raises RB more than RA.';
+    }
+    REC.said = 'A beam on supports A and B, 4 m apart, running on to 5 m. ' + (w.udl > 0.5 ? 'A spread load of 2 kN/m covers the first 2 m, drawn as 4 kN at 1 m. ' : '') +
+      (w.p3 > 0.5 ? '3 kN acts at ' + num(x3) + ' m. ' : '') + (w.p6 ? '6 kN hangs on the end at 5 m. ' : '') + (!live && !c.sv ? 'The two reactions are the question.' : 'Arrows show each support pushing up.');
+  }
+
+  // ---------- screens 9, 10 and 13: the aluminium bar ----------
+  function drawBar(d, st, c) {
+    const show = !!d.show, q = d.id, B = d.bar || BAR0, strain = q === 'sstr', r = B.dia / 2, sv = !!c.sv;
+    const pull = show ? trav(0.5, 1.3) : 1, dl = 14 * (show ? trav(0.8, 1.8) : 1);
+    const a2 = show ? arr(1.8) : 1, aF = show ? arr(1.2) : 1, aS = show ? arr(1.8) : 1;
+    box(10, 30, 12, 60, 'wall');
+    box(22, 48, 200 + dl, 24, 'barf', 3);
+    ln(222, 42, 222, 78, 'ref');
+    if (pull > 0.02) arrow(222 + dl, 60, 222 + dl + 44 * pull, 60, 'ink');
+    part(show ? arr(1.3) : 1, 0, () => tx(262, 50, num(B.kN) + ' kN', 'tb'));
+    tx(30, 40, num(B.dia) + ' mm across', 't', 'start');
+    part(a2, 0, () => {
+      dimH(22, 222, 86, num(B.len / 1000) + ' m');
+      ln(222, 38, 236, 38, 'dim'); ln(222, 33, 222, 43, 'dim'); ln(236, 33, 236, 43, 'dim');
+      tx(12, 122, 'the stretch is drawn far bigger than real', 'mu', 'start');
+    });
+    if (q === 'dl') { if (!c.sv) tx(229, 26, 'stretch ?', 'nv'); else part(arr(0.2), 0, () => tx(229, 26, N.dl + ' mm', 'nv')); }
+    else if (q === 'sstr') { const aV = arr(3.8); part(a2 * (1 - aV), 0, () => tx(229, 26, 'stretch', 'tl')); part(aV, 0, () => tx(229, 26, num(B.dl, 3) + ' mm', 'nv')); }
+    else part(a2, 0, () => tx(229, 26, 'stretch', 'tl'));
+    // the end face; on the question its radius and area wait until it is answered
+    const aA = q === 'st' ? (sv ? (c.run ? arr(0.2) : 1) : 0) : aF;
+    if (q !== 'dl') part(aF, 0, () => { tx(12, 150, 'end face, drawn larger', 'ttl', 'start'); circ(70, 196, 34, 'face'); });
+    part(q === 'dl' ? 0 : aA, 0, () => {
+      ln(70, 196, 104, 196, 'dim'); tx(110, 200, num(r) + ' mm', 'tl', 'start');
+      tx(70, 250, 'π × ' + num(r) + '² = ' + num(B.area, 0) + ' mm²', 't');
+    });
+    const dots = () => { for (let gx = -24; gx <= 24; gx += 12) for (let gy = -24; gy <= 24; gy += 12) if (Math.hypot(gx, gy) <= 28 && !(gy === 0 && gx > 0)) circ(70 + gx, 196 + gy, 2, 'dot'); };
+    if (q === 'st') {
+      if (!c.sv) tx(110, 224, 'stress ?', 'nv', 'start');
+      else part(arr(0.2), 0, () => { dots(); tx(110, 224, N.st + ' MPa', 'nv', 'start'); });
+    }
+    if (q === 'dl') {
+      tx(12, 146, 'the bar carries ' + N.st + ' MPa', 'nv', 'start');
+      const o = { off: 0.2, ty: 0.47 };
+      tri3(85, 160, 150, 96, ['stretch', 'strain', 'length'], -1, 'tb', o); tri3(255, 160, 150, 96, ['stress', 'E', 'strain'], -1, 'tb', o);
+      tx(85, 278, 'the strain triangle', 'mu'); tx(255, 278, 'the E triangle', 'mu');
+    }
+    if (q === 'sst') part(arr(3.6), 0, () => { dots(); tx(110, 224, num(B.st, 1) + ' MPa', 'nv', 'start'); });
+    if (strain) part(aF, 0, () => { dots(); tx(110, 224, num(B.st, 1) + ' MPa', 'nv', 'start'); });
+    if (strain) part(aS, 0, () => { tx(231, 186, 'E taken as', 'mu'); tx(231, 208, num(B.E / 1e9) + ' GPa', 'big'); tx(231, 228, '= ' + grp(B.E / 1e6) + ' MPa', 't'); });
+    else if (q !== 'dl') part(aS, 0, () => {
+      box(186, 160, 90, 90, 'sqm');
+      tx(231, 152, '1000 mm', 'tl'); tx(282, 209, '1000 mm', 'tl', 'start');
+      tx(231, 200, '1 m²', 'big'); tx(231, 220, '= 10⁶ mm²', 't');
+      tx(231, 272, 'N ÷ mm² = MPa', 'nv'); tx(231, 290, 'not to scale', 'mu');
+    });
+    if (q === 'sst') REC.rows = [{ s: 'Cover stress in the triangle: stress = F ÷ A', a: arr(1.9) }, { s: `1. Find the face: the radius is half of ${num(B.dia)} mm, so ${num(r)} mm, and π × ${num(r)}² = ${num(B.area, 0)} mm²`, a: arr(2.5) },
+      { s: `2. Divide, as N ÷ mm² gives MPa: ${grp(B.kN * 1000)} N ÷ ${num(B.area, 0)} mm² = ${num(B.st, 1)} MPa`, a: arr(3.4) }];
+    if (q === 'sstr') REC.rows = [{ s: 'Cover strain in the E triangle: strain = stress ÷ E', a: arr(1.4) },
+      { s: `1. Put E in MPa, one rung down: ${num(B.E / 1e9)} × 1000 = \`${grp(B.E / 1e6)} MPa\``, a: arr(2.0) },
+      { s: `2. Find the strain: ${num(B.st, 1)} ÷ \`${grp(B.E / 1e6)}\` = ${sci(B.strain, 2)}`, a: arr(2.6) },
+      { s: `3. Cover stretch: strain × length = ${sci(B.strain, 2)} × ${num(B.len)} mm = ${num(B.dl, 3)} mm`, a: arr(3.2) }];
+    REC.said = 'A round ' + B.mat + ' bar, ' + num(B.dia) + ' mm across and ' + num(B.len / 1000) + ' m long, fixed to a wall and pulled by ' + num(B.kN) + ' kN. Its stretch is drawn far bigger than real. ' +
+      (q === 'dl' ? 'It carries ' + N.st + ' MPa. Below, the strain triangle, stretch over strain and length, and the E triangle, stress over E and strain.'
+        : q === 'st' && !sv ? 'Its end face sits beside a square metre drawn as 1000 mm by 1000 mm. A square metre holds a million mm², so N ÷ mm² gives MPa.'
+        : 'Its end face, π × ' + num(r) + '² = ' + num(B.area, 0) + ' mm², ' +
+      (strain ? 'carries ' + num(B.st, 1) + ' MPa, with E taken as ' + num(B.E / 1e9) + ' GPa. It stretches ' + num(B.dl, 3) + ' mm.' : 'sits beside a square metre drawn as 1000 mm by 1000 mm. A square metre holds a million mm², so N ÷ mm² gives MPa.')) +
+      (q === 'sst' ? ' Its stress is ' + num(B.st, 1) + ' MPa.' : '') +
+      (q === 'st' ? (c.sv ? ' The stress, ' + N.st + ' MPa, is spread evenly over the face.' : ' The stress is the question.') : '') +
+      (q === 'dl' ? (c.sv ? ' The bar stretches ' + N.dl + ' mm.' : ' The stretch is the question.') : '');
+  }
+
+  // ---------- screens 11 and 12: the riveted lap joint ----------
+  function drawJoint(d, st, c) {
+    const J = d.joint || JNT0, sfos = !!J.bars, show = !!d.show && !sfos, cols = J.n / 2, rr = r1(5 * J.dia / 9);
+    const aP = show ? arr(0.5) : 1, aV = show ? arr(1.0) : 1, sh = 3 * (show ? trav(1.4, 2.4) : 1), aC = show ? arr(1.4) : 1, aF = show ? arr(2.6) : 1;
+    box(130, 40, 170, 56, 'pl2', 2); box(44, 40, 170, 56, 'pl1', 2);
+    for (let k = 0; k < cols; k++) [56, 80].forEach((y) => circ(172 + 16 * (k - (cols - 1) / 2), y, rr, 'rv'));
+    part(aP, 0, () => { arrow(44, 68, 8, 68, 'ink'); arrow(300, 68, 334, 68, 'ink'); tx(10, 32, num(J.kN) + ' kN', 'tb', 'start'); tx(334, 32, num(J.kN) + ' kN', 'tb', 'end'); });
+    tx(172, 116, WORD[J.n] + ' ' + num(J.dia) + ' mm rivets, seen from above', 'mu');
+    part(aV, 0, () => {
+      tx(12, 140, 'one rivet, cut open', 'ttl', 'start');
+      box(44, 150, 170, 12, 'pl1'); box(130, 162, 170, 12, 'pl2');
+      box(167 - sh, 146, 10, 16, 'rv'); box(167, 162, 10, 16, 'rv');
+      add(K.svg('ellipse', { class: 'rv', cx: r1(172 - sh), cy: 146, rx: 8, ry: 3.5 }));
+      add(K.svg('ellipse', { class: 'rv', cx: 172, cy: 178, rx: 8, ry: 3.5 }));
+      arrow(44, 156, 20, 156, 'sm'); arrow(300, 168, 324, 168, 'sm');
+    });
+    part(aC, 0, () => { ln(156, 162, 188, 162, 'shear'); tx(172, 202, 'it shears where the plates meet', 'tl'); });
+    part(aF, 0, () => {
+      tx(12, 230, 'the cut face', 'ttl', 'start');
+      circ(172, 246, 22, 'face2'); ln(150, 246, 194, 246, 'dim'); ln(150, 241, 150, 251, 'dim'); ln(194, 241, 194, 251, 'dim'); tx(172, 218, num(J.dia) + ' mm', 't');
+    });
+    const aAr = d.show ? aF : c.sv ? (c.run ? arr(0.2) : 1) : 0;
+    part(aAr, 0, () => tx(172, 288, 'π × ' + num(J.dia / 2) + '² = ' + num(J.a1, 1) + ' mm²', 't'));
+    const bars = (g, a0, a1) => {
+      part(a0, 0, () => {
+        tx(12, 326, 'fails at ' + num(J.ult) + ' MPa', 't', 'start'); box(150, 315, 180, 14, 'track', 2); box(150, 315, 180 * g, 14, 'bar0', 2);
+        tx(12, 352, 'carries ' + num(J.tau, 1) + ' MPa', 't', 'start'); box(150, 341, 180, 14, 'track', 2); box(150, 341, 180 * J.tau / J.ult * g, 14, 'bar1', 2);
+      });
+      part(a1, 0, () => tx(172, 380, 'factor of safety ' + (sfos ? num(J.fos, 1) : N.fos), 'nv'));
+    };
+    if (show) REC.rows = [{ s: 'Cover stress in the triangle: shear stress = load ÷ total face area', a: arr(3.0) },
+      { s: `1. Find one face: half of ${num(J.dia)} mm is ${num(J.dia / 2)} mm, so π × ${num(J.dia / 2)}² = ${num(J.a1, 1)} mm²`, a: arr(3.3) },
+      { s: `2. Add every face: ${J.n} × ${num(J.a1, 1)} = ${num(J.aN, 1)} mm²`, a: arr(3.6) },
+      { s: `3. Divide, as N ÷ mm² gives MPa: ${grp(J.kN * 1000)} N ÷ ${num(J.aN, 1)} mm² = ${num(J.tau, 1)} MPa`, a: arr(3.9) }];
+    else if (sfos) {
+      bars(trav(0.4, 1.4), arr(0.4), arr(1.4));
+      REC.rows = [{ s: 'Factor of safety = failing stress ÷ working stress', a: arr(1.5) },
+        { s: `1. Take the working stress: ${num(J.tau, 1)} MPa`, a: arr(1.9) },
+        { s: `2. Take the failing stress: ${num(J.ult)} MPa`, a: arr(2.3) },
+        { s: `3. Divide: ${num(J.ult)} ÷ ${num(J.tau, 1)} = ${num(J.fos, 1)}, with no unit`, a: arr(2.7) }];
+    }
+    else if (!c.sv) tx(172, 330, 'factor of safety ?', 'nv');
+    else bars(c.run ? trav(0.2, 1.2) : 1, c.run ? arr(0.2) : 1, c.run ? arr(1.2) : 1);
+    REC.said = 'Two steel plates overlap, held by ' + WORD[J.n] + ' ' + num(J.dia) + ' mm rivets and pulled apart by ' + num(J.kN) + ' kN. Below, one rivet cut open: the plates try to slide across its face where they meet. ' +
+      (d.show || c.sv ? 'That face, end on, is π × ' + num(J.dia / 2) + '² = ' + num(J.a1, 1) + ' mm².' : 'That face, end on, is ' + num(J.dia) + ' mm across.') +
+      (sfos ? ' Bars compare the ' + num(J.ult) + ' MPa it fails at with the ' + num(J.tau, 1) + ' MPa it carries: a factor of safety of ' + num(J.fos, 1) + '.' : '') +
+      (!d.show ? (c.sv ? ' Bars compare the 300 MPa it fails at with the ' + N.tau + ' MPa it carries: a factor of safety of ' + N.fos + '.' : ' The factor of safety is the question.') : '');
+  }
+
+  // ---------- worked example: two totals, the resultant's size and its angle ----------
+  function drawTri(d) {
+    const ang = d.id === 'tang', SC = 30, O = [300, 150], P = [O[0] + SC * XT[0], O[1]], Q = [P[0], O[1] - SC * XT[1]];
+    const gx = trav(0.4, 1.0), gy = trav(1.0, 1.5), aR = arr(1.5), aW = arr(3.4);
+    tx(12, 24, 'the totals, tip to tail', 'ttl', 'start');
+    circ(O[0], O[1], 3, 'odot');
+    if (gx > 0.02) arrow(O[0], O[1], O[0] + (P[0] - O[0]) * gx, O[1], 'tot');
+    part(arr(1.0), 0, () => tx((O[0] + P[0]) / 2, O[1] + 22, 'ΣFx = ' + X.t0 + ' kN', 'tb'));
+    if (gy > 0.02) arrow(P[0], P[1], P[0], P[1] + (Q[1] - P[1]) * gy, 'tot');
+    part(arr(1.5), 0, () => { tx(P[0] - 8, (P[1] + Q[1]) / 2 + 4, 'ΣFy = +' + X.t1 + ' kN', 'tb', 'end'); pth('M' + (P[0] + 9) + ' ' + P[1] + 'V' + (P[1] - 9) + 'H' + P[0], 'dim'); });
+    part(aR, 0, () => arrow(O[0], O[1], Q[0], Q[1], 'nv'));
+    const L = Math.hypot(Q[0] - O[0], Q[1] - O[1]), nx = (O[1] - Q[1]) / L, ny = (Q[0] - O[0]) / L, M = [(O[0] + Q[0]) / 2, (O[1] + Q[1]) / 2];
+    const lab = [M[0] + Math.abs(nx) * 14, M[1] - Math.abs(ny) * 14];
+    if (ang) part(aR, 0, () => tx(lab[0], lab[1], 'R = ' + X.tR + ' kN', 'nv', 'start'));
+    else { part(aR * (1 - aW), 0, () => tx(lab[0], lab[1], 'R = ?', 'nv', 'start')); part(aW, 0, () => tx(lab[0], lab[1], 'R = ' + X.tR + ' kN', 'nv', 'start')); }
+    if (ang) part(arr(2.5), 0, () => { arcAt(O, 180, 180 + XANG, 46); tx(O[0] - 50, O[1] - 7, X.tAng + '°', 'tl', 'end'); });
+    if (ang) part(arr(1.6), 0, () => { tri3(288, 18, 88, 62, ['O', 'T', 'A'], 1, 'tb'); tx(236, 40, 'cover T in TOA', 'mu', 'end'); tx(236, 60, 'tan θ = O ÷ A', 'tb', 'end'); });
+    const r3 = num(XT[1] / -XT[0], 3), q0 = num(XT[0] * XT[0], 2), q1 = num(XT[1] * XT[1], 2), qs = num(XR * XR, 2);
+    REC.rows = ang ? [{ s: 'Cover T in TOA: tan θ = ΣFy ÷ ΣFx, from their sizes', a: arr(1.6) },
+      { s: `1. Divide the sizes: ${X.t1} ÷ ${X.t0s} = ${r3}`, a: arr(2.0) },
+      { s: `2. Take tan⁻¹: tan⁻¹(${r3}) = ${X.tAng}°`, a: arr(2.6) },
+      { s: `3. Read the signs: left and up, so ${X.tAng}° above the horizontal, to the left`, a: arr(3.2) }]
+      : [{ s: 'R = √(ΣFx² + ΣFy²)', a: arr(1.6) },
+        { s: `1. Square each: ${X.t0s}² = ${q0} and ${X.t1}² = ${q1}`, a: arr(2.2) },
+        { s: `2. Add them: R = √(${q0} + ${q1}) = √${qs}`, a: arr(2.8) },
+        { s: `3. Take the root: R = ${X.tR} kN`, a: arr(3.4) }];
+    REC.said = 'Two totals drawn tip to tail: ΣFx = ' + X.t0 + ' kN to the left, then ΣFy = +' + X.t1 + ' kN up, at a right angle. The resultant runs from the start to the end, up and to the left. ' +
+      (ang ? 'Beside it the TOA triangle with T covered: tan θ = O ÷ A. It makes ' + X.tAng + '° with the horizontal.' : 'Its size is ' + X.tR + ' kN.');
+  }
+
+  // ---------- worked example: a plate's resultant line, and the force that holds it still ----------
+  const PA = [110, 150], PPX = 200, PFS = 14;
+  const PP = (m) => [PA[0] + PPX * m[0], PA[1] - PPX * m[1]];
+  function drawPlate(d) {
+    const eq = d.id === 'equil';
+    box(PA[0], PA[1] - 90, 120, 90, 'brk');
+    circ(PA[0], PA[1], 4, 'hole'); circ(PA[0], PA[1], 8, 'pv'); tx(PA[0] - 12, PA[1] + 4, 'A', 'tb', 'end');
+    pth('M304 40A14 14 0 1 0 290 54', 'arc'); pth('M298 54L290 50L290 58Z', 'h-tl');
+    tx(290, 45, '+', 'tl'); tx(290, 78, 'anticlockwise', 'tl');
+    const F4 = PP(PLF[0].at), F3 = PP(PLF[1].at);
+    arrow(F4[0], F4[1], F4[0], F4[1] - PFS * PLF[0].v[1], 'ink'); tx(F4[0] + 7, F4[1] - 34, num(PLF[0].v[1]) + ' kN', 'tb', 'start');
+    arrow(F3[0] - PFS * PLF[1].v[0], F3[1], F3[0], F3[1], 'ink'); tx(F3[0] - PFS * PLF[1].v[0] / 2, F3[1] - 8, num(PLF[1].v[0]) + ' kN', 'tb');
+    dimH(PA[0], F4[0], 236, num(PLF[0].at[0]) + ' m'); dimV(40, F3[1], PA[1], num(PLF[1].at[1]) + ' m');
+    // the resultant on its own line: the foot of A's perpendicular sits PLARM from A
+    const u = [PLS[0] / PLR, -PLS[1] / PLR], ft = PP([PLARM * PLS[1] / PLR, -PLARM * PLS[0] / PLR]), L = PLR * PFS;
+    const t0 = [ft[0] - u[0] * L / 2, ft[1] - u[1] * L / 2], t1 = [ft[0] + u[0] * L / 2, ft[1] + u[1] * L / 2];
+    const aL = eq ? arr(0.6) : arr(3.4), aE = eq ? arr(1.6) : 0;
+    part(aL, 0, () => {
+      ln(ft[0] - u[0] * 64, ft[1] - u[1] * 64, ft[0] + u[0] * 96, ft[1] + u[1] * 96, 'ref');
+      ln(PA[0], PA[1], ft[0], ft[1], 'dim');
+      const w = [(PA[0] - ft[0]) / Math.hypot(PA[0] - ft[0], PA[1] - ft[1]), (PA[1] - ft[1]) / Math.hypot(PA[0] - ft[0], PA[1] - ft[1])];
+      pth('M' + r1(ft[0] + u[0] * 7) + ' ' + r1(ft[1] + u[1] * 7) + 'L' + r1(ft[0] + u[0] * 7 + w[0] * 7) + ' ' + r1(ft[1] + u[1] * 7 + w[1] * 7) + 'L' + r1(ft[0] + w[0] * 7) + ' ' + r1(ft[1] + w[1] * 7), 'dim');
+      tx(ft[0] + 8, ft[1] + 14, X.pArm + ' m', 'tl', 'start');
+    });
+    part(aL * (1 - aE), 0, () => { arrow(t0[0], t0[1], t1[0], t1[1], 'nv'); tx(t0[0] - 6, t0[1] - 4, 'resultant', 'nv', 'end'); });
+    if (eq) part(aE, 0, () => { arrow(t1[0], t1[1], t0[0], t0[1], 'nv'); tx(t0[0] - 6, t0[1] - 4, 'equilibrant', 'nv', 'end'); });
+    REC.rows = eq ? [{ s: `1. Find the resultant: ${X.pR} kN, tan⁻¹(${num(PLS[1])} ÷ ${num(PLS[0])}) = ${X.pAng}° above the horizontal, to the right`, a: arr(0.6) },
+      { s: `2. Keep its size and its line, ${X.pArm} m from A`, a: arr(1.6) },
+      { s: `3. Reverse it: ${X.pR} kN, ${X.pAng}° below the horizontal, to the left`, a: arr(2.4) }]
+      : [{ s: `1. Add the turns: ${num(PLF[0].v[1])} × ${num(PLF[0].at[0])} − ${num(PLF[1].v[0])} × ${num(PLF[1].at[1])} = ${num(momOf(PLF[0]), 2)} − ${num(-momOf(PLF[1]), 2)} = +${X.pM} kN m`, a: arr(1.2) },
+        { s: `2. Find the resultant: √(${num(PLS[0])}² + ${num(PLS[1])}²) = ${X.pR} kN`, a: arr(2.0) },
+        { s: `3. Cover d: d = M ÷ F = ${X.pM} ÷ ${X.pR} = ${X.pArm} m from A`, a: arr(2.8) }];
+    REC.said = 'A plate with A at its lower left corner. 4 kN pushes up, 0.5 m right of A. 3 kN pushes right, 0.3 m above A. ' +
+      (eq ? 'The resultant\'s line runs up and to the right, ' + X.pArm + ' m from A. The equilibrant, ' + X.pR + ' kN, lies on that line, pointing down and to the left.'
+        : 'The resultant, ' + X.pR + ' kN, sits on its own line, up and to the right, ' + X.pArm + ' m from A, measured square to the line.');
+  }
+
+  // ---------- worked example: a beam with a load past B ----------
+  const XL2 = 30, PPM2 = 40, BY2 = 96, LS2 = 10;
+  const XB2 = (m) => XL2 + PPM2 * m;
+  function drawBeam2() {
+    const run = B2.loads[B2.loads.length - 1][1];
+    box(XB2(0) - 6, BY2 - 6, PPM2 * run + 12, 12, 'beam', 2);
+    [[0, 'A', -14, 'end'], [B2.span, 'B', 14, 'start']].forEach((s) => {
+      const x = XB2(s[0]);
+      pth('M' + x + ' ' + (BY2 + 6) + 'L' + (x - 12) + ' ' + (BY2 + 24) + 'H' + (x + 12) + 'Z', 'sup');
+      tx(x + s[2], BY2 + 22, s[1], 'tb', s[3]);
+    });
+    B2.loads.forEach((l, k) => part(arr(0.5 + 0.5 * k), 0, () => {
+      const end = l[1] >= run;
+      arrow(XB2(l[1]), BY2 - 6 - l[0] * LS2, XB2(l[1]), BY2 - 7, 'ink');
+      tx(XB2(l[1]) + (end ? -7 : 7), BY2 - 14, num(l[0]) + ' kN', 'tb', end ? 'end' : 'start');
+    }));
+    part(arr(1.0), 0, () => {
+      dimH(XB2(0), XB2(B2.loads[0][1]), 184, num(B2.loads[0][1]) + ' m');
+      dimH(XB2(0), XB2(B2.span), 210, num(B2.span) + ' m');
+      dimH(XB2(0), XB2(run), 236, num(run) + ' m');
+    });
+    const y0 = BY2 + 28;
+    [[B2RB, B2.span, 'RB', 2.3], [B2RA, 0, 'RA', 3.0]].forEach((q) => part(arr(q[3]), 0, () => {
+      const x = XB2(q[1]), len = q[0] * LS2;
+      if (len > 2) arrow(x, y0 + len, x, y0, 'nv');
+      tx(x + 8, y0 + Math.max(len, 12) / 2 + 8, q[2] + ' = ' + num(q[0], 2) + ' kN', 'nv', 'start');
+    }));
+    const terms = B2.loads.map((l) => num(l[0]) + ' × ' + num(l[1])).join(' + '), loads = B2.loads.map((l) => num(l[0])).join(' + ');
+    REC.rows = [{ s: `1. Take moments about A: RB × ${num(B2.span)} = ${terms} = ${num(B2M)}`, a: arr(1.6) },
+      { s: `2. Cover F: RB = M ÷ d = ${num(B2M)} ÷ ${num(B2.span)} = ${X.bRB} kN`, a: arr(2.3) },
+      { s: `3. Up equals down: the loads total ${loads} = ${num(B2W)} kN, so RA = ${num(B2W)} − ${X.bRB} = ${X.bRA} kN`, a: arr(3.0) }];
+    REC.said = 'A beam on supports A and B, ' + num(B2.span) + ' m apart, running on to ' + num(run) + ' m. ' + num(B2.loads[0][0]) + ' kN acts ' + num(B2.loads[0][1]) + ' m from A, and ' + num(B2.loads[1][0]) + ' kN hangs on the end, past B. Arrows show RB = ' + X.bRB + ' kN and RA = ' + X.bRA + ' kN pushing up.';
+  }
+
+  // ---------- screen 14: the single force that holds the bracket still ----------
+  function drawHold(d, st, c) {
+    bracket({});
+    BR.forEach((f) => { whole(f); forceLabel(f); });
+    const q0 = [RP[0] + RU[0] * 118, RP[1] + RU[1] * 118], q1 = [RP[0] - RU[0] * 130, RP[1] - RU[1] * 130];
+    ln(q0[0], q0[1], q1[0], q1[1], 'ref');
+    tx(q0[0] - 6, q0[1] + 4, 'resultant\'s line', 'mu', 'end');
+    perpendicular(179, 152, 'end');
+    const k = st.pick != null ? d.opts.indexOf(st.pick) : -1, ans = (st.res === 'right' || st.res === 'wrong') && k >= 0;
+    REC.force = null;
+    let words = 'The bracket with its four forces. The resultant\'s line runs up and to the left, ' + N.arm + ' m from A.';
+    if (ans) {
+      const kind = d.kinds[k], a = arr(0.1);
+      let p, e, lab;
+      if (kind === 'right') { p = RTIP; e = RTAIL; lab = [150, 124, 'balanced', 'nv', 'end']; }
+      else if (kind === 'same') { p = RTAIL; e = RTIP; lab = [150, 124, 'doubles the push', 'w', 'end']; }
+      else if (kind === 'sameA') { p = [AX, AY]; e = [AX + RU[0] * RL, AY + RU[1] * RL]; lab = [76, 104, 'doubles the push', 'w', 'middle']; }
+      else { p = [AX + RU[0] * RL, AY + RU[1] * RL]; e = [AX, AY]; lab = [76, 104, 'still turns about A', 'w', 'middle']; }
+      REC.force = { p, v: [e[0] - p[0], e[1] - p[1]] };
+      part(a, 0, () => { arrow(p[0], p[1], e[0], e[1], kind === 'right' ? 'nv' : 'warn'); tx(lab[0], lab[1], lab[2], lab[3], lab[4]); });
+      words += ' The chosen force is drawn: ' + lab[2] + '.';
+    }
+    REC.said = words;
+  }
+
+  // ---------- the last screen: spot the slip in a worked beam ----------
+  const XSL = (m) => 30 + 45 * m, SBY = 96, SLS = 8, SRY = 184, SRH = 26;
+  function drawSlip(d, st, c) {
+    box(XSL(0) - 6, SBY - 6, 45 * SB.span + 12, 12, 'beam', 2);
+    [[0, 'A', -14, 'end'], [SB.span, 'B', 14, 'start']].forEach((q) => {
+      const x = XSL(q[0]);
+      pth('M' + x + ' ' + (SBY + 6) + 'L' + (x - 12) + ' ' + (SBY + 24) + 'H' + (x + 12) + 'Z', 'sup');
+      tx(x + q[2], SBY + 22, q[1], 'tb', q[3]);
+    });
+    box(XSL(0), 60, 45 * SB.len, 6, 'band');
+    for (let j = 0; j < SB.len * 2; j++) { const x = XSL(0.25 + 0.5 * j); arrow(x, 66, x, SBY - 7, 'sm'); }
+    tx(XSL(0), 54, num(SB.w) + ' kN/m', 'tb', 'start');
+    arrow(XSL(SB.winch[1]), SBY - 6 - SB.winch[0] * SLS, XSL(SB.winch[1]), SBY - 7, 'ink');
+    tx(XSL(SB.winch[1]), 46, num(SB.winch[0]) + ' kN winch', 'tb');
+    ln(XSL(0), 136, XSL(SB.span), 136, 'tick');
+    for (let m = 0; m <= SB.span; m++) { ln(XSL(m), 132, XSL(m), 140, 'tick'); tx(XSL(m), 154, m === SB.span ? SB.span + ' m' : String(m), 'mu'); }
+    const sv = c.sv, a1 = sv ? (c.run ? arr(0.2) : 1) : 0, a2 = sv ? (c.run ? arr(0.6) : 1) : 0;
+    REC.slipRows = SBSHOW.slice();
+    SBSHOW.forEach((r, k) => {
+      const y = SRY + SRH * k;
+      tx(36, y, String(k + 1), 'tl');
+      tx(52, y, r, sv && k === SBLINE ? 'w' : 't', 'start');
+    });
+    part(a1, 0, () => { arrow(XSL(SBOK.at), 14, XSL(SBOK.at), 57, 'nv'); tx(XSL(SBOK.at) + 6, 26, num(SBOK.W1) + ' kN at its middle', 'nv', 'start'); });
+    part(a2, 0, () => tx(52, SRY + SRH * SBSHOW.length, 'Fixed: ' + SBOK.rows[SBLINE].replace(/^About A: /, ''), 'nv', 'start'));
+    REC.said = `A beam on supports A and B, ${num(SB.span)} m apart. A spread load of ${num(SB.w)} kN/m covers the first ${num(SB.len)} m, and a ${num(SB.winch[0])} kN winch hangs ${num(SB.winch[1])} m from A. Under it, ${SBSHOW.length} numbered lines of working find RB and RA. ` +
+      (sv ? `The slip in line ${SBLINE + 1} is marked, with the tank's ${num(SBOK.W1)} kN drawn at its middle and the line put right.` : 'One line holds a slip.');
+  }
+
+  // ---------- worked example: a spread load swapped for one load at its middle ----------
+  function drawUdl() {
+    box(XB(0) - 6, BY - 6, PPM * 5 + 12, 12, 'beam', 2);
+    [[0, 'A', -14, 'end'], [SPAN, 'B', 14, 'start']].forEach((q) => {
+      const x = XB(q[0]);
+      pth('M' + x + ' ' + (BY + 6) + 'L' + (x - 12) + ' ' + (BY + 24) + 'H' + (x + 12) + 'Z', 'sup');
+      tx(x + q[2], BY + 22, q[1], 'tb', q[3]);
+    });
+    ln(XB(0), 226, XB(5), 226, 'tick');
+    for (let m = 0; m <= 5; m++) { ln(XB(m), 222, XB(m), 230, 'tick'); tx(XB(m), 244, m === 5 ? '5 m' : String(m), 'mu'); }
+    part(arr(0.5), 0, () => {
+      box(XB(0), 80, PPM * UDL.len, 6, 'band');
+      for (let j = 0; j < UDL.len * 4; j++) { const x = XB((j + 0.5) / 4); arrow(x, 86, x, BY - 7, 'sm'); }
+      tx(XB(UDL.len) + 8, 88, num(UDL.w) + ' kN/m', 'tb', 'start');
+    });
+    part(arr(1.2), 0, () => dimH(XB(0), XB(UDL.len), 162, num(UDL.len) + ' m'));
+    part(arr(1.8), 0, () => dimH(XB(0), XB(UMID), 192, num(UMID) + ' m, its middle'));
+    part(arr(2.4), 0, () => { arrow(XB(UMID), 26, XB(UMID), 76, 'dsh'); tx(XB(UMID) + 8, 42, num(UW) + ' kN, one load', 'nv', 'start'); });
+    REC.rows = [{ s: `1. Total it: ${num(UDL.w)} kN/m × ${num(UDL.len)} m = ${num(UW)} kN`, a: arr(1.4) },
+      { s: `2. Find its middle: ${num(UDL.len)} m ÷ 2 = ${num(UMID)} m from A`, a: arr(2.0) },
+      { s: `3. Swap it for one load: ${num(UW)} kN, ${num(UMID)} m from A`, a: arr(2.6) }];
+    REC.said = 'A beam on supports A and B, ' + SPAN + ' m apart, running on to 5 m. A spread load of ' + num(UDL.w) + ' kN/m covers the first ' + num(UDL.len) + ' m. A dashed arrow swaps it for one ' + num(UW) + ' kN load at its middle, ' + num(UMID) + ' m from A.';
+  }
+
+  // ---------- the shortcut triangles (Dan, 7 Dec: "I love that method its so simple") ----------
+  // SOH CAH TOA: three triangles, then the three covers this lesson uses.
+  function drawSoh() {
+    const A = (t) => arr(t);
+    [['SOH', ['O', 'S', 'H'], 'sin θ = O ÷ H', 0.4], ['CAH', ['A', 'C', 'H'], 'cos θ = A ÷ H', 0.8], ['TOA', ['O', 'T', 'A'], 'tan θ = O ÷ A', 1.2]].forEach((c, k) => part(A(c[3]), 0, () => {
+      const cx = 58 + k * 112;
+      tri3(cx, 8, 96, 66, c[1], -1, 'big');
+      tx(cx, 94, c[0], 'tb');
+      tx(cx, 113, c[2], 't');
+    }));
+    part(A(1.7), 0, () => tx(170, 140, 'side by side: multiply · one over the other: divide', 'mu'));
+    [[['A', 'C', 'H'], 0, 'cover A in CAH', 'A = cos θ × H', 'the x part', 2.1], [['O', 'S', 'H'], 0, 'cover O in SOH', 'O = sin θ × H', 'the y part', 2.6],
+      [['O', 'T', 'A'], 1, 'cover T in TOA', 'tan θ = O ÷ A', 'the angle', 3.1]].forEach((c, k) => part(A(c[5]), 0, () => {
+      const cx = 58 + k * 112;
+      tri3(cx, 152, 88, 48, c[0], c[1], 'tb');
+      tx(cx, 218, c[2], 'mu');
+      tx(cx, 237, c[3], 'tb');
+      tx(cx, 256, c[4], 'tl');
+    }));
+    REC.rows = [{ s: '1. Name the sides from θ: H is the force itself', a: A(3.3) },
+      { s: '2. Pick the triangle with the side you have and the side you want', a: A(3.5) },
+      { s: '3. Cover the side you want, and read what is left', a: A(3.7) }];
+    REC.said = 'SOH CAH TOA as three triangles. SOH: O on top, S and H below, so sin θ = O ÷ H. CAH: A on top, C and H below, so cos θ = A ÷ H. TOA: O on top, T and A below, so tan θ = O ÷ A. Side by side means multiply; one over the other means divide. Cover A in CAH for a force\'s x part: A = cos θ × H. Cover O in SOH for its y part: O = sin θ × H. Cover T in TOA for an angle: tan θ = O ÷ A.';
+  }
+  // A big triangle with a key, then its three covers, each with what is left: for M = F × d and for stress.
+  function bigTri(ks, covers, cls, o, said) {
+    const A = (t) => arr(t), big = o.big || [110, 12, 150, 104], sm = o.sm || [88, 62];
+    part(A(0.4), 0, () => { tri3(big[0], big[1], big[2], big[3], ks, -1, 'big', o); tx(206, 56, 'one over the other:', 'mu', 'start'); tx(206, 74, 'divide', 'tl', 'start'); tx(206, 100, 'side by side:', 'mu', 'start'); tx(206, 118, 'multiply', 'tl', 'start'); });
+    covers.forEach((c, k) => part(A(1.2 + 0.7 * k), 0, () => {
+      const cx = 58 + k * 112;
+      tri3(cx, 140, sm[0], sm[1], ks, c[0], cls, o);
+      tx(cx, 160 + sm[1], 'cover ' + ks[c[0]], 'mu');
+      tx(cx, 182 + sm[1], c[1], 'tb');
+    }));
+    REC.said = said;
+  }
+  function drawMtri() {
+    bigTri(['M', 'F', 'd'], [[0, 'M = F × d'], [2, 'd = M ÷ F'], [1, 'F = M ÷ d']], 'tb', {},
+      'The moment triangle: M at the top, F and d side by side at the bottom. One over the other means divide; side by side means multiply. Cover M and F and d are left: M = F × d. Cover d and M is over F: d = M ÷ F. Cover F and M is over d: F = M ÷ d.');
+  }
+  function drawStri() {
+    bigTri(['F', 'stress', 'A'], [[1, 'stress = F ÷ A'], [0, 'F = stress × A'], [2, 'A = F ÷ stress']], 'ts', { off: 0.2, ty: 0.45, big: [110, 12, 170, 104], sm: [108, 72] },
+      'The stress triangle: F at the top, stress and A side by side at the bottom. One over the other means divide; side by side means multiply. Cover stress and F is over A: stress = F ÷ A. Cover F and stress and A are left: F = stress × A. Cover A and F is over stress: A = F ÷ stress.');
+  }
+
+  // A big word triangle with its key and a note, then two covers side by side, each with what is left.
+  function wordTri(ks, covers, note, said) {
+    const A = (t) => arr(t), o = { off: 0.2, ty: 0.47, fit: true };
+    part(A(0.4), 0, () => {
+      tri3(105, 12, 190, 104, ks, -1, 'big', o);
+      if (note) tx(206, 30, note, 'tl', 'start');
+      tx(206, 56, 'one over the other:', 'mu', 'start'); tx(206, 74, 'divide', 'tl', 'start'); tx(206, 100, 'side by side:', 'mu', 'start'); tx(206, 118, 'multiply', 'tl', 'start');
+    });
+    covers.forEach((c, k) => part(A(1.3 + 0.8 * k), 0, () => {
+      const cx = 85 + k * 170;
+      tri3(cx, 140, 150, 84, ks, c[0], 'tb', o);
+      tx(cx, 246, 'cover ' + ks[c[0]], 'mu');
+      tx(cx, 266, c[1], 'tb');
+    }));
+    REC.said = said;
+  }
+  function drawStrTri() {
+    wordTri(['stretch', 'strain', 'length'], [[1, 'strain = stretch ÷ length'], [0, 'stretch = strain × length']], '',
+      'The strain triangle: stretch at the top, strain and length side by side at the bottom. One over the other means divide; side by side means multiply. Cover strain and stretch is over length: strain = stretch ÷ length. Cover stretch and strain and length are left: stretch = strain × length.');
+  }
+  function drawETri() {
+    wordTri(['stress', 'E', 'strain'], [[1, 'E = stress ÷ strain'], [2, 'strain = stress ÷ E']], 'just like R = V ÷ I',
+      'The E triangle, just like the VIR triangle: stress at the top, E and strain side by side at the bottom. One over the other means divide; side by side means multiply. Cover E and stress is over strain: E = stress ÷ strain. Cover strain and stress is over E: strain = stress ÷ E.');
+  }
+
+  const PIC = { strtri: drawStrTri, etri: drawETri, soh: drawSoh, mtri: drawMtri, stri: drawStri, udl: drawUdl, slip: drawSlip, split: drawSplit, x2: drawX2, sums: drawSums, tri: drawTri, mom: drawMom, plate: drawPlate, line: drawLine, beam: drawBeam, beam2: drawBeam2, bar: drawBar, joint: drawJoint, hold: drawHold };
+  const strip = (s) => String(s).replace(/[`*]/g, '');
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st);
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], rows: [], said: '', outs: {}, say: '' };
+    PIC[d.pic](d, st, { sv, run: phase === 'run' });
+    svg.setAttribute('viewBox', '0 0 340 ' + (typeof d.vb === 'function' ? d.vb(sv) : d.vb));
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent)
+      .concat(REC.rows.filter((r) => r.a >= 0.5).map((r) => strip(r.s)))
+      .concat((d.outs || []).map((id) => (typeof REC.outs[id] === 'number' ? RO[id].format(REC.outs[id]) : String(REC.outs[id]))));
+    return REC;
+  }
+  function paint() {
+    const i = at(), d = STEPS[i];
+    scene(i, S[i]);
+    const rows = el('rows');
+    rows.textContent = '';
+    // The box fades in with its first row, so its border never stands empty.
+    const maxA = REC.rows.reduce((m, r) => Math.max(m, K.clamp(r.a, 0, 1)), 0);
+    K.fade(el('ro'), maxA, 0);
+    REC.rows.forEach((r) => {
+      const p = K.el('p', {});
+      if (r.sw) p.appendChild(K.el('i', { class: 'sw ' + r.sw, 'aria-hidden': 'true' }));
+      const sp = K.el('span', {}); write(sp, r.s); p.appendChild(sp);
+      rows.appendChild(p); K.fade(p, maxA > 0 ? K.clamp(r.a / maxA, 0, 1) : 0, 4);
+    });
+    el('ro').hidden = !REC.rows.length || finished;
+    const outs = finished ? [] : d.outs || [];
+    el('outs').hidden = !outs.length;
+    Object.keys(RO).forEach((id) => {
+      const show = outs.indexOf(id) >= 0;
+      RO[id].el.hidden = !show;
+      if (!show) { roLast[id] = undefined; return; }
+      if (roLast[id] !== REC.outs[id]) { roLast[id] = REC.outs[id]; RO[id].set(REC.outs[id]); }
+    });
+    const say = el('say');
+    say.hidden = !d.say || finished;
+    say.textContent = d.say ? REC.say : '';
+  }
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (kN\/m|kN|MPa|GPa|Pa|mm²|m²|mm|m)(?![A-Za-z0-9²\/])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*)/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(/kN m(?![A-Za-z])/g, 'kN' + NB + 'm').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) inline(node.appendChild(K.el('span', { class: 'nw' })), seg);
+      else inline(node, seg);
+    });
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (d.pic === 'beam' && d.show && p.x3 != null) X3 = +p.x3;
+    if (!anim.playing() && (SCHED || growing() || T !== Infinity)) { settleAll(); K.refresh(); return; }
+    if (i !== lastStep) { enterStep(i); K.refresh(); return; }
+    // Dan has flipped a switch on this screen: its parts join (or leave) the picture.
+    if (d.tog) {
+      let ch = false;
+      d.tog.forEach((k) => { const v = !!p[k]; if (v !== ON[k]) { ON[k] = v; ch = true; } });
+      if (ch) { SCHED = null; if (calm()) settleAll(); else if (!anim.playing()) { motionEnd = 0; anim.play(); } }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    el('c-tog').hidden = finished || !(d.show && d.pic === 'sums');
+    el('c-togb').hidden = finished || !(d.show && d.pic === 'beam');
+    el('c-sl').hidden = el('c-togb').hidden;
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden || finished;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st) {
+    const keepS = S[i], keepT = T, keepP = phase;
+    S[i] = st; T = Infinity; phase = 'free';
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }
+  }
+
+  K.check('Stress measures the intensity of the force per given area: the bar\'s stress is its pull over its face area, so twice the face would carry half the stress', () =>
+    near(STRESS, PULL / (AREA * 1e-6) / 1e6, 1e-12) && near(stressOf(PULL, 2 * AREA), STRESS / 2, 1e-12), { source: SRC.stress });
+  K.check('For sufficiently small stresses, stress and strain are linearly proportional: doubling the bar\'s pull doubles its strain and its stretch', () => {
+    const s2 = stressOf(2 * PULL, AREA) * 1e6 / E_AL;
+    return near(s2, 2 * STRAIN, 1e-15) && near(s2 * LEN, 2 * STRETCH, 1e-12);
+  }, { source: SRC.mit });
+  K.check('The constant of proportionality is called Young\'s modulus: the bar\'s stress over its strain gives back its modulus', () =>
+    near(STRESS * 1e6 / STRAIN, E_AL, 1e-3), { source: SRC.mit });
+  K.check('In direct shear, the shear stress is an average stress: the joint\'s load spread evenly over every rivet\'s face', () =>
+    near(TAU * NRIV * RIV, LOADJ, 1e-9) && near(TAU, LOADJ / (NRIV * RIV), 1e-12), { source: SRC.shear });
+  K.check('Factor of safety is the ratio of the failure case to the working case: the rivets\' failing shear stress over their working one, so halving the load doubles it', () =>
+    near(ULT / stressOf(LOADJ / 2, NRIV * RIV), 2 * FOS, 1e-9), { source: SRC.stress });
+  K.check('The bracket\'s worked figures: 6 cos 45° = 4.24 kN, 2 cos 30° = 1.73 kN, ΣFx = −7.51 kN, ΣFy = +4.24 kN, resultant 8.63 kN at 29.5°, turns of 2.12 and 0.25 kN m, a line 0.275 m from A', () =>
+    N.c45 === '4.24' && N.x2 === '1.73' && N.y2 === '1.00' && N.sx === '−7.51' && N.sy === '4.24' && N.R === '8.63' && N.ang === '29.5' && N.steep === '60.5' &&
+    N.m6 === '2.12' && N.m2 === '0.25' && N.M === '2.37' && N.arm === '0.275' && near(momOf(BR[1]), 0) && near(momOf(BR[2]), 0));
+  K.check('The beam: the spread load alone gives RB = 1.00 and RA = 3.00 kN; with the 3 kN, 3.25 and 3.75 kN; with the end load, 10.75 and 2.25 kN, and moments about B agree', () => {
+    const a = reac({ udl: 1 }), b = reac({ udl: 1, p3: 1 }), z = BEAM, aboutB = Object.keys(LOADS).reduce((s, k) => s + LOADS[k][0] * (SPAN - LOADS[k][1]), 0) / SPAN;
+    return near(a.rb, 1) && near(a.ra, 3) && near(b.rb, 3.25) && near(b.ra, 3.75) && near(z.rb, 10.75) && near(z.ra, 2.25) && near(aboutB, z.ra) && near(z.W, 13) && near(z.M, 43);
+  });
+  K.check('A newton on a square millimetre is a megapascal, so N ÷ mm² gives MPa: 10 000 ÷ 314 = 31.8, 30 000 ÷ 1257 = 23.9, 18 000 ÷ 678.6 = 26.5 and 20 000 ÷ 636 = 31.4, each matching its stress worked through m²', () =>
+    near(1 / (1e-6) / 1e6, 1, 1e-12) &&
+    num(EXB.kN * 1000 / +X.sArea, 1) === X.sSt && num(PULL / +N.area, 1) === N.st && num(EXJ.kN * 1000 / +X.jAN, 1) === X.jTau && num(LOADJ / +N.a10, 1) === N.tau &&
+    near(EXB.kN * 1000 / EXB.area, EXB.st, 1e-9) && near(PULL / AREA, STRESS, 1e-9) && near(EXJ.kN * 1000 / EXJ.aN, EXJ.tau, 1e-9) && near(LOADJ / (NRIV * RIV), TAU, 1e-9) &&
+    X.sSt === '31.8' && N.st === '23.9' && X.jTau === '26.5' && N.tau === '31.4', { source: SRC.stress });
+  K.check('The bar and the joint: a 1257 mm² face carrying 23.9 MPa, a strain of 2.65 × 10⁻⁴ and 0.398 mm of stretch; 63.6 mm² a rivet, 636 mm² for ten, 31.4 MPa and a factor of safety of 9.54', () =>
+    N.area === '1257' && N.st === '23.9' && N.strain === '2.65' && N.dl === '0.398' && N.a1 === '63.6' && N.a10 === '636' && N.tau === '31.4' && N.fos === '9.54');
+  K.check('The main picture follows the switches: with all four on, the drawn totals are ΣFx and ΣFy and the resultant points up and to the left; with none on, nothing is added; each switch adds only its own parts', () => {
+    const i = IX('sums'), keepOn = Object.assign({}, ON), keepG = Object.assign({}, G);
+    const with4 = (on) => { FK.forEach((k) => { ON[k] = !!on[k]; G[k] = on[k] ? 1 : 0; }); return drawn(i, blank()); };
+    try {
+      const all = with4(ALL), none = with4({});
+      const one = FK.every((k) => { const r = with4({ [k]: true }), s = sumOf({ [k]: true }); return near(r.sumPx[0], FS * s[0], 1e-6) && near(r.sumPx[1], FS * s[1], 1e-6); });
+      return near(all.sumPx[0], FS * SUM[0], 1e-6) && near(all.sumPx[1], FS * SUM[1], 1e-6) && all.resPx[0] < 0 && all.resPx[1] < 0 && none.resPx === null && one;
+    } finally { Object.assign(ON, keepOn); Object.assign(G, keepG); paint(); }
+  });
+  K.check('Taking moments about A, only the 6 kN\'s x part and the 2 kN\'s y part turn the bracket; every part drawn through A turns nothing, and the drawn turns add to the total', () => {
+    const r = drawn(STEPS.findIndex((d) => d.pic === 'mom'), blank());
+    return r.turners.length === 6 && r.turners.every((q) => (q.turn ? Math.abs(q.M) > 0.1 : Math.abs(q.M) < 1e-9)) && near(r.turners.reduce((s, q) => s + q.M, 0), MOM, 1e-9);
+  });
+  K.check('Drawn on its line, the resultant turns the bracket about A by the parts\' total; drawn at A it turns nothing', () => {
+    const i = IX('arm'), turnOf = (r) => { const q = [(r.resTail[0] - AX) / PXM, (AY - r.resTail[1]) / PXM]; return q[0] * SUM[1] - q[1] * SUM[0]; };
+    const a = drawn(i, blank()), b = drawn(i, solvedSt());
+    return near(turnOf(a), 0, 1e-9) && near(turnOf(b), MOM, 1e-9) && near(Math.hypot(FOOT[0], FOOT[1]), ARM, 1e-12);
+  });
+  K.check('Only the right choice holds the bracket still: with it the forces add to nothing and so do their turns about A; each wrong choice leaves a push or a turn', () => {
+    const i = IX('hold'), d = STEPS[i];
+    return d.opts.length === 4 && d.opts.indexOf(d.want) >= 0 && d.opts.every((o) => o === d.want || !!d.hints[o]) && d.opts.every((o) => {
+      const r = drawn(i, { pick: o, res: o === d.want ? 'right' : 'wrong', why: false, tries: 1, hint: '' }), f = r.force;
+      if (!f) return false;
+      const q = [(f.p[0] - AX) / PXM, (AY - f.p[1]) / PXM], v = [f.v[0] / FS, -f.v[1] / FS];
+      const bal = Math.hypot(SUM[0] + v[0], SUM[1] + v[1]) < 1e-9 && Math.abs(MOM + q[0] * v[1] - q[1] * v[0]) < 1e-9;
+      return o === d.want ? bal : !bal;
+    }) && drawn(i, blank()).force === null;
+  });
+  K.check('Every typed answer is worked from its rule (1.73 kN, 8.63 kN, 29.5°, 0.275 m, 10.75 kN, 23.9 MPa, 9.54, 0.398 mm); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      const r = K.answer.grade(String(d.answer), sp), u = d.unit ? K.answer.grade(d.answer + ' ' + d.unit, sp) : r;
+      return r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && !!g.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '1.73,8.63,29.5,0.275,10.75,23.9,9.54,0.398');
+  K.check('Before a typed answer is checked, nothing drawn or read out names it; once checked, the picture or a readout shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('The worked examples are worked from their rules on their own numbers: totals of −6.00 and +2.50 kN give 6.50 kN at 22.6°; the plate turns 1.10 kN m, so its 5.00 kN resultant sits 0.220 m from A at 53.1°; the beam gives RB = 4.00 and RA = 1.00 kN; the steel bar carries 31.8 MPa and stretches 0.318 mm; the six rivets carry 26.5 MPa, a factor of safety of 15.1; and no example figure is a question\'s answer', () => {
+    const fig = [X.tR, X.tAng, X.pM, X.pArm, X.pR, X.pAng, X.bRB, X.bRA, X.sSt, X.sDl, X.jTau, X.jFos], ans = STEPS.filter((d) => d.kind === 'typed').map((d) => d.want.replace(/ .*/, ''));
+    return X.tR === '6.50' && X.tAng === '22.6' && X.pM === '1.10' && X.pArm === '0.220' && X.pR === '5.00' && X.pAng === '53.1' && X.bRB === '4.00' && X.bRA === '1.00' &&
+      X.sArea === '314' && X.sSt === '31.8' && X.sStrain === '1.59 × 10⁻⁴' && X.sDl === '0.318' && X.jA1 === '113.1' && X.jAN === '678.6' && X.jTau === '26.5' && X.jFos === '15.1' &&
+      near(B2RA * B2.span, B2.loads.reduce((s, l) => s + l[0] * (B2.span - l[1]), 0), 1e-9) && fig.every((f) => ans.indexOf(f) < 0);
+  });
+  K.check('Spot the slip: the beam\'s working is built from its rules; only line 2 differs from the right working, where the tank\'s load sits at its end, not its middle; every other line follows its own rule from the lines before it; the right working gives RB = 5.75 and RA = 4.75 kN, as moments about B agree', () => {
+    const nums = (s) => (s.match(/\d+(\.\d+)?/g) || []).map(Number), L = SBSHOW.map(nums), i = IX('slip'), d = STEPS[i];
+    const differs = SBSHOW.every((r, k) => (k === SBLINE ? r !== SBOK.rows[k] : k < SBLINE ? r === SBOK.rows[k] : true));
+    const l1 = near(L[0][0] * L[0][1], L[0][2], 1e-9) && L[0][0] === SB.w && L[0][1] === SB.len;
+    const l2slip = L[1][0] === SB.span && L[1][1] === L[0][2] && near(L[1][1] * L[1][2] + L[1][3] * L[1][4], L[1][5], 1e-9) && L[1][2] === SB.len && L[1][2] !== SB.len / 2;
+    const l3 = L[2][0] === L[1][5] && L[2][1] === SB.span && near(L[2][0] / L[2][1], L[2][2], 0.005);
+    const l4 = L[3][0] === L[0][2] && L[3][1] === SB.winch[0] && L[3][2] === L[2][2] && near(L[3][0] + L[3][1] - L[3][2], L[3][3], 1e-9);
+    const aboutB = (SBOK.W1 * (SB.span - SBOK.at) + SB.winch[0] * (SB.span - SB.winch[1])) / SB.span;
+    const right = num(SBOK.rb, 2) === '5.75' && num(SBOK.ra, 2) === '4.75' && near(aboutB, SBOK.ra, 1e-9) && SBOK.M === 34.5 && SBSLIP.M === 46.5;
+    const shape = d.opts.length === SBSHOW.length && d.want === 'Line ' + (SBLINE + 1) && d.opts.every((o) => o === d.want || !!d.hints[o]) && i === STEPS.length - 1 &&
+      d.why.indexOf(SBOK.rows[SBLINE].replace(/^About A: /, '')) >= 0 && d.why.indexOf(num(SBOK.rb, 2) + ' kN') >= 0 && d.why.indexOf(num(SBOK.ra, 2) + ' kN') >= 0;
+    const r = drawn(i, blank()), dr = r.texts.join('|');
+    const drawnRows = SBSHOW.every((row) => dr.indexOf(row) >= 0) && dr.indexOf('Fixed') < 0;
+    return differs && l1 && l2slip && l3 && l4 && right && shape && drawnRows;
+  });
+  K.check('Every demonstration screen says its piece in at most 90 words', () =>
+    STEPS.every((d) => !d.show || strip(d.text).split(/\s+/).filter(Boolean).length <= 90));
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

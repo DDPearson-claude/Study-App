@@ -190,23 +190,23 @@
     return { pair, ceq, q, vp: q / pair, vc: q / WK_N.c, ea: EJ(WK_N.a, q / pair) };
   };
   // Spot the slip: a switchboard's 0.25 MΩ bleed resistor drains 680 μF and 820 μF in parallel.
-  // The working finds RC. Slipped, line 2 combines the pair by the resistor rule, product over sum;
-  // lines 3 and 4 then follow their own rules on the line above, as written.
+  // The working finds RC with MΩ × μF = seconds. Slipped, line 2 combines the pair by the resistor rule,
+  // product over sum; lines 3 and 4 then follow their own rule on the line above, as written.
   const BR = 0.25, BC = [680, 820], SLIP = 2;
   function bleed(slip) {
     const c = Math.round(slip ? BC[0] * BC[1] / (BC[0] + BC[1]) : BC[0] + BC[1]);   // μF, as the line shows it
-    const ohm = BR * 1e6, F = c / 1e6, rc = ohm * F;
-    return { c, ohm, F, rc, lines: [
-      num(BR) + ' MΩ = ' + grp(ohm) + ' Ω',
+    const rc = BR * c;                                            // MΩ × μF = s
+    return { c, rc, lines: [
+      'Keep R in MΩ: R = ' + num(BR) + ' MΩ',
       slip ? 'C = ' + BC[0] + ' × ' + BC[1] + ' ÷ (' + BC[0] + ' + ' + BC[1] + ') = ' + grp(c) + ' μF' : 'C = ' + BC[0] + ' + ' + BC[1] + ' = ' + grp(c) + ' μF',
-      grp(c) + ' μF = ' + num(F) + ' F',
-      'RC = ' + grp(ohm) + ' × ' + num(F) + ' = ' + grp(num(rc)) + ' s',
+      'RC = R × C = ' + num(BR) + ' MΩ × ' + grp(c) + ' μF',
+      'RC = ' + num(BR) + ' × ' + grp(c) + ' = ' + grp(num(rc)) + ' s',
     ] };
   }
   const BL = bleed(true), BOK = bleed(false);
 
   // ---------- the words, worked from the same constants ----------
-  const uF = (c) => num(c / 1e6);                                 // μF written in farads
+  const uJ = (c, v) => 0.5 * c * v * v;                           // ½CV² with C in μF: μJ
   const EM1 = num(E_1, 3);                                        // e^(−1) on a calculator: 0.368
   const RSER = CS.reduce((a, c) => a + 1 / c, 0);                 // 1/C for the series chain
   const QSU = num(QSER * 1000, 0);                                // its charge in μC: 600
@@ -219,23 +219,23 @@
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   const STEPS = [
     { show: true, pic: 'capq', name: 'A capacitor stores charge', vb: 310, dur: 4.0,
-      text: `A capacitor is two metal plates with an insulator between them. How much charge does it hold? The rule: Q = CV, charge equals capacitance times voltage. The *capacitance* C is just the charge it holds for each volt. Take ${C0} μF on ${VS} V. First, F is two rungs up the ladder from μF: ${C0} ÷ 1,000 ÷ 1,000 = ${uF(C0)} F. Next, multiply by the volts: Q = ${uF(C0)} × ${VS} = ${num(C0 / 1e6 * VS)} C. Last, mC is one rung down: ${num(C0 / 1e6 * VS)} × 1,000 = ${num(qOf(C0, VS), 1)} mC.` },
+      text: `A capacitor is two metal plates with an insulator between them. How much charge does it hold? The rule: Q = CV, charge equals capacitance times voltage. The *capacitance* C is just the charge it holds for each volt. On the QCV triangle, Q sits on top, with C and V side by side below. Side by side means multiply. Keep C in μF. The rule to remember: μF × V gives μC. Take ${C0} μF on ${VS} V. First, cover Q and multiply: Q = ${C0} × ${VS} = ${grp(C0 * VS)} μC. Next, mC is one rung up the ladder, so divide by 1,000: ${grp(C0 * VS)} ÷ 1,000 = ${num(qOf(C0, VS), 1)} mC.` },
     { show: true, pic: 'qcv', name: 'The QCV triangle', vb: 256, dur: 4.0,
       text: `Q = CV gets a triangle too, just like V = IR. Q sits at the top, with C and V side by side below. Cover the one you want. Side by side means multiply. One over the other means divide. Cover Q: Q = C × V. Cover C: C = Q ÷ V. Cover V: V = Q ÷ C. Take the ${C0} μF holding ${num(qOf(C0, VS), 1)} mC. First, μC is one rung down: ${num(qOf(C0, VS), 1)} × 1,000 = ${grp(C0 * VS)} μC. Next, microcoulombs over microfarads give volts: V = ${grp(C0 * VS)} ÷ ${C0} = ${VS} V.` },
     { show: true, pic: 'cap', name: 'The energy it stores', vb: 310, dur: 3.0,
-      text: `How much energy does it store? The rule: W = ½CV², read "half C V squared". W is the energy in joules. It is the shaded triangle under the line, half of Q times V. Q = CV, so that is ½CV². Take the ${C0} μF on ${VS} V. W = ½ × ${uF(C0)} × ${VS}² = ${num(EJ(C0, VS))} J, or ${fE(wOf(C0, VS))} mJ. Drag the voltage: twice the volts store four times the energy.`,
-      read: `How much energy does it store? The rule: W = ½CV², read "half C V squared". W is the energy in joules. It is the shaded triangle under the line, half of Q times V. Q = CV, so that is ½CV². At ${VS} V the ${C0} μF stores ½ × ${uF(C0)} × ${VS}² = ${num(EJ(C0, VS))} J, or ${fE(wOf(C0, VS))} mJ. Twice the volts store four times the energy.`,
+      text: `How much energy does it store? The rule: W = ½CV², read "half C V squared". W is the energy. It is the shaded triangle under the line, half of Q times V. Q = CV, so that is ½CV². Keep C in μF and W comes out in μJ. Take the ${C0} μF on ${VS} V. W = ½ × ${C0} × ${VS}² = ${grp(0.5 * C0 * VS * VS)} μJ, or ${fE(wOf(C0, VS))} mJ. Drag the voltage: twice the volts store four times the energy.`,
+      read: `How much energy does it store? The rule: W = ½CV², read "half C V squared". W is the energy. It is the shaded triangle under the line, half of Q times V. Q = CV, so that is ½CV². Keep C in μF and W comes out in μJ. At ${VS} V the ${C0} μF stores ½ × ${C0} × ${VS}² = ${grp(0.5 * C0 * VS * VS)} μJ, or ${fE(wOf(C0, VS))} mJ. Twice the volts store four times the energy.`,
       still: { V: VS } },
     { show: true, pic: 'capw', name: 'Working out the energy', vb: 310, dur: 4.2, wk: WK_E,
-      text: `To find the energy, put C in farads into ½CV². Take a ${WK_E.C} μF capacitor on ${WK_E.V} V. First, μF to F is two rungs up: ${WK_E.C} ÷ 1,000 ÷ 1,000 = ${uF(WK_E.C)} F. Next, put it in the rule: W = ½ × ${uF(WK_E.C)} × ${WK_E.V}² = ${num(EJ(WK_E.C, WK_E.V))} J. Last, mJ is one rung down, so multiply by 1,000: ${num(EJ(WK_E.C, WK_E.V))} × 1,000 = ${num(wOf(WK_E.C, WK_E.V), 1)} mJ.` },
+      text: `To find the energy, put C in μF straight into ½CV². The rule to remember: μF × V² gives μJ, just as μF × V gives μC. Take a ${WK_E.C} μF capacitor on ${WK_E.V} V. First, put it in the rule: W = ½ × ${WK_E.C} × ${WK_E.V}² = ${grp(0.5 * WK_E.C * WK_E.V * WK_E.V)} μJ. Next, mJ is one rung up, so divide by 1,000: ${grp(0.5 * WK_E.C * WK_E.V * WK_E.V)} ÷ 1,000 = ${num(wOf(WK_E.C, WK_E.V), 1)} mJ.` },
     { kind: 'typed', pic: 'cap', name: 'Energy in 470 μF', vb: 310, rdur: 0.8,
       ans: 'e470', alabel: 'Energy stored', unit: 'mJ', answer: A_E470, decimals: 1, want: '23.5 mJ', mark: '23.5 mJ',
       slips: [{ value: +(2 * wOf(CA, VS)).toFixed(1), hint: 'The charge goes on against a rising voltage, so it is half of CV².' },
         { value: +(wOf(CA, VS) / 1000).toFixed(4), hint: 'That is in joules. Multiply by 1,000 for mJ.' },
         { value: qOf(CA, VS), hint: 'That is the charge, CV. The energy is ½CV².' }],
       task: 'A 470 μF capacitor sits on 10 V. How much energy does it store, in mJ to one decimal place?',
-      hint: 'First turn 470 μF into farads: F is two rungs up, so divide by 1,000 twice. Then put C and V into ½CV².',
-      why: `First, μF to F is two rungs up: C = ${CA} ÷ 1,000 ÷ 1,000 = ${uF(CA)} F. Next, put it in the rule: W = ½ × ${uF(CA)} × ${VS}² = ${num(EJ(CA, VS))} J. Last, mJ is one rung down: W = ${num(EJ(CA, VS))} × 1,000 = ${num(A_E470, 1)} mJ.` },
+      hint: 'Keep 470 μF in μF and put it straight into ½CV²: μF × V² gives μJ. Then step one rung up to mJ.',
+      why: `First, put it in the rule: W = ½ × ${CA} × ${VS}² = ${grp(0.5 * CA * VS * VS)} μJ. Next, mJ is one rung up, so divide by 1,000: W = ${grp(0.5 * CA * VS * VS)} ÷ 1,000 = ${num(A_E470, 1)} mJ.` },
     { show: true, pic: 'par', name: 'Capacitors in parallel', vb: 236, dur: 3.0,
       text: `What do capacitors side by side make? One bigger capacitor. Capacitors swap the resistor rules. In parallel they just add, like resistors in series. The rule: C = C₁ + C₂ + C₃. It works because each has the full ${VS} V, so each holds its own charge, and the charges add. Here ${CS[0]}, ${CS[1]} and ${CS[2]} μF sit across ${VS} V. The bars show each charge. Press Combine to make the three one.`,
       read: `What do capacitors side by side make? One bigger capacitor. Capacitors swap the resistor rules. In parallel they just add, like resistors in series. The rule: C = C₁ + C₂ + C₃. Each has the full ${VS} V, so each holds its own charge, and the charges add. Here ${CS[0]}, ${CS[1]} and ${CS[2]} μF across ${VS} V combine into one capacitor, all three added, their charge bars end to end.`,
@@ -291,15 +291,15 @@
       read: `How long does the filling take? The time constant tells you. It is just R × C. In one time constant, the capacitor reaches 63% of the supply. At ${num(FILL.R)} MΩ and ${FILL.C} μF, RC = ${num(FILL.R)} × ${FILL.C} = ${TAU0} s. Megohms times microfarads give seconds. At ${TAU0} s the voltage is 0.632 × ${VS} = ${num(vUpT(TAU0, TAU0), 2)} V. The dashed line is the starting slope. It reaches ${VS} V at exactly t = RC. A bigger R or C stretches the curve, and 63% stays at t = RC.`,
       still: { R: FILL.R, C: FILL.C, t: TAU0 } },
     { show: true, pic: 'circw', name: 'Working out RC', vb: 120, dur: 3.8,
-      text: `The time constant is R × C, with R in ohms and C in farads, giving seconds. Take ${num(WK_T.R, 1)} MΩ charging ${WK_T.C} μF. First, Ω is two rungs down from MΩ: ${num(WK_T.R, 1)} × 1,000 × 1,000 = ${grp(WK_T.R * 1e6)} Ω. Next, F is two rungs up from μF: ${WK_T.C} ÷ 1,000 ÷ 1,000 = ${uF(WK_T.C)} F. Last, multiply: RC = ${grp(WK_T.R * 1e6)} × ${uF(WK_T.C)} = ${num(WK_T.R * WK_T.C)} s. Two rungs down and two rungs up cancel. So MΩ × μF gives seconds straight away: ${num(WK_T.R, 1)} × ${WK_T.C} = ${num(WK_T.R * WK_T.C)} s.` },
+      text: `The time constant is just R × C. The rule to remember: MΩ × μF gives seconds. Mega is a million and micro is a millionth, so they cancel. Take ${num(WK_T.R, 1)} MΩ charging ${WK_T.C} μF. First, keep R in MΩ and C in μF: R = ${num(WK_T.R, 1)} and C = ${WK_T.C}. Next, multiply: RC = ${num(WK_T.R, 1)} × ${WK_T.C} = ${num(WK_T.R * WK_T.C)} s.` },
     { kind: 'typed', pic: 'circ', name: 'Find the time constant', vb: 120, rdur: 0.8,
       ans: 'tau', alabel: 'Time constant', unit: 's', answer: A_TAU, decimals: 0, want: '330 s', mark: '330 s',
-      slips: [{ value: 1.5 * 220 * 1e6, hint: '220 μF is 0.00022 F, not 220 F.' },
-        { value: +(1.5 * 220e-6).toFixed(5), hint: '1.5 MΩ is 1,500,000 Ω.' },
+      slips: [{ value: 1.5 * 220 * 1e6, hint: 'That puts R in ohms but leaves C in μF. Keep both as they are: MΩ × μF gives seconds.' },
+        { value: +(1.5 * 220e-6).toFixed(5), hint: 'That puts C in farads but leaves R in MΩ. Keep both as they are: MΩ × μF gives seconds.' },
         { value: Math.round(A_TAU * (1 - E_1)), hint: 'That is 63% of the time constant. The time constant itself is R × C in seconds.' }],
       task: 'A 1.5 MΩ resistor charges a 220 μF capacitor. What is the time constant, in s?',
-      hint: 'First turn R into ohms, two rungs down, and C into farads, two rungs up. Then multiply.',
-      why: `First, Ω is two rungs down from MΩ: R = 1.5 × 1,000 × 1,000 = ${grp(1.5e6)} Ω. Next, F is two rungs up from μF: C = 220 ÷ 1,000 ÷ 1,000 = ${uF(220)} F. Last, multiply: RC = ${grp(1.5e6)} × ${uF(220)} = ${A_TAU} s. The rungs cancel, so the shortcut agrees: 1.5 × 220 = ${A_TAU} s.` },
+      hint: 'MΩ × μF gives seconds. So keep R in MΩ and C in μF, and just multiply.',
+      why: `First, keep R in MΩ and C in μF: MΩ × μF gives seconds. Next, multiply: RC = 1.5 × 220 = ${A_TAU} s.` },
     { show: true, pic: 'disq', name: 'Discharging', vb: 206, dur: 3.8,
       text: `Now switch the full capacitor across the ${num(FILL.R)} MΩ alone. Its own voltage drives the current, v ÷ R. As it empties, its voltage drops, so the current falls and the emptying slows. The rule: in one time constant, the voltage falls to 37% of its start. That is the 63% turned round: 100% − 63% = 37%. The exact share is e^(−1), read "e to the minus one". On a calculator it is ${EM1}. Here RC = ${num(FILL.R)} × ${FILL.C} = ${TAU0} s, so 37% is left at ${TAU0} s.` },
     { show: true, pic: 'dis', name: 'The current dies away', vb: 336, dur: 3.6,
@@ -326,7 +326,7 @@
       hint: 'First cover I in the VIR triangle for the switch-on current: I = 10 V ÷ R. Then multiply by e^(−t/RC).',
       why: `First, cover I in the VIR triangle for the start: I = V ÷ R = ${VS} V ÷ 1 MΩ = ${num(iOf(1, 100, 0))} μA. Next, find RC: 1 × 100 = ${tauOf(1, 100)} s. Then, find t ÷ RC: 100 ÷ ${tauOf(1, 100)} = 1, one time constant. Last, multiply: i = ${num(iOf(1, 100, 0))} × e^(−1) = ${num(iOf(1, 100, 0))} × ${EM1} = ${num(A_IDIS, 2)} μA.` },
     { show: true, pic: 'nete', name: 'Energy in one part', vb: 310, dur: 4.0,
-      text: `Capacitors in parallel share one voltage, so for one capacitor's energy, find its group's voltage first. Take the ${WK_N.a} μF and ${WK_N.b} μF pair, in series with ${WK_N.c} μF, on ${WK_N.V} V again. First, cover V in the QCV triangle for the pair: V = Q ÷ C = ${grp(NW.q)} μC ÷ ${NW.pair} μF = ${NW.vp} V. Next, the ${WK_N.a} μF sits in the pair, so it has that ${NW.vp} V too. Then, μF to F, two rungs up: ${WK_N.a} ÷ 1,000 ÷ 1,000 = ${uF(WK_N.a)} F. Last, use ½CV²: ½ × ${uF(WK_N.a)} × ${NW.vp}² = ${num(NW.ea, 3)} J.` },
+      text: `Capacitors in parallel share one voltage, so for one capacitor's energy, find its group's voltage first. Take the ${WK_N.a} μF and ${WK_N.b} μF pair, in series with ${WK_N.c} μF, on ${WK_N.V} V again. First, cover V in the QCV triangle for the pair: V = Q ÷ C = ${grp(NW.q)} μC ÷ ${NW.pair} μF = ${NW.vp} V. Next, the ${WK_N.a} μF sits in the pair, so it has that ${NW.vp} V too. Then, keep C in μF and use ½CV²: ½ × ${WK_N.a} × ${NW.vp}² = ${grp(uJ(WK_N.a, NW.vp))} μJ. Last, J is two rungs up, so divide by 1,000,000: ${grp(uJ(WK_N.a, NW.vp))} ÷ 1,000,000 = ${num(NW.ea, 3)} J.` },
     { kind: 'typed', pic: 'mix', name: 'Energy in C₁', vb: 196, rdur: 0.8,
       ans: 'ec1', alabel: 'Energy in C₁', unit: 'J', answer: A_EC1, decimals: 3, want: '0.256 J', mark: '0.256 J',
       slips: [{ value: +(2 * E1).toFixed(3), hint: 'Energy is ½CV².' },
@@ -334,17 +334,17 @@
         { value: +EJ(C1, VM).toFixed(3), hint: 'C₁ has only the pair\'s 160 V.' }],
       task: 'Back to the network on 240 V. How much energy does C₁ store, in J to three decimal places?',
       hint: 'First find the pair\'s voltage: cover V in the QCV triangle, V = Q ÷ C. C₁ sits in the pair, so it has that voltage.',
-      why: `First, cover V in the QCV triangle for the pair: V = Q ÷ C = ${QMU} μC ÷ ${CPAIR} μF = ${A_VPAIR} V. Next, F is two rungs up from μF: ${C1} ÷ 1,000 ÷ 1,000 = ${uF(C1)} F. Last, use ½CV²: W = ½ × ${uF(C1)} × ${A_VPAIR}² = ${num(A_EC1, 3)} J. C₂ holds ${num(E2, 3)} J and C₃ holds ${num(E3, 3)} J.` },
+      why: `First, cover V in the QCV triangle for the pair: V = Q ÷ C = ${QMU} μC ÷ ${CPAIR} μF = ${A_VPAIR} V. Next, keep C in μF and use ½CV²: W = ½ × ${C1} × ${A_VPAIR}² = ${grp(uJ(C1, A_VPAIR))} μJ. Last, J is two rungs up, so divide by 1,000,000: W = ${grp(uJ(C1, A_VPAIR))} ÷ 1,000,000 = ${num(A_EC1, 3)} J. C₂ holds ${num(E2, 3)} J and C₃ holds ${num(E3, 3)} J.` },
     { kind: 'pick', id: 'spot', pic: 'spot', name: 'Spot the slip', vb: 266, rdur: 0.8,
       task: 'Which line holds the slip?', read: 'Which line holds the slip?',
       opts: BL.lines.map((x, k) => 'Line ' + (k + 1)), want: 'Line ' + SLIP,
       hint: 'Name the rule each line uses. Do capacitors in parallel add, or take product over sum?',
       hints: {
-        'Line 1': 'Line 1 is right. A megohm is a million ohms, so ' + num(BR) + ' MΩ is ' + grp(BL.ohm) + ' Ω.',
-        'Line 3': 'Line 3 is right. A microfarad is a millionth of a farad, so ' + grp(BL.c) + ' μF is ' + num(BL.F) + ' F.',
-        'Line 4': 'Line 4 is right. It multiplies the R and C above it, in ohms and farads, and ' + grp(BL.ohm) + ' × ' + num(BL.F) + ' is ' + grp(num(BL.rc)) + '. The slip is in a line it uses.',
+        'Line 1': 'Line 1 is right. MΩ × μF gives seconds, so R stays as ' + num(BR) + ' MΩ.',
+        'Line 3': 'Line 3 is right. The time constant is R × C, and it puts in the R and the C above it, as written.',
+        'Line 4': 'Line 4 is right. MΩ × μF gives seconds, and ' + num(BR) + ' × ' + grp(BL.c) + ' is ' + grp(num(BL.rc)) + '. The slip is in a line it uses.',
       },
-      why: `First, line ${SLIP} takes product over sum, the rule for resistors in parallel. Next, capacitors swap the resistor rules, so in parallel they add: ${BOK.lines[SLIP - 1]}. Last, carry it through: ${grp(BOK.c)} μF is ${num(BOK.F)} F, so RC = ${grp(BOK.ohm)} × ${num(BOK.F)} = ${grp(num(BOK.rc))} s. The slip made the time constant far too short, so the capacitors would stay live longer than it says.` },
+      why: `First, line ${SLIP} takes product over sum, the rule for resistors in parallel. Next, capacitors swap the resistor rules, so in parallel they add: ${BOK.lines[SLIP - 1]}. Last, carry it through: MΩ × μF gives seconds, so RC = ${num(BR)} × ${grp(BOK.c)} = ${grp(num(BOK.rc))} s. The slip made the time constant far too short, so the capacitors would stay live longer than it says.` },
   ];
   const FINISH = 'Cover V in the QCV triangle for a capacitor\'s voltage: V = Q ÷ C. In parallel, capacitances add. In series, their reciprocals add: the resistor rules swapped. The energy stored is ½CV². Charging through a resistor, a capacitor reaches 63% in one time constant, RC. Discharging, 37% is left.';
 
@@ -562,20 +562,19 @@
       if (sh && !qo && V >= 6) tx(X(2 * Q / 3), Y(V / 3) + 4.5, 'energy', 'tb k-nohalo');
     });
     if (qo) {
-      const F = num(Cv / 1e6), Cq = num(Cv / 1e6 * V), mC = num(Q, 1) + ' mC';
+      const uC = grp(Cv * V), mC = num(Q, 1) + ' mC';
+      part(A(2.4), 0, () => triangle(114, 167, 76, 54, 'Q', false));
       part(A(3.2), 0, () => tx(X(Q) - 12, Y(V) - 10, 'Q = ' + mC, 'nv', 'end'));
-      REC.rows.push({ s: '1. μF to F, two rungs up: C = ' + Cv + ' ÷ 1,000 ÷ 1,000 = ' + F + ' F', a: A(2.4), out: true },
-        { s: '2. Multiply by the volts: Q = ' + F + ' × ' + V + ' = ' + Cq + ' C', a: A(2.8), out: true },
-        { s: '3. C to mC, one rung down: Q = ' + Cq + ' × 1,000 = ' + mC, a: A(3.2), out: true, end: true });
-      REC.said = 'A ' + Cv + ' microfarad capacitor, two plates with an insulator between them, across ' + V + ' V, with ' + V + ' plus signs on one plate and as many minus signs on the other. Below, a straight line of voltage against charge, reaching ' + mC + ' at ' + V + ' V.';
+      REC.rows.push({ s: '1. Cover Q and multiply, μF × V gives μC: Q = ' + Cv + ' × ' + V + ' = ' + uC + ' μC', a: A(2.4), out: true },
+        { s: '2. μC to mC, one rung up: Q = ' + uC + ' ÷ 1,000 = ' + mC, a: A(3.2), out: true, end: true });
+      REC.said = 'A small QCV triangle with Q covered: Q = C × V. A ' + Cv + ' microfarad capacitor, two plates with an insulator between them, across ' + V + ' V, with ' + V + ' plus signs on one plate and as many minus signs on the other. Below, a straight line of voltage against charge, reaching ' + mC + ' at ' + V + ' V.';
       return;
     }
     if (wk) {
-      const F = num(Cv / 1e6), J = num(EJ(Cv, V)), mJ = num(wOf(Cv, V), 1) + ' mJ';
+      const uJ = grp(0.5 * Cv * V * V), mJ = num(wOf(Cv, V), 1) + ' mJ';
       part(A(3.5), 0, () => tx(X(2 * Qm / 3), Y(VS / 3) + 5, mJ, 'nv k-nohalo'));
-      REC.rows.push({ s: '1. μF to F, two rungs up: C = ' + Cv + ' ÷ 1,000 ÷ 1,000 = ' + F + ' F', a: A(2.6), out: true },
-        { s: '2. Put it in the rule: W = ½ × ' + F + ' × ' + V + '² = ' + J + ' J', a: A(3.0), out: true },
-        { s: '3. J to mJ, one rung down: W = ' + J + ' × 1,000 = ' + mJ, a: A(3.5), out: true, end: true });
+      REC.rows.push({ s: '1. Put C in μF into the rule, μF × V² gives μJ: W = ½ × ' + Cv + ' × ' + V + '² = ' + uJ + ' μJ', a: A(2.6), out: true },
+        { s: '2. μJ to mJ, one rung up: W = ' + uJ + ' ÷ 1,000 = ' + mJ, a: A(3.5), out: true, end: true });
       REC.said = 'A ' + Cv + ' microfarad capacitor across ' + V + ' V. Below, its line of voltage against charge, with the triangle under it shaded up to ' + num(Qm, 1) + ' mC. The triangle stores ' + mJ + '.';
       return;
     }
@@ -777,12 +776,10 @@
     part(A(0.4), 0, () => tx(150, 52, 'R = ' + num(R, 1) + ' MΩ', 't'));
     part(A(0.7), 0, () => tx(252, 70, 'C = ' + C + ' μF', 't', 'start'));
     if (wk) {
-      const ohm = grp(R * 1e6), F = num(C / 1e6), rc = num(R * 1e6 * (C / 1e6));
-      part(A(3.0), 0, () => tx(150, 88, 'RC = ' + rc + ' s', 'nv'));
-      REC.rows.push({ s: '1. MΩ to Ω, two rungs down: R = ' + num(R, 1) + ' × 1,000 × 1,000 = ' + ohm + ' Ω', a: A(1.4), out: true },
-        { s: '2. μF to F, two rungs up: C = ' + C + ' ÷ 1,000 ÷ 1,000 = ' + F + ' F', a: A(1.9), out: true },
-        { s: '3. Multiply: RC = ' + ohm + ' × ' + F + ' = ' + rc + ' s', a: A(2.6), out: true },
-        { s: 'Shortcut, the rungs cancel: ' + num(R, 1) + ' × ' + C + ' = ' + num(R * C) + ' s', a: A(3.0), out: true, end: true });
+      const rc = num(R * C);                                      // MΩ × μF = s
+      part(A(2.6), 0, () => tx(150, 88, 'RC = ' + rc + ' s', 'nv'));
+      REC.rows.push({ s: '1. Keep R in MΩ and C in μF, MΩ × μF gives seconds: R = ' + num(R, 1) + ', C = ' + C, a: A(1.4), out: true },
+        { s: '2. Multiply: RC = ' + num(R, 1) + ' × ' + C + ' = ' + rc + ' s', a: A(2.6), out: true, end: true });
       REC.said = 'A 10 V supply charging a ' + C + ' microfarad capacitor through a ' + num(R, 1) + ' megohm resistor. The time constant is ' + rc + ' s.';
       return;
     }
@@ -914,12 +911,12 @@
     part(AO(en ? 1.4 : 2.4), 0, () => tx(130, 202, 'the pair: ' + n.vp + ' V', 'nv'));
     if (!en) part(AO(3.0), 0, () => tx(250, 202, n.vc + ' V', 'nv'));
     else part(AO(3.2), 0, () => tx(130, 224, WK_N.a + ' μF: ' + num(n.ea, 3) + ' J', 'nv'));
-    const F = num(WK_N.a / 1e6);
+    const mu = grp(uJ(WK_N.a, n.vp));                             // ½CV² in μJ
     part(AO(en ? 1.4 : 2.4), 0, () => coverV(en ? 244 : 222));
     if (en) REC.rows.push({ s: '1. Cover V for the pair: V = Q ÷ C = ' + grp(n.q) + ' μC ÷ ' + n.pair + ' μF = ' + n.vp + ' V', a: AO(1.4), out: true },
       { s: '2. The ' + WK_N.a + ' μF shares the pair\'s ' + n.vp + ' V', a: AO(2.0), out: true },
-      { s: '3. μF to F, two rungs up: C = ' + WK_N.a + ' ÷ 1,000 ÷ 1,000 = ' + F + ' F', a: AO(2.6), out: true },
-      { s: '4. Use ½CV²: W = ½ × ' + F + ' × ' + n.vp + '² = ' + num(n.ea, 3) + ' J', a: AO(3.2), out: true, end: true });
+      { s: '3. Use ½CV², μF × V² gives μJ: W = ½ × ' + WK_N.a + ' × ' + n.vp + '² = ' + mu + ' μJ', a: AO(2.6), out: true },
+      { s: '4. μJ to J, two rungs up: W = ' + mu + ' ÷ 1,000,000 = ' + num(n.ea, 3) + ' J', a: AO(3.2), out: true, end: true });
     else REC.rows.push({ s: '1. Find the pair: C = ' + WK_N.a + ' + ' + WK_N.b + ' = ' + n.pair + ' μF', a: AO(1.2), out: true },
       { s: '2. mC to μC, one rung down: Q = ' + num(n.q / 1000, 1) + ' × 1,000 = ' + grp(n.q) + ' μC', a: AO(1.8), out: true },
       { s: '3. Cover V and divide: the pair\'s V = ' + grp(n.q) + ' ÷ ' + n.pair + ' = ' + n.vp + ' V', a: AO(2.4), out: true },
@@ -1290,13 +1287,21 @@
     T = keepT; phase = keepP; paint();
     return ok;
   });
-  K.check('Spot the slip: line 2 combines the parallel pair by the resistor rule, 680 × 820 ÷ 1,500 = 372 μF, so it differs from the right line, 680 + 820 = 1,500 μF; line 1 matches its rule, and lines 3 and 4 follow theirs on the line above as written, 0.000372 F and 93 s, which corrected give 0.0015 F and 375 s', () => {
+  K.check('The energies in joules are worked in μF, giving μJ, then two rungs up: ½ × 10 × 100² = 50,000 μJ = 0.050 J and ½ × 20 × 160² = 256,000 μJ = 0.256 J, each the same as ½CV² in farads, and both written in the words', () => {
+    const words = STEPS.map((d) => (d.text || '') + ' ' + (d.why || '')).join(' ');
+    return uJ(WK_N.a, NW.vp) === 50000 && uJ(C1, A_VPAIR) === 256000 &&
+      near(uJ(WK_N.a, NW.vp) / 1e6, NW.ea, 1e-12) && near(uJ(C1, A_VPAIR) / 1e6, EJ(C1, VPAIR), 1e-12) &&
+      num(uJ(WK_N.a, NW.vp) / 1e6, 3) === '0.050' && num(uJ(C1, A_VPAIR) / 1e6, 3) === num(A_EC1, 3) &&
+      uJ(CA, VS) === 23500 && uJ(WK_E.C, WK_E.V) === 11000 && uJ(C0, VS) === 5000 &&
+      ['50,000 μJ', '256,000 μJ', '23,500 μJ', '11,000 μJ', '5,000 μJ'].every((m) => words.indexOf(m) >= 0);
+  });
+  K.check('Spot the slip: line 2 combines the parallel pair by the resistor rule, 680 × 820 ÷ 1,500 = 372 μF, so it differs from the right line, 680 + 820 = 1,500 μF; line 1 keeps R at 0.25 MΩ, and lines 3 and 4 follow their rule on the line above as written, MΩ × μF giving seconds, 0.25 × 372 = 93 s, which corrected gives 0.25 × 1,500 = 375 s', () => {
     const val = (s) => +s.split('=').pop().replace(/[^0-9.]/g, '');
     const bad = BL.lines, okL = BOK.lines;
     return bad.length === 4 && bad[SLIP - 1] !== okL[SLIP - 1] && bad[0] === okL[0] &&
-      val(bad[0]) === BR * 1e6 && val(bad[1]) === Math.round(BC[0] * BC[1] / (BC[0] + BC[1])) && val(okL[1]) === BC[0] + BC[1] &&
-      val(bad[2]) === val(bad[1]) / 1e6 && val(okL[2]) === val(okL[1]) / 1e6 &&
-      near(val(bad[3]), val(bad[0]) * val(bad[2]), 1e-9) && near(val(okL[3]), val(okL[0]) * val(okL[2]), 1e-9) &&
+      val(bad[0]) === BR && val(bad[1]) === Math.round(BC[0] * BC[1] / (BC[0] + BC[1])) && val(okL[1]) === BC[0] + BC[1] &&
+      [[bad, val(bad[1])], [okL, val(okL[1])]].every((p) => p[0][2] === 'RC = R × C = ' + num(BR) + ' MΩ × ' + grp(p[1]) + ' μF' &&
+        p[0][3].indexOf('RC = ' + num(BR) + ' × ' + grp(p[1]) + ' = ') === 0 && near(val(p[0][3]), BR * p[1], 1e-9) && near(BR * p[1], BR * 1e6 * (p[1] / 1e6), 1e-9)) &&
       val(bad[1]) === 372 && val(bad[3]) === 93 && val(okL[1]) === 1500 && val(okL[3]) === 375 &&
       STEPS[STEPS.length - 1].why.indexOf(okL[1]) >= 0 && STEPS[STEPS.length - 1].why.indexOf('375 s') >= 0;
   });

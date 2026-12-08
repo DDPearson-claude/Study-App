@@ -178,7 +178,7 @@
     PTS.forEach((p) => { const r = p[1] - lineAt(m, c, p[0]); if (Math.abs(r) <= (tol || 1e-6)) t.on++; else if (r > 0) t.up++; else t.dn++; });
     return t;
   }
-  // Two readings fix a straight-line law: take one from the other and the intercept cancels.
+  // Two readings fix a straight-line law: rise over run gives the gradient, then the intercept is a reading less its stretch.
   const PUL = [[40, 25], [70, 43]];
   function law2(p, q) { const a = (q[1] - p[1]) / (q[0] - p[0]); return { a, b: clean(p[1] - a * p[0]) }; }
   // The quadratic formula: x = (−b ± √(b² − 4ac)) ÷ 2a.
@@ -217,8 +217,13 @@
   const QA_PAIRS = [];
   for (let k = 1; k * k <= Math.abs(QA[2]); k++) if (Math.abs(QA[2]) % k === 0) QA_PAIRS.push([k, Math.abs(QA[2]) / k]);
   const QPOLY = '_x_² ' + sg(QA[1]) + '_x_ ' + sg(QA[2]), QBR = '(_x_ ' + sg(QA_P[0]) + ')(_x_ ' + sg(QA_P[1]) + ')';
-  // The strip's first and last readings fix its law.
+  // The strip's first and last readings fix its law: rise over run for m, then back to no load for c.
   const ST_L = law2(PTS[0], PTS[PTS.length - 1]);
+  const ST_A = PTS[0], ST_B = PTS[PTS.length - 1];
+  const RISE = ST_B[1] - ST_A[1], RUN = ST_B[0] - ST_A[0];                    // 99 − 45 = 54 cm over 28 − 4 = 24 N
+  const STEP_R = LENS[1] - LENS[0], STEP_F = LOADS[1] - LOADS[0];            // the small step: 9 cm up for 4 N across
+  const STR_A = clean(ST_L.a * ST_A[0]), STR_B = clean(ST_L.a * ST_B[0]);    // the stretch at 4 N (9 cm) and at 28 N (63 cm)
+  const CHK_B = clean(STR_B + ST_L.b);                                       // 63 + 36 = 99 cm, the other reading
   // A log to three places, for checking a log law with numbers.
   const LGS = (v) => num(Math.log10(v), 3);
   const strip = (s) => String(s).replace(/[`*_]/g, '').replace(/\^\{([^}]+)\}/g, '$1');
@@ -288,19 +293,23 @@
       read: 'The question is the value of (5 log m⁴ − 3 log m²) ÷ (2 log m³), as a number to two decimal places.',
       hint: 'First drop each power to the front, so every term is a number times log m. More in Exponentials and logarithms, The log laws and decibels.',
       why: 'First, drop each power to the front: 5 log m⁴ = 20 log m, 3 log m² = 6 log m and 2 log m³ = 6 log m. Next, combine the top: 20 log m − 6 log m = 14 log m. Last, log m cancels: 14 ÷ 6 = 7/3, which is 2.33.' },
-    { show: true, pic: 'fit', name: 'Fit a straight line', vb: 324, dur: 3.9,
-      text: 'A composite strip stretches as you load it from 4 N to 28 N. Its seven readings lie on a straight line, `L = mF + c`. Read it as "length equals gradient times load, plus intercept". The *gradient* m tilts the line. It is the stretch in cm for each newton. The *intercept* c lifts it. It is the length with no load, where F = 0. Tilt and lift the line until it passes through all seven points.',
-      read: 'A composite strip stretches as it is loaded from 4 N to 28 N. Its seven readings lie on a straight line, L = mF + c. The gradient m tilts the line. It is the stretch in cm for each newton. The intercept c lifts it. It is the length with no load. Set to L = 2.25F + 36, the line passes through all seven points.',
+    { show: true, pic: 'fit', name: 'What the law says', vb: 324, dur: 3.9,
+      text: 'How long is the strip for any load? A composite strip stretches as you load it from 4 N to 28 N. Its length is the stretch for each newton times the load, plus the length with nothing on it. Written short, that is `L = mF + c`. L is the length and F is the load. m is the stretch for each newton. c is the length with no load. m is called the *gradient*. It sets how steep the line is. c is called the *intercept*. It is where the line meets the length axis. You know a gradient already. On a V–I graph of a resistor, the slope is the resistance, the volts for each amp. Tilt and lift the line until it passes through all seven points.',
+      read: 'A composite strip stretches as it is loaded from 4 N to 28 N. Its length is the stretch for each newton times the load, plus the length with nothing on it, L = mF + c. m is the stretch for each newton, called the gradient. It tilts the line. c is the length with no load, called the intercept. It is where the line meets the length axis. Set to L = 2.25F + 36, the line passes through all seven points.',
       still: { grad: 2.25, icpt: 36 } },
-    { show: true, pic: 'two', name: 'Two readings fix it', vb: 304, dur: 3.6,
-      text: 'Two readings fix a straight line, just as two points fix a ruler. First, put ' + PTS[6][1] + ' cm at ' + PTS[6][0] + ' N and ' + PTS[0][1] + ' cm at ' + PTS[0][0] + ' N into `L = mF + c`: `' + PTS[6][1] + ' = ' + PTS[6][0] + 'm + c` and `' + PTS[0][1] + ' = ' + PTS[0][0] + 'm + c`. Next, take one from the other, so c cancels: `' + (PTS[6][1] - PTS[0][1]) + ' = ' + (PTS[6][0] - PTS[0][0]) + 'm`, so `m = ' + (PTS[6][1] - PTS[0][1]) + ' ÷ ' + (PTS[6][0] - PTS[0][0]) + ' = ' + num(ST_L.a) + '`. Last, put m back: `' + PTS[0][1] + ' = ' + num(ST_L.a) + ' × ' + PTS[0][0] + ' + c` `= ' + num(ST_L.a * PTS[0][0]) + ' + c`, so `c = ' + num(ST_L.b) + '`. The law is `L = ' + num(ST_L.a) + 'F + ' + num(ST_L.b) + '`.' },
+    { show: true, pic: 'rise', name: 'Find m: rise over run', vb: 326, dur: 3.8,
+      text: 'How much longer does the strip get for each newton? Just use *rise over run*. The rule to remember: `m = change in L ÷ change in F`. Take two readings, ' + ST_A[1] + ' cm at ' + ST_A[0] + ' N and ' + ST_B[1] + ' cm at ' + ST_B[0] + ' N. First, find the rise: `' + ST_B[1] + ' − ' + ST_A[1] + ' = ' + RISE + ' cm`. Next, find the run: `' + ST_B[0] + ' − ' + ST_A[0] + ' = ' + RUN + ' N`. Last, divide: `m = ' + RISE + ' ÷ ' + RUN + ' = ' + num(ST_L.a) + '`. That is ' + num(ST_L.a) + ' cm for each newton. The small triangle says the same. It goes ' + STEP_F + ' N across and ' + STEP_R + ' cm up, and `' + STEP_R + ' ÷ ' + STEP_F + ' = ' + num(STEP_R / STEP_F) + '` too.' },
+    { show: true, pic: 'zero', name: 'Find c: back to no load', vb: 332, dur: 3.8,
+      text: 'Now find c, the length with no load. Go back down the line to F = 0. The rule: `c = L − m × F`. It works at any reading. Take ' + ST_A[1] + ' cm at ' + ST_A[0] + ' N. First, work out the stretch at ' + ST_A[0] + ' N: `' + num(ST_L.a) + ' × ' + ST_A[0] + ' = ' + num(STR_A) + ' cm`. Next, take it off: `c = ' + ST_A[1] + ' − ' + num(STR_A) + ' = ' + num(ST_L.b) + ' cm`. That is where the line meets the length axis. So the law is `L = ' + num(ST_L.a) + 'F + ' + num(ST_L.b) + '`. Check it with the other reading: `' + num(ST_L.a) + ' × ' + ST_B[0] + ' + ' + num(ST_L.b) + '` `= ' + num(STR_B) + ' + ' + num(ST_L.b) + ' = ' + num(CHK_B) + ' cm`. That is the length measured.' },
+    { show: true, pic: 'eqns', name: 'The same sum as two equations', vb: 314, dur: 4.0,
+      text: 'Some questions ask for this as *simultaneous equations*. That just means two equations that are true together. It is the same sum, written out. First, write each reading as an equation: `' + ST_B[1] + ' = ' + ST_B[0] + 'm + c` and `' + ST_A[1] + ' = ' + ST_A[0] + 'm + c`. Next, take the bottom one from the top one. c takes away to nothing, leaving `' + RISE + ' = ' + RUN + 'm`. That is just rise over run again, `' + ST_B[1] + ' − ' + ST_A[1] + '` over `' + ST_B[0] + ' − ' + ST_A[0] + '`. Last, divide by ' + RUN + ': `m = ' + RISE + ' ÷ ' + RUN + ' = ' + num(ST_L.a) + '`. Then find c as before: `c = ' + ST_A[1] + ' − ' + num(ST_L.a) + ' × ' + ST_A[0] + ' = ' + num(ST_L.b) + '`.' },
     { kind: 'typed', pic: 'pulley', name: 'Two readings', vb: 324, rdur: 2.0,
       ans: 'pa', alabel: 'Gradient a', unit: '', answer: +PUL_L.a.toFixed(2), decimals: 2, want: '0.6', mark: '= 0.6',
-      slips: [{ value: +(30 / 18).toFixed(2), hint: 'That is the change in W ÷ the change in P, upside down. Divide the change in P by the change in W.' },
-        { value: PUL[0][1] / PUL[0][0], hint: '25 ÷ 40 forces the line through zero. Use the change between the two readings.' }],
+      slips: [{ value: +(30 / 18).toFixed(2), hint: 'That is run over rise, upside down. Rise over run: the change in P ÷ the change in W.' },
+        { value: PUL[0][1] / PUL[0][0], hint: '25 ÷ 40 uses one reading on its own, as if the line went through zero. Rise over run takes the change between the two readings.' }],
       task: 'A lifting pulley needs 25 N of effort to raise 40 N, and 43 N to raise 70 N. Its law is P = aW + b. What is a?',
-      hint: 'First put each reading into P = aW + b. More in Linear systems, Elimination.',
-      why: 'First, put each reading into P = aW + b: 43 = 70a + b and 25 = 40a + b. Next, take one from the other, so b cancels: 18 = 30a. Last, divide: a = 18 ÷ 30 = 0.6. Put it back and b = 25 − 0.6 × 40 = 1 N.' },
+      hint: 'Rise over run: the change in P ÷ the change in W.',
+      why: 'Step 1, find the rise: 43 − 25 = 18 N. Step 2, find the run: 70 − 40 = 30 N. Step 3, divide: a = 18 ÷ 30 = 0.6. Then b = 25 − 0.6 × 40 = 25 − 24 = 1 N. As two equations, 43 = 70a + b take away 25 = 40a + b gives 18 = 30a, the same sum.' },
     { show: true, pic: 'common', name: 'A common factor', vb: 284, dur: 3.8,
       text: '*Factorising* is just expanding in reverse. You pull out what every term shares and put it in front of a bracket. Take ' + CF[0] + 'x + ' + CF[1] + 'xy − ' + CF[2] + 'xz. First, find what every term shares. Each has an x, and ' + CF[0] + ' does not go into ' + CF[2] + '. So x is all they share. Next, divide each term by x. That leaves ' + CF[0] + ', ' + CF[1] + 'y and ' + CF[2] + 'z. Last, write x in front of a bracket: x(' + CF[0] + ' + ' + CF[1] + 'y − ' + CF[2] + 'z). Expand it to check.' },
     { kind: 'pick', pic: 'factor', name: 'Take out the factor', vb: (sv) => (sv ? 190 : 92), rdur: 1.8,
@@ -537,20 +546,20 @@
 
   // ---------- graphs ----------
   const ML = 44, MR = 12, MT = 28, PW = 340 - ML - MR, PH = 250;
-  function geo(v) { return { v, px: (x) => ML + (x - v.x0) / (v.x1 - v.x0) * PW, py: (y) => MT + PH - (y - v.y0) / (v.y1 - v.y0) * PH }; }
+  function geo(v, b) { const t = b ? b.t : MT, h = b ? b.h : PH; return { v, t, h, px: (x) => ML + (x - v.x0) / (v.x1 - v.x0) * PW, py: (y) => t + h - (y - v.y0) / (v.y1 - v.y0) * h }; }
   function marks(a, b, s) { const o = []; for (let k = Math.ceil(a / s - 1e-9); k * s <= b + 1e-9; k++) o.push(Math.round(k * s * 1e6) / 1e6); return o; }
   // The grid, both axes (through zero where zero is on the graph), the scale numbers and the axis names.
   function grid(G, xn, yn) {
     const v = G.v;
-    marks(v.x0, v.x1, v.xg).forEach((x) => ln(G.px(x), MT, G.px(x), MT + PH, 'gl'));
+    marks(v.x0, v.x1, v.xg).forEach((x) => ln(G.px(x), G.t, G.px(x), G.t + G.h, 'gl'));
     marks(v.y0, v.y1, v.yg).forEach((y) => ln(ML, G.py(y), ML + PW, G.py(y), 'gl'));
-    const ya = v.y0 < 0 && v.y1 > 0 ? G.py(0) : MT + PH, xa = v.x0 < 0 && v.x1 > 0 ? G.px(0) : ML;
+    const ya = v.y0 < 0 && v.y1 > 0 ? G.py(0) : G.t + G.h, xa = v.x0 < 0 && v.x1 > 0 ? G.px(0) : ML;
     ln(ML, ya, ML + PW, ya, 'ax');
-    ln(xa, MT, xa, MT + PH, 'ax');
-    marks(v.x0, v.x1, v.xl).forEach((x) => { const s = num(x), w = tw(s, 'tk'); tx(K.clamp(G.px(x), w / 2 + 2, 338 - w / 2), MT + PH + 19, s, 'tk'); });
+    ln(xa, G.t, xa, G.t + G.h, 'ax');
+    marks(v.x0, v.x1, v.xl).forEach((x) => { const s = num(x), w = tw(s, 'tk'); tx(K.clamp(G.px(x), w / 2 + 2, 338 - w / 2), G.t + G.h + 19, s, 'tk'); });
     marks(v.y0, v.y1, v.yl).forEach((y) => tx(ML - 7, G.py(y) + 4.5, num(y), 'tk', 'end'));
-    tx(8, MT - 12, yn, 'at', 'start');
-    tx(ML + PW, MT + PH + 38, xn, 'at', 'end');
+    tx(8, G.t - 12, yn, 'at', 'start');
+    tx(ML + PW, G.t + G.h + 38, xn, 'at', 'end');
   }
   // A curve y = f(x) from xa to xb, lifted where it leaves the graph.
   function curve(G, f, xa, xb, cls) {
@@ -938,17 +947,100 @@
     REC.rows = [{ s: 'Law: `_L_ = ' + num(p.grad) + '_F_ + ' + num(p.icpt) + '`' + (t.on === PTS.length ? ', through all seven points' : ''), a: 1, end: true }];
     REC.said = 'The strip\'s seven test points, from 45 cm at 4 N to 99 cm at 28 N, and the line L = ' + num(p.grad) + 'F + ' + num(p.icpt) + '. ' + t.on + ' of the 7 points sit on it, ' + t.up + ' above it and ' + t.dn + ' below it.';
   }
-  // Two readings fix the strip's law: take one from the other, then put m back.
-  function drawTwo() {
-    const A = (t) => arr(t), P0 = PTS[0], P1 = PTS[PTS.length - 1], L = ST_L, dl = P1[1] - P0[1], dF = P1[0] - P0[0], mc = clean(L.a * P0[0]);
-    part(A(0.4), 0, () => tx(16, 24, '1  put each reading into _L_ = _mF_ + _c_', 'tl', 'start'));
-    part(A(0.6), 0, () => { tx(170, 52, P1[1] + ' = ' + P1[0] + '_m_ + _c_', 'big'); tx(170, 80, P0[1] + ' = ' + P0[0] + '_m_ + _c_', 'big'); });
-    part(A(1.2), 0, () => tx(16, 118, '2  take one from the other: _c_ cancels', 'tl', 'start'));
-    part(A(1.4), 0, () => { tx(170, 146, dl + ' = ' + dF + '_m_', 'big'); tx(170, 170, 'so _m_ = ' + dl + ' ÷ ' + dF + ' = ' + num(L.a), 't'); });
-    part(A(2.0), 0, () => tx(16, 206, '3  put _m_ back into ' + P0[1] + ' = ' + P0[0] + '_m_ + _c_', 'tl', 'start'));
-    part(A(2.2), 0, () => { tx(170, 232, P0[1] + ' = ' + num(L.a) + ' × ' + P0[0] + ' + _c_ = ' + num(mc) + ' + _c_', 't'); tx(170, 256, 'so _c_ = ' + P0[1] + ' − ' + num(mc) + ' = ' + num(L.b) + ' cm', 't'); });
-    part(A(2.8), 0, () => tx(170, 292, '_L_ = ' + num(L.a) + '_F_ + ' + num(L.b), 'big nv'));
-    REC.said = 'Step 1, put each reading into L = mF + c: ' + P1[1] + ' = ' + P1[0] + 'm + c and ' + P0[1] + ' = ' + P0[0] + 'm + c. Step 2, take one from the other and c cancels: ' + dl + ' = ' + dF + 'm, so m = ' + num(L.a) + '. Step 3, put m back: ' + P0[1] + ' = ' + num(L.a) + ' × ' + P0[0] + ' + c = ' + num(mc) + ' + c, so c = ' + num(L.b) + ' cm. The law is L = ' + num(L.a) + 'F + ' + num(L.b) + '.';
+  // The strip's law found in parts, each on a picture of its own. Each worked row is a step's name (teal)
+  // with its numbers beside it, at a column of its own; a closing row sits in the middle.
+  const BOXS = { t: 26, h: 150 };
+  const VR = { x0: 0, x1: 32, xg: 4, xl: 4, y0: 0, y1: 120, yg: 20, yl: 20 };
+  const VZ = { x0: 0, x1: 12, xg: 4, xl: 4, y0: 10, y1: 70, yg: 10, yl: 10 };
+  const RISE_COL = 176, ZERO_COL = 190;
+  const RISE_ROWS = [
+    [244, '1  find the rise', ST_B[1] + ' − ' + ST_A[1] + ' = ' + RISE + ' cm', 't', 0.8],
+    [268, '2  find the run', ST_B[0] + ' − ' + ST_A[0] + ' = ' + RUN + ' N', 't', 1.6],
+    [292, '3  divide', '_m_ = ' + RISE + ' ÷ ' + RUN + ' = ' + num(ST_L.a), 'tb nv', 2.4],
+    [318, 'the small step: ' + STEP_R + ' cm ÷ ' + STEP_F + ' N = ' + num(STEP_R / STEP_F) + ' too', null, 'mu', 3.1]];
+  const ZERO_ROWS = [
+    [244, '1  find the stretch at ' + ST_A[0] + ' N', num(ST_L.a) + ' × ' + ST_A[0] + ' = ' + num(STR_A) + ' cm', 't', 0.8],
+    [268, '2  take it off', '_c_ = ' + ST_A[1] + ' − ' + num(STR_A) + ' = ' + num(ST_L.b) + ' cm', 't', 1.8],
+    [298, '_L_ = ' + num(ST_L.a) + '_F_ + ' + num(ST_L.b), null, 'big nv', 2.6],
+    [322, 'check at ' + ST_B[0] + ' N: ' + num(ST_L.a) + ' × ' + ST_B[0] + ' + ' + num(ST_L.b) + ' = ' + num(STR_B) + ' + ' + num(ST_L.b) + ' = ' + num(CHK_B) + ' cm', null, 'mu', 3.1]];
+  // Each worked row: its name at the left and its numbers in their column, or one row in the middle.
+  function workRows(rows, col, A) {
+    rows.forEach((r) => part(A(r[4]), 0, () => {
+      if (r[2] == null) { tx(170, r[0], r[1], r[3]); return; }
+      tx(16, r[0], r[1], 'tl', 'start'); tx(col, r[0], r[2], r[3], 'start');
+    }));
+  }
+  // The strip's graph, the line and its readings, on a plot box of its own.
+  function stripGraph(V, G) {
+    grid(G, 'Load _F_ (N)', 'Length _L_ (cm)');
+    const cl = clipLine({ m: ST_L.a, c: ST_L.b }, V);
+    if (cl) ln(G.px(cl[0]), G.py(cl[1]), G.px(cl[2]), G.py(cl[3]), 'ln');
+    PTS.filter((p) => p[0] <= V.x1 && p[1] >= V.y0 && p[1] <= V.y1).forEach((p) => circ(G.px(p[0]), G.py(p[1]), 5, 'rd'));
+  }
+  // Find m: rise over run, from the first reading to the last. The rise goes up the right side of the
+  // big triangle, the run along its foot; then a small step above the line, 9 cm up and 4 N across.
+  function drawRise() {
+    const A = (t) => arr(t), G = geo(VR, BOXS);
+    stripGraph(VR, G);
+    const O = [G.px(ST_A[0]), G.py(ST_A[1])], Cn = [G.px(ST_B[0]), G.py(ST_A[1])], Tp = [G.px(ST_B[0]), G.py(ST_B[1])];
+    [O, Tp].forEach((q) => circ(q[0], q[1], 9, 'onr'));
+    tx(O[0] + 4, O[1] + 19, '(' + ST_A[0] + ', ' + ST_A[1] + ')', 'tb', 'start');
+    tx(Tp[0] - 8, Tp[1] - 10, '(' + ST_B[0] + ', ' + ST_B[1] + ')', 'tb', 'end');
+    part(A(0.4), 0, () => tx(ML + 8, G.t + 16, '_m_ = rise ÷ run', 'nv', 'start'));
+    part(A(0.8), 0, () => { arrow(Cn[0], Cn[1], Cn[0], Tp[1] + 10); tx(Cn[0] - 8, G.py(60) + 4, 'rise ' + RISE + ' cm', 'nv', 'end'); });
+    part(A(1.6), 0, () => { arrow(O[0] + 6, O[1], Cn[0] - 1, O[1]); tx(G.px((ST_A[0] + ST_B[0]) / 2 + 2), O[1] + 19, 'run ' + RUN + ' N', 'nv'); });
+    // The small step: up from the reading at 12 N to the height at 16 N, then across.
+    const s0 = PTS[2], s1 = PTS[3], S0 = [G.px(s0[0]), G.py(s0[1])], S1 = [G.px(s0[0]), G.py(s1[1])], S2 = [G.px(s1[0]), G.py(s1[1])];
+    part(A(2.9), 0, () => {
+      ln(S0[0], S0[1], S1[0], S1[1], 'sh'); ln(S1[0], S1[1], S2[0], S2[1], 'sh');
+      tx(S0[0] - 10, (S0[1] + S1[1]) / 2 + 1, STEP_R + ' cm', 'nv', 'end');
+      tx((S1[0] + S2[0]) / 2 - 4, S1[1] - 8, STEP_F + ' N', 'nv');
+    });
+    workRows(RISE_ROWS, RISE_COL, A);
+    REC.said = 'The strip\'s graph and its line, with the readings ' + ST_A[1] + ' cm at ' + ST_A[0] + ' N and ' + ST_B[1] + ' cm at ' + ST_B[0] + ' N ringed. m = rise ÷ run. A triangle joins them. Step 1, find the rise up its side: ' + ST_B[1] + ' − ' + ST_A[1] + ' = ' + RISE + ' cm. Step 2, find the run along its foot: ' + ST_B[0] + ' − ' + ST_A[0] + ' = ' + RUN + ' N. Step 3, divide: m = ' + RISE + ' ÷ ' + RUN + ' = ' + num(ST_L.a) + '. A small step above the line goes ' + STEP_R + ' cm up and ' + STEP_F + ' N across: ' + STEP_R + ' ÷ ' + STEP_F + ' = ' + num(STEP_R / STEP_F) + ' too.';
+  }
+  // Find c: a close-up of the line near no load. From the reading at 4 N, drop the stretch (9 cm) and
+  // go back 4 N to the length axis, where the line meets it at c.
+  function drawZero() {
+    const A = (t) => arr(t), G = geo(VZ, BOXS);
+    stripGraph(VZ, G);
+    const P = [G.px(ST_A[0]), G.py(ST_A[1])], K0 = [G.px(ST_A[0]), G.py(ST_L.b)], C0 = [G.px(0), G.py(ST_L.b)];
+    circ(P[0], P[1], 9, 'onr');
+    tx(P[0] - 9, P[1] - 10, '(' + ST_A[0] + ', ' + ST_A[1] + ')', 'tb', 'end');
+    part(A(0.4), 0, () => tx(ML + 8, G.t + 16, '_c_ = _L_ − _m_ × _F_', 'nv', 'start'));
+    part(A(0.8), 0, () => {
+      arrow(P[0], P[1] + 10, K0[0], K0[1]); tx(K0[0] + 8, (P[1] + K0[1]) / 2 + 11, num(STR_A) + ' cm', 'nv', 'start');
+      arrow(K0[0], K0[1], C0[0] + 9, C0[1]); tx((K0[0] + C0[0]) / 2 + 4, K0[1] + 19, ST_A[0] + ' N back', 'nv');
+    });
+    part(A(1.8), 0, () => {
+      circ(C0[0], C0[1], 6, 'pt'); circ(C0[0], C0[1], 2.5, 'ptc');
+      ln(C0[0] + 4, C0[1] + 7, C0[0] + 12, C0[1] + 35, 'ldr');
+      tx(C0[0] + 10, C0[1] + 49, '_c_ = ' + num(ST_L.b) + ' cm', 'nv', 'start');
+    });
+    workRows(ZERO_ROWS, ZERO_COL, A);
+    REC.said = 'A close-up of the strip\'s line from no load to 12 N, with the reading ' + ST_A[1] + ' cm at ' + ST_A[0] + ' N ringed. c = L − m × F. Step 1, find the stretch at ' + ST_A[0] + ' N: ' + num(ST_L.a) + ' × ' + ST_A[0] + ' = ' + num(STR_A) + ' cm, drawn as a drop of ' + num(STR_A) + ' cm and ' + ST_A[0] + ' N back to the length axis. Step 2, take it off: c = ' + ST_A[1] + ' − ' + num(STR_A) + ' = ' + num(ST_L.b) + ' cm, where the line meets the axis. The law is L = ' + num(ST_L.a) + 'F + ' + num(ST_L.b) + '. Check at ' + ST_B[0] + ' N: ' + num(ST_L.a) + ' × ' + ST_B[0] + ' + ' + num(ST_L.b) + ' = ' + num(STR_B) + ' + ' + num(ST_L.b) + ' = ' + num(CHK_B) + ' cm.';
+  }
+  // The same sum as two equations: each reading written as an equation, the bottom taken from the top so
+  // c goes, then divide; the equals signs line up so each row reads as the whole equation again.
+  const EQ_X = 158;
+  const EQ_ROWS = [
+    [24, '1  write each reading as an equation', null, 'tl', 0.4],
+    [52, String(ST_B[1]), ST_B[0] + '_m_ + _c_', 'big', 0.6], [80, String(ST_A[1]), ST_A[0] + '_m_ + _c_', 'big', 0.6],
+    [116, '2  take the bottom one from the top one', null, 'tl', 1.2],
+    [142, ST_B[1] + ' − ' + ST_A[1], ST_B[0] + '_m_ − ' + ST_A[0] + '_m_ + _c_ − _c_', 't', 1.4],
+    [170, String(RISE), RUN + '_m_', 'big', 1.7],
+    [194, 'just rise over run again: ' + ST_B[1] + ' − ' + ST_A[1] + ' over ' + ST_B[0] + ' − ' + ST_A[0], null, 'mu', 1.9],
+    [228, '3  divide by ' + RUN, null, 'tl', 2.4],
+    [254, '_m_', RISE + ' ÷ ' + RUN + ' = ' + num(ST_L.a), 'big nv', 2.6],
+    [286, '4  find _c_ as before', null, 'tl', 3.0],
+    [308, '_c_', ST_A[1] + ' − ' + num(ST_L.a) + ' × ' + ST_A[0] + ' = ' + num(ST_L.b), 't', 3.2]];
+  function drawEqns() {
+    const A = (t) => arr(t);
+    EQ_ROWS.forEach((r) => part(A(r[4]), 0, () => {
+      if (r[2] == null) { if (r[3] === 'tl') tx(16, r[0], r[1], 'tl', 'start'); else tx(170, r[0], r[1], r[3]); return; }
+      tx(EQ_X - 12, r[0], r[1], r[3], 'end'); tx(EQ_X, r[0], '=', r[3]); tx(EQ_X + 12, r[0], r[2], r[3], 'start');
+    }));
+    REC.said = 'Step 1, write each reading as an equation: ' + ST_B[1] + ' = ' + ST_B[0] + 'm + c and ' + ST_A[1] + ' = ' + ST_A[0] + 'm + c. Step 2, take the bottom one from the top one: ' + ST_B[1] + ' − ' + ST_A[1] + ' = ' + ST_B[0] + 'm − ' + ST_A[0] + 'm + c − c, so ' + RISE + ' = ' + RUN + 'm. That is just rise over run again, ' + ST_B[1] + ' − ' + ST_A[1] + ' over ' + ST_B[0] + ' − ' + ST_A[0] + '. Step 3, divide by ' + RUN + ': m = ' + RISE + ' ÷ ' + RUN + ' = ' + num(ST_L.a) + '. Step 4, find c as before: c = ' + ST_A[1] + ' − ' + num(ST_L.a) + ' × ' + ST_A[0] + ' = ' + num(ST_L.b) + '.';
   }
   function drawPulley(d, st, c) {
     const VP = { x0: 0, x1: 80, xg: 10, xl: 10, y0: 0, y1: 50, yg: 10, yl: 10 }, G = geo(VP), L = PUL_L;
@@ -1221,7 +1313,7 @@
   }
 
   // ---------- the picture for a step now; returns what it drew, for the checks ----------
-  const PIC = { pre: drawPre, tri: drawTri, rearr: drawRearr, res: drawRes, mul: drawMul, div: drawDiv, powpow: drawPowPow, ladder: drawLadder, half: drawHalf, neg: drawNeg, idx: drawIdx, logs: drawLogs, logpow: drawLogPow, logwork: drawLogWork, logq: drawLogq, fit: drawFit, two: drawTwo, pulley: drawPulley,
+  const PIC = { pre: drawPre, tri: drawTri, rearr: drawRearr, res: drawRes, mul: drawMul, div: drawDiv, powpow: drawPowPow, ladder: drawLadder, half: drawHalf, neg: drawNeg, idx: drawIdx, logs: drawLogs, logpow: drawLogPow, logwork: drawLogWork, logq: drawLogq, fit: drawFit, rise: drawRise, zero: drawZero, eqns: drawEqns, pulley: drawPulley,
     common: drawCommon, factor: drawFactor, area: drawArea, factq: drawFactQ, quad: drawQuad, qform: drawQForm, formula: drawFormula, tank: drawTank, meet0: drawMeet0, meet: drawMeet, logadd: drawLogAdd, logsub: drawLogSub, logsum: drawLogSum, logpick: drawLogPick, slip: drawSlip };
   function scene(i, st) {
     const d = STEPS[i], sv = solved(st);
@@ -1431,12 +1523,34 @@
   K.check('Spot the slip: every row of the working fits inside its box', () =>
     SLIP.lines.every((L) => L.every((s) => SLIP_TX + tw(s, 't') <= 326)));
   K.check('The strip\'s picture follows the sliders: at l = 2.25F + 36 all seven points sit on the line with a 9 cm rise over 4 N; at the opening line none do', () => {
-    const keep = sig(), i = IX('Fit a straight line');
+    const keep = sig(), i = IX('What the law says');
     setFit(FIT1); const a = drawn(i, blank());
     setFit(FIT0); const b = drawn(i, blank());
     const g = +keep.split('|')[0], c = +keep.split('|')[1];
     setFit({ m: g, c }); paint();
     return a.tally.on === 7 && a.texts.indexOf('9 cm') >= 0 && a.texts.indexOf('4 N') >= 0 && b.tally.on === 0 && b.tally.up + b.tally.dn === 7;
+  });
+  K.check('Rise over run on the strip: a rise of 99 − 45 = 54 cm over a run of 28 − 4 = 24 N gives m = 54 ÷ 24 = 2.25 cm/N, as the small step of 9 cm up and 4 N across does; back to no load, c = 45 − 2.25 × 4 = 45 − 9 = 36 cm; the law then gives 2.25 × 28 + 36 = 63 + 36 = 99 cm at 28 N; as two equations, 99 = 28m + c take away 45 = 4m + c leaves 54 = 24m whatever c is', () => {
+    const m = ST_L.a, c = ST_L.b;
+    return RISE === 54 && RUN === 24 && near(RISE / RUN, 2.25) && near(m, RISE / RUN) && STEP_R === 9 && STEP_F === 4 && near(STEP_R / STEP_F, m) &&
+      near(PTS[3][1] - PTS[2][1], STEP_R) && PTS[3][0] - PTS[2][0] === STEP_F &&
+      STR_A === 9 && near(ST_A[1] - STR_A, c) && c === 36 && STR_B === 63 && CHK_B === 99 && CHK_B === ST_B[1] &&
+      near(ST_B[0] * m + c, ST_B[1]) && near(ST_A[0] * m + c, ST_A[1]) &&
+      [0, 7.5, 36, -12].every((k) => near((ST_B[0] * m + k) - (ST_A[0] * m + k), RUN * m)) && ST_B[1] - ST_A[1] === RISE && ST_B[0] - ST_A[0] === RUN;
+  });
+  K.check('The pulley by rise over run: a rise of 43 − 25 = 18 N over a run of 70 − 40 = 30 N gives a = 18 ÷ 30 = 0.6, and b = 25 − 0.6 × 40 = 25 − 24 = 1 N; as two equations, 43 = 70a + b take away 25 = 40a + b gives 18 = 30a', () => {
+    const dP = PUL[1][1] - PUL[0][1], dW = PUL[1][0] - PUL[0][0], aw = clean(PUL_L.a * PUL[0][0]);
+    return dP === 18 && dW === 30 && near(dP / dW, 0.6) && near(PUL_L.a, 0.6) && aw === 24 && near(PUL[0][1] - aw, PUL_L.b) && PUL_L.b === 1 &&
+      near(PUL[1][0] * PUL_L.a + PUL_L.b, PUL[1][1]) && near(PUL[0][0] * PUL_L.a + PUL_L.b, PUL[0][1]) && near(dW * PUL_L.a, dP);
+  });
+  K.check('The rise, no-load and two-equation pictures show the numbers their words give (54 cm, 24 N, 2.25, 9 cm, 36 cm, L = 2.25F + 36, 99 cm, 54 = 24m), and every worked row fits inside its picture, its name clear of its numbers', () => {
+    const has = (name, list) => { const t = drawn(IX(name), blank()).texts.join(' | '); return list.every((x) => t.indexOf(x) >= 0); };
+    const fitsCol = (rows, col) => rows.every((r) => r[2] == null ? (tw(r[1], r[3]) / 2 <= 162) : (16 + tw(r[1], 'tl') + 10 <= col && col + tw(r[2], r[3]) <= 332));
+    const fitsEq = EQ_ROWS.every((r) => r[2] == null ? (r[3] === 'tl' ? 16 + tw(r[1], 'tl') <= 332 : tw(r[1], r[3]) / 2 <= 162) : (EQ_X - 12 - tw(r[1], r[3]) >= 8 && EQ_X + 12 + tw(r[2], r[3]) <= 332));
+    return has('Find m: rise over run', ['99 − 45 = 54 cm', '28 − 4 = 24 N', 'm = 54 ÷ 24 = 2.25', 'rise 54 cm', 'run 24 N', '9 cm', '4 N']) &&
+      has('Find c: back to no load', ['2.25 × 4 = 9 cm', 'c = 45 − 9 = 36 cm', 'c = 36 cm', 'L = 2.25F + 36', '63 + 36 = 99 cm']) &&
+      has('The same sum as two equations', ['28m + c', '4m + c', '24m', 'rise over run', '54 ÷ 24 = 2.25', '45 − 2.25 × 4 = 36']) &&
+      fitsCol(RISE_ROWS, RISE_COL) && fitsCol(ZERO_ROWS, ZERO_COL) && fitsEq;
   });
   K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
     const keepT = T, keepP = phase;

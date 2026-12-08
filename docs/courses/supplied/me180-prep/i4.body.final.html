@@ -165,7 +165,7 @@
   const S3 = (t) => PR.a * t ** PR.n + PR.b * t, V3 = (t) => PR.a * PR.n * t ** (PR.n - 1) + PR.b;
   const S4 = (t) => 4 + 12 * t + 6 * t * t, V4 = (t) => 12 + 12 * t;
   const V6 = (t) => 20 - 20 * E(-2 * t), dV6 = (t) => 40 * E(-2 * t);
-  // The sine rule's example: y = 5 sin 3t millimetres, worked at 0.4 s.
+  // Differentiating a sine wave, the example: y = 5 sin 3t millimetres, worked at 0.4 s.
   const SN = { a: 5, k: 3, t: 0.4 };
   const Y7 = (t) => SN.a * Math.sin(SN.k * t), dY7 = (t) => SN.a * SN.k * Math.cos(SN.k * t);
   const dY7deg = (t) => SN.a * SN.k * Math.cos(SN.k * t * Math.PI / 180);   // the same sum with the calculator in degrees
@@ -262,7 +262,7 @@
       task: 'A capacitor charges along V = 20 − 20e^{−2t} volts. What is dV/dt at t = 0.5 s, to one decimal place?',
       hint: 'First differentiate each term. The 20 on its own gives 0, and the −2 comes down in front.',
       why: 'First, differentiate each term. The 20 gives 0, and e^{−2t} gives −2e^{−2t}. So dV/dt = −20 × −2 × e^{−2t} = 40e^{−2t}. Next, put in t = 0.5: 2t = 1, so dV/dt = 40e^{−1}. Last, work it out: 40e^{−1} = ' + f1(ANS6) + ' V/s.' },
-    { show: true, pic: 'sinerule', name: 'The sine rule', dur: 3.6,
+    { show: true, pic: 'sinerule', name: 'Differentiating a sine wave', dur: 3.6,
       text: 'How fast does a wave rise and fall? Take y = ' + SN.a + ' sin ' + SN.k + 't millimetres, said "' + SN.a + ' times the sine of ' + SN.k + 't". The rule: sin kt becomes k cos kt. The k comes down in front, as it did for e^{kt}. Here k = ' + SN.k + ', and the ' + SN.a + ' in front multiplies. So ' + SN.a + ' sin ' + SN.k + 't becomes ' + (SN.a * SN.k) + ' cos ' + SN.k + 't. That is dy/dt, the rate y changes with t. You do not need to differentiate cos here.' },
     { show: true, pic: 'sine', name: 'Radians, not degrees', dur: 3.5, ctl: ['deg'], still: { deg: true },
       text: 'Now put a time in. The rule works only with the angle in *radians*. One radian is about 57.3°. Take dy/dt = ' + (SN.a * SN.k) + ' cos ' + SN.k + 't at ' + num(SN.t) + ' s. First, find the angle: ' + SN.k + 't = ' + SN.k + ' × ' + num(SN.t) + ' = ' + num(SN.k * SN.t) + ' rad. Next, put it in: dy/dt = ' + (SN.a * SN.k) + ' cos ' + num(SN.k * SN.t) + '. Last, work it out in radians mode: ' + (SN.a * SN.k) + ' cos ' + num(SN.k * SN.t) + ' = ' + f2(dY7(SN.t)) + ' mm/s. Degrees mode gives ' + f1(dY7deg(SN.t)) + ' mm/s, the red line, far too steep.' },
@@ -1089,13 +1089,13 @@
       rows: ['_k_ = 1:  e^{_t_} → e^{_t_}', '_k_ = −1:  e^{−_t_} → −1 × e^{−_t_} = −e^{−_t_}', VF8 + 'e^{−_t_} → ' + VF8 + ' × −1 × e^{−_t_} = −' + VF8 + 'e^{−_t_}'],
       said: 'The exponential rule: e to the kt becomes k e to the kt, the k hopping down to the front. With k = 1, e^t is its own gradient. With k = −1, e^(−t) becomes −e^(−t), and ' + VF8 + 'e^(−t) becomes −' + VF8 + 'e^(−t).' });
   }
-  // The sine rule: the k comes down in front, as it did for e to the kt.
+  // Differentiating a sine wave: the k comes down in front, as it did for e to the kt.
   function drawSinRule() {
     const cf = SN.a * SN.k;
     return ruleArt({ left: 'sin _kt_', from: 'sin ', right: '_k_ cos _kt_', words: 'the _k_ comes down in front, as for e^{_kt_}',
       rows: ['_k_ = 1:  sin _t_ → cos _t_', '_k_ = ' + SN.k + ':  sin ' + SN.k + '_t_ → ' + SN.k + ' cos ' + SN.k + '_t_',
         SN.a + ' sin ' + SN.k + '_t_ → ' + SN.a + ' × ' + SN.k + ' cos ' + SN.k + '_t_ = ' + cf + ' cos ' + SN.k + '_t_'],
-      said: 'The sine rule: sin kt becomes k cos kt, the k hopping down to the front. So sin t becomes cos t, sin ' + SN.k + 't becomes ' + SN.k + ' cos ' + SN.k + 't, and ' + SN.a + ' sin ' + SN.k + 't becomes ' + cf + ' cos ' + SN.k + 't.' });
+      said: 'Differentiating a sine wave: sin kt becomes k cos kt, the k hopping down to the front. So sin t becomes cos t, sin ' + SN.k + 't becomes ' + SN.k + ' cos ' + SN.k + 't, and ' + SN.a + ' sin ' + SN.k + 't becomes ' + cf + ' cos ' + SN.k + 't.' });
   }
   // Integrating a power: add one to the power, divide by the new power; checked by differentiating back.
   function drawIntRule() {

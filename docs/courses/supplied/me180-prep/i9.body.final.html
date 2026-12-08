@@ -230,6 +230,8 @@
     ] };
   }
   const SPOT = spot(true), SPOT_OK = spot(false);
+  // Line 3 written out one action at a time: scale each loop so both start 48I₁, then take one from the other.
+  const SPOT_SC = `Scale line 1 by ${SX.d}: ${SX.d * SX.a}I₁ + ${SX.d * SX.b}I₂ = ${SX.d * SX.c}. Scale line 2 by ${SX.a}: ${SX.a * SX.d}I₁ + ${SX.a * SX.e}I₂ = ${SX.a * SX.f}. Take the first from the second: ${SX.a * SX.e}I₂ − ${SX.d * SX.b}I₂ = ${SX.a * SX.f} − ${SX.d * SX.c}, so ${SX.det}I₂ = ${SX.top}. Divide: I₂ = ${SX.top} ÷ ${SX.det} = ${num(SX.I2)} A.`;
   const SPOT_FIX = 'Right line ' + SLIP + ': I₁ = ' + num(SPOT_OK.i1) + ' A, so the pump carries ' + num(SPOT_OK.id) + ' A';
 
   const EQ1 = '48I₁ + 47I₂ = 12', EQ2 = '47I₁ + 52I₂ = 50';
@@ -245,11 +247,28 @@
   const L0 = loops(0);
   const SHARED_A = `What is the *shared voltage*? It is the voltage between the two rails. The battery, the drill and the charger all sit across those rails, so all three see it. The battery charges once the shared voltage passes its ${num(EB)} V. Why? Its ${num(RB)} Ω has ${num(EB)} V minus the shared voltage across it. So cover I in the VIR triangle: I₁ = (${num(EB)} − shared voltage) ÷ ${num(RB)} Ω. Below ${num(EB)} V that is positive, so the battery discharges. Above ${num(EB)} V it is negative, so current flows back in and the battery charges.`;
   const MAIN_B = `First, at 0 V the bar reads ${nt(L0.V)} V. So I₁ = (${num(EB)} − ${nt(L0.V)}) ÷ ${num(RB)} = ${num(L0.I1, 2)} A, and the battery discharges. Next, at ${num(E0, 1)} V the bar reads ${num(EB)} V. So I₁ = (${num(EB)} − ${num(EB)}) ÷ ${num(RB)} = 0 A. Last, at ${num(EC)} V the bar reads ${nt(L50.V)} V. So I₁ = (${num(EB)} − ${nt(L50.V)}) ÷ ${num(RB)} = ${num(L50.I1, 2)} A. The minus says the current has turned round: the charger is charging the battery.`;
-  const LXr = num(LX.c - LX.b * LX.I2);
-  // The example's equations scaled so both start 20I₁: 4 × the first and 5 × the second.
-  const LXS1 = `${LX.d * LX.a}I₁ + ${LX.d * LX.b}I₂ = ${LX.d * LX.c}`, LXS2 = `${LX.a * LX.d}I₁ + ${LX.a * LX.e}I₂ = ${LX.a * LX.f}`;
-  // The question's back-substitution, from the rounded I₂ it shows: 47 × 6.397 = 300.66.
-  const Q_I2 = +L50.I2.toFixed(3), Q_47 = +(RD * Q_I2).toFixed(2), Q_R = +(EB - Q_47).toFixed(2);
+  // The gentle route for two loop equations: take loop 1 from loop 2 just as they stand, get I₁ on its
+  // own, put that into loop 1 to find I₂, then put I₂ back. In both circuits loop 1's I₁ number is one
+  // more than loop 2's, the battery's 1 Ω, so the take-away leaves just −I₁.
+  function gentle(s, dp) {
+    const k = s.e - s.b, m = s.f - s.c, ak = s.a * k, am = s.a * m, co = ak + s.b, rhs = s.c + am;
+    const I2 = +(rhs / co).toFixed(dp), kI2 = +(k * I2).toFixed(dp), I1 = +(kI2 - m).toFixed(dp);
+    const rows = [
+      'Take loop 1 from loop 2: −I₁ + ' + k + 'I₂ = ' + m,
+      'Get I₁ on its own: I₁ = ' + k + 'I₂ − ' + m,
+      'Put it into loop 1: ' + s.a + '(' + k + 'I₂ − ' + m + ') + ' + s.b + 'I₂ = ' + s.c,
+      'Open the bracket: ' + ak + 'I₂ − ' + grp(am) + ' + ' + s.b + 'I₂ = ' + s.c,
+      'Collect the I₂ terms: ' + co + 'I₂ − ' + grp(am) + ' = ' + s.c,
+      'Add ' + grp(am) + ' to both sides: ' + co + 'I₂ = ' + grp(rhs),
+      'Divide: I₂ = ' + grp(rhs) + ' ÷ ' + co + ' = ' + num(I2) + ' A',
+    ];
+    const back = ['Put I₂ back: I₁ = ' + k + ' × ' + num(I2) + ' − ' + m, 'Multiply: I₁ = ' + num(kI2) + ' − ' + m, 'Take away: I₁ = ' + num(I1) + ' A'];
+    return { lead: s.d - s.a, k, m, ak, am, co, rhs, I2, kI2, I1, rows, back };
+  }
+  const DRILL = (ec) => ({ eb: EB, rb: RB, rd: RD, rc: RC, ec });
+  const GX = gentle(LX, 0), G50 = gentle(solve2(DRILL(EC)), 4), G30 = gentle(solve2(DRILL(30)), 4);
+  // The check on the drill's current: its own voltage is the shared voltage, and the battery's current follows.
+  const CHK_V = +(A_ID * RD).toFixed(1), CHK_I1 = +((EB - CHK_V) / RB).toFixed(1);
   const STEPS = [
     { show: true, pic: 'pair', name: 'Two in parallel', vb: 206, dur: 3.0,
       text: `What one resistor does the same job as two side by side? Two resistors in *parallel* join the same two points. Current has two paths, so together they pass more than either alone. The shortcut to remember: *product over sum*. Multiply them, add them, then divide. Take ${kO(EXN.r2)} and ${kO(EXN.r3)}. First, multiply: ${kf(EXN.r2)} × ${kf(EXN.r3)} = ${NX_PROD}. Next, add: ${kf(EXN.r2)} + ${kf(EXN.r3)} = ${NX_SUM}. Last, divide: ${NX_PROD} ÷ ${NX_SUM} = ${kO(NX.rp)}. That is less than the smaller one.` },
@@ -258,7 +277,7 @@
       read: COL_A + ` The picture shows the network collapsed into one ${kO(NX.rt)} resistor.`,
       still: () => { NET = 2; netFrom = 2; phase = 'free'; T = Infinity; } },
     { show: true, pic: 'net', cur: true, name: 'Current from the total', vb: 290, dur: 3.6,
-      text: `Now the network is one resistor, so Ohm's law gives the supply current. Cover I in the VIR triangle: V sits over R, so I = V ÷ R. First, put in the numbers: I = ${num(EXN.vs)} V ÷ ${kO(NX.rt)}. Next, divide: ${num(EXN.vs)} ÷ ${kf(NX.rt)} = ${NX_I}, because volts over kilohms give milliamps. Last, write it in amps if you need to. A is one rung up the prefix ladder from mA, so divide by 1000: ${nt(mA(NX.it))} ÷ 1000 = ${num(NX.it)} A.` },
+      text: `Now the network is one resistor, so Ohm's law gives the supply current. Cover I in the VIR triangle: V sits over R, so I = V ÷ R. First, put in the numbers: I = ${num(EXN.vs)} V ÷ ${kO(NX.rt)}. Last, divide: ${num(EXN.vs)} ÷ ${kf(NX.rt)} = ${NX_I}, because volts over kilohms give milliamps.` },
     { kind: 'typed', pic: 'net', name: 'The supply current', vb: 200, rdur: 2.2,
       ans: 'sup', alabel: 'Supply current', unit: 'mA', answer: A_IT, accept: [A_IT4], decimals: 2, want: '2.77 mA', mark: '2.77 mA',
       slips: [{ value: +mA(VS / series(R1, R2, R3, R4)).toFixed(2), hint: 'That adds R₂ and R₃ in series. In parallel they make 1,137 Ω, less than either.' },
@@ -300,24 +319,24 @@
       text: `How do you turn a loop into an equation? Use *Kirchhoff's voltage law*: round any loop, the rises equal the drops. Each drop is V = I × R, from the triangle. Walk round loop 1, as the tracer does. First, the battery rises ${num(EB)} V. Next, its ${num(RB)} Ω drops ${num(RB)} × I₁. Last, the drill drops ${num(RD)} × (I₁ + I₂). So ${KV1}. Loop 2 gives ${KV2} the same way.` },
     { show: true, pic: 'loops', ex: 'collect', name: 'Collect the terms', vb: 286, dur: 3.4,
       text: `How do you tidy a loop equation? Open the bracket, then collect like terms. Take loop 1: ${KV1}. First, open the bracket: ${num(RD)} × (I₁ + I₂) = ${num(RD)}I₁ + ${num(RD)}I₂. So ${num(EB)} = I₁ + ${num(RD)}I₁ + ${num(RD)}I₂. Next, collect the I₁ terms, just as x + ${num(RD)}x = ${num(RB + RD)}x: ${num(EB)} = ${num(RB + RD)}I₁ + ${num(RD)}I₂. Loop 2 opens the same way: ${num(EC)} = ${num(RC)}I₂ + ${num(RD)}I₁ + ${num(RD)}I₂. Collect the I₂ terms, ${num(RC)}I₂ + ${num(RD)}I₂ = ${num(RC + RD)}I₂: ${num(EC)} = ${num(RD)}I₁ + ${num(RC + RD)}I₂.` },
-    { show: true, pic: 'ex', ex: 'solve', name: 'Solve two equations', vb: 286, dur: 3.6,
-      text: `How do you solve two loop equations? Make one unknown cancel. Scale the equations so one unknown matches, then take one from the other and it cancels. Take a smaller example: a ${num(EXL.eb)} V battery with ${num(EXL.rb)} Ω inside, a ${num(EXL.rd)} Ω load and a ${num(EXL.ec)} V charger with ${num(EXL.rc)} Ω inside. Its loops give ${LX.a}I₁ + ${LX.b}I₂ = ${LX.c} and ${LX.d}I₁ + ${LX.e}I₂ = ${LX.f}. First, scale so both start ${LX.a * LX.d}I₁, since ${LX.a} × ${LX.d} = ${LX.a * LX.d}. ${LX.d} × the first: ${LXS1}. ${LX.a} × the second: ${LXS2}. Next, take one from the other: ${LX.a * LX.e}I₂ − ${LX.d * LX.b}I₂ = ${LX.a * LX.f} − ${LX.d * LX.c}, so ${LX.det}I₂ = ${LX.top}. Last, divide: I₂ = ${LX.top} ÷ ${LX.det} = ${num(LX.I2)} A.` },
+    { show: true, pic: 'ex', ex: 'solve', name: 'Solve two equations', vb: 286, dur: 4.0,
+      text: `How do you solve two loop equations? Just get one unknown on its own, then put it into the other equation. Take a smaller example: a ${num(EXL.eb)} V battery with ${num(EXL.rb)} Ω inside, a ${num(EXL.rd)} Ω load and a ${num(EXL.ec)} V charger with ${num(EXL.rc)} Ω inside. Its loops give ${LX.a}I₁ + ${LX.b}I₂ = ${LX.c} and ${LX.d}I₁ + ${LX.e}I₂ = ${LX.f}. First, take loop 1 from loop 2, term by term: ${LX.d}I₁ − ${LX.a}I₁ = −I₁, ${LX.e}I₂ − ${LX.b}I₂ = ${GX.k}I₂ and ${LX.f} − ${LX.c} = ${GX.m}. So −I₁ + ${GX.k}I₂ = ${GX.m}. Next, get I₁ on its own: move it to one side and the ${GX.m} to the other, so I₁ = ${GX.k}I₂ − ${GX.m}. Then put that into loop 1 in place of I₁: ${LX.a}(${GX.k}I₂ − ${GX.m}) + ${LX.b}I₂ = ${LX.c}. Open the bracket: ${GX.ak}I₂ − ${GX.am} + ${LX.b}I₂ = ${LX.c}. Collect the I₂ terms, just as ${GX.ak}x + ${LX.b}x = ${GX.co}x: ${GX.co}I₂ − ${GX.am} = ${LX.c}. Add ${GX.am} to both sides: ${GX.co}I₂ = ${GX.rhs}. Last, divide: I₂ = ${GX.rhs} ÷ ${GX.co} = ${num(GX.I2)} A.` },
     { show: true, pic: 'ex', ex: 'back', name: 'Put I₂ back', vb: 286, dur: 4.0,
-      text: `Now put I₂ = ${num(LX.I2)} A back into the first equation. First, write it in: ${LX.a}I₁ + ${LX.b} × ${num(LX.I2)} = ${LX.c}, so ${LX.a}I₁ + ${LX.b * LX.I2} = ${LX.c}. Next, take ${LX.b * LX.I2} from both sides: ${LX.a}I₁ = ${LX.c} − ${LX.b * LX.I2} = ${LXr}. Last, divide: I₁ = ${LXr} ÷ ${LX.a} = ${num(LX.I1)} A. The minus is not a mistake. It means I₁ runs against its arrow, so the arrow turns round.` },
+      text: `Now put I₂ = ${num(GX.I2)} A back into I₁ = ${GX.k}I₂ − ${GX.m}. First, write it in: I₁ = ${GX.k} × ${num(GX.I2)} − ${GX.m}. Next, multiply: I₁ = ${num(GX.kI2)} − ${GX.m}. Last, take away: I₁ = ${num(GX.I1)} A. The minus is not a mistake. It means I₁ runs against its arrow, so the arrow turns round.` },
     { kind: 'typed', pic: 'loops', name: 'Solve for I₁', vb: 286, rdur: 2.4,
       ans: 'i1', alabel: 'I₁', unit: 'A', answer: A_I1, decimals: 2, want: '−6.01 A', mark: '−6.01 A',
       slips: [{ value: -A_I1, hint: 'Keep the minus. It says I₁ flows the other way round its loop.' },
-        { value: +L50.I2.toFixed(2), hint: 'That is I₂. Put it back into loop 1 to find I₁.' }],
+        { value: +L50.I2.toFixed(2), hint: 'That is I₂. Put it back into I₁ = 5I₂ − 38 to find I₁.' }],
       task: 'Solve the two loop equations together. What is I₁, in A, to two decimal places?',
-      hint: 'First scale so both start 2256I₁: 47 × loop 1 and 48 × loop 2. Take one from the other, so I₁ cancels. Then put I₂ back in loop 1.',
-      why: 'First, scale so both start 2256I₁. 47 × loop 1: 2256I₁ + 2209I₂ = 564. 48 × loop 2: 2256I₁ + 2496I₂ = 2400. Next, take one from the other: 2496I₂ − 2209I₂ = 2400 − 564, so 287I₂ = 1,836 and I₂ = 1,836 ÷ 287 = 6.397 A. Last, put I₂ back in loop 1: 48I₁ = 12 − 47 × 6.397 = 12 − 300.66 = −288.66, so I₁ = −288.66 ÷ 48 = −6.01 A. The minus says I₁ really flows the other way round its loop, into the battery.' },
+      hint: `First take loop 1 from loop 2 just as they stand: −I₁ + ${G50.k}I₂ = ${G50.m}, so I₁ = ${G50.k}I₂ − ${G50.m}. Put that into loop 1 to find I₂. Then put I₂ back.`,
+      why: `First, take loop 1 from loop 2, term by term: −I₁ + ${G50.k}I₂ = ${G50.m}. Next, get I₁ on its own: I₁ = ${G50.k}I₂ − ${G50.m}. Then put that into loop 1: ${G50.rows[2].split(': ')[1]}. Open the bracket: ${G50.rows[3].split(': ')[1]}. Collect the I₂ terms: ${G50.rows[4].split(': ')[1]}. Add ${grp(G50.am)} to both sides: ${G50.co}I₂ = ${grp(G50.rhs)}. Divide: I₂ = ${grp(G50.rhs)} ÷ ${G50.co} = ${num(G50.I2)} A. Keep four places here, because the next step multiplies I₂ by ${G50.k}, and that makes any rounding ${G50.k} times bigger. Last, put I₂ back: I₁ = ${G50.k} × ${num(G50.I2)} − ${G50.m} = ${num(G50.kI2)} − ${G50.m} = ${num(G50.I1)}, so I₁ = ${num(A_I1, 2)} A. The minus says I₁ really flows the other way round its loop, into the battery.` },
     { show: true, pic: 'shared', name: 'What is the shared voltage?', vb: 432, dur: 3.4, text: SHARED_A },
     { show: true, pic: 'main', name: 'Turn up the charger', vb: 352, dur: 3.6,
       text: 'Drag the charger\'s EMF up from 0 V and watch the bar. ' + MAIN_B,
       read: MAIN_B + ` The picture shows the charger at ${num(EC)} V, with the bar past the battery's ${num(EB)} V line and ${num(-L50.I1, 2)} A pushed into the battery.`,
       still: { emf: 50 } },
-    { show: true, pic: 'ex', ex: 'sum', name: 'A shared branch', vb: 286, dur: 3.0,
-      text: `Which current flows in a branch both loops share? Both loop currents, added. Keep each sign, so a minus takes away. In the ${num(EXL.eb)} V example, I₁ = ${num(LX.I1)} A and I₂ = ${num(LX.I2)} A. First, write the sum: I₁ + I₂ = ${num(LX.I1)} + ${num(LX.I2)}. Next, add, keeping the minus: ${num(LX.I1)} + ${num(LX.I2)} = ${num(LX.Id)} A through the load. Last, cover V in the triangle for its voltage: V = I × R = ${num(LX.Id)} A × ${num(EXL.rd)} Ω = ${nt(LX.V)} V. That is above the battery's ${num(EXL.eb)} V, so the battery is charging.` },
+    { show: true, pic: 'ex', ex: 'sum', name: 'A shared branch', vb: 286, dur: 3.4,
+      text: `Which current flows in a branch both loops share? Both loop currents, added. Keep each sign, so a minus takes away. In the ${num(EXL.eb)} V example, I₁ = ${num(LX.I1)} A and I₂ = ${num(LX.I2)} A. First, write the sum: I₁ + I₂ = ${num(LX.I1)} + ${num(LX.I2)}. Next, add, keeping the minus: ${num(LX.I1)} + ${num(LX.I2)} = ${num(LX.Id)} A through the load. Last, cover V in the triangle for its voltage: V = I × R = ${num(LX.Id)} A × ${num(EXL.rd)} Ω = ${nt(LX.V)} V. That is above the battery's ${num(EXL.eb)} V, so the battery is charging. Check it: the battery's current is (${num(EXL.eb)} − ${nt(LX.V)}) ÷ ${num(EXL.rb)} Ω = ${num((EXL.eb - LX.V) / EXL.rb)} A, the same as I₁.` },
     { kind: 'typed', pic: 'main', fixed: 50, name: 'The drill at 50 V', vb: 352, rdur: 0.8,
       ans: 'id', alabel: 'Drill current', unit: 'A', answer: A_ID, decimals: 3, want: '0.383 A', mark: '0.383 A',
       slips: [{ value: +(+L50.I1.toFixed(2) + +L50.I2.toFixed(2)).toFixed(2), hint: 'That rounds I₁ and I₂ to two places first. When two currents nearly cancel, keep three.' },
@@ -326,7 +345,7 @@
         { value: IDR, hint: 'That is the drill on the battery alone. The charger changes it.' }],
       task: 'At 50 V, I₁ = −6.014 A and I₂ = 6.397 A. What current does the drill carry, in A, to three decimal places?',
       hint: 'First write the drill\'s current as I₁ + I₂, and keep I₁\'s minus.',
-      why: 'First, both loop currents run down through the drill, so it carries I₁ + I₂. Next, put them in with their signs: −6.014 + 6.397. Last, add: −6.014 + 6.397 = 0.383 A. The two nearly cancel, so keep three places. Rounded to two places first, the same sum gives 0.39 A.' },
+      why: `First, both loop currents run down through the drill, so it carries I₁ + I₂. Next, put them in with their signs: −6.014 + 6.397. Last, add: −6.014 + 6.397 = 0.383 A. The two nearly cancel, so keep three places. Rounded to two places first, the same sum gives 0.39 A. Check it: cover V for the drill, V = 0.383 A × ${num(RD)} Ω = ${num(CHK_V, 1)} V, the shared voltage. Then the battery's current is (${num(EB)} − ${num(CHK_V, 1)}) ÷ ${num(RB)} Ω = ${num(CHK_I1, 1)} A, which agrees with I₁.` },
     { show: true, pic: 'diode', ex: 'fwd', name: 'Two diodes', vb: 290, dur: 3.6,
       text: 'A *diode* is a one-way valve for current. Push current forward, and almost nothing flows at first. Then, at its *knee*, the current climbs steeply for a small rise in voltage. A silicon diode\'s knee sits near 0.6 to 0.7 V. A germanium diode\'s knee sits lower, near 0.2 to 0.3 V. The dots ride each curve as the voltage rises.' },
     { show: true, pic: 'diode', ex: 'rev', name: 'A tiny leak backwards', vb: 290, dur: 4.0,
@@ -365,10 +384,10 @@
       hints: {
         'Line 1': `Line 1 is right. Round loop 1, the battery's ${num(EXS.eb)} V rise equals ${num(EXS.rb)} × I₁ in its own ${num(EXS.rb)} Ω plus ${num(EXS.rd)} × (I₁ + I₂) in the pump. That collects to ${SX.a}I₁ + ${SX.b}I₂ = ${SX.c}.`,
         'Line 2': `Line 2 is right. Round loop 2, the charger's ${num(EXS.ec)} V rise equals ${num(EXS.rc)} × I₂ in its own ${num(EXS.rc)} Ω plus ${num(EXS.rd)} × (I₁ + I₂) in the pump. That collects to ${SX.d}I₁ + ${SX.e}I₂ = ${SX.f}.`,
-        'Line 3': `Line 3 is right. Take ${SX.d} × line 1 from ${SX.a} × line 2, and I₁ cancels. That leaves ${SX.a * SX.e} − ${SX.d * SX.b} = ${SX.det} lots of I₂, and ${SX.a * SX.f} − ${SX.d * SX.c} = ${SX.top}. So I₂ = ${num(SX.I2)} A.`,
+        'Line 3': `Line 3 is right. It scales both loops, then takes one from the other. ${SPOT_SC}`,
         'Line 5': `Line 5 is right as a rule. The pump carries I₁ + I₂, and ${num(SPOT.i1)} + ${num(SX.I2)} is ${num(SPOT.id)}. The slip is in one of the currents it adds.`,
       },
-      why: `First, line ${SLIP} works out ${SX.c} − ${SX.b * SX.I2} = ${num(SX.c - SX.b * SX.I2)}. Next, divide by ${SX.a}: ${num(SX.c - SX.b * SX.I2)} ÷ ${SX.a} = ${num(SX.I1)}, so I₁ = ${num(SX.I1)} A. Line ${SLIP} dropped that minus. A negative loop current is not a mistake. It flows the other way, into the battery, so the charger is charging it at ${num(-SX.I1)} A. Last, the pump carries ${num(SX.I1)} + ${num(SX.I2)} = ${num(SPOT_OK.id)} A, not ${num(SPOT.id)} A.` },
+      why: `Line 3 is right: it scales both loops, then takes one from the other. ${SPOT_SC} The slip is in line ${SLIP}. First, line ${SLIP} works out ${SX.c} − ${SX.b * SX.I2} = ${num(SX.c - SX.b * SX.I2)}. Next, divide by ${SX.a}: ${num(SX.c - SX.b * SX.I2)} ÷ ${SX.a} = ${num(SX.I1)}, so I₁ = ${num(SX.I1)} A. Line ${SLIP} dropped that minus. A negative loop current is not a mistake. It flows the other way, into the battery, so the charger is charging it at ${num(-SX.I1)} A. Last, the pump carries ${num(SX.I1)} + ${num(SX.I2)} = ${num(SPOT_OK.id)} A, not ${num(SPOT.id)} A.` },
   ];
   const FINISH = 'Collapse what is series or parallel: series adds, and a parallel pair is product over sum. Where sources sit in more than one branch, write one loop equation per loop and solve them together. A negative loop current is not a mistake. It flows the other way.';
   const PICK = 'Tap one of the answers.';
@@ -608,8 +627,7 @@
         part(R(0.9), 0, () => { triangle(70, 206, 88, 62, 'I'); tx(134, 230, 'cover I:', 'mu', 'start'); tx(134, 254, 'I = V ÷ R', 'tb', 'start'); });
         REC.rows.push({ s: 'Cover I in the VIR triangle: I = V ÷ R', a: R(1.4), out: true },
           { s: '1. Put in the numbers: I = ' + num(EXN.vs) + ' V ÷ ' + kf(NX.rt) + ' kΩ', a: R(1.9), out: true },
-          { s: '2. Divide: I = ' + num(EXN.vs) + ' ÷ ' + kf(NX.rt) + ' = ' + ix + ', since V ÷ kΩ gives mA', a: ia, out: true, end: true },
-          { s: '3. In amps, one rung up: I = ' + nt(mA(NX.it)) + ' ÷ 1000 = ' + num(NX.it) + ' A', a: R(2.9), out: true });
+          { s: '2. Divide: I = ' + num(EXN.vs) + ' ÷ ' + kf(NX.rt) + ' = ' + ix + ', since V ÷ kΩ gives mA', a: ia, out: true, end: true });
         REC.said = 'The 15 V example network collapsed into one 5 kΩ resistor. Below it, the VIR triangle with I covered, leaving V over R: I = V ÷ R. 15 V ÷ 5 kΩ = 3 mA flows from the supply.';
         return;
       }
@@ -842,8 +860,8 @@
     const f2 = K.lerp(0.75, arcFrac(L.I2), flip);
     circuit({ eLab: num(EC) + ' V', arcs: [[f1, d1, 1], [f2, -1, 1]], batt: c.sv ? { I1: L.I1, a: B(1.8) } : null });
     REC.rows.push({ s: 'Loop 1: ' + EQ1, a: 1 }, { s: 'Loop 2: ' + EQ2, a: 1 });
-    if (c.sv) REC.rows.push({ s: '48 × loop 2 − 47 × loop 1: ' + DET + 'I₂ = ' + grp(TOP) + ', so I₂ = ' + num(L.I2, 3) + ' A', a: B(0.2) },
-      { s: 'Back in loop 1: 48I₁ = 12 − 47 × ' + num(Q_I2, 3) + ' = 12 − ' + num(Q_47, 2) + ' = ' + num(Q_R, 2) + ', so I₁ = ' + num(Q_R, 2) + ' ÷ 48 = ' + num(A_I1, 2) + ' A', a: B(0.5), end: true });
+    if (c.sv) REC.rows.push(...G50.rows.map((r, k) => ({ s: (k + 1) + '. ' + r, a: B(0.2 + 0.15 * k) })),
+      ...G50.back.map((r, k) => ({ s: (G50.rows.length + k + 1) + '. ' + r + (k === G50.back.length - 1 ? ', so I₁ = ' + num(A_I1, 2) + ' A' : ''), a: B(1.25 + 0.15 * k), end: k === G50.back.length - 1 })));
     REC.said = 'The battery, the drill and the 50 V charger between two rails, with loop arrows I₁ and I₂. Loop 1 gives 48I₁ + 47I₂ = 12 and loop 2 gives 47I₁ + 52I₂ = 50.' +
       (c.sv ? ' I₁ comes out at −6.01 A, so its arrow turns round: the battery is charging.' : ' I₁ is unknown.');
   }
@@ -979,24 +997,18 @@
     if (d.ex === 'solve') {
       circuit({ v, mid: 'load', eLab, arcs: [[0.75, 1, A(0.4)], [0.75, -1, A(0.4)]] });
       REC.rows.push({ s: 'Loop 1: ' + eq1, a: A(0.4), out: true }, { s: 'Loop 2: ' + eq2, a: A(0.4), out: true },
-        { s: '1. Scale to ' + s.a * s.d + 'I₁, as ' + s.a + ' × ' + s.d + ' = ' + s.a * s.d + ': ' + s.d + ' × loop 1 is ' + LXS1, a: A(1.0), out: true },
-        { s: 'and ' + s.a + ' × loop 2 is ' + LXS2, a: A(1.5), out: true },
-        { s: '2. Take one from the other: ' + s.a * s.e + 'I₂ − ' + s.d * s.b + 'I₂ = ' + s.a * s.f + ' − ' + s.d * s.c + ', so ' + s.det + 'I₂ = ' + s.top, a: A(2.0), out: true },
-        { s: '3. Divide: I₂ = ' + s.top + ' ÷ ' + s.det + ' = ' + cur(s.I2), a: A(2.6), out: true, end: true });
-      REC.said = 'A 6 V battery with 1 Ω inside, a 4 Ω load and a 16 V charger with 2 Ω inside, between two rails, with loop arrows I₁ and I₂. Loop 1 gives 5I₁ + 4I₂ = 6 and loop 2 gives 4I₁ + 6I₂ = 16. Scaled, 20I₁ + 16I₂ = 24 and 20I₁ + 30I₂ = 80. Taking one from the other leaves 14I₂ = 56, so I₂ = 4 A.';
+        ...GX.rows.map((r, k) => ({ s: (k + 1) + '. ' + r, a: A(0.8 + 0.45 * k), out: true, end: k === GX.rows.length - 1 })));
+      REC.said = 'A 6 V battery with 1 Ω inside, a 4 Ω load and a 16 V charger with 2 Ω inside, between two rails, with loop arrows I₁ and I₂. Loop 1 gives 5I₁ + 4I₂ = 6 and loop 2 gives 4I₁ + 6I₂ = 16. Taking loop 1 from loop 2 leaves −I₁ + 2I₂ = 10, so I₁ = 2I₂ − 10. Put into loop 1, that gives 14I₂ = 56, so I₂ = 4 A.';
       return;
     }
     if (d.ex === 'back') {
       const flip = phase === 'open' ? trav(2.6, 3.4) : 1;
       const f1 = flip < 0.5 ? 0.75 * (1 - 2 * flip) : arcFrac(s.I1) * (2 * flip - 1), d1 = flip < 0.5 ? 1 : -1;
       circuit({ v, mid: 'load', eLab, arcs: [[f1, d1, A(0.4)], [arcFrac(s.I2), -1, A(0.4)]] });
-      const bI = s.b * s.I2, rhs = s.c - bI;
-      REC.rows.push({ s: 'Loop 1: ' + eq1 + ', with I₂ = ' + cur(s.I2), a: A(0.4), out: true },
-        { s: '1. Put I₂ in: ' + s.a + 'I₁ + ' + s.b + ' × ' + num(s.I2) + ' = ' + s.c + ', so ' + s.a + 'I₁ + ' + num(bI) + ' = ' + s.c, a: A(1.0), out: true },
-        { s: '2. Take ' + num(bI) + ' from both sides: ' + s.a + 'I₁ = ' + s.c + ' − ' + num(bI) + ' = ' + num(rhs), a: A(1.6), out: true },
-        { s: '3. Divide: I₁ = ' + num(rhs) + ' ÷ ' + s.a + ' = ' + cur(s.I1), a: A(2.2), out: true, end: true },
+      REC.rows.push({ s: 'I₁ = ' + GX.k + 'I₂ − ' + GX.m + ', with I₂ = ' + cur(GX.I2), a: A(0.4), out: true },
+        ...GX.back.map((r, k) => ({ s: (k + 1) + '. ' + r, a: A(1.0 + 0.6 * k), out: true, end: k === GX.back.length - 1 })),
         { s: 'The minus: I₁ runs against its arrow', a: A(3.0), out: true });
-      REC.said = 'The 6 V example between two rails, with loop arrows I₁ and I₂. With I₂ = 4 A, loop 1 gives 5I₁ + 16 = 6, so 5I₁ = −10 and I₁ = −2 A. The I₁ arrow turns round.';
+      REC.said = 'The 6 V example between two rails, with loop arrows I₁ and I₂. With I₂ = 4 A, I₁ = 2 × 4 − 10 = −2 A. The I₁ arrow turns round.';
       return;
     }
     if (d.ex === 'sum') {
@@ -1005,8 +1017,9 @@
       REC.rows.push({ s: 'I₁ = ' + cur(s.I1) + ' and I₂ = ' + cur(s.I2), a: A(0.4), out: true },
         { s: '1. Write the sum: I = I₁ + I₂ = ' + num(s.I1) + ' + ' + num(s.I2), a: A(0.9), out: true },
         { s: '2. Add with signs: I = ' + num(s.I1) + ' + ' + num(s.I2) + ' = ' + cur(s.Id), a: A(1.4), out: true, end: true },
-        { s: '3. Cover V for its voltage: V = I × R = ' + cur(s.Id) + ' × ' + num(v.rd) + ' Ω = ' + nt(s.V) + ' V, above the battery\'s ' + num(v.eb) + ' V, so it is charging', a: A(2.0), out: true });
-      REC.said = 'The 6 V example with its loop currents solved: I₁ = −2 A turns against its first arrow and I₂ = 4 A. The 4 Ω load carries −2 + 4 = 2 A at 8 V, and the battery is charging.';
+        { s: '3. Cover V for its voltage: V = I × R = ' + cur(s.Id) + ' × ' + num(v.rd) + ' Ω = ' + nt(s.V) + ' V, above the battery\'s ' + num(v.eb) + ' V, so it is charging', a: A(2.0), out: true },
+        { s: '4. Check the battery: I₁ = (' + num(v.eb) + ' − ' + nt(s.V) + ') ÷ ' + num(v.rb) + ' = ' + cur((v.eb - s.V) / v.rb) + ', the same', a: A(2.6), out: true });
+      REC.said = 'The 6 V example with its loop currents solved: I₁ = −2 A turns against its first arrow and I₂ = 4 A. The 4 Ω load carries −2 + 4 = 2 A at 8 V, and the battery is charging. Its current, (6 − 8) ÷ 1 = −2 A, matches I₁.';
       return;
     }
     const P = s.Id * s.Id * v.rd;
@@ -1227,6 +1240,17 @@
     const p = loops(30);
     return num(VR1, 2) === '6.09' && num(VP, 2) === '3.15' && num(VR4, 2) === '2.77' && num(mA(IR2), 2) === '0.67' && num(PDR, 2) === '2.94' &&
       num(L50.I2, 3) === '6.397' && num(L50.I1, 3) === '−6.014' && num(p.I2, 2) === '3.05' && num(p.I1, 2) === '−2.74' && A_P50 === 6.9 && A_P50R === 6.89;
+  });
+  K.check('The gentle route\'s figures come from the loop equations: taking loop 1 from loop 2 leaves −I₁ + 5I₂ = 38, so I₁ = 5I₂ − 38; 48 × 5 = 240 and 48 × 38 = 1,824; 240 + 47 = 287 and 12 + 1,824 = 1,836; I₂ = 6.3972 A and 5 × 6.3972 − 38 = 31.986 − 38 = −6.014 A, which rounds to the answer, −6.01 A; the drill\'s 0.383 A × 47 = 18.0 V and (12 − 18.0) ÷ 1 = −6.0 A agrees; at 30 V, −I₁ + 5I₂ = 18, 287I₂ = 876, I₂ = 3.0523 A and I₁ = 15.2615 − 18 = −2.7385 A, about −2.74 A, so the drill carries 0.314 A at 14.74 V; the small example leaves −I₁ + 2I₂ = 10, so 14I₂ = 56 and I₁ = 2 × 4 − 10 = −2 A; line 3 of spot the slip scales to 48I₁ + 36I₂ = 144 and 48I₁ + 72I₂ = 432', () => {
+    const G = G50, H = G30, X = GX, ok = (g, s) => g.lead === -1 && g.co === s.det && g.rhs === s.top && near(g.k * g.I2 - g.m, g.I1, 1e-9);
+    return ok(G, solve2(DRILL(EC))) && ok(H, solve2(DRILL(30))) && ok(X, LX) &&
+      G.k === 5 && G.m === 38 && G.ak === 240 && G.am === 1824 && G.co === 287 && G.rhs === 1836 && num(G.I2) === '6.3972' && near(G.I2, L50.I2, 5e-5) &&
+      num(G.kI2) === '31.986' && num(G.I1) === '−6.014' && num(G.I1, 2) === num(A_I1, 2) && near(G.I1, L50.I1, 5e-4) &&
+      num(CHK_V, 1) === '18.0' && num(CHK_I1, 1) === '−6.0' && near(CHK_V, L50.V, 0.05) &&
+      H.m === 18 && H.am === 864 && H.rhs === 876 && num(H.I2) === '3.0523' && num(H.kI2) === '15.2615' && num(H.I1) === '−2.7385' && num(H.I1, 2) === num(loops(30).I1, 2) &&
+      num(H.I1 + H.I2, 3) === num(loops(30).Id, 3) && num(EB - H.I1, 2) === '14.74' && num((EB - H.I1) / RD, 3) === '0.314' &&
+      X.k === 2 && X.m === 10 && X.ak === 10 && X.am === 50 && X.co === 14 && X.rhs === 56 && X.I2 === 4 && X.kI2 === 8 && X.I1 === -2 && near((EXL.eb - LX.V) / EXL.rb, LX.I1, 1e-12) &&
+      SX.d * SX.a === 48 && SX.d * SX.b === 36 && SX.d * SX.c === 144 && SX.a * SX.e === 72 && SX.a * SX.f === 432 && SX.a * SX.f - SX.d * SX.c === SX.top;
   });
   K.check('The diode sketch: silicon stays near zero until its knee at 0.6 to 0.7 V and germanium until 0.2 to 0.3 V; past each knee the current climbs steeply; reversed, germanium leaks more', () =>
     fwd('si', 0.55) < 0.02 && fwd('si', 0.7) > 0.1 && fwd('ge', 0.15) < 0.02 && fwd('ge', 0.3) > 0.1 && fwd('si', 0.76) > 2 * fwd('si', 0.72) &&

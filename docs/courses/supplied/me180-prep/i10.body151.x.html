@@ -1,0 +1,1308 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .pz sup { font-size: .72em; line-height: 0; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* Labels carry a halo of the page colour, so a wire passing behind one never strikes through it. */
+  .scene text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene text.k-nohalo { stroke: none; }
+  /* Circuits: wires, resistors, plates, cells, the cut in a wire between two plates, junctions. */
+  .scene .w { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .res { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .pl { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .scene .ps { stroke: var(--k-ink); stroke-width: 5; }
+  .scene .gap { fill: var(--k-bg); stroke: none; }
+  .scene .plate { fill: var(--k-ink); }
+  .scene .ins { fill: var(--k-sunk); stroke: none; }
+  .scene .chg { stroke: var(--k-accent2); stroke-width: 2; stroke-linecap: round; }
+  .scene .jd { fill: var(--k-ink); }
+  .scene .ch { fill: var(--k-accent2); }
+  /* Bars and areas: a charge or a share of the voltage; the energy triangle. */
+  .scene .seg { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .tri { fill: var(--k-fill1); stroke: none; }
+  /* The formula triangles, as in lesson 1's VIR triangle: an ink outline; the covered letter a solid tile. */
+  .scene .ftri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  .scene .big { font: 700 18px var(--k-font); fill: var(--k-ink); }
+  /* Graphs: axes, the charging curve in navy, the discharge in teal, the tangent dashed in ink,
+     the 63% and 37% marks dashed and muted, the 10 V line dotted, the t = RC mark in amber. */
+  .scene .ax { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .zero { stroke: var(--k-muted); stroke-width: 1; }
+  .scene .cv { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .cd { fill: none; stroke: var(--k-accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .tan { stroke: var(--k-ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .scene .ref { stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 7 4; }
+  .scene .full { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 2 4; }
+  .scene .rcg { stroke: var(--k-amber-line); stroke-width: 2; stroke-dasharray: 3 3; }
+  .scene .guide { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .scene .dc { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .dd { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .mu, .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .nv { font: 700 14px var(--k-font); fill: var(--k-accent2); }
+  .scene .pm { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .slip { font: 700 14px var(--k-font); fill: var(--k-warn); text-decoration: line-through; }
+  /* The red outline that marks the slipped line once it is found. */
+  .scene .slipbox { fill: none; stroke: var(--k-warn); stroke-width: 1.8; }
+  /* The working under a picture, row by row, with a bar down its left. */
+  .ro { position: relative; padding: 4px 0 4px 15px; }
+  .ro .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--k-accent2); }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .end { font-weight: 700; color: var(--k-accent2); }
+  .outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 8px; }
+  .ctl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .answers .k-answer { max-width: 20rem; }
+  /* Spot the slip: one button per line of the working; the chosen one carries a tick. */
+  .row.picks .k-btn { flex: 1 1 5.5rem; min-height: 48px; font-size: 1.05rem; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">Example capacitors: 100, 220 and 470&nbsp;μF on 10&nbsp;V, then a network on 240&nbsp;V. Last, a 10&nbsp;V supply charging a capacitor through a resistor.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 310" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="ctl" id="c-cap"></div>
+    <div class="ctl" id="c-rc"></div>
+    <div class="ctl" id="c-dis"></div>
+    <div class="row" id="tools"><div id="c-col"></div></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts outs" id="outs-cap"></div>
+    <div class="k-readouts outs" id="outs-rc"></div>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every value is an example, and every part is ideal.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  const grp = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const trim = (v, dp) => num(+v.toFixed(dp));                              // at most dp decimals
+  const fE = (v) => (near(v, Math.round(v * 10) / 10, 1e-9) ? num(v, 1) : num(v, 2));   // 5.0, 0.45: always exact here
+  const sig3 = (v) => num(+v.toPrecision(3));
+  const rnd1 = (x) => Math.round(x * 10) / 10;
+  // The lesson's sources; each check that cites one restates its quote.
+  const SRC1 = 'https://openstax.org/books/university-physics-volume-2/pages/8-summary';
+  const SRC5 = 'https://openstax.org/books/college-physics-2e/pages/19-6-capacitors-in-series-and-parallel';
+  const SRC_RC = 'https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits';
+
+  // ---------- the rules (pure) ----------
+  const VS = 10;                                                  // the supply for the sets and for charging, V
+  const C0 = 100, CA = 470;                                       // screen 1's capacitor and screen 2's, μF
+  const CS = [100, 220, 470];                                     // the set, μF
+  const qOf = (c, v) => c * v / 1000;                             // μF × V = μC; ÷ 1,000 for mC
+  const wOf = (c, v) => 0.5 * c * v * v / 1000;                   // ½CV²: μF × V² = μJ; ÷ 1,000 for mJ
+  const CPAR = CS[0] + CS[1] + CS[2];                             // in parallel: 790 μF
+  const QP = CS.map((c) => qOf(c, VS));                           // 1.0, 2.2 and 4.7 mC
+  const CSER = 1 / CS.reduce((a, c) => a + 1 / c, 0);             // in series: 60.0 μF
+  const QSER = qOf(CSER, VS);                                     // 0.600 mC on each
+  const VSER = CS.map((c) => QSER * 1000 / c);                    // Q ÷ C: 6.00, 2.73 and 1.28 V
+  const C1 = 20, C2 = 30, C3 = 100, VM = 240;                     // the mixed network
+  const CPAIR = C1 + C2;                                          // 50 μF
+  const CRES = C1 * C2 / (C1 + C2);                               // 12 μF, the resistor way (wrong)
+  const CMIX = CPAIR * C3 / (CPAIR + C3);                         // product over sum: 33.3 μF
+  const QMIX = qOf(CMIX, VM);                                     // 8.0 mC
+  const VPAIR = QMIX * 1000 / CPAIR, VC3 = QMIX * 1000 / C3;      // 160 V and 80 V
+  const EJ = (c, v) => 0.5 * c * 1e-6 * v * v;                    // ½CV² in joules
+  const E1 = EJ(C1, VPAIR), E2 = EJ(C2, VPAIR), E3 = EJ(C3, VC3); // 0.256, 0.384 and 0.320 J
+  // Through a resistor: R in MΩ times C in μF is the time constant in seconds.
+  const E_1 = Math.exp(-1);
+  const tauOf = (R, C) => rnd1(R) * C;
+  const vUpT = (tau, t) => VS * (1 - Math.exp(-t / tau));         // charging: v = 10(1 − e^(−t/RC))
+  const vDownT = (tau, t) => VS * Math.exp(-t / tau);             // discharging: v = 10e^(−t/RC)
+  const vUp = (R, C, t) => vUpT(tauOf(R, C), t);
+  const vDown = (R, C, t) => vDownT(tauOf(R, C), t);
+  const iOf = (R, C, t) => VS / rnd1(R) * Math.exp(-t / tauOf(R, C));   // the current, μA (V ÷ MΩ)
+
+  // The typed answers, worked from the rules, and the slips that become hints.
+  const A_E470 = +wOf(CA, VS).toFixed(1);                         // 23.5 mJ
+  const A_QPAR = +qOf(CPAR, VS).toFixed(1);                       // 7.9 mC
+  const A_V220 = +VSER[1].toFixed(2);                             // 2.73 V
+  const A_VPAIR = Math.round(VPAIR);                              // 160 V
+  const A_TAU = tauOf(1.5, 220);                                  // 330 s
+  const A_VDIS = +vDown(1, 100, 100).toFixed(2);                  // 3.68 V
+  const A_IDIS = +iOf(1, 100, 100).toFixed(2);                    // 3.68 μA
+  const A_EC1 = +E1.toFixed(3);                                   // 0.256 J
+
+  // The worked examples on the SHOW screens before each question, on numbers of their own.
+  const WK_E = { C: 220, V: VS };                                 // ½CV²: 0.011 J, 11.0 mJ
+  const WK_P = { C: [47, 33], V: 24 };                            // in parallel: 80 μF, 1,920 μC, 1.92 mC
+  const WK_S = { C: [10, 40], V: 25 };                            // in series: 200 μC on each, 20.0 V and 5.00 V
+  const WK_N = { a: 10, b: 50, c: 30, V: 300 };                   // a network: the pair 60 μF, 6.0 mC, 100 V and 200 V
+  const WK_T = { R: 2, C: 47 };                                   // RC: 94 s
+  const WK_X = { V: 20, R: 4, C: 50 };                            // RC 200 s; 7.36 V left, 1.84 μA flowing at 200 s
+  const s3 = (v) => v.toFixed(Math.max(0, 2 - Math.floor(Math.log10(Math.abs(v)))));   // three figures: 20.0, 5.00, 100
+  const wkSer = () => { const q = WK_S.V / WK_S.C.reduce((a, c) => a + 1 / c, 0); return { q, v: WK_S.C.map((c) => q / c) }; };
+  const wkNet = () => {
+    const pair = WK_N.a + WK_N.b, ceq = pair * WK_N.c / (pair + WK_N.c), q = ceq * WK_N.V;
+    return { pair, ceq, q, vp: q / pair, vc: q / WK_N.c, ea: EJ(WK_N.a, q / pair) };
+  };
+  // Spot the slip: a switchboard's 0.25 MΩ bleed resistor drains 680 μF and 820 μF in parallel.
+  // The working finds RC with MΩ × μF = seconds. Slipped, line 2 combines the pair by the resistor rule,
+  // product over sum; lines 3 and 4 then follow their own rule on the line above, as written.
+  const BR = 0.25, BC = [680, 820], SLIP = 2;
+  function bleed(slip) {
+    const c = Math.round(slip ? BC[0] * BC[1] / (BC[0] + BC[1]) : BC[0] + BC[1]);   // μF, as the line shows it
+    const rc = BR * c;                                            // MΩ × μF = s
+    return { c, rc, lines: [
+      'Keep R in MΩ: R = ' + num(BR) + ' MΩ',
+      slip ? 'C = ' + BC[0] + ' × ' + BC[1] + ' ÷ (' + BC[0] + ' + ' + BC[1] + ') = ' + grp(c) + ' μF' : 'C = ' + BC[0] + ' + ' + BC[1] + ' = ' + grp(c) + ' μF',
+      'RC = R × C = ' + num(BR) + ' MΩ × ' + grp(c) + ' μF',
+      'RC = ' + num(BR) + ' × ' + grp(c) + ' = ' + grp(num(rc)) + ' s',
+    ] };
+  }
+  const BL = bleed(true), BOK = bleed(false);
+
+  // ---------- the words, worked from the same constants ----------
+  const uF = (c) => num(c / 1e6);                                 // μF written in farads
+  const EM1 = num(E_1, 3);                                        // e^(−1) on a calculator: 0.368
+  const RSER = CS.reduce((a, c) => a + 1 / c, 0);                 // 1/C for the series chain
+  const QSU = num(QSER * 1000, 0);                                // its charge in μC: 600
+  const QMU = grp(Math.round(QMIX * 1000));                       // the network's charge in μC: 8,000
+  const SW = wkSer(), NW = wkNet();
+  const PT = WK_P.C[0] + WK_P.C[1], PQ = PT * WK_P.V;             // the parallel example: 80 μF, 1,920 μC
+  const FILL = { R: 1, C: C0 }, TAU0 = tauOf(FILL.R, FILL.C);     // the charging and discharging pair: 100 s
+  const TD2 = 2 * TAU0;                                           // the discharge screen's still: two time constants
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const STEPS = [
+    { show: true, pic: 'capq', name: 'A capacitor stores charge', vb: 310, dur: 4.0,
+      text: `A capacitor is two metal plates with an insulator between them. How much charge does it hold? The rule: Q = CV, charge equals capacitance times voltage. The *capacitance* C is just the charge it holds for each volt. On the QCV triangle, Q sits on top, with C and V side by side below. Side by side means multiply. Keep C in μF. The rule to remember: μF × V gives μC. Take ${C0} μF on ${VS} V. First, cover Q and multiply: Q = ${C0} × ${VS} = ${grp(C0 * VS)} μC. Next, mC is one rung up the ladder, so divide by 1,000: ${grp(C0 * VS)} ÷ 1,000 = ${num(qOf(C0, VS), 1)} mC.` },
+    { show: true, pic: 'qcv', name: 'The QCV triangle', vb: 256, dur: 4.0,
+      text: `Q = CV gets a triangle too, just like V = IR. Q sits at the top, with C and V side by side below. Cover the one you want. Side by side means multiply. One over the other means divide. Cover Q: Q = C × V. Cover C: C = Q ÷ V. Cover V: V = Q ÷ C. Take the ${C0} μF holding ${num(qOf(C0, VS), 1)} mC. First, μC is one rung down: ${num(qOf(C0, VS), 1)} × 1,000 = ${grp(C0 * VS)} μC. Next, microcoulombs over microfarads give volts: V = ${grp(C0 * VS)} ÷ ${C0} = ${VS} V.` },
+    { show: true, pic: 'cap', name: 'The energy it stores', vb: 310, dur: 3.0,
+      text: `How much energy does it store? The rule: W = ½CV², read "half C V squared". W is the energy. It is the shaded triangle under the line, half of Q times V. Q = CV, so that is ½CV². Keep C in μF and W comes out in μJ. Take the ${C0} μF on ${VS} V. W = ½ × ${C0} × ${VS}² = ${grp(0.5 * C0 * VS * VS)} μJ, or ${fE(wOf(C0, VS))} mJ. Drag the voltage: twice the volts store four times the energy.`,
+      read: `How much energy does it store? The rule: W = ½CV², read "half C V squared". W is the energy. It is the shaded triangle under the line, half of Q times V. Q = CV, so that is ½CV². Keep C in μF and W comes out in μJ. At ${VS} V the ${C0} μF stores ½ × ${C0} × ${VS}² = ${grp(0.5 * C0 * VS * VS)} μJ, or ${fE(wOf(C0, VS))} mJ. Twice the volts store four times the energy.`,
+      still: { V: VS } },
+    { show: true, pic: 'capw', name: 'Working out the energy', vb: 310, dur: 4.2, wk: WK_E,
+      text: `To find the energy, put C in μF straight into ½CV². The rule to remember: μF × V² gives μJ, just as μF × V gives μC. Take a ${WK_E.C} μF capacitor on ${WK_E.V} V. First, put it in the rule: W = ½ × ${WK_E.C} × ${WK_E.V}² = ${grp(0.5 * WK_E.C * WK_E.V * WK_E.V)} μJ. Next, mJ is one rung up, so divide by 1,000: ${grp(0.5 * WK_E.C * WK_E.V * WK_E.V)} ÷ 1,000 = ${num(wOf(WK_E.C, WK_E.V), 1)} mJ.` },
+    { kind: 'typed', pic: 'cap', name: 'Energy in 470 μF', vb: 310, rdur: 0.8,
+      ans: 'e470', alabel: 'Energy stored', unit: 'mJ', answer: A_E470, decimals: 1, want: '23.5 mJ', mark: '23.5 mJ',
+      slips: [{ value: +(2 * wOf(CA, VS)).toFixed(1), hint: 'The charge goes on against a rising voltage, so it is half of CV².' },
+        { value: +(wOf(CA, VS) / 1000).toFixed(4), hint: 'That is in joules. Multiply by 1,000 for mJ.' },
+        { value: qOf(CA, VS), hint: 'That is the charge, CV. The energy is ½CV².' }],
+      task: 'A 470 μF capacitor sits on 10 V. How much energy does it store, in mJ to one decimal place?',
+      hint: 'Keep 470 μF in μF and put it straight into ½CV²: μF × V² gives μJ. Then step one rung up to mJ.',
+      why: `First, put it in the rule: W = ½ × ${CA} × ${VS}² = ${grp(0.5 * CA * VS * VS)} μJ. Next, mJ is one rung up, so divide by 1,000: W = ${grp(0.5 * CA * VS * VS)} ÷ 1,000 = ${num(A_E470, 1)} mJ.` },
+    { show: true, pic: 'par', name: 'Capacitors in parallel', vb: 236, dur: 3.0,
+      text: `What do capacitors side by side make? One bigger capacitor. Capacitors swap the resistor rules. In parallel they just add, like resistors in series. The rule: C = C₁ + C₂ + C₃. It works because each has the full ${VS} V, so each holds its own charge, and the charges add. Here ${CS[0]}, ${CS[1]} and ${CS[2]} μF sit across ${VS} V. The bars show each charge. Press Combine to make the three one.`,
+      read: `What do capacitors side by side make? One bigger capacitor. Capacitors swap the resistor rules. In parallel they just add, like resistors in series. The rule: C = C₁ + C₂ + C₃. Each has the full ${VS} V, so each holds its own charge, and the charges add. Here ${CS[0]}, ${CS[1]} and ${CS[2]} μF across ${VS} V combine into one capacitor, all three added, their charge bars end to end.`,
+      still: () => { PAR = 1; parFrom = 1; phase = 'free'; T = Infinity; } },
+    { show: true, pic: 'parw', name: 'A parallel total', vb: 206, dur: 4.0,
+      text: `In parallel, add the capacitances, then use Q = CV. Take ${WK_P.C[0]} μF and ${WK_P.C[1]} μF side by side on ${WK_P.V} V. First, add them: ${WK_P.C[0]} + ${WK_P.C[1]} = ${PT} μF. Next, multiply by the volts: ${PT} × ${WK_P.V} = ${grp(PQ)} μC. Microfarads times volts give microcoulombs. Last, mC is one rung up, so divide by 1,000: ${grp(PQ)} ÷ 1,000 = ${num(PQ / 1000, 2)} mC.` },
+    { kind: 'typed', pic: 'par', name: 'The total charge', vb: 170, rdur: 0.8,
+      ans: 'qpar', alabel: 'Total charge', unit: 'mC', answer: A_QPAR, decimals: 1, want: '7.9 mC', mark: '7.9 mC',
+      slips: [{ value: +qOf(CSER, VS).toFixed(1), hint: 'That uses reciprocals, the series rule. In parallel, capacitances add.' },
+        { value: Math.round(CPAR * VS), hint: 'That is in μC. Divide by 1,000 for mC.' },
+        { value: QP[2], hint: 'That is the 470 μF alone. Each capacitor holds its own charge, so add all three.' }],
+      task: 'The three capacitors sit in parallel across 10 V. What total charge do they hold, in mC to one decimal place?',
+      hint: 'In parallel the capacitances just add. Add all three first, then use Q = CV.',
+      why: `First, add the capacitances: C = ${CS.join(' + ')} = ${CPAR} μF. Next, multiply by the volts: Q = ${CPAR} × ${VS} = ${grp(CPAR * VS)} μC. Last, mC is one rung up: Q = ${grp(CPAR * VS)} ÷ 1,000 = ${num(A_QPAR, 1)} mC.` },
+    { show: true, pic: 'ser', name: 'Capacitors in series', vb: 142, dur: 3.2,
+      text: `What do capacitors in a row make? A smaller capacitor. In series they use the reciprocal rule, like resistors in parallel. The rule: 1/C = 1/C₁ + 1/C₂ + 1/C₃. Read it as "one over the total is one over each, added". First, add the reciprocals: ${CS.map((c) => '1/' + c).join(' + ')} = ${num(RSER, 5)}. Next, turn it over: C = 1 ÷ ${num(RSER, 5)} = ${num(CSER, 1)} μF. Press Combine to see the one capacitor.`,
+      read: `What do capacitors in a row make? A smaller capacitor. In series they use the reciprocal rule, like resistors in parallel. The rule: 1/C = 1/C₁ + 1/C₂ + 1/C₃. Read it as "one over the total is one over each, added". Here ${CS.map((c) => '1/' + c).join(' + ')} = ${num(RSER, 5)}, so C = 1 ÷ ${num(RSER, 5)} = ${num(CSER, 1)} μF. Combined, the three become that one ${num(CSER, 1)} μF capacitor.`,
+      still: () => { SER = 1; serFrom = 1; phase = 'free'; T = Infinity; } },
+    { show: true, pic: 'serq', name: 'The same charge on each', vb: 306, dur: 3.2,
+      text: `Now open the chain out again. What does each capacitor hold? The charge that leaves one plate lands on the next. The chain holds Q = CV = ${num(CSER, 1)} × ${VS} = ${QSU} μC, or ${num(QSER, 3)} mC. So each carries the same ${QSU} μC. For each voltage, cover V in the QCV triangle: V = Q ÷ C. So the smallest capacitor takes the biggest share: ${QSU} μC ÷ ${CS[0]} μF = ${num(VSER[0], 2)} V. The shares add back to the ${VS} V, just as with resistors in series.` },
+    { show: true, pic: 'serw', name: 'One capacitor\'s voltage', vb: 306, dur: 4.2,
+      text: `To find one capacitor's voltage, use its charge and its own capacitance. Take ${WK_S.C[0]} μF and ${WK_S.C[1]} μF in series on ${WK_S.V} V, each carrying ${num(SW.q / 1000, 3)} mC. First, cover V in the QCV triangle: V = Q ÷ C. Next, μC is one rung down: ${num(SW.q / 1000, 3)} × 1,000 = ${num(SW.q)} μC. Then, the ${WK_S.C[0]} μF: V = ${num(SW.q)} ÷ ${WK_S.C[0]} = ${s3(SW.v[0])} V. Last, the ${WK_S.C[1]} μF: V = ${num(SW.q)} ÷ ${WK_S.C[1]} = ${s3(SW.v[1])} V. Check that they add back to the supply: ${s3(SW.v[0])} + ${s3(SW.v[1])} = ${WK_S.V} V.` },
+    { kind: 'typed', pic: 'ser', name: 'The 220 μF\'s voltage', vb: 142, rdur: 0.8,
+      ans: 'v220', alabel: 'Voltage', unit: 'V', answer: A_V220, decimals: 2, want: '2.73 V', mark: '2.73 V',
+      slips: [{ value: VS, hint: 'That is the parallel case. In series the 10 V is shared out.' },
+        { value: +(VS / 3).toFixed(2), hint: 'That splits the 10 V equally. Each takes its charge ÷ its capacitance, so the smaller capacitor takes more.' },
+        { value: +(VS * 220 / CPAR).toFixed(2), hint: 'That is the resistor habit. In series the smaller capacitor takes the larger voltage.' },
+        { value: +VSER[0].toFixed(2), hint: 'That is the 100 μF\'s share. Use 220 μF.' }],
+      task: 'In the series chain each capacitor carries 0.600 mC. What voltage is across the 220 μF, in V to two decimal places?',
+      hint: 'Cover V in the QCV triangle: V = Q ÷ C. Write 0.600 mC in μC first, one rung down, then divide by the 220 μF.',
+      why: `First, cover V in the QCV triangle: V = Q ÷ C. Next, μC is one rung down: Q = ${num(QSER, 3)} × 1,000 = ${QSU} μC. Then, divide by its capacitance: V = ${QSU} ÷ ${CS[1]} = ${num(A_V220, 2)} V. Last, check the shares: the smaller ${CS[0]} μF takes more, ${num(VSER[0], 2)} V, and the bigger ${CS[2]} μF less, ${num(VSER[2], 2)} V.` },
+    { show: true, pic: 'mix', name: 'A mixed network', vb: 196, dur: 3.0,
+      text: `How do you find one capacitor for a whole network? Collapse it one group at a time. First, C₁ and C₂ are in parallel, so add them: ${C1} + ${C2} = ${CPAIR} μF. Next, that pair is in series with C₃. Two in series take *product over sum*, as two resistors in parallel do: multiply them, then divide by their sum. ${CPAIR} × ${C3} ÷ ${CPAIR + C3} = ${num(CMIX, 1)} μF. Last, Q = CV. Keep ${num(CMIX, 2)}… in the calculator: Q = ${num(CMIX, 2)}… × ${VM} = ${QMU} μC, or ${num(QMIX, 1)} mC. Press Collapse to take each step.`,
+      read: `How do you find one capacitor for a whole network? Collapse it one group at a time. C₁ and C₂, ${C1} and ${C2} μF in parallel, add to ${CPAIR} μF, not the ${CRES} μF the resistor rule gives. That pair in series with C₃, ${C3} μF, takes product over sum: ${CPAIR} × ${C3} ÷ ${CPAIR + C3} = ${num(CMIX, 1)} μF. On ${VM} V it holds ${num(QMIX, 1)} mC. Opened out, C₃ and the pair each carry that ${num(QMIX, 1)} mC.`,
+      still: () => { MIX = 3; mixFrom = [0, 0, 1]; mixSeen = 3; phase = 'free'; T = Infinity; } },
+    { show: true, pic: 'mixq', name: 'Each part carries the charge', vb: 196, dur: 3.6,
+      text: `Now open the network out again. Where does that ${num(QMIX, 1)} mC go? C₃ and the pair sit in series. Parts in series carry the same charge, just as the three in a row did. So C₃ carries the whole ${num(QMIX, 1)} mC, and so does the pair. That is the charge you divide by a part's own capacitance to find its voltage.` },
+    { show: true, pic: 'netv', name: 'The voltage across one part', vb: 288, dur: 4.4,
+      text: `To find the voltage across one part, cover V in the QCV triangle: V = Q ÷ C. Take ${WK_N.a} μF and ${WK_N.b} μF in parallel, in series with ${WK_N.c} μF, on ${WK_N.V} V. The network holds ${num(NW.q / 1000, 1)} mC, and each series part carries all of it. First, find the pair: ${WK_N.a} + ${WK_N.b} = ${NW.pair} μF. Next, μC is one rung down: ${num(NW.q / 1000, 1)} × 1,000 = ${grp(NW.q)} μC. Last, divide: the pair takes ${grp(NW.q)} ÷ ${NW.pair} = ${NW.vp} V. The ${WK_N.c} μF takes ${grp(NW.q)} ÷ ${WK_N.c} = ${NW.vc} V.` },
+    { kind: 'typed', pic: 'mix', name: 'The pair\'s voltage', vb: 196, rdur: 0.8,
+      ans: 'vpair', alabel: 'Voltage across the pair', unit: 'V', answer: A_VPAIR, decimals: 0, want: '160 V', mark: '160 V',
+      slips: [{ value: Math.round(VC3), hint: 'That is C₃\'s share. The pair is 50 μF, so 8.0 mC ÷ 50 μF.' },
+        { value: VM / 2, hint: 'Series capacitors share by charge ÷ capacitance, not equally.' },
+        { value: VM, hint: 'The pair shares the 240 V with C₃.' },
+        { value: Math.round(VM * C3 / (CRES + C3)), hint: 'That takes the pair as 12 μF, the resistor way. In parallel the pair is 20 + 30 = 50 μF.' }],
+      task: 'C₃ and the pair each carry 8.0 mC. What voltage is across the pair, in V?',
+      hint: 'First find the pair\'s capacitance: in parallel, just add. Then cover V in the QCV triangle: V = Q ÷ C.',
+      why: `First, find the pair: C = ${C1} + ${C2} = ${CPAIR} μF. Next, μC is one rung down: ${num(QMIX, 1)} × 1,000 = ${QMU} μC. Last, cover V in the triangle and divide: V = Q ÷ C = ${QMU} ÷ ${CPAIR} = ${A_VPAIR} V. Check that the shares add back to the supply: C₃ takes ${QMU} ÷ ${C3} = ${num(VC3)} V, and ${A_VPAIR} + ${num(VC3)} = ${VM} V.` },
+    { show: true, pic: 'fill', name: 'Charging through a resistor', vb: 218, dur: 3.4,
+      text: `How fast does a capacitor fill through a resistor? At switch-on it is empty, so all ${VS} V sits across R. Cover I in the VIR triangle for the current: I = V ÷ R = ${VS} V ÷ ${num(FILL.R)} MΩ = ${num(VS / FILL.R)} μA. Volts over megohms give microamps. That is its biggest current. As it fills, its own voltage pushes back. Less voltage is left across R, so less current flows, and the rise slows. So the curve starts steep and flattens out. It creeps towards ${VS} V but never quite gets there.` },
+    { show: true, pic: 'rc', name: 'The time constant', vb: 268, dur: 4.0,
+      text: `How long does the filling take? The *time constant* tells you. It is just R × C. The rule: in one time constant, the capacitor reaches 63% of the supply. Take ${num(FILL.R)} MΩ and ${FILL.C} μF. First, RC = ${num(FILL.R)} × ${FILL.C} = ${TAU0} s. Megohms times microfarads give seconds, as the next screen shows. Next, take 63% of ${VS} V: 0.632 × ${VS} = ${num(vUpT(TAU0, TAU0), 2)} V. The dashed line is the starting slope. It reaches ${VS} V at exactly t = RC. Drag R or C: the curve stretches, and 63% stays at t = RC.`,
+      read: `How long does the filling take? The time constant tells you. It is just R × C. In one time constant, the capacitor reaches 63% of the supply. At ${num(FILL.R)} MΩ and ${FILL.C} μF, RC = ${num(FILL.R)} × ${FILL.C} = ${TAU0} s. Megohms times microfarads give seconds. At ${TAU0} s the voltage is 0.632 × ${VS} = ${num(vUpT(TAU0, TAU0), 2)} V. The dashed line is the starting slope. It reaches ${VS} V at exactly t = RC. A bigger R or C stretches the curve, and 63% stays at t = RC.`,
+      still: { R: FILL.R, C: FILL.C, t: TAU0 } },
+    { show: true, pic: 'circw', name: 'Working out RC', vb: 120, dur: 3.8,
+      text: `The time constant is just R × C. The rule to remember: MΩ × μF gives seconds. Mega is a million and micro is a millionth, so they cancel. Take ${num(WK_T.R, 1)} MΩ charging ${WK_T.C} μF. First, keep R in MΩ and C in μF: R = ${num(WK_T.R, 1)} and C = ${WK_T.C}. Next, multiply: RC = ${num(WK_T.R, 1)} × ${WK_T.C} = ${num(WK_T.R * WK_T.C)} s.` },
+    { kind: 'typed', pic: 'circ', name: 'Find the time constant', vb: 120, rdur: 0.8,
+      ans: 'tau', alabel: 'Time constant', unit: 's', answer: A_TAU, decimals: 0, want: '330 s', mark: '330 s',
+      slips: [{ value: 1.5 * 220 * 1e6, hint: 'That puts R in ohms but leaves C in μF. Keep both as they are: MΩ × μF gives seconds.' },
+        { value: +(1.5 * 220e-6).toFixed(5), hint: 'That puts C in farads but leaves R in MΩ. Keep both as they are: MΩ × μF gives seconds.' },
+        { value: Math.round(A_TAU * (1 - E_1)), hint: 'That is 63% of the time constant. The time constant itself is R × C in seconds.' }],
+      task: 'A 1.5 MΩ resistor charges a 220 μF capacitor. What is the time constant, in s?',
+      hint: 'MΩ × μF gives seconds. So keep R in MΩ and C in μF, and just multiply.',
+      why: `First, keep R in MΩ and C in μF: MΩ × μF gives seconds. Next, multiply: RC = 1.5 × 220 = ${A_TAU} s.` },
+    { show: true, pic: 'disq', name: 'Discharging', vb: 206, dur: 3.8,
+      text: `Now switch the full capacitor across the ${num(FILL.R)} MΩ alone. Its own voltage drives the current, v ÷ R. As it empties, its voltage drops, so the current falls and the emptying slows. The rule: in one time constant, the voltage falls to 37% of its start. That is the 63% turned round: 100% − 63% = 37%. The exact share is e^(−1), read "e to the minus one". On a calculator it is ${EM1}. Here RC = ${num(FILL.R)} × ${FILL.C} = ${TAU0} s, so 37% is left at ${TAU0} s.` },
+    { show: true, pic: 'dis', name: 'The current dies away', vb: 336, dur: 3.6,
+      text: `The current dies away along the same curve. Both currents start at ${VS} V ÷ ${num(FILL.R)} MΩ = ${num(VS / FILL.R)} μA. Both fall to 37% in one time constant. Charging, the current flows into the capacitor. Discharging, it flows out the other way, so it sits below the axis. Drag the time and watch all three dots head for zero together.`,
+      read: `The current dies away along the same curve. Both currents start at ${VS} V ÷ ${num(FILL.R)} MΩ = ${num(VS / FILL.R)} μA and fall to 37% in one time constant, ${TAU0} s. Discharging, the current flows out the other way, so it sits below the axis. At ${TD2} s, two time constants in, the voltage and both currents are down to ${num(100 * Math.exp(-2), 0)}% of their start.`,
+      still: { td: TD2 } },
+    { show: true, pic: 'disw', name: 'A discharge, worked', vb: 182, dur: 4.0,
+      text: `Discharging, the voltage left is the starting voltage × e^(−t/RC). Read it as "the start times e to the minus t over RC". Take ${WK_X.C} μF charged to ${WK_X.V} V, discharging through ${WK_X.R} MΩ. First, find RC: ${WK_X.R} × ${WK_X.C} = ${WK_X.R * WK_X.C} s. Next, find t ÷ RC at ${WK_X.R * WK_X.C} s: ${WK_X.R * WK_X.C} ÷ ${WK_X.R * WK_X.C} = 1. Last, multiply: v = ${WK_X.V} × e^(−1) = ${WK_X.V} × ${EM1} = ${num(WK_X.V * E_1, 2)} V. That is 37% of the ${WK_X.V} V left. Five time constants in, e^(−5) = 0.0067. So under 1% is left. A charging capacitor is then over 99% full.` },
+    { kind: 'typed', pic: 'disv', name: 'Voltage after 100 s', vb: 182, rdur: 0.8,
+      ans: 'vdis', alabel: 'Voltage', unit: 'V', answer: A_VDIS, decimals: 2, want: '3.68 V', mark: '3.68 V',
+      slips: [{ value: +vUp(1, 100, 100).toFixed(2), hint: 'That is the charging value. Discharging, 37% is left.' },
+        { value: 0, hint: 'It never empties in one time constant. 37% is left.' },
+        { value: VS / 2, hint: 'The curve is not a straight line. Use e^(−t/RC).' }],
+      task: 'The 100 μF capacitor discharges from 10 V through the 1 MΩ. What is its voltage 100 s in, in V to two decimal places?',
+      hint: 'First find RC, so you know how many time constants 100 s is.',
+      why: `First, find RC: 1 × 100 = ${tauOf(1, 100)} s. Next, find t ÷ RC: 100 ÷ ${tauOf(1, 100)} = 1. Last, multiply: v = ${VS} × e^(−1) = ${VS} × ${EM1} = ${num(A_VDIS, 2)} V. So 37% is left.` },
+    { show: true, pic: 'curw', name: 'A charging current, worked', vb: 182, dur: 4.0,
+      text: `While charging, the current starts at V ÷ R, then dies away. The rule: i = (V ÷ R) × e^(−t/RC). Here i is the current, V the supply, and t the time since switch-on. Take ${WK_X.V} V charging ${WK_X.C} μF through ${WK_X.R} MΩ. What current flows after ${WK_X.R * WK_X.C} s? First, cover I in the VIR triangle: I = ${WK_X.V} V ÷ ${WK_X.R} MΩ = ${num(WK_X.V / WK_X.R)} μA. Next, find RC: ${WK_X.R} × ${WK_X.C} = ${WK_X.R * WK_X.C} s. Then, find t ÷ RC: ${WK_X.R * WK_X.C} ÷ ${WK_X.R * WK_X.C} = 1. Last, multiply: i = ${num(WK_X.V / WK_X.R)} × e^(−1) = ${num(WK_X.V / WK_X.R)} × ${EM1} = ${num(WK_X.V / WK_X.R * E_1, 2)} μA.` },
+    { kind: 'typed', pic: 'cur', name: 'Current after 100 s', vb: 182, rdur: 0.8,
+      ans: 'idis', alabel: 'Current', unit: 'μA', answer: A_IDIS, decimals: 2, want: '3.68 μA', mark: '3.68 μA',
+      slips: [{ value: iOf(1, 100, 0), hint: 'That is the current at switch-on. It has fallen since.' },
+        { value: +(iOf(1, 100, 0) * (1 - E_1)).toFixed(2), hint: 'The current falls as the capacitor fills. 37% of it is left.' }],
+      task: 'The 100 μF capacitor charges from a 10 V supply through the 1 MΩ. What current flows 100 s in, in μA to two decimal places?',
+      hint: 'First cover I in the VIR triangle for the switch-on current: I = 10 V ÷ R. Then multiply by e^(−t/RC).',
+      why: `First, cover I in the VIR triangle for the start: I = V ÷ R = ${VS} V ÷ 1 MΩ = ${num(iOf(1, 100, 0))} μA. Next, find RC: 1 × 100 = ${tauOf(1, 100)} s. Then, find t ÷ RC: 100 ÷ ${tauOf(1, 100)} = 1, one time constant. Last, multiply: i = ${num(iOf(1, 100, 0))} × e^(−1) = ${num(iOf(1, 100, 0))} × ${EM1} = ${num(A_IDIS, 2)} μA.` },
+    { show: true, pic: 'nete', name: 'Energy in one part', vb: 310, dur: 4.0,
+      text: `Capacitors in parallel share one voltage, so for one capacitor's energy, find its group's voltage first. Take the ${WK_N.a} μF and ${WK_N.b} μF pair, in series with ${WK_N.c} μF, on ${WK_N.V} V again. First, cover V in the QCV triangle for the pair: V = Q ÷ C = ${grp(NW.q)} μC ÷ ${NW.pair} μF = ${NW.vp} V. Next, the ${WK_N.a} μF sits in the pair, so it has that ${NW.vp} V too. Then, μF to F, two rungs up: ${WK_N.a} ÷ 1,000 ÷ 1,000 = ${uF(WK_N.a)} F. Last, use ½CV²: ½ × ${uF(WK_N.a)} × ${NW.vp}² = ${num(NW.ea, 3)} J.` },
+    { kind: 'typed', pic: 'mix', name: 'Energy in C₁', vb: 196, rdur: 0.8,
+      ans: 'ec1', alabel: 'Energy in C₁', unit: 'J', answer: A_EC1, decimals: 3, want: '0.256 J', mark: '0.256 J',
+      slips: [{ value: +(2 * E1).toFixed(3), hint: 'Energy is ½CV².' },
+        { value: +EJ(C1, VC3).toFixed(3), hint: 'C₁ sits in the pair, at 160 V.' },
+        { value: +EJ(C1, VM).toFixed(3), hint: 'C₁ has only the pair\'s 160 V.' }],
+      task: 'Back to the network on 240 V. How much energy does C₁ store, in J to three decimal places?',
+      hint: 'First find the pair\'s voltage: cover V in the QCV triangle, V = Q ÷ C. C₁ sits in the pair, so it has that voltage.',
+      why: `First, cover V in the QCV triangle for the pair: V = Q ÷ C = ${QMU} μC ÷ ${CPAIR} μF = ${A_VPAIR} V. Next, F is two rungs up from μF: ${C1} ÷ 1,000 ÷ 1,000 = ${uF(C1)} F. Last, use ½CV²: W = ½ × ${uF(C1)} × ${A_VPAIR}² = ${num(A_EC1, 3)} J. C₂ holds ${num(E2, 3)} J and C₃ holds ${num(E3, 3)} J.` },
+    { kind: 'pick', id: 'spot', pic: 'spot', name: 'Spot the slip', vb: 266, rdur: 0.8,
+      task: 'Which line holds the slip?', read: 'Which line holds the slip?',
+      opts: BL.lines.map((x, k) => 'Line ' + (k + 1)), want: 'Line ' + SLIP,
+      hint: 'Name the rule each line uses. Do capacitors in parallel add, or take product over sum?',
+      hints: {
+        'Line 1': 'Line 1 is right. MΩ × μF gives seconds, so R stays as ' + num(BR) + ' MΩ.',
+        'Line 3': 'Line 3 is right. The time constant is R × C, and it puts in the R and the C above it, as written.',
+        'Line 4': 'Line 4 is right. MΩ × μF gives seconds, and ' + num(BR) + ' × ' + grp(BL.c) + ' is ' + grp(num(BL.rc)) + '. The slip is in a line it uses.',
+      },
+      why: `First, line ${SLIP} takes product over sum, the rule for resistors in parallel. Next, capacitors swap the resistor rules, so in parallel they add: ${BOK.lines[SLIP - 1]}. Last, carry it through: MΩ × μF gives seconds, so RC = ${num(BR)} × ${grp(BOK.c)} = ${grp(num(BOK.rc))} s. The slip made the time constant far too short, so the capacitors would stay live longer than it says.` },
+  ];
+  const FINISH = 'Cover V in the QCV triangle for a capacitor\'s voltage: V = Q ÷ C. In parallel, capacitances add. In series, their reciprocals add: the resistor rules swapped. The energy stored is ½CV². Charging through a resistor, a capacitor reaches 63% in one time constant, RC. Discharging, 37% is left.';
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or null.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const PICK = 'Tap one of the lines.';
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity, over = null;
+  let PAR = 0, parFrom = 0, SER = 0, serFrom = 0;
+  // The mixed network: [pair merged, chain merged, charges shown] for each press of Collapse.
+  const MP = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 0, 1]];
+  let MIX = 0, mixFrom = [0, 0, 0], mixSeen = 0;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const vCtl = K.control({ id: 'V', label: 'Voltage across it', min: 0, max: 10, step: 1, value: 10, unit: 'V', into: '#c-cap' });
+  const rCtl = K.control({ id: 'R', label: 'Resistance R', min: 0.5, max: 2, step: 0.1, value: 1, fmt: (v) => num(rnd1(v), 1) + NB + 'MΩ', snap: [1], into: '#c-rc' });
+  const cCtl = K.control({ id: 'C', label: 'Capacitance C', min: 50, max: 200, step: 10, value: 100, unit: 'μF', snap: [100], into: '#c-rc' });
+  const tCtl = K.control({ id: 't', label: 'Time', min: 0, max: 600, step: 10, value: TAU0, unit: 's', snap: [100], into: '#c-rc' });   // opens at t = RC
+  const tdCtl = K.control({ id: 'td', label: 'Time since the switch', min: 0, max: 600, step: 10, value: 0, unit: 's', snap: [100], into: '#c-dis' });
+  K.model((p) => {
+    const v = vUp(p.R, p.C, p.t);
+    return { Q: qOf(C0, p.V), W: wOf(C0, p.V), RC: tauOf(p.R, p.C), v, pct: 100 * v / VS };
+  });
+  K.readout({ id: 'Q', label: 'Charge on the plates', fmt: (v) => num(v, 1) + NB + 'mC', into: '#outs-cap' });
+  K.readout({ id: 'W', label: 'Energy stored', fmt: (v) => fE(v) + NB + 'mJ', into: '#outs-cap' });
+  K.readout({ id: 'RC', label: 'Time constant RC', fmt: (v) => grp(Math.round(v)) + NB + 's', into: '#outs-rc' });
+  K.readout({ id: 'v', label: 'Capacitor voltage', fmt: (v) => num(v, 2) + NB + 'V', into: '#outs-rc' });
+  K.readout({ id: 'pct', label: 'Share of the 10 V', fmt: (v) => num(v, 0) + '%', into: '#outs-rc' });
+
+  function parNow() { return phase === 'col' && T !== Infinity ? K.lerp(parFrom, PAR, trav(0, 1.4)) : PAR; }
+  function serNow() { return phase === 'col' && T !== Infinity ? K.lerp(serFrom, SER, trav(0, 1.4)) : SER; }
+  function mixNow() {
+    const to = MP[MIX];
+    if (phase === 'col' && T !== Infinity) { const k = trav(0, 1.4); return to.map((v, j) => K.lerp(mixFrom[j], v, k)); }
+    return to.slice();
+  }
+  const colBtn = K.button({ label: 'Combine', into: '#c-col', press: () => {
+    const d = STEPS[at()];
+    if (finished || !d.show) return;
+    if (d.pic === 'par') { parFrom = parNow(); PAR = PAR ? 0 : 1; }
+    else if (d.pic === 'ser') { serFrom = serNow(); SER = SER ? 0 : 1; }
+    else if (d.pic === 'mix') { mixFrom = mixNow(); mixSeen = Math.max(mixSeen, MIX); MIX = MIX === 3 ? 1 : MIX + 1; }
+    else return;
+    phase = 'col'; play(1.4);
+  } });
+  const NPICK = Math.max(0, ...STEPS.map((d) => (d.kind === 'pick' ? d.opts.length : 0)));
+  const pickBtns = Array.from({ length: NPICK }, (x, k) => K.button({ label: 'Line ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'pick') {
+      if (st.pick == null) { st.res = 'empty'; return; }
+      if (st.pick === d.want) { st.res = 'right'; startRun(at()); return; }
+      st.tries += 1; st.hint = hintFor(d, st);
+      if (st.tries >= 2) { st.res = 'shown'; st.why = true; st.pick = d.want; startRun(at()); } else st.res = 'wrong';
+      return;
+    }
+    ANS[d.ans].check();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished || !(d.pic === 'rc' || d.pic === 'dis')) return;
+    phase = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    PAR = 0; parFrom = 0; SER = 0; serFrom = 0; MIX = 0; mixFrom = [0, 0, 0]; mixSeen = 0;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration, each Combine or Collapse, and the motion after an
+  // answer; with reduced motion (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const bx = el(id);
+    bx.classList.remove('enter');
+    void bx.getBoundingClientRect();
+    bx.classList.add('enter');
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, dd) { dd = dd == null ? 0.5 : dd; reg(t0, t0 + dd); return K.arrive(T, t0, dd); }
+  // Eased travel from a to b seconds.
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  function part(a, rise, draw) {
+    if (a <= 0.001) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const xf = (b) => [K.clamp(1 - 2 * b, 0, 1), K.clamp(2 * b - 1, 0, 1)];   // a label swap: the old fades out before the new fades in
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  function chev(x, y, dir) {
+    const a = 5, b = 4.5;
+    const P = { u: [[x, y - a], [x - b, y + a], [x + b, y + a]], d: [[x, y + a], [x - b, y - a], [x + b, y - a]],
+      l: [[x - a, y], [x + a, y - b], [x + a, y + b]], r: [[x + a, y], [x - a, y - b], [x - a, y + b]] }[dir];
+    add(K.svg('polygon', { class: 'ch', points: P.map((q) => q.map(r1).join(',')).join(' ') }));
+  }
+  const plus = (x, y) => { ln(x - 3.5, y, x + 3.5, y, 'chg'); ln(x, y - 3.5, x, y + 3.5, 'chg'); };
+  const minus = (x, y) => ln(x - 3.5, y, x + 3.5, y, 'chg');
+  // A capacitor on a level wire: two upright plates with the wire cut between them.
+  function capH(x, y, h) { box(x - 4, y - 3, 8, 6, 'gap'); ln(x - 5, y - h / 2, x - 5, y + h / 2, 'pl'); ln(x + 5, y - h / 2, x + 5, y + h / 2, 'pl'); }
+  // A capacitor on an upright wire: two flat plates.
+  function capV(x, y, w) { box(x - 3, y - 4, 6, 8, 'gap'); ln(x - w / 2, y - 5, x + w / 2, y - 5, 'pl'); ln(x - w / 2, y + 5, x + w / 2, y + 5, 'pl'); }
+  // A cell on an upright wire, its long (positive) plate on top.
+  function cell(x, y) { box(x - 3, y, 6, 10, 'gap'); ln(x - 13, y, x + 13, y, 'pl'); ln(x - 7, y + 10, x + 7, y + 10, 'ps'); }
+  // Each DO step's label: a question mark until the answer is in, then the answer.
+  function swap(c, x, y, q, a, cls, anchor) {
+    const B = c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0;
+    part(xf(B)[0], 0, () => tx(x, y, q, cls, anchor));
+    part(xf(B)[1], 0, () => tx(x, y, a, cls, anchor));
+  }
+  function key(y, items) {
+    let x = 12;
+    items.forEach((it) => { ln(x, y - 4.5, x + 18, y - 4.5, it[0]); tx(x + 24, y, it[1], 'mu', 'start'); x += 24 + it[1].length * 6.6 + 18; });
+  }
+
+  // ---------- screens 1 to 3: one capacitor and its line of voltage against charge ----------
+  const QX0 = 60, QX1 = 316, QY0 = 268, QY1 = 160;
+  function drawCap(d, st, c) {
+    const wk = d.wk || null, sh = !!d.show && !wk, qo = d.pic === 'capq';
+    const Cv = wk ? wk.C : sh ? C0 : CA, V = wk ? wk.V : qo ? VS : sh ? Math.round(over && over.V != null ? over.V : vCtl.get()) : VS;
+    const A = (t) => (d.show && phase === 'open' ? arr(t) : 1);
+    const Qm = qOf(Cv, VS), Q = qOf(Cv, V);
+    pth('M40 64V20H170V36M170 104V122H40V74', 'w');
+    cell(40, 64);
+    tx(18, 69, '+', 'pm');
+    tx(60, 76, num(V) + ' V', 't', 'start');
+    box(120, 44, 100, 52, 'ins');
+    box(120, 36, 100, 8, 'plate', 1.5); box(120, 96, 100, 8, 'plate', 1.5);
+    part(A(0.4), 0, () => tx(170, 75, 'insulator', 't k-nohalo'));
+    part(A(0.9), 0, () => { for (let k = 0; k < V; k++) { const x = 170 + (k - (V - 1) / 2) * 9; plus(x, 53); minus(x, 87); } });
+    tx(230, 64, 'C = ' + Cv + ' μF', 't', 'start');
+    const X = (q) => QX0 + q / Qm * (QX1 - QX0), Y = (v) => QY0 - v / VS * (QY0 - QY1);
+    const qt = sh ? [[0, '0'], [0.5, '0.5'], [1, '1.0']] : [[0, '0'], [1, '1'], [2, '2'], [3, '3'], [4, '4']].filter((q) => q[0] <= Qm);
+    part(A(0.5), 0, () => {
+      ln(QX0, QY1 - 6, QX0, QY0, 'ax'); ln(QX0, QY0, QX1 + 8, QY0, 'ax');
+      [0, 5, 10].forEach((v) => { ln(QX0 - 5, Y(v), QX0, Y(v), 'ax'); tx(QX0 - 8, Y(v) + 4.5, num(v), 'tk', 'end'); });
+      qt.forEach((q) => { ln(X(q[0]), QY0, X(q[0]), QY0 + 5, 'ax'); tx(X(q[0]), QY0 + 19, q[1], 'tk'); });
+      tx(6, 146, 'voltage V (V)', 'mu', 'start');
+      tx(QX1 + 8, 304, 'charge Q (mC)', 'mu', 'end');
+    });
+    if (!qo) part(A(2.3), 0, () => { if (Q > 0) pth('M' + r1(X(0)) + ' ' + r1(Y(0)) + 'L' + r1(X(Q)) + ' ' + r1(Y(V)) + 'L' + r1(X(Q)) + ' ' + r1(Y(0)) + 'Z', 'tri'); });
+    part(A(1.8), 0, () => ln(X(0), Y(0), X(Qm), Y(VS), 'cv'));
+    part(A(2.3), 0, () => {
+      if (V > 0) { ln(QX0, Y(V), X(Q), Y(V), 'guide'); ln(X(Q), Y(V), X(Q), QY0, 'guide'); }
+      circ(X(Q), Y(V), 6, 'dc');
+      if (sh && !qo && V >= 6) tx(X(2 * Q / 3), Y(V / 3) + 4.5, 'energy', 'tb k-nohalo');
+    });
+    if (qo) {
+      const uC = grp(Cv * V), mC = num(Q, 1) + ' mC';
+      part(A(2.4), 0, () => triangle(114, 167, 76, 54, 'Q', false));
+      part(A(3.2), 0, () => tx(X(Q) - 12, Y(V) - 10, 'Q = ' + mC, 'nv', 'end'));
+      REC.rows.push({ s: '1. Cover Q and multiply, μF × V gives μC: Q = ' + Cv + ' × ' + V + ' = ' + uC + ' μC', a: A(2.4), out: true },
+        { s: '2. μC to mC, one rung up: Q = ' + uC + ' ÷ 1,000 = ' + mC, a: A(3.2), out: true, end: true });
+      REC.said = 'A small QCV triangle with Q covered: Q = C × V. A ' + Cv + ' microfarad capacitor, two plates with an insulator between them, across ' + V + ' V, with ' + V + ' plus signs on one plate and as many minus signs on the other. Below, a straight line of voltage against charge, reaching ' + mC + ' at ' + V + ' V.';
+      return;
+    }
+    if (wk) {
+      const uJ = grp(0.5 * Cv * V * V), mJ = num(wOf(Cv, V), 1) + ' mJ';
+      part(A(3.5), 0, () => tx(X(2 * Qm / 3), Y(VS / 3) + 5, mJ, 'nv k-nohalo'));
+      REC.rows.push({ s: '1. Put C in μF into the rule, μF × V² gives μJ: W = ½ × ' + Cv + ' × ' + V + '² = ' + uJ + ' μJ', a: A(2.6), out: true },
+        { s: '2. μJ to mJ, one rung up: W = ' + uJ + ' ÷ 1,000 = ' + mJ, a: A(3.5), out: true, end: true });
+      REC.said = 'A ' + Cv + ' microfarad capacitor across ' + V + ' V. Below, its line of voltage against charge, with the triangle under it shaded up to ' + num(Qm, 1) + ' mC. The triangle stores ' + mJ + '.';
+      return;
+    }
+    if (!sh) swap(c, X(2 * Qm / 3), Y(VS / 3) + 5, '? mJ', num(A_E470, 1) + ' mJ', 'nv k-nohalo');
+    REC.said = 'A ' + Cv + ' microfarad capacitor, two plates with an insulator between them, across ' + V + ' V, with ' + V + ' plus signs on one plate and as many minus signs on the other. Below, a straight line of voltage against charge, with the triangle under it up to ' + num(Q, 1) + ' mC shaded.' +
+      (sh ? '' : c.sv ? ' The triangle stores 23.5 mJ.' : ' The energy stored is unknown.');
+  }
+
+  // ---------- screens 4 and 6: three side by side ----------
+  const PX = [110, 190, 270], PROW = [158, 184, 210], PSC = 23, PB = 96;
+  function drawPar(d, st, c) {
+    const sh = !!d.show, s = sh ? parNow() : 0;
+    const A = (t) => (sh && phase === 'open' ? arr(t) : 1);
+    const fo = 1 - K.clamp((s - 0.15) / 0.4, 0, 1), fi = K.clamp((s - 0.6) / 0.4, 0, 1);
+    const xs = PX.map((x) => K.lerp(x, 190, s)), right = Math.max(xs[0], xs[1], xs[2]);
+    pth('M30 70V30H' + r1(right) + 'M30 80V120H' + r1(right), 'w');
+    cell(30, 70); tx(46, 84, '10 V', 't', 'start');
+    xs.forEach((x, k) => part(A(0.4 + 0.3 * k) * (1 - fi), 0, () => {
+      ln(x, 30, x, 120, 'w'); capV(x, 75, 28);
+      if (fo > 0.001) part(fo, 0, () => tx(x + 18, 80, CS[k] + ' μF', 't', 'start'));
+    }));
+    if (fi > 0.001) part(fi, 0, () => { ln(190, 30, 190, 120, 'w'); capV(190, 75, 44); tx(216, 80, 'all three added', 'tb', 'start'); });
+    if (sh) {
+      const g = phase === 'open' ? trav(1.3, 2.4) : 1;
+      part(A(1.2), 0, () => tx(28, 146, 'charge held', 'mu', 'start'));
+      let cum = 0;
+      CS.forEach((cc, k) => {
+        const q = QP[k], x = K.lerp(PB, PB + PSC * cum, s), y = K.lerp(PROW[k], PROW[1], s), w = PSC * q * g;
+        cum += q;
+        part(A(1.2), 0, () => box(x, y, Math.max(0.5, w), 18, 'seg', 2));
+        part(fo * A(2.0), 0, () => tx(28, PROW[k] + 13.5, cc + ' μF', 't', 'start'));
+      });
+      part(fi, 0, () => tx(28, PROW[1] + 13.5, 'together', 'tb', 'start'));
+      const ra = K.clamp((s - 0.5) * 2, 0, 1);
+      REC.rows.push({ s: 'In parallel, the capacitances add', a: ra, out: true, end: true });
+      REC.said = s >= 0.5 ? 'The three capacitors combined into one capacitor across 10 V, all three added, the three charge bars end to end.'
+        : 'Capacitors of 100, 220 and 470 microfarads side by side across 10 V, each with a charge bar, longest for the 470 microfarad.';
+      return;
+    }
+    swap(c, 170, 154, 'total charge: ? mC', 'total charge: ' + num(A_QPAR, 1) + ' mC', 'nv');
+    REC.said = 'Capacitors of 100, 220 and 470 microfarads side by side across 10 V.' + (c.sv ? ' Together they hold 7.9 mC.' : ' Their total charge is unknown.');
+  }
+
+  // ---------- screens 7 and 9: three in series ----------
+  function drawSer(d, st, c) {
+    const sh = !!d.show, live = sh && d.pic === 'ser', s = live ? serNow() : 0;
+    const A = (t) => (sh && phase === 'open' ? arr(t) : 1);
+    const fo = 1 - K.clamp((s - 0.15) / 0.4, 0, 1), fi = K.clamp((s - 0.6) / 0.4, 0, 1);
+    const xs = PX.map((x) => K.lerp(x, 190, s));
+    pth('M30 80V40H310V130H30V90', 'w');
+    cell(30, 80); tx(46, 94, '10 V', 't', 'start');
+    xs.forEach((x, k) => part(1 - fi, 0, () => {
+      capH(x, 40, 28);
+      part(fo, 0, () => tx(x, 18, CS[k] + ' μF', 't'));
+      part(A(0.5), 0, () => [29, 51].forEach((y) => { plus(x - 12, y); minus(x + 12, y); }));
+    }));
+    if (fi > 0.001) part(fi, 0, () => { capH(190, 40, 28); tx(190, 18, num(CSER, 1) + ' μF', 'tb'); [29, 51].forEach((y) => { plus(178, y); minus(202, y); }); });
+    const oq = d.pic === 'serq';
+    // The charge on each and the split of the 10 V wait for the next screen, which works them out.
+    if (!live) part(A(1.0), 0, () => tx(190, 96, num(QSER, 3) + ' mC on each', 'nv'));
+    if (oq) part(A(1.6), 0, () => coverV(242));
+    if (live) {
+      REC.rows.push({ s: '1. Add the reciprocals: 1/C = ' + CS.map((x) => '1/' + x).join(' + ') + ' = ' + num(RSER, 5), a: A(1.0), out: true },
+        { s: '2. Turn it over: C = 1 ÷ ' + num(RSER, 5) + ' = ' + num(CSER, 1) + ' μF', a: A(1.6), out: true, end: true });
+      REC.said = s >= 0.5 ? 'The three capacitors combined into one ' + num(CSER, 1) + ' microfarad capacitor across 10 V.'
+        : 'Capacitors of 100, 220 and 470 microfarads in series across 10 V, plus and minus charges on their plates.';
+      return;
+    }
+    if (sh) {
+      part(A(1.5), 0, () => tx(28, 158, 'how the 10 V splits', 'mu', 'start'));
+      let x = 28;
+      VSER.forEach((v, k) => {
+        const w = v * 28, x0 = x;
+        part(A(1.5 + 0.5 * k), 4, () => { box(x0, 168, w - 2, 22, 'seg', 2); if (k === 0) tx(x0 + (w - 2) / 2, 208, num(v, 2) + ' V', 'tb'); tx(x0 + (w - 2) / 2, 226, CS[k] + ' μF', 'mu'); });
+        x += w;
+      });
+      REC.rows.push({ s: '1. The chain\'s charge: Q = CV = ' + num(CSER, 1) + ' × ' + VS + ' = ' + QSU + ' μC = ' + num(QSER, 3) + ' mC', a: A(1.0), out: true },
+        { s: '2. Each voltage, cover V: V = Q ÷ C', a: A(1.6), out: true },
+        { s: '3. The ' + CS[0] + ' μF: V = ' + QSU + ' ÷ ' + CS[0] + ' = ' + num(VSER[0], 2) + ' V', a: A(2.5), out: true, end: true });
+      REC.said = 'A small QCV triangle with V covered: V = Q ÷ C. Capacitors of 100, 220 and 470 microfarads in series across 10 V, each with 0.600 mC. The 10 V splits three ways, with 6.00 V across the 100 microfarad, the largest share.';
+      return;
+    }
+    swap(c, 190, 76, '? V', num(A_V220, 2) + ' V', 'nv');
+    REC.said = 'Capacitors of 100, 220 and 470 microfarads in series across 10 V, each with 0.600 mC.' + (c.sv ? ' The 220 microfarad has 2.73 V across it.' : ' The voltage across the 220 microfarad is unknown.');
+  }
+
+  // ---------- screens 10, 12 and 22: the mixed network ----------
+  function drawMix(d, st, c) {
+    const sh = !!d.show && d.pic === 'mix', oq = d.pic === 'mixq', P = sh ? mixNow() : [0, 0, 1], s1 = P[0], s2 = P[1];
+    const A = (t) => (d.show && phase === 'open' ? arr(t) : 1), q = oq ? A(2.2) : P[2];
+    const uy = K.lerp(38, 78, s1), ly = K.lerp(118, 78, s1);
+    const fo1 = 1 - K.clamp((s1 - 0.25) / 0.4, 0, 1), fi1 = K.clamp((s1 - 0.65) / 0.35, 0, 1);
+    const fo2 = 1 - K.clamp((s2 - 0.25) / 0.4, 0, 1), fi2 = K.clamp((s2 - 0.65) / 0.35, 0, 1);
+    const cx12 = K.lerp(130, 190, s2), cx3 = K.lerp(250, 190, s2);
+    pth('M30 124V78H70M190 78H310V180H30V134', 'w');
+    pth('M70 78V' + r1(uy) + 'H190V78M70 78V' + r1(ly) + 'H190V78', 'w');
+    cell(30, 124); tx(46, 138, VM + ' V', 't', 'start');
+    if (1 - s1 > 0.001) part(1 - s1, 0, () => { circ(70, 78, 3.5, 'jd'); circ(190, 78, 3.5, 'jd'); });
+    part(fo1 * A(0.4), 0, () => { capH(130, uy, 28); capH(130, ly, 28); });
+    if (fi1 * fo2 > 0.001) part(fi1 * fo2, 0, () => capH(cx12, 78, 28));
+    part(fo2 * A(1.0), 0, () => capH(cx3, 78, 28));
+    if (fi2 > 0.001) part(fi2, 0, () => capH(190, 78, 28));
+    const c1 = 'C₁ ' + C1 + ' μF';
+    part(A(1.6), 0, () => {
+      if (fo1 > 0.001) part(fo1, 0, () => {
+        if (d.ans === 'ec1') swap(c, 130, uy - 20, c1 + ': ? J', c1 + ': ' + num(A_EC1, 3) + ' J', 'tb');
+        else tx(130, uy - 20, c1, 'tb');
+        tx(130, ly + 30, 'C₂ ' + C2 + ' μF', 'tb');
+      });
+      part(fo2, 0, () => tx(cx3, 56, 'C₃ ' + C3 + ' μF', 'tb'));
+      if (fi1 * fo2 > 0.001) part(fi1 * fo2, 0, () => tx(cx12, 56, CPAIR + ' μF', 'tb'));
+      if (fi2 > 0.001) part(fi2, 0, () => tx(190, 56, num(CMIX, 1) + ' μF', 'tb'));
+    });
+    const note = fi1 * fo2 * (1 - q);
+    if (note > 0.001) part(note, 0, () => { tx(130, 104, 'the resistor way gives', 'mu'); tx(130, 122, num(CRES) + ' μF', 'slip'); });
+    if (fi2 > 0.001) part(fi2, 0, () => { chev(30, 100, 'u'); tx(42, 104, num(QMIX, 1) + ' mC', 'nv', 'start'); });
+    const qm = num(QMIX, 1) + ' mC';
+    if (q > 0.001) part(q, 0, () => {
+      tx(250, 108, qm, 'nv');
+      tx(130, 72, 'the pair', 'mu');
+      if (d.ans === 'vpair') swap(c, 130, 90, qm + ', ? V', qm + ', ' + A_VPAIR + ' V', 'nv');
+      else tx(130, 90, qm, 'nv');
+    });
+    const base = 'A 240 V supply across C₁ 20 microfarads in parallel with C₂ 30 microfarads, that pair in series with C₃ 100 microfarads.';
+    if (sh) {
+      const ramp = phase === 'col' && T !== Infinity ? trav(0.7, 1.4) : 1;
+      const ra = (k) => (k <= mixSeen ? 1 : k <= MIX ? ramp : 0);
+      REC.rows.push({ s: '1. Add the parallel pair: C = ' + C1 + ' + ' + C2 + ' = ' + CPAIR + ' μF', a: ra(1), out: true },
+        { s: '2. Product over sum with C₃: C = ' + CPAIR + ' × ' + C3 + ' ÷ ' + (CPAIR + C3) + ' = ' + num(CMIX, 1) + ' μF', a: ra(2), out: true },
+        { s: '3. Find the charge, keep ' + num(CMIX, 2) + '… in the calculator: Q = ' + num(CMIX, 2) + '… × ' + VM + ' = ' + QMU + ' μC = ' + qm, a: ra(2), out: true },
+        { s: 'In series, C₃ and the pair each carry ' + qm, a: ra(3), out: true, end: true });
+      REC.said = base + (MIX === 1 ? ' The pair is collapsed into 50 microfarads; the resistor way, 12, is crossed out.' : MIX === 2 ? ' The whole network is collapsed into 33.3 microfarads, drawing 8.0 mC.' : MIX === 3 ? ' Opened out again, with 8.0 mC on C₃ and 8.0 mC on the pair.' : '');
+      return;
+    }
+    if (oq) {
+      REC.rows.push({ s: 'C₃ is in series with the pair', a: A(2.2), out: true }, { s: 'So each carries the whole ' + qm, a: A(2.8), out: true, end: true });
+      REC.said = base + ' Opened out, C₃ and the pair are in series, so each carries the full ' + qm + '.';
+      return;
+    }
+    REC.said = base + ' C₃ and the pair each carry 8.0 mC.' + (d.ans === 'vpair' ? (c.sv ? ' The pair has 160 V across it.' : ' The voltage across the pair is unknown.') : (c.sv ? ' C₁ stores 0.256 J.' : ' The energy in C₁ is unknown.'));
+  }
+
+  // ---------- screens 13 to 20: charging and discharging through a resistor ----------
+  const TX0 = 44, TX1 = 296, TMAX = 600;
+  const TXp = (t) => TX0 + t / TMAX * (TX1 - TX0);
+  const plotV = (top, bot) => (v) => bot - v / VS * (bot - top);
+  function curvePath(f, Y, p) {
+    const n = 240, m = Math.max(1, Math.round(n * p));
+    let dd = '';
+    for (let k = 0; k <= m; k++) { const t = TMAX * k / n; dd += (k ? 'L' : 'M') + r1(TXp(t)) + ' ' + r1(Y(f(t))); }
+    return dd;
+  }
+  function axes(top, bot, ticks, vmax) {
+    const M = vmax || VS;
+    ln(TX0, top - 6, TX0, bot, 'ax'); ln(TX0, bot, TX1 + 4, bot, 'ax');
+    (ticks || [0, 10]).forEach((v) => { const y = bot - v / M * (bot - top); ln(TX0 - 4, y, TX0, y, 'ax'); tx(TX0 - 7, y + 4.5, num(v), 'tk', 'end'); });
+  }
+  function timeTicks(y) {
+    for (let t = 0; t <= TMAX; t += 100) { ln(TXp(t), y, TXp(t), y + 5, 'ax'); tx(TXp(t), y + 18, String(t), 'tk'); }
+    tx(6, y + 18, 't (s)', 'tk', 'start');
+  }
+  function drawRC(d, st, c) {
+    const P = over || {};
+    const R = rnd1(P.R != null ? P.R : rCtl.get()), C = Math.round(P.C != null ? P.C : cCtl.get()), t = Math.round(P.t != null ? P.t : tCtl.get());
+    const tau = R * C, A = (x) => (phase === 'open' ? arr(x) : 1), G = (a, b) => (phase === 'open' ? trav(a, b) : 1);
+    // The circuit: the cell, R on the top wire, C on the right.
+    pth('M24 24V10H210V23M210 33V46H24V34', 'w');
+    cell(24, 24); capV(210, 28, 26);
+    box(88, 3, 44, 14, 'res', 2); chev(160, 10, 'r');
+    tx(40, 33, VS + ' V', 't', 'start');
+    tx(110, 36, 'R = ' + num(R, 1) + ' MΩ', 't');
+    tx(228, 33, 'C = ' + C + ' μF', 't', 'start');
+    const BOT = 200, Yc = plotV(76, BOT), v63 = VS * (1 - E_1), gx = TXp(tau);
+    // Charging only: the curve, its starting slope, the 63% mark, and a dot that rides up to the time set.
+    tx(6, 66, 'voltage v (V), charging', 'mu', 'start');
+    axes(76, BOT, [0, 5, 10]);
+    part(A(0.4), 0, () => { ln(TX0, Yc(VS), TX1, Yc(VS), 'full'); tx(302, Yc(VS) + 4.5, VS + ' V', 'mu', 'start'); });
+    const g1 = G(0.4, 2.0);
+    if (g1 > 0.001) pth(curvePath((x) => vUpT(tau, x), Yc, g1), 'cv');
+    part(A(2.0), 0, () => ln(TX0, Yc(0), gx, Yc(VS), 'tan'));
+    part(A(2.4), 0, () => { ln(TX0, Yc(v63), TX1, Yc(v63), 'ref'); tx(302, Yc(v63) + 4.5, '63%', 'mu', 'start'); });
+    part(A(2.8), 0, () => { ln(gx, Yc(v63), gx, BOT, 'rcg'); tx(gx, BOT + 36, 't = RC', 'tb'); });
+    timeTicks(BOT);
+    const tt = t * G(2.8, 3.6), vt = vUpT(tau, t), vx = TXp(t), vy = Yc(vt);
+    part(A(2.8), 0, () => circ(TXp(tt), Yc(vUpT(tau, tt)), 5.5, 'dc'));
+    part(A(3.4), 0, () => tx(vx + 10, vt >= 2 ? vy + 22 : vy - 14, num(vt, 2) + ' V', 'nv', 'start'));
+    key(BOT + 58, [['tan', 'starting slope'], ['ref', '63% mark']]);
+    REC.rows.push({ s: '1. RC = ' + num(R) + ' × ' + C + ' = ' + num(tau) + ' s', a: A(1.0), out: true },
+      { s: '2. At t = RC: 0.632 × ' + VS + ' = ' + num(VS * (1 - E_1), 2) + ' V, 63% of the supply', a: A(3.4), out: true, end: true });
+    REC.tan = [gx, Yc(VS)]; REC.gx = gx;
+    REC.said = 'A 10 V supply charging C, ' + C + ' microfarads, through R, ' + num(R, 1) + ' megohms. The charging curve rises towards 10 V. Its dashed starting slope reaches 10 V at t = RC, ' + grp(Math.round(tau)) + ' s, where the curve crosses the 63% line. A dot rides the curve to ' + t + ' s, reading ' + num(vt, 2) + ' V.';
+  }
+  function drawCirc(d, st, c) {
+    const wk = !!d.show, R = wk ? WK_T.R : 1.5, C = wk ? WK_T.C : 220, A = (t) => (wk && phase === 'open' ? arr(t) : 1);
+    pth('M40 60V24H230V61M230 71V108H40V70', 'w');
+    cell(40, 60); capV(230, 66, 34);
+    box(122, 14, 56, 20, 'res', 2); chev(90, 24, 'r');
+    tx(58, 70, VS + ' V', 't', 'start');
+    part(A(0.4), 0, () => tx(150, 52, 'R = ' + num(R, 1) + ' MΩ', 't'));
+    part(A(0.7), 0, () => tx(252, 70, 'C = ' + C + ' μF', 't', 'start'));
+    if (wk) {
+      const rc = num(R * C);                                      // MΩ × μF = s
+      part(A(2.6), 0, () => tx(150, 88, 'RC = ' + rc + ' s', 'nv'));
+      REC.rows.push({ s: '1. Keep R in MΩ and C in μF, MΩ × μF gives seconds: R = ' + num(R, 1) + ', C = ' + C, a: A(1.4), out: true },
+        { s: '2. Multiply: RC = ' + num(R, 1) + ' × ' + C + ' = ' + rc + ' s', a: A(2.6), out: true, end: true });
+      REC.said = 'A 10 V supply charging a ' + C + ' microfarad capacitor through a ' + num(R, 1) + ' megohm resistor. The time constant is ' + rc + ' s.';
+      return;
+    }
+    swap(c, 150, 88, 'RC = ? s', 'RC = ' + A_TAU + ' s', 'nv');
+    REC.said = 'A 10 V supply charging a 220 microfarad capacitor through a 1.5 megohm resistor.' + (c.sv ? ' The time constant is 330 s.' : ' The time constant is unknown.');
+  }
+  function drawDis(d, st, c) {
+    const vo = d.pic === 'disq', tau = TAU0, t = vo ? tau : Math.round(over && over.td != null ? over.td : tdCtl.get());
+    const A = (x) => (phase === 'open' ? arr(x) : 1), G = (a, b) => (phase === 'open' ? trav(a, b) : 1);
+    // The circuit: the charged capacitor on the left, switched across the 1 MΩ alone.
+    pth('M40 23V10H290V46H40V33', 'w');
+    capV(40, 28, 26); box(148, 3, 44, 14, 'res', 2); chev(240, 10, 'r');
+    tx(62, 33, 'C = 100 μF', 't', 'start');
+    tx(170, 36, 'R = 1 MΩ', 't');
+    const Yv = plotV(76, 150), Yi = (i) => 242 - i * 4.6, v37 = VS * E_1, i37 = 10 * E_1, gx = TXp(tau);
+    tx(6, 66, 'voltage v (V), discharging', 'mu', 'start');
+    axes(76, 150);
+    const g1 = G(0.4, 2.0);
+    if (g1 > 0.001) pth(curvePath((x) => vDownT(tau, x), Yv, g1), 'cd');
+    part(A(2.2), 0, () => { ln(TX0, Yv(v37), TX1, Yv(v37), 'ref'); tx(302, Yv(v37) + 4.5, '37%', 'mu', 'start'); });
+    if (vo) {
+      part(A(2.6), 0, () => { ln(gx, Yv(v37), gx, 150, 'rcg'); tx(gx - 6, 140, 't = RC', 'tb', 'end'); });
+      timeTicks(150);
+      part(A(3.0), 0, () => circ(TXp(t), Yv(vDownT(tau, t)), 5.5, 'dd'));
+      key(196, [['cd', 'discharging'], ['ref', '37% mark']]);
+      REC.rows.push({ s: 'RC = ' + num(FILL.R) + ' × ' + FILL.C + ' = ' + tau + ' s', a: A(1.2), out: true },
+        { s: 'At t = RC: e^(−1) = ' + EM1 + ', so 37% is left', a: A(2.6), out: true, end: true });
+      REC.gx = gx;
+      REC.said = 'A ' + FILL.C + ' microfarad capacitor, charged to ' + VS + ' V, discharging through ' + num(FILL.R) + ' megohm. Its voltage falls fast at first, then slower, and crosses the 37% line at t = RC, ' + tau + ' s.';
+      return;
+    }
+    part(A(2.6), 0, () => { ln(gx, Yv(v37), gx, 150, 'rcg'); ln(gx, Yi(i37), gx, Yi(-i37), 'rcg'); tx(gx, 166, 't = RC', 'tb'); });
+    // The two currents: charging above the axis, discharging below it.
+    tx(6, 184, 'current i (μA)', 'mu', 'start');
+    ln(TX0, 190, TX0, 290, 'ax'); ln(TX0, 290, TX1 + 4, 290, 'ax'); ln(TX0, 242, TX1, 242, 'zero');
+    [[10, '10'], [0, '0'], [-10, '−10']].forEach((q) => { ln(TX0 - 4, Yi(q[0]), TX0, Yi(q[0]), 'ax'); tx(TX0 - 7, Yi(q[0]) + 4.5, q[1], 'tk', 'end'); });
+    const g2 = G(0.8, 2.4);
+    if (g2 > 0.001) { pth(curvePath((x) => 10 * Math.exp(-x / tau), Yi, g2), 'cv'); pth(curvePath((x) => -10 * Math.exp(-x / tau), Yi, g2), 'cd'); }
+    part(A(2.6), 0, () => {
+      ln(TX0, Yi(i37), TX1, Yi(i37), 'ref'); ln(TX0, Yi(-i37), TX1, Yi(-i37), 'ref');
+      tx(302, Yi(i37) + 4.5, '37%', 'mu', 'start'); tx(302, Yi(-i37) + 4.5, '37%', 'mu', 'start');
+    });
+    timeTicks(290);
+    const i = 10 * Math.exp(-t / tau);
+    part(A(3.0), 0, () => { circ(TXp(t), Yv(vDownT(tau, t)), 5.5, 'dd'); circ(TXp(t), Yi(i), 5.5, 'dc'); circ(TXp(t), Yi(-i), 5.5, 'dd'); });
+    key(328, [['cv', 'charging'], ['cd', 'discharging'], ['ref', '37% marks']]);
+    REC.gx = gx;
+    REC.said = 'A 100 microfarad capacitor, charged to 10 V, discharging through 1 megohm. Its voltage falls from 10 V and crosses the 37% line at t = RC, 100 s. Below, the charging current falls from 10 microamps above the axis and the discharge current from 10 microamps below it, each reaching 37% at 100 s. Dots at ' + t + ' s.';
+  }
+  function drawDisV(d, st, c) {
+    const Y = plotV(34, 154), x = TXp(100), y = Y(VS * E_1);
+    tx(6, 22, 'voltage v (V), discharging', 'mu', 'start');
+    axes(34, 154, [0, 5, 10]);
+    pth(curvePath((t) => vDownT(100, t), Y, 1), 'cd');
+    timeTicks(154);
+    ln(TX0, y, x, y, 'guide'); ln(x, y, x, 154, 'guide');
+    circ(x, y, 6, 'dd');
+    swap(c, x + 12, y - 8, '? V', num(A_VDIS, 2) + ' V', 'nv', 'start');
+    REC.said = 'The discharge curve of 100 microfarads through 1 megohm, from 10 V, with a dot at 100 s.' + (c.sv ? ' It reads 3.68 V.' : ' Its voltage there is unknown.');
+  }
+  function drawCur(d, st, c) {
+    const Y = plotV(34, 154), x = TXp(100), y = Y(10 * E_1);
+    tx(6, 22, 'charging current i (μA)', 'mu', 'start');
+    axes(34, 154, [0, 5, 10]);
+    pth(curvePath((t) => 10 * Math.exp(-t / 100), Y, 1), 'cv');
+    timeTicks(154);
+    ln(TX0, y, x, y, 'guide'); ln(x, y, x, 154, 'guide');
+    circ(x, y, 6, 'dc');
+    swap(c, x + 12, y - 8, '? μA', num(A_IDIS, 2) + ' μA', 'nv', 'start');
+    REC.said = 'The charging current of 100 microfarads through 1 megohm from 10 V, falling from 10 microamps, with a dot at 100 s.' + (c.sv ? ' It reads 3.68 microamps.' : ' The current there is unknown.');
+  }
+
+  // ---------- the worked examples before the questions ----------
+  const AO = (t) => (phase === 'open' ? arr(t) : 1);
+  function drawParW(d) {
+    const cs = WK_P.C, V = WK_P.V, ct = cs[0] + cs[1], qs = cs.map((cc) => cc * V), qt = ct * V, xs = [150, 240], W = 200;
+    pth('M40 70V30H240M40 80V120H240', 'w');
+    cell(40, 70); tx(56, 84, V + ' V', 't', 'start');
+    xs.forEach((x, k) => part(AO(0.4 + 0.3 * k), 0, () => { ln(x, 30, x, 120, 'w'); capV(x, 75, 28); tx(x + 18, 80, cs[k] + ' μF', 't', 'start'); }));
+    part(AO(1.1), 0, () => tx(28, 150, 'charge held', 'mu', 'start'));
+    const g = phase === 'open' ? trav(1.3, 2.4) : 1;
+    let x = 40;
+    qs.forEach((q, k) => {
+      const w = W * q / qt * g, x0 = x;
+      part(AO(1.2), 0, () => box(x0, 160, Math.max(0.5, w - 2), 18, 'seg', 2));
+      part(AO(2.0), 0, () => tx(x0 + W * q / qt / 2, 196, cs[k] + ' μF', 'mu'));
+      x += w;
+    });
+    part(AO(2.6), 0, () => tx(40 + W + 6, 173.5, num(qt / 1000, 2) + ' mC', 'nv', 'start'));
+    REC.rows.push({ s: '1. Add the capacitances: C = ' + cs.join(' + ') + ' = ' + ct + ' μF', a: AO(2.6), out: true },
+      { s: '2. Multiply by the volts: Q = ' + ct + ' × ' + V + ' = ' + grp(qt) + ' μC', a: AO(3.0), out: true },
+      { s: '3. μC to mC, one rung up: Q = ' + grp(qt) + ' ÷ 1,000 = ' + num(qt / 1000, 2) + ' mC', a: AO(3.4), out: true, end: true });
+    REC.said = 'Capacitors of ' + cs[0] + ' and ' + cs[1] + ' microfarads side by side across ' + V + ' V. Their charges stack into one bar of ' + num(qt / 1000, 2) + ' mC.';
+  }
+  function drawSerW(d) {
+    const cs = WK_S.C, V = WK_S.V, w = wkSer(), q = w.q, xs = [130, 250];
+    pth('M30 80V40H310V130H30V90', 'w');
+    cell(30, 80); tx(46, 94, V + ' V', 't', 'start');
+    xs.forEach((x, k) => {
+      capH(x, 40, 28);
+      tx(x, 18, cs[k] + ' μF', 't');
+      part(AO(0.5), 0, () => [29, 51].forEach((y) => { plus(x - 12, y); minus(x + 12, y); }));
+    });
+    part(AO(1.0), 0, () => tx(190, 96, num(q / 1000, 3) + ' mC on each', 'nv'));
+    part(AO(1.6), 0, () => coverV(242));
+    part(AO(1.5), 0, () => tx(28, 158, 'how the ' + V + ' V splits', 'mu', 'start'));
+    let x = 28;
+    w.v.forEach((v, k) => {
+      const bw = v / V * 278, x0 = x;
+      part(AO(1.8 + 0.6 * k), 4, () => { box(x0, 168, bw - 2, 22, 'seg', 2); tx(x0 + (bw - 2) / 2, 208, s3(v) + ' V', 'tb'); tx(x0 + (bw - 2) / 2, 226, cs[k] + ' μF', 'mu'); });
+      x += bw;
+    });
+    REC.rows.push({ s: '1. Cover V in the triangle: V = Q ÷ C', a: AO(1.6), out: true },
+      { s: '2. mC to μC, one rung down: Q = ' + num(q / 1000, 3) + ' × 1,000 = ' + num(q) + ' μC', a: AO(2.0), out: true },
+      { s: '3. The ' + cs[0] + ' μF: V = ' + num(q) + ' ÷ ' + cs[0] + ' = ' + s3(w.v[0]) + ' V', a: AO(2.6), out: true },
+      { s: '4. The ' + cs[1] + ' μF: V = ' + num(q) + ' ÷ ' + cs[1] + ' = ' + s3(w.v[1]) + ' V', a: AO(3.0), out: true },
+      { s: 'Check, the shares add back: ' + s3(w.v[0]) + ' + ' + s3(w.v[1]) + ' = ' + num(w.v[0] + w.v[1]) + ' V, the supply', a: AO(3.5), out: true, end: true });
+    REC.said = 'A small QCV triangle with V covered: V = Q ÷ C. Capacitors of ' + cs[0] + ' and ' + cs[1] + ' microfarads in series across ' + V + ' V, each with ' + num(q / 1000, 3) + ' mC. The ' + V + ' V splits into ' + s3(w.v[0]) + ' V and ' + s3(w.v[1]) + ' V.';
+  }
+  function drawNet(d) {
+    const n = wkNet(), en = d.pic === 'nete', qm = num(n.q / 1000, 1) + ' mC';
+    pth('M30 124V78H70M190 78H310V180H30V134', 'w');
+    pth('M70 78V38H190V78M70 78V118H190V78', 'w');
+    cell(30, 124); tx(46, 138, WK_N.V + ' V', 't', 'start');
+    circ(70, 78, 3.5, 'jd'); circ(190, 78, 3.5, 'jd');
+    capH(130, 38, 28); capH(130, 118, 28); capH(250, 78, 28);
+    tx(130, 18, WK_N.a + ' μF', 'tb'); tx(130, 148, WK_N.b + ' μF', 'tb'); tx(250, 56, WK_N.c + ' μF', 'tb');
+    part(AO(0.6), 0, () => { tx(130, 72, 'the pair', 'mu'); tx(130, 90, qm, 'nv'); tx(250, 108, qm, 'nv'); });
+    part(AO(en ? 1.4 : 2.4), 0, () => tx(130, 202, 'the pair: ' + n.vp + ' V', 'nv'));
+    if (!en) part(AO(3.0), 0, () => tx(250, 202, n.vc + ' V', 'nv'));
+    else part(AO(3.2), 0, () => tx(130, 224, WK_N.a + ' μF: ' + num(n.ea, 3) + ' J', 'nv'));
+    const F = num(WK_N.a / 1e6);
+    part(AO(en ? 1.4 : 2.4), 0, () => coverV(en ? 244 : 222));
+    if (en) REC.rows.push({ s: '1. Cover V for the pair: V = Q ÷ C = ' + grp(n.q) + ' μC ÷ ' + n.pair + ' μF = ' + n.vp + ' V', a: AO(1.4), out: true },
+      { s: '2. The ' + WK_N.a + ' μF shares the pair\'s ' + n.vp + ' V', a: AO(2.0), out: true },
+      { s: '3. μF to F, two rungs up: C = ' + WK_N.a + ' ÷ 1,000 ÷ 1,000 = ' + F + ' F', a: AO(2.6), out: true },
+      { s: '4. Use ½CV²: W = ½ × ' + F + ' × ' + n.vp + '² = ' + num(n.ea, 3) + ' J', a: AO(3.2), out: true, end: true });
+    else REC.rows.push({ s: '1. Find the pair: C = ' + WK_N.a + ' + ' + WK_N.b + ' = ' + n.pair + ' μF', a: AO(1.2), out: true },
+      { s: '2. mC to μC, one rung down: Q = ' + num(n.q / 1000, 1) + ' × 1,000 = ' + grp(n.q) + ' μC', a: AO(1.8), out: true },
+      { s: '3. Cover V and divide: the pair\'s V = ' + grp(n.q) + ' ÷ ' + n.pair + ' = ' + n.vp + ' V', a: AO(2.4), out: true },
+      { s: 'The ' + WK_N.c + ' μF: V = ' + grp(n.q) + ' ÷ ' + WK_N.c + ' = ' + n.vc + ' V', a: AO(3.0), out: true },
+      { s: 'Check, the shares add back: ' + n.vp + ' + ' + n.vc + ' = ' + WK_N.V + ' V, the supply', a: AO(3.5), out: true, end: true });
+    REC.said = 'A small QCV triangle with V covered: V = Q ÷ C. A ' + WK_N.V + ' V supply across ' + WK_N.a + ' microfarads in parallel with ' + WK_N.b + ' microfarads, that pair in series with ' + WK_N.c + ' microfarads, each part carrying ' + qm + '. The pair has ' + n.vp + ' V across it' +
+      (en ? ', so the ' + WK_N.a + ' microfarad stores ' + num(n.ea, 3) + ' J.' : ' and the ' + WK_N.c + ' microfarad ' + n.vc + ' V.');
+  }
+  function drawExp(d) {
+    const dis = d.pic === 'disw', tau = WK_X.R * WK_X.C, f0 = dis ? WK_X.V : WK_X.V / WK_X.R, top = 34, bot = 154;
+    const Y = (v) => bot - v / f0 * (bot - top), x = TXp(tau), y = Y(f0 * E_1), u = dis ? ' V' : ' μA', e = num(E_1, 3), end = num(f0 * E_1, 2);
+    tx(6, 22, dis ? 'voltage v (V), discharging' : 'charging current i (μA)', 'mu', 'start');
+    tx(334, 22, WK_X.R + ' MΩ, ' + WK_X.C + ' μF', 'mu', 'end');
+    axes(top, bot, [0, f0 / 2, f0], f0);
+    const g = phase === 'open' ? trav(0.4, 2.0) : 1;
+    if (g > 0.001) pth(curvePath((t) => f0 * Math.exp(-t / tau), Y, g), dis ? 'cd' : 'cv');
+    timeTicks(bot);
+    part(AO(2.2), 0, () => { ln(TX0, y, x, y, 'guide'); ln(x, y, x, bot, 'guide'); circ(x, y, 6, dis ? 'dd' : 'dc'); });
+    part(AO(3.0), 0, () => tx(x + 12, y - 8, end + u, 'nv', 'start'));
+    const rcRow = 'RC = ' + WK_X.R + ' × ' + WK_X.C + ' = ' + tau + ' s';
+    if (dis) REC.rows.push({ s: '1. Find RC: ' + rcRow, a: AO(1.0), out: true }, { s: '2. Find t ÷ RC: ' + tau + ' ÷ ' + tau + ' = 1', a: AO(1.8), out: true },
+      { s: '3. Multiply: v = ' + f0 + ' × e^(−1) = ' + f0 + ' × ' + e + ' = ' + end + ' V', a: AO(3.0), out: true, end: true });
+    else REC.rows.push({ s: 'The rule: i = (V ÷ R) × e^(−t/RC), at t = ' + tau + ' s', a: AO(0.6), out: true },
+      { s: '1. Find the start, cover I: I = V ÷ R = ' + WK_X.V + ' V ÷ ' + WK_X.R + ' MΩ = ' + num(f0) + ' μA', a: AO(1.0), out: true },
+      { s: '2. Find RC: ' + rcRow, a: AO(1.6), out: true },
+      { s: '3. Find t ÷ RC: ' + tau + ' ÷ ' + tau + ' = 1', a: AO(2.2), out: true },
+      { s: '4. Multiply: i = ' + num(f0) + ' × e^(−1) = ' + num(f0) + ' × ' + e + ' = ' + end + ' μA', a: AO(3.0), out: true, end: true });
+    REC.said = dis ? 'A ' + WK_X.C + ' microfarad capacitor discharging from ' + WK_X.V + ' V through ' + WK_X.R + ' megohms. Its voltage falls along the curve, with a dot at ' + tau + ' s reading ' + end + ' V.'
+      : 'The charging current of ' + WK_X.C + ' microfarads through ' + WK_X.R + ' megohms from ' + WK_X.V + ' V, falling from ' + num(f0) + ' microamps, with a dot at ' + tau + ' s reading ' + end + ' microamps.';
+  }
+
+  // Charging through a resistor: one curve, steep while all the supply sits across R, flat as it fills.
+  function drawFill(d) {
+    const R = FILL.R, C = FILL.C, tau = TAU0, Yc = plotV(76, 190);
+    pth('M24 24V10H210V23M210 33V46H24V34', 'w');
+    cell(24, 24); capV(210, 28, 26);
+    box(88, 3, 44, 14, 'res', 2); chev(160, 10, 'r');
+    tx(40, 33, VS + ' V', 't', 'start');
+    tx(110, 36, 'R = ' + num(R) + ' MΩ', 't');
+    tx(228, 33, 'C = ' + C + ' μF', 't', 'start');
+    tx(6, 66, 'voltage v (V), charging', 'mu', 'start');
+    axes(76, 190);
+    part(AO(0.4), 0, () => { ln(TX0, Yc(VS), TX1, Yc(VS), 'full'); tx(302, Yc(VS) + 4.5, VS + ' V', 'mu', 'start'); });
+    const g = phase === 'open' ? trav(0.6, 2.4) : 1;
+    if (g > 0.001) pth(curvePath((x) => vUpT(tau, x), Yc, g), 'cv');
+    part(AO(1.2), 0, () => tx(92, 142, 'steep: all ' + VS + ' V across R', 'tb', 'start'));
+    part(AO(2.6), 0, () => tx(296, 106, 'flat: nearly full', 'tb', 'end'));
+    timeTicks(190);
+    REC.rows.push({ s: 'At switch-on, cover I: I = V ÷ R = ' + VS + ' V ÷ ' + num(R) + ' MΩ = ' + num(VS / R) + ' μA', a: AO(1.2), out: true },
+      { s: 'As it fills, less voltage is left across R, so less current flows', a: AO(2.6), out: true, end: true });
+    REC.said = 'A ' + VS + ' V supply charging a ' + C + ' microfarad capacitor through ' + num(R) + ' megohm. Its voltage rises steeply at first, while all ' + VS + ' V is across R, then flattens as it fills, creeping towards ' + VS + ' V.';
+  }
+
+  // ---------- the last screen: spot the slip in a bleed resistor's worked time constant ----------
+  const BY0 = 164, BDY = 28;
+  function drawSpot(d, st, c) {
+    const sv = c.sv, xs = [40, 130], xr = 230;
+    tx(14, 16, 'A switchboard\'s capacitors and bleed resistor', 't', 'start');
+    pth('M' + xs[0] + ' 36H' + xr + 'M' + xs[0] + ' 104H' + xr, 'w');
+    xs.forEach((x, k) => { ln(x, 36, x, 104, 'w'); capV(x, 70, 28); tx(x + 18, 75, BC[k] + ' μF', 't', 'start'); });
+    ln(xr, 36, xr, 104, 'w'); box(xr - 7, 50, 14, 40, 'res', 2); tx(xr + 16, 75, num(BR) + ' MΩ', 't', 'start');
+    circ(xs[1], 36, 3.5, 'jd'); circ(xs[1], 104, 3.5, 'jd');
+    tx(14, 136, 'the working for the time constant, with one slip', 'mu', 'start');
+    BL.lines.forEach((s, k) => { const y = BY0 + k * BDY; tx(14, y, (k + 1) + '.', 'tb', 'start'); tx(34, y, s, 't', 'start'); });
+    REC.slipBox = false;
+    part(sv ? (c.run ? arr(0.2) : 1) : 0, 0, () => { box(6, BY0 + (SLIP - 1) * BDY - 19, 328, 28, 'slipbox', 6); REC.slipBox = true; });
+    REC.said = 'Capacitors of ' + BC[0] + ' and ' + BC[1] + ' microfarads in parallel, with a ' + num(BR) + ' megohm bleed resistor across them. Below, four numbered lines work out the time constant. ' +
+      BL.lines.map((s, k) => (k + 1) + ': ' + s + '.').join(' ') + (sv ? ' Line ' + SLIP + ' is outlined in red. It holds the slip.' : '');
+  }
+
+  // A formula triangle, as lesson 1's VIR triangle (Dan, 7 Dec: "cover whichever one you want"): the top
+  // letter over the two bottom ones side by side; the covered letter becomes a solid tile.
+  function triangle(cx, top, w, h, cover, big, L) {
+    L = L || ['Q', 'C', 'V'];
+    const Lx = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h, f = big ? 'big' : 'tb';
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rt) + ' ' + r1(bot) + ' L' + r1(Lx) + ' ' + r1(bot) + ' Z', 'ftri');
+    ln(cx - w / 4, mid, cx + w / 4, mid, 'ftri');
+    ln(cx, mid, cx, bot, 'ftri');
+    const spot = [[cx, mid - h * 0.08], [cx - w * 0.17, bot - h * 0.14], [cx + w * 0.17, bot - h * 0.14]];
+    L.forEach((k, j) => {
+      const p = spot[j];
+      if (k === cover) box(p[0] - (big ? 14 : 9), p[1] - (big ? 20 : 13), big ? 28 : 18, big ? 26 : 17, 'cover', 3);
+      else tx(p[0], p[1], k, f);
+    });
+  }
+  // A small QCV triangle with V covered, below a picture, with what it gives beside it.
+  function coverV(top) {
+    triangle(70, top, 76, 54, 'V', false);
+    tx(124, top + 22, 'cover V', 'mu', 'start');
+    tx(124, top + 44, 'V = Q ÷ C', 'tb', 'start');
+  }
+  // The QCV triangle: the big one, then each cover in turn, then V found on screen 1's capacitor.
+  function drawQcv() {
+    part(AO(0.4), 0, () => { triangle(110, 12, 150, 104, null, true); tx(206, 56, 'one over the other:', 'mu', 'start'); tx(206, 74, 'divide', 'tb', 'start'); tx(206, 100, 'side by side:', 'mu', 'start'); tx(206, 118, 'multiply', 'tb', 'start'); });
+    [['Q', 'Q = C × V', 1.2], ['C', 'C = Q ÷ V', 1.9], ['V', 'V = Q ÷ C', 2.6]].forEach((c, k) => part(AO(c[2]), 0, () => {
+      const cx = 58 + k * 112;
+      triangle(cx, 140, 88, 62, c[0], false);
+      tx(cx, 222, 'cover ' + c[0], 'mu');
+      tx(cx, 244, c[1], k === 2 ? 'nv' : 'tb');
+    }));
+    REC.rows.push({ s: '1. mC to μC, one rung down: Q = ' + num(qOf(C0, VS), 1) + ' × 1,000 = ' + grp(C0 * VS) + ' μC', a: AO(2.9), out: true },
+      { s: '2. Cover V: V = Q ÷ C = ' + grp(C0 * VS) + ' μC ÷ ' + C0 + ' μF = ' + VS + ' V', a: AO(3.4), out: true, end: true });
+    REC.said = 'The QCV triangle: Q at the top, C and V side by side at the bottom. One over the other means divide; side by side means multiply. Cover Q and C and V are left: Q = C × V. Cover C and Q is over V: C = Q ÷ V. Cover V and Q is over C: V = Q ÷ C. On the ' + C0 + ' microfarad holding ' + num(qOf(C0, VS), 1) + ' mC, which is ' + grp(C0 * VS) + ' microcoulombs, V = ' + VS + ' V.';
+  }
+
+  // ---------- the picture for a step now; returns what it drew, for the checks ----------
+  const PIC = { qcv: drawQcv, cap: drawCap, capq: drawCap, capw: drawCap, serq: drawSer, mixq: drawMix, fill: drawFill, disq: drawDis, par: drawPar, parw: drawParW, ser: drawSer, serw: drawSerW, mix: drawMix, netv: drawNet, nete: drawNet,
+    rc: drawRC, circ: drawCirc, circw: drawCirc, dis: drawDis, disv: drawDisV, disw: drawExp, cur: drawCur, curw: drawExp, spot: drawSpot };
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st);
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], rows: [], said: '', tan: null, gx: null };
+    PIC[d.pic](d, st, { sv, run: phase === 'run' });
+    svg.setAttribute('viewBox', '0 0 340 ' + d.vb);
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '))
+      .concat(REC.rows.filter((r) => r.a >= 0.5).map((r) => r.s));
+    return REC;
+  }
+  function paint() {
+    const i = at();
+    scene(i, S[i]);
+    const rows = el('rows');
+    rows.textContent = '';
+    const vis = REC.rows.filter((r) => !(r.out && r.a <= 0.001));
+    let top = 0;
+    vis.forEach((r) => { const p = K.el('p', { class: r.end ? 'end' : '' }); write(p, r.s); rows.appendChild(p); K.fade(p, K.clamp(r.a, 0, 1), 4); top = Math.max(top, r.a); });
+    if (vis.length) K.fade(rows.appendChild(K.el('i', { class: 'bar', 'aria-hidden': 'true' })), K.clamp(top, 0, 1), 0);
+    el('ro').hidden = !vis.length || finished;
+  }
+
+  // ---------- words: amber key terms, raised powers, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (MΩ|kΩ|Ω|μF|mC|μC|mJ|μA|V|J|F|s)(?![A-Za-z0-9²])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*|\^\([^)]*\))/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else if (p[0] === '^' && p[1] === '(') parent.appendChild(K.el('sup', {}, p.slice(2, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    inline(node, String(s || '').replace(UNIT_GAP, '$1' + NB + '$2'));
+  }
+  function sayCap(V) {
+    V = Math.round(V);
+    if (V === 0) return 'At 0 V the plates hold no charge, so nothing is stored.';
+    const q = num(qOf(C0, V), 1);
+    return 'At ' + V + ' V the plates hold ' + q + ' mC. The shaded triangle is ½QV = ½ × ' + q + ' mC × ' + V + ' V = ' + fE(wOf(C0, V)) + ' mJ. That is ½CV².' +
+      (V <= 5 ? ' Twice the voltage would store four times as much.' : '');
+  }
+  function sayRC(R, C, t) {
+    t = Math.round(t);
+    const tau = R * C, n = t / tau;
+    if (t === 0) return 'At switch-on the capacitor is empty. All 10 V is across R, so ' + sig3(VS / R) + ' μA flows and the voltage rises at its fastest.';
+    if (near(n, 1, 1e-6)) return 'At ' + t + ' s, exactly one time constant, the capacitor has reached 63% of the 10 V. It does at t = RC, whatever R and C are.';
+    if (n >= 5) return 'At ' + t + ' s, ' + trim(n, 1) + ' time constants in, it is over 99% charged. The curve has all but flattened, so very little current still flows.';
+    return 'At ' + t + ' s, ' + trim(n, 2) + ' time constants in, the capacitor has reached ' + num(100 * (1 - Math.exp(-n)), 0) + '% of the 10 V. The current has fallen to ' + num(100 * Math.exp(-n), 0) + '% of its start.';
+  }
+  function sayDis(t) {
+    t = Math.round(t);
+    const n = t / 100, left = 100 * Math.exp(-n);
+    if (t === 0) return 'At switch-on the full 10 V is across the 1 MΩ, so 10 μA flows out of the capacitor. The charging current starts at the same 10 μA, the other way.';
+    if (t === 100) return 'At 100 s, one time constant, 37% of the voltage is left. Both currents have fallen to 37% of their start too.';
+    const L = left < 1 ? 'under 1%' : num(left, 0) + '%';
+    return 'At ' + t + ' s, ' + trim(n, 1) + ' time constants in, ' + L + ' of the voltage is left. Both currents have fallen to ' + L + ' of their start too.';
+  }
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); phase = 'open';
+      if (d.show && d.pic === 'par') { PAR = 0; parFrom = 0; }
+      if (d.show && d.pic === 'ser') { SER = 0; serFrom = 0; }
+      if (d.show && d.pic === 'mix') { MIX = 0; mixFrom = [0, 0, 0]; mixSeen = 0; }
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+      K.refresh();
+      return;
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    const live = !!d.show && !finished;
+    const lc = live && d.pic === 'cap', lr = live && d.pic === 'rc', ld = live && d.pic === 'dis';
+    el('c-cap').hidden = !lc; el('outs-cap').hidden = !lc;
+    el('c-rc').hidden = !lr; el('outs-rc').hidden = !lr;
+    el('c-dis').hidden = !ld;
+    el('say').hidden = !(lc || lr || ld);
+    if (lc) write(el('say'), sayCap(p.V));
+    else if (lr) write(el('say'), sayRC(rnd1(p.R), Math.round(p.C), p.t));
+    else if (ld) write(el('say'), sayDis(p.td));
+    const col = live && (d.pic === 'par' || d.pic === 'ser' || d.pic === 'mix');
+    el('tools').hidden = !col;
+    if (d.pic === 'mix') colBtn.setLabel(MIX === 2 ? 'Open out' : 'Collapse');
+    else colBtn.setLabel((d.pic === 'par' ? PAR : SER) ? 'Pull apart' : 'Combine');
+    const rp = live && (d.pic === 'rc' || d.pic === 'dis');
+    replayBtn.el.hidden = !rp || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    const opts = finished || d.kind !== 'pick' ? [] : d.opts;
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' : st.res === 'wrong' ? st.hint : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (pic) => STEPS.findIndex((d) => d.pic === pic && d.show);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, o) {
+    const keepS = S[i], keepT = T, keepP = phase, keepO = over;
+    S[i] = st; T = Infinity; phase = 'free'; over = o || null;
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; phase = keepP; over = keepO; paint(); }
+  }
+
+  K.check('The capacitance is the charge a capacitor stores for each volt across it: the drawn charge rises in step with the voltage, the same charge per volt at every setting', () => {
+    for (let V = 1; V <= 10; V++) if (!near(K.at({ V }).Q / V, qOf(C0, 1), 1e-12)) return false;
+    return K.at({ V: 0 }).Q === 0;
+  }, { source: SRC1 });
+  K.check('The energy stored is the work needed to charge the capacitor from no charge: each bit of charge pushed on against the voltage already there adds up to the triangle under the line, half of charge times voltage', () =>
+    [3, 7, 10].every((V) => {
+      const Q = qOf(C0, V), n = 2000;
+      let w = 0;
+      for (let k = 0; k < n; k++) { const qm = (k + 0.5) * Q / n; w += (qm / Q) * V * (Q / n); }
+      return near(w, 0.5 * Q * V, 1e-9) && near(K.at({ V }).W, 0.5 * Q * V, 1e-12);
+    }), { source: SRC1 });
+  K.check('In parallel the equivalent capacitance is the sum of the capacitances: the combined capacitor holds the three charges together', () =>
+    CPAR === CS[0] + CS[1] + CS[2] && near(qOf(CPAR, VS), QP[0] + QP[1] + QP[2], 1e-12) && A_QPAR === 7.9, { source: SRC1 });
+  K.check('In series the reciprocal of the equivalent capacitance is the sum of the reciprocals: the same charge sits on each, and their voltages add back to the supply', () =>
+    near(1 / CSER, 1 / CS[0] + 1 / CS[1] + 1 / CS[2], 1e-15) && near(VSER[0] + VSER[1] + VSER[2], VS, 1e-9) && near(qOf(CSER, VS), QSER, 1e-12), { source: SRC1 });
+  K.check('Capacitors in series always make a total less than any one of them: the chain is under its smallest, and the pair with C₃ is under both', () =>
+    CSER < Math.min(CS[0], CS[1], CS[2]) && CMIX < Math.min(CPAIR, C3), { source: SRC5 });
+  K.check('A mixed network is reduced step by step until one equivalent capacitance is left: Collapse merges the pair, then the chain, then opens the network out with its charges', () => {
+    const i = IX('mix'), keep = [MIX, mixFrom, mixSeen];
+    MIX = 1; const a = drawn(i, blank()); MIX = 2; const b = drawn(i, blank()); MIX = 3; const z = drawn(i, blank()); MIX = 0; const o = drawn(i, blank());
+    MIX = keep[0]; mixFrom = keep[1]; mixSeen = keep[2]; paint();
+    return a.texts.indexOf('50 μF') >= 0 && a.texts.indexOf('12 μF') >= 0 && b.texts.indexOf('33.3 μF') >= 0 && b.texts.indexOf('8.0 mC') >= 0 &&
+      z.texts.indexOf('the pair') >= 0 && z.texts.filter((t) => t === '8.0 mC').length >= 2 && z.texts.indexOf('C₁ 20 μF') >= 0 && o.texts.indexOf('8.0 mC') < 0 && o.texts.indexOf('C₃ 100 μF') >= 0;
+  }, { source: SRC1 });
+  K.check('The energy stored in a capacitor network is the sum of the energies on its capacitors: together they hold what the one equivalent capacitance holds', () =>
+    near(E1 + E2 + E3, EJ(CMIX, VM), 1e-12) && A_EC1 === 0.256, { source: SRC1 });
+  K.check('At t = RC the charging curve stands at 63% of the 10 V (6.32 V) and the discharge at 37% (3.68 V), for every R and C the sliders reach', () => {
+    for (let r = 5; r <= 20; r++) for (let C = 50; C <= 200; C += 10) {
+      const R = r / 10, tau = tauOf(R, C);
+      if (!near(vUp(R, C, tau), VS * (1 - E_1), 1e-9) || !near(vDown(R, C, tau), VS * E_1, 1e-9)) return false;
+    }
+    return num(VS * (1 - E_1), 2) === '6.32' && num(VS * E_1, 2) === '3.68';
+  }, { source: SRC_RC });
+  K.check('The dashed tangent leaves the origin at the curve\'s starting slope, 10 ÷ RC volts a second, and on the drawing it reaches 10 V exactly at the t = RC mark', () => {
+    const i = IX('rc');
+    return [[1, 100], [0.5, 50], [2, 200], [1.3, 170]].every((q) => {
+      const tau = tauOf(q[0], q[1]), h = tau * 1e-6, slope = vUp(q[0], q[1], h) / h;
+      const r = drawn(i, blank(), { R: q[0], C: q[1], t: 0 });
+      return near(slope, VS / tau, VS / tau * 1e-5) && near(r.tan[0], TXp(tau), 1e-6) && near(r.tan[1], 76, 1e-9) && near(r.gx, TXp(tau), 1e-6);
+    });
+  });
+  K.check('At 1 MΩ and 100 μF, RC = 100 s, the voltage first rises at 0.1 V a second, and 100 s in it reads 6.32 V, 63% of the 10 V; 10 μA flows at switch-on and 3.68 μA at 100 s', () => {
+    const a = K.at({ R: 1, C: 100, t: 100 });
+    return near(a.RC, 100, 1e-9) && num(a.v, 2) === '6.32' && num(a.pct, 0) === '63' && near(VS / a.RC, 0.1, 1e-12) &&
+      near(iOf(1, 100, 0), 10, 1e-12) && A_IDIS === 3.68 && A_TAU === 330;
+  }, { source: SRC_RC });
+  K.check('Doubling R or C doubles RC: the curve stretches, the share charged at t = RC stays the same, and the t = RC mark moves twice as far out', () => {
+    const a = K.at({ R: 1, C: 100, t: 100 }), b = K.at({ R: 2, C: 100, t: 200 }), b2 = K.at({ R: 1, C: 200, t: 200 }), i = IX('rc');
+    const da = drawn(i, blank(), { R: 1, C: 100, t: 0 }), db = drawn(i, blank(), { R: 2, C: 100, t: 0 });
+    return near(b.RC, 2 * a.RC, 1e-9) && near(b.pct, a.pct, 1e-9) && near(b2.pct, a.pct, 1e-9) && near(db.gx - TX0, 2 * (da.gx - TX0), 1e-6);
+  }, { source: SRC_RC });
+  K.check('Discharging, 37% is left after one time constant and 13.5% after two; it falls fastest at first and has not quite reached 0 V by 600 s', () =>
+    near(vDown(1, 100, 100) / VS, E_1, 1e-12) && num(100 * vDown(1, 100, 200) / VS, 1) === '13.5' && vDown(1, 100, 600) > 0 &&
+    vDown(1, 100, 0) - vDown(1, 100, 10) > vDown(1, 100, 100) - vDown(1, 100, 110) && A_VDIS === 3.68, { source: SRC_RC });
+  K.check('The worked figures come from their rules: 5.0 mJ in 100 μF on 10 V and 23.5 mJ in 470 μF; 6.00, 2.73 and 1.28 V on 0.600 mC in series; 33.3 μF holding 8.0 mC on 240 V, with 160 V across the pair and 80 V across C₃; 0.256, 0.384 and 0.320 J', () =>
+    fE(wOf(C0, VS)) === '5.0' && A_E470 === 23.5 && num(VSER[0], 2) === '6.00' && num(VSER[1], 2) === '2.73' && num(VSER[2], 2) === '1.28' &&
+    num(QSER, 3) === '0.600' && num(CSER, 1) === '60.0' && num(CMIX, 1) === '33.3' && num(QMIX, 1) === '8.0' && near(VPAIR, 160, 1e-9) && near(VC3, 80, 1e-9) &&
+    num(E1, 3) === '0.256' && num(E2, 3) === '0.384' && num(E3, 3) === '0.320' && near(CRES, 12, 1e-12));
+  K.check('Each worked example before a question is computed from its rule: 11.0 mJ in 220 μF on 10 V; 47 + 33 μF on 24 V hold 1.92 mC; 10 and 40 μF in series on 25 V take 20.0 and 5.00 V; the 60 μF pair takes 100 V of 300 V and its 10 μF stores 0.050 J; 2.0 MΩ and 47 μF make 94 s; 20 V through 4 MΩ and 50 μF leaves 7.36 V and 1.84 μA at 200 s', () => {
+    const w = wkSer(), n = wkNet();
+    const said = ['11.0 mJ', '1.92 mC', '20.0 V', '5.00 V', '100 V', '200 V', '0.050 J', '94 s', '7.36 V', '1.84 μA'];
+    const words = STEPS.filter((d) => d.show && /w$|^net/.test(d.pic)).map((d) => d.text).join(' ');
+    return num(wOf(WK_E.C, WK_E.V), 1) === '11.0' && num(WK_P.C[0] * WK_P.V / 1000 + WK_P.C[1] * WK_P.V / 1000, 2) === '1.92' &&
+      s3(w.v[0]) === '20.0' && s3(w.v[1]) === '5.00' && near(w.v[0] + w.v[1], WK_S.V, 1e-9) && near(n.ceq * WK_N.V, n.pair * n.vp, 1e-9) &&
+      near(n.vp, 100, 1e-9) && near(n.vc, 200, 1e-9) && num(n.ea, 3) === '0.050' && num(WK_T.R * WK_T.C) === '94' &&
+      num(WK_X.V * E_1, 2) === '7.36' && num(WK_X.V / WK_X.R * E_1, 2) === '1.84' && num(WK_X.V * +E_1.toFixed(3), 2) === '7.36' &&
+      said.every((m) => words.indexOf(m) >= 0);
+  });
+  K.check('Combine stacks the three parallel bars into one capacitor, all three added, leaving the total capacitance and charge for the question to work, with no figure on any bar; it merges the series three into one 60.0 μF; pulled apart, the three are back; the charge on each and the 6.00 V share wait for the next screen', () => {
+    const ip = IX('par'), is = IX('ser'), kP = PAR, kS = SER;
+    PAR = 1; const a = drawn(ip, blank()); PAR = 0; const a0 = drawn(ip, blank());
+    SER = 1; const b = drawn(is, blank()); SER = 0; const b0 = drawn(is, blank()), q = drawn(IX('serq'), blank());
+    PAR = kP; SER = kS; paint();
+    return a.texts.indexOf('all three added') >= 0 && !a.texts.concat(a0.texts).some((t) => /790|7\.9|mC/.test(t)) && a0.texts.indexOf('470 μF') >= 0 &&
+      b.texts.indexOf('60.0 μF') >= 0 && CS.every((x) => b0.texts.indexOf(x + ' μF') >= 0) && b0.texts.indexOf('2.73 V') < 0 && b0.texts.indexOf('60.0 μF') < 0 &&
+      !b.texts.concat(b0.texts).some((t) => /mC|6\.00 V/.test(t)) && q.texts.indexOf('6.00 V') >= 0 && q.texts.indexOf('0.600 mC on each') >= 0 && q.texts.indexOf('2.73 V') < 0;
+  });
+  K.check('Every typed answer is worked from its rule (23.5 mJ, 7.9 mC, 2.73 V, 160 V, 330 s, 3.68 V, 3.68 μA, 0.256 J); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);
+      return r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '23.5,7.9,2.73,160,330,3.68,3.68,0.256');
+  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the drawing shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('No demonstration gives away a later puzzle\'s answer, in its words or in any state of its picture', () => {
+    const keep = [PAR, SER, MIX, mixFrom, mixSeen];
+    const pics = (j) => {
+      const e = STEPS[j], out = [];
+      if (e.pic === 'par') [0, 1].forEach((v) => { PAR = v; out.push(drawn(j, blank())); });
+      else if (e.pic === 'ser') [0, 1].forEach((v) => { SER = v; out.push(drawn(j, blank())); });
+      else if (e.pic === 'mix') [0, 1, 2, 3].forEach((v) => { MIX = v; mixSeen = v; out.push(drawn(j, blank())); });
+      else out.push(drawn(j, blank(), e.still && typeof e.still === 'object' ? e.still : null));
+      return out;
+    };
+    const ok = STEPS.every((d, i) => d.kind !== 'typed' || STEPS.every((e, j) => {
+      if (!e.show || j > i) return true;
+      if (((e.text || '') + ' ' + (e.read || '')).indexOf(d.mark) >= 0) return false;
+      return pics(j).every((r) => !r.texts.some((t) => t.indexOf(d.mark) >= 0));
+    }));
+    PAR = keep[0]; SER = keep[1]; MIX = keep[2]; mixFrom = keep[3]; mixSeen = keep[4]; paint();
+    return ok;
+  });
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; paint();
+    return ok;
+  });
+  K.check('Spot the slip: line 2 combines the parallel pair by the resistor rule, 680 × 820 ÷ 1,500 = 372 μF, so it differs from the right line, 680 + 820 = 1,500 μF; line 1 keeps R at 0.25 MΩ, and lines 3 and 4 follow their rule on the line above as written, MΩ × μF giving seconds, 0.25 × 372 = 93 s, which corrected gives 0.25 × 1,500 = 375 s', () => {
+    const val = (s) => +s.split('=').pop().replace(/[^0-9.]/g, '');
+    const bad = BL.lines, okL = BOK.lines;
+    return bad.length === 4 && bad[SLIP - 1] !== okL[SLIP - 1] && bad[0] === okL[0] &&
+      val(bad[0]) === BR && val(bad[1]) === Math.round(BC[0] * BC[1] / (BC[0] + BC[1])) && val(okL[1]) === BC[0] + BC[1] &&
+      [[bad, val(bad[1])], [okL, val(okL[1])]].every((p) => p[0][2] === 'RC = R × C = ' + num(BR) + ' MΩ × ' + grp(p[1]) + ' μF' &&
+        p[0][3].indexOf('RC = ' + num(BR) + ' × ' + grp(p[1]) + ' = ') === 0 && near(val(p[0][3]), BR * p[1], 1e-9) && near(BR * p[1], BR * 1e6 * (p[1] / 1e6), 1e-9)) &&
+      val(bad[1]) === 372 && val(bad[3]) === 93 && val(okL[1]) === 1500 && val(okL[3]) === 375 &&
+      STEPS[STEPS.length - 1].why.indexOf(okL[1]) >= 0 && STEPS[STEPS.length - 1].why.indexOf('375 s') >= 0;
+  });
+  K.check('Spot the slip is one pick among the four lines, the slipped line its answer, with a hint for every other line; the picture draws all four lines, and only once it is answered outlines the slip', () => {
+    const i = STEPS.findIndex((x) => x.id === 'spot'), d = STEPS[i], a = drawn(i, blank()), b = drawn(i, solvedSt());
+    return i === STEPS.length - 1 && d.kind === 'pick' && d.opts.length === BL.lines.length && d.want === 'Line ' + SLIP && d.opts.indexOf(d.want) >= 0 &&
+      d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o])) && d.read === d.task &&
+      BL.lines.every((s) => a.texts.indexOf(s) >= 0) && !a.slipBox && b.slipBox && !a.texts.some((t) => t.indexOf(d.want) >= 0);
+  });
+
+  K.ready();
+</script>

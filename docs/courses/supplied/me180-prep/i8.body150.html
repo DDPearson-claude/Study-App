@@ -1,0 +1,1304 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.06rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* Labels carry a halo of the page colour, so nothing drawn behind one strikes through it. */
+  .scene text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene text.k-nohalo { stroke: none; }
+  /* The cylinder, its piston, the heater, the gauge and the thermometer. */
+  .scene .wall { fill: none; stroke: var(--k-strong); stroke-width: 4; stroke-linejoin: round; }
+  .scene .gas { fill: var(--k-fill1); }
+  .scene .mol { fill: var(--k-accent2); }
+  .scene .piston { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .rod { stroke: var(--k-strong); stroke-width: 4; stroke-linecap: round; }
+  .scene .pin { fill: var(--k-ink); }
+  .scene .load { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .heater { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .coil { fill: none; stroke: var(--k-muted); stroke-width: 2; stroke-linejoin: round; }
+  .scene .pipe { fill: none; stroke: var(--k-strong); stroke-width: 3; stroke-linejoin: round; }
+  .scene .tank { fill: var(--k-fill1); stroke: var(--k-strong); stroke-width: 3; }
+  .scene .dial { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 2; }
+  .scene .tick { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .needle { stroke: var(--k-ink); stroke-width: 2.5; stroke-linecap: round; }
+  .scene .pivot { fill: var(--k-ink); }
+  .scene .tube { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .col { fill: var(--k-accent2); }
+  .scene .pill { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.5; }
+  /* Bars, walls, the beaker and its ice. */
+  .scene .hatch { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .hl { stroke: var(--k-strong); stroke-width: 1; }
+  .scene .bar { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .atom { fill: var(--k-accent2); }
+  .scene .ghost { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .scene .rule { stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .frc { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }
+  .scene .frch { fill: var(--k-accent2); }
+  .scene .glass { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .water { fill: var(--k-fill1); }
+  .scene .ice { fill: var(--k-panel); stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .plate { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 2; }
+  .scene .seg { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .segR { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 1.5; }
+  .scene .track { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  /* The formula triangle (as lesson 1's VIR triangle): its outline, and the box that covers the letter wanted. */
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  /* Spot the slip: the red outline that marks the slipped line once it is found. */
+  .scene .slipbox { fill: none; stroke: var(--k-warn); stroke-width: 1.8; }
+  /* Graphs: axes, the gas's line in navy, a reference dashed and muted. */
+  .scene .ax { fill: none; stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .cv { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .ref { fill: none; stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 6 4; }
+  .scene .guide { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .scene .dot { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+  .scene .brk { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .mu, .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .ta { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .scene .nv { font: 700 14px var(--k-font); fill: var(--k-accent2); }
+  .scene .rs { font: 700 15px var(--k-font); fill: var(--k-accent2); }
+  /* Worked steps and rules: the whole expression large, each step's line bold, the result navy, a slip red. */
+  .scene .big { font: 700 19px var(--k-font); fill: var(--k-ink); }
+  .scene .wl { font: 600 15px var(--k-font); fill: var(--k-ink); }
+  .scene .wlr { font: 700 15px var(--k-font); fill: var(--k-accent2); }
+  .scene .wn { font: 600 13px var(--k-font); fill: var(--k-warn); }
+  /* The working under a picture, row by row, with a bar down its left. */
+  .ro { position: relative; padding: 4px 0 4px 15px; }
+  .ro .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--k-accent2); }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .end { font-weight: 700; color: var(--k-accent2); }
+  .ro .bad { color: var(--k-warn); }
+  .outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 8px; }
+  .ctl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .tnote { margin-top: 8px; }
+  .answers .k-answer { max-width: 20rem; }
+  /* Spot the slip: one button per line of the working; the chosen one carries a tick. */
+  .row.picks .k-btn { flex: 1 1 5.5rem; min-height: 48px; font-size: 1.05rem; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .why { white-space: pre-line; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">A copper busbar, melting ice and an ice maker, then gas in a cylinder, 1&nbsp;kg of air and a clamped bar.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 300" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="ctl" id="c-main"></div>
+    <div class="row" id="tools"></div>
+    <p class="small muted tnote" id="tnote"></p>
+    <p class="say" id="say"></p>
+    <div class="k-readouts outs" id="outs"></div>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="answers" id="answers"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every figure is an example. A kelvin reading is the Celsius reading plus 273.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  function grp(v, dp) { const m = num(v, dp).split('.'); m[0] = m[0].replace(/\B(?=(\d{3})+$)/g, ','); return m.join('.'); }
+  // The lesson's sources; each check that cites one restates its quote.
+  const SRC1 = 'https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter26.pdf';
+  const SRC2 = 'https://openstax.org/books/chemistry-2e/pages/9-summary';
+  const SRC3 = 'https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law';
+  const SRC4 = 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/specific-heats-cp-and-cv-1';
+
+  // ---------- the rules (pure) ----------
+  const ABS = 273;                                         // kelvin = °C + 273
+  const kel = (c) => c + ABS;
+  const tK = (k) => num(k) + ' K (' + num(k - ABS) + ' °C)';
+  const R_AIR = 287, M_AIR = 1;                            // the main picture: 1 kg of air
+  const pAir = (V, T) => M_AIR * R_AIR * T / V;            // pV = mRT, in Pa
+  // Solids: growth = αLΔT; held tight, the stress locked in is EαΔT.
+  const A_CU = 17e-6, E_CU = 120e9, A_BR = 19e-6, A_ST = 12e-6, E_ST = 200e9;
+  const grow = (a, L, dT) => a * L * dT;
+  // Heat: Q = mcΔT to warm or cool, Q = mL to melt or freeze.
+  const C_W = 4190, L_ICE = 335000, C_W2 = 4187, C_ICE = 2100;
+  const meltOf = (m, to) => { const melt = m * L_ICE, warm = m * C_W * to; return { m, to, melt, warm, tot: melt + warm }; };
+  const frzOf = (m, tin, tout, secs) => {
+    const q1 = m * C_W2 * tin, q2 = m * L_ICE, q3 = m * C_ICE * (0 - tout), tot = q1 + q2 + q3;
+    return { m, tin, tout, secs, q1, q2, q3, tot, W: tot / secs };
+  };
+
+  // Screen 1: a 2 m copper busbar from 20 °C to 70 °C. Screen 2: a 3 cm brass strip from 0 °C to 100 °C.
+  const BUS_L = 2000, BUS_T0 = 20, BUS_T1 = 70, BUS_DT = BUS_T1 - BUS_T0;
+  const BUS_G = grow(A_CU, BUS_L, BUS_DT);                 // 1.7 mm
+  const BR_G = grow(A_BR, 3, 100);                         // 0.0057 cm
+  const A_BRASS = +(3 + BR_G).toFixed(4);                  // 3.0057 cm
+  // Screens 3 and 4: ice at 0 °C melted, then warmed.
+  const ICE1 = meltOf(2, 20), ICE2 = meltOf(3, 30);
+  const A_ICE = +(ICE2.tot / 1e6).toFixed(2);              // 1.38 MJ
+  // Screens 5 to 7: ice makers.
+  const FZ1 = frzOf(0.5, 20, -10, 120), FZ2 = frzOf(1, 15, -5, 300);
+  const A_FZ = +(FZ2.W / 1000).toFixed(2);                 // 1.36 kW
+  const A_EFF = Math.round(100 * FZ2.W / 3000);            // 45%
+  // Screens 8 and 9: Boyle's law.
+  const PV_B = 0.08 * 200, V_B2 = PV_B / 500;              // 16; 0.032 m³
+  const A_V9 = +(0.05 * 400 / 1000).toFixed(2);            // 0.02 m³
+  // Screens 10 and 11: Charles' law.
+  const CH_T1 = kel(17), CH_T2 = CH_T1 * 0.05 / 0.04, CH_BAD = 17 * 0.05 / 0.04;   // 290 K, 362.5 K; 21.25 °C
+  const T_11 = kel(27) * 0.03 / 0.02, A_C11 = Math.round(T_11 - ABS);             // 450 K, 177 °C
+  // Screens 12 to 14: pV = mRT.
+  const R_FROM = 100000 * 0.861 / (1 * 300);               // 287 J/kg K
+  const T_SQ = 400000 * 0.3 / (1 * R_AIR), C_SQ = Math.round(T_SQ - ABS);         // 418.1 K, 145 °C
+  const P_HT = 100 * 360 / 300;                            // 120 kPa
+  const R_RAW = 101325 * 3.87 / (5 * kel(0)), A_R = Math.round(R_RAW);            // 287 J/kg K
+  const T_14 = 350000 * 1.5 / (5 * R_AIR), A_T14 = Math.round(T_14);              // 366 K
+  const ACC_T14 = +(350000 * 1.5 / (5 * R_RAW)).toFixed(1);                       // 365.5 K, from the unrounded R
+  // Screens 15 and 16: cp = cv + R.
+  const CP_EX = 650 + 260, A_CP = 715 + R_AIR;             // 910 and 1002 J/kg K
+  // Screens 17 and 18: stress locked in, σ = EαΔT.
+  const CL_STRAIN = A_CU * 50, CL_SIG = E_CU * CL_STRAIN, CL_A = Math.PI * 0.02 * 0.02 / 4;
+  const CL_F = CL_SIG * (+(CL_A / 1e-4).toFixed(4) * 1e-4);   // 32,044 N
+  const TR_DT = 150 - 15, TR_SIG = E_ST * A_ST * TR_DT, TR_A = Math.PI * 0.01 * 0.01 / 4;
+  const TR_F = TR_SIG * (+(TR_A / 1e-5).toFixed(3) * 1e-5), A_TR = +(TR_F / 1000).toFixed(1);   // 25,447 N, 25.4 kN
+  // Screens 19 and 20: mixed.
+  const A_P19 = +(1.75 * 2.2 / 0.625).toFixed(2);          // 6.16 bar
+  const A_P20 = Math.round(600 * kel(75) / kel(15));       // 725 kPa
+  const EFF_F = A_FZ / 3;                                  // 1.36 kW ÷ 3 kW = 0.453
+  const B_R = 200 / 500, V9_R = 400 / 1000;               // pressure ratios, smaller on top: 0.4 and 0.4
+  const C11_R = 0.03 / 0.02, P19_R = 2.2 / 0.625, HT_R = 360 / 300;   // 1.5, 3.52, 1.2
+  const TR_STRAIN = A_ST * TR_DT;                          // 0.00162
+  // Screen 21, spot the slip: a test rig's air cylinder, 0.15 m³ at 140 kPa and 7 °C, squeezed to 0.06 m³
+  // and warmed to 63 °C. Slipped, line 3 takes the temperature ratio in Celsius; line 4 multiplies the
+  // figures above it as they are written.
+  const SP_P1 = 140, SP_V1 = 0.15, SP_V2 = 0.06, SP_C1 = 7, SP_C2 = 63;
+  const SP_VR = +(SP_V1 / SP_V2).toFixed(6);               // 2.5
+  const SLIP = 3;
+  function spot(slip) {
+    const tr = slip ? SP_C2 / SP_C1 : kel(SP_C2) / kel(SP_C1), p2 = SP_P1 * SP_VR * tr;
+    return { tr, p2, lines: [
+      'p₂ = p₁ × (V₁ ÷ V₂) × (T₂ ÷ T₁)',
+      'V₁ ÷ V₂ = ' + num(SP_V1) + ' ÷ ' + num(SP_V2) + ' = ' + num(SP_VR),
+      slip ? 'T₂ ÷ T₁ = ' + SP_C2 + ' ÷ ' + SP_C1 + ' = ' + num(tr) : 'T₂ ÷ T₁ = ' + kel(SP_C2) + ' ÷ ' + kel(SP_C1) + ' = ' + num(tr),
+      'p₂ = ' + SP_P1 + ' × ' + num(SP_VR) + ' × ' + num(tr) + ' = ' + grp(p2) + ' kPa',
+    ] };
+  }
+  const SPOT = spot(true), SPOT_OK = spot(false);          // 3,150 kPa slipped; 420 kPa right
+
+  const typed = (o) => Object.assign({ kind: 'typed' }, o, { want: num(o.answer, o.decimals) + (o.unit === '%' ? '%' : ' ' + o.unit), wantNum: num(o.answer, o.decimals) },
+    { mark: num(o.answer, o.decimals) + (o.unit === '%' ? '%' : ' ' + o.unit) });
+  const MORE1 = ' More in Heat and fluids, lesson 1.', MORE3 = ' More in Heat and fluids, lesson 3.';
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const STEPS = [
+    { show: true, pic: 'bus', name: 'A bar grows as it warms', vy: 38, vb: 118, dur: 3.6, act: 'Heat again',
+      text: 'How much longer does a bar get as it warms? Its atoms jiggle harder and sit a little further apart. So every part of the bar stretches a little. A longer bar grows more, and a bigger rise in temperature grows it more. Here a 2 m copper busbar warms from ' + BUS_T0 + ' °C to ' + BUS_T1 + ' °C. It grows ' + num(BUS_G, 1) + ' mm, drawn many times larger.' },
+    { show: true, pic: 'rule', name: 'The expansion rule', vb: 222, dur: 3.4,
+      rule: { eq: 'ΔL = α × L × ΔT', sym: [['ΔL', 'growth in length'], ['α', 'growth per metre, per °C'], ['L', 'length to start with'], ['ΔT', 'temperature rise']],
+        foot: ["copper's α is 17 × 10⁻⁶ per °C", 'so each metre grows ' + num(A_CU * 1000) + ' mm per °C'] },
+      text: 'So the growth goes up with the length and with the rise. The rule is ΔL = αLΔT. Read it as: growth equals alpha, times length, times temperature rise. α, said "alpha", is the *linear expansivity*. It is how much each metre grows for each degree. The sum is shaped like a voltage drop: a figure per metre, times the length.' },
+    { show: true, pic: 'steps', name: 'The busbar worked', vb: 232, dur: 3.6, act: 'Play again',
+      work: { sub: 'a 2 m copper busbar, ' + BUS_T0 + ' °C to ' + BUS_T1 + ' °C', head: 'ΔL = α × L × ΔT',
+        steps: [['Put the numbers in', 'ΔL = 17 × 10⁻⁶ × ' + BUS_L + ' × ' + BUS_DT],
+          ['Multiply out', 'ΔL = ' + num(BUS_G, 1) + ' mm'],
+          ['Add it to the length', BUS_L + ' + ' + num(BUS_G, 1) + ' = ' + num(BUS_L + BUS_G, 1) + ' mm']] },
+      text: "Now work the busbar out. Take copper's α as 17 × 10⁻⁶ per °C. First, put the numbers in. The rise is " + BUS_T1 + ' − ' + BUS_T0 + ' = ' + BUS_DT + ' °C. Keep the length in millimetres, so the growth comes out in millimetres too: ΔL = 17 × 10⁻⁶ × ' + BUS_L + ' × ' + BUS_DT + '. Next, multiply out: ΔL = ' + num(BUS_G, 1) + ' mm. Last, add that to the length: ' + BUS_L + ' + ' + num(BUS_G, 1) + ' = ' + num(BUS_L + BUS_G, 1) + ' mm.' },
+    typed({ pic: 'brass', name: 'A brass strip', vb: 156, rdur: 1.6, ans: 'brass', alabel: 'Length at 100 °C', unit: 'cm', answer: A_BRASS, decimals: 4,
+      slips: [{ value: BR_G, hint: 'That is how much it grows. Add it to the 3 cm.' },
+        { value: 3 + 19e-4 * 3 * 100, hint: '10⁻⁶ is a millionth, so the growth is tiny.' },
+        { value: 3 + A_BR * 100, hint: 'Multiply αΔT by the length, 3 cm, to get the growth.' }],
+      task: "A brass strip is 3 cm long at 0 °C. Brass's α is 19 × 10⁻⁶ per °C. How long is it at 100 °C, in cm to four decimal places?",
+      hint: 'First find the growth with αLΔT, keeping the length in cm. Then add it to the 3 cm.',
+      why: 'First, find the rise: ΔT = 100 − 0 = 100 °C.\nNext, find the growth: ΔL = 19 × 10⁻⁶ × 3 × 100 = ' + num(BR_G) + ' cm.\nLast, add it to the length: 3 + ' + num(BR_G) + ' = ' + num(A_BRASS, 4) + ' cm.' }),
+    { show: true, pic: 'rule', name: 'Heat to warm', vb: 224, dur: 3.4,
+      rule: { eq: 'Q = m × c × ΔT', sym: [['Q', 'heat put in, in J'], ['m', 'mass, in kg'], ['c', 'heat to warm 1 kg by 1 K'], ['ΔT', 'temperature rise, in K or °C']],
+        foot: ['2 kg of water warmed by 20 °C:', 'Q = 2 × 4190 × 20 = ' + grp(ICE1.warm) + ' J'] },
+      text: 'How much heat warms something up? That depends on how much there is, what it is made of, and how far it warms. The rule is Q = mcΔT. Read it as: heat equals mass, times specific heat capacity, times temperature rise. The *specific heat capacity*, c, is the heat that warms 1 kg by 1 K. A rise of 1 K equals a rise of 1 °C. Water\'s c is about 4190 J/kg K.' },
+    { show: true, pic: 'melt', name: 'Heat to melt', vb: 262, dur: 3.8, ice: ICE1, act: 'Heat again',
+      text: 'Where does the heat go while ice melts? Into pulling the solid apart, not into warming it. So the temperature sits at 0 °C until the ice has gone. The rule is Q = mL. Read it as: heat equals mass times *specific latent heat*. L is the heat that melts 1 kg: 335 kJ/kg for ice. Here 2 kg of ice at 0 °C melts, then warms to 20 °C. The graph runs flat, then climbs.' },
+    { show: true, pic: 'steps', name: 'Ice to water, worked', vb: 262, dur: 4.0, act: 'Play again',
+      work: { sub: '2 kg of ice at 0 °C to water at 20 °C', head: 'Q = mL + mcΔT',
+        steps: [['Melt the ice', 'Q = 2 × 335,000 + mcΔT'],
+          ['Warm the water', 'Q = ' + grp(ICE1.melt) + ' + 2 × 4190 × 20'],
+          ['Add the two', 'Q = ' + grp(ICE1.melt) + ' + ' + grp(ICE1.warm) + ' = ' + grp(ICE1.tot) + ' J']],
+        warn: 'Warming alone gives ' + num(ICE1.warm / 1e6, 3) + ' MJ, about a fifth.' },
+      text: 'Take the stages in order and add them. First, melt the ice: 2 × 335,000 = ' + grp(ICE1.melt) + ' J. Next, warm the water with mcΔT: 2 × 4190 × 20 = ' + grp(ICE1.warm) + ' J. Last, add the two: ' + grp(ICE1.tot) + ' J, or ' + num(ICE1.tot / 1e6, 3) + ' MJ. Leave out the melting and you get ' + num(ICE1.warm / 1e6, 3) + ' MJ. That is about a fifth of the real figure.' },
+    typed({ pic: 'melt', name: 'Ice to warm water', vb: 272, rdur: 1.8, ice: ICE2, ans: 'ice', alabel: 'Heat needed', unit: 'MJ', answer: A_ICE, decimals: 2,
+      slips: [{ value: ICE2.warm / 1e6, hint: 'At 0 °C the ice must melt first. Add mL.' },
+        { value: ICE2.melt / 1e6, hint: 'Then warm the water from 0 °C to 30 °C with mcΔT.' },
+        { value: ICE2.tot / 1000, hint: 'That is in kJ. Divide by 1,000 for MJ.' }],
+      task: "3 kg of ice sits at 0 °C. How much heat turns it into water at 30 °C, in MJ to two decimal places? Water's c is 4190 J/kg K and ice's latent heat is 335 kJ/kg.",
+      hint: 'First melt the ice with mL. Then warm the water with mcΔT and add the two.' + MORE1,
+      why: 'First, melt the ice: 3 × 335,000 = ' + grp(ICE2.melt) + ' J.\nNext, warm the water: 3 × 4190 × 30 = ' + grp(ICE2.warm) + ' J.\nLast, add the two: ' + grp(ICE2.tot) + ' J, which is ' + num(A_ICE, 2) + ' MJ.' }),
+    { show: true, pic: 'freeze', name: 'An ice maker', vb: 190, dur: 3.6, frz: FZ1, act: 'Play again',
+      text: "An ice maker uses the same rules, but takes heat out. Freezing water has three stages. The water cools to 0 °C. It freezes, giving up its latent heat. Then the ice cools below 0 °C. Each bar is one stage, for 0.5 kg of water at 20 °C made into ice at −10 °C. Below 0 °C it is ice, so the third bar uses ice's c, 2100 J/kg K. Freezing is by far the biggest bar." },
+    { show: true, pic: 'steps', name: 'The ice maker worked', vb: 290, dur: 4.0, act: 'Play again',
+      work: { sub: '0.5 kg, 20 °C to −10 °C, every 2 minutes', head: 'Q = cool + freeze + cool',
+        steps: [['Cool the water: 0.5 × 4187 × 20', 'Q = ' + grp(FZ1.q1) + ' J'],
+          ['Freeze it: 0.5 × 335,000', 'Q = ' + grp(FZ1.q1) + ' + ' + grp(FZ1.q2) + ' J'],
+          ['Cool the ice: 0.5 × 2100 × 10', 'Q = ' + grp(FZ1.q1) + ' + ' + grp(FZ1.q2) + ' + ' + grp(FZ1.q3) + ' J'],
+          ['Add the three', 'Q = ' + grp(FZ1.tot) + ' J']] },
+      text: 'Add up the heat for one batch. Here water\'s c is taken as 4187 J/kg K. Always use the figure you are given. First, cool the water: 0.5 × 4187 × 20 = ' + grp(FZ1.q1) + ' J. Next, freeze it: 0.5 × 335,000 = ' + grp(FZ1.q2) + ' J. Then cool the ice: 0.5 × 2100 × 10 = ' + grp(FZ1.q3) + ' J. Last, add the three: ' + grp(FZ1.q1) + ' + ' + grp(FZ1.q2) + ' + ' + grp(FZ1.q3) + ' = ' + grp(FZ1.tot) + ' J for each batch.' },
+    { show: true, pic: 'tri', name: 'Heat each second', vb: 290, dur: 3.6,
+      tri: { top: 'Q', bot: ['P', 't'], covers: [['Q', 'Q = P × t'], ['P', 'P = Q ÷ t'], ['t', 't = Q ÷ P']], hot: 1,
+        foot: 'P = ' + grp(FZ1.tot) + ' J ÷ 120 s = ' + num(FZ1.W, 0) + ' W' },
+      text: 'How fast does the ice maker take the heat out? A watt is a joule each second. So heat is power times time: Q = Pt. That fits a triangle, just like Ohm\'s law. Q sits at the top, with P and t side by side below. Cover P, and Q is over t. So P = Q ÷ t. A batch takes 120 s. So P = ' + grp(FZ1.tot) + ' ÷ 120 = ' + num(FZ1.W, 0) + ' W.' },
+    typed({ pic: 'freeze', name: 'Heat out each second', vb: 232, rdur: 1.0, frz: FZ2, ans: 'fz', alabel: 'Useful heat removed', unit: 'kW', answer: A_FZ, decimals: 2,
+      slips: [{ value: (FZ2.q1 + FZ2.q3) / 300 / 1000, hint: 'The water must freeze at 0 °C. Add mL.' },
+        { value: (FZ2.q1 + FZ2.q2 + 1 * C_W2 * 5) / 300 / 1000, hint: "Below 0 °C it is ice. Use ice's 2100 J/kg K." },
+        { value: FZ2.tot / 5 / 1000, hint: '5 minutes is 300 seconds.' },
+        { value: FZ2.tot / 1000, hint: 'That is the heat for each kilogram. Divide by the 300 s it takes.' }],
+      task: 'An ice maker takes in water at 15 °C, 1 kg every 5 minutes, and makes ice at −5 °C. What useful heat does it remove each second, in kW to two decimal places?',
+      hint: 'First add the three stages for 1 kg. Then cover P in the triangle: P = Q ÷ t, with t = 300 s.' + MORE1,
+      why: 'First, cool the water: 1 × 4187 × 15 = ' + grp(FZ2.q1) + ' J.\nNext, freeze it: 1 × 335,000 = ' + grp(FZ2.q2) + ' J.\nThen cool the ice: 1 × 2100 × 5 = ' + grp(FZ2.q3) + ' J. That makes ' + grp(FZ2.tot) + ' J.\nLast, cover P in the triangle: P = Q ÷ t = ' + grp(FZ2.tot) + ' ÷ 300 = ' + num(FZ2.W, 0) + ' W, or ' + num(A_FZ, 2) + ' kW.' }),
+    { show: true, pic: 'effshow', name: 'Efficiency', vb: 150, dur: 3.2,
+      text: 'How much of the power going in does useful work? That share is the *efficiency*. The rule: efficiency = useful power out ÷ power in. Use the same unit top and bottom, then times 100 for a percentage. The 0.5 kg ice maker removes ' + num(FZ1.W, 0) + ' W and draws 2.5 kW, which is 2500 W. So ' + num(FZ1.W, 0) + ' ÷ 2500 = ' + num(FZ1.W / 2500, 3) + ', or ' + num(100 * FZ1.W / 2500, 1) + '%.' },
+    typed({ pic: 'eff', name: 'Its efficiency', vb: 152, rdur: 1.6, ans: 'eff', alabel: 'Efficiency', unit: '%', answer: A_EFF, decimals: 0,
+      slips: [{ value: 100 * 3000 / FZ2.W, hint: 'Useful heat out over power in: 1.36 kW ÷ 3 kW.' },
+        { value: 100 * (FZ2.q1 + FZ2.q3) / 300 / 3000, hint: 'Freezing takes most of the heat. Use the full 1.36 kW.' },
+        { value: FZ2.W / 3000, hint: 'That is the fraction. Multiply by 100 for a percentage.' }],
+      task: 'The 1 kg ice maker from before removes ' + num(A_FZ, 2) + ' kW and draws 3 kW. What is its efficiency, as a percentage to the nearest whole number?',
+      hint: 'Both powers are in kW, so just divide: the useful heat out over the power in. Then times 100.',
+      why: 'First, divide the useful heat out by the power in. Both are in kW already: ' + num(A_FZ, 2) + ' ÷ 3 = ' + num(EFF_F, 3) + '.\nLast, times 100 for a percentage: ' + num(EFF_F, 3) + ' × 100 = ' + num(100 * EFF_F, 1) + '. To the nearest whole number, that is ' + A_EFF + '%.' }),
+    { show: true, pic: 'boyle', name: "Boyle's law", vb: 426, dur: 3.6, act: 'Squeeze',
+      text: "Squeeze a gas into less room. What happens to its pressure? It climbs, because its molecules hit each bit of wall more often. Half the room, twice the pressure. This is *Boyle's law*: at a fixed temperature, p × V stays the same. So p₁V₁ = p₂V₂. Read it as: pressure times volume before equals pressure times volume after. Here the piston moves in slowly, so the gas stays at 300 K." },
+    { show: true, pic: 'steps', name: "Boyle's law worked", vb: 290, dur: 3.6, act: 'Play again',
+      work: { sub: '0.08 m³ at 200 kPa, squeezed to 500 kPa', head: 'p₁V₁ = p₂V₂',
+        steps: [['Start from the old volume', 'V₂ = 0.08 × pressure ratio'], ['Put the smaller pressure on top', 'V₂ = 0.08 × 200 ÷ 500'], ['Work out the ratio', 'V₂ = 0.08 × ' + num(B_R)], ['Multiply', 'V₂ = ' + num(V_B2) + ' m³']] },
+      text: 'Find the new volume when 0.08 m³ at 200 kPa is squeezed to 500 kPa. Just scale the old value: new value = old value × a ratio. First, start from the old volume. Next, check the direction. More pressure means less room, so the volume shrinks. So put the smaller pressure on top: V₂ = 0.08 × 200 ÷ 500. Then work out the ratio: 200 ÷ 500 = ' + num(B_R) + '. Last, multiply: 0.08 × ' + num(B_R) + ' = ' + num(V_B2) + ' m³. Both pressures must be in the same unit.' },
+    typed({ pic: 'gas', name: 'Squeezed to 1 MPa', vb: 232, rdur: 1.6, ans: 'v9', alabel: 'New volume', unit: 'm³', answer: A_V9, decimals: 2,
+      gas: { held: 'Held: the temperature', vmax: 0.06, pmax: 1200, from: { V: 0.05, p: 400 }, to: { V: A_V9, p: 1000 },
+        vT: ['0.05 m³', num(A_V9, 2) + ' m³'], pT: ['400 kPa', '1 MPa'], tT: ['temperature steady', 'temperature steady'], res: ['New volume: ', ' m³'] },
+      slips: [{ value: 0.05 * 1000 / 400, hint: 'Squeezed harder, it must get smaller.' }, { value: 0.05 * 400 / 1, hint: '1 MPa is 1,000 kPa.' }],
+      task: 'Gas fills 0.05 m³ at 400 kPa. It is squeezed at a fixed temperature until its pressure is 1 MPa. What is its new volume, in m³ to two decimal places?',
+      hint: 'First put both pressures in kPa. Each rung of the prefix ladder is × 1000, and M is one rung above k. Then scale the old volume by the pressure ratio. More pressure means less room, so put the smaller pressure on top.' + MORE3,
+      why: 'First, make the units match: each rung of the prefix ladder is × 1000, and M is one rung above k, so 1 MPa = 1000 kPa.\nNext, check the direction: more pressure means less room, so the volume shrinks. Put the smaller pressure on top: V₂ = 0.05 × 400 ÷ 1000.\nThen work out the ratio: 400 ÷ 1000 = ' + num(V9_R) + ', so V₂ = 0.05 × ' + num(V9_R) + '.\nLast, multiply: V₂ = ' + num(A_V9, 2) + ' m³.' }),
+    { show: true, pic: 'charles', name: "Charles' law", vb: 374, dur: 3.6, act: 'Heat again',
+      text: "Now let the piston rise freely, so the pressure stays fixed. Warm the gas: what happens to its volume? Hotter molecules hit harder, so the gas spreads out until the pressure is back. Its volume grows in step with its kelvin temperature. This is *Charles' law*: at a fixed pressure, V ÷ T stays the same. Read it as: volume over temperature before equals volume over temperature after." },
+    { show: true, pic: 'kelvin', name: 'Temperatures in kelvin', vb: 206, dur: 3.4,
+      text: 'Why kelvin? Kelvin counts from *absolute zero*, −273 °C, the coldest anything can be. Carry the gas\'s line back and it reaches zero volume there. Celsius starts at melting ice instead, so a ratio of Celsius readings means nothing for a gas. To turn °C into kelvin, just add 273. So 17 °C is ' + kel(17) + ' K. A step of 1 °C is the same size as a step of 1 K.' },
+    { show: true, pic: 'steps', name: "Charles' law worked", vb: 314, dur: 4.2, act: 'Play again',
+      work: { sub: '0.04 m³ at 17 °C, heated until it fills 0.05 m³', head: 'V₁ ÷ T₁ = V₂ ÷ T₂',
+        steps: [['Turn °C into kelvin', 'T₁ = 17 + 273 = ' + CH_T1 + ' K'], ['Put the bigger volume on top', 'T₂ = ' + CH_T1 + ' × 0.05 ÷ 0.04'],
+          ['Work out the ratio', 'T₂ = ' + CH_T1 + ' × ' + num(0.05 / 0.04) + ' = ' + num(CH_T2) + ' K'], ['Take off 273 for °C', 'T₂ = ' + num(CH_T2 - ABS) + ' °C']],
+        warn: 'In °C: 17 × 1.25 = ' + num(CH_BAD) + ' °C, far too cool.' },
+      text: "Find the gas's new temperature. First, turn 17 °C into kelvin. Just add 273: 17 + 273 = " + CH_T1 + ' K. Next, check the direction. The gas spread out at a fixed pressure, so it got hotter. Put the bigger volume on top: T₂ = ' + CH_T1 + ' × 0.05 ÷ 0.04. Then work out the ratio: 0.05 ÷ 0.04 = ' + num(0.05 / 0.04) + ', so T₂ = ' + CH_T1 + ' × ' + num(0.05 / 0.04) + ' = ' + num(CH_T2) + ' K. Last, take off 273 for Celsius: ' + num(CH_T2 - ABS) + ' °C. Skip the kelvin and you get ' + num(CH_BAD) + ' °C, far too cool.' },
+    typed({ pic: 'gas', name: 'Heated at 1 MPa', vb: 232, rdur: 1.6, ans: 'c11', alabel: 'Final temperature', unit: '°C', answer: A_C11, decimals: 0,
+      gas: { held: 'Held: the pressure', mode: 'float', heat: true, vmax: 0.04, pmax: 1200, tlo: 250, thi: 500,
+        from: { V: 0.02, p: 1000, T: kel(27) }, to: { V: 0.03, p: 1000, T: T_11 },
+        vT: ['0.02 m³', '0.03 m³'], pT: ['1 MPa', '1 MPa'], tT: [tK(kel(27)), tK(T_11)], res: ['Final temperature: ', ' °C'] },
+      slips: [{ value: 27 * 0.03 / 0.02, hint: 'Gas ratios need kelvin. 27 °C is 300 K.' }, { value: T_11, hint: 'That is in kelvin. Take off 273 for °C.' },
+        { value: kel(27) * 0.03 / 0.05 - ABS, hint: 'Start from the volume after the squeeze, 0.02 m³.' },
+        { value: kel(27) * 0.02 / 0.03 - ABS, hint: 'It grew at a fixed pressure, so it got hotter.' }],
+      task: 'That gas, now 0.02 m³ at 1 MPa and 27 °C, is heated at that fixed pressure until it fills 0.03 m³. What is its final temperature, in °C to the nearest degree?',
+      hint: 'First turn 27 °C into kelvin: just add 273. Then scale it by the volume ratio. It grew, so it got hotter: put the bigger volume on top.' + MORE3,
+      why: 'First, turn °C into kelvin: T₁ = 27 + 273 = ' + kel(27) + ' K.\nNext, check the direction: it grew, so it got hotter. Put the bigger volume on top: T₂ = ' + kel(27) + ' × 0.03 ÷ 0.02.\nThen work out the ratio: 0.03 ÷ 0.02 = ' + num(C11_R) + ', so T₂ = ' + kel(27) + ' × ' + num(C11_R) + ' = ' + num(T_11) + ' K.\nLast, take off 273: ' + A_C11 + ' °C.' }),
+    { show: true, pic: 'main', name: 'pV ÷ T stays fixed', vb: 378, dur: 4.0, act: 'Play again',
+      text: 'What if pressure, volume and temperature all change at once? Boyle and Charles each hold one thing fixed. Put them together, and for a fixed mass of gas pV ÷ T stays the same. So p₁V₁ ÷ T₁ = p₂V₂ ÷ T₂. Read it as: pressure times volume over temperature is the same before and after. Here 1 kg of air at 0.861 m³ and 300 K is squeezed to 0.3 m³ and heated to 418 K. Its pV ÷ T stays at ' + num(M_AIR * R_AIR) + ' J/K, wherever you set the sliders.',
+      read: 'What if pressure, volume and temperature all change at once? Boyle and Charles each hold one thing fixed. Put them together, and for a fixed mass of gas pV ÷ T stays the same. So p₁V₁ ÷ T₁ = p₂V₂ ÷ T₂. Read it as: pressure times volume over temperature is the same before and after. Here 1 kg of air at 0.861 m³ and ' + tK(300) + ' is squeezed to 0.3 m³ and heated to ' + tK(418) + '. Its pV ÷ T stays at ' + num(M_AIR * R_AIR) + ' J/K.',
+      still: () => stillWork({ vol: 0.3, temp: 418 }) },
+    { show: true, pic: 'steps', name: 'All three change, worked', vb: 290, dur: 4.0, act: 'Play again',
+      work: { sub: '100 kPa, 0.861 m³, 300 K to 0.3 m³, 418 K', head: 'p₁V₁ ÷ T₁ = p₂V₂ ÷ T₂',
+        steps: [['Put the bigger volume on top', 'p₂ = 100 × 0.861 ÷ 0.3'], ['Work out the volume ratio', 'p₂ = 100 × ' + num(0.861 / 0.3)],
+          ['Put the bigger temperature on top', 'p₂ = 100 × ' + num(0.861 / 0.3) + ' × 418 ÷ 300'], ['Work it out', 'p₂ = ' + num(pAir(0.3, 418) / 1000, 1) + ' kPa']] },
+      text: 'The air starts at 100 kPa, 0.861 m³ and 300 K. It is squeezed to 0.3 m³ and heated to 418 K. Find its new pressure. Scale it by each change. First, less room means more pressure, so put the bigger volume on top: p₂ = 100 × 0.861 ÷ 0.3. Next, work out that ratio: p₂ = 100 × ' + num(0.861 / 0.3) + '. Then more heat raises it too, so put the bigger temperature on top: p₂ = 100 × ' + num(0.861 / 0.3) + ' × 418 ÷ 300. Last, work it out: ' + num(pAir(0.3, 418) / 1000, 1) + ' kPa.' },
+    { show: true, pic: 'rule', name: 'The gas equation', vb: 270, dur: 3.6,
+      rule: { eq: 'pV = mRT', sym: [['p', 'absolute pressure, in Pa'], ['V', 'volume, in m³'], ['m', 'mass, in kg'], ['R', 'gas constant, in J/kg K'], ['T', 'temperature, in K']],
+        foot: ['1 kg of air at 100 kPa, 0.861 m³ and 300 K:', 'R = 100,000 × 0.861 ÷ (1 × 300)', '= ' + num(R_FROM, 0) + ' J/kg K'] },
+      text: "What is that fixed value of pV ÷ T? It is the mass times a number that belongs to the gas: R, its *characteristic gas constant*. So pV = mRT. Read it as: pressure times volume equals mass, times R, times temperature. Air's R is 287 J/kg K. Use pascals, cubic metres, kilograms and kelvin. Pressures are *absolute*, counted from a perfect vacuum." },
+    { show: true, pic: 'steps', name: 'The gas equation turned round', vb: 290, dur: 4.0, act: 'Play again',
+      work: { sub: 'one letter on its own, checked on the 1 kg of air', head: 'pV = mRT',
+        steps: [['To find T, divide pV by m and R', 'T = pV ÷ (m × R)'], ['To find R, divide pV by m and T', 'R = pV ÷ (m × T)'],
+          ['Put in the air at 100 kPa and 0.861 m³', 'T = 100,000 × 0.861 ÷ (1 × 287)'], ['Work out the top, then divide', 'T = ' + grp(100000 * 0.861) + ' ÷ 287 = ' + num(100000 * 0.861 / (M_AIR * R_AIR), 0) + ' K']] },
+      text: 'How do you get one letter of pV = mRT on its own? Just divide pV by the other two. So T = pV ÷ (m × R). Read it as: pressure times volume, over mass times R. In the same way, R = pV ÷ (m × T). Check it on 1 kg of air at 100 kPa and 0.861 m³: T = 100,000 × 0.861 ÷ (1 × 287). The top comes to ' + grp(100000 * 0.861) + '. Divided by 287, that is ' + num(100000 * 0.861 / (M_AIR * R_AIR), 0) + ' K, where it started.' },
+    { show: true, pic: 'steps', name: 'The gas equation worked', vb: 290, dur: 4.0, act: 'Play again',
+      work: { sub: '1 kg of air squeezed to 0.3 m³ at 400 kPa', head: 'pV = mRT',
+        steps: [['Put p in pascals', 'p = 400 × 1000 = 400,000 Pa'], ['Write the rule for T', 'T = pV ÷ (m × R)'],
+          ['Put the numbers in', 'T = 400,000 × 0.3 ÷ (1 × 287)'], ['Work out the top, then divide', 'T = ' + grp(400000 * 0.3) + ' ÷ 287 = ' + num(T_SQ, 1) + ' K']] },
+      text: "Find the air's temperature after a squeeze. First, put the pressure in pascals. Each rung of the prefix ladder is × 1000, and k is one rung up, so 400 kPa = 400 × 1000 = 400,000 Pa. Next, write the rule for T: T = pV ÷ (m × R). Then put the numbers in: T = 400,000 × 0.3 ÷ (1 × 287). Last, work out the top, then divide: " + grp(400000 * 0.3) + ' ÷ 287 = ' + num(T_SQ, 1) + ' K, which is ' + C_SQ + ' °C.' },
+    typed({ pic: 'gas', name: 'A gas constant', vb: 232, rdur: 1.6, taught: true, ans: 'r13', alabel: 'Gas constant R', unit: 'J/kg K', answer: A_R, decimals: 0,
+      gas: { held: '5 kg of gas', vmax: 4.5, pmax: 600, tlo: 250, thi: 400, from: { V: 3.87, p: 101.325, T: kel(0) }, to: { V: 3.87, p: 101.325, T: kel(0) },
+        vT: ['3.87 m³', '3.87 m³'], pT: ['101.325 kPa', '101.325 kPa'], tT: [tK(kel(0)), tK(kel(0))], res: ['R = ', ' J/kg K'] },
+      slips: [{ value: 101.325 * 3.87 / (5 * kel(0)), hint: 'Use pascals: 101,325 Pa.' }, { value: 101325 * 3.87 / kel(0), hint: 'pV ÷ T is mR. Divide by the 5 kg too.' }],
+      task: '5 kg of a gas fills 3.87 m³ at 0 °C and 101.325 kPa. What is its characteristic gas constant, in J/kg K to the nearest whole number?',
+      hint: 'First put p in pascals and T in kelvin. Then divide pV by m and T: R = pV ÷ (m × T).' + MORE3,
+      why: 'First, use pascals and kelvin: p = 101.325 × 1000 = 101,325 Pa and T = 0 + 273 = ' + kel(0) + ' K.\nNext, write the rule for R: R = pV ÷ (m × T) = 101,325 × 3.87 ÷ (5 × ' + kel(0) + ').\nThen work out the top and the bottom: 101,325 × 3.87 = ' + grp(101325 * 3.87, 2) + ' and 5 × ' + kel(0) + ' = ' + grp(5 * kel(0)) + '.\nLast, divide: ' + grp(101325 * 3.87, 2) + ' ÷ ' + grp(5 * kel(0)) + ' = ' + A_R + " J/kg K. That is air's R, so the gas is air." }),
+    typed({ pic: 'gas', name: 'Squeezed air', vb: 232, rdur: 1.6, ans: 't14', alabel: 'Final temperature', unit: 'K', answer: A_T14, decimals: 0, accept: [ACC_T14],
+      gas: { held: 'Held: the mass, 5 kg of air', vmax: 4.5, pmax: 600, tlo: 250, thi: 400, from: { V: 3.87, p: 101.325, T: kel(0) }, to: { V: 1.5, p: 350, T: A_T14 },
+        vT: ['3.87 m³', '1.5 m³'], pT: ['101.325 kPa', '350 kPa'], tT: [tK(kel(0)), tK(A_T14)], res: ['Final temperature: ', ' K'] },
+      slips: [{ value: T_14 - ABS, hint: 'That is in °C. The question asks for kelvin.' },
+        { value: kel(0) * (101.325 * 3.87) / (350 * 1.5), hint: 'pV has grown, so the temperature has risen.' },
+        { value: 350 * 1.5 / (5 * R_AIR), hint: 'Use pascals: 350,000 Pa.' }],
+      task: 'The same air is squeezed until it fills 1.5 m³ at 350 kPa. What is its final temperature, in K to the nearest whole number?',
+      hint: 'First put p in pascals. Then divide pV by m and R: T = pV ÷ (m × R).' + MORE3,
+      why: 'First, put p in pascals: 350 × 1000 = 350,000 Pa.\nNext, write the rule for T: T = pV ÷ (m × R) = 350,000 × 1.5 ÷ (5 × 287).\nThen work out the top and the bottom: 350,000 × 1.5 = ' + grp(350000 * 1.5) + ' and 5 × 287 = ' + grp(5 * R_AIR) + '.\nLast, divide: ' + grp(350000 * 1.5) + ' ÷ ' + grp(5 * R_AIR) + ' = ' + A_T14 + ' K, which is ' + Math.round(T_14 - ABS) + ' °C. Working with the unrounded R gives ' + num(ACC_T14) + ' K, which counts too.' }),
+    { show: true, pic: 'cp', name: 'Two specific heats', vb: 308, dur: 3.0, act: 'Heat again',
+      text: 'Does a gas need more heat to warm when its piston is free? Yes. *cv* is the heat that warms 1 kg by 1 K with the piston locked. *cp* is the heat for the same rise with the piston free, so the pressure stays fixed. The rule is cp = cv + R. Read it as: the free-piston figure is the locked-piston one plus R. The extra R pays for the work of lifting the piston.' },
+    typed({ pic: 'cpdo', name: "Air's cp", vb: 156, rdur: 0.8, ans: 'cp', alabel: 'cp', unit: 'J/kg K', answer: A_CP, decimals: 0,
+      slips: [{ value: 715 - R_AIR, hint: 'At a fixed pressure the gas also does work. Add R.' }, { value: 715 * R_AIR, hint: 'Add R to cv.' }],
+      task: 'Air has cv = 715 J/kg K and R = 287 J/kg K. What is its cp, in J/kg K to the nearest whole number?',
+      hint: 'At a fixed pressure the gas also lifts the piston. So add R to cv.',
+      why: 'First, write the rule: cp = cv + R.\nNext, put the numbers in: cp = 715 + 287.\nLast, add them: ' + A_CP + ' J/kg K.' }),
+    { show: true, pic: 'clamp', name: 'Stress locked in', vb: 180, dur: 3.6, act: 'Cool again',
+      text: "What happens when a bar wants to shrink but can't? It stays stretched and pulls on whatever holds it. The rule is σ = EαΔT. Read it as: the stress, sigma, equals *Young's modulus* times the strain it is denied, αΔT. This copper bar is fixed tight between two walls at 70 °C, then cools to 20 °C. Free, it would shrink " + num(BUS_G, 1) + ' mm. The walls stop it.' },
+    { show: true, pic: 'steps', name: 'Stress worked', vb: 182, dur: 3.6, act: 'Play again',
+      work: { sub: 'copper, cooled by 50 °C while held', head: 'σ = E × αΔT',
+        steps: [['Find the strain the walls deny', 'αΔT = 17 × 10⁻⁶ × 50 = ' + num(CL_STRAIN)],
+          ['Times E in MPa for the stress', 'σ = ' + grp(E_CU / 1e6) + ' × ' + num(CL_STRAIN) + ' = ' + num(CL_SIG / 1e6, 0) + ' MPa']] },
+      text: "Now find the stress in the bar. Take copper's E as 120 GPa. You don't need the bar's length. First, find the strain the walls deny: αΔT = 17 × 10⁻⁶ × 50 = " + num(CL_STRAIN) + '. Next, multiply by E for the stress. Put E in MPa first. Each GPa is 1000 MPa, so 120 GPa is ' + grp(E_CU / 1e6) + ' MPa. Then σ = ' + grp(E_CU / 1e6) + ' × ' + num(CL_STRAIN) + ' = ' + num(CL_SIG / 1e6, 0) + ' MPa. This holds while the bar stays elastic.' },
+    { show: true, pic: 'steps', name: 'From stress to force', vb: 236, dur: 4.0, act: 'Play again',
+      work: { sub: 'copper, 20 mm across, at ' + num(CL_SIG / 1e6, 0) + ' MPa', head: 'σ = F ÷ A', tri: { top: 'F', bot: ['σ', 'A'], cover: 'F', at: 0 },
+        steps: [['Cover F in the triangle', 'F = σ × A'],
+          ["Find the bar's area", 'A = π × 20² ÷ 4 = ' + num(CL_A * 1e6, 2) + ' mm²'],
+          ['Multiply', 'F = ' + num(CL_SIG / 1e6, 0) + ' × ' + num(CL_A * 1e6, 2) + ' = ' + grp(CL_F, 0) + ' N']] },
+      text: 'Now find the pull on the walls. Stress is force over area: σ = F ÷ A. That fits a triangle, with F at the top and σ and A side by side below. First, cover F: F = σ × A. Next, find the area in mm², as for a cable. The bar is 20 mm across, so A = π × 20² ÷ 4 = ' + num(CL_A * 1e6, 2) + ' mm². A MPa is a newton on each mm². Last, multiply: F = ' + num(CL_SIG / 1e6, 0) + ' × ' + num(CL_A * 1e6, 2) + ' = ' + grp(CL_F, 0) + ' N, or ' + num(CL_F / 1000, 1) + ' kN.' },
+    typed({ pic: 'rod', name: 'A tie rod', vb: 172, rdur: 0.8, ans: 'rod', alabel: 'Pull on the plates', unit: 'kN', answer: A_TR, decimals: 1,
+      slips: [{ value: A_ST * 200 * TR_DT, hint: 'That is how far it would shrink if free, 0.324 mm. The pull is σ = EαΔT times the area.' },
+        { value: TR_SIG / 1e6, hint: 'That is the stress in MPa. Multiply by the area, ' + num(TR_A * 1e6, 2) + ' mm², for newtons.' },
+        { value: TR_SIG * Math.PI * 0.01 * 0.01 / 1000, hint: 'Area is πd² ÷ 4.' },
+        { value: E_ST * A_ST * 150 * TR_A / 1000, hint: 'The change is 150 − 15 = 135 °C.' },
+        { value: Math.round(TR_F), hint: 'That is in newtons. Divide by 1,000 for kN.' }],
+      task: "A steel tie rod is 10 mm in diameter and 200 mm long. It is heated from 15 °C to 150 °C and fixed between two rigid plates. Then it cools back to 15 °C. Steel's α is 12 × 10⁻⁶ per °C and its E is 200 GPa. What is the pull on the plates, in kN to one decimal place?",
+      hint: 'First find the stress with σ = EαΔT, with E in MPa: each GPa is 1000 MPa. Then cover F in the triangle: F = σ × A. More in Mechanics and materials, lesson 3.',
+      why: 'First, find the fall: ΔT = 150 − 15 = ' + TR_DT + ' °C.\nNext, find the strain: αΔT = 12 × 10⁻⁶ × ' + TR_DT + ' = ' + num(TR_STRAIN) + '.\nThen find the stress, with E in MPa. 200 GPa is ' + grp(E_ST / 1e6) + ' MPa, so σ = ' + grp(E_ST / 1e6) + ' × ' + num(TR_STRAIN) + ' = ' + num(TR_SIG / 1e6, 0) + ' MPa.\nThen find the area: A = π × 10² ÷ 4 = ' + num(TR_A * 1e6, 2) + ' mm².\nLast, cover F in the triangle: F = σ × A. A MPa is a newton on each mm², so MPa × mm² gives newtons straight away: F = ' + num(TR_SIG / 1e6, 0) + ' × ' + num(TR_A * 1e6, 2) + ' = ' + grp(TR_F, 0) + ' N, or ' + num(A_TR, 1) + ' kN.' }),
+    typed({ pic: 'gas', name: 'Mixed: squeezed gas', vb: 232, rdur: 1.6, ans: 'p19', alabel: 'New pressure', unit: 'bar', answer: A_P19, decimals: 2,
+      gas: { held: 'Held: the temperature', vmax: 2.5, pmax: 9, from: { V: 2.2, p: 1.75 }, to: { V: 0.625, p: A_P19 },
+        vT: ['2.2 m³', '0.625 m³'], pT: ['1.75 bar', num(A_P19, 2) + ' bar'], tT: ['temperature steady', 'temperature steady'], res: ['New pressure: ', ' bar'] },
+      slips: [{ value: 1.75 * 0.625 / 2.2, hint: 'Squeezed smaller, its pressure must rise.' }, { value: 1.75 * 2.2, hint: 'Times 1.75 by the volume ratio, 2.2 ÷ 0.625, not by 2.2 alone.' }],
+      task: '2.2 m³ of gas at 1.75 bar is squeezed at a fixed temperature until it fills 0.625 m³. What is its new pressure, in bar to two decimal places?',
+      hint: 'Scale the old pressure by the volume ratio. Squeezed smaller, its pressure rises, so put the bigger volume on top.' + MORE3,
+      why: 'First, check the direction: squeezed smaller, its pressure rises. So put the bigger volume on top: p₂ = 1.75 × 2.2 ÷ 0.625.\nNext, work out the ratio: 2.2 ÷ 0.625 = ' + num(P19_R) + ', so p₂ = 1.75 × ' + num(P19_R) + '.\nLast, multiply: p₂ = ' + num(A_P19, 2) + ' bar.' }),
+    { show: true, pic: 'steps', name: 'A held volume, worked', vb: 232, dur: 3.6, act: 'Play again',
+      work: { sub: '100 kPa held at 0.861 m³, 300 K to 360 K', head: 'p₁ ÷ T₁ = p₂ ÷ T₂',
+        steps: [['Put the bigger temperature on top', 'p₂ = 100 × 360 ÷ 300'], ['Work out the ratio', 'p₂ = 100 × ' + num(HT_R)], ['Multiply', 'p₂ = ' + num(P_HT) + ' kPa']] },
+      text: 'In a rigid receiver the volume cannot change. So V drops out of the rule, and p ÷ T stays the same. Hotter gas in the same space presses harder. Take the air at 100 kPa, held at 0.861 m³ and heated from 300 K to 360 K. First, check the direction: hotter, so the pressure rises. Put the bigger temperature on top: p₂ = 100 × 360 ÷ 300. Next, work out the ratio: p₂ = 100 × ' + num(HT_R) + '. Last, multiply: ' + num(P_HT) + ' kPa.' },
+    typed({ pic: 'gas', name: 'Mixed: a warm receiver', vb: 232, rdur: 1.6, ans: 'p20', alabel: 'New pressure', unit: 'kPa', answer: A_P20, decimals: 0,
+      gas: { held: 'Held: the volume', mode: 'tank', vmax: 1, pmax: 900, tlo: 250, thi: 400, from: { p: 600, T: kel(15) }, to: { p: A_P20, T: kel(75) },
+        pT: ['600 kPa', A_P20 + ' kPa'], tT: [tK(kel(15)), tK(kel(75))], res: ['New pressure: ', ' kPa'] },
+      slips: [{ value: 600 * 75 / 15, hint: 'Gas ratios need kelvin: 15 °C is 288 K and 75 °C is 348 K.' },
+        { value: 600 * kel(15) / kel(75), hint: 'Hotter gas in the same space presses harder.' }],
+      task: 'A rigid air receiver holds air at 600 kPa absolute and 15 °C. It warms to 75 °C. What is its new pressure, in kPa to the nearest whole number?',
+      hint: 'First turn both temperatures into kelvin: just add 273 to each. Then scale the old pressure by the temperature ratio. Hotter gas in the same space presses harder, so put the bigger temperature on top.' + MORE3,
+      why: 'First, turn °C into kelvin: T₁ = 15 + 273 = ' + kel(15) + ' K and T₂ = 75 + 273 = ' + kel(75) + ' K.\nNext, check the direction: hotter gas in the same space presses harder. So put the bigger temperature on top: p₂ = 600 × ' + kel(75) + ' ÷ ' + kel(15) + '.\nLast, work it out: p₂ = ' + A_P20 + ' kPa.' }),
+    { kind: 'pick', pic: 'spot', name: 'Spot the slip', vb: (sv) => (sv ? 404 : 364), rdur: 0.8,
+      task: 'Which line holds the slip?', read: 'Which line holds the slip?',
+      opts: SPOT.lines.map((x, k) => 'Line ' + (k + 1)), want: 'Line ' + SLIP,
+      hint: 'Start at line 1 and check each line against its rule. Watch the units.' + MORE3,
+      hints: {
+        'Line 1': 'Line 1 is right. pV ÷ T stays the same, so p₂ is p₁ times V₁ ÷ V₂ times T₂ ÷ T₁.',
+        'Line 2': 'Line 2 is right. Squeezed into less room, the pressure rises by V₁ ÷ V₂, and ' + num(SP_V1) + ' ÷ ' + num(SP_V2) + ' is ' + num(SP_VR) + '.',
+        'Line 4': 'Line 4 is right. It multiplies the figures above it as written, and ' + SP_P1 + ' × ' + num(SP_VR) + ' × ' + num(SPOT.tr) + ' is ' + grp(SPOT.p2) + '. The slip is in one of the figures it uses.',
+      },
+      why: 'First, spot the slip: line 3 uses Celsius, but gas ratios need kelvin.\nNext, fix it: ' + SP_C1 + ' °C is ' + kel(SP_C1) + ' K and ' + SP_C2 + ' °C is ' + kel(SP_C2) + ' K, so T₂ ÷ T₁ = ' +
+        kel(SP_C2) + ' ÷ ' + kel(SP_C1) + ' = ' + num(SPOT_OK.tr) + '.\nLast, redo line 4: p₂ = ' + SP_P1 + ' × ' + num(SP_VR) + ' × ' + num(SPOT_OK.tr) + ' = ' + grp(SPOT_OK.p2) +
+        ' kPa. The Celsius slip gave ' + grp(SPOT.p2) + ' kPa, ' + num(SPOT.p2 / SPOT_OK.p2) + ' times too high.' },
+  ];
+  const FINISH = 'A solid grows by αLΔT, and held tight it locks in σ = EαΔT. Heat warms by mcΔT and melts by mL. A gas keeps pV ÷ T fixed, with T in kelvin, so pV = mRT. And cp = cv + R.';
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or null.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const PICK = 'Tap one of the lines.';
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank), WK = STEPS.map(() => 0);
+  let finished = false, lastStep = -1, lastDone = false, T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity, over = null, CUR = { sv: false, run: false };
+  // The main picture's demonstration moves its sliders: squeeze, then heat.
+  let MOT = null, lastSet = { vol: 0.861, temp: 300 };
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const volCtl = K.control({ id: 'vol', label: 'Volume', min: 0.2, max: 1, step: 0.001, value: 0.861, fmt: (v) => num(v, 3) + NB + 'm³', snap: [0.3, 0.861], into: '#c-main' });
+  const tempCtl = K.control({ id: 'temp', label: 'Temperature', min: 250, max: 600, step: 1, value: 300,
+    fmt: (v) => Math.round(v) + NB + 'K (' + num(Math.round(v) - ABS) + NB + '°C)', snap: [300, 360, 418], into: '#c-main' });
+  K.model((p) => {
+    const V = +p.vol, Tk = +p.temp, pa = pAir(V, Tk);
+    return { pressure: pa / 1000, tempK: Tk, pvt: pa * V / Tk };
+  });
+  K.readout({ id: 'pressure', label: 'Pressure', unit: 'kPa', decimals: 1, into: '#outs' });
+  K.readout({ id: 'tempK', label: 'Temperature', unit: 'K', decimals: 0, into: '#outs' });
+  K.readout({ id: 'pvt', label: 'pV ÷ T', unit: 'J/K', decimals: 0, into: '#outs' });
+
+  function mainMot() {
+    volCtl.set(0.861, true); tempCtl.set(300, true);
+    lastSet = { vol: +volCtl.get(), temp: +tempCtl.get() };
+    MOT = [{ c: volCtl, k: 'vol', from: 0.861, to: 0.3, t0: 0.5, t1: 2.0, dp: 3 }, { c: tempCtl, k: 'temp', from: 300, to: 418, t0: 2.2, t1: 3.7, dp: 0 }];
+  }
+  function stepMot() {
+    if (!MOT) return;
+    MOT.forEach((m) => {
+      const a = T === Infinity ? 1 : K.clamp((T - m.t0) / (m.t1 - m.t0), 0, 1);
+      m.c.set(+K.lerp(m.from, m.to, K.ease(a)).toFixed(m.dp), true);
+      lastSet[m.k] = +m.c.get();
+    });
+  }
+  function finishMot() { if (!MOT) return; const keep = T; T = Infinity; stepMot(); T = keep; MOT = null; }
+  // A demonstration's still: the working all written, the picture finished.
+  function stillWork(v) {
+    const i = at();
+    MOT = null; anim.pause(); T = Infinity;
+    if (v) { volCtl.set(v.vol, true); tempCtl.set(v.temp, true); lastSet = { vol: +volCtl.get(), temp: +tempCtl.get() }; }
+    WK[i] = 1; phase = 'free'; K.refresh();
+  }
+  const actBtn = K.button({ label: 'Play again', secondary: true, into: '#tools', press: () => {
+    const d = STEPS[at()];
+    if (finished || !d.show || !d.act) return;
+    if (d.pic === 'main') mainMot();
+    phase = 'open'; play(d.dur);
+  } });
+  const workBtn = K.button({ label: 'Work it', into: '#tools', press: () => {
+    const i = at(), d = STEPS[i];
+    if (finished || !d.show || !d.rows) return;
+    finishMot();
+    WK[i] = 1; phase = 'work'; play(0.35 + 0.55 * d.rows.length);
+  } });
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const NPICK = Math.max(0, ...STEPS.map((d) => (d.kind === 'pick' ? d.opts.length : 0)));
+  const pickBtns = Array.from({ length: NPICK }, (x, k) => K.button({ label: 'Line ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'pick') {
+      if (st.pick == null) { st.res = 'empty'; return; }
+      if (st.pick === d.want) { st.res = 'right'; startRun(at()); return; }
+      st.tries += 1; st.hint = hintFor(d, st);
+      if (st.tries >= 2) { st.res = 'shown'; st.why = true; st.pick = d.want; startRun(at()); } else st.res = 'wrong';
+      return;
+    }
+    ANS[d.ans].check();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    MOT = null; finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); WK = STEPS.map(() => 0); finished = false; lastStep = -1; MOT = null;
+    volCtl.set(0.861, true); tempCtl.set(300, true); lastSet = { vol: 0.861, temp: 300 };
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration, each Work it and the motion after an answer;
+  // with reduced motion (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    if (MOT) { stepMot(); K.refresh(); } else paint();
+    if (T >= motionEnd) { finishMot(); T = Infinity; K.refresh(); return false; }
+    return true;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { finishMot(); T = Infinity; K.refresh(); } });
+  function play(dur) {
+    if (REDUCE || testing()) { finishMot(); T = Infinity; anim.pause(); paint(); return; }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const bx = el(id);
+    bx.classList.remove('enter');
+    void bx.getBoundingClientRect();
+    bx.classList.add('enter');
+  }
+  function onEnter(i) {
+    const d = STEPS[i];
+    phase = 'open'; WK[i] = 0; MOT = null;
+    if (d.pic === 'main') mainMot();
+    if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, dd) { dd = dd == null ? 0.5 : dd; reg(t0, t0 + dd); return K.arrive(T, t0, dd); }
+  // Eased travel from a to b seconds.
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  // A demonstration's progress (finished once Work it runs), and a solved puzzle's motion.
+  function demo(a, b) { const v = trav(a, b); return phase === 'open' ? v : 1; }
+  function runK(a, b) { return CUR.sv ? (CUR.run ? trav(a, b) : 1) : 0; }
+  const jigOn = () => T !== Infinity && anim.playing();
+  function part(a, rise, draw) {
+    if (a <= 0.001) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const xf = (b) => [K.clamp(1 - 2 * b, 0, 1), K.clamp(2 * b - 1, 0, 1)];   // a label swap: the old fades out before the new fades in
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  function swapT(x, y, a, b, k, cls, anchor) {
+    if (a === b) { tx(x, y, a, cls, anchor); return; }
+    const f = xf(k);
+    part(f[0], 0, () => tx(x, y, a, cls, anchor));
+    part(f[1], 0, () => tx(x, y, b, cls, anchor));
+  }
+  const txt = (v) => (v == null ? '' : typeof v === 'string' ? v : (v.a.length > v.b.length ? v.a : v.b));
+  function lbl(x, y, v, cls, anchor) {
+    if (v == null) return;
+    if (typeof v === 'string') tx(x, y, v, cls, anchor); else swapT(x, y, v.a, v.b, v.k, cls, anchor);
+  }
+  function arrow(x1, y1, x2, y2) {
+    const L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 3) return;
+    const ux = (x2 - x1) / L, uy = (y2 - y1) / L, hx = x2 - 9 * ux, hy = y2 - 9 * uy;
+    ln(x1, y1, hx, hy, 'frc');
+    add(K.svg('polygon', { class: 'frch', points: [x2, y2, hx - 5 * uy, hy + 5 * ux, hx + 5 * uy, hy - 5 * ux].map(r1).join(' ') }));
+  }
+  function brkH(x1, x2, y, up) { const e = up ? y - 5 : y + 5; pth('M' + r1(x1) + ' ' + e + 'V' + y + 'H' + r1(x2) + 'V' + e, 'brk'); }
+  // A rigid wall, hatched.
+  function hatch(x, y, w, h) {
+    box(x, y, w, h, 'hatch');
+    for (let k = 10; k <= h; k += 10) ln(x, y + k, x + w, y + k - Math.min(w, 10), 'hl');
+  }
+  function heater(x, y, w) {
+    box(x, y, w, 9, 'heater', 2);
+    let d = 'M' + (x + 6) + ' ' + (y + 4.5), X = x + 6, k = 0;
+    while (X + 12 <= x + w) { X += 6; d += ' L' + X + ' ' + (y + (k % 2 ? 7.5 : 1.5)); k++; }
+    pth(d, 'coil');
+  }
+  function pill(s) {
+    box(8, 4, 18 + s.length * 7.1, 24, 'pill', 12);
+    tx(17, 20.5, s, 'ta', 'start');
+  }
+  // The gas's molecules: the same ones crowd closer as the space shrinks, and jiggle faster when hotter.
+  const MOL = [[0.08, 0.2], [0.3, 0.7], [0.55, 0.15], [0.8, 0.55], [0.15, 0.85], [0.42, 0.4], [0.68, 0.85], [0.92, 0.2],
+    [0.25, 0.05], [0.6, 0.6], [0.85, 0.95], [0.05, 0.5], [0.38, 0.95], [0.72, 0.3], [0.95, 0.7], [0.5, 0.8]];
+  function molecules(x0, y0, w, h, Tk, keepOut) {
+    const amp = jigOn() ? 1.5 * Math.sqrt((Tk || 300) / 300) : 0, sp = 9 * Math.sqrt((Tk || 300) / 300);
+    MOL.forEach((q, k) => {
+      let cx = x0 + 7 + q[0] * (w - 14), cy = y0 + 5 + q[1] * Math.max(0, h - 10);
+      if (keepOut && Math.abs(cx - keepOut.x) < keepOut.hw && Math.abs(cy - keepOut.y) < keepOut.hh) return;
+      if (amp) { cx += amp * Math.sin(T * sp + k * 2.3); cy += amp * Math.cos(T * sp * 0.8 + k * 1.7); }
+      circ(cx, cy, 2.2, 'mol');
+    });
+  }
+  // Charts: a frame, its ticks and titles; P draws a line through data points.
+  let CH = null;
+  function chartFrame(y0, title, xa, ya) {
+    const top = y0 + 22, bot = top + 90, CL = 56, CR = 322;
+    const X = (v) => CL + (K.clamp(v, xa.min, xa.max) - xa.min) / (xa.max - xa.min) * (CR - CL);
+    const Y = (v) => bot - (K.clamp(v, ya.min, ya.max) - ya.min) / (ya.max - ya.min) * (bot - top);
+    CH = { top, bot, X, Y, CL, CR };
+    tx(8, y0 + 12, title, 'ta', 'start');
+    pth('M' + CL + ' ' + top + 'V' + bot + 'H' + CR, 'ax');
+    ya.ticks.forEach((v) => { ln(CL - 4, Y(v), CL, Y(v), 'tick'); tx(CL - 8, Y(v) + 4.5, num(v), 'tk', 'end'); });
+    xa.ticks.forEach((v) => { const x = X(v); ln(x, bot, x, bot + 4, 'tick'); if (xa.labels !== false) tx(x, bot + 17, num(v), 'tk'); });
+    if (xa.label) tx((CL + CR) / 2, bot + (xa.labels === false ? 18 : 33), xa.label, 'tk');
+    return CH;
+  }
+  const P = (pts) => pts.map((q, k) => (k ? 'L' : 'M') + r1(CH.X(q[0])) + ' ' + r1(CH.Y(q[1]))).join(' ');
+  function dot(x, y) { circ(CH.X(x), CH.Y(y), 6, 'dot'); REC.dot = [x, y]; }
+  function key(y, items) {
+    let x = 12;
+    items.forEach((it) => { ln(x, y - 4.5, x + 18, y - 4.5, it[0]); tx(x + 24, y, it[1], 'mu', 'start'); x += 24 + it[1].length * 6.6 + 18; });
+  }
+
+  // ---------- the rig: a cylinder (or a receiver), its pressure gauge, a thermometer in K and °C ----------
+  const CX0 = 24, CX1 = 110, CBOT = 172, CHMAX = 104, CMID = 67;
+  const GX = 190, GY = 96, GR = 30;
+  const TX = 300, TY0 = 50, TY1 = 150;
+  function drawRig(g) {
+    pill(g.held);
+    let said;
+    if (g.mode === 'tank') {
+      box(22, 64, 90, 110, 'tank', 20);
+      molecules(26, 70, 82, 98, g.T, { x: CMID, y: 119, hw: 40, hh: 13 });
+      tx(CMID, 123.5, 'receiver', 'tb');
+      pth('M112 150H' + GX + 'V' + (GY + GR), 'pipe');
+      said = 'A rigid air receiver';
+    } else {
+      const h = Math.max(10, CHMAX * g.V / g.vmax), top = CBOT - h, vt = txt(g.vText), ly = top + h / 2;
+      box(CX0, top, CX1 - CX0, h, 'gas');
+      molecules(CX0, top, CX1 - CX0, h, g.T, vt ? { x: CMID, y: ly, hw: vt.length * 3.9 + 7, hh: 11 } : null);
+      box(CX0, top - 10, CX1 - CX0, 10, 'piston');
+      if (g.mode === 'float') { box(CMID - 22, top - 30, 44, 20, 'load', 3); tx(CMID, top - 15.5, 'load', 'tb k-nohalo'); }
+      else { ln(CMID, top - 10, CMID, top - 26, 'rod'); box(CMID - 16, top - 32, 32, 6, 'piston', 2); }
+      pth('M22 36V174H112V36', 'wall');
+      if (vt) lbl(CMID, ly + 4.5, g.vText, 'tb');
+      if (g.heat) heater(CX0, 180, CX1 - CX0);
+      pth('M112 164H' + GX + 'V' + (GY + GR), 'pipe');
+      REC.gasTop = top;
+      said = 'A cylinder of gas under ' + (g.mode === 'float' ? 'a free piston carrying a load' : 'a piston') + (g.heat ? ', over a heater' : '');
+    }
+    // The gauge: one needle over a dial.
+    tx(GX, 54, 'pressure', 'mu');
+    circ(GX, GY, GR, 'dial');
+    for (let k = 0; k <= 8; k++) {
+      const a = (-135 + 33.75 * k) * Math.PI / 180, s = Math.sin(a), c = Math.cos(a);
+      ln(GX + 23 * s, GY - 23 * c, GX + 28 * s, GY - 28 * c, 'tick');
+    }
+    const f = K.clamp(g.p / g.pmax, 0, 1), an = (-135 + 270 * f) * Math.PI / 180;
+    ln(GX, GY, GX + 21 * Math.sin(an), GY - 21 * Math.cos(an), 'needle');
+    circ(GX, GY, 3.5, 'pivot');
+    REC.needle = f;
+    if (g.pText) lbl(GX + 8, 150, g.pText, 'tb', 'start');
+    // The thermometer: one column, read in kelvin on its left and Celsius on its right.
+    box(TX - 5, TY0 - 6, 10, TY1 - TY0 + 12, 'tube', 5);
+    circ(TX, TY1 + 10, 9, 'col');
+    if (g.T == null) box(TX - 2.5, (TY0 + TY1) / 2, 5, TY1 + 8 - (TY0 + TY1) / 2, 'col');
+    else {
+      const lo = g.tlo, hi = g.thi, ty = (t) => TY1 - (K.clamp(t, lo, hi) - lo) / (hi - lo) * (TY1 - TY0);
+      box(TX - 2.5, ty(g.T), 5, TY1 + 8 - ty(g.T), 'col');
+      tx(TX - 14, 32, 'K', 'mu', 'end'); tx(TX + 14, 32, '°C', 'mu', 'start');
+      for (let t = Math.ceil(lo / 100) * 100; t <= hi + 1e-9; t += 100) { const y = ty(t); ln(TX - 11, y, TX - 5, y, 'tick'); tx(TX - 14, y + 4.5, num(t), 'tk', 'end'); }
+      for (let c = Math.ceil((lo - ABS) / 100) * 100; c + ABS <= hi + 1e-9; c += 100) { const y = ty(c + ABS); ln(TX + 5, y, TX + 11, y, 'tick'); tx(TX + 14, y + 4.5, num(c), 'tk', 'start'); }
+      REC.therm = g.T;
+    }
+    if (g.tText) { lbl(336, 192, g.tText, 'tb', 'end'); REC.temps.push(...(typeof g.tText === 'string' ? [g.tText] : [g.tText.a, g.tText.b])); }
+    return said + ', with a pressure gauge and a thermometer marked in kelvin on one side and Celsius on the other.';
+  }
+
+  // ---------- screens 1 and 2: a bar grows ----------
+  function drawBus() {
+    const a = demo(0.5, 3.4), Tc = BUS_T0 + BUS_DT * a, g = grow(A_CU, BUS_L, Tc - BUS_T0);
+    const X0 = 22, X1 = 196, MM = 54, xe = X1 + g * MM;
+    hatch(8, 50, 14, 62);
+    tx(X0, 60, 'copper busbar, 2 m long', 't', 'start');
+    box(X0, 70, xe - X0, 22, 'bar', 2);
+    const amp = jigOn() ? 0.5 + 1.2 * a : 0;
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 15; k++) {
+      let cx = X0 + 7 + k * (xe - X0 - 14) / 14, cy = 75 + 6 * r;
+      if (amp) { cx += amp * Math.sin(T * 13 + k * 1.9 + r); cy += 0.5 * amp * Math.cos(T * 11 + k * 1.3 + 2 * r); }
+      circ(cx, cy, 1.7, 'atom');
+    }
+    ln(X1, 64, X1, 98, 'guide');
+    part(K.clamp((g - 0.05) / 0.2, 0, 1), 0, () => { brkH(X1, xe, 64, false); tx((X1 + xe) / 2, 56, 'grows ' + num(g, 1) + ' mm', 'nv'); });
+    ln(X1, 104, X1 + 2 * MM, 104, 'rule');
+    for (let q = 0; q <= 8; q++) { const x = X1 + q * MM / 4; ln(x, 104, x, q % 4 === 0 ? 111 : 108, 'rule'); }
+    [0, 1].forEach((v) => tx(X1 + v * MM, 124, num(v), 'tk'));
+    tx(X1 + 2 * MM - 4, 124, '2 mm', 'tk', 'start');
+    tx(X0, 124, num(Tc, 0) + ' °C', 'tb', 'start');
+    tx(X0, 148, 'growth drawn many times larger than real', 'mu', 'start');
+    REC.growth = g;
+    REC.said = 'A copper busbar 2 m long, fixed at its left end, at ' + num(Tc, 0) + ' degrees Celsius. Its right end has moved ' + num(g, 1) + ' mm along a millimetre scale, drawn many times larger.';
+  }
+  function drawBrass() {
+    const B = runK(0.1, 1.2), L = runK(1.0, 1.5), X0 = 22, X1 = 202, xe = X1 + 40 * B;
+    hatch(8, 44, 14, 48);
+    swapT(26, 50, '0 °C', '100 °C', L, 'tb', 'start');
+    box(X0, 60, xe - X0, 16, 'bar', 2);
+    if (B > 0.001) ln(X1, 54, X1, 82, 'guide');
+    tx(X0, 102, 'brass strip, 3 cm long at 0 °C', 't', 'start');
+    tx(X0, 122, 'α = 19 × 10⁻⁶ per °C, growth drawn larger', 'mu', 'start');
+    swapT(8, 148, 'Length at 100 °C: ? cm', 'Length at 100 °C: ' + num(A_BRASS, 4) + ' cm', L, 'rs', 'start');
+    REC.said = 'A brass strip 3 cm long at 0 degrees Celsius, fixed at its left end.' + (CUR.sv ? ' Warmed to 100 degrees, it is ' + num(A_BRASS, 4) + ' cm long.' : '');
+  }
+
+  // ---------- screens 3 and 4: ice warmed and melted ----------
+  function beaker(f) {
+    const BX0 = 24, BX1 = 92, BYB = 84, wh = 58 * f, base = BYB - 1 - wh;
+    if (wh > 0.3) box(BX0 + 1.5, base, BX1 - BX0 - 3, wh, 'water');
+    const n = 8 * (1 - f), full = Math.floor(n + 1e-9), rest = n - full, count = full + (rest > 0.02 ? 1 : 0);
+    for (let k = 0; k < count; k++) {
+      const s = k < full ? 12 : 12 * Math.sqrt(rest), cx = BX0 + 11 + (k % 4) * 15.5, cy = base - 7 - Math.floor(k / 4) * 14 + (wh > 4 ? 4 : 0);
+      box(cx - s / 2, cy - s / 2, s, s, 'ice', 2);
+    }
+    pth('M24 14V79Q24 84 29 84H87Q92 84 92 79V14', 'glass');
+    box(16, 89, 84, 8, 'plate', 3);
+  }
+  function drawMelt(d) {
+    const M = d.ice, show = !!d.show;
+    const E = M.tot * (show ? demo(0.5, 3.6) : runK(0.1, 1.4));
+    const f = Math.min(1, E / M.melt), t = E <= M.melt ? 0 : M.to * (E - M.melt) / M.warm;
+    beaker(f);
+    tx(108, 30, M.m + ' kg of ice at 0 °C', 't', 'start');
+    if (show) {
+      tx(108, 56, num(t, 0) + ' °C', 'nv', 'start');
+      tx(108, 80, f < 1 ? 'melting' : t < M.to - 0.05 ? 'warming' : 'all water, at ' + M.to + ' °C', 'mu', 'start');
+    } else {
+      tx(108, 56, 'to water at ' + M.to + ' °C', 't', 'start');
+      tx(108, 80, "water's c 4190 J/kg K, L 335 kJ/kg", 'mu', 'start');
+    }
+    const xmax = show ? 1 : 1.6;
+    chartFrame(108, 'Temperature (°C) against heat put in' + (show ? ' (MJ)' : ''), { min: 0, max: xmax, ticks: show ? [0, 0.2, 0.4, 0.6, 0.8, 1] : [], labels: show, label: show ? 'heat put in (MJ)' : 'heat put in' },
+      { min: -5, max: 35, ticks: [0, 10, 20, 30] });
+    const em = M.melt / 1e6, et = M.tot / 1e6;
+    const upto = (Ej) => { const e = Ej / 1e6; return e <= em ? [[0, 0], [e, 0]] : [[0, 0], [em, 0], [e, M.to * (Ej - M.melt) / M.warm]]; };
+    const El = show ? E : M.tot;
+    if (El > 1) pth(P(upto(El)), 'cv');
+    if (show || CUR.sv) dot(E / 1e6, t);
+    const aM = show ? K.clamp((E - 0.3 * M.melt) / (0.4 * M.melt), 0, 1) : 1, aW = show ? K.clamp((E - M.melt) / M.warm * 2.5 - 0.5, 0, 1) : 1;
+    part(aM, 0, () => tx((CH.X(0) + CH.X(em)) / 2, CH.Y(0) - 10, 'melting', 'mu'));
+    part(aW, 0, () => tx((CH.X(em) + CH.X(et)) / 2 - 8, CH.Y(M.to / 2) - 1, 'warming', 'mu', 'end'));
+    if (show) part(K.clamp((E / M.tot - 0.97) / 0.03, 0, 1), 0, () => tx(CH.X(et), CH.Y(M.to) - 12, num(et, 3) + ' MJ', 'nv'));
+    else swapT(8, 262, 'Heat needed: ? MJ', 'Heat needed: ' + num(A_ICE, 2) + ' MJ', runK(1.2, 1.7), 'rs', 'start');
+    REC.said = 'A beaker of ' + M.m + ' kg of ice at 0 degrees Celsius on a heater, and a graph of its temperature against the heat put in. The line runs flat at 0 degrees while the ice melts, then climbs as the water warms to ' + M.to + ' degrees.';
+  }
+
+  // ---------- screens 5 to 7: the ice maker ----------
+  function drawFreeze(d) {
+    const F = d.frz, show = !!d.show, k = 230 / F.q2;
+    const R = [[F.q1, 'cool the water, ' + F.tin + ' °C to 0 °C'], [F.q2, 'freeze it at 0 °C'], [F.q3, 'cool the ice, 0 °C to ' + num(F.tout) + ' °C']];
+    tx(8, 18, 'Heat taken out of each ' + num(F.m) + ' kg', 'ta', 'start');
+    R.forEach((r, j) => {
+      const y = 40 + 44 * j, g = show ? demo(0.5 + 0.8 * j, 1.2 + 0.8 * j) : 1, va = show ? g : runK(0.1, 0.6);
+      tx(20, y, r[1], 't', 'start');
+      box(20, y + 8, Math.max(0.5, r[0] * k * g), 16, 'seg', 2);
+      part(va, 0, () => tx(20 + r[0] * k + 6, y + 21, grp(r[0]) + ' J', 't', 'start'));
+    });
+    if (show) {
+      tx(8, 180, 'one batch: ' + num(F.m) + ' kg of water every ' + num(F.secs / 60) + ' minutes', 'mu', 'start');
+      REC.said = 'Three bars of heat taken out of each half kilogram of water: cooling the water from ' + F.tin + ' degrees, freezing it, and cooling the ice to minus ' + num(-F.tout) + '. Freezing is by far the biggest. One batch takes ' + num(F.secs / 60) + ' minutes.';
+    } else {
+      tx(20, 176, 'c: water 4187, ice 2100 J/kg K', 'mu', 'start');
+      tx(20, 196, 'L: 335 kJ/kg, 1 kg every 5 minutes', 'mu', 'start');
+      swapT(8, 224, 'Useful heat removed: ? kW', 'Useful heat removed: ' + num(A_FZ, 2) + ' kW', runK(0.4, 0.9), 'rs', 'start');
+      REC.said = 'Three bars of heat taken out of each kilogram of water: cooling it from 15 degrees, freezing it, and cooling the ice to minus 5. Freezing is by far the biggest.';
+    }
+  }
+  function drawEff() {
+    const B = runK(0.1, 1.2);
+    tx(20, 26, 'useful heat removed: ' + num(A_FZ, 2) + ' kW', 't', 'start');
+    tx(20, 50, 'power in: 3 kW', 't', 'start');
+    tx(8, 82, 'useful heat out ÷ power in', 'ta', 'start');
+    box(20, 92, 300, 16, 'track', 3);
+    if (B > 0.001) box(20, 92, 300 * FZ2.W / 3000 * B, 16, 'seg', 3);
+    swapT(8, 140, 'Efficiency: ? %', 'Efficiency: ' + A_EFF + '%', runK(1.0, 1.5), 'rs', 'start');
+    REC.said = 'The ice maker removes ' + num(A_FZ, 2) + ' kW of heat and draws 3 kW.' + (CUR.sv ? ' The bar fills to ' + A_EFF + ' percent.' : '');
+  }
+
+  // ---------- screens 8 to 14: the gas ----------
+  function drawBoyle() {
+    const a = demo(0.5, 3.4), V = K.lerp(0.08, V_B2, a), p = PV_B / V;
+    const said = drawRig({ held: 'Held: the temperature', mode: 'rod', vmax: 0.1, V, p, pmax: 600, T: 300, tlo: 250, thi: 400,
+      vText: num(+V.toFixed(3)) + ' m³', pText: num(p, 0) + ' kPa', tText: tK(300) });
+    chartFrame(206, 'Pressure (kPa) against volume (m³)', { min: 0, max: 0.1, ticks: [0, 0.02, 0.04, 0.06, 0.08, 0.1], label: 'volume (m³)' }, { min: 0, max: 600, ticks: [0, 200, 400, 600] });
+    pth(P(K.linspace(PV_B / 600, 0.1, 50).map((v) => [v, PV_B / v])), 'cv');
+    dot(V, p);
+    part(arr(0.4), 0, () => tx(8, 372, 'p × V = 200 × ' + num(0.08) + ' = ' + num(PV_B), 'wl', 'start'));
+    part(arr(3.0), 0, () => { tx(8, 396, 'p × V = 500 × ' + num(V_B2) + ' = ' + num(PV_B), 'wlr', 'start'); tx(8, 418, 'the same all along the curve', 'mu', 'start'); });
+    REC.pv = p * V;
+    REC.said = said + ' The gas fills ' + num(+V.toFixed(3)) + ' cubic metres at ' + num(p, 0) + ' kPa. Below, a graph of pressure against volume: the dot runs up a curve where p times V stays ' + num(PV_B) + ', the same all along the curve.';
+  }
+  function drawCharles() {
+    const a = demo(0.5, 3.4), Tk = K.lerp(CH_T1, CH_T2, a), kV = 0.04 / CH_T1, V = kV * Tk;
+    const said = drawRig({ held: 'Held: the pressure', mode: 'float', heat: true, vmax: 0.06, V, p: 1, pmax: 2, pText: 'steady', T: Tk, tlo: 250, thi: 400,
+      vText: num(+V.toFixed(3)) + ' m³', tText: tK(+Tk.toFixed(1)) });
+    chartFrame(206, 'Volume (m³) against temperature (K)', { min: 0, max: 400, ticks: [0, 100, 200, 300, 400], label: 'temperature (K)' }, { min: 0, max: 0.06, ticks: [0, 0.02, 0.04, 0.06] });
+    pth(P([[0, 0], [250, kV * 250]]), 'ref');
+    pth(P([[250, kV * 250], [400, kV * 400]]), 'cv');
+    dot(Tk, V);
+    tx(CH.X(280) - 6, CH.Y(kV * 280) - 10, 'V ÷ T fixed', 'mu', 'end');
+    tx(CH.X(150) + 4, CH.Y(kV * 150) + 16, 'carried on to 0 K', 'mu', 'start');
+    const yb = CH.bot + 44;
+    brkH(CH.X(0), CH.X(ABS), yb, true);
+    tx(CH.X(ABS) + 6, yb + 4.5, '0 °C = 273 K', 'ta', 'start');
+    REC.kV = kV; REC.line0 = kV * 0;
+    REC.said = said + ' The gas fills ' + num(+V.toFixed(3)) + ' cubic metres at ' + tK(+Tk.toFixed(1)) + '. Below, volume against kelvin temperature is a straight line, carried on dashed to zero volume at 0 K; 0 degrees Celsius sits 273 along.';
+  }
+  function drawMain() {
+    if (phase === 'open') reg(0.5, 3.7);
+    const V = over && over.vol != null ? over.vol : +volCtl.get(), Tk = over && over.temp != null ? over.temp : +tempCtl.get();
+    const p = pAir(V, Tk) / 1000;
+    const said = drawRig({ held: 'pV ÷ T fixed, 1 kg of air', mode: 'rod', heat: true, vmax: 1, V, p, pmax: 900, T: Tk, tlo: 250, thi: 600 });
+    chartFrame(206, 'Pressure (kPa) against volume (m³)', { min: 0, max: 1, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], label: 'volume (m³)' }, { min: 0, max: 900, ticks: [0, 300, 600, 900] });
+    const cur = (v) => M_AIR * R_AIR * Tk / v / 1000, ref = (v) => M_AIR * R_AIR * 300 / v / 1000;
+    pth(P(K.linspace(0.2, 1, 60).map((v) => [v, ref(v)])), 'ref');
+    pth(P(K.linspace(0.2, 1, 60).map((v) => [v, cur(v)])), 'cv');
+    dot(V, p);
+    key(CH.bot + 50, [['cv', 'temperature now'], ['ref', 'at 300 K']]);
+    REC.curve = cur;
+    REC.said = said + ' Below, pressure against volume: a curve for the temperature now, with a dot at the gas, and a dashed curve for 300 K.';
+  }
+  function drawGas(d) {
+    const G = d.gas, B = runK(0.1, 1.1), L = runK(1.0, 1.5), fr = G.from, to = G.to;
+    const said = drawRig({ held: G.held, mode: G.mode || 'rod', heat: !!G.heat, vmax: G.vmax, pmax: G.pmax, tlo: G.tlo, thi: G.thi,
+      V: fr.V == null ? null : K.lerp(fr.V, to.V, B), p: K.lerp(fr.p, to.p, B), T: fr.T == null ? null : K.lerp(fr.T, to.T, B),
+      vText: G.vT ? { a: G.vT[0], b: G.vT[1], k: L } : null, pText: { a: G.pT[0], b: G.pT[1], k: L }, tText: { a: G.tT[0], b: G.tT[1], k: L } });
+    swapT(8, 222, G.res[0] + '?' + G.res[1], G.res[0] + d.wantNum + G.res[1], L, 'rs', 'start');
+    REC.said = said + ' It starts at ' + [G.vT ? G.vT[0] : '', G.pT[0], G.tT[0]].filter(Boolean).join(', ') + '.' + (CUR.sv ? ' It ends at ' + [G.vT ? G.vT[1] : '', G.pT[1], G.tT[1]].filter(Boolean).join(', ') + '.' : '');
+  }
+
+  // ---------- screens 15 and 16: cp and cv ----------
+  function miniCyl(x0, w, bot, h, mode, Tk) {
+    const top = bot - h, mid = x0 + w / 2;
+    box(x0, top, w, h, 'gas');
+    molecules(x0, top, w, h, Tk, null);
+    box(x0, top - 9, w, 9, 'piston');
+    if (mode === 'lock') { box(x0 - 10, top - 6, 16, 4, 'pin', 1); box(x0 + w - 6, top - 6, 16, 4, 'pin', 1); }
+    else { box(mid - 20, top - 27, 40, 18, 'load', 3); tx(mid, top - 13.5, 'load', 'tb k-nohalo'); }
+    pth('M' + (x0 - 2) + ' ' + (bot - 100) + 'V' + (bot + 2) + 'H' + (x0 + w + 2) + 'V' + (bot - 100), 'wall');
+    heater(x0, bot + 6, w);
+    return top;
+  }
+  function drawCp() {
+    const a = demo(0.5, 2.8), kB = 0.15;
+    tx(170, 24, 'cp = cv + R', 'big');
+    tx(70, 48, 'fixed volume', 'tb'); tx(250, 48, 'fixed pressure', 'tb');
+    miniCyl(30, 80, 176, 62, 'lock', 300 + a);
+    const top = miniCyl(210, 80, 176, 62 + 12 * a, 'load', 300 + a);
+    tx(250, 64, 'rise drawn larger', 'mu');
+    if (a > 0.1) arrow(302, top + 4, 302, top - 16);
+    swapT(70, 212, tK(300), tK(301), a, 'tb'); swapT(250, 212, tK(300), tK(301), a, 'tb');
+    REC.temps.push(tK(300), tK(301));
+    tx(8, 238, 'heat for each kg, to warm it by 1 K', 'ta', 'start');
+    box(20, 246, Math.max(0.5, 650 * kB * a), 16, 'seg', 2);
+    box(180, 246, Math.max(0.5, 650 * kB * a), 16, 'seg', 2);
+    if (a > 0.005) box(180 + 650 * kB * a, 246, 260 * kB * a, 16, 'segR', 2);
+    tx(20, 280, 'cv = 650 J', 't', 'start');
+    tx(180, 280, 'cv 650 J + R 260 J', 't', 'start');
+    tx(180, 298, 'cp = ' + CP_EX + ' J', 'tb', 'start');
+    REC.bars = { left: 650, right: 650 + 260 };
+    REC.said = 'The rule cp = cv + R at the top. Two cylinders of the same gas over heaters, each warmed by 1 K. The left piston is pinned; the right one carries a load and rises. Below, the heat for each kilogram: 650 J on the left, and 650 J plus R, 260 J, on the right.';
+  }
+  function drawCpDo() {
+    const k = 0.2;
+    tx(8, 22, 'heat for each kg of air, to warm it by 1 K', 'ta', 'start');
+    tx(20, 46, 'fixed volume: cv = 715 J', 't', 'start');
+    box(20, 54, 715 * k, 16, 'seg', 2);
+    tx(20, 94, 'fixed pressure: cv + R', 't', 'start');
+    box(20, 102, 715 * k, 16, 'seg', 2); box(20 + 715 * k, 102, R_AIR * k, 16, 'segR', 2);
+    tx(20 + (715 + R_AIR) * k + 6, 115, 'R = 287 J', 't', 'start');
+    swapT(8, 146, 'cp = ? J/kg K', 'cp = ' + A_CP + ' J/kg K', runK(0.1, 0.6), 'rs', 'start');
+    REC.said = 'Two bars of heat for each kilogram of air warmed by 1 K: cv, 715 J, at a fixed volume, and cv plus R at a fixed pressure.';
+  }
+
+  // ---------- screens 17 and 18: stress locked in ----------
+  function drawClamp() {
+    const a = demo(0.5, 3.4), Tc = 70 - 50 * a, strain = A_CU * (70 - Tc), sh = BUS_L * strain, F = E_CU * strain * CL_A;
+    hatch(10, 44, 14, 68); hatch(316, 44, 14, 68);
+    tx(170, 34, 'copper bar, 2 m long, 20 mm across', 't');
+    box(24, 66, 292, 22, 'bar', 2);
+    const L = 56 * a;
+    if (L > 3) { arrow(24, 56, 24 + L, 56); arrow(316, 56, 316 - L, 56); }
+    part(K.clamp(a * 4, 0, 1), 0, () => tx(170, 60, 'pull: ' + num(F / 1000, 1) + ' kN', 'nv'));
+    tx(170, 106, num(Tc, 0) + ' °C', 'tb');
+    part(K.clamp(a * 4, 0, 1), 0, () => {
+      pth('M24 120H' + r1(316 - sh * 40) + 'V134H24Z', 'ghost');
+      tx(24, 154, 'free, it would shrink ' + num(sh, 1) + ' mm, drawn larger', 'mu', 'start');
+    });
+    REC.force = F; REC.shrink = sh;
+    REC.said = 'A copper bar fixed tight between two rigid walls, now at ' + num(Tc, 0) + ' degrees Celsius. Arrows on the walls show its pull, ' + num(F / 1000, 1) + ' kN. A dashed outline below shows it ' + num(sh, 1) + ' mm shorter, as it would be if free.';
+  }
+  function drawRod() {
+    hatch(40, 46, 12, 50); hatch(288, 46, 12, 50);
+    tx(170, 34, 'steel rod, 10 mm across, 200 mm long', 't');
+    box(52, 72, 236, 12, 'bar', 2);
+    arrow(52, 62, 92, 62); arrow(288, 62, 248, 62);
+    tx(170, 116, 'heated to 150 °C, fixed, cooled to 15 °C', 'mu');
+    tx(170, 136, 'α = 12 × 10⁻⁶ per °C, E = 200 GPa', 'mu');
+    swapT(8, 164, 'Pull on the plates: ? kN', 'Pull on the plates: ' + num(A_TR, 1) + ' kN', runK(0.1, 0.7), 'rs', 'start');
+    REC.said = 'A steel tie rod fixed between two rigid plates, with arrows on the plates for its pull.';
+  }
+
+  // ---------- screen 21: spot the slip in a test rig's working ----------
+  const SY0 = 266, SDY = 28;
+  function drawSpot() {
+    const sv = CUR.sv, said = drawRig({ held: 'A test rig: air in a cylinder', mode: 'rod', vmax: 0.2, V: SP_V1, p: SP_P1, pmax: 600, T: kel(SP_C1), tlo: 250, thi: 400,
+      vText: num(SP_V1) + ' m³', pText: SP_P1 + ' kPa', tText: tK(kel(SP_C1)) });
+    tx(8, 216, 'Squeezed to ' + num(SP_V2) + ' m³ and warmed to ' + SP_C2 + ' °C.', 't', 'start');
+    tx(8, 240, 'its new pressure, worked with one slip', 'ta', 'start');
+    SPOT.lines.forEach((s, k) => { const y = SY0 + k * SDY; tx(14, y, (k + 1) + '.', 'tb', 'start'); tx(34, y, s, 't', 'start'); });
+    REC.slipBox = false; REC.fixed = false;
+    part(sv ? (CUR.run ? arr(0.2) : 1) : 0, 0, () => { box(6, SY0 + (SLIP - 1) * SDY - 19, 328, 28, 'slipbox', 6); REC.slipBox = true; });
+    part(sv ? (CUR.run ? arr(0.3) : 1) : 0, 0, () => { tx(8, SY0 + SPOT.lines.length * SDY + 14, 'Right: p₂ = ' + grp(SPOT_OK.p2) + ' kPa', 'rs', 'start'); REC.fixed = true; });
+    REC.lines = SPOT.lines.slice();
+    REC.said = said + ' It starts at ' + num(SP_V1) + ' cubic metres, ' + SP_P1 + ' kPa and ' + tK(kel(SP_C1)) + '. It is squeezed to ' + num(SP_V2) + ' cubic metres and warmed to ' + SP_C2 +
+      ' degrees Celsius. Below, four numbered lines work out its new pressure. ' + SPOT.lines.map((s, k) => (k + 1) + ': ' + s + '.').join(' ') +
+      (sv ? ' Line ' + SLIP + ' is outlined in red. It holds the slip. The right new pressure is ' + grp(SPOT_OK.p2) + ' kPa.' : ' One line holds a slip.');
+  }
+
+  // ---------- rules and worked steps ----------
+  // A rule: the formula large, each symbol read out in words, then the rule used at once on an example.
+  function drawRule(d) {
+    const R = d.rule, n = R.sym.length;
+    part(arr(0.4), 0, () => tx(170, 36, R.eq, 'big'));
+    R.sym.forEach((s, k) => part(arr(1.0 + 0.3 * k), 0, () => { tx(112, 74 + 24 * k, s[0], 'tb', 'end'); tx(124, 74 + 24 * k, s[1], 't', 'start'); }));
+    const y0 = 74 + 24 * n + 16, tf = 1.0 + 0.3 * n + 0.3;
+    part(arr(tf), 0, () => R.foot.forEach((s, k) => tx(170, y0 + 22 * k, s, k === 0 ? 'mu' : k === R.foot.length - 1 ? 'nv' : 't')));
+    REC.said = 'The rule ' + R.eq + '. ' + R.sym.map((s) => s[0] + ' is ' + s[1]).join('; ') + '. ' + R.foot.join(' ');
+  }
+  // A worked example as numbered steps, each a short imperative label and the whole expression written again.
+  function drawSteps(d) {
+    const W = d.work, n = W.steps.length, slots = n + (W.warn ? 1 : 0), gap = (d.dur - 0.95) / slots, at0 = (k) => 0.4 + gap * k;
+    part(arr(at0(0)), 0, () => { tx(170, 20, W.sub, 'mu'); tx(170, 52, W.head, 'big'); });
+    W.steps.forEach((s, j) => {
+      const y = 92 + 52 * j;
+      part(arr(at0(j + 1)), 0, () => { tx(16, y, (j + 1) + '   ' + s[0], 'ta', 'start'); tx(34, y + 24, s[1], j === n - 1 ? 'wlr' : 'wl', 'start'); });
+    });
+    if (W.warn) part(arr(at0(slots)), 0, () => tx(16, 92 + 52 * n - 4, W.warn, 'wn', 'start'));
+    // A small formula triangle at the top right, arriving with the step that covers its letter.
+    const Tq = W.tri;
+    if (Tq) part(arr(at0(Tq.at + 1)), 0, () => Tq.top.length > 2 ? triangle(286, 28, 100, 62, Tq.top, Tq.bot, Tq.cover, false, 0.6) : triangle(290, 30, 92, 58, Tq.top, Tq.bot, Tq.cover, false));
+    REC.said = W.sub + '. ' + W.head + '. ' + (Tq ? 'A formula triangle: ' + Tq.top + ' at the top, ' + Tq.bot.join(' and ') + ' side by side below, with ' + Tq.cover + ' covered. ' : '') +
+      W.steps.map((s, j) => 'Step ' + (j + 1) + ', ' + s[0] + ': ' + s[1] + '.').join(' ') + (W.warn ? ' ' + W.warn : '');
+  }
+  // The formula triangle, as lesson 1's VIR triangle (Dan, 7 Dec: "cover whichever one you want"): the product
+  // at the top, its factors side by side at the bottom (two or three). The covered letter is a filled box.
+  // mf sets the dividing line's height (half way by default); a long top label such as p₁V₁ gets it lower, for room.
+  function triangle(cx, top, w, h, up, bots, cover, big, mf) {
+    mf = mf || 0.5;
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * mf, bot = top + h, f = big ? 'big' : 'tb', yb = bot - h * 0.14;
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rt) + ' ' + r1(bot) + ' L' + r1(L) + ' ' + r1(bot) + ' Z', 'tri');
+    ln(cx - w * mf / 2, mid, cx + w * mf / 2, mid, 'tri');
+    const spot = [[up, cx, mid - h * (mf > 0.5 ? 0.07 : 0.05)]];
+    if (bots.length === 2) { ln(cx, mid, cx, bot, 'tri'); spot.push([bots[0], cx - w * 0.16, yb], [bots[1], cx + w * 0.16, yb]); }
+    // Three along the bottom: a small triangle sets them a little lower and closer in, so each cover box sits inside its corner.
+    const tight = !big, y3 = tight ? bot - h * 0.1 : yb, o3 = tight ? 0.25 : 0.28;
+    if (bots.length === 3) { ln(cx - w / 8, mid, cx - w / 8, bot, 'tri'); ln(cx + w / 8, mid, cx + w / 8, bot, 'tri'); spot.push([bots[0], cx - w * o3, y3], [bots[1], cx, y3], [bots[2], cx + w * o3, y3]); }
+    spot.forEach((p, k) => {
+      if (p[0] === cover && bots.length === 3 && tight && k > 0) box(p[1] - 8, p[2] - 13, 16, 16, 'cover', 3);
+      else if (p[0] === cover) { const bw = Math.max(big ? 28 : 22, p[0].length * (big ? 12 : 9) + 6); box(p[1] - bw / 2, p[2] - (big ? 20 : 15), bw, big ? 26 : 20, 'cover', 4); }
+      else tx(p[1], p[2], p[0], f);
+    });
+  }
+  // A triangle screen: the triangle large with how to read it, then each cover in turn with its formula.
+  function drawTriPic(d) {
+    const Q = d.tri, A = (t) => arr(t);
+    part(A(0.4), 0, () => {
+      triangle(95, 12, 150, 104, Q.top, Q.bot, null, true);
+      tx(196, 56, 'one over the other:', 'mu', 'start'); tx(196, 74, 'divide', 'ta', 'start');
+      tx(196, 100, 'side by side:', 'mu', 'start'); tx(196, 118, 'multiply', 'ta', 'start');
+    });
+    Q.covers.forEach((c, k) => part(A(1.2 + 0.7 * k), 0, () => {
+      const cx = 58 + k * 112;
+      triangle(cx, 140, 96, 62, Q.top, Q.bot, c[0], false);
+      tx(cx, 222, 'cover ' + c[0], 'mu');
+      tx(cx, 244, c[1], k === Q.hot ? 'nv' : 'tb');
+    }));
+    if (Q.foot) part(A(3.0), 0, () => tx(170, 276, Q.foot, 'wlr'));
+    REC.said = 'A formula triangle: ' + Q.top + ' at the top, ' + Q.bot.join(' and ') + ' side by side at the bottom. One over the other means divide; side by side means multiply. ' +
+      Q.covers.map((c) => 'Cover ' + c[0] + ': ' + c[1] + '.').join(' ') + (Q.foot ? ' ' + Q.foot + '.' : '');
+  }
+  // Kelvin and Celsius on one scale: the same steps, with kelvin starting 273 lower.
+  function drawKelvin() {
+    const X = (k) => 40 + k / 400 * 250, Y = 80;
+    part(arr(0.4), 0, () => {
+      ln(X(0), Y, X(400), Y, 'ax');
+      [0, 100, 200, 300, 400].forEach((k) => { ln(X(k), Y - 6, X(k), Y + 6, 'tick'); tx(X(k), Y - 14, num(k), 'tk'); tx(X(k), Y + 24, num(k - ABS), 'tk'); });
+      tx(304, Y - 14, 'K', 'tb', 'start'); tx(304, Y + 24, '°C', 'tb', 'start');
+    });
+    part(arr(1.1), 0, () => { brkH(X(0), X(ABS), 40, false); tx((X(0) + X(ABS)) / 2, 32, 'add ' + ABS, 'ta'); circ(X(0), Y, 5, 'dot'); circ(X(ABS), Y, 5, 'dot'); });
+    part(arr(1.7), 0, () => tx(16, 136, 'absolute zero: 0 K is ' + num(-ABS) + ' °C', 't', 'start'));
+    part(arr(2.1), 0, () => tx(16, 158, 'ice melts: ' + ABS + ' K is 0 °C', 't', 'start'));
+    part(arr(2.6), 0, () => tx(16, 192, '17 °C + ' + ABS + ' = ' + kel(17) + ' K', 'wlr', 'start'));
+    REC.said = 'One scale marked in kelvin above and Celsius below. 0 K sits at ' + num(-ABS) + ' °C, absolute zero, and ' + ABS + ' K at 0 °C, where ice melts: add ' + ABS + ' to go from Celsius to kelvin. So 17 °C is ' + kel(17) + ' K.';
+  }
+  // Efficiency: the useful heat taken out each second against the power put in.
+  function drawEffShow() {
+    const F = FZ1, share = F.W / 2500, g = demo(0.6, 2.0);
+    tx(8, 20, 'useful heat out ÷ power in', 'ta', 'start');
+    box(20, 32, 300, 18, 'track', 3);
+    if (g > 0.001) box(20, 32, 300 * share * g, 18, 'seg', 3);
+    tx(20, 72, num(F.W, 0) + ' W out', 't', 'start'); tx(320, 72, '2500 W in', 't', 'end');
+    part(arr(2.0), 0, () => tx(20, 106, num(F.W, 0) + ' ÷ 2500 = ' + num(share, 3), 'wl', 'start'));
+    part(arr(2.6), 0, () => tx(20, 136, num(share, 3) + ' × 100 = ' + num(100 * share, 1) + '%', 'wlr', 'start'));
+    REC.said = 'A bar for the 2500 W put in, filled to the ' + num(F.W, 0) + ' W of useful heat taken out. ' + num(F.W, 0) + ' ÷ 2500 = ' + num(share, 3) + ', which is ' + num(100 * share, 1) + ' percent.';
+  }
+
+  // ---------- the picture for a step now; returns what it drew, for the checks ----------
+  const PIC = { bus: drawBus, brass: drawBrass, melt: drawMelt, freeze: drawFreeze, eff: drawEff, boyle: drawBoyle, charles: drawCharles,
+    main: drawMain, gas: drawGas, cp: drawCp, cpdo: drawCpDo, clamp: drawClamp, rod: drawRod, spot: drawSpot,
+    rule: drawRule, steps: drawSteps, kelvin: drawKelvin, effshow: drawEffShow, tri: drawTriPic };
+  function scene(i, st) {
+    const d = STEPS[i];
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], rows: [], said: '', temps: [], dot: null };
+    CUR = { sv: solved(st), run: phase === 'run' };
+    PIC[d.pic](d, st);
+    // The working, row by row: hidden until Work it, then written one line at a time.
+    if (d.rows) {
+      const on = (over && over.work) || WK[i];
+      d.rows.forEach((r, k) => {
+        const row = typeof r === 'string' ? { s: r } : r;
+        const a = !on ? 0 : phase === 'work' && T !== Infinity && !over ? arr(0.2 + 0.55 * k, 0.35) : 1;
+        REC.rows.push({ s: row.s, end: !!row.end, bad: !!row.bad, a });
+      });
+    }
+    svg.setAttribute('viewBox', '0 ' + (d.vy || 0) + ' 340 ' + (typeof d.vb === 'function' ? d.vb(CUR.sv) : d.vb));
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '))
+      .concat(REC.rows.filter((r) => r.a >= 0.5).map((r) => r.s.replace(/~/g, '')));
+    return REC;
+  }
+  function paint() {
+    const i = at();
+    scene(i, S[i]);
+    const rows = el('rows');
+    rows.textContent = '';
+    const vis = REC.rows.filter((r) => r.a > 0.001);
+    let top = 0;
+    vis.forEach((r) => { const p = K.el('p', { class: r.end ? 'end' : r.bad ? 'bad' : '' }); write(p, r.s); rows.appendChild(p); K.fade(p, K.clamp(r.a, 0, 1), 4); top = Math.max(top, r.a); });
+    if (vis.length) K.fade(rows.appendChild(K.el('i', { class: 'bar', 'aria-hidden': 'true' })), K.clamp(top, 0, 1), 0);
+    el('ro').hidden = !vis.length || finished;
+  }
+
+  // ---------- words: amber key terms, crossed-out slips, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (J\/kg K|J\/K|kPa|MPa|GPa|Pa|bar|kJ|MJ|J|kW|W|kN|N|mm|cm|m³|m²|m|°C|K|kg|s)(?![A-Za-z0-9²³\/])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*|~[^~]+~)/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else if (p.length > 2 && p[0] === '~' && p[p.length - 1] === '~') parent.appendChild(K.el('s', {}, p.slice(1, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    inline(node, String(s || '').replace(UNIT_GAP, '$1' + NB + '$2'));
+  }
+  function sayMain(V, Tk) {
+    const pa = pAir(V, Tk);
+    return '1 kg of air at ' + num(V, 3) + ' m³ and ' + tK(Tk) + ' pushes with ' + grp(pa / 1000, 1) + ' kPa. So pV ÷ T = ' + grp(pa, 0) + ' Pa × ' + num(V, 3) + ' m³ ÷ ' + Tk + ' K = ' +
+      num(pa * V / Tk, 0) + ' J/K, ' + (near(V, 0.861, 1e-9) && Tk === 300 ? 'its value for this air.' : 'just as at the start.');
+  }
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    // Dan moved a slider during the demonstration: it gives way to him.
+    if (MOT && (!near(+p.vol, lastSet.vol, 1e-9) || !near(+p.temp, lastSet.temp, 1e-9))) { MOT = null; anim.pause(); T = Infinity; phase = 'free'; }
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); onEnter(i);
+      K.refresh();
+      return;
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st), show = !!d.show && !finished, isMain = show && d.pic === 'main';
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    el('c-main').hidden = !isMain; el('outs').hidden = !isMain; el('say').hidden = !isMain;
+    if (isMain) write(el('say'), sayMain(+p.vol, Math.round(+p.temp)));
+    actBtn.el.hidden = !(show && d.act) || REDUCE;
+    if (d.act) actBtn.setLabel(d.act);
+    workBtn.el.hidden = !(show && d.rows); workBtn.setLabel(WK[i] ? 'Work it again' : 'Work it');
+    el('tools').hidden = actBtn.el.hidden && workBtn.el.hidden;
+    el('tnote').hidden = !show || !d.note;
+    write(el('tnote'), show && d.note ? (REDUCE ? d.note.replace(/^[^.]*\. /, '') : d.note) : '');
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed' || finished;
+    const opts = finished || d.kind !== 'pick' ? [] : d.opts;
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' : st.res === 'wrong' ? st.hint : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (pic) => STEPS.findIndex((d) => d.pic === pic);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, o) {
+    const keepS = S[i], keepT = T, keepP = phase, keepO = over;
+    S[i] = st; T = Infinity; phase = 'free'; over = o || null;
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; phase = keepP; over = keepO; paint(); }
+  }
+  const words = (s) => String(s || '').replace(/[*~]/g, '').split(/\s+/).filter(Boolean).length;
+
+  K.check('The volume of a given amount of gas is inversely proportional to its pressure when the temperature is held constant: at a fixed temperature, pressure times volume never changes', () => {
+    const pv = (v) => K.at({ vol: v, temp: 300 }).pressure * v;
+    const r = drawn(IX('boyle'), blank());
+    return [0.2, 0.3, 0.5, 0.861, 1].every((v) => near(pv(v), pv(0.861), 1e-9)) && near(r.pv, PV_B, 1e-9) &&
+      near(K.at({ vol: 0.4, temp: 300 }).pressure / K.at({ vol: 0.8, temp: 300 }).pressure, 2, 1e-9);
+  }, { source: SRC2 });
+  K.check('T is the temperature on the kelvin scale: with the volume held, pressure divided by kelvin temperature stays the same, but pressure divided by the Celsius figure does not', () => {
+    const pr = (t) => K.at({ vol: 0.861, temp: t }).pressure;
+    return [250, 300, 418, 600].every((t) => near(pr(t) / t, pr(300) / 300, 1e-12)) && !near(pr(300) / (300 - ABS), pr(600) / (600 - ABS), 1e-3);
+  }, { source: SRC3 });
+  K.check('The gas constant has a unique value for every gas: for this air, pV ÷ T comes out the same at every setting of the sliders, and air at standard conditions gives the same value', () =>
+    [[0.2, 250], [0.2, 600], [1, 250], [1, 600], [0.861, 300], [0.3, 418]].every((q) => near(K.at({ vol: q[0], temp: q[1] }).pvt, M_AIR * R_AIR, 1e-9)) &&
+    A_R === R_AIR && near(R_FROM, R_AIR, 1e-9), { source: SRC4 });
+  K.check('cp × ΔT = cv × ΔT + R × ΔT: warmed by the same amount, the free piston\'s gas takes the locked one\'s heat plus R', () => {
+    const r = drawn(IX('cp'), blank());
+    return !!r.bars && r.bars.right - r.bars.left === 260 && CP_EX === 650 + 260 && A_CP === 715 + R_AIR;
+  }, { source: SRC4 });
+  K.check('Stress is proportional to strain, with Young\'s modulus as the constant: the clamped bar\'s stress is E times the strain it is denied, and its free shrink is the busbar\'s growth', () => {
+    const r = drawn(IX('clamp'), blank());
+    return near(r.force, E_CU * A_CU * BUS_DT * CL_A, 1e-6) && near(r.force / CL_A / (A_CU * BUS_DT), E_CU, 1) && near(r.shrink, BUS_G, 1e-12);
+  }, { source: SRC1 });
+  K.check('The main picture opens at 0.861 m³ and 300 K (27 °C), reading 100.0 kPa and 287 J/K; 0.3 m³ at 418 K reads 399.9 kPa, and 0.861 m³ at 360 K reads 120.0 kPa, as the working says', () => {
+    const a = K.at({}), b = K.at({ vol: 0.3, temp: 418 }), c = K.at({ vol: 0.861, temp: 360 });
+    return num(a.pressure, 1) === '100.0' && a.tempK === 300 && num(a.pvt, 0) === '287' && num(b.pressure, 1) === '399.9' && num(c.pressure, 1) === '120.0' &&
+      num(T_SQ, 1) === '418.1' && C_SQ === 145 && near(P_HT, 120, 1e-9);
+  });
+  K.check('Squeezing slides the dot up its curve and heating lifts the whole curve; the dot always sits on the curve for the temperature now, and the needle and thermometer follow', () => {
+    const m = IX('main'), a = drawn(m, blank(), { vol: 0.861, temp: 300 }), b = drawn(m, blank(), { vol: 0.5, temp: 300 }), c = drawn(m, blank(), { vol: 0.5, temp: 450 });
+    const on = (r) => near(r.dot[1], r.curve(r.dot[0]), 1e-9);
+    return on(a) && on(b) && on(c) && b.dot[1] > a.dot[1] && near(b.curve(0.8), a.curve(0.8), 1e-9) && c.curve(0.8) > b.curve(0.8) &&
+      b.needle > a.needle && c.needle > b.needle && c.therm > b.therm && near(a.dot[1], 100, 1e-6);
+  });
+  K.check('At a fixed pressure the volume grows in step with the kelvin temperature, 0.04 m³ at 290 K to 0.05 m³ at 362.5 K, and the line carried on meets zero volume at 0 K', () => {
+    const r = drawn(IX('charles'), blank());
+    return near(r.dot[0], CH_T2, 1e-9) && near(r.dot[1], 0.05, 1e-12) && near(r.kV * CH_T1, 0.04, 1e-15) && r.line0 === 0 && CH_T1 === 290 && near(CH_T2, 362.5, 1e-9);
+  });
+  K.check('Every worked figure comes from its rule: 1.7 mm and 2001.7 mm; 670,000, 167,600 J, 0.838 and 0.168 MJ; 41,870, 167,500 and 10,500 J, 1832 W and 73.3%; 0.032 m³; 362.5 K, 89.5 °C and 21.25 °C; 287 J/kg K, 418.1 K and 120 kPa; 910 J/kg K; 0.00085, 102 MPa, 3.1416 and 32.0 kN', () =>
+    num(BUS_G, 1) === '1.7' && num(BUS_L + BUS_G, 1) === '2001.7' && grp(ICE1.melt) === '670,000' && grp(ICE1.warm) === '167,600' && num(ICE1.tot / 1e6, 3) === '0.838' && num(ICE1.warm / 1e6, 3) === '0.168' &&
+    grp(FZ1.q1) === '41,870' && grp(FZ1.q2) === '167,500' && grp(FZ1.q3) === '10,500' && num(FZ1.W, 0) === '1832' && num(100 * FZ1.W / 2500, 1) === '73.3' &&
+    num(V_B2) === '0.032' && num(CH_T2) === '362.5' && num(CH_T2 - ABS) === '89.5' && num(CH_BAD) === '21.25' &&
+    num(R_FROM, 0) === '287' && num(T_SQ, 1) === '418.1' && num(P_HT) === '120' && CP_EX === 910 &&
+    num(CL_STRAIN) === '0.00085' && num(CL_SIG / 1e6, 0) === '102' && num(CL_A / 1e-4, 4) === '3.1416' && grp(CL_F, 0) === '32,044' && num(CL_F / 1000, 1) === '32.0');
+  K.check('Every typed answer is worked from its rule (3.0057 cm, 1.38 MJ, 1.36 kW, 45%, 0.02 m³, 177 °C, 287 J/kg K, 366 K, 1002 J/kg K, 25.4 kN, 6.16 bar, 725 kPa); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);
+      return r.state === 'right' && u.state === 'right' && (d.accept || []).every((x) => K.answer.grade(String(x), sp).state === 'right') &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '3.0057,1.38,1.36,45,0.02,177,287,366,1002,25.4,6.16,725' && ACC_T14 === 365.5);
+  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the drawing shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('No demonstration gives away a later puzzle\'s answer, in its words or its finished picture; only air\'s gas constant is taught before it is asked', () =>
+    STEPS.every((d, i) => d.kind !== 'typed' || d.taught || STEPS.every((e, j) => {
+      if (!e.show || j > i) return true;
+      if (((e.text || '') + ' ' + (e.read || '')).indexOf(d.mark) >= 0) return false;
+      const o = e.pic === 'main' ? { vol: 0.3, temp: 418, work: 1 } : { work: 1 };
+      return !drawn(j, blank(), o).texts.some((t) => t.indexOf(d.mark) >= 0);
+    })));
+  K.check('On every gas screen each temperature is shown in kelvin with Celsius beside it, before and after its answer', () => {
+    const pat = /^−?[\d.]+ K \(−?[\d.]+ °C\)$/;
+    return STEPS.every((d, i) => !/^(gas|boyle|charles|cp)$/.test(d.pic) ||
+      [blank(), solvedSt()].every((st) => drawn(i, st).temps.every((t) => t === 'temperature steady' || pat.test(t)))) && tK(T_11) === '450 K (177 °C)';
+  });
+  K.check('Every demonstration has finished within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; paint();
+    return ok;
+  });
+  K.check('Spot the slip: line 3 takes the temperature ratio in Celsius, 63 ÷ 7 = 9, where the rule needs kelvin, 336 ÷ 280 = 1.2, so it differs from the correct line; lines 1 and 2 match their rules, and line 4 multiplies the figures above it as written, 140 × 2.5 × 9 = 3,150 kPa, where the right answer is 420 kPa', () => {
+    const val = (s) => +s.split('=').pop().replace(/[^0-9.]/g, '');
+    const okL = SPOT_OK.lines, bad = SPOT.lines;
+    const p2 = SP_P1 * SP_V1 * kel(SP_C2) / (SP_V2 * kel(SP_C1));              // p₁V₁ ÷ T₁ = p₂V₂ ÷ T₂, solved for p₂
+    return bad.length === 4 && SLIP === 3 && bad[SLIP - 1] !== okL[SLIP - 1] && bad[0] === okL[0] && bad[1] === okL[1] && near(SPOT_OK.p2, p2, 1e-9) && near(val(bad[1]), SP_V1 / SP_V2, 1e-9) &&
+      val(okL[2]) === 1.2 && near(val(okL[2]), kel(SP_C2) / kel(SP_C1), 1e-12) && val(bad[2]) === 9 && near(val(bad[2]), SP_C2 / SP_C1, 1e-12) &&
+      val(bad[3]) === SP_P1 * val(bad[1]) * val(bad[2]) && val(okL[3]) === SP_P1 * val(okL[1]) * val(okL[2]) && val(okL[3]) === 420 && val(bad[3]) === 3150 &&
+      [SP_P1, SP_V1, SP_V2, SP_C1, SP_C2].every((v) => STEPS.every((d) => d.kind !== 'typed' || d.answer !== v));
+  });
+  K.check('Spot the slip is the last screen, one pick among the four lines, the slipped line its answer, with a hint for every other line; the picture draws all four lines, and only once it is answered outlines the slip and gives the right pressure', () => {
+    const i = IX('spot'), d = STEPS[i], a = drawn(i, blank()), b = drawn(i, solvedSt());
+    return i === STEPS.length - 1 && d.kind === 'pick' && d.opts.length === SPOT.lines.length && d.want === 'Line ' + SLIP && d.opts.indexOf(d.want) >= 0 &&
+      d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o])) && d.read === d.task &&
+      SPOT.lines.every((s) => a.texts.indexOf(s) >= 0) && !a.slipBox && b.slipBox && !a.fixed && b.fixed &&
+      !a.texts.some((t) => t.indexOf(grp(SPOT_OK.p2) + ' kPa') >= 0) && b.texts.some((t) => t.indexOf(grp(SPOT_OK.p2) + ' kPa') >= 0);
+  });
+  K.check('Every gas sum scales the old value by a ratio put the way up its direction says, and stress uses E in MPa: 1.36 ÷ 3 = 0.453 gives 45%; 0.08 × 0.4 = 0.032 m³ and 0.05 × 0.4 = 0.02 m³; 290 × 1.25 = 362.5 K and 300 × 1.5 = 450 K; 100 × 2.87 × 418 ÷ 300 = 399.9 kPa; 1.75 × 3.52 = 6.16 bar; 100 × 1.2 = 120 kPa; 600 × 348 ÷ 288 = 725 kPa; 120,000 × 0.00085 = 102 MPa; 200,000 × 0.00162 = 324 MPa and 324 × 78.54 = 25,447 N', () =>
+    num(EFF_F, 3) === '0.453' && num(100 * EFF_F, 1) === '45.3' && Math.round(100 * EFF_F) === A_EFF &&
+    num(B_R) === '0.4' && B_R < 1 && num(0.08 * B_R) === num(V_B2) && num(V9_R) === '0.4' && V9_R < 1 && num(0.05 * V9_R, 2) === num(A_V9, 2) &&
+    num(0.05 / 0.04) === '1.25' && near(CH_T1 * 1.25, CH_T2, 1e-9) && num(C11_R) === '1.5' && C11_R > 1 && near(kel(27) * C11_R, T_11, 1e-9) &&
+    num(100 * 0.861 / 0.3 * 418 / 300, 1) === num(pAir(0.3, 418) / 1000, 1) && num(P19_R) === '3.52' && P19_R > 1 && num(1.75 * P19_R, 2) === num(A_P19, 2) &&
+    num(HT_R) === '1.2' && HT_R > 1 && near(100 * HT_R, P_HT, 1e-9) && Math.round(600 * kel(75) / kel(15)) === 725 && kel(75) > kel(15) &&
+    grp(E_CU / 1e6) === '120,000' && num(E_CU / 1e6 * CL_STRAIN, 0) === '102' && num(TR_STRAIN) === '0.00162' && grp(E_ST / 1e6) === '200,000' &&
+    num(E_ST / 1e6 * TR_STRAIN, 0) === '324' && near(E_ST / 1e6 * TR_STRAIN, TR_SIG / 1e6, 1e-9) && grp(324 * 78.54, 0) === grp(TR_F, 0));
+  K.check('Every showing screen keeps to about 90 words', () => STEPS.every((d) => !d.show || (words(d.text) <= 90 && (!d.read || words(d.read) <= 90))));
+
+  K.ready();
+</script>

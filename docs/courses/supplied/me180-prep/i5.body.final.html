@@ -234,7 +234,7 @@
     t0: num(XT[0], 2), t0s: num(-XT[0], 2), t1: num(XT[1], 2), tR: num(XR, 2), tAng: num(XANG, 1),
     pR: num(PLR, 2), pM: num(PLM, 2), pArm: num(PLARM, 3), pAng: num(PLANG, 1),
     bRB: num(B2RB, 2), bRA: num(B2RA, 2),
-    sArea: num(EXB.area, 0), sM2: sci(EXB.area * 1e-6, 2), sSt: num(EXB.st, 1), sStrain: sci(EXB.strain, 2), sDl: num(EXB.dl, 3), sE: num(EXB.E / 1e9), sLen: num(EXB.len / 1000),
+    sArea: num(EXB.area, 0), sSt: num(EXB.st, 1), sStrain: sci(EXB.strain, 2), sDl: num(EXB.dl, 3), sE: num(EXB.E / 1e9), sLen: num(EXB.len / 1000),
     jA1: num(EXJ.a1, 1), jAN: num(EXJ.aN, 1), jTau: num(EXJ.tau, 1), jFos: num(EXJ.fos, 1),
   };
 
@@ -328,19 +328,19 @@
       hint: 'Take moments about A, the 6 kN on the end included. Then cover F in the moment triangle: RB = M ÷ d, with d the 4 m to B. ' + MOR + 'Moments and beams.',
       why: `First, take moments about A: RB × ${SPAN} = ${Object.keys(LOADS).map((k) => num(LOADS[k][0]) + ' × ' + num(LOADS[k][1])).join(' + ')} = ${num(BEAM.M)}. Next, cover F in the moment triangle: RB = M ÷ d = ${num(BEAM.M)} ÷ ${SPAN} = ${N.rb} kN. Last, up equals down. The loads total ${num(BEAM.W)} kN, so RA = ${num(BEAM.W)} − ${N.rb} = ${N.ra} kN.` },
     { show: true, id: 'stri', pic: 'stri', name: 'Stress', vb: 256, dur: 3.6,
-      text: 'How hard is each bit of a pulled bar working? That is its *stress*: the force F over the area A that carries it. It makes a triangle, just like VIR: F on top, stress and A side by side below. Cover stress: stress = F ÷ A. Cover A: A = F ÷ stress, the area a load needs. Stress is in pascals. A pascal, Pa, is one newton on a square metre. 10⁶ Pa is a megapascal, MPa.' },
+      text: 'How hard is each bit of a pulled bar working? That is its *stress*: force F over area A. Its triangle works like VIR: F on top, stress and A side by side below. Cover stress: stress = F ÷ A. Cover A: A = F ÷ stress. Stress comes in megapascals, MPa. The rule to remember: a newton on a square millimetre is a megapascal. So N ÷ mm² gives MPa. A mm² is a millionth of a m², so the answer is a million times bigger: mega.' },
     { show: true, id: 'sst', pic: 'bar', bar: EXB, name: 'Work out a stress', vb: 300, dur: 4.3,
-      text: `What stress does a steel bar ${EXB.dia} mm across carry when ${grp(EXB.kN * 1000)} N pulls it? First, cover stress in the triangle: stress = F ÷ A. Next, find its face: the radius is half of ${EXB.dia} mm, so ${EXB.dia / 2} mm, and π × ${EXB.dia / 2}² = ${X.sArea} mm². Then turn it into m²: ${X.sArea} × 10⁻⁶ = ${X.sM2} m². Last, divide: ${grp(EXB.kN * 1000)} ÷ (${X.sM2}) = ${X.sSt} × 10⁶ Pa, which is ${X.sSt} MPa.` },
+      text: `What stress does a steel bar ${EXB.dia} mm across carry when ${grp(EXB.kN * 1000)} N pulls it? First, cover stress in the triangle: stress = F ÷ A. Next, find its face: the radius is half of ${EXB.dia} mm, so ${EXB.dia / 2} mm, and π × ${EXB.dia / 2}² = ${X.sArea} mm². Last, divide. N ÷ mm² gives MPa, so ${grp(EXB.kN * 1000)} ÷ ${X.sArea} = ${X.sSt} MPa.` },
     { kind: 'typed', id: 'st', pic: 'bar', name: 'The bar\'s stress', vb: 300, rdur: 1.2,
       ans: 'st', alabel: 'Stress', unit: 'MPa', answer: +N.st, decimals: 1, want: N.st + ' MPa', mark: N.st,
       slips: [{ value: stressOf(PULL, Math.PI * 40 * 40), hint: 'That uses the 40 mm diameter as the radius. The radius is 20 mm.' },
-        { value: PULL / (AREA * 1e-3) / 1e6, hint: 'That turns mm² into m² by 10⁻³. 1 mm² is 10⁻⁶ m².' },
+        { value: PULL / (AREA * 1e-3) / 1e6, hint: 'Use newtons: 30 kN is 30 000 N.' },
         { value: PULL / 400, hint: 'That leaves out π. The face is π × 20², not 20².' }],
       task: 'The 40 mm bar carries 30 kN. What is its stress, in MPa?',
-      hint: 'Cover stress in the triangle: stress = F ÷ A. Find the face in mm² first, and turn it into m² before you divide. ' + MOR + 'Stress, strain and how materials fail.',
-      why: `First, cover stress in the triangle: stress = F ÷ A. Next, find the face: the radius is half of 40 mm, so 20 mm, and π × 20² = ${N.area} mm². Then turn it into m²: ${N.area} × 10⁻⁶ = ${sci(AREA * 1e-6, 3)} m². Last, divide: ${grp(PULL)} ÷ (${sci(AREA * 1e-6, 3)}) = ${N.st} × 10⁶ Pa, which is ${N.st} MPa.` },
+      hint: 'Cover stress in the triangle: stress = F ÷ A. Put the force in newtons and find the face in mm². Then N ÷ mm² gives MPa. ' + MOR + 'Stress, strain and how materials fail.',
+      why: `First, cover stress in the triangle: stress = F ÷ A. Next, find the face: the radius is half of 40 mm, so 20 mm, and π × 20² = ${N.area} mm². Last, divide, with the force in newtons. N ÷ mm² gives MPa, so ${grp(PULL)} ÷ ${N.area} = ${N.st} MPa.` },
     { show: true, id: 'shr', pic: 'joint', joint: EXJ, name: 'Shear stress', vb: 302, dur: 4.4,
-      text: `A rivet in a lap joint is pushed sideways across its face, where the plates meet. That is *shear*, the way scissors cut. Cover stress again: shear stress = load ÷ total face area. Take ${WORD[EXJ.n]} ${EXJ.dia} mm rivets sharing ${EXJ.kN} kN. First, find one face: the radius is half of ${EXJ.dia} mm, so π × ${EXJ.dia / 2}² = ${X.jA1} mm². Next, add every face: ${EXJ.n} × ${X.jA1} = ${X.jAN} mm². Last, divide: ${grp(EXJ.kN * 1000)} ÷ (${X.jAN} × 10⁻⁶) = ${X.jTau} MPa.` },
+      text: `A rivet in a lap joint is pushed sideways across its face, where the plates meet. That is *shear*, the way scissors cut. Cover stress again: shear stress = load ÷ total face area. Take ${WORD[EXJ.n]} ${EXJ.dia} mm rivets sharing ${EXJ.kN} kN. First, find one face: the radius is half of ${EXJ.dia} mm, so π × ${EXJ.dia / 2}² = ${X.jA1} mm². Next, add every face: ${EXJ.n} × ${X.jA1} = ${X.jAN} mm². Last, divide. N ÷ mm² gives MPa, so ${grp(EXJ.kN * 1000)} ÷ ${X.jAN} = ${X.jTau} MPa.` },
     { show: true, id: 'sfos', pic: 'joint', joint: Object.assign({ bars: true }, EXJ), name: 'Failing over working', vb: 388, dur: 3.4,
       text: `How much margin does a part have before it fails? The *factor of safety* tells you. Divide the failing stress by the working stress. Both are in MPa, so the units cancel and it has none. The bigger it is, the more margin. Take the ${WORD[EXJ.n]} rivets. First, their working stress: ${X.jTau} MPa, as you just found. Next, their failing stress: say they fail in shear at ${EXJ.ult} MPa. Last, divide: ${EXJ.ult} ÷ ${X.jTau} = ${X.jFos}.` },
     { kind: 'typed', id: 'fos', pic: 'joint', name: 'Factor of safety', vb: 388, rdur: 1.8,
@@ -352,8 +352,8 @@
         { value: ULT / stressOf(LOADJ, NRIV * Math.PI * 81), hint: 'That uses the 9 mm diameter as the radius. The radius is 4.5 mm.' },
         { value: TAU / ULT, hint: 'That is the ratio upside down. Divide the failing stress by the working stress.' }],
       task: 'Ten 9 mm rivets share 20 kN, and they fail in shear at 300 MPa. What is the factor of safety?',
-      hint: 'Find the shear stress over all ten faces first: cover stress in the triangle, stress = F ÷ A. ' + MOR + 'Stress, strain and how materials fail.',
-      why: `First, find one face: half of 9 mm is 4.5 mm, so π × 4.5² = ${N.a1} mm². Next, add the faces: 10 × ${N.a1} = ${N.a10} mm², which is ${N.a10} × 10⁻⁶ m². Then cover stress in the triangle: ${grp(LOADJ)} ÷ (${N.a10} × 10⁻⁶) = ${N.tau} MPa. Last, divide ${num(ULT)} MPa by it, kept unrounded: ${num(ULT)} ÷ ${num(TAU, 3)} = ${N.fos}. Worked from ${N.tau}, ${num(ULT)} ÷ ${N.tau} = ${num(ULT / +N.tau, 2)}, which also counts.` },
+      hint: 'Find the shear stress over all ten faces first: cover stress in the triangle, stress = F ÷ A. N ÷ mm² gives MPa. ' + MOR + 'Stress, strain and how materials fail.',
+      why: `First, find one face: half of 9 mm is 4.5 mm, so π × 4.5² = ${N.a1} mm². Next, add the faces: 10 × ${N.a1} = ${N.a10} mm². Then cover stress in the triangle. N ÷ mm² gives MPa, so ${grp(LOADJ)} ÷ ${N.a10} = ${N.tau} MPa. Last, divide ${num(ULT)} MPa by it, kept unrounded: ${num(ULT)} ÷ ${num(TAU, 3)} = ${N.fos}. Worked from ${N.tau}, ${num(ULT)} ÷ ${N.tau} = ${num(ULT / +N.tau, 2)}, which also counts.` },
     { show: true, id: 'sstrain', pic: 'strtri', name: 'Strain', vb: 272, dur: 3.4,
       text: 'Pull a bar and it stretches a little. How much, for its length? That is its *strain*: stretch ÷ original length. It is a length over a length, so it has no unit. It makes a triangle, just like VIR: stretch on top, strain and length side by side below. Cover strain: strain = stretch ÷ length. Cover stretch: stretch = strain × length, how far the bar stretches.' },
     { show: true, id: 'syoung', pic: 'etri', name: 'Young\'s modulus', vb: 272, dur: 3.4,
@@ -842,7 +842,7 @@
     if (q !== 'dl') part(aF, 0, () => { tx(12, 150, 'end face, drawn larger', 'ttl', 'start'); circ(70, 196, 34, 'face'); });
     part(q === 'dl' ? 0 : aA, 0, () => {
       ln(70, 196, 104, 196, 'dim'); tx(110, 200, num(r) + ' mm', 'tl', 'start');
-      tx(70, 250, 'π × ' + num(r) + '² = ' + num(B.area, 0) + ' mm²', 't'); tx(70, 268, '= ' + sci(B.area * 1e-6, B.sd) + ' m²', 't');
+      tx(70, 250, 'π × ' + num(r) + '² = ' + num(B.area, 0) + ' mm²', 't');
     });
     const dots = () => { for (let gx = -24; gx <= 24; gx += 12) for (let gy = -24; gy <= 24; gy += 12) if (Math.hypot(gx, gy) <= 28 && !(gy === 0 && gx > 0)) circ(70 + gx, 196 + gy, 2, 'dot'); };
     if (q === 'st') {
@@ -862,21 +862,19 @@
       box(186, 160, 90, 90, 'sqm');
       tx(231, 152, '1000 mm', 'tl'); tx(282, 209, '1000 mm', 'tl', 'start');
       tx(231, 200, '1 m²', 'big'); tx(231, 220, '= 10⁶ mm²', 't');
-      tx(231, 272, '1 mm² = 10⁻⁶ m²', 'nv'); tx(231, 290, 'not to scale', 'mu');
+      tx(231, 272, 'N ÷ mm² = MPa', 'nv'); tx(231, 290, 'not to scale', 'mu');
     });
-    const m2 = sci(B.area * 1e-6, B.sd);
-    if (q === 'sst') REC.rows = [{ s: 'Cover stress in the triangle: stress = F ÷ A', a: arr(1.9) }, { s: `1. Find the face: the radius is half of ${num(B.dia)} mm, so ${num(r)} mm, and π × ${num(r)}² = ${num(B.area, 0)} mm²`, a: arr(2.2) },
-      { s: `2. Turn it into m²: ${num(B.area, 0)} × 10⁻⁶ = ${m2} m²`, a: arr(2.8) },
-      { s: `3. Divide: ${grp(B.kN * 1000)} N ÷ (${m2} m²) = ${num(B.st, 1)} × 10⁶ Pa, or ${num(B.st, 1)} MPa`, a: arr(3.4) }];
+    if (q === 'sst') REC.rows = [{ s: 'Cover stress in the triangle: stress = F ÷ A', a: arr(1.9) }, { s: `1. Find the face: the radius is half of ${num(B.dia)} mm, so ${num(r)} mm, and π × ${num(r)}² = ${num(B.area, 0)} mm²`, a: arr(2.5) },
+      { s: `2. Divide, as N ÷ mm² gives MPa: ${grp(B.kN * 1000)} N ÷ ${num(B.area, 0)} mm² = ${num(B.st, 1)} MPa`, a: arr(3.4) }];
     if (q === 'sstr') REC.rows = [{ s: 'Cover strain in the E triangle: strain = stress ÷ E', a: arr(1.4) },
       { s: `1. Put E in MPa, one rung down: ${num(B.E / 1e9)} × 1000 = \`${grp(B.E / 1e6)} MPa\``, a: arr(2.0) },
       { s: `2. Find the strain: ${num(B.st, 1)} ÷ \`${grp(B.E / 1e6)}\` = ${sci(B.strain, 2)}`, a: arr(2.6) },
       { s: `3. Cover stretch: strain × length = ${sci(B.strain, 2)} × ${num(B.len)} mm = ${num(B.dl, 3)} mm`, a: arr(3.2) }];
     REC.said = 'A round ' + B.mat + ' bar, ' + num(B.dia) + ' mm across and ' + num(B.len / 1000) + ' m long, fixed to a wall and pulled by ' + num(B.kN) + ' kN. Its stretch is drawn far bigger than real. ' +
       (q === 'dl' ? 'It carries ' + N.st + ' MPa. Below, the strain triangle, stretch over strain and length, and the E triangle, stress over E and strain.'
-        : q === 'st' && !sv ? 'Its end face sits beside a square metre drawn as 1000 mm by 1000 mm, so 1 mm² is 10⁻⁶ m².'
+        : q === 'st' && !sv ? 'Its end face sits beside a square metre drawn as 1000 mm by 1000 mm. A square metre holds a million mm², so N ÷ mm² gives MPa.'
         : 'Its end face, π × ' + num(r) + '² = ' + num(B.area, 0) + ' mm², ' +
-      (strain ? 'carries ' + num(B.st, 1) + ' MPa, with E taken as ' + num(B.E / 1e9) + ' GPa. It stretches ' + num(B.dl, 3) + ' mm.' : 'sits beside a square metre drawn as 1000 mm by 1000 mm, so 1 mm² is 10⁻⁶ m².')) +
+      (strain ? 'carries ' + num(B.st, 1) + ' MPa, with E taken as ' + num(B.E / 1e9) + ' GPa. It stretches ' + num(B.dl, 3) + ' mm.' : 'sits beside a square metre drawn as 1000 mm by 1000 mm. A square metre holds a million mm², so N ÷ mm² gives MPa.')) +
       (q === 'sst' ? ' Its stress is ' + num(B.st, 1) + ' MPa.' : '') +
       (q === 'st' ? (c.sv ? ' The stress, ' + N.st + ' MPa, is spread evenly over the face.' : ' The stress is the question.') : '') +
       (q === 'dl' ? (c.sv ? ' The bar stretches ' + N.dl + ' mm.' : ' The stretch is the question.') : '');
@@ -914,8 +912,8 @@
     };
     if (show) REC.rows = [{ s: 'Cover stress in the triangle: shear stress = load ÷ total face area', a: arr(3.0) },
       { s: `1. Find one face: half of ${num(J.dia)} mm is ${num(J.dia / 2)} mm, so π × ${num(J.dia / 2)}² = ${num(J.a1, 1)} mm²`, a: arr(3.3) },
-      { s: `2. Add every face: ${J.n} × ${num(J.a1, 1)} = ${num(J.aN, 1)} mm², or ${num(J.aN, 1)} × 10⁻⁶ m²`, a: arr(3.6) },
-      { s: `3. Divide: ${grp(J.kN * 1000)} N ÷ (${num(J.aN, 1)} × 10⁻⁶ m²) = ${num(J.tau, 1)} MPa`, a: arr(3.9) }];
+      { s: `2. Add every face: ${J.n} × ${num(J.a1, 1)} = ${num(J.aN, 1)} mm²`, a: arr(3.6) },
+      { s: `3. Divide, as N ÷ mm² gives MPa: ${grp(J.kN * 1000)} N ÷ ${num(J.aN, 1)} mm² = ${num(J.tau, 1)} MPa`, a: arr(3.9) }];
     else if (sfos) {
       bars(trav(0.4, 1.4), arr(0.4), arr(1.4));
       REC.rows = [{ s: 'Factor of safety = failing stress ÷ working stress', a: arr(1.5) },
@@ -1324,6 +1322,11 @@
     const a = reac({ udl: 1 }), b = reac({ udl: 1, p3: 1 }), z = BEAM, aboutB = Object.keys(LOADS).reduce((s, k) => s + LOADS[k][0] * (SPAN - LOADS[k][1]), 0) / SPAN;
     return near(a.rb, 1) && near(a.ra, 3) && near(b.rb, 3.25) && near(b.ra, 3.75) && near(z.rb, 10.75) && near(z.ra, 2.25) && near(aboutB, z.ra) && near(z.W, 13) && near(z.M, 43);
   });
+  K.check('A newton on a square millimetre is a megapascal, so N ÷ mm² gives MPa: 10 000 ÷ 314 = 31.8, 30 000 ÷ 1257 = 23.9, 18 000 ÷ 678.6 = 26.5 and 20 000 ÷ 636 = 31.4, each matching its stress worked through m²', () =>
+    near(1 / (1e-6) / 1e6, 1, 1e-12) &&
+    num(EXB.kN * 1000 / +X.sArea, 1) === X.sSt && num(PULL / +N.area, 1) === N.st && num(EXJ.kN * 1000 / +X.jAN, 1) === X.jTau && num(LOADJ / +N.a10, 1) === N.tau &&
+    near(EXB.kN * 1000 / EXB.area, EXB.st, 1e-9) && near(PULL / AREA, STRESS, 1e-9) && near(EXJ.kN * 1000 / EXJ.aN, EXJ.tau, 1e-9) && near(LOADJ / (NRIV * RIV), TAU, 1e-9) &&
+    X.sSt === '31.8' && N.st === '23.9' && X.jTau === '26.5' && N.tau === '31.4', { source: SRC.stress });
   K.check('The bar and the joint: a 1257 mm² face carrying 23.9 MPa, a strain of 2.65 × 10⁻⁴ and 0.398 mm of stretch; 63.6 mm² a rivet, 636 mm² for ten, 31.4 MPa and a factor of safety of 9.54', () =>
     N.area === '1257' && N.st === '23.9' && N.strain === '2.65' && N.dl === '0.398' && N.a1 === '63.6' && N.a10 === '636' && N.tau === '31.4' && N.fos === '9.54');
   K.check('The main picture follows the switches: with all four on, the drawn totals are ΣFx and ΣFy and the resultant points up and to the left; with none on, nothing is added; each switch adds only its own parts', () => {
@@ -1371,8 +1374,8 @@
   K.check('The worked examples are worked from their rules on their own numbers: totals of −6.00 and +2.50 kN give 6.50 kN at 22.6°; the plate turns 1.10 kN m, so its 5.00 kN resultant sits 0.220 m from A at 53.1°; the beam gives RB = 4.00 and RA = 1.00 kN; the steel bar carries 31.8 MPa and stretches 0.318 mm; the six rivets carry 26.5 MPa, a factor of safety of 15.1; and no example figure is a question\'s answer', () => {
     const fig = [X.tR, X.tAng, X.pM, X.pArm, X.pR, X.pAng, X.bRB, X.bRA, X.sSt, X.sDl, X.jTau, X.jFos], ans = STEPS.filter((d) => d.kind === 'typed').map((d) => d.want.replace(/ .*/, ''));
     return X.tR === '6.50' && X.tAng === '22.6' && X.pM === '1.10' && X.pArm === '0.220' && X.pR === '5.00' && X.pAng === '53.1' && X.bRB === '4.00' && X.bRA === '1.00' &&
-      X.sArea === '314' && X.sM2 === '3.14 × 10⁻⁴' && X.sSt === '31.8' && X.sStrain === '1.59 × 10⁻⁴' && X.sDl === '0.318' && X.jA1 === '113.1' && X.jAN === '678.6' && X.jTau === '26.5' && X.jFos === '15.1' &&
-      sci(AREA * 1e-6, 3) === '1.257 × 10⁻³' && near(B2RA * B2.span, B2.loads.reduce((s, l) => s + l[0] * (B2.span - l[1]), 0), 1e-9) && fig.every((f) => ans.indexOf(f) < 0);
+      X.sArea === '314' && X.sSt === '31.8' && X.sStrain === '1.59 × 10⁻⁴' && X.sDl === '0.318' && X.jA1 === '113.1' && X.jAN === '678.6' && X.jTau === '26.5' && X.jFos === '15.1' &&
+      near(B2RA * B2.span, B2.loads.reduce((s, l) => s + l[0] * (B2.span - l[1]), 0), 1e-9) && fig.every((f) => ans.indexOf(f) < 0);
   });
   K.check('Spot the slip: the beam\'s working is built from its rules; only line 2 differs from the right working, where the tank\'s load sits at its end, not its middle; every other line follows its own rule from the lines before it; the right working gives RB = 5.75 and RA = 4.75 kN, as moments about B agree', () => {
     const nums = (s) => (s.match(/\d+(\.\d+)?/g) || []).map(Number), L = SBSHOW.map(nums), i = IX('slip'), d = STEPS[i];

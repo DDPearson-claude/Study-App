@@ -175,8 +175,8 @@
   // The buoy and the structure under sea water: up-thrust = ρgV; floating fully under, whole mass = ρV.
   const BV = 50, BALL = 12, BUP = RS * G * BV, BMASS = RS * BV, BOWN = BMASS / 1000 - BALL;
   const SVOL = 1760, SBALL = 965, SUP = RS * G * SVOL, SMASS = RS * SVOL, SOWN = SMASS / 1000 - SBALL;
-  // Pipes running full: Q = Av at every section, area = πd² ÷ 4; mass flow = ρQ.
-  const area = (dmm) => Math.PI * Math.pow(dmm / 1000, 2) / 4;
+  // Pipes running full: Q = Av at every section, area = πr², r half the diameter; mass flow = ρQ.
+  const area = (dmm) => Math.PI * Math.pow(dmm / 2 / 1000, 2);
   const XD1 = 200, XD2 = 100, XV1 = 1.5, XV2 = XV1 * Math.pow(XD1 / XD2, 2), XA1 = area(XD1), XQ = XA1 * XV1;
   const FD1 = 150, FD2 = 100, FV1 = 3.2, FV2 = FV1 * Math.pow(FD1 / FD2, 2), FA1 = area(FD1), FQ = FA1 * FV1, FRHO = 0.72 * 1000, FM = FRHO * FQ;
   const ORHO = 0.85 * 1000, OD = 80, OSPD = 2, OA = area(OD), OQ = OA * OSPD, OM = ORHO * OQ;
@@ -208,10 +208,11 @@
     fv2: f(FV2, 1), fa1: f(FA1, 5), fq: f(FQ, 4), fm: f(FM, 1),
     oa: f(OA, 6), oq: f(Math.round(OA * 1e6) / 1e6 * OSPD, 6), om: f(OM, 2),
   };
-  // The plate's moments in N m, worked from the thrusts as the lesson shows them, so a calculator agrees.
-  const MPD = Math.round(Math.round(P0.Fp) * 6.4 / 3), MOD = Math.round(Math.round(P0.Fo) * 0.6), MD = MPD - MOD;
-  // The net thrust in N, from the two thrusts as the lesson shows them.
-  const NETD = Math.round(P0.Fp) - Math.round(P0.Fo);
+  // The plate's working in MN and MN m, from the thrusts as the lesson shows them (three places), so a calculator agrees.
+  const R3 = (v) => Math.round(v * 1000) / 1000;
+  const MFP = R3(P0.Fp / 1e6), MFO = R3(P0.Fo / 1e6), MHP = R3(6.4 / 3), MMP = R3(MFP * MHP), MMO = R3(MFO * 0.6), MMN = R3(MMP - MMO), MNET = R3(MFP - MFO);
+  // The water wall's net line in kN m and kN, two places.
+  const R2 = (v) => Math.round(v * 100) / 100, WMK = R2(WM / 1000), WNK = R2(WNET / 1000);
   const mn3 = (F) => f(F / 1e6, 3) + ' MN';
   const up = (h) => num(h / 3, 2) + ' m up';
   // When the two thrusts act within 0.5 m of each other, the petrol's labels move up out of the oil's way.
@@ -271,7 +272,7 @@
     { show: true, id: 'turn', pic: 'two', name: 'Turning the wall', vb: 392, dur: 3.4,
       text: `Will the water tip the wall? The *overturning moment* is its turning effect about the base. Like a spanner, it is force times distance, \`M = F × d\`. That fits a triangle like VIR: M on top, F and d side by side. Cover M: thrust times height above the base. The thrusts turn opposite ways, so subtract. First, the left: ${N.wf} × ${num(WH / 3)} = ${N.wf} N m. Next, the right: ${N.wf2} × ${num(WH2 / 3)} = ${f(WF2 * WH2 / 3)} N m. Last, subtract: ${N.wf} − ${f(WF2 * WH2 / 3)} = ${N.wm} N m.` },
     { show: true, id: 'nline', pic: 'two', name: 'Where the net push acts', vb: 322, dur: 3.0,
-      text: `Where would one single push do the same turning job as both thrusts? It acts on the *net line*. The net thrust times the line's height must give the same moment. Use the same triangle, \`M = F × d\`. First, cover d: \`d = M ÷ F\`. Next, put in the moment and the net thrust: d = ${N.wm} ÷ ${f(WNET, 1)}. Last, divide: d = ${N.wline} m above the base.` },
+      text: `Where would one single push do the same turning job as both thrusts? It acts on the *net line*. The net thrust times the line's height must give the same moment. Use the same triangle, \`M = F × d\`. First, cover d: \`d = M ÷ F\`. Next, put in the moment, ${f(WMK, 2)} kN m, and the net thrust, ${f(WNK, 2)} kN: d = ${f(WMK, 2)} ÷ ${f(WNK, 2)}. Last, divide: d = ${N.wline} m above the base.` },
     { show: true, id: 'main', pic: 'plate', live: true, say: true, name: 'Raise either liquid', vb: 262, dur: 3.6, outs: ['netThrust', 'moment', 'lineHeight'],
       text: 'What happens to the push as you fill either side? This is the fuel tank\'s separator plate. Petrol is on its left, oil on its right. Raise the petrol. Its triangle grows wider and taller, so its thrust grows with the depth squared. Its arrow climbs, always one third up. Raise the oil and the net thrust falls. The readouts give the net thrust, the moment and the net line. At 6.4 m and 1.8 m, two show ? until you work them out.',
       read: 'The fuel tank\'s separator plate is 8 m tall and 7.7 m wide, with petrol on its left and oil on its right. As the petrol rises, its triangle grows wider and taller, so its thrust grows with the depth squared. Its arrow climbs, always one third up. As the oil rises, the net thrust falls. Here the petrol stands 6.4 m deep and the oil 1.8 m.' },
@@ -283,7 +284,7 @@
         sl([4.62], 'One third up from the base, not two thirds.')),
       task: 'Back to the plate, with 6.4 m of petrol and 1.8 m of oil. What is the overturning moment about the plate\'s base, in MN m to two decimal places?',
       hint: 'Cover M in the triangle: M = F × d. So each thrust\'s moment is the thrust times its height above the base.',
-      why: `First, the petrol's moment, M = F × d: its thrust, ${N.fp} N, acts 6.4 ÷ 3 m up, so ${N.fp} × 6.4 ÷ 3 = ${f(MPD)} N m. Next, the oil's: ${N.fo} N acts 1.8 ÷ 3 = 0.6 m up, so ${N.fo} × 0.6 = ${f(MOD)} N m. Then they turn opposite ways, so subtract: ${f(MPD)} − ${f(MOD)} = ${f(MD)} N m. Last, step two rungs up the prefix ladder, N m to MN m: ${f(MD)} ÷ 1,000,000 = ${N.momM} MN m.` },
+      why: `First, the petrol's moment, M = F × d. Its thrust is ${f(MFP, 3)} MN, acting 6.4 ÷ 3 = ${f(MHP, 3)} m up. So ${f(MFP, 3)} × ${f(MHP, 3)} = ${f(MMP, 3)} MN m. Next, the oil's moment. Its thrust is ${f(MFO, 3)} MN, acting 1.8 ÷ 3 = 0.6 m up. So ${f(MFO, 3)} × 0.6 = ${f(MMO, 3)} MN m. Last, they turn opposite ways, so subtract: M = ${f(MMP, 3)} − ${f(MMO, 3)} = ${f(MMN, 3)} MN m, or ${N.momM} MN m.` },
     { show: true, id: 'up', pic: 'buoy', name: 'Up-thrust', vb: 284, dur: 4.4,
       text: `Why does a buoy held under water try to rise? Its lower face is deeper than its top. So the water presses harder from below. That extra push is the *up-thrust*. The rule: up-thrust is the weight of the liquid the body pushes aside, \`ρgV\`. V is the volume under the surface. This buoy is ${BV} m³ in sea water at ${RS} kg/m³. First, multiply: ${RS} × ${num(G)} × ${BV} = ${N.bup} N. Last, step one rung up the prefix ladder, N to kN: ${N.bup} ÷ 1000 = ${N.bupk} kN.` },
     { kind: 'typed', id: 'ut', pic: 'struct', name: 'The structure\'s up-thrust', vb: 250, rdur: 1.2,
@@ -294,8 +295,8 @@
       task: 'A subsea structure of 1760 m³ is fully under sea water at 1020 kg/m³. What is the up-thrust on it, in MN to one decimal place?',
       hint: 'First multiply the density by g and by the volume, ρgV. That gives the up-thrust in newtons.',
       why: `First, write the rule: up-thrust = ρgV. Next, put in the numbers: 1020 × 9.81 × 1760 = ${N.sup} N. Last, step two rungs up the prefix ladder, N to MN: ${N.sup} ÷ 1,000,000 = ${N.supM} MN. That is the weight of the sea water the structure pushes aside.` },
-    { show: true, id: 'bal', pic: 'ballast', name: 'Floating fully under', vb: 356, dur: 4.4,
-      text: `What does floating fully under mean? This is *neutral buoyancy*: the body hangs still, neither rising nor sinking. So its weight equals the up-thrust. The rule: its whole mass equals the mass of water it pushes aside, \`ρV\`. This buoy carries ${BALL} t of *ballast*, water taken inside to hold it down. First, find the whole mass: ${RS} × ${BV} = ${N.bmass} kg. Next, step one rung up the ladder, kg to t: ${N.bmass} ÷ 1000 = ${N.bt} t. Last, take off the ballast: ${N.bt} − ${BALL} = ${N.bown} t.` },
+    { show: true, id: 'bal', pic: 'ballast', name: 'Floating fully under', vb: 380, dur: 4.4,
+      text: `What is floating fully under? The body hangs still: *neutral buoyancy*. So weight equals up-thrust: mg = ρgV. Divide both by g: it is on both sides. Its whole mass equals the mass of water it pushes aside, \`ρV\`. This buoy carries ${BALL} t of *ballast*, water inside to weigh it down. First, the whole mass: ${RS} × ${BV} = ${N.bmass} kg. Next, one rung up the ladder, kg to t: ${N.bmass} ÷ 1000 = ${N.bt} t. Last, take off the ballast: ${N.bt} − ${BALL} = ${N.bown} t.` },
     { kind: 'typed', id: 'own', pic: 'struct2', name: 'The structure\'s own mass', vb: 250, rdur: 1.2,
       ans: 'own', alabel: 'Own mass', unit: 't', answer: +N.sown, decimals: 0, want: N.sown + ' t', mark: N.sown,
       slips: [].concat(
@@ -320,17 +321,17 @@
     { show: true, id: 'rd', pic: 'rd', name: 'Relative density', vb: 262, dur: 3.2,
       text: `What does a relative density of ${num(ORHO / RW)} mean? It says how many times as dense as water a liquid is. So this oil is ${num(ORHO / RW)} times as dense as water. A cubic metre of water is ${num(RW)} kg. So the rule: multiply the relative density by ${num(RW)}. First, put in the numbers: ${num(ORHO / RW)} × ${num(RW)} = ${num(ORHO)}. Last, add the unit: ρ = ${num(ORHO)} kg/m³.` },
     { show: true, id: 'mf', pic: 'steps', name: 'Mass flow', vb: 322, dur: 3.8,
-      text: `How many kilograms pass each second? That is the *mass flow*, ṁ, read "m dot". The rule: \`ṁ = ρQ\`, density times volume flow. Take that oil, ${num(ORHO)} kg/m³, at ${num(OSPD)} m/s in an ${OD} mm pipe. First, step one rung up the ladder, mm to m: ${OD} ÷ 1000 = ${num(OD / 1000)} m. Next, find the area: π × ${num(OD / 1000)}² ÷ 4 = ${N.oa} m². Then find the volume flow: Q = ${N.oa} × ${num(OSPD)} = ${N.oq} m³/s. Last, multiply: ṁ = ${num(ORHO)} × ${N.oq} = ${N.om} kg/s.` },
+      text: `How many kilograms pass each second? That is the *mass flow*, ṁ, read "m dot". The rule: \`ṁ = ρQ\`, density times volume flow. Take that oil, ${num(ORHO)} kg/m³, at ${num(OSPD)} m/s in an ${OD} mm pipe. First, halve the diameter for the radius: half of ${OD} mm is ${num(OD / 2000)} m. Next, find the area, πr²: π × ${num(OD / 2000)}² = ${N.oa} m². Then find the volume flow: Q = ${N.oa} × ${num(OSPD)} = ${N.oq} m³/s. Last, multiply: ṁ = ${num(ORHO)} × ${N.oq} = ${N.om} kg/s.` },
     { kind: 'typed', id: 'mfu', pic: 'massFuel', name: 'The fuel\'s mass flow', vb: 250, rdur: 2.0,
       ans: 'mfu', alabel: 'Mass flow', unit: 'kg/s', answer: +N.fm, accept: [40.8], decimals: 1, want: N.fm + ' kg/s', mark: N.fm,
       slips: [].concat(
         sl([56.5], 'The fuel\'s relative density is 0.72, so its density is 720 kg/m³.'),
         sl([0.0565, 0.0407], 'That is far too small. Multiply the volume flow by the density in kg/m³. The fuel\'s density is 0.72 × 1000 = 720 kg/m³.'),
-        sl([162.9], 'Area is πd² ÷ 4. You used the diameter as the radius.'),
+        sl([162.9], 'Halve the diameter first: the radius is 0.075 m.'),
         sl([91.6], 'Use each section\'s own area with its own speed.')),
       task: 'The aviation fuel has a relative density of 0.72. It enters the 150 mm end of the pipe at 3.2 m/s. What is its mass flow, in kg/s to one decimal place?',
-      hint: 'First turn the relative density into kg/m³. Then find the area at the 150 mm end.',
-      why: `First, the density: 0.72 × 1000 = 720 kg/m³. Next, one rung up the ladder, mm to m: 150 ÷ 1000 = 0.15 m. Then the area at entry: π × 0.15² ÷ 4 = ${N.fa1} m². Then the volume flow: ${N.fa1} × 3.2 = ${N.fq} m³/s. Last, multiply by the density: 720 × ${N.fq} = ${N.fm} kg/s. Rounding the area to 0.0177 m² gives 40.8 kg/s, which also counts.` },
+      hint: 'First turn the relative density into kg/m³. Then halve 150 mm for the radius, and find the area, πr².',
+      why: `First, the density: 0.72 × 1000 = 720 kg/m³. Next, halve the diameter for the radius: half of 150 mm is 0.075 m. Then the area at entry, πr²: π × 0.075² = ${N.fa1} m². Then the volume flow: ${N.fa1} × 3.2 = ${N.fq} m³/s. Last, multiply by the density: 720 × ${N.fq} = ${N.fm} kg/s. Rounding the area to 0.0177 m² gives 40.8 kg/s, which also counts.` },
     { kind: 'typed', mixed: true, id: 'ln', pic: 'plate', name: 'The net line', vb: 262, rdur: 1.2, outs: ['netThrust', 'moment', 'lineHeight'],
       ans: 'ln', alabel: 'Height above the base', unit: 'm', answer: +N.line, accept: [2.29], decimals: 2, want: N.line + ' m', mark: N.line,
       slips: [].concat(
@@ -340,7 +341,7 @@
         sl([2.43], 'Subtract the oil\'s moment.')),
       task: 'Back to the plate, with 6.4 m of petrol and 1.8 m of oil. How high above the base does the net thrust\'s line act, in m to two decimal places?',
       hint: 'Cover d in the triangle: d = M ÷ F, the moment over the net thrust. You have worked out both already.',
-      why: `First, cover d in the triangle: d = M ÷ F. Next, find the net thrust in newtons: ${N.fp} − ${N.fo} = ${f(NETD)} N. Then put in the moment and the net thrust: d = ${f(MD)} ÷ ${f(NETD)}. Last, divide: d = ${N.line} m above the base. From the rounded 2.31 ÷ 1.01, it comes to 2.29 m, which also counts.` },
+      why: `First, cover d in the triangle: d = M ÷ F. Next, find the net thrust: ${f(MFP, 3)} − ${f(MFO, 3)} = ${f(MNET, 3)} MN. Then put in the moment, ${f(MMN, 3)} MN m, and the net thrust: d = ${f(MMN, 3)} ÷ ${f(MNET, 3)}. Last, divide: d = ${N.line} m above the base. From the rounded 2.31 ÷ 1.01, it comes to 2.29 m, which also counts.` },
     { kind: 'pick', mixed: true, id: 'lvl', pic: 'plate', name: 'Level liquids', vb: 262, rdur: 2.0, outs: ['netThrust', 'moment', 'lineHeight'],
       opts: [{ t: 'From the petrol towards the oil, as before', hint: 'Both liquids are now 6.4 m deep. Compare their densities.' },
         { t: 'From the oil towards the petrol', right: true },
@@ -727,7 +728,7 @@
       });
       // The moment triangle, like VIR: M on top, F and d side by side, d covered.
       part(arrive(0.4), 0, () => ftri(288, 252, 88, 62, ['M', 'F', 'd'], 'd'));
-      const rows = ['cover d: d = M ÷ F', `put in: d = ${N.wm} ÷ ${f(WNET, 1)}`, `divide: d = ${N.wline} m up`];
+      const rows = ['cover d: d = M ÷ F', `put in, kN m ÷ kN: d = ${f(WMK, 2)} ÷ ${f(WNK, 2)}`, `divide: d = ${N.wline} m up`];
       stepAt([arrive(0.6), arrive(1.2), arrive(1.9)], rows);
       REC.said = both + `Beside it, the wall alone carries the net thrust, ${N.wnet} kN, on its line ${N.wline} m above the base, with the moment's curved arrow at its base. Bottom right, the moment triangle: M on top, F and d side by side, with d covered. Below: ` + say(rows) + '.';
       return;
@@ -932,12 +933,15 @@
     part(arr(3.1), 0, () => { tx(232, 129, 'hangs still:', 'mu', 'start'); tx(232, 147, 'neutral', 'mu', 'start'); tx(232, 163, 'buoyancy', 'mu', 'start'); });
     // The worked steps under the sea bed.
     const rows = [`whole mass: ${RS} × ${BV} = ${N.bmass} kg`, `up a rung, kg to t: ${N.bmass} ÷ 1000 = ${N.bt} t`, `take off the ballast: ${N.bt} − ${BALL} = ${N.bown} t`];
-    part(arr(2.8), 0, () => tx(14, 260, '1  ' + rows[0], 't', 'start'));
-    part(arr(3.2), 0, () => tx(14, 280, '2  ' + rows[1], 't', 'start'));
-    part(arr(3.6), 0, () => tx(14, 300, '3  ' + rows[2], 'nv', 'start'));
+    // Weight equals up-thrust; g is on both sides, so divide it out.
+    const gl = 'mg = ρgV, so divide both by g: m = ρV';
+    part(arr(2.6), 0, () => tx(14, 260, gl, 'mu', 'start'));
+    part(arr(3.0), 0, () => tx(14, 284, '1  ' + rows[0], 't', 'start'));
+    part(arr(3.3), 0, () => tx(14, 304, '2  ' + rows[1], 't', 'start'));
+    part(arr(3.6), 0, () => tx(14, 324, '3  ' + rows[2], 'nv', 'start'));
     const slip = [`wrong: ${N.bupk} kN − ${BALL} t`, 'kN is a force and t is a mass'];
-    part(arr(3.9), 0, () => { tx(14, 326, slip[0], 'wn', 'start'); tx(14, 346, slip[1], 'mu', 'start'); });
-    REC.said = `The buoy, 50 m³, with 12 t of water in its ballast tank, hanging still under water: neutral buoyancy. Two equal arrows show its weight down and the up-thrust up, ${N.bupk} kN each. Below: 1, ${rows[0]}; 2, ${rows[1]}; 3, ${rows[2]}. In red: ${slip[0].replace('wrong: ', '')}, ${slip[1]}.`;
+    part(arr(3.9), 0, () => { tx(14, 350, slip[0], 'wn', 'start'); tx(14, 370, slip[1], 'mu', 'start'); });
+    REC.said = `The buoy, 50 m³, with 12 t of water in its ballast tank, hanging still under water: neutral buoyancy. Two equal arrows show its weight down and the up-thrust up, ${N.bupk} kN each. Below: ${gl}. Then 1, ${rows[0]}; 2, ${rows[1]}; 3, ${rows[2]}. In red: ${slip[0].replace('wrong: ', '')}, ${slip[1]}.`;
   }
   function drawStruct2(d, st, c) {
     sea('sea water, ρ = 1020 kg/m³');
@@ -1113,8 +1117,8 @@
       { l: 'one rung up the prefix ladder, N to kN', w: `${N.wf} ÷ 1000 = ${N.wfk} kN`, e: `F = ${N.wfk} kN` }],
       x: [`wrong: ${N.w3} × ${num(WH * WW)} = ${N.wbad} kN`, 'that uses the bottom pressure: twice too big'] },
     mf: { key: `oil, ρ = ${num(ORHO)} kg/m³ · ${OD} mm pipe · ${num(OSPD)} m/s`, head: 'ṁ = ρ × A × v', rows: [
-      { l: 'one rung up the ladder, mm to m', w: `${OD} ÷ 1000 = ${num(OD / 1000)} m`, e: `ṁ = ${num(ORHO)} × A × ${num(OSPD)}` },
-      { l: 'find the area, πd² ÷ 4', w: `π × ${num(OD / 1000)}² ÷ 4 = ${N.oa} m²`, e: `ṁ = ${num(ORHO)} × ${N.oa} × ${num(OSPD)}` },
+      { l: 'halve the diameter for the radius', w: `half of ${OD} mm is ${num(OD / 2000)} m`, e: `ṁ = ${num(ORHO)} × A × ${num(OSPD)}` },
+      { l: 'find the area, πr²', w: `π × ${num(OD / 2000)}² = ${N.oa} m²`, e: `ṁ = ${num(ORHO)} × ${N.oa} × ${num(OSPD)}` },
       { l: 'find the volume flow, Q = Av', w: `${N.oa} × ${num(OSPD)} = ${N.oq} m³/s`, e: `ṁ = ${num(ORHO)} × ${N.oq}` },
       { l: 'multiply', e: `ṁ = ${N.om} kg/s` }] },
   };
@@ -1290,6 +1294,10 @@
   K.check('The worked examples follow their rules: 77,254 N m and 1.17 m for the water wall; 500 kN, 51 t and 39 t for the buoy; 6 m/s, 0.0314 m² and 0.0471 m³/s at both ends of the water pipe; 850 kg/m³, 0.005027 m², 0.010054 m³/s and 8.55 kg/s for the oil', () =>
     N.wm === '77,254' && N.wline === '1.17' && N.wnetN === '66,218' && N.bup === '500,310' && N.bupk === '500' && N.bt === '51' && N.bown === '39' &&
     N.xv2 === '6' && N.xa1 === '0.0314' && N.xq === '0.0471' && N.xq2 === '0.0471' && N.oa === '0.005027' && N.oq === '0.010054' && N.om === '8.55' && ORHO === 850);
+  K.check('The plate worked in MN: 1.114 × 2.133 = 2.376 and 0.108 × 0.6 = 0.065 MN m, so M = 2.311 MN m, 2.31; net 1.114 − 0.108 = 1.006 MN; net line 2.311 ÷ 1.006 = 2.30 m. The water wall: 77.25 kN m ÷ 66.22 kN = 1.17 m. The fuel pipe\'s radius 0.075 m gives 0.01767 m²', () =>
+    f(MFP, 3) === '1.114' && f(MHP, 3) === '2.133' && f(MMP, 3) === '2.376' && f(MFO, 3) === '0.108' && f(MMO, 3) === '0.065' && f(MMN, 3) === '2.311' &&
+    f(MMN, 2) === N.momM && f(MNET, 3) === '1.006' && f(MNET, 2) === N.net && f(MMN / MNET, 2) === N.line &&
+    f(WMK, 2) === '77.25' && f(WNK, 2) === '66.22' && f(WMK / WNK, 2) === N.wline && N.fa1 === '0.01767' && near(FA1, Math.PI * 0.075 * 0.075, 1e-15) && near(OA, Math.PI * 0.04 * 0.04, 1e-15));
   K.check('Thrust is the pressure at half depth times the wetted area, ½ρgh²w; doubling the depth makes it four times as big; and with both depths at 6.4 m the net thrust is 0.25 MN towards the petrol, 2.13 m up, and its 0.53 MN m moment turns the plate towards the petrol too', () =>
     near(WF, WAVG * WH * WW, 1e-9) && near(P0.Fp, pa(RP, 3.2) * 6.4 * WP, 1e-6) && near(thrust(RP, 4, WP), 4 * thrust(RP, 2, WP), 1e-6) &&
     N.lnet === '0.25' && N.lmom === '0.53' && PL.net < 0 && PL.M < 0 && near(PL.line, 6.4 / 3, 1e-9));

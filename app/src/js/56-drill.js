@@ -1367,7 +1367,7 @@
   });
 
   // Lesson 2: circles, triangles and solids.
-  skill('me-maths', 'me-arc', 'Arc length and sector area', { calc: true, hint: formula('s = r' + THETA + '.  A = ½r²' + THETA + '.  ' + THETA + ' in radians = degrees ' + TIMES + ' ' + PI + ' ' + DIV + ' 180') }, function (L, R) {
+  skill('me-maths', 'me-arc', 'Arc length and sector area', { calc: true, hint: formula('In degrees, take the share of a turn: arc = degrees ' + DIV + ' 360 ' + TIMES + ' ' + PI + 'd, and area = degrees ' + DIV + ' 360 ' + TIMES + ' ' + PI + 'r².  In radians: s = r' + THETA + ' and A = ½r²' + THETA) }, function (L, R) {
     var r, th, deg, s, A;
     if (L === 1) {
       r = R.int(4, 30) * 10; th = R.int(2, 30) / 10;
@@ -1382,15 +1382,18 @@
     }
     if (L === 2) {
       deg = R.int(3, 60) * 5; th = rad(deg);
-      var turn = 'Turn the angle into radians: ' + deg + ' ' + TIMES + ' ' + PI + ' ' + DIV + ' 180 = ' + num(th, 6) + ' rad.';
+      // An angle in degrees: the share of a turn, deg ÷ 360, of the whole rim or the whole disc.
       if (R.bool()) {
         r = R.int(4, 30); s = r * th;
+        var rim = 2 * Math.PI * r;
         return number('A crane jib ' + r + ' m long swings through ' + deg + DEG + '. How far does its tip travel?' + dpNote(2), s, { dp: 2, unit: 'm', v: 's', g: { r: r, th: th } },
-          [turn, 's = r' + THETA + ' = ' + r + ' ' + TIMES + ' ' + num(th, 6) + ' = ' + num(s, 2) + ' m.']);
+          ['The tip runs round a circle ' + (2 * r) + ' m across. One whole turn is ' + PI + 'd = ' + PI + ' ' + TIMES + ' ' + (2 * r) + ' = ' + sig(rim, 7) + ' m.',
+            'The arc is its share of a turn: s = ' + deg + ' ' + DIV + ' 360 ' + TIMES + ' ' + sig(rim, 7) + ' = ' + num(s, 2) + ' m.']);
       }
       r = R.int(5, 40) * 10; A = 0.5 * r * r * th;
+      var disc = Math.PI * r * r;
       return number('A steel plate is cut as a sector of radius ' + r + ' mm with an angle of ' + deg + DEG + '. Find its area.' + dpNote(1), A, { dp: 1, unit: 'mm²', v: 'A', g: { r: r, th: th } },
-        [turn, 'A = ½r²' + THETA + ' = ½ ' + TIMES + ' ' + r + '² ' + TIMES + ' ' + num(th, 6) + ' = ' + num(A, 1) + ' mm².']);
+        ['The whole disc is ' + PI + 'r² = ' + PI + ' ' + TIMES + ' ' + r + '² = ' + num(disc, 2) + ' mm².', 'The sector is its share of a turn: A = ' + deg + ' ' + DIV + ' 360 ' + TIMES + ' ' + num(disc, 2) + ' = ' + num(A, 1) + ' mm².']);
     }
     if (R.bool()) {
       r = R.int(5, 30) * 10; s = R.int(Math.round(r * 0.3), Math.round(r * 3)); th = s / r; A = 0.5 * r * r * th;
@@ -1400,8 +1403,8 @@
     }
     deg = R.int(6, 54) * 5; th = rad(deg); A = R.int(20, 400) * 100; r = Math.sqrt(2 * A / th);
     return number('A sector with an angle of ' + deg + DEG + ' has an area of ' + A + ' mm². Find its radius.' + dpNote(1), r, { dp: 1, unit: 'mm', v: 'r-A', g: { A: A, th: th } },
-      ['Turn the angle into radians: ' + deg + ' ' + TIMES + ' ' + PI + ' ' + DIV + ' 180 = ' + num(th, 6) + ' rad.',
-        'Rearrange A = ½r²' + THETA + ': r² = 2A ' + DIV + ' ' + THETA + ' = ' + (2 * A) + ' ' + DIV + ' ' + num(th, 6) + ' = ' + num(r * r, 1) + '.', 'r = ' + ROOT + num(r * r, 1) + ' = ' + num(r, 1) + ' mm.']);
+      ['The sector is ' + deg + ' ' + DIV + ' 360 of a whole disc. So the whole disc is ' + A + ' ' + TIMES + ' 360 ' + DIV + ' ' + deg + ' = ' + sig(A * 360 / deg, 7) + ' mm².',
+        'The whole disc is ' + PI + 'r², so r² = ' + sig(A * 360 / deg, 7) + ' ' + DIV + ' ' + PI + ' = ' + num(r * r, 1) + '.', 'r = ' + ROOT + num(r * r, 1) + ' = ' + num(r, 1) + ' mm.']);
   });
   skill('me-maths', 'me-wheel', 'A turning wheel', { calc: true, hint: formula('one turn rolls ' + PI + 'd.  turns = distance ' + DIV + ' ' + PI + 'd.  ω = v ' + DIV + ' r, in rad/s') }, function (L, R) {
     var d = R.int(40, 90) * 10, dm = d / 1000, r = dm / 2, c = Math.PI * dm, v, value;
@@ -1434,7 +1437,7 @@
     return number(said + ' How many turns does a wheel make each minute?' + dpNote(1), value, { dp: 1, unit: 'rev/min', v: 'kmh-rpm', g: { kmh: kmh, d: dm } },
       first.concat([once, 'Turns each second = ' + num(v, 6) + ' ' + DIV + ' ' + num(c, 6) + ' = ' + num(v / c, 6) + '.', 'Times 60 gives ' + num(value, 1) + ' rev/min.']));
   });
-  skill('me-maths', 'me-sine-rule', 'The sine rule', { calc: true, hint: formula('a ' + DIV + ' sin A = b ' + DIV + ' sin B = c ' + DIV + ' sin C, where each side is named after the angle opposite it') }, function (L, R) {
+  skill('me-maths', 'me-sine-rule', 'The sine rule', { calc: true, hint: formula('a ' + DIV + ' sin A = b ' + DIV + ' sin B = c ' + DIV + ' sin C, where each side is named after the angle opposite it.  For an angle: sin of the angle you want = the side it faces ' + TIMES + ' sin of the known angle ' + DIV + ' the side facing the known angle') }, function (L, R) {
     var u = R.pick(['m', 'mm', 'm']), sd = u === 'mm' ? 1 : 2, A, B, C, a, b, sA, sB, sC, value;
     var len = function () { return u === 'mm' ? R.int(40, 400) : R.int(30, 400) / 10; };
     var shorter = function () { do { A = R.int(25, 115); a = len(); b = round(a * R.int(35, 90) / 100, u === 'mm' ? 0 : 1); sA = Math.sin(rad(A)); sB = b * sA / a; B = Math.asin(sB) * 180 / Math.PI; } while (b >= a || b <= 0 || 180 - A - B < 10); };
@@ -1455,12 +1458,13 @@
       }
       shorter(); value = B;
       return number('In triangle ABC, side a = ' + num(a) + ' ' + u + ', side b = ' + num(b) + ' ' + u + ' and angle A = ' + A + DEG + '. Find angle B.' + dpNote(1), value, { dp: 1, unit: DEG, v: 'angle', g: { a: a, b: b, A: A } },
-        ['sin B ' + DIV + ' b = sin A ' + DIV + ' a, so sin B = b sin A ' + DIV + ' a.', 'sin B = ' + num(b) + ' ' + TIMES + ' sin ' + A + DEG + ' ' + DIV + ' ' + num(a) + ' = ' + num(sB, 5) + '.',
-          'Side b is shorter than side a, so B is smaller than A and cannot be obtuse: B = sin^{' + MINUS + '1} ' + num(sB, 5) + ' = ' + num(value, 1) + DEG + '.']);
+        ['Pair them: side b faces angle B, and side a faces angle A.',
+          'sin of the angle you want = the side it faces ' + TIMES + ' sin of the known angle ' + DIV + ' the side facing the known angle: sin B = ' + num(b) + ' ' + TIMES + ' sin ' + A + DEG + ' ' + DIV + ' ' + num(a) + ' = ' + num(sB, 5) + '.',
+          'Undo the sin. Side b is shorter than side a, so B is acute: B = sin^{' + MINUS + '1} ' + num(sB, 5) + ' = ' + num(value, 1) + DEG + '.']);
     }
     shorter(); C = 180 - A - B; sC = Math.sin(rad(C)); value = a * sC / sA;
     return number('A triangular steel frame ABC has side a = ' + num(a) + ' ' + u + ', side b = ' + num(b) + ' ' + u + ' and angle A = ' + A + DEG + '. Find the third side, c.' + dpNote(sd), value, { dp: sd, unit: u, v: 'full', g: { a: a, b: b, A: A } },
-      ['Find B first: sin B = b sin A ' + DIV + ' a = ' + num(b) + ' ' + TIMES + ' sin ' + A + DEG + ' ' + DIV + ' ' + num(a) + ' = ' + num(sB, 5) + ', so B = ' + num(B, 4) + DEG + '.',
+      ['Find B first. Side b faces B and side a faces A, so sin B = ' + num(b) + ' ' + TIMES + ' sin ' + A + DEG + ' ' + DIV + ' ' + num(a) + ' = ' + num(sB, 5) + '. Undo the sin: B = ' + num(B, 4) + DEG + '.',
         'The angles add up to 180' + DEG + ': C = 180' + DEG + ' ' + MINUS + ' ' + A + DEG + ' ' + MINUS + ' ' + num(B, 4) + DEG + ' = ' + num(C, 4) + DEG + '.',
         'c = a sin C ' + DIV + ' sin A = ' + num(a) + ' ' + TIMES + ' sin ' + num(C, 4) + DEG + ' ' + DIV + ' sin ' + A + DEG + ' = ' + num(value, sd) + ' ' + u + '.']);
   });
@@ -1489,8 +1493,8 @@
       'R = ' + ROOT + trim(R2, 2) + ' = ' + num(Rs, askAngle ? 3 : 1) + ' ' + un + '.'];
     if (!askAngle) return number(said + ' Find the size of ' + (volts ? 'their sum.' : 'the resultant force.') + dpNote(1), Rs, { dp: 1, unit: un, v: 'res', g: { P: P, Q: Q, phi: phi } }, steps);
     var sI = Math.sin(rad(inner)), sa = Q * sI / Rs, alpha = Math.atan2(Q * Math.sin(rad(phi)), P + Q * Math.cos(rad(phi))) * 180 / Math.PI;
-    steps.push('Then the sine rule: sin α ' + DIV + ' ' + Q + ' = sin ' + inner + DEG + ' ' + DIV + ' R, so sin α = ' + Q + ' ' + TIMES + ' sin ' + inner + DEG + ' ' + DIV + ' ' + num(Rs, 3) + ' = ' + num(sa, 5) + '.',
-      'α = sin^{' + MINUS + '1} ' + num(sa, 5) + ' = ' + num(alpha, 1) + DEG + '.');
+    steps.push('Then the sine rule for the angle. α faces the ' + Q + ' ' + un + ' side, and R faces the ' + inner + DEG + ' angle, so sin α = ' + Q + ' ' + TIMES + ' sin ' + inner + DEG + ' ' + DIV + ' ' + num(Rs, 3) + ' = ' + num(sa, 5) + '.',
+      'Undo the sin: α = sin^{' + MINUS + '1} ' + num(sa, 5) + ' = ' + num(alpha, 1) + DEG + '.');
     return number(said + ' Find the angle between ' + (volts ? 'their sum and the ' + P + ' V voltage' : 'the resultant and the ' + P + ' kN force') + '.' + dpNote(1), alpha, { dp: 1, unit: DEG, v: 'res-angle', g: { P: P, Q: Q, phi: phi } }, steps);
   });
   skill('me-maths', 'me-solids', 'Volume and surface area of solids', { calc: true, hint: formula('Bar: V = lwh, A = 2(lw + lh + wh).  Cylinder: V = ' + PI + 'r²h, A = 2' + PI + 'r² + 2' + PI + 'rh.  Sphere: V = 4/3 ' + PI + 'r³, A = 4' + PI + 'r²') }, function (L, R) {
@@ -1681,7 +1685,7 @@
     steps.push('At t = ' + num(t) + ': ' + at(use, t) + ' = ' + num(value, L === 3 ? 2 : null) + ' ' + unit + '.');
     return number(q, value, { dp: L === 3 ? 2 : null, unit: unit, v: accel ? 'accel' : 'rate', g: { co: co, t: t, order: accel ? 2 : 1 } }, steps);
   });
-  skill('me-maths', 'me-diff-exp', 'Differentiating exponentials and sines', { calc: true, keys: [MINUS], hint: formula('the slope of ae^{kt} is ake^{kt}.  The slope of a sin kt is ak cos kt.  The slope of a cos kt is ' + MINUS + 'ak sin kt.  kt in radians') }, function (L, R) {
+  skill('me-maths', 'me-diff-exp', 'Differentiating exponentials and sine waves', { calc: true, keys: [MINUS], hint: formula('the slope of ae^{kt} is ake^{kt}.  The slope of a sin kt is ak cos kt.  The slope of a cos kt is ' + MINUS + 'ak sin kt.  kt in radians') }, function (L, R) {
     var kk = function (k) { return k === 1 ? '' : k === -1 ? MINUS : num(k); };
     var C = R.pick([['v', 'V', 'dv/dt', 'V/s', 'A voltage changes as'], ['i', 'A', 'di/dt', 'A/s', 'A current changes as'], ['x', 'm', 'dx/dt', 'm/s', 'A slider moves so that its position is']]);
     var a, k, t, value, e, cs, sn, b, c;
@@ -1906,7 +1910,7 @@
     else steps.push('R_B = ' + num(mA) + ' ' + DIV + ' ' + num(span) + ' = ' + trim(RB, 4) + ' kN.', 'The reactions add up to the total load of ' + num(total) + ' kN, so R_A = ' + num(total) + ' ' + MINUS + ' ' + trim(RB, 4) + ' = ' + num(RA, 2) + ' kN.');
     return number(said, want === 'B' ? RB : RA, { dp: 2, unit: 'kN', v: want, g: g }, steps);
   });
-  skill('me-mech', 'me-stress', 'Stress, strain and extension', { calc: true, hint: formula('stress ' + String.fromCharCode(963) + ' = F ' + DIV + ' A.  strain ' + String.fromCharCode(949) + ' = ' + String.fromCharCode(963) + ' ' + DIV + ' E.  extension = ' + String.fromCharCode(949) + ' ' + TIMES + ' original length') }, function (L, R) {
+  skill('me-mech', 'me-stress', 'Stress, strain and extension', { calc: true, hint: formula('stress ' + String.fromCharCode(963) + ' = F ' + DIV + ' A, and N ' + DIV + ' mm² gives MPa.  strain ' + String.fromCharCode(949) + ' = ' + String.fromCharCode(963) + ' ' + DIV + ' E, with E in MPa: 1 GPa = 1000 MPa.  extension = ' + String.fromCharCode(949) + ' ' + TIMES + ' original length') }, function (L, R) {
     var SG = String.fromCharCode(963), EP = String.fromCharCode(949);
     var sci = function (x) { var e = Math.floor(Math.log10(x) + 1e-12), m = x / Math.pow(10, e); return num(m, 3) + ' ' + TIMES + ' 10^{' + (e < 0 ? MINUS : '') + Math.abs(e) + '}'; };
     var MAT = [['steel', 200], ['steel', 210], ['aluminium alloy', 70], ['brass', 100], ['copper', 120]];
@@ -1914,39 +1918,40 @@
     if (L === 1) {
       do { F = R.int(5, 120); A = R.int(4, 80) * 25; s = F * 1000 / A; } while (s < 15 || s > 250);
       return number('A tie carries a pull of ' + F + ' kN. Its cross-section is ' + A + ' mm². Find the stress in it, in MPa.' + dpNote(1), s, { dp: 1, unit: 'MPa', v: 'area', g: { F: F, A: A } },
-        [F + ' kN = ' + (F * 1000) + ' N.', SG + ' = F ' + DIV + ' A = ' + (F * 1000) + ' ' + DIV + ' ' + A + ' = ' + num(s, 1) + ' N/mm², which is ' + num(s, 1) + ' MPa.']);
+        [F + ' kN = ' + (F * 1000) + ' N.', 'N ' + DIV + ' mm² gives MPa: ' + SG + ' = F ' + DIV + ' A = ' + (F * 1000) + ' ' + DIV + ' ' + A + ' = ' + num(s, 1) + ' MPa.']);
     }
     if (L === 2 && R.bool()) {
       do { F = R.int(5, 150); d = R.int(8, 40); A = Math.PI * d * d / 4; s = F * 1000 / A; } while (s < 15 || s > 250);
       return number('A round bar ' + d + ' mm across carries a pull of ' + F + ' kN. Find the stress in it, in MPa.' + dpNote(1), s, { dp: 1, unit: 'MPa', v: 'dia', g: { F: F, d: d } },
-        ['A = ' + PI + 'd² ' + DIV + ' 4 = ' + PI + ' ' + TIMES + ' ' + d + '² ' + DIV + ' 4 = ' + num(A, 2) + ' mm².', SG + ' = F ' + DIV + ' A = ' + (F * 1000) + ' ' + DIV + ' ' + num(A, 2) + ' = ' + num(s, 1) + ' MPa.']);
+        ['Halve the diameter: r = ' + num(d / 2) + ' mm. A = ' + PI + 'r² = ' + PI + ' ' + TIMES + ' ' + num(d / 2) + '² = ' + num(A, 2) + ' mm².',
+          F + ' kN = ' + (F * 1000) + ' N, and N ' + DIV + ' mm² gives MPa: ' + SG + ' = F ' + DIV + ' A = ' + (F * 1000) + ' ' + DIV + ' ' + num(A, 2) + ' = ' + num(s, 1) + ' MPa.']);
     }
     var m = R.pick(MAT), E = m[1], len = R.int(2, 30) / 10, eps, dl;
     if (L === 2) {
       s = R.int(m[1] < 150 ? 4 : 8, m[1] < 150 ? 20 : 40) * 5; eps = s / (E * 1000); dl = eps * len * 1000;
       return number(an(m[0]) + ' rod ' + num(len) + ' m long is stressed to ' + s + ' MPa. Take E = ' + E + ' GPa. Find how much it stretches, in mm.' + dpNote(3), dl, { dp: 3, unit: 'mm', v: 'ext', g: { s: s, E: E, len: len } },
-        [EP + ' = ' + SG + ' ' + DIV + ' E = ' + s + ' ' + DIV + ' ' + grouped(String(E * 1000)) + ' = ' + sci(eps) + ', with E in MPa.', 'Extension = ' + EP + ' ' + TIMES + ' length = ' + sci(eps) + ' ' + TIMES + ' ' + num(len * 1000) + ' = ' + num(dl, 3) + ' mm.']);
+        ['Put E in MPa, one rung down the ladder: ' + E + ' ' + TIMES + ' 1000 = ' + grouped(String(E * 1000)) + ' MPa.', EP + ' = ' + SG + ' ' + DIV + ' E = ' + s + ' ' + DIV + ' ' + grouped(String(E * 1000)) + ' = ' + sci(eps) + '.', 'Extension = ' + EP + ' ' + TIMES + ' length = ' + sci(eps) + ' ' + TIMES + ' ' + num(len * 1000) + ' = ' + num(dl, 3) + ' mm.']);
     }
     var cap = E < 150 ? 120 : 220;
     do { F = R.int(5, 150); d = R.int(8, 40); A = Math.PI * d * d / 4; s = F * 1000 / A; } while (s < 15 || s > cap);
     eps = s / (E * 1000); dl = eps * len * 1000;
     return number(an(m[0]) + ' bar ' + d + ' mm across and ' + num(len) + ' m long carries a pull of ' + F + ' kN. Take E = ' + E + ' GPa. Find how much it stretches, in mm.' + dpNote(3), dl, { dp: 3, unit: 'mm', v: 'full', g: { F: F, d: d, E: E, len: len } },
-      ['A = ' + PI + ' ' + TIMES + ' ' + d + '² ' + DIV + ' 4 = ' + num(A, 2) + ' mm².', SG + ' = ' + (F * 1000) + ' ' + DIV + ' ' + num(A, 2) + ' = ' + num(s, 2) + ' MPa.',
-        EP + ' = ' + num(s, 2) + ' ' + DIV + ' ' + grouped(String(E * 1000)) + ' = ' + sci(eps) + '.', 'Extension = ' + sci(eps) + ' ' + TIMES + ' ' + num(len * 1000) + ' mm = ' + num(dl, 3) + ' mm.']);
+      ['Halve the diameter: r = ' + num(d / 2) + ' mm. A = ' + PI + 'r² = ' + PI + ' ' + TIMES + ' ' + num(d / 2) + '² = ' + num(A, 2) + ' mm².', 'N ' + DIV + ' mm² gives MPa: ' + SG + ' = ' + (F * 1000) + ' ' + DIV + ' ' + num(A, 2) + ' = ' + num(s, 2) + ' MPa.',
+        'Put E in MPa, one rung down the ladder: ' + E + ' GPa = ' + grouped(String(E * 1000)) + ' MPa. ' + EP + ' = ' + num(s, 2) + ' ' + DIV + ' ' + grouped(String(E * 1000)) + ' = ' + sci(eps) + '.', 'Extension = ' + sci(eps) + ' ' + TIMES + ' ' + num(len * 1000) + ' mm = ' + num(dl, 3) + ' mm.']);
   });
-  skill('me-mech', 'me-rivet', 'Shear in rivets and the factor of safety', { calc: true, hint: formula(String.fromCharCode(964) + ' = F ' + DIV + ' (n ' + TIMES + ' ' + PI + 'd² ' + DIV + ' 4) for n rivets in single shear.  factor of safety = ultimate shear strength ' + DIV + ' working stress') }, function (L, R) {
+  skill('me-mech', 'me-rivet', 'Shear in rivets and the factor of safety', { calc: true, hint: formula(String.fromCharCode(964) + ' = F ' + DIV + ' (n ' + TIMES + ' ' + PI + 'r²) for n rivets in single shear, with r half the diameter.  N ' + DIV + ' mm² gives MPa.  factor of safety = ultimate shear strength ' + DIV + ' working stress') }, function (L, R) {
     var TAU = String.fromCharCode(964), F, A, n, d, t;
     if (L === 1) {
       do { F = R.int(4, 80); A = R.int(4, 60) * 10; t = F * 1000 / A; } while (t < 15 || t > 150);
       return number('A pin carries a shear load of ' + F + ' kN across a shear area of ' + A + ' mm². Find the shear stress, in MPa.' + dpNote(1), t, { dp: 1, unit: 'MPa', v: 'area', g: { F: F, A: A } },
-        [TAU + ' = F ' + DIV + ' A = ' + (F * 1000) + ' ' + DIV + ' ' + A + ' = ' + num(t, 1) + ' MPa.']);
+        ['N ' + DIV + ' mm² gives MPa: ' + TAU + ' = F ' + DIV + ' A = ' + (F * 1000) + ' ' + DIV + ' ' + A + ' = ' + num(t, 1) + ' MPa.']);
     }
     do { n = R.int(2, 8); d = R.pick([6, 8, 10, 12, 16, 20, 22, 24]); F = R.int(4, 120); A = Math.PI * d * d / 4; t = F * 1000 / (n * A); } while (t < (L === 3 ? 40 : 15) || t > 120);
     var said = 'A lap joint is held by ' + n + ' rivets, each ' + d + ' mm across, in single shear. It carries a load of ' + F + ' kN.';
-    var lines = ['One rivet: A = ' + PI + ' ' + TIMES + ' ' + d + '² ' + DIV + ' 4 = ' + num(A, 2) + ' mm². All ' + n + ': ' + num(n * A, 2) + ' mm².',
-      TAU + ' = ' + (F * 1000) + ' ' + DIV + ' ' + num(n * A, 2) + ' = ' + num(t, 2) + ' MPa.'];
+    var lines = ['One rivet: halve the diameter, r = ' + num(d / 2) + ' mm, so A = ' + PI + 'r² = ' + PI + ' ' + TIMES + ' ' + num(d / 2) + '² = ' + num(A, 2) + ' mm². All ' + n + ': ' + num(n * A, 2) + ' mm².',
+      'N ' + DIV + ' mm² gives MPa: ' + TAU + ' = ' + (F * 1000) + ' ' + DIV + ' ' + num(n * A, 2) + ' = ' + num(t, 2) + ' MPa.'];
     var g = { n: n, d: d, F: F };
-    if (L === 2) return number(said + ' Find the shear stress in the rivets, in MPa.' + dpNote(1), t, { dp: 1, unit: 'MPa', v: 'tau', g: g }, lines.slice(0, 1).concat([TAU + ' = ' + (F * 1000) + ' ' + DIV + ' ' + num(n * A, 2) + ' = ' + num(t, 1) + ' MPa.']));
+    if (L === 2) return number(said + ' Find the shear stress in the rivets, in MPa.' + dpNote(1), t, { dp: 1, unit: 'MPa', v: 'tau', g: g }, lines.slice(0, 1).concat(['N ' + DIV + ' mm² gives MPa: ' + TAU + ' = ' + (F * 1000) + ' ' + DIV + ' ' + num(n * A, 2) + ' = ' + num(t, 1) + ' MPa.']));
     var ult = R.pick([240, 280, 300, 320, 350, 375, 400]);
     g.ult = ult;
     if (R.bool()) {
@@ -1958,10 +1963,10 @@
     g.k = k;
     return number('A lap joint is held by ' + n + ' rivets, each ' + d + ' mm across, in single shear. The rivet metal fails in shear at ' + ult + ' MPa. With a factor of safety of ' + k + ', find the largest load the joint may carry, in kN.' + dpNote(1),
       Fmax, { dp: 1, unit: 'kN', v: 'Fmax', g: g },
-      [lines[0], 'Working stress = ' + ult + ' ' + DIV + ' ' + k + ' = ' + trim(allow, 4) + ' MPa.', 'F = ' + TAU + ' ' + TIMES + ' A = ' + trim(allow, 4) + ' ' + TIMES + ' ' + num(n * A, 2) + ' = ' + num(Fmax * 1000, 0) + ' N = ' + num(Fmax, 1) + ' kN.']);
+      [lines[0], 'Working stress = ' + ult + ' ' + DIV + ' ' + k + ' = ' + trim(allow, 4) + ' MPa.', 'MPa ' + TIMES + ' mm² gives N: F = ' + TAU + ' ' + TIMES + ' A = ' + trim(allow, 4) + ' ' + TIMES + ' ' + num(n * A, 2) + ' = ' + num(Fmax * 1000, 0) + ' N = ' + num(Fmax, 1) + ' kN.']);
   });
   // Lesson 6: motion, energy and power.
-  skill('me-mech', 'me-motion', 'Equations of motion', { calc: true, hint: formula('v = u + at.  s = (u + v)t ' + DIV + ' 2.  v² = u² + 2as.  m/s = km/h ' + DIV + ' 3.6') }, function (L, R) {
+  skill('me-mech', 'me-motion', 'Equations of motion', { calc: true, hint: formula('a = (v ' + MINUS + ' u) ' + DIV + ' t.  distance = (u + v) ' + DIV + ' 2 ' + TIMES + ' t, the average speed times the time.  m/s = km/h ' + DIV + ' 3.6') }, function (L, R) {
     var u, v, t, s, a;
     if (L === 1) {
       v = R.int(10, 130);
@@ -1977,15 +1982,17 @@
     if (R.bool()) {
       u = R.int(0, 6) * 10; v = u + R.int(2, 9) * 10; t = R.int(5, 60); s = (u + v) / 3.6 / 2 * t;
       return number('A train speeds up steadily from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h in ' + t + ' s. How far does it travel in that time?' + dpNote(1), s, { dp: 1, unit: 'm', v: 's', g: { u: u, v: v, t: t } },
-        [(u ? ms(u) + ' and ' : '') + ms(v) + '.', 's = (u + v)t ' + DIV + ' 2 = (' + sp(u) + ' + ' + trim(v / 3.6, 4) + ') ' + TIMES + ' ' + t + ' ' + DIV + ' 2 = ' + num(s, 1) + ' m.']);
+        [(u ? ms(u) + ' and ' : '') + ms(v) + '.', 'Average speed times the time: s = (u + v) ' + DIV + ' 2 ' + TIMES + ' t = (' + sp(u) + ' + ' + trim(v / 3.6, 4) + ') ' + DIV + ' 2 ' + TIMES + ' ' + t + ' = ' + num(s, 1) + ' m.']);
     }
     do { u = R.int(0, 6) * 10; v = u + R.int(2, 9) * 10; s = R.int(3, 60) * 10; a = (Math.pow(v / 3.6, 2) - Math.pow(u / 3.6, 2)) / (2 * s); } while (a < 0.2 || a > 4);
     return number('A vehicle speeds up steadily from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h over ' + s + ' m. Find its acceleration.' + dpNote(2), a, { dp: 2, unit: 'm/s²', v: 'vsq', g: { u: u, v: v, s: s } },
-      [(u ? ms(u) + ' and ' : '') + ms(v) + '.', 'v² = u² + 2as, so a = (v² ' + MINUS + ' u²) ' + DIV + ' 2s.',
-        'a = (' + trim(v / 3.6, 4) + '² ' + MINUS + ' ' + sp(u) + '²) ' + DIV + ' (2 ' + TIMES + ' ' + s + ') = ' + num(a, 2) + ' m/s².']);
+      [(u ? ms(u) + ' and ' : '') + ms(v) + '.', 'The average speed sits halfway: (' + sp(u) + ' + ' + trim(v / 3.6, 4) + ') ' + DIV + ' 2 = ' + trim((u + v) / 7.2, 4) + ' m/s.',
+        'Time = distance ' + DIV + ' average speed = ' + s + ' ' + DIV + ' ' + trim((u + v) / 7.2, 4) + ' = ' + sig(7.2 * s / (u + v), 6) + ' s.',
+        'a = (v ' + MINUS + ' u) ' + DIV + ' t = ' + (u ? '(' + trim(v / 3.6, 4) + ' ' + MINUS + ' ' + trim(u / 3.6, 4) + ')' : trim(v / 3.6, 4)) + ' ' + DIV + ' ' + sig(7.2 * s / (u + v), 6) + ' = ' + num(a, 2) + ' m/s².']);
   });
-  skill('me-mech', 'me-fma', 'Force and the inertia force', { calc: true, hint: formula('F = ma.  The inertia force, ma, acts against the acceleration') }, function (L, R) {
+  skill('me-mech', 'me-fma', 'Force and the inertia force', { calc: true, hint: formula('F = ma.  The inertia force, ma, acts against the acceleration.  Over a distance: F = change in kinetic energy ' + DIV + ' distance, and kJ ' + DIV + ' m gives kN') }, function (L, R) {
     var m, a, u, v, t, s, F;
+    var sp0 = function (k) { return k ? trim(k / 3.6, 4) : '0'; };
     if (L === 1) {
       m = R.int(8, 50) * 50; a = R.int(2, 30) / 10; F = m * a / 1000;
       return number(an(m) + ' kg vehicle accelerates at ' + num(a) + ' m/s². Find the force needed, in newtons.', m * a, { unit: 'N', v: 'ma', g: { m: m, a: a } },
@@ -2002,11 +2009,14 @@
       if (stop) { u = R.int(3, 11) * 10; v = 0; } else { u = R.int(0, 5) * 10; v = u + R.int(2, 6) * 10; }
       s = R.int(2, 30) * 10; a = Math.abs(Math.pow(v / 3.6, 2) - Math.pow(u / 3.6, 2)) / (2 * s); F = m * a / 1000;
     } while (a < 0.3 || a > 6);
+    // The distance is given and the time is not, so count energy: kJ ÷ m gives kN.
+    var dv2 = Math.abs(Math.pow(v / 3.6, 2) - Math.pow(u / 3.6, 2)), ke = m * dv2 / 2000;
     return number(an(num(m / 1000)) + ' t vehicle ' + (stop ? 'brakes steadily from ' + u + ' km/h to a stop in ' + s + ' m. Find the braking force' : 'speeds up steadily from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h over ' + s + ' m. Find the force that accelerates it') + ', in kN.' + dpNote(2),
       F, { dp: 2, unit: 'kN', v: stop ? 'brake' : 'push', g: { m: m, u: u, v: v, s: s } },
       [(u ? u + ' km/h = ' + trim(u / 3.6, 4) + ' m/s' : 'u = 0') + (v ? ' and ' + v + ' km/h = ' + trim(v / 3.6, 4) + ' m/s' : ' and v = 0') + '.',
-        'v² = u² + 2as, so ' + (stop ? 'the deceleration is u² ' + DIV + ' 2s' : 'a = (v² ' + MINUS + ' u²) ' + DIV + ' 2s') + ' = ' + num(a, 5) + ' m/s².',
-        'F = ma = ' + m + ' ' + TIMES + ' ' + num(a, 5) + ' = ' + num(m * a, 0) + ' N = ' + num(F, 2) + ' kN.']);
+        'Square each speed and take away: ' + (stop ? trim(u / 3.6, 4) + '² ' + MINUS + ' 0' : trim(v / 3.6, 4) + '² ' + MINUS + ' ' + sp0(u) + '²') + ' = ' + sig(dv2, 7) + '.',
+        'The kinetic energy it ' + (stop ? 'loses' : 'gains') + ': ½ ' + TIMES + ' ' + m + ' ' + TIMES + ' ' + sig(dv2, 7) + ' = ' + sig(ke * 1000, 8) + ' J = ' + sig(ke, 7) + ' kJ.',
+        'Cover F in the work triangle. kJ ' + DIV + ' m gives kN: F = W ' + DIV + ' d = ' + sig(ke, 7) + ' ' + DIV + ' ' + s + ' = ' + num(F, 2) + ' kN.']);
   });
   skill('me-mech', 'me-momentum', 'Momentum when two masses join', { calc: true, keys: [MINUS], hint: rule('Momentum before equals momentum after: m_1 u_1 + m_2 u_2 = (m_1 + m_2)v. Give each velocity a sign for its direction.') }, function (L, R) {
     var m1, m2, u1, u2, v;
@@ -2049,12 +2059,12 @@
       ['a = ' + (u ? '(' + trim(v / 3.6, 4) + ' ' + MINUS + ' ' + trim(u / 3.6, 4) + ')' : trim(v / 3.6, 4)) + ' ' + DIV + ' ' + t + ' = ' + num(a, 5) + ' m/s², with the speeds in m/s.', 'Inertia force: ma = ' + m + ' ' + TIMES + ' ' + num(a, 5) + ' = ' + num(m * a, 1) + ' N.', downLine,
         'Tractive effort = ' + num(m * a, 1) + ' + ' + num(down, 1) + ' + ' + fr + ' = ' + num(round(m * a, 1) + round(down, 1) + fr, 1) + ' N = ' + num(TE, 2) + ' kN.']);
   });
-  skill('me-mech', 'me-work', 'Work and average power', { calc: true, hint: formula('work = force ' + TIMES + ' distance.  average power = work ' + DIV + ' time') }, function (L, R) {
+  skill('me-mech', 'me-work', 'Work and average power', { calc: true, hint: formula('work = force ' + TIMES + ' distance.  average power = force ' + TIMES + ' average speed, the same sum as work ' + DIV + ' time') }, function (L, R) {
     var F = R.int(5, 80) / 10, d, t, W, P;
     if (L === 1) {
       d = R.int(2, 60) * 10; W = F * d;
       return number('A winch hauls a load ' + d + ' m with a steady pull of ' + num(F) + ' kN. Find the work done, in kJ.', W, { unit: 'kJ', v: 'W', g: { F: F, d: d } },
-        ['Work = F ' + TIMES + ' d = ' + num(F) + ' kN ' + TIMES + ' ' + d + ' m = ' + num(W) + ' kJ.']);
+        ['kN ' + TIMES + ' m gives kJ: work = F ' + TIMES + ' d = ' + num(F) + ' kN ' + TIMES + ' ' + d + ' m = ' + num(W) + ' kJ.']);
     }
     if (L === 2) {
       d = R.int(2, 60) * 10; t = R.int(10, 120); W = F * d; P = W / t;
@@ -2064,10 +2074,10 @@
     var u = R.int(0, 4) * 10, v = u + R.int(2, 6) * 10;
     F = R.int(15, 60) / 10; d = R.int(5, 60) * 10; t = 2 * d / ((u + v) / 3.6); W = F * d; P = W / t;
     return number('A car\'s tractive effort is a steady ' + num(F) + ' kN while it speeds up evenly from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h over ' + d + ' m. Find the average power, in kW.' + dpNote(1), P, { dp: 1, unit: 'kW', v: 'car', g: { F: F, d: d, u: u, v: v } },
-      ['In m/s: ' + (u ? trim(u / 3.6, 4) + ' and ' : '0 and ') + trim(v / 3.6, 4) + '.', 'Time: t = 2s ' + DIV + ' (u + v) = 2 ' + TIMES + ' ' + d + ' ' + DIV + ' ' + trim((u + v) / 3.6, 4) + ' = ' + num(t, 4) + ' s.',
-        'Work = ' + num(F) + ' ' + TIMES + ' ' + d + ' = ' + num(W) + ' kJ.', 'P = ' + num(W) + ' ' + DIV + ' ' + num(t, 4) + ' = ' + num(P, 1) + ' kW.']);
+      ['In m/s: ' + (u ? trim(u / 3.6, 4) + ' and ' : '0 and ') + trim(v / 3.6, 4) + '.', 'The average speed sits halfway: (' + (u ? trim(u / 3.6, 4) : '0') + ' + ' + trim(v / 3.6, 4) + ') ' + DIV + ' 2 = ' + trim((u + v) / 7.2, 4) + ' m/s.',
+        'Power is force ' + TIMES + ' average speed, and kN ' + TIMES + ' m/s gives kW: P = F ' + TIMES + ' v = ' + num(F) + ' ' + TIMES + ' ' + trim((u + v) / 7.2, 4) + ' = ' + num(P, 1) + ' kW.']);
   });
-  skill('me-mech', 'me-forge', 'Energy in a drop forge', { calc: true, hint: formula('potential energy = mgh.  mgh = F ' + TIMES + ' d, for an average force F over a distance d') }, function (L, R) {
+  skill('me-mech', 'me-forge', 'Energy in a drop forge', { calc: true, hint: formula('potential energy = mgh.  mgh = F ' + TIMES + ' d, for an average force F over a distance d.  J ' + DIV + ' mm gives kN') }, function (L, R) {
     var m = R.int(10, 200) * 10, h = R.int(5, 30) / 10, PE = m * 9.81 * h, G = ' Take g = 9.81 m/s².';
     if (L === 1) return number(an(m) + ' kg drop hammer is raised ' + num(h) + ' m. Find the potential energy it gains, in kJ.' + G + dpNote(2), PE / 1000, { dp: 2, unit: 'kJ', v: 'PE', g: { m: m, h: h } },
       ['PE = mgh = ' + m + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h) + ' = ' + trim(PE, 3) + ' J = ' + num(PE / 1000, 2) + ' kJ.']);
@@ -2078,8 +2088,8 @@
     }
     var d = R.int(5, 40), F = PE / (d / 1000) / 1000;
     return number(an(m) + ' kg drop hammer falls ' + num(h) + ' m in all before it stops, the last ' + d + ' mm of that into the metal it stamps. Find the average stamping force, in kN.' + G + dpNote(1), F, { dp: 1, unit: 'kN', v: 'F', g: { m: m, h: h, d: d } },
-      ['Energy given up: mgh = ' + m + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h) + ' = ' + trim(PE, 3) + ' J.', 'It is all spent pushing the metal ' + d + ' mm = ' + num(d / 1000) + ' m: F ' + TIMES + ' d = mgh.',
-        'F = ' + trim(PE, 3) + ' ' + DIV + ' ' + num(d / 1000) + ' = ' + num(F * 1000, 0) + ' N = ' + num(F, 1) + ' kN.']);
+      ['Energy given up: mgh = ' + m + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h) + ' = ' + trim(PE, 3) + ' J.', 'It is all spent pushing the metal ' + d + ' mm: F ' + TIMES + ' d = mgh.',
+        'Cover F, keeping the dent in mm. J ' + DIV + ' mm gives kN: F = ' + trim(PE, 3) + ' ' + DIV + ' ' + d + ' = ' + num(F, 1) + ' kN.']);
   });
   // Lesson 7: liquids at rest and in pipes.
   skill('me-mech', 'me-pressure', 'Pressure at depth', { calc: true, hint: formula('p = ' + String.fromCharCode(961) + 'gh.  1 bar = 100 000 Pa') }, function (L, R) {
@@ -2173,10 +2183,10 @@
       ['Volume: ' + num(l) + ' ' + TIMES + ' ' + num(b) + ' ' + TIMES + ' ' + num(hh) + ' = ' + num(V) + ' m³. Up-thrust: ' + liq[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(V) + ' = ' + trim(Uk * 1000, 2) + ' N.',
         'Its weight is held by the cable and the up-thrust together: ' + (Tk * 1000) + ' + ' + trim(Uk * 1000, 2) + ' = ' + trim((Tk + Uk) * 1000, 2) + ' N.', 'm = W ' + DIV + ' g = ' + trim((Tk + Uk) * 1000, 2) + ' ' + DIV + ' 9.81 = ' + num(mass * 1000, 0) + ' kg = ' + num(mass, 1) + ' t.']);
   });
-  skill('me-mech', 'me-flow', 'Flow in a tapered pipe', { calc: true, hint: formula('Q = Av, the same at every section: A_1 v_1 = A_2 v_2.  mass flow = ' + String.fromCharCode(961) + 'Q') }, function (L, R) {
+  skill('me-mech', 'me-flow', 'Flow in a tapered pipe', { calc: true, hint: formula('Q = Av, the same at every section.  A = ' + PI + 'r², with r half the bore.  v_2 = v_1 ' + TIMES + ' (d_1 ' + DIV + ' d_2)².  mass flow = ' + String.fromCharCode(961) + 'Q') }, function (L, R) {
     var RHO = String.fromCharCode(961), DS = [25, 32, 40, 50, 65, 80, 100, 125, 150, 200, 250, 300], d1, d2, v1, v2, A1, Q;
     var area = function (d) { return Math.PI * Math.pow(d / 1000, 2) / 4; };
-    var aLine = function (d, A, i) { return 'A' + (i ? '_' + i : '') + ' = ' + PI + ' ' + TIMES + ' ' + num(d / 1000) + '² ' + DIV + ' 4 = ' + sig(A, 6) + ' m².'; };
+    var aLine = function (d, A, i) { return 'Halve the bore: r = ' + num(d / 2000) + ' m. A' + (i ? '_' + i : '') + ' = ' + PI + 'r² = ' + PI + ' ' + TIMES + ' ' + num(d / 2000) + '² = ' + sig(A, 6) + ' m².'; };
     if (L === 1) {
       d1 = R.pick(DS); v1 = R.int(5, 40) / 10; A1 = area(d1); Q = A1 * v1;
       return number('Water flows at ' + num(v1) + ' m/s along a pipe of ' + d1 + ' mm bore. Find the flow, in litres a second.' + dpNote(2), Q * 1000, { dp: 2, unit: 'L/s', v: 'Q', g: { d1: d1, v1: v1 } },
@@ -2185,7 +2195,7 @@
     if (L === 2) {
       do { d1 = R.pick(DS); d2 = R.pick(DS); v1 = R.int(5, 40) / 10; v2 = v1 * Math.pow(d1 / d2, 2); } while (d1 === d2 || v2 > 15 || v2 < 0.1);
       return number('A pipe changes from ' + d1 + ' mm bore to ' + d2 + ' mm bore. Liquid moves at ' + num(v1) + ' m/s in the ' + d1 + ' mm part. Find its speed in the ' + d2 + ' mm part.' + dpNote(2), v2, { dp: 2, unit: 'm/s', v: 'v2', g: { d1: d1, d2: d2, v1: v1 } },
-        ['A_1 v_1 = A_2 v_2, and the area goes with the bore squared, so v_2 = v_1 ' + TIMES + ' (d_1 ' + DIV + ' d_2)².', 'v_2 = ' + num(v1) + ' ' + TIMES + ' (' + d1 + ' ' + DIV + ' ' + d2 + ')² = ' + num(v1) + ' ' + TIMES + ' ' + num(Math.pow(d1 / d2, 2), 4) + ' = ' + num(v2, 2) + ' m/s.']);
+        ['The same flow passes each part, and the area goes with the bore squared. So scale the speed by the bore ratio squared: v_2 = v_1 ' + TIMES + ' (d_1 ' + DIV + ' d_2)².', 'v_2 = ' + num(v1) + ' ' + TIMES + ' (' + d1 + ' ' + DIV + ' ' + d2 + ')² = ' + num(v1) + ' ' + TIMES + ' ' + num(Math.pow(d1 / d2, 2), 4) + ' = ' + num(v2, 2) + ' m/s.']);
     }
     var liq = R.pick([['water', 1000], ['seawater', 1025], ['fuel oil', 890], ['lubricating oil', 870]]);
     do { d1 = R.pick(DS.slice(4)); d2 = R.pick(DS.slice(0, 8)); } while (d2 >= d1);
@@ -2242,44 +2252,48 @@
       ['Warm the ice to 0 ' + DEG + 'C: ' + num(m) + ' ' + TIMES + ' 2.1 ' + TIMES + ' ' + t0 + ' = ' + num(ice, 2) + ' kJ.', 'Melt it: ' + num(m) + ' ' + TIMES + ' 335 = ' + trim(melt, 1) + ' kJ.',
         'Warm the water: ' + num(m) + ' ' + TIMES + ' 4.19 ' + TIMES + ' ' + T + ' = ' + num(warm, 2) + ' kJ.', 'Total: ' + num(ice + melt + warm, 2) + ' kJ = ' + num(Q, 3) + ' MJ.']);
   });
-  skill('me-mech', 'me-gaslaws', 'Boyle\'s and Charles\' laws', { calc: true, hint: formula('p_1 V_1 ' + DIV + ' T_1 = p_2 V_2 ' + DIV + ' T_2, with T in kelvin: K = ' + DEG + 'C + 273') }, function (L, R) {
+  skill('me-mech', 'me-gaslaws', 'Boyle\'s and Charles\' laws', { calc: true, hint: formula('p_1 V_1 ' + DIV + ' T_1 = p_2 V_2 ' + DIV + ' T_2, with T in kelvin: add 273 to ' + DEG + 'C.  Scale the old value: new = old ' + TIMES + ' each ratio, bigger on top to grow, smaller on top to shrink') }, function (L, R) {
     var p1, p2, V1, V2, T1, T2, K1, K2;
     if (L === 1) {
       p1 = R.int(10, 40) / 10; V1 = R.int(4, 60) * 5;
       if (R.bool()) {
         p2 = p1 + R.int(5, 60) / 10; V2 = p1 * V1 / p2;
         return number('Air in a cylinder is squeezed slowly, at a steady temperature, from ' + num(p1) + ' bar absolute and ' + V1 + ' L to ' + num(p2) + ' bar absolute. Find its new volume, in litres.' + dpNote(1), V2, { dp: 1, unit: 'L', v: 'V2', g: { p1: p1, V1: V1, p2: p2 } },
-          ['Boyle: p_1 V_1 = p_2 V_2, so V_2 = ' + num(p1) + ' ' + TIMES + ' ' + V1 + ' ' + DIV + ' ' + num(p2) + ' = ' + num(V2, 1) + ' L.']);
+          ['More pressure means less room, so the volume shrinks. Scale it by the pressures, smaller on top: V_2 = ' + V1 + ' ' + TIMES + ' ' + num(p1) + ' ' + DIV + ' ' + num(p2) + ' = ' + num(V2, 1) + ' L.']);
       }
       V2 = Math.round(V1 * R.int(20, 80) / 100);
       if (V2 < 1) V2 = 1;
       p2 = p1 * V1 / V2;
       return number('Air in a cylinder is squeezed slowly, at a steady temperature, from ' + V1 + ' L at ' + num(p1) + ' bar absolute to ' + V2 + ' L. Find its new absolute pressure, in bar.' + dpNote(2), p2, { dp: 2, unit: 'bar', v: 'p2', g: { p1: p1, V1: V1, V2: V2 } },
-        ['Boyle: p_1 V_1 = p_2 V_2, so p_2 = ' + num(p1) + ' ' + TIMES + ' ' + V1 + ' ' + DIV + ' ' + V2 + ' = ' + num(p2, 2) + ' bar.']);
+        ['Less room means more pressure, so the pressure grows. Scale it by the volumes, bigger on top: p_2 = ' + num(p1) + ' ' + TIMES + ' ' + V1 + ' ' + DIV + ' ' + V2 + ' = ' + num(p2, 2) + ' bar.']);
     }
     if (L === 2) {
       V1 = R.int(4, 60) * 5; T1 = R.int(5, 30); K1 = T1 + 273;
       if (R.bool()) {
         T2 = T1 + R.int(2, 30) * 5; K2 = T2 + 273; V2 = V1 * K2 / K1;
         return number(V1 + ' L of gas at ' + T1 + ' ' + DEG + 'C is heated to ' + T2 + ' ' + DEG + 'C at a steady pressure. Find its new volume, in litres.' + dpNote(1), V2, { dp: 1, unit: 'L', v: 'V2', g: { V1: V1, T1: T1, T2: T2 } },
-          ['In kelvin: ' + T1 + ' + 273 = ' + K1 + ' K and ' + T2 + ' + 273 = ' + K2 + ' K.', 'Charles: V ' + DIV + ' T stays the same, so V_2 = ' + V1 + ' ' + TIMES + ' ' + K2 + ' ' + DIV + ' ' + K1 + ' = ' + num(V2, 1) + ' L.']);
+          ['In kelvin: ' + T1 + ' + 273 = ' + K1 + ' K and ' + T2 + ' + 273 = ' + K2 + ' K.', 'Hotter gas at a steady pressure spreads out, so the volume grows. Scale it by the kelvin temperatures, bigger on top: V_2 = ' + V1 + ' ' + TIMES + ' ' + K2 + ' ' + DIV + ' ' + K1 + ' = ' + num(V2, 1) + ' L.']);
       }
       V2 = V1 + R.int(1, 30) * 5; K2 = K1 * V2 / V1; T2 = K2 - 273;
       return number(V1 + ' L of gas at ' + T1 + ' ' + DEG + 'C is heated at a steady pressure until it fills ' + V2 + ' L. Find its new temperature, in ' + DEG + 'C.' + dpNote(1), T2, { dp: 1, unit: DEG + 'C', v: 'T2', g: { V1: V1, T1: T1, V2: V2 } },
-        ['In kelvin: ' + T1 + ' + 273 = ' + K1 + ' K.', 'Charles: T_2 = ' + K1 + ' ' + TIMES + ' ' + V2 + ' ' + DIV + ' ' + V1 + ' = ' + num(K2, 2) + ' K.', 'Back to ' + DEG + 'C: ' + num(K2, 2) + ' ' + MINUS + ' 273 = ' + num(T2, 1) + ' ' + DEG + 'C.']);
+        ['In kelvin: ' + T1 + ' + 273 = ' + K1 + ' K.', 'It spreads into more room at a steady pressure, so it gets hotter. Scale the kelvin temperature by the volumes, bigger on top: T_2 = ' + K1 + ' ' + TIMES + ' ' + V2 + ' ' + DIV + ' ' + V1 + ' = ' + num(K2, 2) + ' K.', 'Take off 273 for ' + DEG + 'C: ' + num(K2, 2) + ' ' + MINUS + ' 273 = ' + num(T2, 1) + ' ' + DEG + 'C.']);
     }
     p1 = R.int(10, 30) / 10; V1 = R.int(10, 80) / 100; T1 = R.int(10, 30); K1 = T1 + 273;
     var say = 'A gas at ' + num(p1) + ' bar absolute fills ' + num(V1) + ' m³ at ' + T1 + ' ' + DEG + 'C.';
     if (R.bool()) {
       V2 = Math.round(V1 * R.int(15, 60)) / 100; T2 = R.int(4, 40) * 5; K2 = T2 + 273; p2 = p1 * V1 * K2 / (K1 * V2);
       return number(say + ' It is squeezed to ' + num(V2) + ' m³ and heated to ' + T2 + ' ' + DEG + 'C. Find its new absolute pressure, in bar.' + dpNote(2), p2, { dp: 2, unit: 'bar', v: 'p2', g: { p1: p1, V1: V1, T1: T1, V2: V2, T2: T2 } },
-        ['In kelvin: ' + K1 + ' K and ' + K2 + ' K.', 'p_2 = p_1 V_1 T_2 ' + DIV + ' (T_1 V_2) = ' + num(p1) + ' ' + TIMES + ' ' + num(V1) + ' ' + TIMES + ' ' + K2 + ' ' + DIV + ' (' + K1 + ' ' + TIMES + ' ' + num(V2) + ') = ' + num(p2, 2) + ' bar.']);
+        ['In kelvin: ' + T1 + ' + 273 = ' + K1 + ' K and ' + T2 + ' + 273 = ' + K2 + ' K.', 'Less room means more pressure, so put the bigger volume on top: p_2 = ' + num(p1) + ' ' + TIMES + ' ' + num(V1) + ' ' + DIV + ' ' + num(V2) + '.',
+          (K2 > K1 ? 'Heating raises the pressure too, so put the bigger temperature on top' : K2 < K1 ? 'Cooling lowers the pressure, so put the smaller temperature on top' : 'The temperature ends where it began, so its ratio is 1') +
+            ': p_2 = ' + num(p1) + ' ' + TIMES + ' ' + num(V1) + ' ' + DIV + ' ' + num(V2) + ' ' + TIMES + ' ' + K2 + ' ' + DIV + ' ' + K1 + ' = ' + num(p2, 2) + ' bar.']);
     }
     do { V2 = Math.round(V1 * R.int(15, 60)) / 100; p2 = R.int(20, 120) / 10; K2 = p2 * V2 * K1 / (p1 * V1); } while (V2 <= 0 || K2 < 300 || K2 > 800);
     T2 = K2 - 273;
     return number(say + ' It is squeezed to ' + num(V2) + ' m³, and its pressure rises to ' + num(p2) + ' bar absolute. Find its new temperature, in ' + DEG + 'C.' + dpNote(1), T2, { dp: 1, unit: DEG + 'C', v: 'T2', g: { p1: p1, V1: V1, T1: T1, V2: V2, p2: p2 } },
-      ['In kelvin: ' + T1 + ' + 273 = ' + K1 + ' K.', 'T_2 = T_1 p_2 V_2 ' + DIV + ' (p_1 V_1) = ' + K1 + ' ' + TIMES + ' ' + num(p2) + ' ' + TIMES + ' ' + num(V2) + ' ' + DIV + ' (' + num(p1) + ' ' + TIMES + ' ' + num(V1) + ') = ' + num(K2, 2) + ' K.',
-        'Back to ' + DEG + 'C: ' + num(K2, 2) + ' ' + MINUS + ' 273 = ' + num(T2, 1) + ' ' + DEG + 'C.']);
+      ['In kelvin: ' + T1 + ' + 273 = ' + K1 + ' K.',
+        (p2 > p1 ? 'More pressure means hotter, so put the bigger pressure on top' : p2 < p1 ? 'Less pressure means cooler, so put the smaller pressure on top' : 'The pressure ends where it began, so its ratio is 1') + ': T_2 = ' + K1 + ' ' + TIMES + ' ' + num(p2) + ' ' + DIV + ' ' + num(p1) + '.',
+        'Less room at the same pressure means cooler, so put the smaller volume on top: T_2 = ' + K1 + ' ' + TIMES + ' ' + num(p2) + ' ' + DIV + ' ' + num(p1) + ' ' + TIMES + ' ' + num(V2) + ' ' + DIV + ' ' + num(V1) + ' = ' + num(K2, 2) + ' K.',
+        'Take off 273 for ' + DEG + 'C: ' + num(K2, 2) + ' ' + MINUS + ' 273 = ' + num(T2, 1) + ' ' + DEG + 'C.']);
   });
   skill('me-mech', 'me-gas-eq', 'The characteristic gas equation', { calc: true, hint: formula('pV = mRT, with p in Pa and T in kelvin.  R = c_p ' + MINUS + ' c_v') }, function (L, R) {
     var p, V, T, K, m, Rg = 287, air = ' Take R = 287 J/kg K for air.';
@@ -2311,11 +2325,11 @@
       ['R = c_p ' + MINUS + ' c_v = ' + num(gas[1]) + ' ' + MINUS + ' ' + num(gas[2]) + ' = ' + num(Rgas / 1000) + ' kJ/kg K = ' + Rgas + ' J/kg K.', 'T = ' + T + ' + 273 = ' + K + ' K.',
         'm = pV ' + DIV + ' RT = ' + (p * 1000) + ' ' + TIMES + ' ' + num(V) + ' ' + DIV + ' (' + Rgas + ' ' + TIMES + ' ' + K + ') = ' + num(m, 3) + ' kg.']);
   });
-  skill('me-mech', 'me-held', 'Stress in a rod held as it cools', { calc: true, hint: formula(String.fromCharCode(963) + ' = E' + String.fromCharCode(945) + String.fromCharCode(916) + 'T.  force = ' + String.fromCharCode(963) + ' ' + TIMES + ' A') }, function (L, R) {
+  skill('me-mech', 'me-held', 'Stress in a rod held as it cools', { calc: true, hint: formula(String.fromCharCode(963) + ' = E' + String.fromCharCode(945) + String.fromCharCode(916) + 'T, with E in MPa: 1 GPa = 1000 MPa.  force = ' + String.fromCharCode(963) + ' ' + TIMES + ' A, and MPa ' + TIMES + ' mm² gives N') }, function (L, R) {
     var SG = String.fromCharCode(963), AL = String.fromCharCode(945), DT = String.fromCharCode(916);
     var MAT = [['steel', 200, 12], ['steel', 210, 12], ['copper', 120, 17], ['aluminium alloy', 70, 23], ['brass', 100, 19]], m, dT, s, T1, T2;
     var take = function () { return ' Take E = ' + m[1] + ' GPa and ' + AL + ' = ' + m[2] + ' ' + TIMES + ' 10^{' + MINUS + '6} per ' + DEG + 'C.'; };
-    var sLine = function (dp) { return SG + ' = E' + AL + DT + 'T = ' + grouped(String(m[1] * 1000)) + ' ' + TIMES + ' ' + num(m[2] * 1e-6, 7) + ' ' + TIMES + ' ' + dT + ' = ' + (dp ? num(s, dp) : trim(s, 4)) + ' MPa, with E in MPa.'; };
+    var sLine = function (dp) { return 'Put E in MPa: ' + m[1] + ' GPa = ' + grouped(String(m[1] * 1000)) + ' MPa. ' + SG + ' = E' + AL + DT + 'T = ' + grouped(String(m[1] * 1000)) + ' ' + TIMES + ' ' + num(m[2] * 1e-6, 7) + ' ' + TIMES + ' ' + dT + ' = ' + (dp ? num(s, dp) : trim(s, 4)) + ' MPa.'; };
     do {
       m = R.pick(MAT); T1 = R.int(6, 40) * 5; T2 = R.int(0, 5) * 5; dT = T1 - T2; s = m[1] * 1000 * m[2] * 1e-6 * dT;
     } while (dT < 20 || s > (m[1] < 150 ? 120 : 240));
@@ -2325,7 +2339,7 @@
       [DT + 'T = ' + T1 + ' ' + MINUS + ' ' + T2 + ' = ' + dT + ' ' + DEG + 'C.', sLine(1)]);
     var d = R.int(8, 40), A = Math.PI * d * d / 4, F = s * A / 1000;
     return number(said + ' It is ' + d + ' mm across. Find the pull in it, in kN.' + take() + dpNote(1), F, { dp: 1, unit: 'kN', v: 'F', g: { E: m[1], a: m[2], dT: dT, d: d } },
-      [DT + 'T = ' + T1 + ' ' + MINUS + ' ' + T2 + ' = ' + dT + ' ' + DEG + 'C.', sLine(), 'A = ' + PI + ' ' + TIMES + ' ' + d + '² ' + DIV + ' 4 = ' + num(A, 2) + ' mm².', 'F = ' + SG + 'A = ' + trim(s, 4) + ' ' + TIMES + ' ' + num(A, 2) + ' = ' + num(F * 1000, 0) + ' N = ' + num(F, 1) + ' kN.']);
+      [DT + 'T = ' + T1 + ' ' + MINUS + ' ' + T2 + ' = ' + dT + ' ' + DEG + 'C.', sLine(), 'A = ' + PI + ' ' + TIMES + ' ' + d + '² ' + DIV + ' 4 = ' + num(A, 2) + ' mm².', 'MPa ' + TIMES + ' mm² gives N: F = ' + SG + 'A = ' + trim(s, 4) + ' ' + TIMES + ' ' + num(A, 2) + ' = ' + num(F * 1000, 0) + ' N = ' + num(F, 1) + ' kN.']);
   });
 
   // ======================================================================= Electrical and electronic principles (Ready for ME180, lessons 9 to 12)
@@ -2403,7 +2417,7 @@
       ['With nothing connected no current flows, so the reading is the EMF: E = ' + E + ' V.', 'On load: I = V ' + DIV + ' R = ' + num(Vs) + ' ' + DIV + ' ' + load + ' = ' + num(Il, 4) + ' A.',
         'The volts lost inside: E ' + MINUS + ' V = ' + E + ' ' + MINUS + ' ' + num(Vs) + ' = ' + num(E - Vs) + ' V.', 'r = ' + num(E - Vs) + ' ' + DIV + ' ' + num(Il, 4) + ' = ' + num(rr, 2) + ' ' + OHM + '.']);
   });
-  skill('me-elec', 'me-two-src', 'Two sources sharing a load', { calc: true, keys: [MINUS], hint: formula('E_1 = I_1 r_1 + (I_1 + I_2)R.  E_2 = I_2 r_2 + (I_1 + I_2)R.  A negative current flows the other way') }, function (L, R) {
+  skill('me-elec', 'me-two-src', 'Two sources sharing a load', { calc: true, keys: [MINUS], hint: formula('E_1 = I_1 r_1 + (I_1 + I_2)R.  E_2 = I_2 r_2 + (I_1 + I_2)R.  Take one from the other, get I_1 on its own, put it into the other, then put I_2 back.  A negative current flows the other way') }, function (L, R) {
     var I1, I2, IL;
     var chg = function (x) { return x < 0 ? 'It is negative, so current flows into the battery: the battery is being charged.' : 'It is positive, so the battery is helping to feed the load.'; };
     if (L === 1) {
@@ -2426,19 +2440,29 @@
     } while (Math.abs(I1) < 0.05 || E2 === E1);
     var g = { E1: E1, r1: r1, E2: E2, r2: r2, R: RL };
     var eq1 = num(a1) + ' I_1 + ' + RL + ' I_2 = ' + E1, eq2 = RL + ' I_1 + ' + num(a2) + ' I_2 = ' + E2;
+    // The gentle way, as the lesson works it: take the first equation from the second as they stand,
+    // get I_1 on its own, swap it into the first, solve for I_2, then put I_2 back.
+    var dE = E2 - E1, k = r2 / r1, c = dE / r1, Pk = a1 * k + RL, Qk = E1 + a1 * c;
+    var kS = k === 1 ? '' : sig(k, 6) + ' ', cS = (c > 0 ? ' ' + MINUS + ' ' : ' + ') + sig(Math.abs(c), 6);
+    var swap = function (dI1) {
+      return ['Take the first equation from the second, as they stand: ' + RL + ' ' + MINUS + ' ' + num(a1) + ' = ' + num(-r1) + ' for I_1, ' + num(a2) + ' ' + MINUS + ' ' + RL + ' = ' + num(r2) + ' for I_2, and ' + E2 + ' ' + MINUS + ' ' + E1 + ' = ' + num(dE) +
+          '. So ' + (r1 === 1 ? MINUS : num(-r1) + ' ') + 'I_1 + ' + (r2 === 1 ? '' : num(r2) + ' ') + 'I_2 = ' + num(dE) + '.',
+        'Get I_1 on its own: ' + (r1 === 1 ? '' : num(r1) + ' ') + 'I_1 = ' + (r2 === 1 ? '' : num(r2) + ' ') + 'I_2' + (dE > 0 ? ' ' + MINUS + ' ' : ' + ') + num(Math.abs(dE)) + (r1 === 1 ? '.' : ', so I_1 = ' + kS + 'I_2' + cS + '.'),
+        'Put it into the first equation in place of I_1: ' + num(a1) + '(' + kS + 'I_2' + cS + ') + ' + RL + ' I_2 = ' + E1 + '.',
+        'Open the bracket: ' + sig(a1 * k, 6) + ' I_2' + (c > 0 ? ' ' + MINUS + ' ' : ' + ') + sig(Math.abs(a1 * c), 6) + ' + ' + RL + ' I_2 = ' + E1 + '.',
+        'Collect the I_2 terms, then ' + (c > 0 ? 'add ' : 'take away ') + sig(Math.abs(a1 * c), 6) + ' on both sides: ' + sig(Pk, 6) + ' I_2 = ' + sig(Qk, 6) + '.',
+        'Divide: I_2 = ' + sig(Qk, 6) + ' ' + DIV + ' ' + sig(Pk, 6) + ' = ' + num(I2, 4) + ' A. Keep four places.',
+        'Put I_2 back: I_1 = ' + (k === 1 ? '' : sig(k, 6) + ' ' + TIMES + ' ') + br(I2, 4) + cS + ' = ' + num(I1, dI1) + ' A.'];
+    };
     if (L === 2) {
       return number('A battery (current I_1) and a charger (current I_2) share a load. The loop equations are ' + nb(eq1) + ' and ' + nb(eq2) + ', with the currents in amps. Find I_1.' + dpNote(2), I1,
         { dp: 2, unit: 'A', v: 'eqs', g: { a1: a1, b1: RL, c1: E1, a2: RL, b2: a2, c2: E2 } },
-        ['Multiply the first by ' + num(a2) + ' and the second by ' + RL + '. Now I_2 has ' + num(RL * a2) + ' in front in both.',
-          'Take the second from the first: (' + num(a1 * a2) + ' ' + MINUS + ' ' + num(RL * RL) + ') I_1 = ' + num(E1 * a2) + ' ' + MINUS + ' ' + num(E2 * RL) + '.',
-          'So I_1 = ' + num(E1 * a2 - E2 * RL) + ' ' + DIV + ' ' + num(det) + ' = ' + num(I1, 2) + ' A.', chg(I1)]);
+        swap(2).concat([chg(I1)]));
     }
     var want = R.pick(['IL', 'I1', 'VL']), dI = want === 'I1' ? 2 : 4;
     var q = an(E1) + ' V battery with ' + num(r1) + ' ' + OHM + ' internal resistance and a charger of ' + E2 + ' V EMF with ' + num(r2) + ' ' + OHM + ' internal resistance are both connected across ' + an(RL, true) + ' ' + OHM + ' load. ';
-    var lines = ['Loop 1, battery and load: ' + E1 + ' = ' + num(r1) + ' I_1 + ' + RL + '(I_1 + I_2), so ' + eq1 + '.', 'Loop 2, charger and load: ' + E2 + ' = ' + num(r2) + ' I_2 + ' + RL + '(I_1 + I_2), so ' + eq2 + '.',
-      'Solve them together: I_1 = (' + E1 + ' ' + TIMES + ' ' + num(a2) + ' ' + MINUS + ' ' + E2 + ' ' + TIMES + ' ' + RL + ') ' + DIV + ' (' + num(a1) + ' ' + TIMES + ' ' + num(a2) + ' ' + MINUS + ' ' + RL + '²) = ' + num(E1 * a2 - E2 * RL) + ' ' + DIV + ' ' + num(det) + ' = ' + num(I1, dI) + ' A.'];
+    var lines = ['Loop 1, battery and load: ' + E1 + ' = ' + num(r1) + ' I_1 + ' + RL + '(I_1 + I_2), so ' + eq1 + '.', 'Loop 2, charger and load: ' + E2 + ' = ' + num(r2) + ' I_2 + ' + RL + '(I_1 + I_2), so ' + eq2 + '.'].concat(swap(dI));
     if (want === 'I1') return number(q + 'Find the battery\'s current I_1, taking current out of the battery as positive.' + dpNote(2), I1, { dp: 2, unit: 'A', v: 'I1', g: g }, lines.concat([chg(I1)]));
-    lines.push('I_2 = (' + E2 + ' ' + TIMES + ' ' + num(a1) + ' ' + MINUS + ' ' + E1 + ' ' + TIMES + ' ' + RL + ') ' + DIV + ' ' + num(det) + ' = ' + num(I2, 4) + ' A.');
     if (want === 'IL') return number(q + 'Find the current in the load.' + dpNote(3), IL, { dp: 3, unit: 'A', v: 'IL', g: g },
       lines.concat(['The load carries both: I_1 + I_2 = ' + num(I1, 4) + ' + ' + br(I2, 4) + ' = ' + num(IL, 3) + ' A.']));
     return number(q + 'Find the voltage across the load.' + dpNote(2), IL * RL, { dp: 2, unit: 'V', v: 'VL', g: g },
@@ -2519,12 +2543,13 @@
     return number(fed + ' Find the charge on C_' + which + ', in ' + (kBig ? 'mC' : MU + 'C') + '.' + dpNote(kBig ? 3 : 1), kBig ? Qk / 1000 : Qk, { dp: kBig ? 3 : 1, unit: kBig ? 'mC' : MU + 'C', v: 'Q2', g: g },
       lines.concat([qLine, v1Line, vpLine, 'Q_' + which + ' = C_' + which + ' V_p = ' + Ck + ' ' + TIMES + ' ' + num(Vp, 3) + ' = ' + num(Qk, 1) + ' ' + MU + 'C' + (kBig ? ', which is ' + num(Qk / 1000, 3) + ' mC.' : '.')]));
   });
-  skill('me-elec', 'me-rc', 'The RC time constant', { calc: true, hint: formula('τ = RC.  Charging: v = V(1 ' + MINUS + ' e^{' + MINUS + 't/τ}) and i = (V ' + DIV + ' R)e^{' + MINUS + 't/τ}.  Discharging: v = Ve^{' + MINUS + 't/τ}') }, function (L, R) {
+  skill('me-elec', 'me-rc', 'The RC time constant', { calc: true, hint: formula('τ = RC, and M' + OHM + ' ' + TIMES + ' ' + MU + 'F gives seconds.  Charging: v = V(1 ' + MINUS + ' e^{' + MINUS + 't/τ}) and i = (V ' + DIV + ' R)e^{' + MINUS + 't/τ}.  Discharging: v = Ve^{' + MINUS + 't/τ}') }, function (L, R) {
     var Rk = R.pick([10, 22, 47, 100, 220, 470, 1000]), C = R.pick([1, 2.2, 4.7, 10, 22, 47, 100]);
     var rShow = Rk >= 1000 ? num(Rk / 1000) + ' M' + OHM : num(Rk) + ' k' + OHM, cShow = num(C) + ' ' + MU + 'F';
     var ts = Rk * C / 1000, g = { R: Rk, C: C };
-    var conv = 'R = ' + rShow + ' = ' + num(Rk * 1000) + ' ' + OHM + ', and C = ' + cShow + ' = ' + num(C) + ' ' + TIMES + ' 10^{' + MINUS + '6} F.';
-    var tauLine = 'τ = RC = ' + num(Rk * 1000) + ' ' + TIMES + ' ' + num(C) + ' ' + TIMES + ' 10^{' + MINUS + '6} = ' + num(ts) + ' s.';
+    var conv = (Rk >= 1000 ? 'Keep R in M' + OHM + ' and C in ' + MU + 'F.' : 'Put R in M' + OHM + ', one rung up the ladder: ' + num(Rk) + ' ' + DIV + ' 1000 = ' + num(Rk / 1000) + ' M' + OHM + '. Keep C in ' + MU + 'F.') +
+      ' M' + OHM + ' ' + TIMES + ' ' + MU + 'F gives seconds, as mega and micro cancel.';
+    var tauLine = 'τ = RC = ' + num(Rk / 1000) + ' ' + TIMES + ' ' + num(C) + ' = ' + num(ts) + ' s.';
     if (L === 1) {
       if (ts < 1) return number('A ' + rShow + ' resistor is in series with a ' + cShow + ' capacitor. Find the time constant in milliseconds.', ts * 1000, { unit: 'ms', v: 'tau-ms', g: g }, [conv, tauLine, 'That is ' + num(ts * 1000) + ' ms.']);
       return number('A ' + rShow + ' resistor is in series with a ' + cShow + ' capacitor. Find the time constant in seconds.', ts, { unit: 's', v: 'tau', g: g }, [conv, tauLine]);
@@ -2550,35 +2575,37 @@
         'i = I_0 e^{' + MINUS + 't/τ} = ' + (micro ? trim(i0 * 1000, 4) : num(i0, 6)) + ' ' + TIMES + ' ' + sig(e, 6) + ' = ' + num(ival, 2) + ' ' + (micro ? MU + 'A' : 'mA') + '.'])));
   });
   // Lesson 11: magnetism, induction and machines.
-  skill('me-elec', 'me-flux', 'Flux density', { calc: true, hint: formula('B = Φ ' + DIV + ' A, with A in m².  1 cm² = 10^{' + MINUS + '4} m².  1 mm² = 10^{' + MINUS + '6} m²') }, function (L, R) {
+  skill('me-elec', 'me-flux', 'Flux density', { calc: true, hint: formula('B = Φ ' + DIV + ' A, with A in m²: cm² ' + DIV + ' 10\u202f000 gives m².  Keep Φ in mWb: mWb ' + DIV + ' m² gives mT') }, function (L, R) {
     var phi, A, B;
     if (L === 1) {
       do { phi = R.int(1, 30) / 10; A = R.pick([0.001, 0.002, 0.0025, 0.004, 0.005]); B = phi / 1000 / A; } while (B < 0.1 || B > 1.8);
       return number('A flux of ' + num(phi) + ' mWb passes through an area of ' + num(A) + ' m². Find the flux density.' + dpNote(2), B, { dp: 2, unit: 'T', v: 'm2', g: { phi: phi / 1000, A: A } },
-        [num(phi) + ' mWb = ' + num(phi / 1000) + ' Wb.', 'B = Φ ' + DIV + ' A = ' + num(phi / 1000) + ' ' + DIV + ' ' + num(A) + ' = ' + num(B, 2) + ' T.']);
+        ['Keep the flux in mWb: mWb ' + DIV + ' m² gives mT. B = Φ ' + DIV + ' A = ' + num(phi) + ' ' + DIV + ' ' + num(A) + ' = ' + trim(B * 1000, 2) + ' mT.', 'One rung up the ladder to T: ' + trim(B * 1000, 2) + ' ' + DIV + ' 1000 = ' + num(B, 2) + ' T.']);
     }
-    var cm = 'A square centimetre is 0.01 m ' + TIMES + ' 0.01 m, so 1 cm² = 10^{' + MINUS + '4} m², not 10^{' + MINUS + '2}.';
+    var cm = 'A square metre is 100 cm by 100 cm, so it holds 10000 cm², not 100.';
     if (L === 2) {
       A = R.int(5, 80);
       if (R.bool()) {
         do { phi = R.int(1, 30) / 10; A = R.int(5, 80); B = phi * 1e-3 / (A * 1e-4); } while (B < 0.05 || B > 1.8);
         return number('A flux of ' + num(phi) + ' mWb passes through a core of ' + A + ' cm² cross-section. Find the flux density in teslas.' + dpNote(2), B, { dp: 2, unit: 'T', v: 'cm2', g: { phi: phi / 1000, A: A * 1e-4 } },
-          [cm, A + ' cm² = ' + A + ' ' + TIMES + ' 10^{' + MINUS + '4} = ' + num(A * 1e-4) + ' m², and ' + num(phi) + ' mWb = ' + num(phi / 1000) + ' Wb.', 'B = Φ ' + DIV + ' A = ' + num(phi / 1000) + ' ' + DIV + ' ' + num(A * 1e-4) + ' = ' + num(B, 2) + ' T.']);
+          [cm, 'cm² ' + DIV + ' 10000 gives m²: ' + A + ' ' + DIV + ' 10000 = ' + num(A * 1e-4) + ' m².', 'Keep the flux in mWb: mWb ' + DIV + ' m² gives mT. B = ' + num(phi) + ' ' + DIV + ' ' + num(A * 1e-4) + ' = ' + trim(B * 1000, 2) + ' mT.',
+            'One rung up the ladder to T: ' + trim(B * 1000, 2) + ' ' + DIV + ' 1000 = ' + num(B, 2) + ' T.']);
       }
       phi = R.int(2, 90) * 5; B = phi * 1e-6 / (A * 1e-4) * 1000;
       return number('A flux of ' + phi + ' ' + MU + 'Wb crosses an air gap of ' + A + ' cm². Find the flux density in millitesla.' + dpNote(2), B, { dp: 2, unit: 'mT', v: 'uWb', g: { phi: phi * 1e-6, A: A * 1e-4 } },
-        [cm, A + ' cm² = ' + num(A * 1e-4) + ' m², and ' + phi + ' ' + MU + 'Wb = ' + num(phi * 1e-6) + ' Wb.', 'B = Φ ' + DIV + ' A = ' + num(phi * 1e-6) + ' ' + DIV + ' ' + num(A * 1e-4) + ' = ' + num(B / 1000, 6) + ' T.', 'That is ' + num(B, 2) + ' mT.']);
+        [cm, 'cm² ' + DIV + ' 10000 gives m²: ' + A + ' ' + DIV + ' 10000 = ' + num(A * 1e-4) + ' m².', 'Keep the flux in ' + MU + 'Wb: ' + MU + 'Wb ' + DIV + ' m² gives ' + MU + 'T. B = ' + phi + ' ' + DIV + ' ' + num(A * 1e-4) + ' = ' + trim(B * 1000, 2) + ' ' + MU + 'T.',
+          'One rung up the ladder to mT: ' + trim(B * 1000, 2) + ' ' + DIV + ' 1000 = ' + num(B, 2) + ' mT.']);
     }
     if (R.bool()) {
       var d, Amm;
       do { d = R.int(4, 20) * 5; Amm = Math.PI * d * d / 4; phi = R.int(1, 30) / 10; B = phi * 1e-3 / (Amm * 1e-6); } while (B < 0.1 || B > 1.8);
       return number('A flux of ' + num(phi) + ' mWb passes along a round pole ' + d + ' mm across. Find the flux density.' + dpNote(2), B, { dp: 2, unit: 'T', v: 'circ', g: { phi: phi / 1000, d: d } },
-        ['A = ' + PI + 'd² ' + DIV + ' 4 = ' + PI + ' ' + TIMES + ' ' + d + '² ' + DIV + ' 4 = ' + num(Amm, 2) + ' mm².', '1 mm² = 10^{' + MINUS + '6} m², so A = ' + num(Amm * 1e-6, 8) + ' m².',
-          'B = Φ ' + DIV + ' A = ' + num(phi / 1000) + ' ' + DIV + ' ' + num(Amm * 1e-6, 8) + ' = ' + num(B, 2) + ' T.']);
+        ['Halve the diameter: r = ' + num(d / 2) + ' mm. A = ' + PI + 'r² = ' + PI + ' ' + TIMES + ' ' + num(d / 2) + '² = ' + num(Amm, 2) + ' mm².', 'A square metre holds 1000000 mm²: ' + num(Amm, 2) + ' ' + DIV + ' 1000000 = ' + num(Amm * 1e-6, 8) + ' m².',
+          'Keep the flux in mWb: mWb ' + DIV + ' m² gives mT. B = ' + num(phi) + ' ' + DIV + ' ' + num(Amm * 1e-6, 8) + ' = ' + trim(B * 1000, 2) + ' mT.', 'One rung up the ladder to T: ' + trim(B * 1000, 2) + ' ' + DIV + ' 1000 = ' + num(B, 2) + ' T.']);
     }
     var a = R.int(4, 16) * 5, b = R.int(4, 16) * 5; B = R.int(4, 32) * 0.05; phi = B * a * b * 1e-6 * 1000;
     return number('A core ' + a + ' mm by ' + b + ' mm carries a flux density of ' + num(B) + ' T. Find the flux in mWb.' + dpNote(2), phi, { dp: 2, unit: 'mWb', v: 'find-Phi', g: { B: B, a: a, b: b } },
-      ['A = ' + a + ' ' + TIMES + ' ' + b + ' = ' + (a * b) + ' mm², which is ' + num(a * b * 1e-6) + ' m².', 'Rearrange B = Φ ' + DIV + ' A: Φ = BA = ' + num(B) + ' ' + TIMES + ' ' + num(a * b * 1e-6) + ' = ' + num(phi / 1000, 6) + ' Wb.', 'That is ' + num(phi, 2) + ' mWb.']);
+      ['A = ' + a + ' ' + TIMES + ' ' + b + ' = ' + (a * b) + ' mm², which is ' + num(a * b * 1e-6) + ' m².', 'Cover Φ in the triangle: Φ = B ' + TIMES + ' A = ' + num(B) + ' ' + TIMES + ' ' + num(a * b * 1e-6) + ' = ' + num(phi / 1000, 6) + ' Wb.', 'That is ' + num(phi, 2) + ' mWb.']);
   });
   skill('me-elec', 'me-perm', 'Relative permeability', { calc: true, hint: formula('B = µ0µrH, with µ0 = 4' + PI + ' ' + TIMES + ' 10^{' + MINUS + '7} H/m.  H = NI ' + DIV + ' l') }, function (L, R) {
     var mu0 = 4 * Math.PI * 1e-7, m0 = 'µ0 = 4' + PI + ' ' + TIMES + ' 10^{' + MINUS + '7} = ' + num(mu0 * 1e6, 6) + ' ' + TIMES + ' 10^{' + MINUS + '6} H/m.', given = ' Take µ0 = 4' + PI + ' ' + TIMES + ' 10^{' + MINUS + '7} H/m.';
@@ -2596,7 +2623,7 @@
     if (L === 2) {
       do { B = R.int(2, 32) * 0.05; H = R.int(4, 160) * 50; mur = B / (mu0 * H); } while (mur < 50 || mur > 5000);
       return number('A B-H table for a steel gives B = ' + num(B) + ' T at H = ' + H + ' A/m. Find the relative permeability there.' + given + dpNote(1), mur, { dp: 1, v: 'mur', g: { B: B, H: H } },
-        [m0, 'Rearrange B = µ0µrH: µr = B ' + DIV + ' (µ0H).', 'µ0H = ' + num(mu0 * 1e6, 6) + ' ' + TIMES + ' 10^{' + MINUS + '6} ' + TIMES + ' ' + H + ' = ' + sig(mu0 * H, 7) + ' T.', 'µr = ' + num(B) + ' ' + DIV + ' ' + sig(mu0 * H, 7) + ' = ' + num(mur, 1) + '. It has no unit.']);
+        [m0, 'Divide B by the other two: µr = B ' + DIV + ' (µ0H). Work out the bottom first.', 'µ0H = ' + num(mu0 * 1e6, 6) + ' ' + TIMES + ' 10^{' + MINUS + '6} ' + TIMES + ' ' + H + ' = ' + sig(mu0 * H, 7) + ' T.', 'µr = ' + num(B) + ' ' + DIV + ' ' + sig(mu0 * H, 7) + ' = ' + num(mur, 1) + '. It has no unit.']);
     }
     var N, I, lc, ok;
     do {
@@ -2631,7 +2658,7 @@
       }
       F = R.int(1, 40) / 10; var Ii = F / (B * l / 1000);
       return number('A conductor at right angles to a field of ' + num(B) + ' T has ' + l + ' mm in the field. What current gives a force of ' + num(F) + ' N?' + dpNote(2), Ii, { dp: 2, unit: 'A', v: 'find-I', g: { B: B, F: F, l: l / 1000 } },
-        [l + ' mm = ' + num(l / 1000) + ' m.', 'Rearrange F = BIl: I = F ' + DIV + ' (Bl).', 'I = ' + num(F) + ' ' + DIV + ' (' + num(B) + ' ' + TIMES + ' ' + num(l / 1000) + ') = ' + num(Ii, 2) + ' A.']);
+        [l + ' mm = ' + num(l / 1000) + ' m.', 'Divide F by the other two: I = F ' + DIV + ' (Bl).', 'I = ' + num(F) + ' ' + DIV + ' (' + num(B) + ' ' + TIMES + ' ' + num(l / 1000) + ') = ' + num(Ii, 2) + ' A.']);
     }
     if (R.bool()) {
       var N = R.int(2, 40) * 5; l = R.int(5, 40) * 10; I = R.int(2, 30); F = N * B * I * l / 1000;
@@ -2641,20 +2668,20 @@
     var lc, Bm;
     do { F = R.int(1, 50) / 10; I = R.int(5, 50); lc = R.int(5, 50); Bm = F / (I * lc / 100) * 1000; } while (Bm < 50 || Bm > 1500);
     return number('A conductor carrying ' + I + ' A has ' + lc + ' cm at right angles to a field. The force on it is ' + num(F) + ' N. Find the flux density in millitesla.' + dpNote(1), Bm, { dp: 1, unit: 'mT', v: 'find-B', g: { F: F, I: I, l: lc / 100 } },
-      [lc + ' cm = ' + num(lc / 100) + ' m.', 'Rearrange F = BIl: B = F ' + DIV + ' (Il) = ' + num(F) + ' ' + DIV + ' (' + I + ' ' + TIMES + ' ' + num(lc / 100) + ') = ' + num(Bm / 1000, 5) + ' T.', 'That is ' + num(Bm, 1) + ' mT.']);
+      [lc + ' cm = ' + num(lc / 100) + ' m.', 'Divide F by the other two: B = F ' + DIV + ' (Il) = ' + num(F) + ' ' + DIV + ' (' + I + ' ' + TIMES + ' ' + num(lc / 100) + ') = ' + num(Bm / 1000, 5) + ' T.', 'That is ' + num(Bm, 1) + ' mT.']);
   });
-  skill('me-elec', 'me-torque', 'Torque on a coil', { calc: true, hint: formula('T = BIAN, with A in m²') }, function (L, R) {
+  skill('me-elec', 'me-torque', 'Torque on a coil', { calc: true, hint: formula('T = BIAN sin ' + THETA + ', with A in m².  It is greatest at 90' + DEG + ', where sin 90' + DEG + ' = 1: T = BIAN') }, function (L, R) {
     var B = R.int(2, 20) * 0.05, I = R.int(2, 40) / 2, N = R.int(1, 50) * 10, A, T;
     var Nm = 'N m';
     if (L === 1) {
       A = R.pick([0.005, 0.01, 0.012, 0.015, 0.02, 0.025, 0.03, 0.04, 0.05]); T = B * I * A * N;
       return number('A coil of ' + N + ' turns has an area of ' + num(A) + ' m² and carries ' + num(I) + ' A in a field of ' + num(B) + ' T. Find the greatest torque on it.' + dpNote(2), T, { dp: 2, unit: Nm, v: 'T', g: { B: B, I: I, A: A, N: N } },
-        ['T = BIAN = ' + num(B) + ' ' + TIMES + ' ' + num(I) + ' ' + TIMES + ' ' + num(A) + ' ' + TIMES + ' ' + N + ' = ' + num(T, 2) + ' N m.']);
+        ['T = BIAN sin ' + THETA + '. The greatest torque is at 90' + DEG + ', where sin 90' + DEG + ' = 1: T = BIAN = ' + num(B) + ' ' + TIMES + ' ' + num(I) + ' ' + TIMES + ' ' + num(A) + ' ' + TIMES + ' ' + N + ' = ' + num(T, 2) + ' N m.']);
     }
     if (L === 2) {
       var a = R.int(5, 30), b = R.int(5, 30); A = a * b * 1e-4; T = B * I * A * N;
       return number('A rectangular coil ' + a + ' cm by ' + b + ' cm has ' + N + ' turns. It carries ' + num(I) + ' A in a field of ' + num(B) + ' T. Find the greatest torque on it.' + dpNote(2), T, { dp: 2, unit: Nm, v: 'cm', g: { B: B, I: I, A: A, N: N } },
-        ['A = ' + num(a / 100) + ' ' + TIMES + ' ' + num(b / 100) + ' = ' + num(A) + ' m². Turn the centimetres into metres first.', 'T = BIAN = ' + num(B) + ' ' + TIMES + ' ' + num(I) + ' ' + TIMES + ' ' + num(A) + ' ' + TIMES + ' ' + N + ' = ' + num(T, 2) + ' N m.']);
+        ['A = ' + num(a / 100) + ' ' + TIMES + ' ' + num(b / 100) + ' = ' + num(A) + ' m². Turn the centimetres into metres first.', 'The greatest torque is at 90' + DEG + ', where sin 90' + DEG + ' = 1: T = BIAN = ' + num(B) + ' ' + TIMES + ' ' + num(I) + ' ' + TIMES + ' ' + num(A) + ' ' + TIMES + ' ' + N + ' = ' + num(T, 2) + ' N m.']);
     }
     var am, bm, want = R.bool() ? 'find-I' : 'find-B', val;
     do {
@@ -2663,11 +2690,11 @@
     } while (want === 'find-I' ? (val < 0.1 || val > 50) : (val < 0.05 || val > 1.5));
     var aLine = 'A = ' + num(am / 1000) + ' ' + TIMES + ' ' + num(bm / 1000) + ' = ' + num(A, 6) + ' m².';
     if (want === 'find-I') return number('A rectangular coil ' + am + ' mm by ' + bm + ' mm has ' + N + ' turns in a field of ' + num(B) + ' T. What current gives a greatest torque of ' + T + ' N m?' + dpNote(2), val, { dp: 2, unit: 'A', v: 'find-I', g: { B: B, T: T, A: A, N: N } },
-      [aLine, 'Rearrange T = BIAN: I = T ' + DIV + ' (BAN).', 'I = ' + T + ' ' + DIV + ' (' + num(B) + ' ' + TIMES + ' ' + num(A, 6) + ' ' + TIMES + ' ' + N + ') = ' + num(val, 2) + ' A.']);
+      [aLine, 'At its greatest, sin 90' + DEG + ' = 1, so T = BIAN. Divide T by the other three: I = T ' + DIV + ' (BAN).', 'I = ' + T + ' ' + DIV + ' (' + num(B) + ' ' + TIMES + ' ' + num(A, 6) + ' ' + TIMES + ' ' + N + ') = ' + num(val, 2) + ' A.']);
     return number('A rectangular coil ' + am + ' mm by ' + bm + ' mm has ' + N + ' turns and carries ' + num(I) + ' A. Its greatest torque is ' + T + ' N m. Find the flux density.' + dpNote(3), val, { dp: 3, unit: 'T', v: 'find-B', g: { I: I, T: T, A: A, N: N } },
-      [aLine, 'Rearrange T = BIAN: B = T ' + DIV + ' (IAN).', 'B = ' + T + ' ' + DIV + ' (' + num(I) + ' ' + TIMES + ' ' + num(A, 6) + ' ' + TIMES + ' ' + N + ') = ' + num(val, 3) + ' T.']);
+      [aLine, 'At its greatest, sin 90' + DEG + ' = 1, so T = BIAN. Divide T by the other three: B = T ' + DIV + ' (IAN).', 'B = ' + T + ' ' + DIV + ' (' + num(I) + ' ' + TIMES + ' ' + num(A, 6) + ' ' + TIMES + ' ' + N + ') = ' + num(val, 3) + ' T.']);
   });
-  skill('me-elec', 'me-emf', 'EMF of a rotating coil', { calc: true, keys: [MINUS], hint: formula('E_max = 2' + PI + 'nNBA, with n in revolutions per second and A in m².  E = E_max sin ' + THETA) }, function (L, R) {
+  skill('me-elec', 'me-emf', 'EMF of a rotating coil', { calc: true, keys: [MINUS], hint: formula('E_max = 2' + PI + 'nNBA, with n in revolutions per second and A in m².  E = E_max sin ' + THETA + ': zero at 0' + DEG + ' and greatest at 90' + DEG + ', just as sin is') }, function (L, R) {
     var N = R.int(2, 15) * 10, B = R.int(2, 12) * 0.05, n, A, E;
     if (L === 1) {
       n = R.int(5, 50); A = R.pick([0.002, 0.004, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03]); E = 2 * Math.PI * n * N * B * A;
@@ -2676,7 +2703,7 @@
     }
     var rpm = R.int(3, 30) * 100, cm = R.int(4, 80) * 5; n = rpm / 60; A = cm * 1e-4; E = 2 * Math.PI * n * N * B * A;
     var g = { n: n, N: N, B: B, A: A };
-    var conv = [rpm + ' rev/min ' + DIV + ' 60 = ' + num(n, 4) + ' rev/s.', cm + ' cm² = ' + cm + ' ' + TIMES + ' 10^{' + MINUS + '4} = ' + num(A) + ' m².'];
+    var conv = [rpm + ' rev/min ' + DIV + ' 60 = ' + num(n, 4) + ' rev/s.', 'cm² ' + DIV + ' 10000 gives m²: ' + cm + ' ' + DIV + ' 10000 = ' + num(A) + ' m².'];
     var eLine = 'E_max = 2' + PI + 'nNBA = 2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + num(n, 4) + ' ' + TIMES + ' ' + N + ' ' + TIMES + ' ' + num(B) + ' ' + TIMES + ' ' + num(A) + ' = ' + num(E, L === 2 ? 1 : 3) + ' V.';
     var coil = 'A coil of ' + N + ' turns, each of ' + cm + ' cm², turns at ' + rpm + ' rev/min in a field of ' + num(B) + ' T.';
     if (L === 2) return number(coil + ' Find its peak EMF.' + dpNote(1), E, { dp: 1, unit: 'V', v: 'Emax', g: g }, conv.concat([eLine]));
@@ -2684,15 +2711,15 @@
       var th = R.pick([15, 20, 30, 40, 45, 60, 75, 110, 120, 135, 150, 210, 225, 240, 300, 330]), s = Math.sin(th * Math.PI / 180), e = E * s;
       g.th = th;
       return number(coil + ' Find the EMF when it has turned ' + th + DEG + ' from the position where the EMF is zero.' + dpNote(1), e, { dp: 1, unit: 'V', v: 'angle', g: g },
-        conv.concat([eLine, 'E = E_max sin ' + THETA + ' = ' + num(E, 3) + ' ' + TIMES + ' sin ' + th + DEG + ' = ' + num(E, 3) + ' ' + TIMES + ' ' + br(s, 6) + ' = ' + num(e, 1) + ' V.'].concat(th > 180 ? ['Past 180' + DEG + ' the sides cut the field the other way, so the EMF is negative.'] : [])));
+        conv.concat([eLine, 'The EMF is zero at 0' + DEG + ' and greatest at 90' + DEG + ', and sin 0' + DEG + ' = 0, sin 90' + DEG + ' = 1. So E = E_max sin ' + THETA + ' = ' + num(E, 3) + ' ' + TIMES + ' sin ' + th + DEG + ' = ' + num(E, 3) + ' ' + TIMES + ' ' + br(s, 6) + ' = ' + num(e, 1) + ' V.'].concat(th > 180 ? ['Past 180' + DEG + ' the sides cut the field the other way, so the EMF is negative.'] : [])));
     }
     var target, ns;
     do {   // 300 to 3600 rev/min, as machines turn
       N = R.int(2, 15) * 10; B = R.int(2, 12) * 0.05; cm = R.int(4, 80) * 5; A = cm * 1e-4; target = R.int(4, 60) * 5; ns = target / (2 * Math.PI * N * B * A);
     } while (ns < 5 || ns > 60);
-    conv[1] = cm + ' cm² = ' + cm + ' ' + TIMES + ' 10^{' + MINUS + '4} = ' + num(A) + ' m².';
+    conv[1] = 'cm² ' + DIV + ' 10000 gives m²: ' + cm + ' ' + DIV + ' 10000 = ' + num(A) + ' m².';
     return number('A coil of ' + N + ' turns, each of ' + cm + ' cm², turns in a field of ' + num(B) + ' T. How fast must it turn, in rev/s, for a peak EMF of ' + target + ' V?' + dpNote(2), ns, { dp: 2, unit: 'rev/s', v: 'find-n', g: { E: target, N: N, B: B, A: A } },
-      [conv[1], 'Rearrange E_max = 2' + PI + 'nNBA: n = E_max ' + DIV + ' (2' + PI + 'NBA).', 'n = ' + target + ' ' + DIV + ' (2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + N + ' ' + TIMES + ' ' + num(B) + ' ' + TIMES + ' ' + num(A) + ') = ' + num(ns, 2) + ' rev/s.']);
+      [conv[1], 'Divide E_max by the rest: n = E_max ' + DIV + ' (2' + PI + 'NBA).', 'n = ' + target + ' ' + DIV + ' (2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + N + ' ' + TIMES + ' ' + num(B) + ' ' + TIMES + ' ' + num(A) + ') = ' + num(ns, 2) + ' rev/s.']);
   });
   // Lesson 12: AC, sine waves and phasors.
   skill('me-elec', 'me-sine-eq', 'Sine wave equations', { calc: true, keys: [MINUS], hint: formula('v = V_m sin(ωt + φ).  f = ω ' + DIV + ' 2' + PI + '.  T = 1 ' + DIV + ' f.  degrees = radians ' + TIMES + ' 180 ' + DIV + ' ' + PI) }, function (L, R) {
@@ -2724,7 +2751,7 @@
   });
   skill('me-elec', 'me-rc-ac', 'An RC circuit on AC', { calc: true, hint: formula('X_C = 1 ' + DIV + ' (2' + PI + 'fC).  Z = ' + ROOT + '(R² + X_C²).  V_C = V ' + TIMES + ' X_C ' + DIV + ' Z.  lag = tan^{' + MINUS + '1}(R ' + DIV + ' X_C)') }, function (L, R) {
     var r, xc, z, f, C, V = R.pick([5, 10, 12, 20, 24]);
-    var lagWhy = 'The current leads the input by tan^{' + MINUS + '1}(X_C ' + DIV + ' R), and V_C lags the current by 90' + DEG + '. So V_C lags the input by tan^{' + MINUS + '1}(R ' + DIV + ' X_C).';
+    var lagWhy = 'The lag is the angle between the supply and V_C in the voltage triangle. V_R is opposite it and V_C is next to it, so cover T in TOA: tan = V_R ' + DIV + ' V_C. The same current flows through both, so that is R ' + DIV + ' X_C.';
     var zLine = function (dp) { return 'Z = ' + ROOT + '(R² + X_C²) = ' + ROOT + '(' + num(r) + '² + ' + num(xc, L === 1 ? null : 3) + '²) = ' + num(z, dp) + ' ' + OHM + '.'; };
     if (L === 1) {
       r = R.int(5, 100) * 10; xc = R.int(5, 100) * 10; z = Math.sqrt(r * r + xc * xc);
@@ -2746,20 +2773,20 @@
     if (R.bool()) {
       var vc = V * xc / z;
       return number(circ + ' Find the output voltage.' + dpNote(2), vc, { dp: 2, unit: 'V', v: 'Vc', g: g },
-        [xLine, zLine(3), 'The same current flows through both: I = V ' + DIV + ' Z, and V_C = I X_C.', 'V_C = V ' + TIMES + ' X_C ' + DIV + ' Z = ' + V + ' ' + TIMES + ' ' + num(xc, 3) + ' ' + DIV + ' ' + num(z, 3) + ' = ' + num(vc, 2) + ' V.']);
+        [xLine, zLine(3), 'The same current flows through R and C, so C takes its share of the supply, X_C out of Z.', 'V_C = V ' + TIMES + ' X_C ' + DIV + ' Z = ' + V + ' ' + TIMES + ' ' + num(xc, 3) + ' ' + DIV + ' ' + num(z, 3) + ' = ' + num(vc, 2) + ' V.']);
     }
     var lag = Math.atan(r / xc) * 180 / Math.PI;
     return number(circ + ' By how many degrees does the output lag the input?' + dpNote(1), lag, { dp: 1, unit: DEG, v: 'lag', g: g },
       [xLine, lagWhy, 'tan^{' + MINUS + '1}(' + r + ' ' + DIV + ' ' + num(xc, 3) + ') = ' + num(lag, 1) + DEG + '.']);
   });
-  skill('me-elec', 'me-phasor', 'Adding sine waves as phasors', { calc: true, keys: [MINUS], hint: rule('Split each wave into a horizontal part, V cos ' + PHI + ', and an upright part, V sin ' + PHI + '. Add the parts, or subtract them. The size is ' + ROOT + '(x² + y²). The angle is tan^{' + MINUS + '1}(y ' + DIV + ' x), with 180' + DEG + ' added or taken away when x is negative.') }, function (L, R) {
+  skill('me-elec', 'me-phasor', 'Adding sine waves as phasors', { calc: true, keys: [MINUS], hint: rule('Exactly 90' + DEG + ' apart, the two peaks are the short sides of a right-angled triangle: the size is ' + ROOT + '(a² + b²) and the angle tan^{' + MINUS + '1}(b ' + DIV + ' a). For any other gap, split each wave into a horizontal part, V cos ' + PHI + ', and an upright part, V sin ' + PHI + '. Add the parts, or subtract them. The size is ' + ROOT + '(x² + y²). The angle is tan^{' + MINUS + '1}(y ' + DIV + ' x), with 180' + DEG + ' added or taken away when x is negative.') }, function (L, R) {
     var A, B, a, b, sub, x, y, size, ang;
     var wave = function (amp, deg) { return amp + ' sin(ωt' + (deg ? ' ' + (deg < 0 ? MINUS : '+') + ' ' + Math.abs(deg) + DEG : '') + ')'; };
     if (L === 1) {
       A = R.int(2, 30) * 5; B = R.int(2, 30) * 5; b = R.bool() ? 90 : -90; size = Math.sqrt(A * A + B * B);
       var two = nb('v_1 = ' + wave(A, 0)) + ' and ' + nb('v_2 = ' + wave(B, b));   // each wave kept whole, the pair free to wrap
       if (R.bool()) return number('Two voltages ' + two + ' are added. Find the amplitude of the sum.' + dpNote(1), size, { dp: 1, unit: 'V', v: 'size90', g: { A: A, a: 0, B: B, b: b, sub: false } },
-        ['They are 90' + DEG + ' apart, so the phasors make a right angle.', 'Size = ' + ROOT + '(' + A + '² + ' + B + '²) = ' + ROOT + (A * A + B * B) + ' = ' + num(size, 1) + ' V.']);
+        ['They are exactly 90' + DEG + ' apart, so the two peaks are the short sides of a right-angled triangle, and the sum is the long side.', 'Size = ' + ROOT + '(' + A + '² + ' + B + '²) = ' + ROOT + (A * A + B * B) + ' = ' + num(size, 1) + ' V.']);
       ang = Math.atan(B / A) * 180 / Math.PI * (b < 0 ? -1 : 1);
       return number('Two voltages ' + two + ' are added. Find the phase angle of the sum in degrees, negative if it lags.' + dpNote(1), ang, { dp: 1, unit: DEG, v: 'phase90', g: { A: A, a: 0, B: B, b: b, sub: false } },
         ['v_1 lies along the horizontal and v_2 points straight ' + (b > 0 ? 'up' : 'down') + '.', 'tan^{' + MINUS + '1}(' + B + ' ' + DIV + ' ' + A + ') = ' + num(Math.abs(ang), 1) + DEG + ', ' + (b > 0 ? 'above the horizontal, so it leads: ' : 'below the horizontal, so it lags: ') + num(ang, 1) + DEG + '.']);

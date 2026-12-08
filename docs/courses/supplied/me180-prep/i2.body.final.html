@@ -225,6 +225,7 @@
   // Spot the slip: a winch drum 320 mm across turns 210°. Line 3 slips: it puts θ into s = rθ in degrees.
   const SD_D = 320, SD_DEG = 210, SD_R = SD_D / 2, SD_TH = toRad(SD_DEG), SD_TH3 = +SD_TH.toFixed(3);
   const SD_S = arcLen(SD_R, SD_TH), SD_TURN = TAU * SD_R, SD_SLIPV = arcLen(SD_R, SD_DEG);
+  const SD_SHARE = SD_DEG / 360, SD_SHARE3 = +SD_SHARE.toFixed(3);          // the share of a turn, the simple route for degrees
   // Each line: what it shows, worked by the rule it shows, and the rule it should follow.
   const SLIP_AT = 2;
   const SLIP_LINES = [
@@ -233,7 +234,7 @@
     { s: '_s_ = _rθ_ = ' + num(SD_R, 0) + ' × ' + SD_DEG + ' = ' + grp(SD_SLIPV) + ' mm', right: () => arcLen(SD_R, SD_TH3), slipped: () => arcLen(SD_R, SD_DEG), dp: 0 },
     { s: 'One turn: 2π × ' + num(SD_R, 0) + ' = ' + grp(SD_TURN) + ' mm', right: () => TAU * SD_R, dp: 0 },
   ];
-  const SLIP_FIX = '_s_ = _rθ_ = ' + num(SD_R, 0) + ' × ' + num(SD_TH3, 3) + ' = ' + num(SD_S, 0) + ' mm';
+  const SLIP_FIX = '_s_ = ' + SD_DEG + ' ÷ 360 × ' + grp(SD_TURN) + ' = ' + num(SD_S, 0) + ' mm';
   const LINES = SLIP_LINES.map((l, k) => 'Line ' + (k + 1));
 
   // The circle screens' still: the arrow at 120°.
@@ -348,15 +349,15 @@
       hint: 'Split the frame with its height first. You have O and want H, so cover H in SOH. More in Trigonometry, lesson 1.',
       why: `First, the 60 mm height splits the frame into two right-angled triangles. Next, name the sides. The 60 mm height is opposite the 0.7 rad angle, and the sloping side is the hypotenuse. Then cover H in SOH: H = O ÷ sin θ = 60 ÷ sin 0.7. Last, work it out with the calculator in radians: 60 ÷ ${num(Math.sin(ISO_T), 4)} = ${num(ISO_SIDE, 1)} mm.` },
     { show: true, pic: 'sinrule', name: 'The sine rule', vb: 200, dur: 3.8,
-      text: `What if a known side faces a known angle? Use the *sine rule*: a ÷ sin A = b ÷ sin B = c ÷ sin C. Each side over the sine of its facing angle is the same. So the longest side always faces the largest angle. First, pair them: ${num(SIDE_A, 2)} m faces ${SA}°, and ${SC} m faces C. Next, to find an angle, write it upside down: sin C ÷ ${SC} = sin ${SA}° ÷ ${num(SIDE_A, 2)}. Then multiply both sides by ${SC}: sin C = ${SC} × sin ${SA}° ÷ ${num(SIDE_A, 2)} = ${num(SIN_C, 3)}. Last, undo the sin: C = sin⁻¹ ${num(SIN_C, 3)} = ${num(ANG_C, 1)}°.` },
-    { kind: 'typed', pic: 'phangle', name: 'The resultant\'s angle', vb: 222, rdur: 1.6,
+      text: `What if a known side faces a known angle? Use the *sine rule*: a ÷ sin A = b ÷ sin B = c ÷ sin C. Each side over the sine of its facing angle is the same. So the longest side always faces the largest angle. To find an angle, use it this way round: sin of the angle you want = the side it faces × sin of the known angle ÷ the side facing the known angle. First, pair them: ${num(SIDE_A, 2)} m faces ${SA}°, and ${SC} m faces C. Next, put in: sin C = ${SC} × ${num(sinD(SA), 4)} ÷ ${num(SIDE_A, 2)} = ${num(SIN_C, 3)}. Last, undo the sin: C = sin⁻¹ ${num(SIN_C, 3)} = ${num(ANG_C, 1)}°.` },
+    { kind: 'typed', pic: 'phangle', name: 'The resultant\'s angle', vb: 222, rdur: 1.9,
       ans: 'rang', alabel: 'Angle', unit: '°', answer: +RES_ANG.toFixed(1), decimals: 1, want: '28.9°', mark: '28.9°',
       slips: [{ value: +(Math.asin(P1 * sinD(PJ) / RES1) * DEG).toFixed(1), hint: 'That uses the 80 V side. The angle you want faces the 200 V side.' },
         { value: +(RES_ANG * RAD).toFixed(3), hint: 'That is the angle in radians. Give it in degrees.' }],
       task: 'Back to the two phasors. The resultant is 266.3 V. What angle does it make with the 80 V phasor?',
-      hint: 'Use the sine rule, a ÷ sin A = b ÷ sin B = c ÷ sin C. Start by pairing each angle with the side it faces. More in Trigonometry, lesson 4.',
-      why: `First, pair them. The angle you want faces the 200 V side. The 140° faces the 266.3 V resultant. Next, write it upside down: sin θ ÷ 200 = sin 140° ÷ 266.3. Then multiply both sides by 200: sin θ = 200 × sin 140° ÷ 266.3 = ${num(P2 * sinD(PJ) / RES1, 3)}. Last, undo the sin: θ = sin⁻¹ ${num(P2 * sinD(PJ) / RES1, 3)} = ${num(RES_ANG, 1)}°. It faces a shorter side than the resultant, so it is acute.` },
-    { kind: 'pick', pic: 'slip', name: 'Spot the slip', vb: (sv) => (sv ? 300 : 262), rdur: 1.2,
+      hint: 'To find an angle: sin of the angle you want = the side it faces × sin of the known angle ÷ the side facing the known angle. More in Trigonometry, lesson 4.',
+      why: `First, pair them. The angle you want faces the 200 V side. The 140° faces the 266.3 V resultant. Next, put in the numbers: sin θ = 200 × sin 140° ÷ 266.3 = 200 × ${num(sinD(PJ), 4)} ÷ 266.3 = ${num(P2 * sinD(PJ) / RES1, 3)}. Last, undo the sin: θ = sin⁻¹ ${num(P2 * sinD(PJ) / RES1, 3)} = ${num(RES_ANG, 1)}°. It faces a shorter side than the resultant, so it is acute.` },
+    { kind: 'pick', pic: 'slip', name: 'Spot the slip', vb: (sv) => (sv ? 300 : 262), rdur: 1.6,
       task: 'A winch drum ' + SD_D + ' mm across turns through ' + SD_DEG + '°. Here is the working for the cable it pays off. Which line holds the slip?',
       read: 'The question is which line of the working holds the slip.',
       opts: LINES, want: LINES[SLIP_AT],
@@ -364,7 +365,7 @@
         'Line 2': 'Line 2 is right. Multiplying by π ÷ 180 turns ' + SD_DEG + '° into ' + num(SD_TH, 3) + ' rad.',
         'Line 4': 'Line 4 is right. One whole turn pays off one circumference, 2π × ' + num(SD_R, 0) + ' = ' + grp(SD_TURN) + ' mm.' },
       hint: 'Check each line against its rule, starting at line 1.',
-      why: `First, find the slip. Line 3 puts ${SD_DEG}, in degrees, into s = rθ. That rule needs θ in radians. Next, put it right: s = ${num(SD_R, 0)} × ${num(SD_TH3, 3)} = ${num(SD_S, 0)} mm. Last, check it. That is just over half of one turn's ${grp(SD_TURN)} mm, as ${SD_DEG}° is just over half a turn.` },
+      why: `First, find the slip. Line 3 puts ${SD_DEG}, in degrees, into s = rθ. That rule needs θ in radians. Next, put it right the simple way, with the share of a turn. ${SD_DEG}° is ${SD_DEG} ÷ 360 = ${num(SD_SHARE, 3)} of a turn. One turn pays off π × ${SD_D} = ${grp(SD_TURN)} mm. So s = ${num(SD_SHARE, 3)} × ${grp(SD_TURN)} = ${num(SD_S, 0)} mm. Last, s = rθ is the same sum in radians: ${num(SD_R, 0)} × ${num(SD_TH3, 3)} = ${num(SD_S, 0)} mm.` },
   ];
   const FINISH = 'Work arcs, sectors and turning speeds in radians. Find a side of a right-angled triangle with SOH CAH TOA: cover the side you want. Use the *cosine rule* when the known angle sits between two known sides. Use the *sine rule* when a known side faces a known angle. A bar or a shaft holds its end area times its length.';
   const DEMO_END = 360, TURN = 3.4;
@@ -1009,11 +1010,11 @@
     fixed(90, 151, '_c_ = ' + SC + ' m', 'tb');
     part(A(0.6), 0, () => seg(Av, Bv, 'side2'));
     part(A(2.9), 0, () => { arcLine(Cv, 30, 180 - ANG_C, 180, 'wg'); fixed(Cv[0] + 4, Cv[1] + 20, '_C_ = ' + num(ANG_C, 1) + '°', 'nv', 'end'); });
-    REC.rows = [{ s: '1. Pair them: ' + num(SIDE_A, 2) + ' m faces ' + SA + '°, ' + SC + ' m faces _C_', a: A(2.0) },
-      { s: '2. Write it upside down: sin _C_ ÷ ' + SC + ' = sin ' + SA + '° ÷ ' + num(SIDE_A, 2), a: A(2.3) },
-      { s: '3. Multiply both sides by ' + SC + ': sin _C_ = ' + SC + ' × sin ' + SA + '° ÷ ' + num(SIDE_A, 2) + ' = ' + num(SIN_C, 3), a: A(2.6) },
-      { s: '4. Undo the sin: _C_ = sin⁻¹ ' + num(SIN_C, 3) + ' = ' + num(ANG_C, 1) + '°', a: A(2.9), end: true }];
-    REC.said = 'The frame triangle again, with its 8.51 m side facing the 125° angle and its 3.5 m side facing angle C. The sine rule, written upside down, finds C, 19.7°.';
+    REC.rows = [{ s: 'To find an angle: sin _C_ = _c_ × sin _A_ ÷ _a_', a: A(1.7) },
+      { s: '1. Pair them: ' + num(SIDE_A, 2) + ' m faces ' + SA + '°, ' + SC + ' m faces _C_', a: A(2.1) },
+      { s: '2. Put in: sin _C_ = ' + SC + ' × sin ' + SA + '° ÷ ' + num(SIDE_A, 2) + ' = ' + SC + ' × ' + num(sinD(SA), 4) + ' ÷ ' + num(SIDE_A, 2) + ' = ' + num(SIN_C, 3), a: A(2.5) },
+      { s: '3. Undo the sin: _C_ = sin⁻¹ ' + num(SIN_C, 3) + ' = ' + num(ANG_C, 1) + '°', a: A(2.9), end: true }];
+    REC.said = 'The frame triangle again, with its 8.51 m side facing the 125° angle and its 3.5 m side facing angle C. The sine rule, used to find an angle, gives C, 19.7°.';
   }
 
   // ---------- screens 10 and 14: two phasors tip to tail ----------
@@ -1046,8 +1047,9 @@
     const q = pol(PO, 50, 12);
     if (!c.sv) fixed(q[0], q[1] + 5, '?', 'big');
     else part(B(0.5), 0, () => fixed(q[0], q[1] + 5, num(RES_ANG, 1) + '°', 'nv'));
-    REC.rows = c.sv ? [{ s: 'sin θ ÷ 200 = sin 140° ÷ 266.3', a: B(0.8) },
-      { s: 'sin θ = ' + num(P2 * sinD(PJ) / RES1, 3) + ', so θ = ' + num(RES_ANG, 1) + '°', a: B(1.1) }] : [];
+    REC.rows = c.sv ? [{ s: '1. Pair them: 200 V faces _θ_, 266.3 V faces 140°', a: B(0.8) },
+      { s: '2. Put in: sin _θ_ = 200 × sin 140° ÷ 266.3 = 200 × ' + num(sinD(PJ), 4) + ' ÷ 266.3 = ' + num(P2 * sinD(PJ) / RES1, 3), a: B(1.1) },
+      { s: '3. Undo the sin: _θ_ = sin⁻¹ ' + num(P2 * sinD(PJ) / RES1, 3) + ' = ' + num(RES_ANG, 1) + '°', a: B(1.4) }] : [];
     REC.said = 'The two phasors and their 266.3 V resultant.' + (c.sv ? ' The resultant makes 28.9° with the 80 V phasor.' : ' The angle between the resultant and the 80 V phasor is asked for.');
   }
 
@@ -1168,10 +1170,12 @@
     // Once found: the line put right, under the working.
     const yf = y0 + dy * SLIP_LINES.length + 10;
     if (c.sv) part(B(0.5), 0, () => { fixed(14, yf, String(SLIP_AT + 1), 'nv'); fixed(38, yf, SLIP_FIX, 'nv', 'start'); });
-    REC.rows = [];
+    REC.rows = c.sv ? [{ s: '1. Take the share of a turn: ' + SD_DEG + ' ÷ 360 = ' + num(SD_SHARE, 3), a: B(0.6) },
+      { s: '2. Times one turn, π × ' + SD_D + ' = ' + grp(SD_TURN) + ' mm: _s_ = ' + num(SD_SHARE, 3) + ' × ' + grp(SD_TURN) + ' = ' + num(SD_S, 0) + ' mm', a: B(0.85) },
+      { s: '3. Same sum by _s_ = _rθ_, in radians: ' + num(SD_R, 0) + ' × ' + num(SD_TH3, 3) + ' = ' + num(SD_S, 0) + ' mm', a: B(1.1) }] : [];
     REC.slipLines = SLIP_LINES.length;
     REC.said = 'A winch drum ' + SD_D + ' mm across turned through ' + SD_DEG + '°, and four numbered lines of working for the cable it pays off.' +
-      (c.sv ? ' Line 3 is struck through in red, and the right line 3 is written below: ' + strip(SLIP_FIX) + '.' : ' One line holds a slip.');
+      (c.sv ? ' Line 3 is struck through in red, and the right line 3 is written below by the share of a turn: ' + strip(SLIP_FIX) + '. s = rθ gives the same sum: ' + num(SD_R, 0) + ' × ' + num(SD_TH3, 3) + ' = ' + num(SD_S, 0) + ' mm.' : ' One line holds a slip.');
   }
 
   // Drop a line: the right-angled triangle under the arrow, each side named from θ.
@@ -1451,6 +1455,12 @@
       if (k !== SLIP_AT) return !l.slipped && dpOk(l.right());
       return dpOk(l.slipped()) && !near(l.slipped(), l.right(), 1) && strip(l.s) !== strip(SLIP_FIX) && lastNum(SLIP_FIX) === +SD_S.toFixed(0);
     }) && SLIP_LINES.filter((l) => l.slipped).length === 1 && lastNum(SLIP_FIX) === 586 && lastNum(SLIP_LINES[SLIP_AT].s) === 33600);
+  K.check('The sine rule, used to find an angle: sin 125° = 0.8192, so sin C = 3.5 × 0.8192 ÷ 8.51 = 0.337 and C = 19.7°; sin 140° = 0.6428, so sin θ = 200 × 0.6428 ÷ 266.3 = 0.483 and θ = 28.9°', () =>
+    num(sinD(SA), 4) === '0.8192' && num(SC * +sinD(SA).toFixed(4) / +SIDE_A.toFixed(2), 3) === '0.337' && num(SIN_C, 3) === '0.337' &&
+    num(sinD(PJ), 4) === '0.6428' && num(P2 * +sinD(PJ).toFixed(4) / RES1, 3) === '0.483' && num(P2 * sinD(PJ) / RES1, 3) === '0.483' && num(RES_ANG, 1) === '28.9');
+  K.check('The drum by the share of a turn: 210 ÷ 360 = 0.583 of one 1,005 mm turn (π × 320) is 586 mm, the same as s = rθ = 160 × 3.665', () =>
+    num(SD_SHARE, 3) === '0.583' && grp(PI * SD_D) === '1,005' && near(PI * SD_D, SD_TURN, 1e-9) && Math.round(SD_SHARE3 * +SD_TURN.toFixed(0)) === 586 &&
+    near(SD_SHARE * SD_TURN, SD_S, 1e-9) && num(SD_S, 0) === '586' && Math.round(SD_R * SD_TH3) === 586);
   K.check('Every pick step offers two to four answers holding its answer, and each wrong answer has its own hint saying why that line is right', () =>
     STEPS.every((d) => d.kind !== 'pick' || (d.opts.length >= 2 && d.opts.length <= 4 && d.opts.indexOf(d.want) >= 0 &&
       d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o] && d.hints[o].indexOf(o + ' is right') === 0)))));
