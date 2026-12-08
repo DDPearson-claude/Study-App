@@ -1,0 +1,456 @@
+{
+  "iid": "i9",
+  "title": "Breakers on the board: the ACB and its family",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is Close being refused, with its reason shown. It stays refused until the springs are charged and the breaker is racked to TEST or CONNECTED. You see it when you rack it, charge it and press Close.",
+    "title": "The ACB and its family",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Screen",
+        "min": 0,
+        "max": 15,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "Small screens share three cards. Some show an idea and some ask you to try it.\n\nCard 1, The family. It draws a main board as three tiers, top to bottom. ACBs sit at the top, on the generators, the bus-tie, shore and a big feeder. Moulded-case breakers sit in the middle, on the feeders. Small breakers sit at the bottom, on final circuits. Press a tier, or its button, to open its panel. The buttons read ACBs, Moulded and Small. Each panel gives the tier's job, how it is built, its US Navy names and the name you know ashore. The largest ACB frame takes up to 4000 A at 450 V. The moulded-case panel names the AQB, which trips by itself, and the NQB, which only switches. The AQB-LF has fuses built in. The small panel names the ALB and its twin, the NLB, at 125 V and below.\n\nCard 2, The ACB in its cradle. It shows one ACB from the side, in its fixed cradle. The cradle holds two primary contacts, one to the busbar and one to the feeder. It also holds a secondary block for the control wiring. The breaker carries a main contact and an arcing contact, drawn for one pole, with the arc chute above. It also carries the closing springs, with a flag that reads Charged or Discharged. A second flag shows its position, and the trip unit sits below. A lamp shows Feeder live. A line across the top names a refusal, or the stage of a trip.\n\nRack out and Rack in move it between CONNECTED, TEST and DISCONNECT. In CONNECTED both pairs of contacts are made. In TEST only the secondary pair is made. In DISCONNECT both pairs are apart, and on the design drawn it cannot be closed. Rack it only when it is open. While it is closed, the line reads Open it first.\n\nCharge, Close and PUSH OFF work the breaker. Close works only with the springs charged, in TEST or CONNECTED, and a close empties the springs. A refusal names its reason: Springs not charged, or DISCONNECT: cannot close. Feeder live lights only when it is closed in CONNECTED. PUSH OFF opens it in any position. A trip with Close held in opens it and keeps it open, because it is trip free.\n\nApply fault plays a trip slowly, once the breaker is closed in CONNECTED. The main contacts part first, while the arcing contacts carry the current. The arcing contacts part last. The arc's own magnetic field blows it up into the chute. There the plates split it, and it goes out. On a question, the trip's captions wait for your answer.\n\nThe trip unit adds Ir, 1000 A or 800 A, and the Fault slider, M, from 0.5 to 20 × Ir in steps of 0.5. A strip shows the bands, with the deciding band lit. The highest pickup passed sets the time. Long-time picks up above 1 × Ir and waits 360 ÷ M² s, a sketch. Short-time picks up at 4 × Ir and waits 0.3 s. Instantaneous picks up at 12 × Ir and opens in 0.02 s. The readouts are Fault current, Band and Trip time. A worked panel writes the three steps for the fault shown: find M, pick the band, work the time. On a question it appears once you answer.\n\nCard 3, Ratings at 440 V. It checks an example ACB against the board's fault current. A slider sets it from 0 to 120 kA in steps of 0.1, starting at 18.9 kA. Each check is a numbered row, with a bar against its rating line and its working written under it. Break compares the fault current with Icu, 100 kA. Close onto compares the first peak, 2.83 × the fault current, with Icm, 220 kA peak. Hold on compares the fault current with Icw, 85 kA for 1 s. A row turns red past its rating. A readout shows the First peak. The same card also draws the wait as a time line. Short-time's 0.3 s wait sits inside Icw's 1 s, while the feeder breaker clears the fault first.",
+    "ignores": "The ACB is drawn as one pole in outline. Its cradle is drawn as two primary contacts and one secondary block. The trip unit's bands are a sketch drawn as sharp lines. A real band starts a little above its pickup and spreads over a range of times. The fault current is held steady while the trip unit times it. A generator's own fault current falls within cycles, as in lesson 3. Long times are played fast. The trip is played slowly. The ratings card uses lesson 3's cautious 2.83 ceiling for the first peak. The wait's time line gives the feeder breaker no time of its own. Lesson 6's interlocks with other breakers are left out. The springs charge at a tap, whether by motor or by hand.",
+    "numbers": [
+      {
+        "label": "Screen (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Largest naval ACB frame, continuous current, in A",
+        "value": 4000,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "Largest naval ACB frame, voltage, in V",
+        "value": 450,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "ALB and NLB, highest voltage, in V",
+        "value": 125,
+        "kind": "constant",
+        "source": 4
+      },
+      {
+        "label": "Example board line voltage, in V",
+        "value": 440,
+        "kind": "assumed"
+      },
+      {
+        "label": "Long-time setting Ir, opening, in A",
+        "value": 1000,
+        "kind": "control"
+      },
+      {
+        "label": "Long-time setting Ir, other choice, in A",
+        "value": 800,
+        "kind": "assumed"
+      },
+      {
+        "label": "Fault slider, opening, times Ir",
+        "value": 2,
+        "kind": "control"
+      },
+      {
+        "label": "Fault slider range, lowest, times Ir",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Fault slider range, highest, times Ir",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "Fault slider step, times Ir",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Long-time pickup, times Ir",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Long-time sketch constant, in s",
+        "value": 360,
+        "kind": "assumed"
+      },
+      {
+        "label": "Short-time pickup, times Ir",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Short-time delay, in s",
+        "value": 0.3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Instantaneous pickup, times Ir",
+        "value": 12,
+        "kind": "assumed"
+      },
+      {
+        "label": "Instantaneous opening time, in s",
+        "value": 0.02,
+        "kind": "assumed"
+      },
+      {
+        "label": "Long-time time at 2 × Ir, 360 ÷ 2², in s",
+        "value": 90,
+        "kind": "computed"
+      },
+      {
+        "label": "One rung on the prefix ladder, kA to A, times",
+        "value": 1000,
+        "kind": "computed"
+      },
+      {
+        "label": "2 kA at Ir 1000 A, 2000 ÷ 1000, times Ir",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "2 squared",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Trip unit middle fault, times Ir",
+        "value": 8,
+        "kind": "assumed"
+      },
+      {
+        "label": "Trip unit top fault, times Ir",
+        "value": 15,
+        "kind": "assumed"
+      },
+      {
+        "label": "Work the wait overcurrent, in kA",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Work the wait M, 3000 ÷ 1000",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Work the wait M squared, 3²",
+        "value": 9,
+        "kind": "computed"
+      },
+      {
+        "label": "Work the wait time, 360 ÷ 9, in s",
+        "value": 40,
+        "kind": "computed"
+      },
+      {
+        "label": "Work the wait slip: divided by M, 360 ÷ 3, in s",
+        "value": 120,
+        "kind": "computed"
+      },
+      {
+        "label": "Ir at 800 A overcurrent, in kA",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ir at 800 A M, 2000 ÷ 800",
+        "value": 2.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Ir at 800 A M squared, 2.5²",
+        "value": 6.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Ir at 800 A time, 360 ÷ 6.25, in s",
+        "value": 57.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Ir at 800 A slip: divided by M, 360 ÷ 2.5, in s",
+        "value": 144,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example fault, in kA",
+        "value": 6,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example M, 6000 ÷ 1000",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Example ACB Icu at 440 V, in kA",
+        "value": 100,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Example ACB Icm at 440 V, peak, in kA",
+        "value": 220,
+        "kind": "constant",
+        "source": 6
+      },
+      {
+        "label": "Example ACB Icw for 1 s, in kA",
+        "value": 85,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "Example ACB Icw for 3 s, in kA",
+        "value": 66,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "Icw stated time, short, in s",
+        "value": 1,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "Icw stated time, long, in s",
+        "value": 3,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "Icm over Icu, for Icu above 50 kA",
+        "value": 2.2,
+        "kind": "constant",
+        "source": 8
+      },
+      {
+        "label": "Icu above which the factor is 2.2, in kA",
+        "value": 50,
+        "kind": "constant",
+        "source": 8
+      },
+      {
+        "label": "First peak ceiling, 2 × √2",
+        "value": 2.83,
+        "kind": "computed"
+      },
+      {
+        "label": "Doubling of the normal peak",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Board fault current slider, opening (lesson 3), in kA",
+        "value": 18.9,
+        "kind": "control"
+      },
+      {
+        "label": "Board fault current slider range, lowest, in kA",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Board fault current slider range, highest, in kA",
+        "value": 120,
+        "kind": "assumed"
+      },
+      {
+        "label": "Board fault current slider step, in kA",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "First peak at 18.9 kA, 2.83 × 18.9, in kA",
+        "value": 53.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Ratings drag target fault current, in kA",
+        "value": 80,
+        "kind": "assumed"
+      },
+      {
+        "label": "First peak at 80 kA, 2.83 × 80, in kA",
+        "value": 226.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Largest fault within Icm, 220 ÷ 2.83, in kA",
+        "value": 77.7,
+        "kind": "computed"
+      },
+      {
+        "label": "Same, from 2 × √2 unrounded, in kA",
+        "value": 77.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip: using √2, 220 ÷ 1.414, in kA",
+        "value": 155.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip: doubling, 220 ÷ 2, in kA",
+        "value": 110,
+        "kind": "computed"
+      },
+      {
+        "label": "Which checks fail fault current, in kA",
+        "value": 90,
+        "kind": "assumed"
+      },
+      {
+        "label": "First peak at 90 kA, 2.83 × 90, in kA",
+        "value": 254.7,
+        "kind": "computed"
+      },
+      {
+        "label": "Phone width, in pixels",
+        "value": 360,
+        "kind": "assumed"
+      },
+      {
+        "label": "Why it waits: the short-time wait drawn inside Icw's 1 s, in s",
+        "value": 0.3,
+        "kind": "assumed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "An ACB is the big breaker at the top of the board. You rack it into its cradle, charge its springs and close it. Its trip unit then opens it on a fault, at a time you set.\n\n**1. Three families on one board**\nWhich breaker goes where? Ashore you know three: the ACB, the MCCB and the MCB. A main board has the same three families. Each is sized for the current where it sits. ACBs connect the generators to the board. They also take the bus-tie, some shore connections and some larger feeders.[^9] The largest frame carries 4000 A at 450 V.[^3] An ACB's main contacts break in air, in an open metal frame. Moulded-case breakers sit in insulated housings and protect the feeders. Small breakers sit on final circuits at 125 V and below.[^4] In US Navy terms, the moulded-case AQB trips by itself on overcurrent. One moulded-case type, the NQB, has no automatic trip. It only switches.[^10] The AQB-LF has fuses built in, for a higher fault level. The small ALB does your MCB's job, and its twin, the NLB, only switches.\n\n**2. Racked in its cradle**\nHow do you take an ACB off the board? You rack it out of its cradle. The breaker is a removable part, and the cradle is fixed. A flag shows its position. In CONNECTED, the primary contacts join it to the busbar and the feeder. The secondary contacts join its control wiring. In TEST only the secondary contacts are made. So in TEST you can close and trip it with the feeder dead. In DISCONNECT both pairs are apart. On the design drawn here, it then cannot be closed.[^1] Open it before you rack it.\n\n**3. Springs close it**\nWhy springs? So the contacts meet fast, however you press Close. A slow close would let them arc as they meet. A motor charges the [[closing springs]], or you use the charging handle. Close releases them, and the contacts snap shut. PUSH OFF opens it, with or without control power.\n\n**4. A trip wins: trip free**\nWhat if a trip comes while you hold Close in? A trip wins, even with Close held in. That is called [[trip free]]. It opens at any point in the closing stroke.[^11] It will not close again until Close is let go and then pressed again.[^12] Without that, a held Close could keep shutting it back onto the fault.\n\n**5. The arcing contacts take the arc**\nLesson 2's arc has to be cooled in the chute. Which contacts carry it there? Each pole has main contacts. They carry the load, and any fault, while closed. Beside them sit [[arcing contacts]]. They close first and open last.[^2] On a trip the main contacts part first. The arcing contacts still carry the current. So the main contacts part without burning. Then the arcing contacts part. The arc's own magnetic field blows it up into the chute. There it is split and cooled. On AC it goes out at a current zero.\n\n**6. The trip unit picks the time**\nHow long does it wait? First ask: how many times Ir is the fault? That is M. Ir is the long-time setting. Then the rule from lesson 4 decides.\nRule: the highest pickup passed sets the time.\nLong-time picks up above 1 × Ir. It waits 360 ÷ M² s. Read that as 360 divided by M squared, in seconds. That curve is a sketch. Short-time picks up at 4 × Ir and waits 0.3 s. Instantaneous picks up at 12 × Ir. Take Ir at 1000 A and a 2 kA overcurrent.\n1. Find M: 2 kA = 2000 A, one rung on the prefix ladder. So M = 2000 ÷ 1000 = 2.\n2. Pick the band: 2 is past 1 and short of 4, so long-time.\n3. Work the time: t = 360 ÷ 2² = 360 ÷ 4 = 90 s.\n\n**7. Other ways it opens**\nWhat else can open it? After a trip, the unit shows the cause of trip. A shunt trip opens it on a remote signal, whatever the load. An undervoltage release opens it when its coil loses voltage. In US Navy practice, a ship's service generator's breaker must also have reverse power protection.[^13] And a breaker on a warship must ride out shock. Under the US Navy's shock test, a grade A breaker fails if the shock trips it.[^14]\n\n**8. What it must survive**\nWhat must an ACB survive on a fault? Three things: break it, close onto its first peak, and carry it while it waits. Each has a rating. Take an example ACB at 440 V. Icu is the ultimate breaking capacity, the most it can break: 100 kA.[^5] Icm is the making capacity, the highest peak it can close onto: 220 kA.[^6] Icw is the [[short-time withstand current]], what it can carry for a stated time without damage.[^15] Here it is 85 kA for 1 s, or 66 kA for 3 s.[^7] The letters help: u for ultimate, m for making, w for withstand. The first peak can reach 2.83 × the fault current, as in lesson 3. Check lesson 3's board, 18.9 kA.\n1. Break: 18.9 kA against Icu's 100 kA. It passes.\n2. Close onto: first peak = 2.83 × 18.9 = 53.5 kA, against Icm's 220 kA. It passes.\n3. Hold on: 18.9 kA against Icw's 85 kA for 1 s. It passes.\nFor an Icu of 50 kA or more, Icm is rated at 2.2 × Icu.[^8] 2.2 is less than 2.83. So for a breaker rated this way, the cautious peak check fails before the breaking check does. A full calculation of the real peak usually gives less than 2.83 ×.\n\n**9. Why it waits**\nWhy does the ACB wait at all? So the moulded-case breaker on the faulty feeder clears the fault first. That is lesson 5's discrimination. To wait for it, the ACB's instantaneous is switched off, as in lesson 4. Short-time then carries the whole fault for 0.3 s. Icw is 85 kA for 1 s. Its 0.3 s wait is inside that 1 s, so 85 kA is the figure to check against.\n\nThis picture is simplified. It sketches the trip unit's bands as lines and draws one pole.\n\nOn a short at a pump, this is the breaker at the top of the chain. It waits while the pump's own breaker opens. It must carry the fault until then.\n\n**An ACB closes on charged springs. It opens on a trip, even with Close held. Its arcing contacts take the arc. It must break, close onto and carry the board's fault: Icu, Icm and Icw.**"
+  },
+  "analogy": {
+    "text": "An automatic centre punch works like an ACB's closing springs. You press it slowly, and that loads its spring. At the end the spring lets go and strikes. The blow is the same however gently you pressed. An ACB's springs shut its contacts the same way, however Close is pressed.",
+    "breaks": "A punch loads and fires in one push. An ACB keeps its springs charged until Close, and a motor can charge them. Nothing in a punch matches a trip that wins over a held Close."
+  },
+  "practice": {
+    "text": "- Safety first: rack, close and open a breaker only under the board's procedure. Where the design allows, do it with the door shut.\n- Open it before you rack it.\n- To prove the close and trip circuits with the feeder dead, rack to TEST.\n- To take it off the board for work, rack to DISCONNECT. Both pairs of contacts are then apart.\n- If Close is refused, find the reason: springs not charged, the wrong position, a dead undervoltage release, or an interlock from lesson 6.\n- Synchronise before you close a generator's ACB onto a live board, as in lesson 6.\n- After a trip, read the cause of trip first. Find and clear the fault before you close again.\n- Check each ACB's ratings against the fault level where it sits: Icu for breaking, Icm for the first peak and Icw for any short-time delay.\n- In US Navy ratings, an ACB's fault ratings are symmetrical. The other types are rated asymmetrical.[^16] Compare like with like.\n- In US Navy practice, routine care on board is cleaning, inspection and lubrication. Deeper repairs go to an overhaul point. Older arc chutes can contain asbestos. Inspect them only racked out, under their procedure.[^17]\n\n**Rules of thumb:** ACB at the top, moulded-case on feeders, small breakers on final circuits. TEST proves the controls with the feeder dead. A trip wins over a held Close. For a trip time: find M, pick the band, work the time. For the ratings: u for ultimate, m for making, w for withstand.\n\n**Worked example:** An ACB has Ir at 1000 A. Short-time picks up at 4 × Ir and waits 0.3 s. Instantaneous picks up at 12 × Ir. A 6 kA fault flows.\n1. Find M: 6 kA = 6000 A, so M = 6000 ÷ 1000 = 6.\n2. Pick the band: 6 is past 4 and short of 12, so short-time.\n3. Work the time: short-time waits 0.3 s.\nThe board's fault level is 18.9 kA, past 12 × Ir. So its instantaneous is switched off, as in lesson 4, and it waits for the feeder breaker. Now check its ratings.\n1. Break: 18.9 kA against Icu's 100 kA. It passes.\n2. Close onto: 2.83 × 18.9 = 53.5 kA against Icm's 220 kA. It passes.\n3. Hold on: 18.9 kA against Icw's 85 kA for 1 s. Its 0.3 s wait is inside that 1 s. It passes.\n\n**Common mistakes**\n- Taking an NQB for protection. It has no automatic trip.\n- Thinking TEST puts power on the feeder. Only the secondary contacts are made.\n- Holding Close to keep a breaker in against a trip. It is trip free.\n- Dividing by M instead of M squared on long-time.\n- Checking Icu alone. On a big board the first peak against Icm can fail first.\n- Forgetting Icw when you set a short-time delay."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Westinghouse/BCS technical manual: Navy type ACB-3200HR and ACB-4000HR, protection and disconnected position",
+      "url": "https://bcsswitchgear.com/wp-content/uploads/2019/08/7920-32-855-4c1.pdf",
+      "quote": "Shock Classification. ... Class HI ... Long Delay Tripping Short Delay Tripping ... instantaneous Tripping ... In this position both the primary and secondary disconnect fingers are disconnected and the movable component is trip free and cannot be closed manually."
+    },
+    {
+      "n": 2,
+      "title": "NAVEDTRA Gas Turbine Systems Technician (tpub): arcing contacts close first, open last",
+      "url": "http://navyaviation.tpub.com/14113/Aqb-A250-Circuit-Breaker-A-Front-View-B-With-Cover-Removed-C-Shunt-Trip-270.html",
+      "quote": "arranged that when the circuit is closed, the ... arcing contacts close first. ... When the circuit opens, the main contacts ... open first. The current is then flowing through ... the arc contacts, which prevents burning of the"
+    },
+    {
+      "n": 3,
+      "title": "EDQP SD-311 Electrical Power Distribution (US Navy design data): ACB use and trip features",
+      "url": "http://www.doerry.org/norbert/MarineElectricalPowerSystems/references/S_EDQP_SD-311/EDQP%20SD-311%20Electrical%20Power%20Distribution.pdf",
+      "quote": "The type ACB circuit breaker is used in large current capacity circuits, such as gen- erator, bus-tie ... maximum continuous current of 4000 amps at 450 volts and can provide long time delay, short time delay and instantaneous overcurrent protection."
+    },
+    {
+      "n": 4,
+      "title": "QPL-17588: ALB-1 and NLB-1 circuit breakers, 125 volts and below (DLA ASSIST)",
+      "url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=93631",
+      "quote": "Circuit Breakers (Automatic - ALB-1) and Switch, Toggle (Circuit Breaker, Non-Automatic - NLB-1) Air, Insulated Housing, 125 Volts and Below, A.C. and D.C., (Naval Shipboard use)"
+    },
+    {
+      "n": 5,
+      "title": "ABB SACE Emax 2/ML low-voltage air circuit breakers for naval applications: Icu",
+      "url": "https://library.e.abb.com/public/227bcf12e05546439215f0b81c7126cb/1SDC200068B0201_ABB_Emax2ML_Brochure_low.pdf?x-sign=5IgqpadYwbmMbrJBFk6yLJ8EnuLxfzoaoSLQ%2FFimqjY0MfzVYz1B8lQPxQj1UEue",
+      "quote": "Rated ultimate short-circuit breaking capacity Icu 400-415 V [kA] 66 85 100 66 100 150 100 150 440 V [kA] 66 85 100 66 100 150 100 150 500-525 V"
+    },
+    {
+      "n": 6,
+      "title": "ABB SACE Emax 2/ML low-voltage air circuit breakers for naval applications: Icm",
+      "url": "https://library.e.abb.com/public/227bcf12e05546439215f0b81c7126cb/1SDC200068B0201_ABB_Emax2ML_Brochure_low.pdf?x-sign=5IgqpadYwbmMbrJBFk6yLJ8EnuLxfzoaoSLQ%2FFimqjY0MfzVYz1B8lQPxQj1UEue",
+      "quote": "Rated short-circuit making capacity (peak value) Icm 400-415 V [kA] 145 187 220 145 220 330 220 330 440 V [kA] 145 187 220 145 220 330 220 330 500-525 V"
+    },
+    {
+      "n": 7,
+      "title": "ABB SACE Emax 2/ML low-voltage air circuit breakers for naval applications: Icw",
+      "url": "https://library.e.abb.com/public/227bcf12e05546439215f0b81c7126cb/1SDC200068B0201_ABB_Emax2ML_Brochure_low.pdf?x-sign=5IgqpadYwbmMbrJBFk6yLJ8EnuLxfzoaoSLQ%2FFimqjY0MfzVYz1B8lQPxQj1UEue",
+      "quote": "Rated short-time withstand current Icw (1s) [kA] 66 66 85 66 85 100 100 100 (3s) [kA] 50 50 66 50 75 (3) 75 100 100 Rated short-circuit making capacity"
+    },
+    {
+      "n": 8,
+      "title": "Electrical Installation Guide: other characteristics of a circuit-breaker (Icm)",
+      "url": "https://www.electrical-installation.org/enwiki/Other_characteristics_of_a_circuit-breaker",
+      "quote": "50 kA ≤ Icu | 0.2 | 2.2 x Icu"
+    },
+    {
+      "n": 9,
+      "title": "NSTM Chapter 320 (Electric Power Distribution Systems): ACB uses and AQB type",
+      "url": "https://man.fas.org/dod-101/sys/ship/nstm/ch320.pdf",
+      "quote": "They are also used on bus ties, some shore power connection circuits, and some larger feeder circuits. ... AQB circuit breakers are in a supporting and enclosing housing of insulating material with direct-acting automatic tripping devices."
+    },
+    {
+      "n": 10,
+      "title": "EDQP SD-311 Electrical Power Distribution (US Navy design data): breaker types",
+      "url": "http://www.doerry.org/norbert/MarineElectricalPowerSystems/references/S_EDQP_SD-311/EDQP%20SD-311%20Electrical%20Power%20Distribution.pdf",
+      "quote": "The type ACB circuit breaker is an open frame circuit breaker. All other circuit breaker types noted are contained within insulated enclosures. ... Type NQB circuit breakers are type AQB circuit breakers with no automatic overcurrent pro- tection"
+    },
+    {
+      "n": 11,
+      "title": "Eaton Cutler-Hammer Technical Data 29-220, Naval Shipboard Use: ACB quick make and break, trip-free",
+      "url": "https://pdf.datasheet.live/6e00e659/eaton.com/1244C56G06.txt",
+      "quote": "These contacts are quick make and break, under all conditions. The circuit breaker is of the trip free design in any position of the closing stroke ... even if a manual or electrical close operation is maintained."
+    },
+    {
+      "n": 12,
+      "title": "Eaton Cutler-Hammer Technical Data 29-220, Naval Shipboard Use: ACB will not reclose, arc chute",
+      "url": "https://pdf.datasheet.live/6e00e659/eaton.com/1244C56G06.txt",
+      "quote": "The closing mechanism will not reclose the circuit breaker after such tripping until the closing control circuit is opened and then reclosed. At the top of the circuit breaker, surrounding each contact structure, is the arc chute assembly."
+    },
+    {
+      "n": 13,
+      "title": "NAVEDTRA Gas Turbine Systems Technician (tpub): reverse power relay on generator breakers",
+      "url": "http://navyaviation.tpub.com/14113/Aqb-A250-Circuit-Breaker-A-Front-View-B-With-Cover-Removed-C-Shunt-Trip-270.html",
+      "quote": "When a CB is used to connect ship's service ... generators to the SWBD, they must have a reverse ... power relay installed."
+    },
+    {
+      "n": 14,
+      "title": "MIL-S-901D: shock tests, H.I. (high-impact) shipboard machinery",
+      "url": "https://exwc.navfac.navy.mil/Portals/88/Documents/EXWC/DoD_Locks/PDFs/MIL-S-901D.pdf",
+      "quote": "Shock-induced tripping of grad. A circuit breakers or chango of state of grade A switches is unacceptable."
+    },
+    {
+      "n": 15,
+      "title": "ABB: defining short-circuit values for circuit breakers (Icw)",
+      "url": "https://new.abb.com/news/detail/11829/defining-short-circuit-values-for-circuit-breakers",
+      "quote": "I cw is the value of the current the equipment can withstand for a specified time without damage occurring."
+    },
+    {
+      "n": 16,
+      "title": "Eaton Circuit Breakers for Naval Shipboard Use (PG01218003E): selector guide",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/navy-and-marine-molded-case-circuit-breakers/navy-circuit-breakers-catalog-pg01218003e.pdf",
+      "quote": "ACB ratings are symmetrical; all others are asymmetrical."
+    },
+    {
+      "n": 17,
+      "title": "OPNAVINST 5100.19F: preventive maintenance on asbestos arc chutes",
+      "url": "https://www.med.navy.mil/Portals/62/Documents/NMFA/NMCPHC/NEPMU-2/FLEET%20IH/OPNAVINST_5100.19F.pdf?ver=xgMu5mhpQ2j3GXuTAFjU8Q%3D%3D",
+      "quote": "This SOP covers preventive maintenance on the following Air Circuit Breakers (ACB) circuit breakers with arc chutes that contain asbestos. ... Once the circuit breaker is racked out ... visually inspect the arc chutes"
+    }
+  ]
+}

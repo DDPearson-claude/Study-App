@@ -1,0 +1,708 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-08T13:09:54.699Z",
+ "startedAt": "2026-12-08T13:09:54.699Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i9",
+  "title": "Breakers on the board: the ACB and its family",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is Close being refused, with its reason shown. It stays refused until the springs are charged and the breaker is racked to TEST or CONNECTED. You see it when you rack it, charge it and press Close.",
+   "title": "The ACB and its family",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 15,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "Small screens share three cards. Some show an idea and some ask you to try it.\n\nCard 1, The family. It draws a main board as three tiers, top to bottom. ACBs sit at the top, on the generators, the bus-tie, shore and a big feeder. Moulded-case breakers sit in the middle, on the feeders. Small breakers sit at the bottom, on final circuits. Press a tier, or its button, to open its panel. The buttons read ACBs, Moulded and Small. Each panel gives the tier's job, how it is built, its US Navy names and the name you know ashore. The largest ACB frame takes up to 4000 A at 450 V. The moulded-case panel names the AQB, which trips by itself, and the NQB, which only switches. The AQB-LF has fuses built in. The small panel names the ALB and its twin, the NLB, at 125 V and below.\n\nCard 2, The ACB in its cradle. It shows one ACB from the side, in its fixed cradle. The cradle holds two primary contacts, one to the busbar and one to the feeder. It also holds a secondary block for the control wiring. The breaker carries a main contact and an arcing contact, drawn for one pole, with the arc chute above. It also carries the closing springs, with a flag that reads Charged or Discharged. A second flag shows its position, and the trip unit sits below. A lamp shows Feeder live. A line across the top names a refusal, or the stage of a trip.\n\nRack out and Rack in move it between CONNECTED, TEST and DISCONNECT. In CONNECTED both pairs of contacts are made. In TEST only the secondary pair is made. In DISCONNECT both pairs are apart, and on the design drawn it cannot be closed. Rack it only when it is open. While it is closed, the line reads Open it first.\n\nCharge, Close and PUSH OFF work the breaker. Close works only with the springs charged, in TEST or CONNECTED, and a close empties the springs. A refusal names its reason: Springs not charged, or DISCONNECT: cannot close. Feeder live lights only when it is closed in CONNECTED. PUSH OFF opens it in any position. A trip with Close held in opens it and keeps it open, because it is trip free.\n\nApply fault plays a trip slowly, once the breaker is closed in CONNECTED. The main contacts part first, while the arcing contacts carry the current. The arcing contacts part last. The arc's own magnetic field blows it up into the chute. There the plates split it, and it goes out. On a question, the trip's captions wait for your answer.\n\nThe trip unit adds Ir, 1000 A or 800 A, and the Fault slider, M, from 0.5 to 20 × Ir in steps of 0.5. A strip shows the bands, with the deciding band lit. The highest pickup passed sets the time. Long-time picks up above 1 × Ir and waits 360 ÷ M² s, a sketch. Short-time picks up at 4 × Ir and waits 0.3 s. Instantaneous picks up at 12 × Ir and opens in 0.02 s. The readouts are Fault current, Band and Trip time. A worked panel writes the three steps for the fault shown: find M, pick the band, work the time. On a question it appears once you answer.\n\nCard 3, Ratings at 440 V. It checks an example ACB against the board's fault current. A slider sets it from 0 to 120 kA in steps of 0.1, starting at 18.9 kA. Each check is a numbered row, with a bar against its rating line and its working written under it. Break compares the fault current with Icu, 100 kA. Close onto compares the first peak, 2.83 × the fault current, with Icm, 220 kA peak. Hold on compares the fault current with Icw, 85 kA for 1 s. A row turns red past its rating. A readout shows the First peak. The same card also draws the wait as a time line. Short-time's 0.3 s wait sits inside Icw's 1 s, while the feeder breaker clears the fault first.",
+   "ignores": "The ACB is drawn as one pole in outline. Its cradle is drawn as two primary contacts and one secondary block. The trip unit's bands are a sketch drawn as sharp lines. A real band starts a little above its pickup and spreads over a range of times. The fault current is held steady while the trip unit times it. A generator's own fault current falls within cycles, as in lesson 3. Long times are played fast. The trip is played slowly. The ratings card uses lesson 3's cautious 2.83 ceiling for the first peak. The wait's time line gives the feeder breaker no time of its own. Lesson 6's interlocks with other breakers are left out. The springs charge at a tap, whether by motor or by hand.",
+   "numbers": [
+    {
+     "label": "Screen (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Largest naval ACB frame, continuous current, in A",
+     "value": 4000,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Largest naval ACB frame, voltage, in V",
+     "value": 450,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "ALB and NLB, highest voltage, in V",
+     "value": 125,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Example board line voltage, in V",
+     "value": 440,
+     "kind": "assumed"
+    },
+    {
+     "label": "Long-time setting Ir, opening, in A",
+     "value": 1000,
+     "kind": "control"
+    },
+    {
+     "label": "Long-time setting Ir, other choice, in A",
+     "value": 800,
+     "kind": "assumed"
+    },
+    {
+     "label": "Fault slider, opening, times Ir",
+     "value": 2,
+     "kind": "control"
+    },
+    {
+     "label": "Fault slider range, lowest, times Ir",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Fault slider range, highest, times Ir",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Fault slider step, times Ir",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Long-time pickup, times Ir",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Long-time sketch constant, in s",
+     "value": 360,
+     "kind": "assumed"
+    },
+    {
+     "label": "Short-time pickup, times Ir",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Short-time delay, in s",
+     "value": 0.3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Instantaneous pickup, times Ir",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Instantaneous opening time, in s",
+     "value": 0.02,
+     "kind": "assumed"
+    },
+    {
+     "label": "Long-time time at 2 × Ir, 360 ÷ 2², in s",
+     "value": 90,
+     "kind": "computed"
+    },
+    {
+     "label": "One rung on the prefix ladder, kA to A, times",
+     "value": 1000,
+     "kind": "computed"
+    },
+    {
+     "label": "2 kA at Ir 1000 A, 2000 ÷ 1000, times Ir",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "2 squared",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Trip unit middle fault, times Ir",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Trip unit top fault, times Ir",
+     "value": 15,
+     "kind": "assumed"
+    },
+    {
+     "label": "Work the wait overcurrent, in kA",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Work the wait M, 3000 ÷ 1000",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Work the wait M squared, 3²",
+     "value": 9,
+     "kind": "computed"
+    },
+    {
+     "label": "Work the wait time, 360 ÷ 9, in s",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Work the wait slip: divided by M, 360 ÷ 3, in s",
+     "value": 120,
+     "kind": "computed"
+    },
+    {
+     "label": "Ir at 800 A overcurrent, in kA",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ir at 800 A M, 2000 ÷ 800",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Ir at 800 A M squared, 2.5²",
+     "value": 6.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Ir at 800 A time, 360 ÷ 6.25, in s",
+     "value": 57.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Ir at 800 A slip: divided by M, 360 ÷ 2.5, in s",
+     "value": 144,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example fault, in kA",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example M, 6000 ÷ 1000",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Example ACB Icu at 440 V, in kA",
+     "value": 100,
+     "kind": "constant",
+     "source": 5
+    },
+    {
+     "label": "Example ACB Icm at 440 V, peak, in kA",
+     "value": 220,
+     "kind": "constant",
+     "source": 6
+    },
+    {
+     "label": "Example ACB Icw for 1 s, in kA",
+     "value": 85,
+     "kind": "constant",
+     "source": 7
+    },
+    {
+     "label": "Example ACB Icw for 3 s, in kA",
+     "value": 66,
+     "kind": "constant",
+     "source": 7
+    },
+    {
+     "label": "Icw stated time, short, in s",
+     "value": 1,
+     "kind": "constant",
+     "source": 7
+    },
+    {
+     "label": "Icw stated time, long, in s",
+     "value": 3,
+     "kind": "constant",
+     "source": 7
+    },
+    {
+     "label": "Icm over Icu, for Icu above 50 kA",
+     "value": 2.2,
+     "kind": "constant",
+     "source": 8
+    },
+    {
+     "label": "Icu above which the factor is 2.2, in kA",
+     "value": 50,
+     "kind": "constant",
+     "source": 8
+    },
+    {
+     "label": "First peak ceiling, 2 × √2",
+     "value": 2.83,
+     "kind": "computed"
+    },
+    {
+     "label": "Doubling of the normal peak",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Board fault current slider, opening (lesson 3), in kA",
+     "value": 18.9,
+     "kind": "control"
+    },
+    {
+     "label": "Board fault current slider range, lowest, in kA",
+     "value": 0,
+     "kind": "assumed"
+    },
+    {
+     "label": "Board fault current slider range, highest, in kA",
+     "value": 120,
+     "kind": "assumed"
+    },
+    {
+     "label": "Board fault current slider step, in kA",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "First peak at 18.9 kA, 2.83 × 18.9, in kA",
+     "value": 53.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Ratings drag target fault current, in kA",
+     "value": 80,
+     "kind": "assumed"
+    },
+    {
+     "label": "First peak at 80 kA, 2.83 × 80, in kA",
+     "value": 226.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Largest fault within Icm, 220 ÷ 2.83, in kA",
+     "value": 77.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Same, from 2 × √2 unrounded, in kA",
+     "value": 77.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip: using √2, 220 ÷ 1.414, in kA",
+     "value": 155.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip: doubling, 220 ÷ 2, in kA",
+     "value": 110,
+     "kind": "computed"
+    },
+    {
+     "label": "Which checks fail fault current, in kA",
+     "value": 90,
+     "kind": "assumed"
+    },
+    {
+     "label": "First peak at 90 kA, 2.83 × 90, in kA",
+     "value": 254.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Phone width, in pixels",
+     "value": 360,
+     "kind": "assumed"
+    },
+    {
+     "label": "Why it waits: the short-time wait drawn inside Icw's 1 s, in s",
+     "value": 0.3,
+     "kind": "assumed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "An ACB is the big breaker at the top of the board. You rack it into its cradle, charge its springs and close it. Its trip unit then opens it on a fault, at a time you set.\n\n**1. Three families on one board**\nWhich breaker goes where? Ashore you know three: the ACB, the MCCB and the MCB. A main board has the same three families. Each is sized for the current where it sits. ACBs connect the generators to the board. They also take the bus-tie, some shore connections and some larger feeders.[^9] The largest frame carries 4000 A at 450 V.[^3] An ACB's main contacts break in air, in an open metal frame. Moulded-case breakers sit in insulated housings and protect the feeders. Small breakers sit on final circuits at 125 V and below.[^4] In US Navy terms, the moulded-case AQB trips by itself on overcurrent. One moulded-case type, the NQB, has no automatic trip. It only switches.[^10] The AQB-LF has fuses built in, for a higher fault level. The small ALB does your MCB's job, and its twin, the NLB, only switches.\n\n**2. Racked in its cradle**\nHow do you take an ACB off the board? You rack it out of its cradle. The breaker is a removable part, and the cradle is fixed. A flag shows its position. In CONNECTED, the primary contacts join it to the busbar and the feeder. The secondary contacts join its control wiring. In TEST only the secondary contacts are made. So in TEST you can close and trip it with the feeder dead. In DISCONNECT both pairs are apart. On the design drawn here, it then cannot be closed.[^1] Open it before you rack it.\n\n**3. Springs close it**\nWhy springs? So the contacts meet fast, however you press Close. A slow close would let them arc as they meet. A motor charges the [[closing springs]], or you use the charging handle. Close releases them, and the contacts snap shut. PUSH OFF opens it, with or without control power.\n\n**4. A trip wins: trip free**\nWhat if a trip comes while you hold Close in? A trip wins, even with Close held in. That is called [[trip free]]. It opens at any point in the closing stroke.[^11] It will not close again until Close is let go and then pressed again.[^12] Without that, a held Close could keep shutting it back onto the fault.\n\n**5. The arcing contacts take the arc**\nLesson 2's arc has to be cooled in the chute. Which contacts carry it there? Each pole has main contacts. They carry the load, and any fault, while closed. Beside them sit [[arcing contacts]]. They close first and open last.[^2] On a trip the main contacts part first. The arcing contacts still carry the current. So the main contacts part without burning. Then the arcing contacts part. The arc's own magnetic field blows it up into the chute. There it is split and cooled. On AC it goes out at a current zero.\n\n**6. The trip unit picks the time**\nHow long does it wait? First ask: how many times Ir is the fault? That is M. Ir is the long-time setting. Then the rule from lesson 4 decides.\nRule: the highest pickup passed sets the time.\nLong-time picks up above 1 × Ir. It waits 360 ÷ M² s. Read that as 360 divided by M squared, in seconds. That curve is a sketch. Short-time picks up at 4 × Ir and waits 0.3 s. Instantaneous picks up at 12 × Ir. Take Ir at 1000 A and a 2 kA overcurrent.\n1. Find M: 2 kA = 2000 A, one rung on the prefix ladder. So M = 2000 ÷ 1000 = 2.\n2. Pick the band: 2 is past 1 and short of 4, so long-time.\n3. Work the time: t = 360 ÷ 2² = 360 ÷ 4 = 90 s.\n\n**7. Other ways it opens**\nWhat else can open it? After a trip, the unit shows the cause of trip. A shunt trip opens it on a remote signal, whatever the load. An undervoltage release opens it when its coil loses voltage. In US Navy practice, a ship's service generator's breaker must also have reverse power protection.[^13] And a breaker on a warship must ride out shock. Under the US Navy's shock test, a grade A breaker fails if the shock trips it.[^14]\n\n**8. What it must survive**\nWhat must an ACB survive on a fault? Three things: break it, close onto its first peak, and carry it while it waits. Each has a rating. Take an example ACB at 440 V. Icu is the ultimate breaking capacity, the most it can break: 100 kA.[^5] Icm is the making capacity, the highest peak it can close onto: 220 kA.[^6] Icw is the [[short-time withstand current]], what it can carry for a stated time without damage.[^15] Here it is 85 kA for 1 s, or 66 kA for 3 s.[^7] The letters help: u for ultimate, m for making, w for withstand. The first peak can reach 2.83 × the fault current, as in lesson 3. Check lesson 3's board, 18.9 kA.\n1. Break: 18.9 kA against Icu's 100 kA. It passes.\n2. Close onto: first peak = 2.83 × 18.9 = 53.5 kA, against Icm's 220 kA. It passes.\n3. Hold on: 18.9 kA against Icw's 85 kA for 1 s. It passes.\nFor an Icu of 50 kA or more, Icm is rated at 2.2 × Icu.[^8] 2.2 is less than 2.83. So for a breaker rated this way, the cautious peak check fails before the breaking check does. A full calculation of the real peak usually gives less than 2.83 ×.\n\n**9. Why it waits**\nWhy does the ACB wait at all? So the moulded-case breaker on the faulty feeder clears the fault first. That is lesson 5's discrimination. To wait for it, the ACB's instantaneous is switched off, as in lesson 4. Short-time then carries the whole fault for 0.3 s. Icw is 85 kA for 1 s. Its 0.3 s wait is inside that 1 s, so 85 kA is the figure to check against.\n\nThis picture is simplified. It sketches the trip unit's bands as lines and draws one pole.\n\nOn a short at a pump, this is the breaker at the top of the chain. It waits while the pump's own breaker opens. It must carry the fault until then.\n\n**An ACB closes on charged springs. It opens on a trip, even with Close held. Its arcing contacts take the arc. It must break, close onto and carry the board's fault: Icu, Icm and Icw.**"
+  },
+  "analogy": {
+   "text": "An automatic centre punch works like an ACB's closing springs. You press it slowly, and that loads its spring. At the end the spring lets go and strikes. The blow is the same however gently you pressed. An ACB's springs shut its contacts the same way, however Close is pressed.",
+   "breaks": "A punch loads and fires in one push. An ACB keeps its springs charged until Close, and a motor can charge them. Nothing in a punch matches a trip that wins over a held Close."
+  },
+  "practice": {
+   "text": "- Safety first: rack, close and open a breaker only under the board's procedure. Where the design allows, do it with the door shut.\n- Open it before you rack it.\n- To prove the close and trip circuits with the feeder dead, rack to TEST.\n- To take it off the board for work, rack to DISCONNECT. Both pairs of contacts are then apart.\n- If Close is refused, find the reason: springs not charged, the wrong position, a dead undervoltage release, or an interlock from lesson 6.\n- Synchronise before you close a generator's ACB onto a live board, as in lesson 6.\n- After a trip, read the cause of trip first. Find and clear the fault before you close again.\n- Check each ACB's ratings against the fault level where it sits: Icu for breaking, Icm for the first peak and Icw for any short-time delay.\n- In US Navy ratings, an ACB's fault ratings are symmetrical. The other types are rated asymmetrical.[^16] Compare like with like.\n- In US Navy practice, routine care on board is cleaning, inspection and lubrication. Deeper repairs go to an overhaul point. Older arc chutes can contain asbestos. Inspect them only racked out, under their procedure.[^17]\n\n**Rules of thumb:** ACB at the top, moulded-case on feeders, small breakers on final circuits. TEST proves the controls with the feeder dead. A trip wins over a held Close. For a trip time: find M, pick the band, work the time. For the ratings: u for ultimate, m for making, w for withstand.\n\n**Worked example:** An ACB has Ir at 1000 A. Short-time picks up at 4 × Ir and waits 0.3 s. Instantaneous picks up at 12 × Ir. A 6 kA fault flows.\n1. Find M: 6 kA = 6000 A, so M = 6000 ÷ 1000 = 6.\n2. Pick the band: 6 is past 4 and short of 12, so short-time.\n3. Work the time: short-time waits 0.3 s.\nThe board's fault level is 18.9 kA, past 12 × Ir. So its instantaneous is switched off, as in lesson 4, and it waits for the feeder breaker. Now check its ratings.\n1. Break: 18.9 kA against Icu's 100 kA. It passes.\n2. Close onto: 2.83 × 18.9 = 53.5 kA against Icm's 220 kA. It passes.\n3. Hold on: 18.9 kA against Icw's 85 kA for 1 s. Its 0.3 s wait is inside that 1 s. It passes.\n\n**Common mistakes**\n- Taking an NQB for protection. It has no automatic trip.\n- Thinking TEST puts power on the feeder. Only the secondary contacts are made.\n- Holding Close to keep a breaker in against a trip. It is trip free.\n- Dividing by M instead of M squared on long-time.\n- Checking Icu alone. On a big board the first peak against Icm can fail first.\n- Forgetting Icw when you set a short-time delay."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "Westinghouse/BCS technical manual: Navy type ACB-3200HR and ACB-4000HR, protection and disconnected position",
+    "url": "https://bcsswitchgear.com/wp-content/uploads/2019/08/7920-32-855-4c1.pdf",
+    "quote": "Shock Classification. ... Class HI ... Long Delay Tripping Short Delay Tripping ... instantaneous Tripping ... In this position both the primary and secondary disconnect fingers are disconnected and the movable component is trip free and cannot be closed manually."
+   },
+   {
+    "n": 2,
+    "title": "NAVEDTRA Gas Turbine Systems Technician (tpub): arcing contacts close first, open last",
+    "url": "http://navyaviation.tpub.com/14113/Aqb-A250-Circuit-Breaker-A-Front-View-B-With-Cover-Removed-C-Shunt-Trip-270.html",
+    "quote": "arranged that when the circuit is closed, the ... arcing contacts close first. ... When the circuit opens, the main contacts ... open first. The current is then flowing through ... the arc contacts, which prevents burning of the"
+   },
+   {
+    "n": 3,
+    "title": "EDQP SD-311 Electrical Power Distribution (US Navy design data): ACB use and trip features",
+    "url": "http://www.doerry.org/norbert/MarineElectricalPowerSystems/references/S_EDQP_SD-311/EDQP%20SD-311%20Electrical%20Power%20Distribution.pdf",
+    "quote": "The type ACB circuit breaker is used in large current capacity circuits, such as gen- erator, bus-tie ... maximum continuous current of 4000 amps at 450 volts and can provide long time delay, short time delay and instantaneous overcurrent protection."
+   },
+   {
+    "n": 4,
+    "title": "QPL-17588: ALB-1 and NLB-1 circuit breakers, 125 volts and below (DLA ASSIST)",
+    "url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=93631",
+    "quote": "Circuit Breakers (Automatic - ALB-1) and Switch, Toggle (Circuit Breaker, Non-Automatic - NLB-1) Air, Insulated Housing, 125 Volts and Below, A.C. and D.C., (Naval Shipboard use)"
+   },
+   {
+    "n": 5,
+    "title": "ABB SACE Emax 2/ML low-voltage air circuit breakers for naval applications: Icu",
+    "url": "https://library.e.abb.com/public/227bcf12e05546439215f0b81c7126cb/1SDC200068B0201_ABB_Emax2ML_Brochure_low.pdf?x-sign=5IgqpadYwbmMbrJBFk6yLJ8EnuLxfzoaoSLQ%2FFimqjY0MfzVYz1B8lQPxQj1UEue",
+    "quote": "Rated ultimate short-circuit breaking capacity Icu 400-415 V [kA] 66 85 100 66 100 150 100 150 440 V [kA] 66 85 100 66 100 150 100 150 500-525 V"
+   },
+   {
+    "n": 6,
+    "title": "ABB SACE Emax 2/ML low-voltage air circuit breakers for naval applications: Icm",
+    "url": "https://library.e.abb.com/public/227bcf12e05546439215f0b81c7126cb/1SDC200068B0201_ABB_Emax2ML_Brochure_low.pdf?x-sign=5IgqpadYwbmMbrJBFk6yLJ8EnuLxfzoaoSLQ%2FFimqjY0MfzVYz1B8lQPxQj1UEue",
+    "quote": "Rated short-circuit making capacity (peak value) Icm 400-415 V [kA] 145 187 220 145 220 330 220 330 440 V [kA] 145 187 220 145 220 330 220 330 500-525 V"
+   },
+   {
+    "n": 7,
+    "title": "ABB SACE Emax 2/ML low-voltage air circuit breakers for naval applications: Icw",
+    "url": "https://library.e.abb.com/public/227bcf12e05546439215f0b81c7126cb/1SDC200068B0201_ABB_Emax2ML_Brochure_low.pdf?x-sign=5IgqpadYwbmMbrJBFk6yLJ8EnuLxfzoaoSLQ%2FFimqjY0MfzVYz1B8lQPxQj1UEue",
+    "quote": "Rated short-time withstand current Icw (1s) [kA] 66 66 85 66 85 100 100 100 (3s) [kA] 50 50 66 50 75 (3) 75 100 100 Rated short-circuit making capacity"
+   },
+   {
+    "n": 8,
+    "title": "Electrical Installation Guide: other characteristics of a circuit-breaker (Icm)",
+    "url": "https://www.electrical-installation.org/enwiki/Other_characteristics_of_a_circuit-breaker",
+    "quote": "50 kA ≤ Icu | 0.2 | 2.2 x Icu"
+   },
+   {
+    "n": 9,
+    "title": "NSTM Chapter 320 (Electric Power Distribution Systems): ACB uses and AQB type",
+    "url": "https://man.fas.org/dod-101/sys/ship/nstm/ch320.pdf",
+    "quote": "They are also used on bus ties, some shore power connection circuits, and some larger feeder circuits. ... AQB circuit breakers are in a supporting and enclosing housing of insulating material with direct-acting automatic tripping devices."
+   },
+   {
+    "n": 10,
+    "title": "EDQP SD-311 Electrical Power Distribution (US Navy design data): breaker types",
+    "url": "http://www.doerry.org/norbert/MarineElectricalPowerSystems/references/S_EDQP_SD-311/EDQP%20SD-311%20Electrical%20Power%20Distribution.pdf",
+    "quote": "The type ACB circuit breaker is an open frame circuit breaker. All other circuit breaker types noted are contained within insulated enclosures. ... Type NQB circuit breakers are type AQB circuit breakers with no automatic overcurrent pro- tection"
+   },
+   {
+    "n": 11,
+    "title": "Eaton Cutler-Hammer Technical Data 29-220, Naval Shipboard Use: ACB quick make and break, trip-free",
+    "url": "https://pdf.datasheet.live/6e00e659/eaton.com/1244C56G06.txt",
+    "quote": "These contacts are quick make and break, under all conditions. The circuit breaker is of the trip free design in any position of the closing stroke ... even if a manual or electrical close operation is maintained."
+   },
+   {
+    "n": 12,
+    "title": "Eaton Cutler-Hammer Technical Data 29-220, Naval Shipboard Use: ACB will not reclose, arc chute",
+    "url": "https://pdf.datasheet.live/6e00e659/eaton.com/1244C56G06.txt",
+    "quote": "The closing mechanism will not reclose the circuit breaker after such tripping until the closing control circuit is opened and then reclosed. At the top of the circuit breaker, surrounding each contact structure, is the arc chute assembly."
+   },
+   {
+    "n": 13,
+    "title": "NAVEDTRA Gas Turbine Systems Technician (tpub): reverse power relay on generator breakers",
+    "url": "http://navyaviation.tpub.com/14113/Aqb-A250-Circuit-Breaker-A-Front-View-B-With-Cover-Removed-C-Shunt-Trip-270.html",
+    "quote": "When a CB is used to connect ship's service ... generators to the SWBD, they must have a reverse ... power relay installed."
+   },
+   {
+    "n": 14,
+    "title": "MIL-S-901D: shock tests, H.I. (high-impact) shipboard machinery",
+    "url": "https://exwc.navfac.navy.mil/Portals/88/Documents/EXWC/DoD_Locks/PDFs/MIL-S-901D.pdf",
+    "quote": "Shock-induced tripping of grad. A circuit breakers or chango of state of grade A switches is unacceptable."
+   },
+   {
+    "n": 15,
+    "title": "ABB: defining short-circuit values for circuit breakers (Icw)",
+    "url": "https://new.abb.com/news/detail/11829/defining-short-circuit-values-for-circuit-breakers",
+    "quote": "I cw is the value of the current the equipment can withstand for a specified time without damage occurring."
+   },
+   {
+    "n": 16,
+    "title": "Eaton Circuit Breakers for Naval Shipboard Use (PG01218003E): selector guide",
+    "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/navy-and-marine-molded-case-circuit-breakers/navy-circuit-breakers-catalog-pg01218003e.pdf",
+    "quote": "ACB ratings are symmetrical; all others are asymmetrical."
+   },
+   {
+    "n": 17,
+    "title": "OPNAVINST 5100.19F: preventive maintenance on asbestos arc chutes",
+    "url": "https://www.med.navy.mil/Portals/62/Documents/NMFA/NMCPHC/NEPMU-2/FLEET%20IH/OPNAVINST_5100.19F.pdf?ver=xgMu5mhpQ2j3GXuTAFjU8Q%3D%3D",
+    "quote": "This SOP covers preventive maintenance on the following Air Circuit Breakers (ACB) circuit breakers with arc chutes that contain asbestos. ... Once the circuit breaker is racked out ... visually inspect the arc chutes"
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: mechanism -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { max-width: 60rem; }\n  .lead, .caption, .task, .say, .fb, .why, .done { max-width: 34rem; }\n  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-weight: 400; line-height: 1.6; white-space: pre-line; }\n  .why { white-space: pre-line; }\n  .fam .sub { margin-top: 10px; }\n  .work p { font-variant-numeric: tabular-nums; }\n  /* The picture and the puzzle: stacked on a phone, side by side when there is room. */\n  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }\n  .pane, .side { margin: 0; min-width: 0; }\n  .pane .dev { max-width: 26rem; margin: 0 auto; }\n  svg.pic { display: block; width: 100%; max-width: 26rem; margin: 6px auto 0; height: auto; -webkit-user-select: none; user-select: none; }\n  svg.pic * { pointer-events: none; }\n  svg.pic.tap { cursor: pointer; touch-action: manipulation; }\n  .fam { max-width: 26rem; margin-inline: auto; padding: 12px 14px; }\n  .fam p { margin: 0; line-height: 1.5; }\n  .fam p + p { margin-top: 6px; }\n  .fam .ft { font-weight: 700; margin-right: 6px; }\n  .ctl { max-width: 26rem; margin-inline: auto; display: grid; gap: 12px; }\n  .grp .k-label { margin: 0 0 6px; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .ctl .row .k-btn { flex: 1 1 6.5rem; min-height: 44px; white-space: normal; }\n  .sw .k-btn[aria-pressed=\"true\"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }\n  svg.strip { display: block; width: 100%; height: auto; }\n  .side .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 10px; }\n  .pz .k-readout-value { font-size: 1.05rem; }\n  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }\n  .picks { display: flex; flex-direction: column; gap: 8px; }\n  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }\n  .picks .k-btn[aria-pressed=\"true\"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }\n  .picks .k-btn .opt { text-align: center; }\n  .fb { font-weight: 700; min-height: 1.5em; }\n  .fb.right { color: var(--k-good); }\n  .why, .done { line-height: 1.6; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n\n  /* Card 1: the board in three tiers */\n  .pic .brd { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }\n  .pic .tier { fill: none; stroke: var(--k-line); stroke-width: 1.2; }\n  .pic .tier.sel { stroke: var(--k-accent2); stroke-width: 2.8; }\n  .pic .bk { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.4; }\n  .pic .bk.mc { fill: var(--k-sunk); }\n  .pic .tgl { fill: var(--k-ink); }\n  /* Card 2: the ACB in its cradle */\n  .pic .wall { stroke: var(--k-strong); stroke-width: 3; stroke-linecap: round; }\n  .pic .rail { stroke: var(--k-strong); stroke-width: 2.4; stroke-linecap: round; }\n  .pic .body { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }\n  .pic .house { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.4; }\n  .pic .plate { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; stroke-linejoin: round; }\n  .pic .runner { stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }\n  .pic .cond { fill: none; stroke: var(--k-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }\n  .pic .stub { stroke: var(--k-ink); stroke-width: 6; }\n  .pic .fing { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }\n  .pic .cont { fill: var(--k-ink); }\n  .pic .arm { stroke: var(--k-ink); stroke-width: 6; stroke-linecap: round; }\n  .pic .fgr { stroke: var(--k-ink); stroke-width: 3.5; stroke-linecap: round; }\n  .pic .piv { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  .pic .sock { fill: none; stroke: var(--k-strong); stroke-width: 2; }\n  .pic .bus { fill: var(--k-ink); }\n  .pic .flag { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.4; }\n  .pic .tu { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.4; }\n  .pic .coil { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }\n  .pic .whl { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }\n  .pic .lamp { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }\n  .pic .lamp.on { fill: var(--k-amber-line); }\n  .pic .arc { fill: none; stroke: var(--k-amber-line); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }\n  .pic .glow { fill: none; stroke: var(--k-fill2); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }\n  .pic .flow { fill: none; stroke: var(--k-amber-line); stroke-width: 2.2; stroke-dasharray: 5 4; stroke-linejoin: round; }\n  .pic .spark { fill: none; stroke: var(--k-warn); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }\n  .pic .ldr { stroke: var(--k-accent); stroke-width: 1.2; }\n  /* Card 3: the ratings */\n  .pic .trk { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }\n  .pic .bar { fill: var(--k-ink); }\n  .pic .bar.bad { fill: var(--k-warn); }\n  .pic .rl { stroke: var(--k-ink); stroke-width: 2.4; }\n  /* Words on the pictures */\n  .pic .lab { font: 600 13px var(--k-font); fill: var(--k-accent); }\n  .pic .labw { font: 700 13px var(--k-font); fill: var(--k-warn); }\n  .pic .stat { font: 700 14px var(--k-font); fill: var(--k-ink); }\n  .pic .statw { font: 700 14px var(--k-font); fill: var(--k-warn); }\n  .pic .hd { font: 700 14px var(--k-font); fill: var(--k-ink); }\n  .pic .ky { font: 400 13px var(--k-font); fill: var(--k-ink); }\n  .pic .fl { font: 700 13px var(--k-font); fill: var(--k-ink); }\n  .pic .tub { font: 700 14px var(--k-font); fill: var(--k-ink); }\n  .pic .bkl { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .pic .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  /* The trip unit's bands, under the fault slider */\n  .strip .band { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1; }\n  .strip .band.on { fill: var(--k-fill2); }\n  .strip .mk { fill: var(--k-accent2); }\n  .strip .tick { stroke: var(--k-muted); stroke-width: 1.2; }\n  .strip .bl { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .strip .sl { font: 600 13px var(--k-font); fill: var(--k-accent); }\n  .strip .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }\n</style>\n\n<p class=\"lead\">You meet a board’s three tiers of breaker, then one ACB in its cradle, then its ratings at 440 V.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <div class=\"board\">\n      <figure class=\"pane\">\n        <p class=\"k-label dev\" id=\"dev\"></p>\n        <svg class=\"pic\" id=\"pic\" viewBox=\"0 0 340 366\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"art\"></g></svg>\n        <div class=\"panel fam\" id=\"fam\" hidden></div>\n        <div class=\"panel fam work\" id=\"work\" hidden></div>\n        <div class=\"ctl\" id=\"ctl\">\n          <div class=\"grp\" id=\"gTier\"><p class=\"k-label\">Tier</p><div class=\"row sw\" id=\"tierRow\"></div></div>\n          <div class=\"grp\" id=\"gRack\"><p class=\"k-label\">Position</p><div class=\"row\" id=\"rackRow\"></div></div>\n          <div class=\"grp\" id=\"gBtn\"><p class=\"k-label\">Breaker</p><div class=\"row\" id=\"btnRow\"></div></div>\n          <div class=\"grp\" id=\"gIr\"><p class=\"k-label\">Ir, the long-time setting</p><div class=\"row sw\" id=\"irRow\"></div></div>\n          <div id=\"mSlot\"></div>\n          <div class=\"grp\" id=\"gStrip\"><p class=\"k-label\">The trip unit’s bands</p><svg class=\"strip\" id=\"strip\" viewBox=\"0 0 340 80\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"sart\"></g></svg></div>\n          <div class=\"row\" id=\"faultRow\"></div>\n          <div id=\"kaSlot\"></div>\n        </div>\n      </figure>\n      <div class=\"side\">\n        <div class=\"k-readouts\" id=\"outs\"></div>\n        <p class=\"say\" id=\"say\"></p>\n        <div class=\"row tools\" id=\"tools\"></div>\n        <div class=\"picks\" id=\"picks\"></div>\n        <div id=\"ansbox\"></div>\n        <div class=\"row acts\" id=\"acts\"></div>\n        <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n        <div class=\"note why\" id=\"why\" hidden></div>\n      </div>\n    </div>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">Every setting and rating is an example. The bands are a sketch of the rule, not a maker’s data.</p>\n\n<script>\n  // ---------- the rule: lesson 4's trip unit, counting the fault as a multiple M of Ir ----------\n  const LT_K = 360, LT_PU = 1, ST_PU = 4, ST_T = 0.3, IN_PU = 12, IN_T = 0.02;\n  const M_MIN = 0.5, M_MAX = 20, IRS = [1000, 800];\n  const bandOf = (m) => (m >= IN_PU ? 'I' : m >= ST_PU ? 'S' : m > LT_PU ? 'L' : 'none');\n  function tripTime(m) { const b = bandOf(m); return b === 'I' ? IN_T : b === 'S' ? ST_T : b === 'L' ? LT_K / (m * m) : null; }\n  const faultOf = (m, ir) => ({ m, ir, band: bandOf(m), t: tripTime(m) });\n  const BAND = { L: 'Long-time', S: 'Short-time', I: 'Instantaneous', none: 'None' };\n  const BANDL = { L: 'long-time', S: 'short-time', I: 'instantaneous', none: 'none' };\n\n  // ---------- the ratings: an example ACB at 440 V, and lesson 3's cautious first peak ----------\n  const ICU = 100, ICM = 220, ICW = 85, ICW3 = 66, ICW_T = 1, PEAK_K = 2.83, KA0 = 18.9, LINE_V = 440;\n  const FRAME_A = 4000, FRAME_V = 450, SMALL_V = 125;\n  const peakOf = (ka) => PEAK_K * ka;\n  const ROWS = [\n    { name: 'Break', rating: ICU, rtext: 'Icu ' + ICU + ' kA', what: 'fault current', val: (ka) => ka, short: 'Icu', why: 'the fault is past Icu' },\n    { name: 'Close onto', rating: ICM, rtext: 'Icm ' + ICM + ' kA peak', what: 'first peak', val: (ka) => peakOf(ka), short: 'Icm', why: 'the first peak is past Icm' },\n    { name: 'Hold on', rating: ICW, rtext: 'Icw ' + ICW + ' kA for ' + ICW_T + ' s', what: 'fault current', val: (ka) => ka, short: 'Icw', why: 'the fault is past Icw' },\n  ];\n  const past = (row, ka) => row.val(ka) > row.rating + 1e-9;\n\n  // ---------- the breaker: racked in its cradle, closed by springs ----------\n  const ORDER = ['DIS', 'TEST', 'CON'];\n  const POSN = { DIS: 'DISCONNECT', TEST: 'TEST', CON: 'CONNECTED' };\n  const primaryMade = (pos) => pos === 'CON';\n  const secondaryMade = (pos) => pos !== 'DIS';\n  const closeBlock = (st) => (st.pos === 'DIS' ? 'DISCONNECT: cannot close' : !st.charged ? 'Springs not charged' : '');\n  const feederLive = (st) => st.closed && st.pos === 'CON';\n  // Each returns '' when it works, a reason when it is refused, null when there is nothing to do.\n  function doClose(st) { if (st.closed) return null; const r = closeBlock(st); if (r) return r; st.closed = true; st.charged = false; return ''; }\n  function doRack(st, dir) { if (st.closed) return 'Open it first'; const k = ORDER.indexOf(st.pos) + dir; if (k < 0 || k > 2) return null; st.pos = ORDER[k]; return ''; }\n  function doCharge(st) { if (st.charged) return null; st.charged = true; return ''; }\n  function doOff(st) { if (!st.closed) return null; st.closed = false; return ''; }\n\n  // ---------- numbers as the lesson writes them ----------\n  const NB = ' ';\n  const trim = (v, d) => String(+(+v).toFixed(d));\n  const fx = (v, d) => (+v).toFixed(d);\n  const kaText = (m, ir) => trim(m * ir / 1000, 2) + NB + 'kA';\n  const tText = (t) => (t >= 10 ? trim(t, 1) : trim(t, 2)) + NB + 's';\n  const clean = (s) => String(s).replace(/\\[\\^\\d+\\]/g, '');\n  const opt3 = (o, h1, h2) => { const m = {}; m[o[1]] = h1; m[o[2]] = h2; return m; };\n  const listAnd = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);\n\n  // ---------- the family: three tiers, and each tier's panel ----------\n  const TIERS = [\n    { key: 'acb', y0: 12, y1: 90, head: 'ACBs', note: 'up to ' + FRAME_A + ' A at ' + FRAME_V + ' V', btn: 'ACBs' },\n    { key: 'mccb', y0: 96, y1: 166, head: 'Moulded-case', note: 'on the feeders', btn: 'Moulded' },\n    { key: 'small', y0: 172, y1: 238, head: 'Small', note: 'final circuits, ' + SMALL_V + ' V and below', btn: 'Small' },\n  ];\n  const ACB_BOXES = ['Gen 1', 'Gen 2', 'Bus-tie', 'Shore', 'Feeder'];\n  // Each panel: its job, how it is built, its US Navy type names (under their own label) and the name ashore.\n  const NAVY = { sub: 'US Navy names' };\n  const PANEL = {\n    acb: { head: 'Top tier: ACBs', rows: [\n      ['Job', 'Connect the generators to the board. Also the bus-tie, some shore connections and some larger feeders.'],\n      ['Built', 'An open metal frame. Its main contacts break in air.'],\n      NAVY,\n      ['ACB', 'The largest frame takes up to ' + FRAME_A + ' A at ' + FRAME_V + ' V.'],\n      ['Ashore', 'An ACB.']] },\n    mccb: { head: 'Middle tier: moulded-case breakers', rows: [\n      ['Job', 'Protect the feeders.'],\n      ['Built', 'An insulated housing.'],\n      NAVY,\n      ['AQB', 'Trips by itself on overcurrent.'],\n      ['NQB', 'The same breaker with no automatic trip. It only switches.'],\n      ['AQB-LF', 'An AQB with fuses built in.'],\n      ['Ashore', 'An MCCB.']] },\n    small: { head: 'Bottom tier: small breakers', rows: [\n      ['Job', 'Protect the final circuits, at ' + SMALL_V + ' V and below.'],\n      NAVY,\n      ['ALB', 'Trips by itself on overcurrent.'],\n      ['NLB', 'Its non-automatic twin. It only switches.'],\n      ['Ashore', 'The ALB does your MCB’s job.']] },\n  };\n  const FAM_SAY = {\n    acb: 'The top tier holds the ACBs. They carry the biggest currents, so they sit on the generators, the bus-tie, shore and a big feeder.',\n    mccb: 'The middle tier holds moulded-case breakers, one on each feeder. Its panel gives their US Navy names: the AQB, the NQB and the AQB-LF.',\n    small: 'The bottom tier holds small breakers, one on each final circuit, at ' + SMALL_V + ' V and below.',\n  };\n\n  // ---------- the trip, played slowly: u runs 0 to 1 ----------\n  const U_MAIN = 0.22, U_ARC = 0.42, U_CHUTE = 0.78;\n  const stageOf = (u) => (u <= U_MAIN + 1e-9 ? 0 : u <= U_ARC + 1e-9 ? 1 : u <= U_CHUTE + 1e-9 ? 2 : 3);\n  const STAGE = [\n    ['1  Main contacts part', 'The arcing contacts carry it'],\n    ['2  Arcing contacts part last', 'An arc forms between them'],\n    ['3  The arc is blown into the chute', 'Its own field drives it up'],\n    ['4  The plates split it', 'It cools and goes out'],\n  ];\n  const STAGE_SAY = [\n    'The main contacts are parting first. The arcing contacts still touch, so they carry all the current.',\n    'Now the arcing contacts part, last. The current keeps flowing, as an arc between them.',\n    'The arc’s own magnetic field has blown it up the runners into the chute.',\n    'The plates split the arc into short arcs. They cool it, and it goes out.',\n  ];\n  const MSG = {\n    dis: { l1: 'Close refused', l2: 'DISCONNECT: cannot close', warn: true, say: 'Close is refused. On the design drawn here, DISCONNECT holds it open, so it cannot be closed, even by hand.' },\n    springs: { l1: 'Close refused', l2: 'Springs not charged', warn: true, say: 'Close is refused because the springs are not charged. Charge them, then Close.' },\n    rack: { l1: 'Open it first', l2: 'Rack only an open breaker', warn: true, say: 'Open it before you rack it. Press PUSH OFF first.' },\n    noapply: { l1: 'No fault applied', l2: 'Close it in CONNECTED first', warn: true, say: 'A fault reaches the trip unit only through a closed breaker in CONNECTED. Close it there first.' },\n    free: { l1: 'Tripped with Close held in', l2: 'It opens, and stays open', warn: false, say: 'The trip wins over the held Close. It is trip free, so it opens and stays open until Close is let go and pressed again.' },\n  };\n  const noPick = (st) => ({ l1: 'No trip', l2: 'Not above Ir', warn: false, say: 'At ' + trim(st.m, 1) + ' × Ir the current is not above the long-time pickup. The trip unit never picks up, so nothing trips.' });\n\n  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------\n  const O_NQB = ['Nothing: it has no automatic trip', 'Trips on its long-time curve', 'Its built-in fuses blow'];\n  const O_POS = ['TEST', 'DISCONNECT', 'CONNECTED'];\n  const O_FREE = ['Opens, and stays open until Close is let go and pressed again', 'Stays closed while Close is held', 'Opens, then closes again at once'];\n  const O_BURN = ['The arcing contacts', 'The main contacts', 'Neither: the chute takes all the arc'];\n  const O_FAIL = ['Close onto and Hold on', 'Break only', 'None: 90' + NB + 'kA is under Icu’s 100' + NB + 'kA'];\n  const STEPS = [\n    { name: 'Three families', show: true, base: { card: 'fam', tier: 'acb' }, ctl: ['tier'],\n      text: 'Which breaker goes where? Ashore you know three: the ACB, the MCCB and the MCB. A main board has the same three families. Each is sized for the current where it sits. ACBs connect the generators to the board. They also take the bus-tie, some shore connections and some larger feeders. Moulded-case breakers protect the feeders. Small breakers protect the final circuits. In US Navy terms, one moulded-case type, the NQB, has no automatic trip. It only switches. Press each tier to open its panel.',\n      read: 'ACBs sit at the top, on the generators, the bus-tie, shore and big feeders. Moulded-case breakers sit on the feeders. Small breakers sit on the final circuits. Ashore these are the ACB, the MCCB and the MCB. The picture ends with the ACB panel open.',\n      end: (st) => { st.tier = 'acb'; } },\n    { name: 'The NQB', kind: 'pick', base: { card: 'fam', tier: 'mccb' }, hide: ['nqb'],\n      task: 'An NQB sits on a feeder. A long overload flows through it. What does the NQB do?',\n      opts: O_NQB, want: O_NQB[0], hints: opt3(O_NQB, 'That is the AQB. The N in NQB means non-automatic.', 'That is the AQB-LF.'),\n      why: 'An NQB is an AQB with no automatic overcurrent trip. It only switches. So something else must protect the feeder.',\n      read: 'An NQB sits on a feeder. A long overload flows through it. What does the NQB do?' },\n    { name: 'Racked in its cradle', show: true, base: { card: 'acb', pos: 'CON' }, ctl: ['rack'],\n      text: 'How do you take an ACB off the board? You rack it out of its cradle. The breaker is a removable part, and the cradle is fixed. A flag shows its position. In CONNECTED, the primary contacts join it to the busbar and the feeder. The secondary contacts join its control wiring. In TEST only the secondary contacts are made. In DISCONNECT both pairs are apart. On the design drawn here, it then cannot be closed.[^1] Press Rack out twice and watch each pair part.',\n      read: 'CONNECTED makes both pairs of contacts. TEST makes only the secondary pair. DISCONNECT parts both, and on this design the breaker cannot close. The picture ends in DISCONNECT.',\n      end: (st) => { st.pos = 'DIS'; } },\n    { name: 'Prove it dead', kind: 'pick', base: { card: 'acb', pos: 'CON', charged: true }, after: 'test',\n      task: 'You want to prove the breaker closes and trips, with the feeder kept dead. Which position do you rack it to?',\n      opts: O_POS, want: O_POS[0], hints: opt3(O_POS, 'On the design drawn here, DISCONNECT holds it open, so it cannot be closed, even by hand.', 'In CONNECTED a close puts power on the feeder.'),\n      why: 'TEST joins only the control wiring. The primary contacts stay apart. So it closes and trips, and the feeder stays dead.',\n      read: 'You want to prove the breaker closes and trips, with the feeder kept dead. Which position do you rack it to?' },\n    { name: 'Springs close it', show: true, base: { card: 'acb', pos: 'CON' }, ctl: ['rack', 'btn'],\n      text: 'Why springs? So the contacts meet fast, however you press Close. Your push does not close an ACB. Springs close it, and you charge them first. A motor charges them, or you use the charging handle. Close releases them, and the contacts snap shut. Press Close now. It is refused: springs not charged. Charge, then Close. The feeder goes live, and the flag shows Discharged.',\n      read: 'With the springs discharged, Close is refused. Once they are charged, Close shuts the contacts. The feeder goes live and the springs discharge. The picture ends closed, with the feeder live.',\n      end: (st) => { st.closed = true; st.charged = false; } },\n    { name: 'A trip wins', show: true, base: { card: 'acb', pos: 'CON', msg: 'free' },\n      text: 'What if a trip comes while you hold Close in? A trip wins, even with Close held in. That is called trip free.[^11] The breaker opens and stays open. It closes again only once Close is let go and pressed again. So a held Close cannot shut it back onto the fault.',\n      read: 'A trip opens the breaker even with Close held in. That is trip free. It stays open, and the feeder is dead.' },\n    { name: 'Trip free', kind: 'pick', base: { card: 'acb', pos: 'CON', closed: true }, after: 'free',\n      task: 'You are holding Close in. At that moment the trip unit trips the breaker. What does the breaker do?',\n      opts: O_FREE, want: O_FREE[0], hints: opt3(O_FREE, 'A trip wins over a held Close.', 'A held Close cannot close it a second time.'),\n      why: 'It is trip free. So it opens even with Close held. It closes again only once you let Close go and press it again.',\n      read: 'You are holding Close in. At that moment the trip unit trips the breaker. What does the breaker do?' },\n    { name: 'The arcing contacts', show: true, base: { card: 'acb', pos: 'CON', closed: true, m: 8 }, ctl: ['btn', 'apply'],\n      wait: 'Press Apply fault: the main contacts part first, then the arcing contacts.',\n      text: 'Remember from lesson 2 that the arc must be cooled in the chute. Which contacts take it there? Each pole has main contacts. They carry the load, and any fault, while closed. Arcing contacts sit beside them. On a trip, the main contacts part first. The current moves to the arcing contacts. They part last.[^2] So the main contacts part without burning. The arc’s own magnetic field blows it up into the chute. Press Apply fault and watch the trip, played slowly.',\n      read: 'The main contacts part first. The arcing contacts part last and carry the arc. The arc is blown up into the chute.',\n      end: (st) => { pauseAt(st, U_CHUTE); } },\n    { name: 'Which contacts burn?', kind: 'pick', base: { card: 'acb', pos: 'CON', closed: true, m: 8, paused: U_MAIN }, after: 'chute',\n      task: 'An ACB has opened on hundreds of faults. Which contacts would you expect to show burning?',\n      opts: O_BURN, want: O_BURN[0], hints: opt3(O_BURN, 'When the main contacts part, the arcing contacts still carry the current.', 'The arc starts on the arcing contacts before it is blown into the chute.'),\n      why: 'The arcing contacts open last. So every arc starts on them, and that spares the main contacts.',\n      read: 'An ACB has opened on hundreds of faults. Which contacts would you expect to show burning?' },\n    { name: 'The trip unit', show: true, outs: true, work: true, base: { card: 'acb', pos: 'CON', closed: true, m: 2 }, ctl: ['m', 'ir', 'btn', 'apply'],\n      text: 'How long does it wait? First ask: how many times Ir is the fault? That is M. Ir is the long-time setting, here ' + IRS[0] + ' A. Then the highest pickup passed sets the time. Long-time picks up above ' + LT_PU + ' × Ir. It waits ' + LT_K + ' ÷ M² s: ' + LT_K + ' divided by M squared, in seconds. Short-time picks up at ' + ST_PU + ' × and waits ' + ST_T + ' s. Instantaneous picks up at ' + IN_PU + ' × and opens in ' + IN_T + ' s. Take ' + kaText(2, IRS[0]) + '.\\n' +\n        '1 Find M: ' + 2 * IRS[0] + ' ÷ ' + IRS[0] + ' = 2.\\n' +\n        '2 Pick the band: past ' + LT_PU + ', short of ' + ST_PU + ', so long-time.\\n' +\n        '3 Work the time: ' + LT_K + ' ÷ 2² = ' + LT_K + ' ÷ 4 = ' + tText(tripTime(2)) + '.\\n' +\n        'Then drag the fault on to 8, then 15.',\n      read: 'At 2 × Ir, long-time waits ' + LT_K + ' ÷ 2² = ' + tText(tripTime(2)) + '. At 8 ×, short-time waits ' + tText(tripTime(8)) + '. At 15 ×, instantaneous opens in ' + tText(tripTime(15)) + '. The picture ends at 15 ×.',\n      end: (st) => { st.m = 15; } },\n    { name: 'Work the wait', kind: 'typed', outs: true, workAfter: true, field: 'lt3', unit: 's', decimals: 0, base: { card: 'acb', pos: 'CON', closed: true, m: 3 }, hide: ['time'],\n      task: 'Ir is 1000 A, and a 3 kA overcurrent flows. How long does the trip unit wait?',\n      answer: 40, want: '40 s',\n      slips: [{ value: 0.3, hint: '3 × Ir is below the short-time pickup at 4 ×.' }, { value: 120, hint: 'That divides by M. Divide by M squared.' }],\n      hint: 'M = 3000 ÷ 1000. Then t = 360 ÷ M².',\n      why: '1 Find M: 3 kA = 3000 A, one rung on the prefix ladder. So M = 3000 ÷ ' + IRS[0] + ' = 3.\\n2 Pick the band: 3 is past ' + LT_PU + ' and short of ' + ST_PU + ', so long-time.\\n3 Work the time: t = ' + LT_K + ' ÷ 3² = ' + LT_K + ' ÷ 9 = ' + tText(tripTime(3)) + '.',\n      read: 'Ir is 1000 A, and a 3 kA overcurrent flows. How long does the trip unit wait?' },\n    { name: 'Ratings at 440 V', show: true, base: { card: 'rat' }, ctl: ['ka'],\n      text: 'What must an ACB survive on a fault? Three things: break it, close onto its first peak, and carry it while it waits. Each has a rating. Icu is the ultimate breaking capacity, the most it can break: here ' + ICU + ' kA. Icm is the making capacity, the highest peak it can close onto: ' + ICM + ' kA. Icw is the withstand current, what it can carry for a stated time: ' + ICW + ' kA for ' + ICW_T + ' s. The letters help: u for ultimate, m for making, w for withstand. The first peak can reach ' + PEAK_K + ' × the fault current. Check the ' + KA0 + ' kA board.\\n' +\n        '1 Break: ' + KA0 + ' against ' + ICU + '.\\n' +\n        '2 Close onto: ' + PEAK_K + ' × ' + KA0 + ' = ' + fx(peakOf(KA0), 1) + ' against ' + ICM + '.\\n' +\n        '3 Hold on: ' + KA0 + ' against ' + ICW + ' for ' + ICW_T + ' s.\\n' +\n        'All three pass. Then drag the fault current up to 80 kA.',\n      read: 'At ' + KA0 + ' kA all three checks pass. At 80 kA the first peak is ' + PEAK_K + ' × 80 = ' + fx(peakOf(80), 1) + ' kA. It is past Icm’s ' + ICM + ' kA, so Close onto turns red. The picture ends at 80 kA.',\n      end: (st) => { st.ka = 80; } },\n    { name: 'Why it waits', show: true, base: { card: 'rat', wait: true },\n      text: 'Why does the ACB wait at all? So the moulded-case breaker on the faulty feeder clears the fault first, as in lesson 5. For that, its instantaneous is switched off, as in lesson 4. Short-time then carries the whole fault for ' + ST_T + ' s. Icw is ' + ICW + ' kA for ' + ICW_T + ' s. Its ' + ST_T + ' s wait is inside that ' + ICW_T + ' s, so ' + ICW + ' kA is the figure to check against.',\n      read: 'The ACB waits ' + ST_T + ' s while the feeder breaker clears the fault. That wait sits inside Icw’s ' + ICW_T + ' s, so ' + ICW + ' kA is the check.' },\n    { name: 'Within Icm', kind: 'typed', field: 'icm', unit: 'kA', decimals: 1, accept: [77.8], base: { card: 'rat' }, after: 'ka',\n      task: 'The card takes the first peak as 2.83 × the fault current, as in lesson 3. What is the highest fault current that keeps that peak within Icm’s 220 kA?',\n      answer: 77.7, want: '77.7 kA',\n      slips: [{ value: 155.6, hint: 'That uses √2, the normal peak. A fault struck at a voltage zero can approach 2.83 ×.' }, { value: 110, hint: 'That doubles the rms. The ceiling is 2 × √2 = 2.83 ×.' }, { value: 100, hint: 'That is Icu, the breaking check. The peak check fails first.' }],\n      hint: 'Fault current = 220 ÷ 2.83.', why: '220 ÷ 2.83 = 77.7 kA. Past that, the peak check fails before Icu does.',\n      read: 'The card takes the first peak as 2.83 × the fault current, as in lesson 3. What is the highest fault current that keeps that peak within Icm’s 220 kA?' },\n    { name: 'Ir at 800 A', kind: 'typed', outs: true, workAfter: true, field: 'lt8', unit: 's', decimals: 1, base: { card: 'acb', pos: 'CON', closed: true, ir: 800, m: 2.5 }, hide: ['time'],\n      task: 'Ir is set to 800 A this time. A 2 kA overcurrent flows. How long does the trip unit wait?',\n      answer: 57.6, want: '57.6 s',\n      slips: [{ value: 90, hint: 'That uses Ir = 1000 A. Here M = 2000 ÷ 800.' }, { value: 144, hint: 'That divides by M. Divide by M squared.' }, { value: 0.3, hint: '2.5 × Ir is below the short-time pickup at 4 ×.' }],\n      hint: 'M = 2000 ÷ 800. Then t = 360 ÷ M².',\n      why: '1 Find M: M = 2000 ÷ ' + IRS[1] + ' = 2.5.\\n2 Pick the band: 2.5 is past ' + LT_PU + ' and short of ' + ST_PU + ', so long-time.\\n3 Work the time: t = ' + LT_K + ' ÷ 2.5² = ' + LT_K + ' ÷ 6.25 = ' + tText(tripTime(2.5)) + '.',\n      read: 'Ir is set to 800 A this time. A 2 kA overcurrent flows. How long does the trip unit wait?' },\n    { name: 'Which checks fail?', kind: 'pick', base: { card: 'rat', ka: 90 }, hide: ['rows', 'peak'],\n      task: 'A board’s fault current is 90 kA rms. Which checks does the example ACB fail?',\n      opts: O_FAIL, want: O_FAIL[0], hints: opt3(O_FAIL, '90 kA is under Icu’s 100 kA. Check the peak and the hold.', 'Icu is one check of three. Work out 2.83 × 90.'),\n      why: '1 Break: 90 kA against Icu’s ' + ICU + ' kA. It passes.\\n2 Close onto: ' + PEAK_K + ' × 90 = ' + fx(peakOf(90), 1) + ' kA against Icm’s ' + ICM + ' kA. It fails.\\n3 Hold on: 90 kA is past the ' + ICW + ' kA it is rated to carry for ' + ICW_T + ' s. So its rating does not cover the wait.',\n      read: 'A board’s fault current is 90 kA rms. Which checks does the example ACB fail?' },\n  ];\n  const IX = { fam: 0, nqb: 1, rack: 2, dead: 3, spring: 4, wins: 5, free: 6, arcing: 7, burn: 8, unit: 9, lt3: 10, rat: 11, wait: 12, icm: 13, lt8: 14, fail: 15 };\n  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);\n  const KEYS = ['fault', 'band', 'time', 'peak'];\n  const DUR = { rack: 0.6, charge: 0.6, close: 0.25, open: 0.35, run: 1.2, trip: 3.6, ka: 1.0, tiers: 2.1 };\n  const FINISH = 'An ACB closes on charged springs. It opens on a trip, even with Close held. Its arcing contacts take the arc. It must break, close onto and carry the board’s fault: Icu, Icm and Icw.';\n  const DEV = { fam: 'A main board, three tiers', acb: 'One ACB from the side, in its cradle', rat: 'The ACB’s ratings at ' + LINE_V + ' V', wait: 'The ACB’s wait against Icw' };\n  const URL1 = 'https://bcsswitchgear.com/wp-content/uploads/2019/08/7920-32-855-4c1.pdf';\n  const URL2 = 'http://navyaviation.tpub.com/14113/Aqb-A250-Circuit-Breaker-A-Front-View-B-With-Cover-Removed-C-Shunt-Trip-270.html';\n  const URL3 = 'http://www.doerry.org/norbert/MarineElectricalPowerSystems/references/S_EDQP_SD-311/EDQP%20SD-311%20Electrical%20Power%20Distribution.pdf';\n  const URL4 = 'https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=93631';\n  const URL5 = 'https://library.e.abb.com/public/227bcf12e05546439215f0b81c7126cb/1SDC200068B0201_ABB_Emax2ML_Brochure_low.pdf?x-sign=5IgqpadYwbmMbrJBFk6yLJ8EnuLxfzoaoSLQ%2FFimqjY0MfzVYz1B8lQPxQj1UEue';\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n\n  // ---------- each step's state ----------\n  function mk(b) {\n    b = b || {};\n    const st = { card: b.card || 'acb', tier: b.tier || null, pos: b.pos || 'CON', closed: !!b.closed, charged: !!b.charged,\n      ir: b.ir || 1000, m: b.m == null ? 2 : b.m, ka: b.ka == null ? KA0 : b.ka,\n      phase: 'idle', u: 0, uTo: 1, runP: 0, playing: false, fault: null, msg: null,\n      pick: null, res: null, why: false, tries: 0, shown: false, fbText: '', touched: false, wait: !!b.wait };\n    if (b.msg) st.msg = MSG[b.msg];\n    if (b.paused != null) pauseAt(st, b.paused);\n    return st;\n  }\n  // A trip held still at u: the trip unit has tripped, and the contacts stand part-way open.\n  function pauseAt(st, u) { st.fault = faultOf(st.m, st.ir); st.phase = 'trip'; st.u = u; st.uTo = u; st.playing = false; st.runP = 1; st.closed = true; st.msg = null; }\n  function endTrip(st) { st.phase = 'done'; st.u = 1; st.uTo = 1; st.playing = false; st.closed = false; }\n  // Any motion still running jumps to where it was going.\n  function settle(st) {\n    if (!st) return;\n    if (st.phase === 'run') { st.phase = 'trip'; st.u = 0; st.uTo = 1; st.playing = true; st.runP = 1; }\n    if (st.phase === 'trip' && st.playing) { st.u = st.uTo; st.playing = false; if (st.u >= 1) endTrip(st); }\n  }\n  const fresh = (i) => mk(STEPS[i].base);\n  let S = STEPS.map((d, i) => fresh(i));\n  let finished = false, lastStep = -1, lastDone = false;\n  const idx = (v) => K.clamp(Math.round(v), 0, STEPS.length - 1);\n  const live = (i) => !finished && !!STEPS[i].show;\n  const hasCtl = (i, c) => live(i) && (STEPS[i].ctl || []).includes(c);\n  const hidden = (i, k) => (STEPS[i].hide || []).includes(k) && S[i].res !== 'right';\n  function values(st) {\n    const v = { fault: '—', band: '—', time: '—', peak: '—' };\n    if (st.card === 'acb') { const f = faultOf(st.m, st.ir); v.fault = kaText(st.m, st.ir); v.band = BAND[f.band]; v.time = f.t == null ? 'no trip' : tText(f.t); }\n    if (st.card === 'rat' && !st.wait) v.peak = fx(peakOf(st.ka), 1) + NB + 'kA';\n    return v;\n  }\n\n  // ---------- words: the .say line ----------\n  function faultSay(st) {\n    const f = faultOf(st.m, st.ir), A = kaText(st.m, st.ir), M = trim(st.m, 1) + ' × Ir';\n    let s;\n    if (f.band === 'none') s = 'A ' + A + ' current is ' + M + '. That is not above the long-time pickup, so nothing trips.';\n    else if (f.band === 'L') s = A + ' is ' + M + ', past the long-time pickup but short of short-time at 4 ×. So long-time waits ' + tText(f.t) + '.';\n    else if (f.band === 'S') s = A + ' is ' + M + ', past the short-time pickup at 4 × but short of 12 ×. So short-time waits ' + tText(f.t) + '.';\n    else s = A + ' is ' + M + ', past the instantaneous pickup at 12 ×. So it opens in ' + tText(f.t) + '.';\n    if (!feederLive(st)) s += ' Close it in CONNECTED to apply the fault.';\n    return s;\n  }\n  function acbSay(i, st) {\n    if (st.msg) return st.msg.say;\n    const f = st.fault;\n    if (st.phase === 'run') return 'A ' + kaText(f.m, f.ir) + ' fault flows on the feeder, ' + trim(f.m, 1) + ' × Ir. ' + BAND[f.band] + ' is timing it.';\n    if (st.phase === 'trip') return STAGE_SAY[stageOf(st.u)];\n    if (st.phase === 'done') return 'The trip unit opened it on ' + BANDL[f.band] + '. The arcing contacts took the arc, the chute put it out, and the feeder is dead.';\n    if (STEPS[i].wait && st.phase === 'idle') return STEPS[i].wait;\n    if (STEPS[i].outs) return faultSay(st);\n    let s = { CON: 'In CONNECTED the primary and secondary contacts are both made.', TEST: 'In TEST the secondary contacts are made, and the primary contacts are apart.', DIS: 'In DISCONNECT both pairs are apart. On the design drawn here, it cannot be closed.' }[st.pos];\n    if (st.closed) s += st.pos === 'CON' ? ' It is closed, so the feeder is live.' : ' It is closed, and the feeder stays dead.';\n    else if (st.pos === 'CON') s += ' It is open, so the feeder is dead.';\n    if (hasCtl(i, 'btn') && !st.closed) s += st.charged ? ' The springs are charged, ready for Close.' : ' The springs are discharged.';\n    return s;\n  }\n  function ratSay(st) {\n    if (st.wait) return 'The ACB waits ' + ST_T + ' s while the feeder breaker clears the fault. That wait sits inside Icw’s ' + ICW_T + ' s, so ' + ICW + ' kA is the figure to check.';\n    const K_ = trim(st.ka, 1) + ' kA', bad = ROWS.filter((r) => past(r, st.ka));\n    if (st.ka < 0.05) return 'With no fault current, every row is in ink.';\n    if (!bad.length) return 'At ' + K_ + ' every row is in ink. The ACB can break this fault, close onto its first peak and carry it while it waits.';\n    const ok = ROWS.filter((r) => !past(r, st.ka)).map((r) => r.name);\n    return 'At ' + K_ + ', ' + listAnd(bad.map((r) => r.why)) + '. So ' + listAnd(bad.map((r) => r.name)) + (bad.length > 1 ? ' are' : ' is') + ' red.' +\n      (ok.length ? ' ' + listAnd(ok) + (ok.length > 1 ? ' still pass.' : ' still passes.') : '');\n  }\n  function sayFor(i) {\n    const d = STEPS[i], st = S[i];\n    if (!d.show && st.res !== 'right') return '';\n    if (st.card === 'fam') return FAM_SAY[st.tier] || '';\n    if (st.card === 'rat') return ratSay(st);\n    return acbSay(i, st);\n  }\n\n  // ---------- drawing helpers (K.svg, never innerHTML) ----------\n  const el = (id) => document.getElementById(id);\n  const pic = el('pic'), art = el('art'), strip = el('strip'), sart = el('sart');\n  const VBH = { fam: 250, acb: 366, rat: 252 }, VY = { fam: 0, acb: 32, rat: 0 };\n  const r2 = (v) => Math.round(v * 100) / 100;\n  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));\n  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r2(x), y: r2(y), width: r2(Math.max(0, w)), height: r2(Math.max(0, h)), rx: rx || 0 });\n  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });\n  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r });\n  const path = (g, d, cls) => add(g, 'path', { class: cls, d });\n  const dOf = (pts) => pts.map((p, k) => (k ? 'L' : 'M') + r2(p[0]) + ' ' + r2(p[1])).join('');\n  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));\n\n  // ---------- motion: one animation, a few tweens ----------\n  let tw = {}, clock = 0;\n  const still = () => REDUCE || testing();\n  function tv(name) { const w = tw[name]; if (!w) return null; return K.lerp(w.from, w.to, K.ease(K.clamp((clock - w.t0) / w.dur, 0, 1))); }\n  function tween(name, from, to, dur, delay) { if (still()) return; tw[name] = { from, to, t0: clock + (delay || 0), dur }; anim.play(); }\n  function stopAll() { tw = {}; if (anim.playing()) anim.pause(); }\n\n  // ---------- card 2's geometry: body-relative x (rx), absolute y ----------\n  const WALL = 262, BODY_W = 176, BODY_T = 92, BODY_B = 326, RAIL = 336;\n  const BX = { CON: 66, TEST: 40, DIS: 14 };\n  const Y_UP = 172, Y_LO = 262, PIV = [128, 262], ARM_L = 106, FA = [138, 160], FACE = 138;\n  const TH_R = 0.1, TH_MAX = 0.3;\n  const CH = { x0: 100, x1: 174, y0: 98, y1: 146 }, LT = 108, RT = 160, AY = 124, SERIES = 6;\n  const PLX = Array.from({ length: SERIES - 1 }, (_, k) => LT + (RT - LT) * (k + 1) / SERIES);\n  // The moving arm turns about its pivot: its top swings towards the front.\n  const rotV = (v, a) => [v[0] * Math.cos(a) + v[1] * Math.sin(a), -v[0] * Math.sin(a) + v[1] * Math.cos(a)];\n  const rot = (o, th) => { const v = rotV(o, th); return [PIV[0] + v[0], PIV[1] + v[1]]; };\n  // The arcing finger is sprung: it stays on the fixed arcing contact until the arm has turned TH_R.\n  const FR = [3, -90], FR_R = rot(FR, TH_R), V0 = [FA[0] - FR_R[0], FA[1] - FR_R[1]];\n  function fingerTip(th) { if (th <= TH_R + 1e-12) return FA.slice(); const r = rot(FR, th), v = rotV(V0, th - TH_R); return [r[0] + v[0], r[1] + v[1]]; }\n  const mainGap = (th) => FACE - rot([10, -68], th)[0];\n  const arcGap = (th) => { const t = fingerTip(th); return Math.hypot(t[0] - FA[0], t[1] - FA[1]); };\n  function thOf(u) {\n    if (u <= 0) return 0;\n    if (u <= U_MAIN) return TH_R * K.ease(u / U_MAIN);\n    if (u <= U_ARC) return TH_R + (TH_MAX - TH_R) * K.ease((u - U_MAIN) / (U_ARC - U_MAIN));\n    return TH_MAX;\n  }\n  const dBx = (st) => { const t = tv('bx'); return t != null ? t : BX[st.pos]; };\n  const dCoil = (st) => { const t = tv('coil'); return t != null ? t : st.charged ? 1 : 0; };\n  const dKa = (st) => { const t = tv('ka'); return t != null ? t : st.ka; };\n  function dTh(st) {\n    if (st.phase === 'trip' || st.phase === 'done') return thOf(st.u);\n    if (st.phase === 'run') return 0;\n    const t = tv('th'); return t != null ? t : st.closed ? 0 : TH_MAX;\n  }\n  function arcPts(A, B, c) {\n    const C = [(A[0] + B[0]) / 2, Math.min(A[1], B[1]) - K.lerp(10, 5, c)], pts = [], n = 12;\n    for (let k = 0; k <= n; k++) {\n      const s = k / n, w0 = (1 - s) * (1 - s), w1 = 2 * (1 - s) * s, w2 = s * s, j = k === 0 || k === n ? 0 : k % 2 ? 1.6 : -1.6;\n      pts.push([w0 * A[0] + w1 * C[0] + w2 * B[0], w0 * A[1] + w1 * C[1] + w2 * B[1] + j]);\n    }\n    return pts;\n  }\n  function coilD(x0, x1, y) {\n    const n = 9, pts = [[x0, y]];\n    for (let k = 0; k < n; k++) pts.push([x0 + (x1 - x0) * (k + 0.5) / n, y + (k % 2 ? 8 : -8)]);\n    pts.push([x1, y]);\n    return dOf(pts);\n  }\n\n  // ---------- card 1: the board in three tiers ----------\n  // A row of n breakers, each w wide, spread across a tier (x 10 to 330) with an 8-unit margin each side.\n  const TIER_X0 = 18, TIER_X1 = 322;\n  const rowX = (n, w, k) => TIER_X0 + k * (TIER_X1 - TIER_X0 - w) / (n - 1);\n  function drawFam(g, st) {\n    rect(g, 6, 6, 328, 238, 'brd', 6);\n    TIERS.forEach((T, k) => {\n      const gt = add(g, 'g');\n      rect(gt, 10, T.y0, 320, T.y1 - T.y0, 'tier' + (st.tier === T.key ? ' sel' : ''), 5);\n      text(gt, 18, T.y0 + 18, T.head, 'hd', 'start');\n      text(gt, 322, T.y0 + 18, T.note, 'ky', 'end');\n      if (k === 0) ACB_BOXES.forEach((s, n) => { const x = rowX(5, 56, n); rect(gt, x, 38, 56, 46, 'bk', 3); line(gt, x + 10, 44, x + 46, 44, 'tier'); text(gt, x + 28, 68, s, 'bkl'); });\n      else if (k === 1) for (let n = 0; n < 8; n++) { const x = rowX(8, 32, n); rect(gt, x, 122, 32, 38, 'bk mc', 4); rect(gt, x + 12, 133, 8, 16, 'tgl', 2); }\n      else for (let n = 0; n < 14; n++) { const x = rowX(14, 18, n); rect(gt, x, 198, 18, 34, 'bk mc', 3); rect(gt, x + 6, 208, 6, 12, 'tgl', 1); }\n    });\n  }\n  function famAlt(st) {\n    return 'A main board in three tiers. Top: ACBs on two generators, the bus-tie, shore and a feeder, up to ' + FRAME_A + ' A at ' + FRAME_V + ' V. Middle: eight moulded-case breakers on the feeders. Bottom: fourteen small breakers on final circuits, ' + SMALL_V + ' V and below.' +\n      (st.tier ? ' The ' + { acb: 'top', mccb: 'middle', small: 'bottom' }[st.tier] + ' tier’s panel is open.' : '');\n  }\n  function drawPanel(st, i) {\n    const box = el('fam');\n    box.hidden = st.card !== 'fam' || !st.tier;\n    box.textContent = '';\n    if (box.hidden) return;\n    const P = PANEL[st.tier];\n    box.appendChild(K.el('p', { class: 'k-label' }, P.head));\n    P.rows.forEach((r) => {\n      if (r.sub) { box.appendChild(K.el('p', { class: 'k-label sub' }, r.sub)); return; }\n      const t = r[0] === 'NQB' && hidden(i, 'nqb') ? '?' : r[1];\n      box.appendChild(K.el('p', {}, K.el('span', { class: 'ft' }, r[0]), t));\n    });\n  }\n\n  // ---------- card 2: one ACB from the side, in its cradle ----------\n  function drawAcb(g, st, i) {\n    const bx = dBx(st), th = dTh(st), coil = dCoil(st), X = (rx) => bx + rx, P = (p) => [X(p[0]), p[1]];\n    const flowing = st.phase === 'run' || (st.phase === 'trip' && st.u < 1), u = st.phase === 'trip' ? st.u : st.phase === 'done' ? 1 : 0;\n    // The cradle: rails, back wall, the secondary socket and the primary fingers; the busbar and the feeder behind.\n    line(g, 6, RAIL, WALL, RAIL, 'rail');\n    line(g, WALL, 66, WALL, 340, 'wall');\n    rect(g, 190, 70, 72, 14, 'sock', 3);\n    [Y_UP, Y_LO].forEach((y) => { line(g, 244, y - 6, WALL, y - 6, 'fing'); line(g, 244, y + 6, WALL, y + 6, 'fing'); });\n    line(g, WALL, Y_UP, 290, Y_UP, 'cond');\n    rect(g, 290, 150, 16, 44, 'bus', 2);\n    path(g, 'M' + WALL + ' ' + Y_LO + 'H282V345', 'cond');\n    // The breaker: its body, wheels, secondary pin and primary stubs.\n    rect(g, X(0), BODY_T, BODY_W, BODY_B - BODY_T, 'body', 6);\n    circle(g, X(26), 331, 5, 'whl'); circle(g, X(150), 331, 5, 'whl');\n    line(g, X(150), 80, X(150), BODY_T, 'fgr');\n    rect(g, X(132), 74, 34, 6, 'cont', 2);\n    line(g, X(176), Y_UP, X(192), Y_UP, 'stub'); line(g, X(176), Y_LO, X(192), Y_LO, 'stub');\n    // The arc chute: a box of splitter plates, with a runner on each side.\n    rect(g, X(CH.x0), CH.y0, CH.x1 - CH.x0, CH.y1 - CH.y0, 'house', 4);\n    PLX.forEach((cx) => path(g, 'M' + r2(X(cx) - 2.5) + ' 102H' + r2(X(cx) + 2.5) + 'V140L' + r2(X(cx)) + ' 134L' + r2(X(cx) - 2.5) + ' 140Z', 'plate'));\n    line(g, X(112), 156, X(106), 104, 'runner'); line(g, X(143), 154, X(172), 104, 'runner');\n    // The fixed side: a conductor from the upper stub, the arcing contact above, the main contact below.\n    line(g, X(151), Y_UP, X(176), Y_UP, 'cond');\n    rect(g, X(143), 150, 8, 50, 'cont', 1);\n    rect(g, X(138), 154, 5, 12, 'cont'); rect(g, X(138), 182, 5, 12, 'cont');\n    // The moving side: the arm on its pivot, its main contact, and the sprung arcing finger.\n    line(g, X(PIV[0]), PIV[1], X(176), Y_LO, 'cond');\n    const top = rot([0, -ARM_L], th);\n    line(g, X(PIV[0]), PIV[1], X(top[0]), top[1], 'arm');\n    add(g, 'polygon', { class: 'cont', points: [[3, -80], [10, -80], [10, -68], [3, -68]].map((o) => P(rot(o, th))).map((p) => r2(p[0]) + ',' + r2(p[1])).join(' ') });\n    const fr = rot(FR, th), ft = fingerTip(th);\n    line(g, X(fr[0]), fr[1], X(ft[0]), ft[1], 'fgr');\n    circle(g, X(ft[0]), ft[1], 3.5, 'cont');\n    circle(g, X(PIV[0]), PIV[1], 4, 'piv');\n    // The fault current's path while it flows through closed contacts: main, then arcing alone.\n    if (flowing && u <= U_MAIN + 1e-9) {\n      const mid = u > 0 ? [[X(147), Y_UP], [X(147), FA[1]], P(FA), P(ft), P(fr)] : [[X(147), Y_UP], [X(147), 188], P(rot([7, -74], th))];\n      path(g, dOf([[X(192), Y_UP]].concat(mid, [[X(PIV[0]), PIV[1]], [X(192), Y_LO]])), 'flow');\n    }\n    // The arc: between the arcing contacts, then blown up the runners, then split by the plates.\n    if (u > U_MAIN + 1e-9 && u < 1) {\n      const c = K.ease(K.clamp((u - U_ARC) / (U_CHUTE - U_ARC), 0, 1)), k = K.clamp((u - U_CHUTE) / (1 - U_CHUTE), 0, 1);\n      const A = [K.lerp(X(ft[0]), X(LT), c), K.lerp(ft[1], AY, c)], B = [K.lerp(X(FA[0]), X(RT), c), K.lerp(FA[1], AY, c)];\n      const one = 1 - K.clamp(k / 0.3, 0, 1), split = K.clamp(k / 0.3, 0, 1) * (1 - K.clamp((k - 0.55) / 0.45, 0, 1));\n      if (one > 0.01) { const ga = add(g, 'g'), d = dOf(arcPts(A, B, c)); path(ga, d, 'glow'); path(ga, d, 'arc'); K.fade(ga, one, 0); }\n      if (split > 0.01) {\n        const gl = add(g, 'g'), xs = [LT].concat(...PLX.map((x) => [x - 2.5, x + 2.5]), [RT]);\n        for (let n = 0; n < xs.length; n += 2) {\n          const a = X(xs[n]), b = X(xs[n + 1]), d = 'M' + r2(a) + ' ' + AY + 'C' + r2(a) + ' ' + (AY - 9) + ' ' + r2(b) + ' ' + (AY - 9) + ' ' + r2(b) + ' ' + AY;\n          path(gl, d, 'glow'); path(gl, d, 'arc');\n        }\n        K.fade(gl, split, 0);\n      }\n    }\n    // Labels on the breaker: the chute, the position flag, the two pairs of contacts, the springs, the trip unit.\n    text(g, X(97), 112, 'arc chute', 'lab', 'end');\n    rect(g, X(4), 118, 92, 24, 'flag', 3);\n    text(g, X(50), 135, POSN[st.pos], 'fl');\n    const fm = [(fr[0] + ft[0]) / 2, (fr[1] + ft[1]) / 2], ml = rot([-3, -74], th);\n    text(g, X(88), 164, 'arcing', 'lab', 'end'); line(g, X(91), 160, X(fm[0]) - 2, fm[1], 'ldr');\n    text(g, X(88), 192, 'main', 'lab', 'end'); line(g, X(91), 188, X(ml[0]) - 2, ml[1], 'ldr');\n    text(g, X(6), 214, 'closing springs', 'lab', 'start');\n    const cx1 = X(8 + K.lerp(78, 30, coil));\n    line(g, X(8), 218, X(8), 238, 'fgr'); path(g, coilD(X(8), cx1, 228), 'coil'); line(g, cx1, 218, cx1, 238, 'fgr');\n    rect(g, X(4), 242, 88, 22, 'flag', 3);\n    text(g, X(48), 258, st.charged ? 'Charged' : 'Discharged', 'fl');\n    rect(g, X(4), 270, 118, 48, 'tu', 4);\n    const f = st.fault;\n    let h = 'trip unit', v = 'Ir ' + st.ir + NB + 'A';\n    if (st.phase === 'run') { h = 'timing'; v = tText(f.t * st.runP); }\n    else if (st.phase === 'trip' || st.phase === 'done') { h = 'tripped on'; v = BANDL[f.band]; }\n    text(g, X(12), 288, h, 'lab', 'start'); text(g, X(12), 309, v, 'tub', 'start');\n    // Labels on the cradle and beyond.\n    text(g, 268, 82, 'secondary', 'lab', 'start'); text(g, 268, 99, secondaryMade(st.pos) ? 'made' : 'apart', 'fl', 'start');\n    text(g, 298, 140, 'busbar', 'lab');\n    text(g, 268, 214, 'primary', 'lab', 'start'); text(g, 268, 231, primaryMade(st.pos) ? 'made' : 'apart', 'fl', 'start');\n    text(g, 290, 286, 'feeder', 'lab', 'start');\n    if (flowing) { path(g, 'M275 292l9 4l-7 3l9 5', 'spark'); text(g, 292, 314, 'fault', 'labw', 'start'); }\n    const lit = feederLive(st);\n    circle(g, 282, 352, 7, 'lamp' + (lit ? ' on' : ''));\n    text(g, 270, 357, lit ? 'Feeder live' : 'Feeder dead', 'ky', 'end');\n    text(g, 8, 356, 'cradle', 'lab', 'start');\n    // The status lines: a refusal and its reason, or the step of the trip playing now.\n    let s1 = '', s2 = '', warn = false;\n    if (st.msg) { s1 = st.msg.l1; s2 = st.msg.l2; warn = st.msg.warn; }\n    else if (st.phase === 'run') { s1 = 'Fault on the feeder'; s2 = BAND[f.band] + ' is timing'; warn = true; }\n    else if (st.phase === 'trip' && (STEPS[i].show || S[i].res === 'right')) { s1 = STAGE[stageOf(st.u)][0]; s2 = STAGE[stageOf(st.u)][1]; }\n    else if (st.phase === 'done') { s1 = 'Tripped. The feeder is dead.'; }\n    if (s1) text(g, 8, 48, s1, warn ? 'statw' : 'stat', 'start');\n    if (s2) text(g, 8, 64, s2, warn ? 'labw' : 'ky', 'start');\n  }\n  function acbAlt(st) {\n    return 'One ACB from the side in its cradle, at ' + POSN[st.pos] + '. Primary contacts ' + (primaryMade(st.pos) ? 'made' : 'apart') + ', secondary contacts ' + (secondaryMade(st.pos) ? 'made' : 'apart') +\n      '. The breaker is ' + (st.closed && st.phase !== 'done' ? 'closed' : 'open') + ', its springs ' + (st.charged ? 'charged' : 'discharged') + '. The feeder is ' + (feederLive(st) ? 'live' : 'dead') + '.' +\n      (st.msg ? ' ' + st.msg.l1 + ': ' + st.msg.l2 + '.' : st.phase === 'trip' ? ' ' + STAGE_SAY[stageOf(st.u)] : '');\n  }\n  // The worked steps for the fault on the screen: find M, pick the band, work the time.\n  function workLines(st) {\n    const f = faultOf(st.m, st.ir), A = Math.round(st.m * st.ir), M = trim(st.m, 2);\n    const at = (p) => (Math.abs(st.m - p) < 1e-9 ? 'at ' : 'past ') + p;\n    const L = ['1  Find M: ' + kaText(st.m, st.ir) + ' = ' + A + NB + 'A, so M = ' + A + ' ÷ ' + st.ir + ' = ' + M];\n    if (f.band === 'L') L.push('2  Pick the band: ' + M + ' is past ' + LT_PU + ' and short of ' + ST_PU + ', so long-time', '3  Work the time: ' + LT_K + ' ÷ ' + M + '² = ' + LT_K + ' ÷ ' + trim(st.m * st.m, 2) + ' = ' + tText(f.t));\n    else if (f.band === 'S') L.push('2  Pick the band: ' + M + ' is ' + at(ST_PU) + ' and short of ' + IN_PU + ', so short-time', '3  Work the time: short-time waits ' + tText(f.t));\n    else if (f.band === 'I') L.push('2  Pick the band: ' + M + ' is ' + at(IN_PU) + ', so instantaneous', '3  Work the time: it opens in ' + tText(f.t));\n    else L.push('2  Pick the band: ' + M + ' is not above ' + LT_PU + ', so no band', '3  Nothing trips');\n    return L;\n  }\n  function drawWork(st, i) {\n    const box = el('work'), d = STEPS[i];\n    box.hidden = finished || st.card !== 'acb' || !(d.work || (d.workAfter && st.res === 'right'));\n    box.textContent = '';\n    if (box.hidden) return;\n    box.appendChild(K.el('p', { class: 'k-label' }, 'Worked out for ' + kaText(st.m, st.ir) + ', Ir ' + st.ir + NB + 'A'));\n    workLines(st).forEach((t) => box.appendChild(K.el('p', {}, t)));\n  }\n  // The trip unit's bands along M, under the fault slider; the band that decides is lit.\n  const SX0 = 20, SX1 = 320, xm = (m) => SX0 + (SX1 - SX0) * m / M_MAX;\n  function drawStrip(st, show) {\n    el('gStrip').hidden = !show;\n    sart.textContent = '';\n    if (!show) return;\n    const b = bandOf(st.m), g = sart;\n    [['none', 0, 1], ['L', 1, 4], ['S', 4, 12], ['I', 12, 20]].forEach((B) => rect(g, xm(B[1]), 24, xm(B[2]) - xm(B[1]), 22, 'band' + (b === B[0] ? ' on' : ''), 0));\n    text(g, xm(1) + 1, 16, 'long-time', 'sl', 'start');\n    text(g, xm(8), 40, 'short-time', 'bl'); text(g, xm(16), 40, 'instantaneous', 'bl');\n    [1, 4, 12, 20].forEach((m) => line(g, xm(m), 46, xm(m), 52, 'tick'));\n    text(g, xm(1), 74, '1', 'tk'); text(g, xm(4), 74, '4', 'tk'); text(g, xm(12), 74, '12', 'tk'); text(g, xm(20) + 4, 74, '20 × Ir', 'tk', 'end');\n    const x = xm(st.m);\n    path(g, 'M' + r2(x) + ' 49l6 10h-12z', 'mk');\n    strip.setAttribute('aria-label', 'The trip unit’s bands along M: no trip up to 1 × Ir, long-time to 4 ×, short-time to 12 ×, instantaneous above. The fault sits at ' + trim(st.m, 1) + ' × Ir, in ' + (b === 'none' ? 'no band' : BANDL[b]) + '.');\n  }\n\n  // ---------- card 3: the ratings, each row a bar against its rating ----------\n  const RR = 8 + 0.72 * 324;\n  function drawRat(g, st, i) {\n    const ka = dKa(st), hide = hidden(i, 'rows');\n    if (st.wait) { drawWait(g); return; }\n    text(g, 8, 22, 'Example ACB at ' + LINE_V + ' V', 'hd', 'start');\n    if (!hasCtl(i, 'ka')) text(g, 332, 22, 'fault ' + fx(st.ka, 1) + NB + 'kA rms', 'ky', 'end');\n    // Each row: its name and verdict, a bar of what flows, and the rating value under its rating line.\n    ROWS.forEach((r, k) => {\n      const y0 = 38 + 72 * k, bad = !hide && past(r, ka);\n      text(g, 8, y0 + 14, (k + 1) + '  ' + r.name, 'hd', 'start');\n      text(g, 332, y0 + 14, hide ? '?' : (bad ? 'past ' : 'within ') + r.short, bad ? 'labw' : 'fl', 'end');\n      rect(g, 8, y0 + 22, 324, 18, 'trk', 3);\n      if (!hide) rect(g, 8, y0 + 22, Math.min(324, r.val(ka) / r.rating * (RR - 8)), 18, 'bar' + (bad ? ' bad' : ''), 3);\n      line(g, RR, y0 + 18, RR, y0 + 44, 'rl');\n      text(g, 8, y0 + 59, hide ? r.what : k === 1 ? PEAK_K + ' × ' + trim(ka, 1) + ' = ' + fx(peakOf(ka), 1) + NB + 'kA' : trim(ka, 1) + NB + 'kA', hide ? 'lab' : 'fl', 'start');\n      text(g, RR, y0 + 59, r.rtext, 'ky');\n    });\n  }\n  // The wait: short-time's delay drawn inside the time Icw is rated for.\n  function drawWait(g) {\n    const x0 = 20, x1 = 320, xt = (t) => x0 + (x1 - x0) * t / ICW_T;\n    text(g, 8, 22, 'Example ACB at ' + LINE_V + ' V', 'hd', 'start');\n    text(g, 8, 52, 'Icw: ' + ICW + NB + 'kA for ' + ICW_T + NB + 's', 'hd', 'start');\n    rect(g, x0, 60, x1 - x0, 20, 'trk', 3);\n    // The wait's bar, with its words to the right of the marker at the end of the wait.\n    rect(g, x0, 100, xt(ST_T) - x0, 20, 'bar', 3);\n    text(g, xt(ST_T) + 8, 108, 'Short-time waits ' + ST_T + NB + 's', 'hd', 'start');\n    text(g, xt(ST_T) + 8, 126, 'The feeder breaker clears first', 'ky', 'start');\n    line(g, xt(ST_T), 86, xt(ST_T), 170, 'ldr');\n    line(g, x0, 170, x1, 170, 'rl');\n    [[0, '0'], [ST_T, ST_T + NB + 's'], [ICW_T, ICW_T + NB + 's']].forEach((p) => { line(g, xt(p[0]), 164, xt(p[0]), 176, 'rl'); text(g, xt(p[0]), 194, p[1], 'tk'); });\n    text(g, 8, 228, ST_T + NB + 's is inside ' + ICW_T + NB + 's, so check ' + ICW + NB + 'kA', 'fl', 'start');\n  }\n  function ratAlt(st, i) {\n    if (st.wait) return 'A time line from 0 to ' + ICW_T + ' s. The top bar is Icw, ' + ICW + ' kA for ' + ICW_T + ' s. The lower bar is short-time’s ' + ST_T + ' s wait, while the feeder breaker clears the fault. The wait sits inside the ' + ICW_T + ' s.';\n    if (hidden(i, 'rows')) return 'The example ACB’s three ratings at ' + LINE_V + ' V: Icu ' + ICU + ' kA, Icm ' + ICM + ' kA peak, Icw ' + ICW + ' kA for ' + ICW_T + ' s. The rows wait for your answer.';\n    return 'The example ACB’s ratings at ' + LINE_V + ' V against a ' + fx(st.ka, 1) + ' kA fault. ' + ROWS.map((r) => r.name + ', ' + r.rtext + ': ' + (past(r, st.ka) ? 'past' : 'within')).join('. ') + '.';\n  }\n\n  function paint() {\n    const i = at(), st = S[i], d = STEPS[i];\n    art.textContent = '';\n    pic.setAttribute('viewBox', '0 ' + VY[st.card] + ' 340 ' + (VBH[st.card] - VY[st.card]));\n    pic.classList.toggle('tap', st.card === 'fam' && hasCtl(i, 'tier'));\n    if (st.card === 'fam') { drawFam(art, st); pic.setAttribute('aria-label', famAlt(st)); }\n    else if (st.card === 'acb') { drawAcb(art, st, i); pic.setAttribute('aria-label', acbAlt(st)); }\n    else { drawRat(art, st, i); pic.setAttribute('aria-label', ratAlt(st, i)); }\n    drawStrip(st, st.card === 'acb' && !!d.outs);\n  }\n\n  // A screen's opening motion: on the first, the tiers arrive in turn.\n  function entry(i) {\n    if (STEPS[i].demo !== 'tiers' || still()) return;\n    tw.tiers = { from: 0, to: 1, t0: clock, dur: DUR.tiers };\n    anim.play();\n  }\n  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {\n    if (finished) { tw = {}; return false; }\n    clock += dt;\n    const st = S[at()];\n    let ref = false;\n    if (st.phase === 'run') {\n      st.runP = Math.min(1, st.runP + dt / DUR.run);\n      if (st.runP >= 1) { st.phase = 'trip'; st.u = 0; st.uTo = 1; st.playing = true; ref = true; }\n    } else if (st.phase === 'trip' && st.playing) {\n      const was = stageOf(st.u);\n      st.u = Math.min(st.uTo, st.u + dt / DUR.trip);\n      if (st.u >= st.uTo - 1e-9) { st.u = st.uTo; st.playing = false; if (st.u >= 1) endTrip(st); ref = true; }\n      else if (stageOf(st.u) !== was) ref = true;\n    }\n    Object.keys(tw).forEach((k) => { if (clock - tw[k].t0 >= tw[k].dur) delete tw[k]; });\n    if (ref) K.refresh(); else paint();\n    return Object.keys(tw).length > 0 || st.phase === 'run' || (st.phase === 'trip' && st.playing);\n  } });\n  document.addEventListener('visibilitychange', () => {\n    if (!document.hidden) return;\n    settle(S[at()]); tw = {}; K.refresh();\n  });\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');\n  }\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => idx(stepper.get());\n  // A control acts only on a screen that offers it; any motion running first jumps to its end.\n  function act(c, fn) {\n    const i = at();\n    if (finished || !hasCtl(i, c)) return;\n    const st = S[i];\n    settle(st); stopAll();\n    st.touched = true;\n    fn(st, i);\n    K.reveal();\n    K.refresh();\n  }\n  const idle = (st) => { if (st.phase === 'done') { st.phase = 'idle'; st.fault = null; st.u = 0; } };\n  const tierBtns = TIERS.map((T) => K.button({ label: T.btn, secondary: true, into: '#tierRow', press: () => act('tier', (st) => { st.tier = T.key; }) }));\n  function rack(st, dir) {\n    const from = BX[st.pos], r = doRack(st, dir);\n    st.msg = r === 'Open it first' ? MSG.rack : null;\n    if (r === '') tween('bx', from, BX[st.pos], DUR.rack);\n  }\n  K.button({ label: 'Rack out', secondary: true, into: '#rackRow', press: () => act('rack', (st) => rack(st, -1)) });\n  K.button({ label: 'Rack in', secondary: true, into: '#rackRow', press: () => act('rack', (st) => rack(st, 1)) });\n  K.button({ label: 'Charge', secondary: true, into: '#btnRow', press: () => act('btn', (st) => {\n    st.msg = null;\n    if (doCharge(st) === '') tween('coil', 0, 1, DUR.charge);\n  }) });\n  K.button({ label: 'Close', secondary: true, into: '#btnRow', press: () => act('btn', (st) => {\n    const r = doClose(st);\n    if (r === null) { st.msg = null; return; }\n    if (r) { st.msg = r === 'Springs not charged' ? MSG.springs : MSG.dis; return; }\n    st.msg = null; idle(st);\n    tween('th', TH_MAX, 0, DUR.close); tween('coil', 1, 0, DUR.close);\n  }) });\n  K.button({ label: 'PUSH OFF', secondary: true, into: '#btnRow', press: () => act('btn', (st) => {\n    st.msg = null;\n    if (doOff(st) === '') tween('th', 0, TH_MAX, DUR.open);\n  }) });\n  const irBtns = IRS.map((v) => K.button({ label: v + ' A', secondary: true, into: '#irRow', press: () => act('ir', (st) => { st.ir = v; st.msg = null; idle(st); }) }));\n  function applyFault(st) {\n    if (!feederLive(st)) { st.msg = MSG.noapply; return; }\n    const f = faultOf(st.m, st.ir);\n    if (f.band === 'none') { st.msg = noPick(st); return; }\n    st.msg = null; st.fault = f; st.phase = 'run'; st.runP = 0; st.u = 0; st.uTo = 1; st.playing = false;\n    if (still()) { settle(st); return; }\n    anim.play();\n  }\n  K.button({ label: 'Apply fault', into: '#faultRow', press: () => act('apply', (st) => applyFault(st)) });\n  const ctlM = K.control({ id: 'm', label: 'Fault, M', min: M_MIN, max: M_MAX, step: 0.5, value: 2, fmt: (v) => trim(v, 1) + ' × Ir', snap: [2, 3, 8, 15], into: '#mSlot' });\n  const ctlKa = K.control({ id: 'ka', label: 'Board’s fault current, rms', min: 0, max: 120, step: 0.1, value: KA0, fmt: (v) => fx(v, 1) + ' kA', snap: [KA0, 77.7, 80, 90], into: '#kaSlot' });\n  const shown = { m: ctlM.get(), ka: ctlKa.get() };\n  // The sliders set to what the screen shows (quietly: this is not Dan moving them).\n  function syncSliders(i) {\n    const st = S[i];\n    if (Math.abs(ctlM.get() - st.m) > 1e-9) ctlM.set(st.m, true);\n    shown.m = ctlM.get();\n    if (Math.abs(ctlKa.get() - st.ka) > 1e-9) ctlKa.set(st.ka, true);\n    shown.ka = ctlKa.get();\n  }\n  const str = (v) => (v == null ? '—' : String(v));\n  const RO = {\n    fault: K.readout({ id: 'fault', label: 'Fault current', fmt: str, into: '#outs' }),\n    band: K.readout({ id: 'band', label: 'Band', fmt: str, into: '#outs' }),\n    time: K.readout({ id: 'time', label: 'Trip time', fmt: str, into: '#outs' }),\n    peak: K.readout({ id: 'peak', label: 'First peak', fmt: str, into: '#outs' }),\n  };\n  // Tapping a tier on the drawing opens its panel too.\n  pic.addEventListener('click', (e) => {\n    const i = at();\n    if (S[i].card !== 'fam' || !hasCtl(i, 'tier')) return;\n    const r = pic.getBoundingClientRect();\n    if (!r.height) return;\n    const y = (e.clientY - r.top) / r.height * VBH.fam, T = TIERS.find((t) => y >= t.y0 - 3 && y <= t.y1 + 3);\n    if (T) act('tier', (st) => { st.tier = T.key; });\n  });\n\n  // The motion after a right answer: the state the puzzle's still shows.\n  function afterRight(i, quick) {\n    const d = STEPS[i], st = S[i];\n    if (d.after === 'test') {\n      const from = BX[st.pos];\n      st.pos = 'TEST'; st.closed = true; st.charged = false;\n      if (!quick) { tween('bx', from, BX.TEST, DUR.rack, 0.2); tween('th', TH_MAX, 0, DUR.close, 1.0); tween('coil', 1, 0, DUR.close, 1.0); }\n    } else if (d.after === 'free') {\n      st.closed = false; st.msg = MSG.free;\n      if (!quick) tween('th', 0, TH_MAX, DUR.open, 0.2);\n    } else if (d.after === 'chute') {\n      st.uTo = U_CHUTE;\n      if (quick || still()) { st.u = U_CHUTE; st.playing = false; } else { st.playing = true; anim.play(); }\n    } else if (d.after === 'ka') {\n      const from = st.ka;\n      st.ka = 77.7;\n      if (!quick) tween('ka', from, 77.7, DUR.ka, 0.2);\n    }\n  }\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  // The typed answers: Check grades what is typed; two wrong tries show the working.\n  const ANS = {}, BOX = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));\n    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: BOX[i], onCheck: (r) => {\n      const st = S[i];\n      if (st.res === 'right') return;\n      if (r.state === 'right') { st.res = 'right'; st.fbText = 'That’s it.'; afterRight(i, false); }\n      else if (r.state === 'wrong') {\n        st.tries += 1;\n        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); afterRight(i, false); }\n        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }\n      } else { st.res = null; st.fbText = ''; }\n      K.refresh();\n    } });\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || st.res === 'right') return;\n    if (d.kind === 'typed') { ANS[i].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    if (st.pick === d.want) { st.res = 'right'; afterRight(i, false); } else st.res = 'wrong';\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const i = at();\n    if (finished || STEPS[i].show) return;\n    S[i].why = !S[i].why;\n  } });\n  const replayBtn = K.button({ label: 'Start this screen again', secondary: true, into: '#tools', press: () => {\n    const i = at();\n    if (!live(i)) return;\n    stopAll(); S[i] = fresh(i); syncSliders(i); entry(i); K.refresh();\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    stopAll(); finished = true;\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    stopAll(); S = STEPS.map((d, i) => fresh(i));\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    finished = false; lastStep = -1; stepper.set(0, true);\n  } });\n  // The read-through's still of each step: the state its sentence ends on, or the puzzle answered.\n  STEPS.forEach((d, i) => {\n    if (d.show) d.still = () => { stopAll(); S[i] = fresh(i); if (d.end) d.end(S[i]); S[i].touched = true; syncSliders(i); K.refresh(); };\n    else d.still = () => {\n      stopAll(); const st = S[i];\n      if (st.res !== 'right') { st.res = 'right'; if (d.kind === 'pick') st.pick = d.want; else st.fbText = 'That’s it.'; afterRight(i, true); }\n      settle(st); syncSliders(i); K.refresh();\n    };\n  });\n\n  // ---------- the page ----------\n  K.model((p) => {\n    const i = idx(p.step), vv = values(S[i]), o = {};\n    KEYS.forEach((k) => { o[k] = hidden(i, k) ? '?' : vv[k]; });\n    return o;\n  });\n  el('finish').textContent = FINISH;\n  let reentry = false;\n  K.update((p) => {\n    const i = idx(p.step), d = STEPS[i];\n    let changed = false;\n    if (i !== lastStep) {\n      if (lastStep >= 0) settle(S[lastStep]);\n      lastStep = i; stopAll(); enter('stepbox');\n      if (d.show) { S[i] = fresh(i); entry(i); }\n      syncSliders(i); changed = true;\n    } else if (live(i)) {\n      // Dan moved a slider: the screen's state follows it.\n      const st = S[i];\n      if (Math.abs(p.m - shown.m) > 1e-9) {\n        shown.m = p.m;\n        if (hasCtl(i, 'm')) { settle(st); stopAll(); st.m = K.clamp(Math.round(p.m * 2) / 2, M_MIN, M_MAX); st.msg = null; idle(st); st.touched = true; }\n        changed = true;\n      }\n      if (Math.abs(p.ka - shown.ka) > 1e-9) {\n        shown.ka = p.ka;\n        if (hasCtl(i, 'ka')) { delete tw.ka; st.ka = K.clamp(+(+p.ka).toFixed(1), 0, 120); st.touched = true; }\n        changed = true;\n      }\n    } else { shown.m = p.m; shown.ka = p.ka; }\n    if (changed && !reentry) { reentry = true; try { K.refresh(); } finally { reentry = false; } return; }\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n\n    const st = S[i], right = st.res === 'right';\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    task.textContent = clean(d.show ? d.text : d.task);\n    el('dev').textContent = st.wait ? DEV.wait : DEV[st.card];\n\n    const has = (c) => hasCtl(i, c);\n    const vis = { gTier: has('tier'), gRack: has('rack'), gBtn: has('btn'), gIr: has('ir'), mSlot: has('m'), faultRow: has('apply'), kaSlot: has('ka') };\n    Object.keys(vis).forEach((k) => { el(k).hidden = !vis[k]; });\n    const strOn = st.card === 'acb' && !!d.outs;\n    el('ctl').hidden = !strOn && !Object.keys(vis).some((k) => vis[k]);\n    tierBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.tier === TIERS[k].key ? 'true' : 'false'));\n    irBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.ir === IRS[k] ? 'true' : 'false'));\n    ['fault', 'band', 'time'].forEach((k) => { RO[k].el.hidden = !strOn; });\n    const rows = st.card === 'rat' && !st.wait;\n    RO.peak.el.hidden = !rows;\n    el('outs').hidden = !strOn && !rows;\n    drawPanel(st, i);\n    drawWork(st, i);\n\n    const say = sayFor(i);\n    el('say').hidden = !say;\n    el('say').textContent = say;\n    replayBtn.el.hidden = !live(i) || !(d.ctl || []).length;\n    el('tools').hidden = replayBtn.el.hidden;\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((x, k) => {\n      x.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      x.el.textContent = '';\n      x.el.appendChild(K.el('span', { class: 'opt' }, opts[k]));   // one flex item, so the words wrap as one line of text\n      x.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    Object.keys(BOX).forEach((k) => { BOX[k].hidden = +k !== i; });\n    el('ansbox').hidden = d.kind !== 'typed';\n\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = right;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    let f = '';\n    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? 'That’s it.' : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';\n    fb.className = 'fb' + (right && !st.shown ? ' right' : '');\n    fb.textContent = f;\n    const why = el('why');\n    why.hidden = !!d.show || !st.why;\n    why.textContent = d.show ? '' : d.why;\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !right);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n    paint();\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  K.check('In the disconnected position both the primary and secondary fingers are disconnected, and the breaker cannot be closed', () => {\n    const st = mk({ pos: 'DIS', charged: true });\n    return !primaryMade('DIS') && !secondaryMade('DIS') && doClose(st) === 'DISCONNECT: cannot close' && !st.closed;\n  }, { source: URL1 });\n  K.check('When the circuit opens, the main contacts open first, and the current then flows through the arcing contacts, which open last', () => {\n    for (let u = 0.01; u <= 1.0001; u += 0.01) {\n      const th = thOf(u), mg = mainGap(th), ag = arcGap(th);\n      if (ag > 1e-9 && !(mg > 0)) return false;\n      if (u < U_MAIN - 0.005 && !(mg > 0 && ag < 1e-9)) return false;\n    }\n    return mainGap(0) === 0 && arcGap(0) === 0 && mainGap(thOf(U_MAIN)) > 5 && arcGap(thOf(U_MAIN)) < 1e-9 && arcGap(thOf(1)) > 10;\n  }, { source: URL2 });\n  K.check('The ACB is used on generator and bus-tie circuits, up to 4000 A at 450 V, with long-time, short-time and instantaneous trips', () =>\n    FRAME_A === 4000 && FRAME_V === 450 && ACB_BOXES.includes('Gen 1') && ACB_BOXES.includes('Bus-tie') && bandOf(2) === 'L' && bandOf(8) === 'S' && bandOf(15) === 'I', { source: URL3 });\n  K.check('ALB and NLB breakers are for 125 volts and below', () => SMALL_V === 125 && PANEL.small.rows[0][1].includes('125 V and below'), { source: URL4 });\n  K.check('At 440 V this frame’s Icu is 100 kA, its Icm 220 kA peak and its Icw 85 kA for 1 s', () => LINE_V === 440 && ICU === 100 && ICM === 220 && ICW === 85 && ICW_T === 1, { source: URL5 });\n  K.check('Close is refused unless the springs are charged and it is in TEST or CONNECTED, and a close empties the springs; racking is refused while closed; the feeder is live only when closed in CONNECTED; PUSH OFF opens it anywhere', () => {\n    for (const pos of ORDER) for (const charged of [false, true]) {\n      const st = mk({ pos, charged }), r = doClose(st), ok = charged && pos !== 'DIS';\n      if (ok !== (r === '' && st.closed)) return false;\n      if (!ok && (st.closed || !r)) return false;\n      if (ok) {\n        if (st.charged || doRack(st, -1) !== 'Open it first' || st.pos !== pos || feederLive(st) !== (pos === 'CON')) return false;\n        if (doOff(st) !== '' || st.closed || feederLive(st) || doRack(st, pos === 'DIS' ? 1 : -1) !== '') return false;\n      }\n    }\n    return doClose(mk({ pos: 'DIS' })) === 'DISCONNECT: cannot close' && doClose(mk({ pos: 'CON' })) === 'Springs not charged' && doClose(mk({ pos: 'TEST', charged: true })) === '' && !feederLive(Object.assign(mk({ pos: 'TEST' }), { closed: true }));\n  });\n  K.check('The highest pickup passed sets the time: 360 ÷ 2² = 90 s on long-time, 6 × and 8 × wait 0.3 s on short-time, 15 × opens in 0.02 s, 1 × and below never trip, and the time never rises as M grows', () => {\n    let prev = Infinity;\n    for (let m = 1.5; m <= 20; m += 0.5) { const t = tripTime(m); if (!(t <= prev)) return false; prev = t; }\n    return tripTime(2) === 90 && tripTime(4) === 0.3 && tripTime(6) === 0.3 && tripTime(8) === 0.3 && tripTime(12) === 0.02 && tripTime(15) === 0.02 && tripTime(1) === null && tripTime(0.5) === null &&\n      kaText(2, 1000) === '2' + NB + 'kA' && kaText(2.5, 800) === '2' + NB + 'kA' && tText(90) === '90' + NB + 's' && tText(57.6) === '57.6' + NB + 's' && tText(0.02) === '0.02' + NB + 's';\n  });\n  K.check('The ratings card: 2.83 × 18.9 = 53.5 kA, every row within; 2.83 × 80 = 226.4 kA, past Icm only; 2.83 × 90 = 254.7 kA, past Icm, and 90 kA past Icw; at 77.7 kA every row is within', () => {\n    const bad = (ka) => ROWS.filter((r) => past(r, ka)).map((r) => r.short).join();\n    return fx(peakOf(18.9), 1) === '53.5' && bad(18.9) === '' && fx(peakOf(80), 1) === '226.4' && bad(80) === 'Icm' && fx(peakOf(90), 1) === '254.7' && bad(90) === 'Icm,Icw' &&\n      bad(77.7) === '' && bad(77.8) === 'Icm' && bad(85) === 'Icm' && bad(100.1) === 'Icu,Icm,Icw' && bad(0) === '' && fx(2 * Math.SQRT2, 2) === '2.83';\n  });\n  K.check('Worked by hand: M = 3000 ÷ 1000 = 3 and 360 ÷ 9 = 40 s (slips 0.3, 120); 220 ÷ 2.83 = 77.7 kA, 77.8 kA from 2√2 (slips 155.6, 110, 100); M = 2000 ÷ 800 = 2.5 and 360 ÷ 6.25 = 57.6 s (slips 90, 144, 0.3)', () => {\n    const sl = (k) => STEPS[k].slips.map((s) => s.value).join();\n    const a = faultOf(3000 / 1000, 1000), b = faultOf(2000 / 800, 800);\n    return a.band === 'L' && a.t === 40 && STEPS[IX.lt3].answer === 40 && sl(IX.lt3) === '0.3,120' && LT_K / 3 === 120 &&\n      fx(220 / PEAK_K, 1) === '77.7' && fx(220 / (2 * Math.SQRT2), 1) === '77.8' && STEPS[IX.icm].answer === 77.7 && STEPS[IX.icm].accept[0] === 77.8 && sl(IX.icm) === '155.6,110,100' && fx(220 / Math.SQRT2, 1) === '155.6' && 220 / 2 === 110 &&\n      b.band === 'L' && fx(b.t, 1) === '57.6' && STEPS[IX.lt8].answer === 57.6 && sl(IX.lt8) === '90,144,0.3' && LT_K / 4 === 90 && LT_K / 2.5 === 144 &&\n      STEPS[IX.lt3].want === '40 s' && STEPS[IX.icm].want === '77.7 kA' && STEPS[IX.lt8].want === '57.6 s';\n  });\n  K.check('Before an answer nothing gives it away: Trip time shows ? on screens ' + (IX.lt3 + 1) + ' and ' + (IX.lt8 + 1) + ', and First peak and the rows wait on screen ' + (IX.fail + 1) + '; the NQB line waits on screen ' + (IX.nqb + 1) + '; each shows once answered', () => {\n    const keep = S;\n    try {\n      S = STEPS.map((d, i) => fresh(i));\n      const a = K.at({ step: IX.lt3 }), b = K.at({ step: IX.lt8 }), c = K.at({ step: IX.fail });\n      const ok = DO.every((i) => S[i].res === null) && a.time === '?' && a.fault === '3' + NB + 'kA' && b.time === '?' && b.fault === '2' + NB + 'kA' && c.peak === '?' && hidden(IX.fail, 'rows') && hidden(IX.nqb, 'nqb');\n      [IX.lt3, IX.lt8, IX.fail, IX.nqb].forEach((i) => { S[i].res = 'right'; });\n      return ok && K.at({ step: IX.lt3 }).time === '40' + NB + 's' && K.at({ step: IX.lt8 }).time === '57.6' + NB + 's' && K.at({ step: IX.fail }).peak === '254.7' + NB + 'kA' && !hidden(IX.fail, 'rows') && !hidden(IX.nqb, 'nqb');\n    } finally { S = keep; }\n  });\n  K.check('A trip plays in order and settles: ' + DUR.run + ' s of timing, then ' + DUR.trip + ' s for the main contacts, the arcing contacts, the chute and the arc going out; then it is open and the feeder dead', () => {\n    const st = mk({ closed: true, m: 8 });\n    st.fault = faultOf(8, 1000); st.phase = 'run'; settle(st);\n    return stageOf(0.1) === 0 && stageOf(0.3) === 1 && stageOf(0.6) === 2 && stageOf(U_CHUTE) === 2 && stageOf(0.9) === 3 &&\n      st.phase === 'done' && !st.closed && !feederLive(st) && DUR.run + DUR.trip <= 5 && DUR.tiers <= 3 && thOf(1) === TH_MAX;\n  });\n  K.check('Sixteen screens: eight show an idea and eight ask, every question after a show screen but the mixed puzzles, and the last two ask in a row as mixed puzzles', () =>\n    STEPS.length === 16 && STEPS.filter((d) => d.show).length === 8 && STEPS.map((d) => (d.show ? 'S' : 'D')).join('') === 'SDSDSSDSDSDSSDDD');\n\n  K.ready();\n</script>",
+  "title": "The ACB and its family",
+  "brief": "The one thing you should see is Close being refused, with its reason shown. It stays refused until the springs are charged and the breaker is racked to TEST or CONNECTED. You see it when you rack it, charge it and press Close.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "In the disconnected position both the primary and secondary fingers are disconnected, and the breaker cannot be closed",
+     "ok": true,
+     "source": "https://bcsswitchgear.com/wp-content/uploads/2019/08/7920-32-855-4c1.pdf"
+    },
+    {
+     "label": "When the circuit opens, the main contacts open first, and the current then flows through the arcing contacts, which open last",
+     "ok": true,
+     "source": "http://navyaviation.tpub.com/14113/Aqb-A250-Circuit-Breaker-A-Front-View-B-With-Cover-Removed-C-Shunt-Trip-270.html"
+    },
+    {
+     "label": "The ACB is used on generator and bus-tie circuits, up to 4000 A at 450 V, with long-time, short-time and instantaneous trips",
+     "ok": true,
+     "source": "http://www.doerry.org/norbert/MarineElectricalPowerSystems/references/S_EDQP_SD-311/EDQP%20SD-311%20Electrical%20Power%20Distribution.pdf"
+    },
+    {
+     "label": "ALB and NLB breakers are for 125 volts and below",
+     "ok": true,
+     "source": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=93631"
+    },
+    {
+     "label": "At 440 V this frame’s Icu is 100 kA, its Icm 220 kA peak and its Icw 85 kA for 1 s",
+     "ok": true,
+     "source": "https://library.e.abb.com/public/227bcf12e05546439215f0b81c7126cb/1SDC200068B0201_ABB_Emax2ML_Brochure_low.pdf?x-sign=5IgqpadYwbmMbrJBFk6yLJ8EnuLxfzoaoSLQ%2FFimqjY0MfzVYz1B8lQPxQj1UEue"
+    },
+    {
+     "label": "Close is refused unless the springs are charged and it is in TEST or CONNECTED, and a close empties the springs; racking is refused while closed; the feeder is live only when closed in CONNECTED; PUSH OFF opens it anywhere",
+     "ok": true
+    },
+    {
+     "label": "The highest pickup passed sets the time: 360 ÷ 2² = 90 s on long-time, 6 × and 8 × wait 0.3 s on short-time, 15 × opens in 0.02 s, 1 × and below never trip, and the time never rises as M grows",
+     "ok": true
+    },
+    {
+     "label": "The ratings card: 2.83 × 18.9 = 53.5 kA, every row within; 2.83 × 80 = 226.4 kA, past Icm only; 2.83 × 90 = 254.7 kA, past Icm, and 90 kA past Icw; at 77.7 kA every row is within",
+     "ok": true
+    },
+    {
+     "label": "Worked by hand: M = 3000 ÷ 1000 = 3 and 360 ÷ 9 = 40 s (slips 0.3, 120); 220 ÷ 2.83 = 77.7 kA, 77.8 kA from 2√2 (slips 155.6, 110, 100); M = 2000 ÷ 800 = 2.5 and 360 ÷ 6.25 = 57.6 s (slips 90, 144, 0.3)",
+     "ok": true
+    },
+    {
+     "label": "Before an answer nothing gives it away: Trip time shows ? on screens 11 and 15, and First peak and the rows wait on screen 16; the NQB line waits on screen 2; each shows once answered",
+     "ok": true
+    },
+    {
+     "label": "A trip plays in order and settles: 1.2 s of timing, then 3.6 s for the main contacts, the arcing contacts, the chute and the arc going out; then it is open and the feeder dead",
+     "ok": true
+    },
+    {
+     "label": "Sixteen screens: eight show an idea and eight ask, every question after a show screen but the mixed puzzles, and the last two ask in a row as mixed puzzles",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "m",
+    "ka"
+   ],
+   "readouts": [
+    "fault",
+    "band",
+    "time",
+    "peak"
+   ],
+   "outputs": [
+    "fault",
+    "band",
+    "time",
+    "peak"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 15,
+     "step": 1,
+     "steps": [
+      "Three families",
+      "The NQB",
+      "Racked in its cradle",
+      "Prove it dead",
+      "Springs close it",
+      "A trip wins",
+      "Trip free",
+      "The arcing contacts",
+      "Which contacts burn?",
+      "The trip unit",
+      "Work the wait",
+      "Ratings at 440 V",
+      "Why it waits",
+      "Within Icm",
+      "Ir at 800 A",
+      "Which checks fail?"
+     ],
+     "value": 0
+    },
+    {
+     "id": "m",
+     "kind": "control",
+     "label": "Fault, M",
+     "min": 0.5,
+     "max": 20,
+     "step": 0.5,
+     "log": false,
+     "value": 2,
+     "shown": false,
+     "snap": [
+      2,
+      3,
+      8,
+      15
+     ]
+    },
+    {
+     "id": "ka",
+     "kind": "control",
+     "label": "Board’s fault current, rms",
+     "min": 0,
+     "max": 120,
+     "step": 0.1,
+     "log": false,
+     "value": 18.9,
+     "shown": false,
+     "snap": [
+      18.9,
+      77.7,
+      80,
+      90
+     ]
+    }
+   ],
+   "actions": [
+    "ACBs",
+    "Moulded",
+    "Small",
+    "Rack out",
+    "Rack in",
+    "Charge",
+    "Close",
+    "PUSH OFF",
+    "1000 A",
+    "800 A",
+    "Apply fault",
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Start this screen again",
+    "Back",
+    "Continue",
+    "Start again",
+    "Demonstration"
+   ],
+   "answers": [
+    {
+     "id": "lt3",
+     "answer": 40,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "icm",
+     "answer": 77.7,
+     "accept": [
+      77.8
+     ],
+     "ok": true
+    },
+    {
+     "id": "lt8",
+     "answer": 57.6,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-08T13:09:54.699Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Too general: the NLB is said to protect though it only switches; \"cannot be closed\" in DISCONNECT holds for the Navy design cited; door-shut racking is some designs; reverse power is sourced for main generators on ships; a generator ACB carries its share of a fault, not all of it."
+   },
+   {
+    "path": "practice.text",
+    "problem": "The DISCONNECT step rests safety on \"it cannot be closed\", which the source states for one Navy design; what isolates is both contact pairs apart. Close can also be refused by a dead undervoltage release. The 2.83 first peak is a ceiling it approaches, not one it reaches."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "Screen 11 says the ACB carries the whole fault, but a generator ACB running in parallel carries only its share; screen 12's slip says the first peak can reach 2.83 ×, which is a ceiling it only approaches."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

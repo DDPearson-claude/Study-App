@@ -1,0 +1,1077 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; white-space: pre-line; }
+  .why { white-space: pre-line; }
+  .fam .sub { margin-top: 10px; }
+  .work p { font-variant-numeric: tabular-nums; }
+  /* The picture and the puzzle: stacked on a phone, side by side when there is room. */
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  .pane .dev { max-width: 26rem; margin: 0 auto; }
+  svg.pic { display: block; width: 100%; max-width: 26rem; margin: 6px auto 0; height: auto; -webkit-user-select: none; user-select: none; }
+  svg.pic * { pointer-events: none; }
+  svg.pic.tap { cursor: pointer; touch-action: manipulation; }
+  .fam { max-width: 26rem; margin-inline: auto; padding: 12px 14px; }
+  .fam p { margin: 0; line-height: 1.5; }
+  .fam p + p { margin-top: 6px; }
+  .fam .ft { font-weight: 700; margin-right: 6px; }
+  .ctl { max-width: 26rem; margin-inline: auto; display: grid; gap: 12px; }
+  .grp .k-label { margin: 0 0 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ctl .row .k-btn { flex: 1 1 6.5rem; min-height: 44px; white-space: normal; }
+  .sw .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  svg.strip { display: block; width: 100%; height: auto; }
+  .side .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 10px; }
+  .pz .k-readout-value { font-size: 1.05rem; }
+  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+
+  /* Card 1: the board in three tiers */
+  .pic .brd { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }
+  .pic .tier { fill: none; stroke: var(--k-line); stroke-width: 1.2; }
+  .pic .tier.sel { stroke: var(--k-accent2); stroke-width: 2.8; }
+  .pic .bk { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.4; }
+  .pic .bk.mc { fill: var(--k-sunk); }
+  .pic .tgl { fill: var(--k-ink); }
+  /* Card 2: the ACB in its cradle */
+  .pic .wall { stroke: var(--k-strong); stroke-width: 3; stroke-linecap: round; }
+  .pic .rail { stroke: var(--k-strong); stroke-width: 2.4; stroke-linecap: round; }
+  .pic .body { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }
+  .pic .house { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.4; }
+  .pic .plate { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; stroke-linejoin: round; }
+  .pic .runner { stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }
+  .pic .cond { fill: none; stroke: var(--k-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .pic .stub { stroke: var(--k-ink); stroke-width: 6; }
+  .pic .fing { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .pic .cont { fill: var(--k-ink); }
+  .pic .arm { stroke: var(--k-ink); stroke-width: 6; stroke-linecap: round; }
+  .pic .fgr { stroke: var(--k-ink); stroke-width: 3.5; stroke-linecap: round; }
+  .pic .piv { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .pic .sock { fill: none; stroke: var(--k-strong); stroke-width: 2; }
+  .pic .bus { fill: var(--k-ink); }
+  .pic .flag { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.4; }
+  .pic .tu { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.4; }
+  .pic .coil { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .pic .whl { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  .pic .lamp { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  .pic .lamp.on { fill: var(--k-amber-line); }
+  .pic .arc { fill: none; stroke: var(--k-amber-line); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .pic .glow { fill: none; stroke: var(--k-fill2); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .pic .flow { fill: none; stroke: var(--k-amber-line); stroke-width: 2.2; stroke-dasharray: 5 4; stroke-linejoin: round; }
+  .pic .spark { fill: none; stroke: var(--k-warn); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .pic .ldr { stroke: var(--k-accent); stroke-width: 1.2; }
+  /* Card 3: the ratings */
+  .pic .trk { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  .pic .bar { fill: var(--k-ink); }
+  .pic .bar.bad { fill: var(--k-warn); }
+  .pic .rl { stroke: var(--k-ink); stroke-width: 2.4; }
+  /* Words on the pictures */
+  .pic .lab { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .pic .labw { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .pic .stat { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .pic .statw { font: 700 14px var(--k-font); fill: var(--k-warn); }
+  .pic .hd { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .pic .ky { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .pic .fl { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .pic .tub { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .pic .bkl { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .pic .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  /* The trip unit's bands, under the fault slider */
+  .strip .band { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1; }
+  .strip .band.on { fill: var(--k-fill2); }
+  .strip .mk { fill: var(--k-accent2); }
+  .strip .tick { stroke: var(--k-muted); stroke-width: 1.2; }
+  .strip .bl { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .strip .sl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .strip .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+</style>
+
+<p class="lead">You meet a board’s three tiers of breaker, then one ACB in its cradle, then its ratings at 440 V.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="board">
+      <figure class="pane">
+        <p class="k-label dev" id="dev"></p>
+        <svg class="pic" id="pic" viewBox="0 0 340 366" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+        <div class="panel fam" id="fam" hidden></div>
+        <div class="panel fam work" id="work" hidden></div>
+        <div class="ctl" id="ctl">
+          <div class="grp" id="gTier"><p class="k-label">Tier</p><div class="row sw" id="tierRow"></div></div>
+          <div class="grp" id="gRack"><p class="k-label">Position</p><div class="row" id="rackRow"></div></div>
+          <div class="grp" id="gBtn"><p class="k-label">Breaker</p><div class="row" id="btnRow"></div></div>
+          <div class="grp" id="gIr"><p class="k-label">Ir, the long-time setting</p><div class="row sw" id="irRow"></div></div>
+          <div id="mSlot"></div>
+          <div class="grp" id="gStrip"><p class="k-label">The trip unit’s bands</p><svg class="strip" id="strip" viewBox="0 0 340 80" width="100%" role="img" aria-label=""><g id="sart"></g></svg></div>
+          <div class="row" id="faultRow"></div>
+          <div id="kaSlot"></div>
+        </div>
+      </figure>
+      <div class="side">
+        <div class="k-readouts" id="outs"></div>
+        <p class="say" id="say"></p>
+        <div class="row tools" id="tools"></div>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every setting and rating is an example. The bands are a sketch of the rule, not a maker’s data.</p>
+
+<script>
+  // ---------- the rule: lesson 4's trip unit, counting the fault as a multiple M of Ir ----------
+  const LT_K = 360, LT_PU = 1, ST_PU = 4, ST_T = 0.3, IN_PU = 12, IN_T = 0.02;
+  const M_MIN = 0.5, M_MAX = 20, IRS = [1000, 800];
+  const bandOf = (m) => (m >= IN_PU ? 'I' : m >= ST_PU ? 'S' : m > LT_PU ? 'L' : 'none');
+  function tripTime(m) { const b = bandOf(m); return b === 'I' ? IN_T : b === 'S' ? ST_T : b === 'L' ? LT_K / (m * m) : null; }
+  const faultOf = (m, ir) => ({ m, ir, band: bandOf(m), t: tripTime(m) });
+  const BAND = { L: 'Long-time', S: 'Short-time', I: 'Instantaneous', none: 'None' };
+  const BANDL = { L: 'long-time', S: 'short-time', I: 'instantaneous', none: 'none' };
+
+  // ---------- the ratings: an example ACB at 440 V, and lesson 3's cautious first peak ----------
+  const ICU = 100, ICM = 220, ICW = 85, ICW3 = 66, ICW_T = 1, PEAK_K = 2.83, KA0 = 18.9, LINE_V = 440;
+  const FRAME_A = 4000, FRAME_V = 450, SMALL_V = 125;
+  const peakOf = (ka) => PEAK_K * ka;
+  const ROWS = [
+    { name: 'Break', rating: ICU, rtext: 'Icu ' + ICU + ' kA', what: 'fault current', val: (ka) => ka, short: 'Icu', why: 'the fault is past Icu' },
+    { name: 'Close onto', rating: ICM, rtext: 'Icm ' + ICM + ' kA peak', what: 'first peak', val: (ka) => peakOf(ka), short: 'Icm', why: 'the first peak is past Icm' },
+    { name: 'Hold on', rating: ICW, rtext: 'Icw ' + ICW + ' kA for ' + ICW_T + ' s', what: 'fault current', val: (ka) => ka, short: 'Icw', why: 'the fault is past Icw' },
+  ];
+  const past = (row, ka) => row.val(ka) > row.rating + 1e-9;
+
+  // ---------- the breaker: racked in its cradle, closed by springs ----------
+  const ORDER = ['DIS', 'TEST', 'CON'];
+  const POSN = { DIS: 'DISCONNECT', TEST: 'TEST', CON: 'CONNECTED' };
+  const primaryMade = (pos) => pos === 'CON';
+  const secondaryMade = (pos) => pos !== 'DIS';
+  const closeBlock = (st) => (st.pos === 'DIS' ? 'DISCONNECT: cannot close' : !st.charged ? 'Springs not charged' : '');
+  const feederLive = (st) => st.closed && st.pos === 'CON';
+  // Each returns '' when it works, a reason when it is refused, null when there is nothing to do.
+  function doClose(st) { if (st.closed) return null; const r = closeBlock(st); if (r) return r; st.closed = true; st.charged = false; return ''; }
+  function doRack(st, dir) { if (st.closed) return 'Open it first'; const k = ORDER.indexOf(st.pos) + dir; if (k < 0 || k > 2) return null; st.pos = ORDER[k]; return ''; }
+  function doCharge(st) { if (st.charged) return null; st.charged = true; return ''; }
+  function doOff(st) { if (!st.closed) return null; st.closed = false; return ''; }
+
+  // ---------- numbers as the lesson writes them ----------
+  const NB = ' ';
+  const trim = (v, d) => String(+(+v).toFixed(d));
+  const fx = (v, d) => (+v).toFixed(d);
+  const kaText = (m, ir) => trim(m * ir / 1000, 2) + NB + 'kA';
+  const tText = (t) => (t >= 10 ? trim(t, 1) : trim(t, 2)) + NB + 's';
+  const clean = (s) => String(s).replace(/\[\^\d+\]/g, '');
+  const opt3 = (o, h1, h2) => { const m = {}; m[o[1]] = h1; m[o[2]] = h2; return m; };
+  const listAnd = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+
+  // ---------- the family: three tiers, and each tier's panel ----------
+  const TIERS = [
+    { key: 'acb', y0: 12, y1: 90, head: 'ACBs', note: 'up to ' + FRAME_A + ' A at ' + FRAME_V + ' V', btn: 'ACBs' },
+    { key: 'mccb', y0: 96, y1: 166, head: 'Moulded-case', note: 'on the feeders', btn: 'Moulded' },
+    { key: 'small', y0: 172, y1: 238, head: 'Small', note: 'final circuits, ' + SMALL_V + ' V and below', btn: 'Small' },
+  ];
+  const ACB_BOXES = ['Gen 1', 'Gen 2', 'Bus-tie', 'Shore', 'Feeder'];
+  // Each panel: its job, how it is built, its US Navy type names (under their own label) and the name ashore.
+  const NAVY = { sub: 'US Navy names' };
+  const PANEL = {
+    acb: { head: 'Top tier: ACBs', rows: [
+      ['Job', 'Connect the generators to the board. Also the bus-tie, some shore connections and some larger feeders.'],
+      ['Built', 'An open metal frame. Its main contacts break in air.'],
+      NAVY,
+      ['ACB', 'The largest frame takes up to ' + FRAME_A + ' A at ' + FRAME_V + ' V.'],
+      ['Ashore', 'An ACB.']] },
+    mccb: { head: 'Middle tier: moulded-case breakers', rows: [
+      ['Job', 'Protect the feeders.'],
+      ['Built', 'An insulated housing.'],
+      NAVY,
+      ['AQB', 'Trips by itself on overcurrent.'],
+      ['NQB', 'The same breaker with no automatic trip. It only switches.'],
+      ['AQB-LF', 'An AQB with fuses built in.'],
+      ['Ashore', 'An MCCB.']] },
+    small: { head: 'Bottom tier: small breakers', rows: [
+      ['Job', 'Protect the final circuits, at ' + SMALL_V + ' V and below.'],
+      NAVY,
+      ['ALB', 'Trips by itself on overcurrent.'],
+      ['NLB', 'Its non-automatic twin. It only switches.'],
+      ['Ashore', 'The ALB does your MCB’s job.']] },
+  };
+  const FAM_SAY = {
+    acb: 'The top tier holds the ACBs. They carry the biggest currents, so they sit on the generators, the bus-tie, shore and a big feeder.',
+    mccb: 'The middle tier holds moulded-case breakers, one on each feeder. Its panel gives their US Navy names: the AQB, the NQB and the AQB-LF.',
+    small: 'The bottom tier holds small breakers, one on each final circuit, at ' + SMALL_V + ' V and below.',
+  };
+
+  // ---------- the trip, played slowly: u runs 0 to 1 ----------
+  const U_MAIN = 0.22, U_ARC = 0.42, U_CHUTE = 0.78;
+  const stageOf = (u) => (u <= U_MAIN + 1e-9 ? 0 : u <= U_ARC + 1e-9 ? 1 : u <= U_CHUTE + 1e-9 ? 2 : 3);
+  const STAGE = [
+    ['1  Main contacts part', 'The arcing contacts carry it'],
+    ['2  Arcing contacts part last', 'An arc forms between them'],
+    ['3  The arc is blown into the chute', 'Its own field drives it up'],
+    ['4  The plates split it', 'It cools and goes out'],
+  ];
+  const STAGE_SAY = [
+    'The main contacts are parting first. The arcing contacts still touch, so they carry all the current.',
+    'Now the arcing contacts part, last. The current keeps flowing, as an arc between them.',
+    'The arc’s own magnetic field has blown it up the runners into the chute.',
+    'The plates split the arc into short arcs. They cool it, and it goes out.',
+  ];
+  const MSG = {
+    dis: { l1: 'Close refused', l2: 'DISCONNECT: cannot close', warn: true, say: 'Close is refused. On the design drawn here, DISCONNECT holds it open, so it cannot be closed, even by hand.' },
+    springs: { l1: 'Close refused', l2: 'Springs not charged', warn: true, say: 'Close is refused because the springs are not charged. Charge them, then Close.' },
+    rack: { l1: 'Open it first', l2: 'Rack only an open breaker', warn: true, say: 'Open it before you rack it. Press PUSH OFF first.' },
+    noapply: { l1: 'No fault applied', l2: 'Close it in CONNECTED first', warn: true, say: 'A fault reaches the trip unit only through a closed breaker in CONNECTED. Close it there first.' },
+    free: { l1: 'Tripped with Close held in', l2: 'It opens, and stays open', warn: false, say: 'The trip wins over the held Close. It is trip free, so it opens and stays open until Close is let go and pressed again.' },
+  };
+  const noPick = (st) => ({ l1: 'No trip', l2: 'Not above Ir', warn: false, say: 'At ' + trim(st.m, 1) + ' × Ir the current is not above the long-time pickup. The trip unit never picks up, so nothing trips.' });
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const O_NQB = ['Nothing: it has no automatic trip', 'Trips on its long-time curve', 'Its built-in fuses blow'];
+  const O_POS = ['TEST', 'DISCONNECT', 'CONNECTED'];
+  const O_FREE = ['Opens, and stays open until Close is let go and pressed again', 'Stays closed while Close is held', 'Opens, then closes again at once'];
+  const O_BURN = ['The arcing contacts', 'The main contacts', 'Neither: the chute takes all the arc'];
+  const O_FAIL = ['Close onto and Hold on', 'Break only', 'None: 90' + NB + 'kA is under Icu’s 100' + NB + 'kA'];
+  const STEPS = [
+    { name: 'Three families', show: true, base: { card: 'fam', tier: 'acb' }, ctl: ['tier'],
+      text: 'Which breaker goes where? Ashore you know three: the ACB, the MCCB and the MCB. A main board has the same three families. Each is sized for the current where it sits. ACBs connect the generators to the board. They also take the bus-tie, some shore connections and some larger feeders. Moulded-case breakers protect the feeders. Small breakers protect the final circuits. In US Navy terms, one moulded-case type, the NQB, has no automatic trip. It only switches. Press each tier to open its panel.',
+      read: 'ACBs sit at the top, on the generators, the bus-tie, shore and big feeders. Moulded-case breakers sit on the feeders. Small breakers sit on the final circuits. Ashore these are the ACB, the MCCB and the MCB. The picture ends with the ACB panel open.',
+      end: (st) => { st.tier = 'acb'; } },
+    { name: 'The NQB', kind: 'pick', base: { card: 'fam', tier: 'mccb' }, hide: ['nqb'],
+      task: 'An NQB sits on a feeder. A long overload flows through it. What does the NQB do?',
+      opts: O_NQB, want: O_NQB[0], hints: opt3(O_NQB, 'That is the AQB. The N in NQB means non-automatic.', 'That is the AQB-LF.'),
+      why: 'An NQB is an AQB with no automatic overcurrent trip. It only switches. So something else must protect the feeder.',
+      read: 'An NQB sits on a feeder. A long overload flows through it. What does the NQB do?' },
+    { name: 'Racked in its cradle', show: true, base: { card: 'acb', pos: 'CON' }, ctl: ['rack'],
+      text: 'How do you take an ACB off the board? You rack it out of its cradle. The breaker is a removable part, and the cradle is fixed. A flag shows its position. In CONNECTED, the primary contacts join it to the busbar and the feeder. The secondary contacts join its control wiring. In TEST only the secondary contacts are made. In DISCONNECT both pairs are apart. On the design drawn here, it then cannot be closed.[^1] Press Rack out twice and watch each pair part.',
+      read: 'CONNECTED makes both pairs of contacts. TEST makes only the secondary pair. DISCONNECT parts both, and on this design the breaker cannot close. The picture ends in DISCONNECT.',
+      end: (st) => { st.pos = 'DIS'; } },
+    { name: 'Prove it dead', kind: 'pick', base: { card: 'acb', pos: 'CON', charged: true }, after: 'test',
+      task: 'You want to prove the breaker closes and trips, with the feeder kept dead. Which position do you rack it to?',
+      opts: O_POS, want: O_POS[0], hints: opt3(O_POS, 'On the design drawn here, DISCONNECT holds it open, so it cannot be closed, even by hand.', 'In CONNECTED a close puts power on the feeder.'),
+      why: 'TEST joins only the control wiring. The primary contacts stay apart. So it closes and trips, and the feeder stays dead.',
+      read: 'You want to prove the breaker closes and trips, with the feeder kept dead. Which position do you rack it to?' },
+    { name: 'Springs close it', show: true, base: { card: 'acb', pos: 'CON' }, ctl: ['rack', 'btn'],
+      text: 'Why springs? So the contacts meet fast, however you press Close. Your push does not close an ACB. Springs close it, and you charge them first. A motor charges them, or you use the charging handle. Close releases them, and the contacts snap shut. Press Close now. It is refused: springs not charged. Charge, then Close. The feeder goes live, and the flag shows Discharged.',
+      read: 'With the springs discharged, Close is refused. Once they are charged, Close shuts the contacts. The feeder goes live and the springs discharge. The picture ends closed, with the feeder live.',
+      end: (st) => { st.closed = true; st.charged = false; } },
+    { name: 'A trip wins', show: true, base: { card: 'acb', pos: 'CON', msg: 'free' },
+      text: 'What if a trip comes while you hold Close in? A trip wins, even with Close held in. That is called trip free.[^11] The breaker opens and stays open. It closes again only once Close is let go and pressed again. So a held Close cannot shut it back onto the fault.',
+      read: 'A trip opens the breaker even with Close held in. That is trip free. It stays open, and the feeder is dead.' },
+    { name: 'Trip free', kind: 'pick', base: { card: 'acb', pos: 'CON', closed: true }, after: 'free',
+      task: 'You are holding Close in. At that moment the trip unit trips the breaker. What does the breaker do?',
+      opts: O_FREE, want: O_FREE[0], hints: opt3(O_FREE, 'A trip wins over a held Close.', 'A held Close cannot close it a second time.'),
+      why: 'It is trip free. So it opens even with Close held. It closes again only once you let Close go and press it again.',
+      read: 'You are holding Close in. At that moment the trip unit trips the breaker. What does the breaker do?' },
+    { name: 'The arcing contacts', show: true, base: { card: 'acb', pos: 'CON', closed: true, m: 8 }, ctl: ['btn', 'apply'],
+      wait: 'Press Apply fault: the main contacts part first, then the arcing contacts.',
+      text: 'Remember from lesson 2 that the arc must be cooled in the chute. Which contacts take it there? Each pole has main contacts. They carry the load, and any fault, while closed. Arcing contacts sit beside them. On a trip, the main contacts part first. The current moves to the arcing contacts. They part last.[^2] So the main contacts part without burning. The arc’s own magnetic field blows it up into the chute. Press Apply fault and watch the trip, played slowly.',
+      read: 'The main contacts part first. The arcing contacts part last and carry the arc. The arc is blown up into the chute.',
+      end: (st) => { pauseAt(st, U_CHUTE); } },
+    { name: 'Which contacts burn?', kind: 'pick', base: { card: 'acb', pos: 'CON', closed: true, m: 8, paused: U_MAIN }, after: 'chute',
+      task: 'An ACB has opened on hundreds of faults. Which contacts would you expect to show burning?',
+      opts: O_BURN, want: O_BURN[0], hints: opt3(O_BURN, 'When the main contacts part, the arcing contacts still carry the current.', 'The arc starts on the arcing contacts before it is blown into the chute.'),
+      why: 'The arcing contacts open last. So every arc starts on them, and that spares the main contacts.',
+      read: 'An ACB has opened on hundreds of faults. Which contacts would you expect to show burning?' },
+    { name: 'The trip unit', show: true, outs: true, work: true, base: { card: 'acb', pos: 'CON', closed: true, m: 2 }, ctl: ['m', 'ir', 'btn', 'apply'],
+      text: 'How long does it wait? First ask: how many times Ir is the fault? That is M. Ir is the long-time setting, here ' + IRS[0] + ' A. Then the highest pickup passed sets the time. Long-time picks up above ' + LT_PU + ' × Ir. It waits ' + LT_K + ' ÷ M² s: ' + LT_K + ' divided by M squared, in seconds. Short-time picks up at ' + ST_PU + ' × and waits ' + ST_T + ' s. Instantaneous picks up at ' + IN_PU + ' × and opens in ' + IN_T + ' s. Take ' + kaText(2, IRS[0]) + '.\n' +
+        '1 Find M: ' + 2 * IRS[0] + ' ÷ ' + IRS[0] + ' = 2.\n' +
+        '2 Pick the band: past ' + LT_PU + ', short of ' + ST_PU + ', so long-time.\n' +
+        '3 Work the time: ' + LT_K + ' ÷ 2² = ' + LT_K + ' ÷ 4 = ' + tText(tripTime(2)) + '.\n' +
+        'Then drag the fault on to 8, then 15.',
+      read: 'At 2 × Ir, long-time waits ' + LT_K + ' ÷ 2² = ' + tText(tripTime(2)) + '. At 8 ×, short-time waits ' + tText(tripTime(8)) + '. At 15 ×, instantaneous opens in ' + tText(tripTime(15)) + '. The picture ends at 15 ×.',
+      end: (st) => { st.m = 15; } },
+    { name: 'Work the wait', kind: 'typed', outs: true, workAfter: true, field: 'lt3', unit: 's', decimals: 0, base: { card: 'acb', pos: 'CON', closed: true, m: 3 }, hide: ['time'],
+      task: 'Ir is 1000 A, and a 3 kA overcurrent flows. How long does the trip unit wait?',
+      answer: 40, want: '40 s',
+      slips: [{ value: 0.3, hint: '3 × Ir is below the short-time pickup at 4 ×.' }, { value: 120, hint: 'That divides by M. Divide by M squared.' }],
+      hint: 'M = 3000 ÷ 1000. Then t = 360 ÷ M².',
+      why: '1 Find M: 3 kA = 3000 A, one rung on the prefix ladder. So M = 3000 ÷ ' + IRS[0] + ' = 3.\n2 Pick the band: 3 is past ' + LT_PU + ' and short of ' + ST_PU + ', so long-time.\n3 Work the time: t = ' + LT_K + ' ÷ 3² = ' + LT_K + ' ÷ 9 = ' + tText(tripTime(3)) + '.',
+      read: 'Ir is 1000 A, and a 3 kA overcurrent flows. How long does the trip unit wait?' },
+    { name: 'Ratings at 440 V', show: true, base: { card: 'rat' }, ctl: ['ka'],
+      text: 'What must an ACB survive on a fault? Three things: break it, close onto its first peak, and carry it while it waits. Each has a rating. Icu is the ultimate breaking capacity, the most it can break: here ' + ICU + ' kA. Icm is the making capacity, the highest peak it can close onto: ' + ICM + ' kA. Icw is the withstand current, what it can carry for a stated time: ' + ICW + ' kA for ' + ICW_T + ' s. The letters help: u for ultimate, m for making, w for withstand. The first peak can reach ' + PEAK_K + ' × the fault current. Check the ' + KA0 + ' kA board.\n' +
+        '1 Break: ' + KA0 + ' against ' + ICU + '.\n' +
+        '2 Close onto: ' + PEAK_K + ' × ' + KA0 + ' = ' + fx(peakOf(KA0), 1) + ' against ' + ICM + '.\n' +
+        '3 Hold on: ' + KA0 + ' against ' + ICW + ' for ' + ICW_T + ' s.\n' +
+        'All three pass. Then drag the fault current up to 80 kA.',
+      read: 'At ' + KA0 + ' kA all three checks pass. At 80 kA the first peak is ' + PEAK_K + ' × 80 = ' + fx(peakOf(80), 1) + ' kA. It is past Icm’s ' + ICM + ' kA, so Close onto turns red. The picture ends at 80 kA.',
+      end: (st) => { st.ka = 80; } },
+    { name: 'Why it waits', show: true, base: { card: 'rat', wait: true },
+      text: 'Why does the ACB wait at all? So the moulded-case breaker on the faulty feeder clears the fault first, as in lesson 5. For that, its instantaneous is switched off, as in lesson 4. Short-time then carries the whole fault for ' + ST_T + ' s. Icw is ' + ICW + ' kA for ' + ICW_T + ' s. Its ' + ST_T + ' s wait is inside that ' + ICW_T + ' s, so ' + ICW + ' kA is the figure to check against.',
+      read: 'The ACB waits ' + ST_T + ' s while the feeder breaker clears the fault. That wait sits inside Icw’s ' + ICW_T + ' s, so ' + ICW + ' kA is the check.' },
+    { name: 'Within Icm', kind: 'typed', field: 'icm', unit: 'kA', decimals: 1, accept: [77.8], base: { card: 'rat' }, after: 'ka',
+      task: 'The card takes the first peak as 2.83 × the fault current, as in lesson 3. What is the highest fault current that keeps that peak within Icm’s 220 kA?',
+      answer: 77.7, want: '77.7 kA',
+      slips: [{ value: 155.6, hint: 'That uses √2, the normal peak. A fault struck at a voltage zero can approach 2.83 ×.' }, { value: 110, hint: 'That doubles the rms. The ceiling is 2 × √2 = 2.83 ×.' }, { value: 100, hint: 'That is Icu, the breaking check. The peak check fails first.' }],
+      hint: 'Fault current = 220 ÷ 2.83.', why: '220 ÷ 2.83 = 77.7 kA. Past that, the peak check fails before Icu does.',
+      read: 'The card takes the first peak as 2.83 × the fault current, as in lesson 3. What is the highest fault current that keeps that peak within Icm’s 220 kA?' },
+    { name: 'Ir at 800 A', kind: 'typed', outs: true, workAfter: true, field: 'lt8', unit: 's', decimals: 1, base: { card: 'acb', pos: 'CON', closed: true, ir: 800, m: 2.5 }, hide: ['time'],
+      task: 'Ir is set to 800 A this time. A 2 kA overcurrent flows. How long does the trip unit wait?',
+      answer: 57.6, want: '57.6 s',
+      slips: [{ value: 90, hint: 'That uses Ir = 1000 A. Here M = 2000 ÷ 800.' }, { value: 144, hint: 'That divides by M. Divide by M squared.' }, { value: 0.3, hint: '2.5 × Ir is below the short-time pickup at 4 ×.' }],
+      hint: 'M = 2000 ÷ 800. Then t = 360 ÷ M².',
+      why: '1 Find M: M = 2000 ÷ ' + IRS[1] + ' = 2.5.\n2 Pick the band: 2.5 is past ' + LT_PU + ' and short of ' + ST_PU + ', so long-time.\n3 Work the time: t = ' + LT_K + ' ÷ 2.5² = ' + LT_K + ' ÷ 6.25 = ' + tText(tripTime(2.5)) + '.',
+      read: 'Ir is set to 800 A this time. A 2 kA overcurrent flows. How long does the trip unit wait?' },
+    { name: 'Which checks fail?', kind: 'pick', base: { card: 'rat', ka: 90 }, hide: ['rows', 'peak'],
+      task: 'A board’s fault current is 90 kA rms. Which checks does the example ACB fail?',
+      opts: O_FAIL, want: O_FAIL[0], hints: opt3(O_FAIL, '90 kA is under Icu’s 100 kA. Check the peak and the hold.', 'Icu is one check of three. Work out 2.83 × 90.'),
+      why: '1 Break: 90 kA against Icu’s ' + ICU + ' kA. It passes.\n2 Close onto: ' + PEAK_K + ' × 90 = ' + fx(peakOf(90), 1) + ' kA against Icm’s ' + ICM + ' kA. It fails.\n3 Hold on: 90 kA is past the ' + ICW + ' kA it is rated to carry for ' + ICW_T + ' s. So its rating does not cover the wait.',
+      read: 'A board’s fault current is 90 kA rms. Which checks does the example ACB fail?' },
+  ];
+  const IX = { fam: 0, nqb: 1, rack: 2, dead: 3, spring: 4, wins: 5, free: 6, arcing: 7, burn: 8, unit: 9, lt3: 10, rat: 11, wait: 12, icm: 13, lt8: 14, fail: 15 };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const KEYS = ['fault', 'band', 'time', 'peak'];
+  const DUR = { rack: 0.6, charge: 0.6, close: 0.25, open: 0.35, run: 1.2, trip: 3.6, ka: 1.0, tiers: 2.1 };
+  const FINISH = 'An ACB closes on charged springs. It opens on a trip, even with Close held. Its arcing contacts take the arc. It must break, close onto and carry the board’s fault: Icu, Icm and Icw.';
+  const DEV = { fam: 'A main board, three tiers', acb: 'One ACB from the side, in its cradle', rat: 'The ACB’s ratings at ' + LINE_V + ' V', wait: 'The ACB’s wait against Icw' };
+  const URL1 = 'https://bcsswitchgear.com/wp-content/uploads/2019/08/7920-32-855-4c1.pdf';
+  const URL2 = 'http://navyaviation.tpub.com/14113/Aqb-A250-Circuit-Breaker-A-Front-View-B-With-Cover-Removed-C-Shunt-Trip-270.html';
+  const URL3 = 'http://www.doerry.org/norbert/MarineElectricalPowerSystems/references/S_EDQP_SD-311/EDQP%20SD-311%20Electrical%20Power%20Distribution.pdf';
+  const URL4 = 'https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=93631';
+  const URL5 = 'https://library.e.abb.com/public/227bcf12e05546439215f0b81c7126cb/1SDC200068B0201_ABB_Emax2ML_Brochure_low.pdf?x-sign=5IgqpadYwbmMbrJBFk6yLJ8EnuLxfzoaoSLQ%2FFimqjY0MfzVYz1B8lQPxQj1UEue';
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+
+  // ---------- each step's state ----------
+  function mk(b) {
+    b = b || {};
+    const st = { card: b.card || 'acb', tier: b.tier || null, pos: b.pos || 'CON', closed: !!b.closed, charged: !!b.charged,
+      ir: b.ir || 1000, m: b.m == null ? 2 : b.m, ka: b.ka == null ? KA0 : b.ka,
+      phase: 'idle', u: 0, uTo: 1, runP: 0, playing: false, fault: null, msg: null,
+      pick: null, res: null, why: false, tries: 0, shown: false, fbText: '', touched: false, wait: !!b.wait };
+    if (b.msg) st.msg = MSG[b.msg];
+    if (b.paused != null) pauseAt(st, b.paused);
+    return st;
+  }
+  // A trip held still at u: the trip unit has tripped, and the contacts stand part-way open.
+  function pauseAt(st, u) { st.fault = faultOf(st.m, st.ir); st.phase = 'trip'; st.u = u; st.uTo = u; st.playing = false; st.runP = 1; st.closed = true; st.msg = null; }
+  function endTrip(st) { st.phase = 'done'; st.u = 1; st.uTo = 1; st.playing = false; st.closed = false; }
+  // Any motion still running jumps to where it was going.
+  function settle(st) {
+    if (!st) return;
+    if (st.phase === 'run') { st.phase = 'trip'; st.u = 0; st.uTo = 1; st.playing = true; st.runP = 1; }
+    if (st.phase === 'trip' && st.playing) { st.u = st.uTo; st.playing = false; if (st.u >= 1) endTrip(st); }
+  }
+  const fresh = (i) => mk(STEPS[i].base);
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false;
+  const idx = (v) => K.clamp(Math.round(v), 0, STEPS.length - 1);
+  const live = (i) => !finished && !!STEPS[i].show;
+  const hasCtl = (i, c) => live(i) && (STEPS[i].ctl || []).includes(c);
+  const hidden = (i, k) => (STEPS[i].hide || []).includes(k) && S[i].res !== 'right';
+  function values(st) {
+    const v = { fault: '—', band: '—', time: '—', peak: '—' };
+    if (st.card === 'acb') { const f = faultOf(st.m, st.ir); v.fault = kaText(st.m, st.ir); v.band = BAND[f.band]; v.time = f.t == null ? 'no trip' : tText(f.t); }
+    if (st.card === 'rat' && !st.wait) v.peak = fx(peakOf(st.ka), 1) + NB + 'kA';
+    return v;
+  }
+
+  // ---------- words: the .say line ----------
+  function faultSay(st) {
+    const f = faultOf(st.m, st.ir), A = kaText(st.m, st.ir), M = trim(st.m, 1) + ' × Ir';
+    let s;
+    if (f.band === 'none') s = 'A ' + A + ' current is ' + M + '. That is not above the long-time pickup, so nothing trips.';
+    else if (f.band === 'L') s = A + ' is ' + M + ', past the long-time pickup but short of short-time at 4 ×. So long-time waits ' + tText(f.t) + '.';
+    else if (f.band === 'S') s = A + ' is ' + M + ', past the short-time pickup at 4 × but short of 12 ×. So short-time waits ' + tText(f.t) + '.';
+    else s = A + ' is ' + M + ', past the instantaneous pickup at 12 ×. So it opens in ' + tText(f.t) + '.';
+    if (!feederLive(st)) s += ' Close it in CONNECTED to apply the fault.';
+    return s;
+  }
+  function acbSay(i, st) {
+    if (st.msg) return st.msg.say;
+    const f = st.fault;
+    if (st.phase === 'run') return 'A ' + kaText(f.m, f.ir) + ' fault flows on the feeder, ' + trim(f.m, 1) + ' × Ir. ' + BAND[f.band] + ' is timing it.';
+    if (st.phase === 'trip') return STAGE_SAY[stageOf(st.u)];
+    if (st.phase === 'done') return 'The trip unit opened it on ' + BANDL[f.band] + '. The arcing contacts took the arc, the chute put it out, and the feeder is dead.';
+    if (STEPS[i].wait && st.phase === 'idle') return STEPS[i].wait;
+    if (STEPS[i].outs) return faultSay(st);
+    let s = { CON: 'In CONNECTED the primary and secondary contacts are both made.', TEST: 'In TEST the secondary contacts are made, and the primary contacts are apart.', DIS: 'In DISCONNECT both pairs are apart. On the design drawn here, it cannot be closed.' }[st.pos];
+    if (st.closed) s += st.pos === 'CON' ? ' It is closed, so the feeder is live.' : ' It is closed, and the feeder stays dead.';
+    else if (st.pos === 'CON') s += ' It is open, so the feeder is dead.';
+    if (hasCtl(i, 'btn') && !st.closed) s += st.charged ? ' The springs are charged, ready for Close.' : ' The springs are discharged.';
+    return s;
+  }
+  function ratSay(st) {
+    if (st.wait) return 'The ACB waits ' + ST_T + ' s while the feeder breaker clears the fault. That wait sits inside Icw’s ' + ICW_T + ' s, so ' + ICW + ' kA is the figure to check.';
+    const K_ = trim(st.ka, 1) + ' kA', bad = ROWS.filter((r) => past(r, st.ka));
+    if (st.ka < 0.05) return 'With no fault current, every row is in ink.';
+    if (!bad.length) return 'At ' + K_ + ' every row is in ink. The ACB can break this fault, close onto its first peak and carry it while it waits.';
+    const ok = ROWS.filter((r) => !past(r, st.ka)).map((r) => r.name);
+    return 'At ' + K_ + ', ' + listAnd(bad.map((r) => r.why)) + '. So ' + listAnd(bad.map((r) => r.name)) + (bad.length > 1 ? ' are' : ' is') + ' red.' +
+      (ok.length ? ' ' + listAnd(ok) + (ok.length > 1 ? ' still pass.' : ' still passes.') : '');
+  }
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return '';
+    if (st.card === 'fam') return FAM_SAY[st.tier] || '';
+    if (st.card === 'rat') return ratSay(st);
+    return acbSay(i, st);
+  }
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const el = (id) => document.getElementById(id);
+  const pic = el('pic'), art = el('art'), strip = el('strip'), sart = el('sart');
+  const VBH = { fam: 250, acb: 366, rat: 252 }, VY = { fam: 0, acb: 32, rat: 0 };
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r2(x), y: r2(y), width: r2(Math.max(0, w)), height: r2(Math.max(0, h)), rx: rx || 0 });
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r });
+  const path = (g, d, cls) => add(g, 'path', { class: cls, d });
+  const dOf = (pts) => pts.map((p, k) => (k ? 'L' : 'M') + r2(p[0]) + ' ' + r2(p[1])).join('');
+  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));
+
+  // ---------- motion: one animation, a few tweens ----------
+  let tw = {}, clock = 0;
+  const still = () => REDUCE || testing();
+  function tv(name) { const w = tw[name]; if (!w) return null; return K.lerp(w.from, w.to, K.ease(K.clamp((clock - w.t0) / w.dur, 0, 1))); }
+  function tween(name, from, to, dur, delay) { if (still()) return; tw[name] = { from, to, t0: clock + (delay || 0), dur }; anim.play(); }
+  function stopAll() { tw = {}; if (anim.playing()) anim.pause(); }
+
+  // ---------- card 2's geometry: body-relative x (rx), absolute y ----------
+  const WALL = 262, BODY_W = 176, BODY_T = 92, BODY_B = 326, RAIL = 336;
+  const BX = { CON: 66, TEST: 40, DIS: 14 };
+  const Y_UP = 172, Y_LO = 262, PIV = [128, 262], ARM_L = 106, FA = [138, 160], FACE = 138;
+  const TH_R = 0.1, TH_MAX = 0.3;
+  const CH = { x0: 100, x1: 174, y0: 98, y1: 146 }, LT = 108, RT = 160, AY = 124, SERIES = 6;
+  const PLX = Array.from({ length: SERIES - 1 }, (_, k) => LT + (RT - LT) * (k + 1) / SERIES);
+  // The moving arm turns about its pivot: its top swings towards the front.
+  const rotV = (v, a) => [v[0] * Math.cos(a) + v[1] * Math.sin(a), -v[0] * Math.sin(a) + v[1] * Math.cos(a)];
+  const rot = (o, th) => { const v = rotV(o, th); return [PIV[0] + v[0], PIV[1] + v[1]]; };
+  // The arcing finger is sprung: it stays on the fixed arcing contact until the arm has turned TH_R.
+  const FR = [3, -90], FR_R = rot(FR, TH_R), V0 = [FA[0] - FR_R[0], FA[1] - FR_R[1]];
+  function fingerTip(th) { if (th <= TH_R + 1e-12) return FA.slice(); const r = rot(FR, th), v = rotV(V0, th - TH_R); return [r[0] + v[0], r[1] + v[1]]; }
+  const mainGap = (th) => FACE - rot([10, -68], th)[0];
+  const arcGap = (th) => { const t = fingerTip(th); return Math.hypot(t[0] - FA[0], t[1] - FA[1]); };
+  function thOf(u) {
+    if (u <= 0) return 0;
+    if (u <= U_MAIN) return TH_R * K.ease(u / U_MAIN);
+    if (u <= U_ARC) return TH_R + (TH_MAX - TH_R) * K.ease((u - U_MAIN) / (U_ARC - U_MAIN));
+    return TH_MAX;
+  }
+  const dBx = (st) => { const t = tv('bx'); return t != null ? t : BX[st.pos]; };
+  const dCoil = (st) => { const t = tv('coil'); return t != null ? t : st.charged ? 1 : 0; };
+  const dKa = (st) => { const t = tv('ka'); return t != null ? t : st.ka; };
+  function dTh(st) {
+    if (st.phase === 'trip' || st.phase === 'done') return thOf(st.u);
+    if (st.phase === 'run') return 0;
+    const t = tv('th'); return t != null ? t : st.closed ? 0 : TH_MAX;
+  }
+  function arcPts(A, B, c) {
+    const C = [(A[0] + B[0]) / 2, Math.min(A[1], B[1]) - K.lerp(10, 5, c)], pts = [], n = 12;
+    for (let k = 0; k <= n; k++) {
+      const s = k / n, w0 = (1 - s) * (1 - s), w1 = 2 * (1 - s) * s, w2 = s * s, j = k === 0 || k === n ? 0 : k % 2 ? 1.6 : -1.6;
+      pts.push([w0 * A[0] + w1 * C[0] + w2 * B[0], w0 * A[1] + w1 * C[1] + w2 * B[1] + j]);
+    }
+    return pts;
+  }
+  function coilD(x0, x1, y) {
+    const n = 9, pts = [[x0, y]];
+    for (let k = 0; k < n; k++) pts.push([x0 + (x1 - x0) * (k + 0.5) / n, y + (k % 2 ? 8 : -8)]);
+    pts.push([x1, y]);
+    return dOf(pts);
+  }
+
+  // ---------- card 1: the board in three tiers ----------
+  // A row of n breakers, each w wide, spread across a tier (x 10 to 330) with an 8-unit margin each side.
+  const TIER_X0 = 18, TIER_X1 = 322;
+  const rowX = (n, w, k) => TIER_X0 + k * (TIER_X1 - TIER_X0 - w) / (n - 1);
+  function drawFam(g, st) {
+    rect(g, 6, 6, 328, 238, 'brd', 6);
+    TIERS.forEach((T, k) => {
+      const gt = add(g, 'g');
+      rect(gt, 10, T.y0, 320, T.y1 - T.y0, 'tier' + (st.tier === T.key ? ' sel' : ''), 5);
+      text(gt, 18, T.y0 + 18, T.head, 'hd', 'start');
+      text(gt, 322, T.y0 + 18, T.note, 'ky', 'end');
+      if (k === 0) ACB_BOXES.forEach((s, n) => { const x = rowX(5, 56, n); rect(gt, x, 38, 56, 46, 'bk', 3); line(gt, x + 10, 44, x + 46, 44, 'tier'); text(gt, x + 28, 68, s, 'bkl'); });
+      else if (k === 1) for (let n = 0; n < 8; n++) { const x = rowX(8, 32, n); rect(gt, x, 122, 32, 38, 'bk mc', 4); rect(gt, x + 12, 133, 8, 16, 'tgl', 2); }
+      else for (let n = 0; n < 14; n++) { const x = rowX(14, 18, n); rect(gt, x, 198, 18, 34, 'bk mc', 3); rect(gt, x + 6, 208, 6, 12, 'tgl', 1); }
+    });
+  }
+  function famAlt(st) {
+    return 'A main board in three tiers. Top: ACBs on two generators, the bus-tie, shore and a feeder, up to ' + FRAME_A + ' A at ' + FRAME_V + ' V. Middle: eight moulded-case breakers on the feeders. Bottom: fourteen small breakers on final circuits, ' + SMALL_V + ' V and below.' +
+      (st.tier ? ' The ' + { acb: 'top', mccb: 'middle', small: 'bottom' }[st.tier] + ' tier’s panel is open.' : '');
+  }
+  function drawPanel(st, i) {
+    const box = el('fam');
+    box.hidden = st.card !== 'fam' || !st.tier;
+    box.textContent = '';
+    if (box.hidden) return;
+    const P = PANEL[st.tier];
+    box.appendChild(K.el('p', { class: 'k-label' }, P.head));
+    P.rows.forEach((r) => {
+      if (r.sub) { box.appendChild(K.el('p', { class: 'k-label sub' }, r.sub)); return; }
+      const t = r[0] === 'NQB' && hidden(i, 'nqb') ? '?' : r[1];
+      box.appendChild(K.el('p', {}, K.el('span', { class: 'ft' }, r[0]), t));
+    });
+  }
+
+  // ---------- card 2: one ACB from the side, in its cradle ----------
+  function drawAcb(g, st, i) {
+    const bx = dBx(st), th = dTh(st), coil = dCoil(st), X = (rx) => bx + rx, P = (p) => [X(p[0]), p[1]];
+    const flowing = st.phase === 'run' || (st.phase === 'trip' && st.u < 1), u = st.phase === 'trip' ? st.u : st.phase === 'done' ? 1 : 0;
+    // The cradle: rails, back wall, the secondary socket and the primary fingers; the busbar and the feeder behind.
+    line(g, 6, RAIL, WALL, RAIL, 'rail');
+    line(g, WALL, 66, WALL, 340, 'wall');
+    rect(g, 190, 70, 72, 14, 'sock', 3);
+    [Y_UP, Y_LO].forEach((y) => { line(g, 244, y - 6, WALL, y - 6, 'fing'); line(g, 244, y + 6, WALL, y + 6, 'fing'); });
+    line(g, WALL, Y_UP, 290, Y_UP, 'cond');
+    rect(g, 290, 150, 16, 44, 'bus', 2);
+    path(g, 'M' + WALL + ' ' + Y_LO + 'H282V345', 'cond');
+    // The breaker: its body, wheels, secondary pin and primary stubs.
+    rect(g, X(0), BODY_T, BODY_W, BODY_B - BODY_T, 'body', 6);
+    circle(g, X(26), 331, 5, 'whl'); circle(g, X(150), 331, 5, 'whl');
+    line(g, X(150), 80, X(150), BODY_T, 'fgr');
+    rect(g, X(132), 74, 34, 6, 'cont', 2);
+    line(g, X(176), Y_UP, X(192), Y_UP, 'stub'); line(g, X(176), Y_LO, X(192), Y_LO, 'stub');
+    // The arc chute: a box of splitter plates, with a runner on each side.
+    rect(g, X(CH.x0), CH.y0, CH.x1 - CH.x0, CH.y1 - CH.y0, 'house', 4);
+    PLX.forEach((cx) => path(g, 'M' + r2(X(cx) - 2.5) + ' 102H' + r2(X(cx) + 2.5) + 'V140L' + r2(X(cx)) + ' 134L' + r2(X(cx) - 2.5) + ' 140Z', 'plate'));
+    line(g, X(112), 156, X(106), 104, 'runner'); line(g, X(143), 154, X(172), 104, 'runner');
+    // The fixed side: a conductor from the upper stub, the arcing contact above, the main contact below.
+    line(g, X(151), Y_UP, X(176), Y_UP, 'cond');
+    rect(g, X(143), 150, 8, 50, 'cont', 1);
+    rect(g, X(138), 154, 5, 12, 'cont'); rect(g, X(138), 182, 5, 12, 'cont');
+    // The moving side: the arm on its pivot, its main contact, and the sprung arcing finger.
+    line(g, X(PIV[0]), PIV[1], X(176), Y_LO, 'cond');
+    const top = rot([0, -ARM_L], th);
+    line(g, X(PIV[0]), PIV[1], X(top[0]), top[1], 'arm');
+    add(g, 'polygon', { class: 'cont', points: [[3, -80], [10, -80], [10, -68], [3, -68]].map((o) => P(rot(o, th))).map((p) => r2(p[0]) + ',' + r2(p[1])).join(' ') });
+    const fr = rot(FR, th), ft = fingerTip(th);
+    line(g, X(fr[0]), fr[1], X(ft[0]), ft[1], 'fgr');
+    circle(g, X(ft[0]), ft[1], 3.5, 'cont');
+    circle(g, X(PIV[0]), PIV[1], 4, 'piv');
+    // The fault current's path while it flows through closed contacts: main, then arcing alone.
+    if (flowing && u <= U_MAIN + 1e-9) {
+      const mid = u > 0 ? [[X(147), Y_UP], [X(147), FA[1]], P(FA), P(ft), P(fr)] : [[X(147), Y_UP], [X(147), 188], P(rot([7, -74], th))];
+      path(g, dOf([[X(192), Y_UP]].concat(mid, [[X(PIV[0]), PIV[1]], [X(192), Y_LO]])), 'flow');
+    }
+    // The arc: between the arcing contacts, then blown up the runners, then split by the plates.
+    if (u > U_MAIN + 1e-9 && u < 1) {
+      const c = K.ease(K.clamp((u - U_ARC) / (U_CHUTE - U_ARC), 0, 1)), k = K.clamp((u - U_CHUTE) / (1 - U_CHUTE), 0, 1);
+      const A = [K.lerp(X(ft[0]), X(LT), c), K.lerp(ft[1], AY, c)], B = [K.lerp(X(FA[0]), X(RT), c), K.lerp(FA[1], AY, c)];
+      const one = 1 - K.clamp(k / 0.3, 0, 1), split = K.clamp(k / 0.3, 0, 1) * (1 - K.clamp((k - 0.55) / 0.45, 0, 1));
+      if (one > 0.01) { const ga = add(g, 'g'), d = dOf(arcPts(A, B, c)); path(ga, d, 'glow'); path(ga, d, 'arc'); K.fade(ga, one, 0); }
+      if (split > 0.01) {
+        const gl = add(g, 'g'), xs = [LT].concat(...PLX.map((x) => [x - 2.5, x + 2.5]), [RT]);
+        for (let n = 0; n < xs.length; n += 2) {
+          const a = X(xs[n]), b = X(xs[n + 1]), d = 'M' + r2(a) + ' ' + AY + 'C' + r2(a) + ' ' + (AY - 9) + ' ' + r2(b) + ' ' + (AY - 9) + ' ' + r2(b) + ' ' + AY;
+          path(gl, d, 'glow'); path(gl, d, 'arc');
+        }
+        K.fade(gl, split, 0);
+      }
+    }
+    // Labels on the breaker: the chute, the position flag, the two pairs of contacts, the springs, the trip unit.
+    text(g, X(97), 112, 'arc chute', 'lab', 'end');
+    rect(g, X(4), 118, 92, 24, 'flag', 3);
+    text(g, X(50), 135, POSN[st.pos], 'fl');
+    const fm = [(fr[0] + ft[0]) / 2, (fr[1] + ft[1]) / 2], ml = rot([-3, -74], th);
+    text(g, X(88), 164, 'arcing', 'lab', 'end'); line(g, X(91), 160, X(fm[0]) - 2, fm[1], 'ldr');
+    text(g, X(88), 192, 'main', 'lab', 'end'); line(g, X(91), 188, X(ml[0]) - 2, ml[1], 'ldr');
+    text(g, X(6), 214, 'closing springs', 'lab', 'start');
+    const cx1 = X(8 + K.lerp(78, 30, coil));
+    line(g, X(8), 218, X(8), 238, 'fgr'); path(g, coilD(X(8), cx1, 228), 'coil'); line(g, cx1, 218, cx1, 238, 'fgr');
+    rect(g, X(4), 242, 88, 22, 'flag', 3);
+    text(g, X(48), 258, st.charged ? 'Charged' : 'Discharged', 'fl');
+    rect(g, X(4), 270, 118, 48, 'tu', 4);
+    const f = st.fault;
+    let h = 'trip unit', v = 'Ir ' + st.ir + NB + 'A';
+    if (st.phase === 'run') { h = 'timing'; v = tText(f.t * st.runP); }
+    else if (st.phase === 'trip' || st.phase === 'done') { h = 'tripped on'; v = BANDL[f.band]; }
+    text(g, X(12), 288, h, 'lab', 'start'); text(g, X(12), 309, v, 'tub', 'start');
+    // Labels on the cradle and beyond.
+    text(g, 268, 82, 'secondary', 'lab', 'start'); text(g, 268, 99, secondaryMade(st.pos) ? 'made' : 'apart', 'fl', 'start');
+    text(g, 298, 140, 'busbar', 'lab');
+    text(g, 268, 214, 'primary', 'lab', 'start'); text(g, 268, 231, primaryMade(st.pos) ? 'made' : 'apart', 'fl', 'start');
+    text(g, 290, 286, 'feeder', 'lab', 'start');
+    if (flowing) { path(g, 'M275 292l9 4l-7 3l9 5', 'spark'); text(g, 292, 314, 'fault', 'labw', 'start'); }
+    const lit = feederLive(st);
+    circle(g, 282, 352, 7, 'lamp' + (lit ? ' on' : ''));
+    text(g, 270, 357, lit ? 'Feeder live' : 'Feeder dead', 'ky', 'end');
+    text(g, 8, 356, 'cradle', 'lab', 'start');
+    // The status lines: a refusal and its reason, or the step of the trip playing now.
+    let s1 = '', s2 = '', warn = false;
+    if (st.msg) { s1 = st.msg.l1; s2 = st.msg.l2; warn = st.msg.warn; }
+    else if (st.phase === 'run') { s1 = 'Fault on the feeder'; s2 = BAND[f.band] + ' is timing'; warn = true; }
+    else if (st.phase === 'trip' && (STEPS[i].show || S[i].res === 'right')) { s1 = STAGE[stageOf(st.u)][0]; s2 = STAGE[stageOf(st.u)][1]; }
+    else if (st.phase === 'done') { s1 = 'Tripped. The feeder is dead.'; }
+    if (s1) text(g, 8, 48, s1, warn ? 'statw' : 'stat', 'start');
+    if (s2) text(g, 8, 64, s2, warn ? 'labw' : 'ky', 'start');
+  }
+  function acbAlt(st) {
+    return 'One ACB from the side in its cradle, at ' + POSN[st.pos] + '. Primary contacts ' + (primaryMade(st.pos) ? 'made' : 'apart') + ', secondary contacts ' + (secondaryMade(st.pos) ? 'made' : 'apart') +
+      '. The breaker is ' + (st.closed && st.phase !== 'done' ? 'closed' : 'open') + ', its springs ' + (st.charged ? 'charged' : 'discharged') + '. The feeder is ' + (feederLive(st) ? 'live' : 'dead') + '.' +
+      (st.msg ? ' ' + st.msg.l1 + ': ' + st.msg.l2 + '.' : st.phase === 'trip' ? ' ' + STAGE_SAY[stageOf(st.u)] : '');
+  }
+  // The worked steps for the fault on the screen: find M, pick the band, work the time.
+  function workLines(st) {
+    const f = faultOf(st.m, st.ir), A = Math.round(st.m * st.ir), M = trim(st.m, 2);
+    const at = (p) => (Math.abs(st.m - p) < 1e-9 ? 'at ' : 'past ') + p;
+    const L = ['1  Find M: ' + kaText(st.m, st.ir) + ' = ' + A + NB + 'A, so M = ' + A + ' ÷ ' + st.ir + ' = ' + M];
+    if (f.band === 'L') L.push('2  Pick the band: ' + M + ' is past ' + LT_PU + ' and short of ' + ST_PU + ', so long-time', '3  Work the time: ' + LT_K + ' ÷ ' + M + '² = ' + LT_K + ' ÷ ' + trim(st.m * st.m, 2) + ' = ' + tText(f.t));
+    else if (f.band === 'S') L.push('2  Pick the band: ' + M + ' is ' + at(ST_PU) + ' and short of ' + IN_PU + ', so short-time', '3  Work the time: short-time waits ' + tText(f.t));
+    else if (f.band === 'I') L.push('2  Pick the band: ' + M + ' is ' + at(IN_PU) + ', so instantaneous', '3  Work the time: it opens in ' + tText(f.t));
+    else L.push('2  Pick the band: ' + M + ' is not above ' + LT_PU + ', so no band', '3  Nothing trips');
+    return L;
+  }
+  function drawWork(st, i) {
+    const box = el('work'), d = STEPS[i];
+    box.hidden = finished || st.card !== 'acb' || !(d.work || (d.workAfter && st.res === 'right'));
+    box.textContent = '';
+    if (box.hidden) return;
+    box.appendChild(K.el('p', { class: 'k-label' }, 'Worked out for ' + kaText(st.m, st.ir) + ', Ir ' + st.ir + NB + 'A'));
+    workLines(st).forEach((t) => box.appendChild(K.el('p', {}, t)));
+  }
+  // The trip unit's bands along M, under the fault slider; the band that decides is lit.
+  const SX0 = 20, SX1 = 320, xm = (m) => SX0 + (SX1 - SX0) * m / M_MAX;
+  function drawStrip(st, show) {
+    el('gStrip').hidden = !show;
+    sart.textContent = '';
+    if (!show) return;
+    const b = bandOf(st.m), g = sart;
+    [['none', 0, 1], ['L', 1, 4], ['S', 4, 12], ['I', 12, 20]].forEach((B) => rect(g, xm(B[1]), 24, xm(B[2]) - xm(B[1]), 22, 'band' + (b === B[0] ? ' on' : ''), 0));
+    text(g, xm(1) + 1, 16, 'long-time', 'sl', 'start');
+    text(g, xm(8), 40, 'short-time', 'bl'); text(g, xm(16), 40, 'instantaneous', 'bl');
+    [1, 4, 12, 20].forEach((m) => line(g, xm(m), 46, xm(m), 52, 'tick'));
+    text(g, xm(1), 74, '1', 'tk'); text(g, xm(4), 74, '4', 'tk'); text(g, xm(12), 74, '12', 'tk'); text(g, xm(20) + 4, 74, '20 × Ir', 'tk', 'end');
+    const x = xm(st.m);
+    path(g, 'M' + r2(x) + ' 49l6 10h-12z', 'mk');
+    strip.setAttribute('aria-label', 'The trip unit’s bands along M: no trip up to 1 × Ir, long-time to 4 ×, short-time to 12 ×, instantaneous above. The fault sits at ' + trim(st.m, 1) + ' × Ir, in ' + (b === 'none' ? 'no band' : BANDL[b]) + '.');
+  }
+
+  // ---------- card 3: the ratings, each row a bar against its rating ----------
+  const RR = 8 + 0.72 * 324;
+  function drawRat(g, st, i) {
+    const ka = dKa(st), hide = hidden(i, 'rows');
+    if (st.wait) { drawWait(g); return; }
+    text(g, 8, 22, 'Example ACB at ' + LINE_V + ' V', 'hd', 'start');
+    if (!hasCtl(i, 'ka')) text(g, 332, 22, 'fault ' + fx(st.ka, 1) + NB + 'kA rms', 'ky', 'end');
+    // Each row: its name and verdict, a bar of what flows, and the rating value under its rating line.
+    ROWS.forEach((r, k) => {
+      const y0 = 38 + 72 * k, bad = !hide && past(r, ka);
+      text(g, 8, y0 + 14, (k + 1) + '  ' + r.name, 'hd', 'start');
+      text(g, 332, y0 + 14, hide ? '?' : (bad ? 'past ' : 'within ') + r.short, bad ? 'labw' : 'fl', 'end');
+      rect(g, 8, y0 + 22, 324, 18, 'trk', 3);
+      if (!hide) rect(g, 8, y0 + 22, Math.min(324, r.val(ka) / r.rating * (RR - 8)), 18, 'bar' + (bad ? ' bad' : ''), 3);
+      line(g, RR, y0 + 18, RR, y0 + 44, 'rl');
+      text(g, 8, y0 + 59, hide ? r.what : k === 1 ? PEAK_K + ' × ' + trim(ka, 1) + ' = ' + fx(peakOf(ka), 1) + NB + 'kA' : trim(ka, 1) + NB + 'kA', hide ? 'lab' : 'fl', 'start');
+      text(g, RR, y0 + 59, r.rtext, 'ky');
+    });
+  }
+  // The wait: short-time's delay drawn inside the time Icw is rated for.
+  function drawWait(g) {
+    const x0 = 20, x1 = 320, xt = (t) => x0 + (x1 - x0) * t / ICW_T;
+    text(g, 8, 22, 'Example ACB at ' + LINE_V + ' V', 'hd', 'start');
+    text(g, 8, 52, 'Icw: ' + ICW + NB + 'kA for ' + ICW_T + NB + 's', 'hd', 'start');
+    rect(g, x0, 60, x1 - x0, 20, 'trk', 3);
+    text(g, 8, 108, 'Short-time waits ' + ST_T + NB + 's', 'hd', 'start');
+    rect(g, x0, 116, xt(ST_T) - x0, 20, 'bar', 3);
+    text(g, 8, 160, 'The feeder breaker clears it first', 'ky', 'start');
+    line(g, xt(ST_T), 56, xt(ST_T), 190, 'ldr');
+    line(g, x0, 190, x1, 190, 'rl');
+    [[0, '0'], [ST_T, ST_T + NB + 's'], [ICW_T, ICW_T + NB + 's']].forEach((p) => { line(g, xt(p[0]), 184, xt(p[0]), 196, 'rl'); text(g, xt(p[0]), 214, p[1], 'tk'); });
+    text(g, 8, 242, ST_T + NB + 's is inside ' + ICW_T + NB + 's, so check ' + ICW + NB + 'kA', 'fl', 'start');
+  }
+  function ratAlt(st, i) {
+    if (st.wait) return 'A time line from 0 to ' + ICW_T + ' s. The top bar is Icw, ' + ICW + ' kA for ' + ICW_T + ' s. The lower bar is short-time’s ' + ST_T + ' s wait, while the feeder breaker clears the fault. The wait sits inside the ' + ICW_T + ' s.';
+    if (hidden(i, 'rows')) return 'The example ACB’s three ratings at ' + LINE_V + ' V: Icu ' + ICU + ' kA, Icm ' + ICM + ' kA peak, Icw ' + ICW + ' kA for ' + ICW_T + ' s. The rows wait for your answer.';
+    return 'The example ACB’s ratings at ' + LINE_V + ' V against a ' + fx(st.ka, 1) + ' kA fault. ' + ROWS.map((r) => r.name + ', ' + r.rtext + ': ' + (past(r, st.ka) ? 'past' : 'within')).join('. ') + '.';
+  }
+
+  function paint() {
+    const i = at(), st = S[i], d = STEPS[i];
+    art.textContent = '';
+    pic.setAttribute('viewBox', '0 ' + VY[st.card] + ' 340 ' + (VBH[st.card] - VY[st.card]));
+    pic.classList.toggle('tap', st.card === 'fam' && hasCtl(i, 'tier'));
+    if (st.card === 'fam') { drawFam(art, st); pic.setAttribute('aria-label', famAlt(st)); }
+    else if (st.card === 'acb') { drawAcb(art, st, i); pic.setAttribute('aria-label', acbAlt(st)); }
+    else { drawRat(art, st, i); pic.setAttribute('aria-label', ratAlt(st, i)); }
+    drawStrip(st, st.card === 'acb' && !!d.outs);
+  }
+
+  // A screen's opening motion: on the first, the tiers arrive in turn.
+  function entry(i) {
+    if (STEPS[i].demo !== 'tiers' || still()) return;
+    tw.tiers = { from: 0, to: 1, t0: clock, dur: DUR.tiers };
+    anim.play();
+  }
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) { tw = {}; return false; }
+    clock += dt;
+    const st = S[at()];
+    let ref = false;
+    if (st.phase === 'run') {
+      st.runP = Math.min(1, st.runP + dt / DUR.run);
+      if (st.runP >= 1) { st.phase = 'trip'; st.u = 0; st.uTo = 1; st.playing = true; ref = true; }
+    } else if (st.phase === 'trip' && st.playing) {
+      const was = stageOf(st.u);
+      st.u = Math.min(st.uTo, st.u + dt / DUR.trip);
+      if (st.u >= st.uTo - 1e-9) { st.u = st.uTo; st.playing = false; if (st.u >= 1) endTrip(st); ref = true; }
+      else if (stageOf(st.u) !== was) ref = true;
+    }
+    Object.keys(tw).forEach((k) => { if (clock - tw[k].t0 >= tw[k].dur) delete tw[k]; });
+    if (ref) K.refresh(); else paint();
+    return Object.keys(tw).length > 0 || st.phase === 'run' || (st.phase === 'trip' && st.playing);
+  } });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    settle(S[at()]); tw = {}; K.refresh();
+  });
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => idx(stepper.get());
+  // A control acts only on a screen that offers it; any motion running first jumps to its end.
+  function act(c, fn) {
+    const i = at();
+    if (finished || !hasCtl(i, c)) return;
+    const st = S[i];
+    settle(st); stopAll();
+    st.touched = true;
+    fn(st, i);
+    K.reveal();
+    K.refresh();
+  }
+  const idle = (st) => { if (st.phase === 'done') { st.phase = 'idle'; st.fault = null; st.u = 0; } };
+  const tierBtns = TIERS.map((T) => K.button({ label: T.btn, secondary: true, into: '#tierRow', press: () => act('tier', (st) => { st.tier = T.key; }) }));
+  function rack(st, dir) {
+    const from = BX[st.pos], r = doRack(st, dir);
+    st.msg = r === 'Open it first' ? MSG.rack : null;
+    if (r === '') tween('bx', from, BX[st.pos], DUR.rack);
+  }
+  K.button({ label: 'Rack out', secondary: true, into: '#rackRow', press: () => act('rack', (st) => rack(st, -1)) });
+  K.button({ label: 'Rack in', secondary: true, into: '#rackRow', press: () => act('rack', (st) => rack(st, 1)) });
+  K.button({ label: 'Charge', secondary: true, into: '#btnRow', press: () => act('btn', (st) => {
+    st.msg = null;
+    if (doCharge(st) === '') tween('coil', 0, 1, DUR.charge);
+  }) });
+  K.button({ label: 'Close', secondary: true, into: '#btnRow', press: () => act('btn', (st) => {
+    const r = doClose(st);
+    if (r === null) { st.msg = null; return; }
+    if (r) { st.msg = r === 'Springs not charged' ? MSG.springs : MSG.dis; return; }
+    st.msg = null; idle(st);
+    tween('th', TH_MAX, 0, DUR.close); tween('coil', 1, 0, DUR.close);
+  }) });
+  K.button({ label: 'PUSH OFF', secondary: true, into: '#btnRow', press: () => act('btn', (st) => {
+    st.msg = null;
+    if (doOff(st) === '') tween('th', 0, TH_MAX, DUR.open);
+  }) });
+  const irBtns = IRS.map((v) => K.button({ label: v + ' A', secondary: true, into: '#irRow', press: () => act('ir', (st) => { st.ir = v; st.msg = null; idle(st); }) }));
+  function applyFault(st) {
+    if (!feederLive(st)) { st.msg = MSG.noapply; return; }
+    const f = faultOf(st.m, st.ir);
+    if (f.band === 'none') { st.msg = noPick(st); return; }
+    st.msg = null; st.fault = f; st.phase = 'run'; st.runP = 0; st.u = 0; st.uTo = 1; st.playing = false;
+    if (still()) { settle(st); return; }
+    anim.play();
+  }
+  K.button({ label: 'Apply fault', into: '#faultRow', press: () => act('apply', (st) => applyFault(st)) });
+  const ctlM = K.control({ id: 'm', label: 'Fault, M', min: M_MIN, max: M_MAX, step: 0.5, value: 2, fmt: (v) => trim(v, 1) + ' × Ir', snap: [2, 3, 8, 15], into: '#mSlot' });
+  const ctlKa = K.control({ id: 'ka', label: 'Board’s fault current, rms', min: 0, max: 120, step: 0.1, value: KA0, fmt: (v) => fx(v, 1) + ' kA', snap: [KA0, 77.7, 80, 90], into: '#kaSlot' });
+  const shown = { m: ctlM.get(), ka: ctlKa.get() };
+  // The sliders set to what the screen shows (quietly: this is not Dan moving them).
+  function syncSliders(i) {
+    const st = S[i];
+    if (Math.abs(ctlM.get() - st.m) > 1e-9) ctlM.set(st.m, true);
+    shown.m = ctlM.get();
+    if (Math.abs(ctlKa.get() - st.ka) > 1e-9) ctlKa.set(st.ka, true);
+    shown.ka = ctlKa.get();
+  }
+  const str = (v) => (v == null ? '—' : String(v));
+  const RO = {
+    fault: K.readout({ id: 'fault', label: 'Fault current', fmt: str, into: '#outs' }),
+    band: K.readout({ id: 'band', label: 'Band', fmt: str, into: '#outs' }),
+    time: K.readout({ id: 'time', label: 'Trip time', fmt: str, into: '#outs' }),
+    peak: K.readout({ id: 'peak', label: 'First peak', fmt: str, into: '#outs' }),
+  };
+  // Tapping a tier on the drawing opens its panel too.
+  pic.addEventListener('click', (e) => {
+    const i = at();
+    if (S[i].card !== 'fam' || !hasCtl(i, 'tier')) return;
+    const r = pic.getBoundingClientRect();
+    if (!r.height) return;
+    const y = (e.clientY - r.top) / r.height * VBH.fam, T = TIERS.find((t) => y >= t.y0 - 3 && y <= t.y1 + 3);
+    if (T) act('tier', (st) => { st.tier = T.key; });
+  });
+
+  // The motion after a right answer: the state the puzzle's still shows.
+  function afterRight(i, quick) {
+    const d = STEPS[i], st = S[i];
+    if (d.after === 'test') {
+      const from = BX[st.pos];
+      st.pos = 'TEST'; st.closed = true; st.charged = false;
+      if (!quick) { tween('bx', from, BX.TEST, DUR.rack, 0.2); tween('th', TH_MAX, 0, DUR.close, 1.0); tween('coil', 1, 0, DUR.close, 1.0); }
+    } else if (d.after === 'free') {
+      st.closed = false; st.msg = MSG.free;
+      if (!quick) tween('th', 0, TH_MAX, DUR.open, 0.2);
+    } else if (d.after === 'chute') {
+      st.uTo = U_CHUTE;
+      if (quick || still()) { st.u = U_CHUTE; st.playing = false; } else { st.playing = true; anim.play(); }
+    } else if (d.after === 'ka') {
+      const from = st.ka;
+      st.ka = 77.7;
+      if (!quick) tween('ka', from, 77.7, DUR.ka, 0.2);
+    }
+  }
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = 'That’s it.'; afterRight(i, false); }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); afterRight(i, false); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    if (st.pick === d.want) { st.res = 'right'; afterRight(i, false); } else st.res = 'wrong';
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+  } });
+  const replayBtn = K.button({ label: 'Start this screen again', secondary: true, into: '#tools', press: () => {
+    const i = at();
+    if (!live(i)) return;
+    stopAll(); S[i] = fresh(i); syncSliders(i); entry(i); K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    stopAll(); finished = true;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    stopAll(); S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+  } });
+  // The read-through's still of each step: the state its sentence ends on, or the puzzle answered.
+  STEPS.forEach((d, i) => {
+    if (d.show) d.still = () => { stopAll(); S[i] = fresh(i); if (d.end) d.end(S[i]); S[i].touched = true; syncSliders(i); K.refresh(); };
+    else d.still = () => {
+      stopAll(); const st = S[i];
+      if (st.res !== 'right') { st.res = 'right'; if (d.kind === 'pick') st.pick = d.want; else st.fbText = 'That’s it.'; afterRight(i, true); }
+      settle(st); syncSliders(i); K.refresh();
+    };
+  });
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const i = idx(p.step), vv = values(S[i]), o = {};
+    KEYS.forEach((k) => { o[k] = hidden(i, k) ? '?' : vv[k]; });
+    return o;
+  });
+  el('finish').textContent = FINISH;
+  let reentry = false;
+  K.update((p) => {
+    const i = idx(p.step), d = STEPS[i];
+    let changed = false;
+    if (i !== lastStep) {
+      if (lastStep >= 0) settle(S[lastStep]);
+      lastStep = i; stopAll(); enter('stepbox');
+      if (d.show) { S[i] = fresh(i); entry(i); }
+      syncSliders(i); changed = true;
+    } else if (live(i)) {
+      // Dan moved a slider: the screen's state follows it.
+      const st = S[i];
+      if (Math.abs(p.m - shown.m) > 1e-9) {
+        shown.m = p.m;
+        if (hasCtl(i, 'm')) { settle(st); stopAll(); st.m = K.clamp(Math.round(p.m * 2) / 2, M_MIN, M_MAX); st.msg = null; idle(st); st.touched = true; }
+        changed = true;
+      }
+      if (Math.abs(p.ka - shown.ka) > 1e-9) {
+        shown.ka = p.ka;
+        if (hasCtl(i, 'ka')) { delete tw.ka; st.ka = K.clamp(+(+p.ka).toFixed(1), 0, 120); st.touched = true; }
+        changed = true;
+      }
+    } else { shown.m = p.m; shown.ka = p.ka; }
+    if (changed && !reentry) { reentry = true; try { K.refresh(); } finally { reentry = false; } return; }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+
+    const st = S[i], right = st.res === 'right';
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    task.textContent = clean(d.show ? d.text : d.task);
+    el('dev').textContent = st.wait ? DEV.wait : DEV[st.card];
+
+    const has = (c) => hasCtl(i, c);
+    const vis = { gTier: has('tier'), gRack: has('rack'), gBtn: has('btn'), gIr: has('ir'), mSlot: has('m'), faultRow: has('apply'), kaSlot: has('ka') };
+    Object.keys(vis).forEach((k) => { el(k).hidden = !vis[k]; });
+    const strOn = st.card === 'acb' && !!d.outs;
+    el('ctl').hidden = !strOn && !Object.keys(vis).some((k) => vis[k]);
+    tierBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.tier === TIERS[k].key ? 'true' : 'false'));
+    irBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.ir === IRS[k] ? 'true' : 'false'));
+    ['fault', 'band', 'time'].forEach((k) => { RO[k].el.hidden = !strOn; });
+    const rows = st.card === 'rat' && !st.wait;
+    RO.peak.el.hidden = !rows;
+    el('outs').hidden = !strOn && !rows;
+    drawPanel(st, i);
+    drawWork(st, i);
+
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = say;
+    replayBtn.el.hidden = !live(i) || !(d.ctl || []).length;
+    el('tools').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, k) => {
+      x.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, opts[k]));   // one flex item, so the words wrap as one line of text
+      x.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((k) => { BOX[k].hidden = +k !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? 'That’s it.' : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = f;
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    why.textContent = d.show ? '' : d.why;
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    paint();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  K.check('In the disconnected position both the primary and secondary fingers are disconnected, and the breaker cannot be closed', () => {
+    const st = mk({ pos: 'DIS', charged: true });
+    return !primaryMade('DIS') && !secondaryMade('DIS') && doClose(st) === 'DISCONNECT: cannot close' && !st.closed;
+  }, { source: URL1 });
+  K.check('When the circuit opens, the main contacts open first, and the current then flows through the arcing contacts, which open last', () => {
+    for (let u = 0.01; u <= 1.0001; u += 0.01) {
+      const th = thOf(u), mg = mainGap(th), ag = arcGap(th);
+      if (ag > 1e-9 && !(mg > 0)) return false;
+      if (u < U_MAIN - 0.005 && !(mg > 0 && ag < 1e-9)) return false;
+    }
+    return mainGap(0) === 0 && arcGap(0) === 0 && mainGap(thOf(U_MAIN)) > 5 && arcGap(thOf(U_MAIN)) < 1e-9 && arcGap(thOf(1)) > 10;
+  }, { source: URL2 });
+  K.check('The ACB is used on generator and bus-tie circuits, up to 4000 A at 450 V, with long-time, short-time and instantaneous trips', () =>
+    FRAME_A === 4000 && FRAME_V === 450 && ACB_BOXES.includes('Gen 1') && ACB_BOXES.includes('Bus-tie') && bandOf(2) === 'L' && bandOf(8) === 'S' && bandOf(15) === 'I', { source: URL3 });
+  K.check('ALB and NLB breakers are for 125 volts and below', () => SMALL_V === 125 && PANEL.small.rows[0][1].includes('125 V and below'), { source: URL4 });
+  K.check('At 440 V this frame’s Icu is 100 kA, its Icm 220 kA peak and its Icw 85 kA for 1 s', () => LINE_V === 440 && ICU === 100 && ICM === 220 && ICW === 85 && ICW_T === 1, { source: URL5 });
+  K.check('Close is refused unless the springs are charged and it is in TEST or CONNECTED, and a close empties the springs; racking is refused while closed; the feeder is live only when closed in CONNECTED; PUSH OFF opens it anywhere', () => {
+    for (const pos of ORDER) for (const charged of [false, true]) {
+      const st = mk({ pos, charged }), r = doClose(st), ok = charged && pos !== 'DIS';
+      if (ok !== (r === '' && st.closed)) return false;
+      if (!ok && (st.closed || !r)) return false;
+      if (ok) {
+        if (st.charged || doRack(st, -1) !== 'Open it first' || st.pos !== pos || feederLive(st) !== (pos === 'CON')) return false;
+        if (doOff(st) !== '' || st.closed || feederLive(st) || doRack(st, pos === 'DIS' ? 1 : -1) !== '') return false;
+      }
+    }
+    return doClose(mk({ pos: 'DIS' })) === 'DISCONNECT: cannot close' && doClose(mk({ pos: 'CON' })) === 'Springs not charged' && doClose(mk({ pos: 'TEST', charged: true })) === '' && !feederLive(Object.assign(mk({ pos: 'TEST' }), { closed: true }));
+  });
+  K.check('The highest pickup passed sets the time: 360 ÷ 2² = 90 s on long-time, 6 × and 8 × wait 0.3 s on short-time, 15 × opens in 0.02 s, 1 × and below never trip, and the time never rises as M grows', () => {
+    let prev = Infinity;
+    for (let m = 1.5; m <= 20; m += 0.5) { const t = tripTime(m); if (!(t <= prev)) return false; prev = t; }
+    return tripTime(2) === 90 && tripTime(4) === 0.3 && tripTime(6) === 0.3 && tripTime(8) === 0.3 && tripTime(12) === 0.02 && tripTime(15) === 0.02 && tripTime(1) === null && tripTime(0.5) === null &&
+      kaText(2, 1000) === '2' + NB + 'kA' && kaText(2.5, 800) === '2' + NB + 'kA' && tText(90) === '90' + NB + 's' && tText(57.6) === '57.6' + NB + 's' && tText(0.02) === '0.02' + NB + 's';
+  });
+  K.check('The ratings card: 2.83 × 18.9 = 53.5 kA, every row within; 2.83 × 80 = 226.4 kA, past Icm only; 2.83 × 90 = 254.7 kA, past Icm, and 90 kA past Icw; at 77.7 kA every row is within', () => {
+    const bad = (ka) => ROWS.filter((r) => past(r, ka)).map((r) => r.short).join();
+    return fx(peakOf(18.9), 1) === '53.5' && bad(18.9) === '' && fx(peakOf(80), 1) === '226.4' && bad(80) === 'Icm' && fx(peakOf(90), 1) === '254.7' && bad(90) === 'Icm,Icw' &&
+      bad(77.7) === '' && bad(77.8) === 'Icm' && bad(85) === 'Icm' && bad(100.1) === 'Icu,Icm,Icw' && bad(0) === '' && fx(2 * Math.SQRT2, 2) === '2.83';
+  });
+  K.check('Worked by hand: M = 3000 ÷ 1000 = 3 and 360 ÷ 9 = 40 s (slips 0.3, 120); 220 ÷ 2.83 = 77.7 kA, 77.8 kA from 2√2 (slips 155.6, 110, 100); M = 2000 ÷ 800 = 2.5 and 360 ÷ 6.25 = 57.6 s (slips 90, 144, 0.3)', () => {
+    const sl = (k) => STEPS[k].slips.map((s) => s.value).join();
+    const a = faultOf(3000 / 1000, 1000), b = faultOf(2000 / 800, 800);
+    return a.band === 'L' && a.t === 40 && STEPS[IX.lt3].answer === 40 && sl(IX.lt3) === '0.3,120' && LT_K / 3 === 120 &&
+      fx(220 / PEAK_K, 1) === '77.7' && fx(220 / (2 * Math.SQRT2), 1) === '77.8' && STEPS[IX.icm].answer === 77.7 && STEPS[IX.icm].accept[0] === 77.8 && sl(IX.icm) === '155.6,110,100' && fx(220 / Math.SQRT2, 1) === '155.6' && 220 / 2 === 110 &&
+      b.band === 'L' && fx(b.t, 1) === '57.6' && STEPS[IX.lt8].answer === 57.6 && sl(IX.lt8) === '90,144,0.3' && LT_K / 4 === 90 && LT_K / 2.5 === 144 &&
+      STEPS[IX.lt3].want === '40 s' && STEPS[IX.icm].want === '77.7 kA' && STEPS[IX.lt8].want === '57.6 s';
+  });
+  K.check('Before an answer nothing gives it away: Trip time shows ? on screens ' + (IX.lt3 + 1) + ' and ' + (IX.lt8 + 1) + ', and First peak and the rows wait on screen ' + (IX.fail + 1) + '; the NQB line waits on screen ' + (IX.nqb + 1) + '; each shows once answered', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      const a = K.at({ step: IX.lt3 }), b = K.at({ step: IX.lt8 }), c = K.at({ step: IX.fail });
+      const ok = DO.every((i) => S[i].res === null) && a.time === '?' && a.fault === '3' + NB + 'kA' && b.time === '?' && b.fault === '2' + NB + 'kA' && c.peak === '?' && hidden(IX.fail, 'rows') && hidden(IX.nqb, 'nqb');
+      [IX.lt3, IX.lt8, IX.fail, IX.nqb].forEach((i) => { S[i].res = 'right'; });
+      return ok && K.at({ step: IX.lt3 }).time === '40' + NB + 's' && K.at({ step: IX.lt8 }).time === '57.6' + NB + 's' && K.at({ step: IX.fail }).peak === '254.7' + NB + 'kA' && !hidden(IX.fail, 'rows') && !hidden(IX.nqb, 'nqb');
+    } finally { S = keep; }
+  });
+  K.check('A trip plays in order and settles: ' + DUR.run + ' s of timing, then ' + DUR.trip + ' s for the main contacts, the arcing contacts, the chute and the arc going out; then it is open and the feeder dead', () => {
+    const st = mk({ closed: true, m: 8 });
+    st.fault = faultOf(8, 1000); st.phase = 'run'; settle(st);
+    return stageOf(0.1) === 0 && stageOf(0.3) === 1 && stageOf(0.6) === 2 && stageOf(U_CHUTE) === 2 && stageOf(0.9) === 3 &&
+      st.phase === 'done' && !st.closed && !feederLive(st) && DUR.run + DUR.trip <= 5 && DUR.tiers <= 3 && thOf(1) === TH_MAX;
+  });
+  K.check('Sixteen screens: eight show an idea and eight ask, every question after a show screen but the mixed puzzles, and the last two ask in a row as mixed puzzles', () =>
+    STEPS.length === 16 && STEPS.filter((d) => d.show).length === 8 && STEPS.map((d) => (d.show ? 'S' : 'D')).join('') === 'SDSDSSDSDSDSSDDD');
+
+  K.ready();
+</script>
