@@ -80,6 +80,12 @@ Every course brief starts from this: never re-teach what these cover, pitch abov
   build a course that re-teaches his Navy course (marine, submarine or nuclear propulsion systems). Build the
   foundations that make any new topic easy: maths, engineering science (mechanics, energy, heat, fluids, materials)
   and electrical and electronic principles, with marine and submarine examples only where they help.
+- Why he joined (Dan, 8 Dec): "Ultimately, I'm in the Navy to be a better electrician." He wants every underlying
+  principle "always taught in some sort of electrical context" ("if I'm learning ... mixed fractions ... in an
+  electrical context? If I'm doing calculus ... calculus in an electrical context?"). So the Maths shelf has a path,
+  Maths for the electrician (docs/courses/maths/electrician-path.md): each maths idea taught inside real electrical
+  work at Level 3, reusing what is built. Where a topic has no honest electrical home, use installation work or say
+  plainly it is general; never invent an electrical story.
 - Electrician, now committed to the electrical and electrical engineering path in the Royal Navy. Next: leading rate
   engineering qualifications and a level 3 marine engineering qualification (at HMS Drake / HMS Collingwood).
   Educationally qualified for Upper Yardman and Senior Upper Yardman. No leadership or management content, ever
