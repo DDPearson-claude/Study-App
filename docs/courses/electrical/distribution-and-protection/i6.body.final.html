@@ -35,6 +35,16 @@
   html.k-testing #stepbox.enter, html.k-testing #done.enter, html.k-testing .rule.in, html.k-testing #syncrow.in, html.k-testing .shore.tryme { animation: none; }
   @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter, .rule.in, #syncrow.in, .shore.tryme { animation: none; } }
 
+  /* The working: numbered steps under the sheet, each arriving in turn. */
+  .work { max-width: 26rem; margin-inline: auto; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+  .work > div + div { margin-top: 8px; }
+  .work p { margin: 0; line-height: 1.45; }
+  .work .wl { font-size: .9rem; font-weight: 700; color: var(--k-accent); white-space: pre-wrap; }
+  .work .we { font-size: 1rem; padding-left: 1.3rem; }
+  .work .wk-in { animation: fade-in .3s ease-out both; }
+  html.k-testing .work .wk-in { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .work .wk-in { animation: none; } }
+
   /* The shore panel: four meters, two choices and the phase sequence test. */
   .shore { padding: 12px; }
   .shore > * + * { margin-top: 12px; }
@@ -102,6 +112,7 @@
         <svg class="pic" id="scene" viewBox="0 0 340 548" width="100%" role="img" aria-label=""><g id="art"></g></svg>
         <p class="rule" id="rule" aria-live="polite" hidden></p>
         <div class="row tools" id="syncrow"></div>
+        <div class="panel work" id="work" hidden></div>
         <div class="panel shore" id="shore">
           <p class="k-label">Shore panel</p>
           <div class="meters">
@@ -136,7 +147,7 @@
   <div class="row nav" id="nav"></div>
 </div>
 
-<p class="caption">An example board. G2 runs 0.1 Hz fast, G3 runs 0.05 Hz slow and the check-sync window is 10°, all example settings.</p>
+<p class="caption" id="foot"></p>
 
 <script>
   // ---------- the board: lines (nodes), the breakers that join them, sources and loads ----------
@@ -365,6 +376,20 @@
   const testA = (st) => { st.test = st.sw ? 'wrong' : 'ok'; };
 
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // Numbers the words and the working write, each from the constants above.
+  const nf = (v) => String(+(+v).toFixed(2));
+  const LINE_V = 440;                         // the example board's line voltage
+  const V_PH = Math.round(VPH);               // 440 ÷ √3 = 254 V
+  const V_180 = Math.round(poleV(180));       // 254 + 254 = 508 V
+  const DRIFT = DF.G2 - DF.G1;                // 0.1 Hz
+  const TURN_S = 1 / DRIFT;                   // 10 s for one turn of the pointer
+  const SHORE_HZ = 50;
+  const FLUX = BOARD_HZ / SHORE_HZ;           // 60 ÷ 50 = 1.2
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const WORD = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 10: 'tenth', 20: 'twentieth' };
+  const FIFTHS = WORD[BOARD_HZ / gcd(BOARD_HZ, SHORE_HZ)] + ' fifths';   // 60 ÷ 50 = 6 ÷ 5, six fifths
+  const PER_S = 'a ' + WORD[Math.round(TURN_S)];   // G2 gains 0.1 of a turn a second: a tenth
+  const sp = (f, p) => 'ns = 120 × ' + f + ' ÷ ' + p + ' = ' + nf(120 * f) + ' ÷ ' + p + ' = ' + nf(ns(f, p)) + ' rev/min';
   const STEPS = [
     { name: 'What must match?', kind: 'pick', mark: 'Q3', base: { dev: { Q1: true, Q2: true } },
       task: 'G3 is running, and its breaker Q3 is open. G1 already feeds half A. Before Q3 closes, what must match?',
@@ -372,93 +397,120 @@
       want: 'Voltage, frequency, phase sequence and phase angle',
       hint: 'Two waves at one voltage can still be out of step.',
       hints: { 'Only the voltage: that is all a breaker ever sees': 'Two waves at one voltage can still be out of step.', 'Nothing: the interlock takes care of all of that': 'The interlock refuses a bad close. It cannot make one good.' },
-      why: 'Two live sources may join only when their waves match and are in step at the instant the breaker closes. That is synchronising.',
+      why: 'First, both sides are live, so each has a wave of its own. Next, the waves must match in voltage, frequency and phase sequence. Last, they must be in step, at the same phase angle, as the breaker closes. That is synchronising.',
       read: 'G3 is running, and its breaker Q3 is open. G1 already feeds half A. Before Q3 closes, what must match?' },
-    { name: 'Live to dead', show: true, target: 'Q1', end: [tapA('Q1')],
-      text: 'Every close joins two sides. Ask what is live on each. Live to dead is a plain close. The dead side has no wave of its own to match. Live to live needs synchronising. Both waves must be in step as the breaker closes. The [[interlock]] is that rule built into the wiring. It refuses any close that breaks the rule, and names it. Tap Q1 now. Half A is dead, so Q1 closes at once.',
-      read: 'Every close joins two sides. Ask what is live on each. Live to dead is a plain close. The dead side has no wave of its own to match. Live to live needs synchronising. Both waves must be in step as the breaker closes. The [[interlock]] is that rule built into the wiring. It refuses any close that breaks the rule, and names it. Half A is dead, so Q1 closes at once.' },
+    { name: 'Live to dead', show: true, target: 'Q1', demo: [[1.0, tapA('Q1')]],
+      text: 'Before you close any breaker, ask one question. What is live on each side? Live to dead is a plain close. The dead side has no wave of its own to match. Live to live needs synchronising. Both waves must be in step as the breaker closes. Here G1 is running and half A is dead. So Q1 joins live to dead, and closes at once.',
+      work: () => [[0.4, '1  Ask what is live', 'G1’s side: live. Half A: dead.'], [1.0, '2  Live to dead', 'a plain close, so Q1 closes']] },
+    { name: 'The interlock', show: true, noPole: true, base: { dev: { Q1: true } }, demo: [[1.0, tapA('Q3')]],
+      text: 'What stops a bad close? The [[interlock]]. It is that one question built into the wiring. It refuses any close that breaks the rule, and names the rule. Here G1 already feeds half A, and G3 is running too. So Q3 would join live to live. The interlock refuses it: “' + R_SYNC + '”',
+      work: () => [[0.4, '1  Ask what is live', 'G3’s side: live. Half A: live, from G1.'], [1.0, '2  Live to live, not in step', 'Q3 is refused']] },
     { name: 'A dead half', kind: 'pick', mark: 'Q5', base: { dev: { Q1: true } }, after: [[0.2, tapA('Q5')]],
       task: 'G1 feeds half A. Half B is dead, and bus-tie Q5 is open. You tap Q5. What does the interlock do?',
       opts: ['Refuses until the two halves are synchronised', 'Refuses: a bus-tie only closes with the board dead', 'Closes it: half B is dead, so this is a plain close'],
       want: 'Closes it: half B is dead, so this is a plain close',
-      hint: 'Only one side is live. Closing onto a dead side is allowed.',
+      hint: 'Ask the one question first: what is live on each side of Q5?',
       hints: { 'Refuses until the two halves are synchronised': 'Synchronise with what? Half B has no wave of its own.', 'Refuses: a bus-tie only closes with the board dead': 'Only one side is live. Closing onto a dead side is allowed.' },
-      why: 'Nothing on dead half B has a wave to match, so Q5 closes. Its lamps, heaters and self-restarting motors land on G1 at once. These pumps and fans restart by themselves. A starter with no-volt release would wait for a restart. Check G1 can carry what lands on it.',
+      why: 'First, ask what is live. G1 feeds half A, and half B is dead. Next, live to dead is a plain close. Last, so Q5 closes, and half B’s loads land on G1.',
       read: 'G1 feeds half A. Half B is dead, and bus-tie Q5 is open. You tap Q5. What does the interlock do?' },
-    { name: 'Live to live', show: true, base: { dev: { Q1: true, Q2: true }, dial: 'Q5' }, end: [syncA('Q5')],
-      text: 'Now both halves are live, fed by different sets. Two separate sets rarely run at exactly the same speed. So the halves drift in and out of step. Closing Q5 now joins live to live. Its [[check-sync relay]] lets it close only while the halves are nearly in step. Closing out of step drives a violent surge of current and torque. That can damage the sets and their engines. Once Q5 closes, both sets feed any fault. Tap Q5 as the pointer passes twelve o’clock, or tap Synchronise to trim G2.',
-      read: 'Now both halves are live, fed by different sets. Two separate sets rarely run at exactly the same speed. So the halves drift in and out of step. Closing Q5 now joins live to live. Its [[check-sync relay]] lets it close only while the halves are nearly in step. Closing out of step drives a violent surge of current and torque. That can damage the sets and their engines. Once Q5 closes, both sets feed any fault.' },
-    { name: 'Across the pole', kind: 'typed', field: 'pole', unit: 'V', base: { dev: { Q1: true, Q2: true }, dial: 'Q5', hold: 180 },
+    { name: 'Loads land at once', show: true, target: 'Q5', base: { dev: { Q1: true } }, demo: [[1.0, tapA('Q5')]],
+      text: 'What happens when a dead half comes back? Its loads land on the running sets at once. Here G1 feeds half A, and Q5 closes onto dead half B. Pump 2, the fans and the emergency board now all draw from G1. So before you close onto a dead half, check the running sets can carry what lands on them.',
+      work: () => [[0.4, '1  Close Q5 onto dead half B', 'live to dead: a plain close'], [1.0, '2  Half B’s loads land on G1', 'pump 2, the fans and the emergency board'], [1.6, '3  Check before you close', 'can G1 carry what lands on it?']] },
+    { name: 'Out of step', show: true, noPole: true, base: { dev: { Q1: true, Q2: true }, dial: 'Q5' }, demo: [[1.2, tapA('Q5')]],
+      text: 'Now both halves are live, from different sets. Can Q5 just close? Not yet. Two separate sets rarely run at exactly the same speed. Here G2 runs ' + nf(DRIFT) + ' Hz fast. So G2 gains ' + PER_S + ' of a turn every second. A whole turn takes 1 ÷ ' + nf(DRIFT) + ' = ' + nf(TURN_S) + ' s. Time for one turn = 1 ÷ the difference in hertz. The [[synchroscope]]’s pointer shows that slip. Twelve o’clock means in step. Out of step, Q5 is refused.',
+      work: () => [[0.4, '1  Find the drift', 'G2 runs ' + nf(DRIFT) + ' Hz faster than G1'], [0.8, '2  One turn: 1 ÷ the difference', '1 ÷ ' + nf(DRIFT) + ' = ' + nf(TURN_S) + ' s'], [1.2, '3  Out of step', 'Q5 is refused']] },
+    { name: 'Live to live', show: true, noPole: true, base: { dev: { Q1: true, Q2: true }, dial: 'Q5' }, demo: [[1.0, syncA('Q5')]],
+      text: 'So when may Q5 close? Only in step. Its [[check-sync relay]] lets it close only while the pointer sits within ' + WINDOW + '° of twelve o’clock. Closing out of step drives a violent surge of current and torque. That can damage the sets and their engines. The Synchronise button trims G2 until the pointer reaches the window. Then Q5 closes, and the two sets run in parallel.',
+      work: () => [[0.4, '1  Outside the window', 'Q5 waits'], [1.0, '2  The button trims G2', 'the pointer turns to twelve o’clock'], [2.8, '3  Within ' + WINDOW + '°', 'Q5 closes in step']] },
+    { name: 'Volts across a pole', show: true, base: { dev: { Q1: true, Q2: true }, dial: 'Q5', hold: 0 },
+      text: 'What voltage sits across an open pole of Q5? Each phase on one side has a twin on the other side: L1 faces L1 across the pole. The pole sees the difference between the twins. Use the star shortcut: the line volts are √3 times the phase volts. First, find each phase: ' + LINE_V + ' ÷ √3 = ' + V_PH + ' V. Next, in step both twins point the same way. So take one from the other: ' + V_PH + ' − ' + V_PH + ' = ' + Math.round(poleV(0)) + ' V. That is why in step is safe.',
+      work: () => [[0.4, '1  Each phase: line volts ÷ √3', LINE_V + ' ÷ √3 = ' + V_PH + ' V'], [1.0, '2  In step: take one from the other', V_PH + ' − ' + V_PH + ' = ' + Math.round(poleV(0)) + ' V']] },
+    { name: 'Across the pole', still: false, kind: 'typed', field: 'pole', unit: 'V', base: { dev: { Q1: true, Q2: true }, dial: 'Q5', hold: 180 },
       task: 'Each half is 440 V line to line, so 254 V on each phase. The halves are 180° apart. What voltage sits across one pole of open Q5?',
       answer: 508,
       slips: [{ value: 0, hint: 'That is the in-step case. At 180° nothing cancels.' },
         { value: 254, hint: 'That is one side alone. At 180° the two sides add.' },
         { value: 440, hint: 'That is the line voltage. Here a phase faces its own twin, reversed.' }],
-      hint: 'At 180° each phase is the exact opposite of its twin.',
-      why: 'The two phase voltages point opposite ways, so across the pole they add: 254 + 254 = 508 V.',
+      hint: 'Take one twin from the other, as you did when they were in step. At 180° the twin points the other way.',
+      why: 'First, each phase is ' + LINE_V + ' ÷ √3 = ' + V_PH + ' V. Next, at 180° the twin points the other way, so it counts as −' + V_PH + ' V. Last, take one from the other: ' + V_PH + ' − (−' + V_PH + ') = ' + V_PH + ' + ' + V_PH + ' = ' + V_180 + ' V.',
       read: 'Each half is 440 V line to line, so 254 V on each phase. The halves are 180° apart. What voltage sits across one pole of open Q5?' },
-    { name: 'Shore and the sets', show: true, target: 'Q4', base: { dev: { Q1: true, Q2: true } }, end: [tapA('Q4')],
-      text: 'Shore is not locked in step with the sets. When the change to shore goes through a blackout, shore may only close onto a dead board.[^2] On this board, Q4 cannot close while any set’s breaker is closed. No set’s breaker can close while Q4 is closed. So shore never runs in parallel with a set. The interlock must hold even if part of it fails, such as the circuit that senses the blackout. Tap Q4 with the sets on. The interlock refuses it, and names the rule.',
-      read: 'Shore is not locked in step with the sets. When the change to shore goes through a blackout, shore may only close onto a dead board.[^2] On this board, Q4 cannot close while any set’s breaker is closed. No set’s breaker can close while Q4 is closed. So shore never runs in parallel with a set. The interlock must hold even if part of it fails, such as the circuit that senses the blackout. With G1 and G2 on the board, the interlock refuses Q4 and names the rule.' },
-    { name: 'Shore and one set', kind: 'pick', mark: 'Q4', base: { dev: { Q2: true } }, after: [[0.2, tapA('Q4')]],
+    { name: 'Shore and the sets', show: true, target: 'Q4', base: { dev: { Q1: true, Q2: true } }, demo: [[1.0, tapA('Q4')]],
+      text: 'How does shore come on? Shore is not locked in step with the sets. When the change to shore goes through a blackout, shore may only close onto a dead board.[^2] Here G1 and G2 still feed the board. So Q4 is refused, and the interlock names its rule.',
+      work: () => [[0.4, '1  Ask what is live', 'Half A: live, from G1.'], [1.0, '2  Shore needs a dead board', 'Q4 is refused']] },
+    { name: 'Locked both ways', show: true, base: { dev: { Q4: true, Q5: true } }, demo: [[1.0, tapA('Q1')]],
+      text: 'Does the lock work the other way too? Yes. On this board, Q4 cannot close while any set’s breaker is closed. No set’s breaker can close while Q4 is closed. So shore never runs in parallel with a set. The lock must hold even if part of it fails, such as the circuit that senses the blackout. Here shore is on, so Q1 is refused.',
+      work: () => [[0.4, '1  Shore is on', 'Q4 closed'], [1.0, '2  A set’s breaker', 'Q1 is refused']] },
+    { name: 'Shore and one set', still: false, kind: 'pick', mark: 'Q4', base: { dev: { Q2: true } }, after: [[0.2, tapA('Q4')]],
       task: 'G2 feeds half B. Half A is dead, and Q5 is open. You tap Q4 to put shore on half A. What does the interlock do?',
       opts: ['Refuses: a set’s breaker is still closed', 'Closes it once shore is synchronised to G2', 'Closes it: half A is dead'],
       want: 'Refuses: a set’s breaker is still closed',
-      hint: 'Half A is dead, but the board is not. Look at Q2.',
+      hint: 'Ask what is live on the whole board, not just half A. Look at Q2.',
       hints: { 'Closes it: half A is dead': 'Half A is dead, but the board is not. Look at Q2.', 'Closes it once shore is synchronised to G2': 'This board never runs shore in parallel with a set, even in step.' },
-      why: 'Q2 is closed. With Q4 closed too, shore and G2 would face each other across open Q5. They would be out of step, kept apart by that one breaker. So Q4 stays locked while any set’s breaker is closed.',
+      why: 'First, ask what is live. Q2 is closed, so G2 feeds half B. Next, shore may only close onto a dead board, and half B is live, so the board is not dead. Last, so Q4 stays locked while any set’s breaker is closed.',
       read: 'G2 feeds half B. Half A is dead, and Q5 is open. You tap Q4 to put shore on half A. What does the interlock do?' },
-    { name: 'Check shore', show: true, panel: true, base: { dev: { Q5: true } }, end: [testA],
-      text: 'Before Q4 closes, check what shore is sending. The shore panel sits under the drawing. It has a voltmeter and a frequency meter for the board, and a pair for shore. Shore should match the voltage and frequency the board’s loads are built for. Then press Phase sequence test. CORRECT lights when the three phases arrive in the ship’s order. If WRONG lights, isolate the shore supply, change over two phases and test again.',
-      read: 'Before Q4 closes, check what shore is sending. The shore panel has a voltmeter and a frequency meter for the board, and a pair for shore. Shore should match the voltage and frequency the board’s loads are built for. The phase sequence test lights CORRECT when the three phases arrive in the ship’s order. If WRONG lights, isolate the shore supply, change over two phases and test again. Here the board’s meters read zero, shore reads 440 V and 60 Hz, and the test lights CORRECT.' },
+    { name: 'Check shore', show: true, panel: true, base: { dev: { Q5: true } },
+      text: 'What is shore sending? Check before Q4 closes. The shore panel has a voltmeter and a frequency meter for the board, and a pair for shore. Shore should match the voltage and frequency the board’s loads are built for. First, compare the volts: shore ' + LINE_V + ' V, board built for ' + LINE_V + ' V. Next, compare the hertz: shore ' + BOARD_HZ + ' Hz, board built for ' + BOARD_HZ + ' Hz. Both match. The board’s own meters read zero, because it is dead.',
+      work: () => [[0.4, '1  Compare the volts', 'shore ' + LINE_V + ' V, board built for ' + LINE_V + ' V'], [1.0, '2  Compare the hertz', 'shore ' + BOARD_HZ + ' Hz, board built for ' + BOARD_HZ + ' Hz']] },
+    { name: 'Phase sequence', show: true, base: { dev: { Q5: true } }, demo: [[1.0, testA]],
+      text: 'Right volts and right hertz. Is shore ready now? Not yet. The three phases must also arrive in the ship’s order. The phase sequence test checks that. CORRECT lights when they do. If WRONG lights, isolate the shore supply, change over two phases and test again. Here the test lights CORRECT, so shore may go onto this dead board.',
+      work: () => [[0.4, '1  Test the phase order', 'the phase sequence test'], [1.0, '2  Read the lamp', 'CORRECT: the ship’s order']] },
     { name: 'Two swapped', kind: 'pick', mark: 'Q4', base: { dev: { Q5: true }, sw: true, test: 'wrong' }, after: [[0.2, tapA('Q4')]],
       task: 'The test lights WRONG, but shore reads 440 V and 60 Hz. Suppose Q4 is closed anyway. Q5 is closed too. What do pumps 1 and 2 do?',
       opts: ['Run normally: the voltage and frequency are right', 'Stop: the swapped phases cancel', 'Run backwards'],
       want: 'Run backwards',
       hint: 'Volts and hertz are right. The order is not.',
       hints: { 'Run normally: the voltage and frequency are right': 'Volts and hertz are right. The order is not.', 'Stop: the swapped phases cancel': 'Each phase still brings its full voltage.' },
-      why: 'A three-phase motor turns the way its field rotates. The order of the phases sets that direction. Swap two, and every three-phase motor fed straight from the board runs backwards.',
+      why: 'First, a three-phase motor turns the way its field rotates. Next, the order of the phases sets that direction, so swapping two reverses it. Last, every three-phase motor fed straight from the board runs backwards, both pumps included.',
       read: 'The test lights WRONG, but shore reads 440 V and 60 Hz. Suppose Q4 is closed anyway. Q5 is closed too. What do pumps 1 and 2 do?' },
-    { name: 'Shore at 50 Hz', show: true, base: { dev: { Q4: true, Q5: true } }, demo: [[0.9, sfA(50)]],
-      text: 'Now shore sends 50 Hz to this 60 Hz board. A motor’s synchronous speed follows frequency. The rule is ns = 120 f ÷ p, where p is its number of poles. So every motor fed straight from the board slows to 50 ÷ 60, five sixths of its speed. The four-pole pumps drop from 1800 to 1500 rev/min. Pumps move less water, and fans move less air. At full voltage, motors and transformers also carry six fifths of their flux. They draw more magnetising current and run hotter.' },
+    { name: 'Shore at 50 Hz', show: true, base: { dev: { Q4: true, Q5: true } }, demo: [[0.9, sfA(SHORE_HZ)]],
+      text: 'What does ' + SHORE_HZ + ' Hz shore do to this ' + BOARD_HZ + ' Hz board’s motors? It slows them. The rule is ns = 120 f ÷ p. Synchronous speed, ns, is 120 times the frequency f, divided by the number of poles p. First, the four-pole pumps on the board: 120 × ' + BOARD_HZ + ' ÷ 4 = ' + ns(BOARD_HZ, 4) + ' rev/min. Next, on shore: 120 × ' + SHORE_HZ + ' ÷ 4 = ' + ns(SHORE_HZ, 4) + ' rev/min. Last, check with the ratio: ' + ns(BOARD_HZ, 4) + ' × ' + SHORE_HZ + ' ÷ ' + BOARD_HZ + ' = ' + nf(ns(BOARD_HZ, 4) * SHORE_HZ / BOARD_HZ) + '. Speed just follows frequency.',
+      work: () => [[0.4, '1  Pumps on the ' + BOARD_HZ + ' Hz board', sp(BOARD_HZ, 4)], [1.2, '2  Pumps on ' + SHORE_HZ + ' Hz shore', sp(SHORE_HZ, 4)], [2.0, '3  Check: speed follows frequency', ns(BOARD_HZ, 4) + ' × ' + SHORE_HZ + ' ÷ ' + BOARD_HZ + ' = ' + nf(ns(BOARD_HZ, 4) * SHORE_HZ / BOARD_HZ) + ' rev/min']] },
     { name: 'The fans on shore', kind: 'typed', field: 'fan', unit: 'rev/min', base: { dev: { Q4: true, Q5: true }, sf: 50 },
       task: 'The accommodation fans have six-pole motors. Their synchronous speed on the 60 Hz board is 1200 rev/min. What is their synchronous speed on 50 Hz shore?',
       answer: 1000,
       slips: [{ value: 1440, hint: 'That multiplies by 60 ÷ 50. Lower frequency means lower speed.' },
         { value: 1200, hint: 'Speed follows frequency, and the frequency fell.' },
         { value: 1500, hint: 'That is a four-pole motor at 50 Hz. These have six poles.' }],
-      hint: 'Use ns = 120 f ÷ p with the shore frequency.',
-      why: 'ns = 120 × 50 ÷ 6 = 1000 rev/min. That is also 1200 × 50 ÷ 60.',
+      hint: 'Use ns = 120 f ÷ p with shore’s ' + SHORE_HZ + ' Hz and the fans’ six poles.',
+      why: 'First, multiply: 120 × ' + SHORE_HZ + ' = ' + nf(120 * SHORE_HZ) + '. Next, divide by the poles: ' + nf(120 * SHORE_HZ) + ' ÷ 6 = ' + ns(SHORE_HZ, 6) + ' rev/min. Last, check with the ratio: ' + ns(BOARD_HZ, 6) + ' × ' + SHORE_HZ + ' ÷ ' + BOARD_HZ + ' = ' + nf(ns(BOARD_HZ, 6) * SHORE_HZ / BOARD_HZ) + ' rev/min.',
       read: 'The accommodation fans have six-pole motors. Their synchronous speed on the 60 Hz board is 1200 rev/min. What is their synchronous speed on 50 Hz shore?' },
+    { name: 'Flow and flux', show: true, base: { dev: { Q4: true, Q5: true }, sf: SHORE_HZ },
+      text: 'What else changes on ' + SHORE_HZ + ' Hz? Slower pumps move less water. Slower fans move less air. The magnetism in the motors changes too. Flux follows volts ÷ hertz. So at the same volts, fewer hertz means more flux. Divide the hertz: ' + BOARD_HZ + ' ÷ ' + SHORE_HZ + ' = ' + nf(FLUX) + ', so the flux rises to ' + FIFTHS + '.',
+      work: () => [[0.4, '1  Flux follows volts ÷ hertz', 'same volts, fewer hertz: more flux'], [1.0, '2  Divide the hertz', BOARD_HZ + ' ÷ ' + SHORE_HZ + ' = ' + nf(FLUX)], [1.6, '3  The flux', nf(FLUX) + ' times: ' + FIFTHS]] },
     { name: 'Leaving shore', show: true, base: { dev: { Q4: true, Q5: true } }, demo: [[0.6, tapA('Q4')], [1.6, tapA('Q1')], [2.6, tapA('Q3')]],
-      text: 'Leaving shore uses the same rule. Opening needs no matching, so the interlock always allows it. But anything fed only through that breaker goes dark. Open Q4, and the board goes dead for a moment. Close Q1 onto dead half A. That is a plain close. Half A is live now, so G3 must synchronise. Some shore connections avoid the blackout with a short parallel run. That needs automatic synchronising and automatic load transfer.[^3]' },
+      text: 'How do you come off shore? Ask the same question at each breaker. First, open Q4. Opening needs no matching, so it is always allowed. Whatever Q4 alone fed goes dark: here, the whole board. Next, close Q1. Half A is dead, so that is a plain close. Last, Q3. Half A is live now, from G1. So G3 must synchronise, and a plain close is refused.',
+      work: () => [[0.6, '1  Open Q4', 'always allowed: the board goes dead'], [1.6, '2  Close Q1', 'live to dead: a plain close'], [2.6, '3  Close Q3', 'live to live: refused until synchronised']] },
+    { name: 'Each half alone', show: true, target: 'Q5', base: { dev: { Q1: true, Q2: true, Q5: true } }, demo: [[1.0, tapA('Q5')]],
+      text: 'What does opening the tie leave behind? Each half keeps only its own sets. Here G1 and G2 feed both halves through Q5. Open Q5, and G1 carries half A alone. G2 carries half B alone. So first check each half’s sets can carry its whole load. Opening Q5 also breaks load current. A breaker is built to do that. An isolator or disconnecting link is not. So open an isolator only once its load is off.',
+      work: () => [[0.4, '1  Open Q5', 'always allowed'], [1.0, '2  Each half keeps its own sets', 'G1 feeds half A. G2 feeds half B.'], [1.6, '3  Check each half’s sets', 'can they carry its whole load?'], [2.2, '4  Break load with a breaker', 'open an isolator only off load']] },
     { name: 'Opening the tie', kind: 'pick', mark: 'Q5', base: { dev: { Q1: true, Q5: true } }, after: [[0.2, tapA('Q5')]],
       task: 'G1 feeds both halves through Q5, and Q2 is open. You open Q5. What happens?',
       opts: ['Nothing changes: opening is always allowed', 'Half B goes dark: nothing feeds it now', 'The interlock refuses: Q5 is carrying load'],
       want: 'Half B goes dark: nothing feeds it now',
-      hint: 'What feeds half B once Q5 opens?',
+      hint: 'Ask what feeds half B once Q5 opens.',
       hints: { 'Nothing changes: opening is always allowed': 'Allowed is not the same as harmless. What feeds half B once Q5 opens?', 'The interlock refuses: Q5 is carrying load': 'A breaker is built to break load. The interlock guards only closes.' },
-      why: 'Opening needs no matching, so the interlock allows it. Half B’s only feed was G1, through Q5. So pump 2, the fans and the emergency board lose supply. Had Q2 been closed, G2 alone would carry all of half B’s load. A breaker is built to break load. An isolator or disconnecting link is not, so open one only off load.',
+      why: 'First, opening needs no matching, so the interlock allows it. Next, ask what fed half B: only G1, through Q5. Last, so pump 2, the fans and the emergency board lose supply.',
       read: 'G1 feeds both halves through Q5, and Q2 is open. You open Q5. What happens?' },
-    { name: 'The tie closes', kind: 'pick', mark: 'Q5', base: { dev: { Q1: true, Q3: true, Q2: true }, dial: 'Q5' }, after: [[0.2, syncA('Q5')]],
+    { name: 'The tie closes', still: false, kind: 'pick', mark: 'Q5', base: { dev: { Q1: true, Q3: true, Q2: true }, dial: 'Q5' }, after: [[0.2, syncA('Q5')]],
       task: 'G1 and G3 feed half A, and G2 feeds half B. Q5 closes in step. Which breakers must now break a bigger fault?',
       opts: ['Every breaker on both halves', 'Only half B’s, which gains two sets', 'None: the fault level stays the same'],
       want: 'Every breaker on both halves',
       hint: 'With Q5 closed, which sets feed a fault on either half?',
       hints: { 'Only half B’s, which gains two sets': 'Half A gains G2 just as half B gains G1 and G3.', 'None: the fault level stays the same': 'Closing the tie puts all three sets in parallel. What feeds a fault now?' },
-      why: 'With Q5 closed, all three sets run in parallel. A fault on either half draws from every one of them. So every breaker must be rated for that current.[^1] The grading must still hold at it too.',
+      why: 'First, closing Q5 puts G1, G3 and G2 in parallel. Next, a fault on either half now draws from all three sets. Last, so every breaker on both halves must be rated for that bigger current.[^1] The grading must still hold at it too.',
       read: 'G1 and G3 feed half A, and G2 feeds half B. Q5 closes in step. Which breakers must now break a bigger fault?' },
     { name: 'The emergency board', kind: 'pick', mark: 'Q23', base: { dev: { Q4: true, Q5: true, Q23: false } }, after: [[0.2, tapA('Q23')]],
       task: 'You are on shore, with Q4 and Q5 closed. The emergency board is dead, and its interconnector breaker Q23 is open. You tap Q23. What does the interlock do?',
       opts: ['Refuses: shore may only feed the main board', 'Closes it: live to dead is a plain close', 'Refuses until the two are synchronised'],
       want: 'Closes it: live to dead is a plain close',
-      hint: 'Shore is barred only from meeting another source.',
+      hint: 'Ask the one question: what is live on each side of Q23?',
       hints: { 'Refuses: shore may only feed the main board': 'Shore is barred only from meeting another source.', 'Refuses until the two are synchronised': 'Synchronise with what? The emergency board is dead.' },
-      why: 'The emergency board is dead. Nothing there has a wave to match, so Q23 closes. Lesson 7 shows what feeds it when the main supply fails.',
+      why: 'First, ask what is live. Shore feeds half B through Q5, and the emergency board is dead. Next, live to dead is a plain close. Last, so Q23 closes.',
       read: 'You are on shore, with Q4 and Q5 closed. The emergency board is dead, and its interconnector breaker Q23 is open. You tap Q23. What does the interlock do?' },
   ];
   STEPS.forEach((d) => { if (d.kind === 'typed') d.want = d.answer + ' ' + d.unit; });
-  const I = { match: 0, dead: 1, deadB: 2, live: 3, pole: 4, shoreOn: 5, oneSet: 6, check: 7, swap: 8, hz: 9, fan: 10, leave: 11, open: 12, fault: 13, em: 14 };
+  const IX = (n) => { const k = STEPS.findIndex((d) => d.name === n); if (k < 0) throw new Error('No step ' + n); return k; };
+  const I = { match: IX('What must match?'), dead: IX('Live to dead'), lock: IX('The interlock'), deadB: IX('A dead half'), land: IX('Loads land at once'), drift: IX('Out of step'), live: IX('Live to live'), poleShow: IX('Volts across a pole'), pole: IX('Across the pole'), shoreOn: IX('Shore and the sets'), both: IX('Locked both ways'), oneSet: IX('Shore and one set'), check: IX('Check shore'), seq: IX('Phase sequence'), swap: IX('Two swapped'), hz: IX('Shore at 50 Hz'), fan: IX('The fans on shore'), flux: IX('Flow and flux'), leave: IX('Leaving shore'), alone: IX('Each half alone'), open: IX('Opening the tie'), fault: IX('The tie closes'), em: IX('The emergency board') };
   const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
   const FINISH = 'Before any close, ask what is live on each side. Live to dead is a plain close. Live to live needs synchronising. The interlock is that rule built into the wiring, and it refuses any close that would break it.';
   const IIMS = 'https://iims-media-library.s3.eu-west-2.amazonaws.com/wp-content/uploads/2025/02/03145947/Rec-182-New-Dec-2024.pdf';
@@ -467,8 +519,9 @@
   let S = STEPS.map((d, i) => fresh(i));
   let finished = false, lastStep = -1, lastDone = false, wasBusy = false, lastRule = '', lastSync = false;
   const poleHidden = (i) => i === I.pole && S[i].res !== 'right';
-  const fanHidden = (i) => i === I.fan && S[i].res !== 'right';
+  const fanHidden = (i) => i === I.hz || (i === I.fan && S[i].res !== 'right');   // the fans' 50 Hz speed waits for its puzzle
   const tapsOn = (i) => !!STEPS[i].show || S[i].res === 'right';
+  const dialHidden = (i) => i < I.drift;   // the synchroscope waits for the screen that explains it
 
   // ---------- drawing helpers (K.svg, never innerHTML) ----------
   const r3 = (v) => Math.round(v * 100) / 100;
@@ -514,8 +567,8 @@
     const D = DEV[k], w = tw(k, 'tg'), p = pad || 0;
     let x0, x1, y0, y1;
     if (D.h) { x0 = D.x - 20; x1 = D.x + 20; y0 = D.y - 18; y1 = D.y + 27; }
-    else if (sideOf(k) === 'R') { x0 = D.x - 5; x1 = D.x + 11 + w; y0 = D.y - 19; y1 = D.y + 17; }
-    else { x0 = D.x - 11 - w; x1 = D.x + 5; y0 = D.y - 19; y1 = D.y + 17; }
+    else if (sideOf(k) === 'R') { x0 = D.x - 5; x1 = D.x + 11 + w; y0 = D.y - 19; y1 = D.y + 15; }
+    else { x0 = D.x - 11 - w; x1 = D.x + 5; y0 = D.y - 19; y1 = D.y + 15; }
     x0 = Math.max(2, x0 - p); x1 = Math.min(338, x1 + p);
     K.fade(rect(g, x0, y0 - p, x1 - x0, y1 - y0 + 2 * p, cls, 7), a, 0);
   }
@@ -561,6 +614,7 @@
   let TURN = {}, PTR = null, POLE = null, lastAng = null;
   const ROT = { p1: 0, p2: 40, fa: 80 };
   function drawDial(G, i, st, a) {
+    if (dialHidden(i)) return;
     const m = dialMode(st), k = dialK(st), cx = DC[0], cy = DC[1], r = DR;
     const P = (deg, rr) => [cx + rr * Math.sin(deg * Math.PI / 180), cy - rr * Math.cos(deg * Math.PI / 180)];
     text(G.text, cx, 318, 'In step', 'tm12');
@@ -578,6 +632,7 @@
     circle(pg, cx, cy, 3.5, 'hub');
     PTR = pg;
     if (m === 'synced') { text(G.text, cx, 440, k + ' closed in step', 'tm12'); return; }
+    if (STEPS[i].noPole) return;   // the pole volts wait for the screen that explains them
     K.fade(text(G.text, cx, 440, 'Across one pole', 'tm12'), a, 0);
     POLE = text(G.text, cx, 457, poleText(i), 't15b');
     K.fade(POLE, a, 0);
@@ -620,8 +675,8 @@
     // words on the sheet
     const W = G.text;
     text(W, 334, 14, '440 V, 60 Hz board', 'tm12', 'end');
-    text(W, 57, 117, 'Half A', 't13');
-    text(W, 288, 117, 'Half B', 't13');
+    text(W, 57, 119, 'Half A', 't13');
+    text(W, 288, 119, 'Half B', 't13');
     DORDER.forEach((k) => {
       const D = DEV[k];
       if (D.h) text(W, D.x, D.y + 22, k, 'tg');
@@ -669,7 +724,7 @@
       if (st.sf !== BOARD_HZ) s += ' Shore sends ' + st.sf + ' Hz, so every motor fed straight from the board turns at five sixths of its speed.';
     }
     const m = dialMode(st), k = dialK(st);
-    if (m === 'live') s += k === 'Q5' ? ' Both sides of Q5 are live, so check-sync lets it close only near twelve o’clock.' : ' Both sides of ' + k + ' are live, so it waits for synchronising.';
+    if (m === 'live') s += k === 'Q5' ? ' Both sides of Q5 are live, so Q5 must wait until they are in step.' : ' Both sides of ' + k + ' are live, so it waits for synchronising.';
     else if (m === 'sync') s += ' Synchronise is trimming ' + st.sync.inc + ' until the pointer sits near twelve o’clock.';
     else if (m === 'synced') s += ' ' + k + ' closed with the pointer inside the window.';
     return s;
@@ -683,6 +738,21 @@
     if (back.length) s += ' Turning backwards: ' + listOf(back) + '.';
     s += dark.length ? ' No supply: ' + listOf(dark) + '.' : ' Every load has supply.';
     return s;
+  }
+  // The working panel: built once per screen visit, so each row fades in once, in turn.
+  let wkSt = null, STILL = false;
+  function drawWork(i, st) {
+    const wk = el('work'), d = STEPS[i], rows = !finished && d.work ? d.work() : null;
+    wk.hidden = !rows;
+    if (!rows) { wkSt = null; wk.textContent = ''; return; }
+    if (wkSt === st) return;
+    wkSt = st;
+    wk.textContent = '';
+    const moving = !instant() && !STILL;
+    rows.forEach((r) => {
+      const box = wk.appendChild(K.el('div', {}, [K.el('p', { class: 'wl' }, r[1]), K.el('p', { class: 'we' }, r[2].replace(/(\d) (V|Hz|s|rev\/min)\b/g, '$1\u00a0$2'))]));
+      if (moving) { box.className = 'wk-in'; box.style.animationDelay = r[0] + 's'; }
+    });
   }
   function richInto(node, s) {
     node.textContent = '';
@@ -814,6 +884,7 @@
   }
   // The read-through's still of each step: the state its sentence ends on.
   STEPS.forEach((d, i) => {
+    if (d.still === false) return;   // a question page that leaves its picture out of the guide (it must stay under 250 KB)
     d.still = () => {
       anim.pause(); FAST = true;
       try {
@@ -824,7 +895,8 @@
         (d.end || []).forEach((f) => f(st));
         finishSync(st); st.tr = null; st.touched = true;
       } finally { FAST = false; }
-      K.refresh();
+      STILL = true;
+      try { K.refresh(); } finally { STILL = false; }
     };
   });
 
@@ -868,7 +940,9 @@
     rule.textContent = st.refused ? st.refused.k + ' refused. ' + st.refused.rule : '';
     if (ruleKey && ruleKey !== lastRule) { rule.classList.remove('in'); void rule.offsetWidth; rule.classList.add('in'); }
     lastRule = ruleKey;
-    const m = dialMode(st), k = dialK(st), syncOn = can && (m === 'live' || m === 'sync'), srow = el('syncrow');
+    const m = dialMode(st), k = dialK(st), syncOn = can && !dialHidden(i) && (m === 'live' || m === 'sync'), srow = el('syncrow');
+    angleRO.el.hidden = dialHidden(i);
+    el('foot').textContent = 'An example board. G2 runs ' + nf(DF.G2) + ' Hz fast' + (i >= I.live ? ', G3 runs ' + nf(-DF.G3) + ' Hz slow and the check-sync window is ' + WINDOW + '°, all' : ' and G3 runs ' + nf(-DF.G3) + ' Hz slow, both') + ' example settings.';
     srow.hidden = !syncOn;
     if (syncOn && !lastSync) { srow.classList.remove('in'); void srow.offsetWidth; srow.classList.add('in'); }
     lastSync = syncOn;
@@ -923,6 +997,7 @@
     nextBtn.el.hidden = finished || (!d.show && !right);
     nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
     el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    drawWork(i, st);
     paint();
     kick();
   });
@@ -996,11 +1071,11 @@
     }
     return seen.size > 8;
   });
-  K.check('Before an answer nothing gives it away: each puzzle opens unanswered, the pole volts show ? on screen 5 and the fans’ speed ? on screen 11, screen 9 opens with Q4 open and both pumps stopped, and screen 3 with Q5 open', () => {
+  K.check('Before an answer nothing gives it away: each puzzle opens unanswered, the pole volts show ? on screen ' + (I.pole + 1) + ' and the fans’ speed ? on screens ' + (I.hz + 1) + ' and ' + (I.fan + 1) + ', screen ' + (I.swap + 1) + ' opens with Q4 open and both pumps stopped, and screen ' + (I.deadB + 1) + ' with Q5 open', () => {
     const keep = S;
     try {
       S = STEPS.map((d, i) => fresh(i));
-      return DO.every((i) => S[i].res === null && S[i].pick === null) && poleHidden(I.pole) && fanHidden(I.fan) && !S[I.swap].dev.Q4 &&
+      return DO.every((i) => S[i].res === null && S[i].pick === null) && poleHidden(I.pole) && fanHidden(I.fan) && fanHidden(I.hz) && !S[I.swap].dev.Q4 &&
         !motorInfo(S[I.swap], 'p1').on && !motorInfo(S[I.swap], 'p2').on && !S[I.deadB].dev.Q5 && !S[I.oneSet].refused;
     } finally { S = keep; }
   });

@@ -1,0 +1,989 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done, .lost { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; }
+  /* The sheet and the puzzle: stacked on a phone, side by side when there is room. */
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  svg.pic { display: block; width: 100%; height: auto; max-width: 26rem; margin-inline: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .asdrawn { margin: 6px auto 0; max-width: 26rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 8rem; min-height: 44px; }
+  .sw { margin: 0 auto 10px; max-width: 26rem; }
+  .sw .k-btn { white-space: normal; }
+  .sw .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .lost { font-weight: 700; color: var(--k-warn); }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+
+  /* The sheet. A dead line is pale; a live one is bold ink. */
+  svg .ln { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  svg .ln.bus { stroke-width: 4; }
+  svg .ln.board { stroke-width: 3; }
+  svg .lv { fill: none; stroke: var(--k-ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  svg .lv.bus { stroke-width: 8; }
+  svg .lv.board { stroke-width: 6; }
+  svg .sym { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  svg .sk { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linecap: round; }
+  svg .bl { stroke: var(--k-muted); stroke-width: 2; stroke-linecap: round; }
+  svg .bl.on { stroke: var(--k-ink); stroke-width: 3.4; }
+  svg .fk { fill: var(--k-ink); }
+  svg .lamp { fill: var(--k-bg); stroke: var(--k-muted); stroke-width: 1.5; }
+  svg .lamp.on { fill: var(--k-ink); stroke: var(--k-ink); }
+  svg .ring { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-dasharray: 4 3; }
+  svg .ring.ink { stroke: var(--k-ink); stroke-width: 2.4; stroke-dasharray: none; }
+  svg .halo { fill: none; stroke: var(--k-accent); stroke-opacity: .32; stroke-width: 14; stroke-linecap: round; }
+  svg .hlbg { fill: var(--k-fill2); }
+  svg .arw { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  svg .arh { fill: var(--k-accent2); }
+  svg .fault { fill: var(--k-warn); }
+  svg .bolt { fill: none; stroke: var(--k-bg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg .spot { fill: var(--k-bg); stroke: var(--k-accent); stroke-width: 1.6; stroke-dasharray: 3 2.4; }
+  svg .tray { fill: none; stroke: var(--k-strong); stroke-width: 1.4; stroke-dasharray: 4 3; }
+  svg .hit { fill: transparent; cursor: pointer; }
+  svg .t13 { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  svg .t15b { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  svg .tg { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  svg .tm12 { font: 600 12px var(--k-font); fill: var(--k-accent); }
+  svg .kt { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  svg .dip { font: 600 12px var(--k-font); fill: var(--k-warn); }
+  /* The VIR triangle: V at the top, I and R side by side, the covered letter as a block. */
+  svg .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  svg .cover { fill: var(--k-accent2); }
+</style>
+
+<p class="lead">A single-line diagram of an example main switchboard, with a 440 V busbar in two halves, three generator sets and a 115 V board.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="board">
+      <figure class="pane">
+        <div class="row sw" id="switches"></div>
+        <svg class="pic" id="scene" viewBox="0 0 340 566" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+        <p class="small muted asdrawn" id="asdrawn"></p>
+      </figure>
+      <div class="side">
+        <div class="k-readouts" id="outs"></div>
+        <p class="lost" id="lost" hidden></p>
+        <p class="say" id="say"></p>
+        <div class="row tools" id="tools"></div>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">An example board with far fewer parts than a real one. Every value on it is an example.</p>
+
+<script>
+  // ---------- the board: lines (nodes), the breakers that join them, sets and loads ----------
+  const BUS_Y = 126, BAR_Y = 302, EM_Y = 458, OPEN = 0.46, SHARE = 5;
+  // Each node is one electrical line. A node with y has a busbar or board bar at that height.
+  const NODES = {
+    g1: { p: [[[36, 56], [36, 70]]] },
+    g3: { p: [[[106, 56], [106, 70]]] },
+    g2: { p: [[[224, 56], [224, 70]]] },
+    sh: { p: [[[300, 54], [300, 70]]] },
+    busA: { y: BUS_Y, bus: [[12, BUS_Y], [156, BUS_Y]], p: [[[36, 98], [36, BUS_Y]], [[106, 98], [106, BUS_Y]], [[26, BUS_Y], [26, 150]], [[78, BUS_Y], [78, 150]], [[134, BUS_Y], [134, 150]]] },
+    busB: { y: BUS_Y, bus: [[184, BUS_Y], [330, BUS_Y]], p: [[[224, 98], [224, BUS_Y]], [[300, 98], [300, BUS_Y]], [[202, BUS_Y], [202, 150]], [[258, BUS_Y], [258, 176]], [[304, BUS_Y], [304, 150]]] },
+    f11: { p: [[[26, 178], [26, 218]]] },
+    f12: { p: [[[78, 178], [78, 186]]] },
+    f13: { p: [[[134, 178], [134, 218]]] },
+    f21: { p: [[[202, 178], [202, 218]]] },
+    lv: { y: BAR_Y, bar: [[36, BAR_Y], [124, BAR_Y]], p: [[[78, 218], [78, BAR_Y]], [[50, BAR_Y], [50, 322]], [[106, BAR_Y], [106, 322]]] },
+    sec: { y: BAR_Y, bar: [[194, BAR_Y], [284, BAR_Y]], p: [[[258, 204], [258, BAR_Y]], [[208, BAR_Y], [208, 322]], [[270, BAR_Y], [270, 322]]] },
+    em: { y: EM_Y, bar: [[176, EM_Y], [330, EM_Y]], p: [[[304, 178], [304, EM_Y]], [[236, EM_Y], [236, 500]]] },
+    f1f: { p: [[[50, 350], [50, 376]]] },
+    f2f: { p: [[[106, 350], [106, 376]]] },
+    f3f: { p: [[[208, 350], [208, 376]]] },
+    f4f: { p: [[[270, 350], [270, 374]]] },
+  };
+  // Breakers. a: the fixed contact's line (top); b: the line on the blade's side. tag: which side
+  // its name sits (the blade swings the other way, and fault arrows run on the blade's side).
+  const DEV = {
+    Q1: { x: 36, y: 84, a: 'g1', b: 'busA' },
+    Q3: { x: 106, y: 84, a: 'g3', b: 'busA' },
+    Q2: { x: 224, y: 84, a: 'g2', b: 'busB' },
+    Q4: { x: 300, y: 84, a: 'sh', b: 'busB', tag: 'L', fixed: true },
+    Q5: { x: 170, y: BUS_Y, a: 'busB', b: 'busA', h: true },
+    Q11: { x: 26, y: 164, a: 'busA', b: 'f11' },
+    Q12: { x: 78, y: 164, a: 'busA', b: 'f12' },
+    Q13: { x: 134, y: 164, a: 'busA', b: 'f13' },
+    Q21: { x: 202, y: 164, a: 'busB', b: 'f21' },
+    Q22: { x: 258, y: 190, a: 'busB', b: 'sec', tag: 'L' },
+    Q23: { x: 304, y: 164, a: 'busB', b: 'em' },
+    F1: { x: 50, y: 336, a: 'lv', b: 'f1f' },
+    F2: { x: 106, y: 336, a: 'lv', b: 'f2f' },
+    F3: { x: 208, y: 336, a: 'sec', b: 'f3f' },
+    F4: { x: 270, y: 336, a: 'sec', b: 'f4f', tag: 'L' },
+  };
+  const DORDER = Object.keys(DEV);
+  const sideOf = (k) => (DEV[k].tag === 'L' ? 'L' : 'R');
+  // Power passes on through T1, downward only.
+  const CONV = { T1: { from: 'f12', to: 'lv', pa: [78, 186], pb: [78, 218] } };
+  const SRC = { G1: { node: 'g1', x: 36, y: 40 }, G3: { node: 'g3', x: 106, y: 40 }, G2: { node: 'g2', x: 224, y: 40 } };
+  const SETS = ['G1', 'G3', 'G2'];
+  const OFF = { G1: 8, G3: 13, G2: 18 };          // each set's arrow runs this far beside the line
+  const XSIDE = { 258: 1, 270: 1 };                // vertical lines whose arrows run on the right
+  const LOAD = {
+    p1: { node: 'f11', x: 26, y: 232, sym: 'motor', name: 'pump 1', short: 'Pump 1', tag: 'Ess', lamp: [46, 216], brk: 'Q11' },
+    ml: { node: 'f1f', x: 50, y: 388, sym: 'light', name: 'main lighting', short: 'Lighting', tag: 'Ess', lamp: [68, 372], brk: 'F1' },
+    cs: { node: 'f2f', x: 106, y: 388, sym: 'socket', name: 'cabin sockets', short: 'Sockets', tag: 'N', lamp: [124, 372], brk: 'F2' },
+    ac: { node: 'f13', x: 134, y: 232, sym: 'motor', name: 'air conditioning', short: 'Air con', tag: 'N', lamp: [154, 216], brk: 'Q13' },
+    p2: { node: 'f21', x: 202, y: 232, sym: 'motor', name: 'pump 2', short: 'Pump 2', tag: 'Ess', lamp: [222, 216], brk: 'Q21' },
+    ga: { node: 'f3f', x: 208, y: 388, sym: 'heat', name: 'galley', short: 'Galley', tag: 'N', lamp: [226, 372], brk: 'F3' },
+    fa: { node: 'f4f', x: 270, y: 388, sym: 'motor', name: 'accommodation fans', short: 'Fans', tag: 'N', lamp: [250, 372], brk: 'F4' },
+    el: { node: 'em', x: 236, y: 512, sym: 'light', name: 'emergency lighting', short: 'Emergency lighting', tag: 'E', lamp: [256, 496] },
+  };
+  const LORDER = Object.keys(LOAD);
+  const RANK = { E: 0, Ess: 1, N: 2 };
+  const PT_TRIP = LORDER.filter((l) => LOAD[l].tag === 'N').map((l) => LOAD[l].brk);   // F2, Q13, F3, F4
+  // Where the fault marker can sit: just past each load's breaker, or on either busbar half.
+  const SPOT = { f11: [26, 198], f13: [134, 198], f21: [202, 198], f1f: [50, 362], f2f: [106, 362], f3f: [208, 362], f4f: [270, 362], em: [236, 486], busA: [60, BUS_Y], busB: [284, BUS_Y] };
+  const PLACE = { f11: 'pump 1’s cable', f13: 'the air conditioning’s cable', f21: 'pump 2’s cable', f1f: 'the main lighting’s cable', f2f: 'the cabin sockets’ cable', f3f: 'the galley’s cable', f4f: 'the accommodation fans’ cable', em: 'the emergency lighting’s cable', busA: 'busbar half A', busB: 'busbar half B' };
+  const TRAY = [318, 512];
+  // The paths that keep pump 1 running, from G1 and from G3.
+  const TRACE = [[[36, 58], [36, BUS_Y], [26, BUS_Y], [26, 218]], [[106, 58], [106, BUS_Y], [26, BUS_Y]]];
+  const TRACE_TIE = [[[224, 58], [224, BUS_Y], [26, BUS_Y], [26, 218]]];
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const listOf = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+
+  // ---------- the rule ----------
+  // A line is live when closed breakers join it to a running set. A fault draws current from
+  // every running set with a closed path to it, through every breaker on that path.
+  const DRAWN = { Q4: false, Q5: false };
+  function board(over) {
+    const dev = {};
+    DORDER.forEach((k) => { dev[k] = DRAWN[k] !== false; });
+    const b = { dev, pt: false, fault: null };
+    if (over) { Object.assign(b.dev, over.dev || {}); if (over.pt) b.pt = true; if (over.fault) b.fault = over.fault; }
+    return b;
+  }
+  const clone = (b) => ({ dev: Object.assign({}, b.dev), pt: b.pt, fault: b.fault });
+  function edgesOut(b, n) {
+    const out = [];
+    DORDER.forEach((k) => { const D = DEV[k]; if (!b.dev[k]) return; if (D.a === n) out.push([D.b, k]); else if (D.b === n) out.push([D.a, k]); });
+    Object.keys(CONV).forEach((c) => { if (CONV[c].from === n) out.push([CONV[c].to, c]); });
+    return out;
+  }
+  // Every node reached from start, each with the step that reached it.
+  function search(b, start) {
+    const prev = {}, q = [start];
+    prev[start] = null;
+    while (q.length) { const n = q.shift(); edgesOut(b, n).forEach((e) => { if (!(e[0] in prev)) { prev[e[0]] = { from: n, via: e[1] }; q.push(e[0]); } }); }
+    return prev;
+  }
+  function liveMap(b) {
+    const m = {};
+    Object.keys(NODES).forEach((n) => { m[n] = []; });
+    SETS.forEach((s) => { Object.keys(search(b, SRC[s].node)).forEach((n) => m[n].push(s)); });
+    return m;
+  }
+  const feeders = (b) => (b.fault ? SETS.filter((s) => b.fault in search(b, SRC[s].node)) : []);
+  // A load has no supply when its line is dead, or when the fault sits on its cable.
+  const darkLoads = (b) => { const m = liveMap(b); return LORDER.filter((l) => !m[LOAD[l].node].length || LOAD[l].node === b.fault); };
+  const lostBy = (b) => { const now = new Set(darkLoads(b)); return LORDER.filter((l) => now.has(l) && darkLoads(board()).indexOf(l) < 0).length; };
+  function halfState(b, h) {
+    const m = liveMap(b);
+    if (!m[h].length) return 'Dead';
+    return feeders(b).length && b.fault in search(b, h) ? 'Dipped' : 'Normal';
+  }
+  // One set's path into the fault: the breakers it passes, and the points it follows.
+  function termPt(via, node) {
+    if (CONV[via]) return node === CONV[via].from ? CONV[via].pa : CONV[via].pb;
+    const D = DEV[via];
+    if (D.h) return node === D.a ? [D.x + 14, D.y] : [D.x - 14, D.y];
+    return node === D.a ? [D.x, D.y - 14] : [D.x, D.y + 14];
+  }
+  const route = (n, p, q) => (NODES[n].y != null ? [p, [p[0], NODES[n].y], [q[0], NODES[n].y], q] : [p, q]);
+  function simplify(pts) {
+    const a = [];
+    pts.forEach((p) => { const l = a[a.length - 1]; if (!l || Math.abs(l[0] - p[0]) + Math.abs(l[1] - p[1]) > 0.01) a.push(p); });
+    return a.filter((p, i) => {
+      if (i === 0 || i === a.length - 1) return true;
+      const u = a[i - 1], w = a[i + 1];
+      return !((u[0] === p[0] && p[0] === w[0]) || (u[1] === p[1] && p[1] === w[1]));
+    });
+  }
+  function pathOf(b, s) {
+    const F = b.fault, start = SRC[s].node, prev = search(b, start);
+    if (!F || !(F in prev)) return null;
+    const hops = [];
+    let at0 = F;
+    while (prev[at0]) { hops.unshift({ node: at0, via: prev[at0].via }); at0 = prev[at0].from; }
+    let node = start, cur = [SRC[s].x, 58], pts = [];
+    const devs = [];
+    hops.forEach((h) => { pts = pts.concat(route(node, cur, termPt(h.via, node))); cur = termPt(h.via, h.node); if (DEV[h.via]) devs.push(h.via); node = h.node; });
+    pts = pts.concat(route(node, cur, SPOT[F]));
+    return { s, devs, pts: simplify(pts) };
+  }
+  // Each arrow runs beside its line: left of a vertical line (right where XSIDE says), under a bar.
+  function offsetPts(pts, o) {
+    return pts.map((p, i) => {
+      let dx = 0, dy = 0;
+      [pts[i - 1], pts[i + 1]].forEach((q) => {
+        if (!q) return;
+        if (q[0] === p[0]) dx = (XSIDE[p[0]] || -1) * o; else if (q[1] === p[1]) dy = o;
+      });
+      return [p[0] + dx, p[1] + dy];
+    });
+  }
+  const arrowsOf = (b) => SETS.map((s) => pathOf(b, s)).filter(Boolean).map((p) => ({ s: p.s, devs: p.devs, pts: offsetPts(p.pts, OFF[p.s]), key: p.s + '>' + b.fault }));
+  const shares = (b, k) => arrowsOf(b).filter((a) => a.devs.indexOf(k) >= 0).length;
+  const carrying = (b) => { const set = new Set(); arrowsOf(b).forEach((a) => a.devs.forEach((k) => set.add(k))); return DORDER.filter((k) => set.has(k)); };
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const PTDEV = {};
+  PT_TRIP.forEach((k) => { PTDEV[k] = false; });
+  const setPtOn = (b) => { b.pt = true; PT_TRIP.forEach((k) => { b.dev[k] = false; }); };
+  const kA = (n) => n * SHARE;
+  const B_TIE = { fault: 'f11', dev: { Q5: true } };
+  const A_Q12 = lostBy(board({ dev: { Q12: false } }));
+  const A_HALF = lostBy(board({ dev: { Q1: false, Q3: false } }));
+  const A_PT = lostBy(board({ dev: Object.assign({ Q12: false }, PTDEV), pt: true }));
+  const A_TIE = kA(shares(board(B_TIE), 'Q5'));
+  const A_ALL = kA(shares(board({ fault: 'f13', dev: { Q5: true } }), 'Q13'));
+  // The worked example on the Shares add screen: the tie open, a short right at Q11's terminals.
+  const W_B = { fault: 'f11' };
+  const W_SETS = feeders(board(W_B));
+  const W_LINES = [['Trace', 'Q11 = ' + W_SETS.join(' + ')],
+    ['Fill in', 'Q11 = ' + W_SETS.map(() => SHARE).join(' + ') + ' kA'],
+    ['Add', 'Q11 = ' + kA(shares(board(W_B), 'Q11')) + ' kA']];
+  // The dip, read off the VIR triangle: cover V, fill in a short's almost-nothing R, work it out.
+  const DIP_LINES = [['Cover V', 'V = I × R'], ['Fill in', 'V = I × almost 0'], ['Work out', 'V ≈ 0']];
+  // With the tie closed, every set has a path to pump 1.
+  const B_ONE = { dev: { Q5: true } };
+  const P1_PATHS = liveMap(board(B_ONE)).f11.length;
+  const WORD = ['no', 'one', 'two', 'three', 'four'];
+  // The question on All the shares: the sets whose paths pass Q13.
+  const Q13_SETS = feeders(board({ fault: 'f13', dev: { Q5: true } }));
+  const STEPS = [
+    { name: 'Follow the path', show: true, trace: TRACE, dur: 3.2,
+      text: 'Why is pump 1 running? Follow its cable back to a set. The rule: a load has supply while a path of closed breakers joins it to a running set. Here the path runs from G1, through Q1 and along busbar half A. Then it runs down through Q11 to pump 1. G3 gives it a second path, through Q3. A load goes dark only when every path to it is broken.' },
+    { name: 'Still there?', kind: 'pick', fx: 0.3,
+      task: 'Bus-tie Q5 is open. Which loads does G2 feed?',
+      opts: ['Only half B’s: pump 2, the galley, the fans and the emergency lighting', 'Every load on the board, through both halves', 'Half A’s, alongside G1 and G3'],
+      want: 'Only half B’s: pump 2, the galley, the fans and the emergency lighting',
+      hint: 'Start at G2 and follow its closed breakers. An open tie breaks the only path from G2 to half A.',
+      hints: { 'Every load on the board, through both halves': 'An open tie breaks the only path from G2 to half A.', 'Half A’s, alongside G1 and G3': 'G2’s breaker Q2 joins it to half B. G1 and G3 are the sets on half A.' },
+      rightFb: 'Still there.',
+      why: 'First, start at G2. Q2 is closed, so G2 feeds busbar B. Next, follow busbar B to the tie. Q5 is open, so the path stops there. Last, list what hangs from busbar B: pump 2, the galley, the fans and the emergency lighting.',
+      read: 'Bus-tie Q5 is open. Which loads does G2 feed?' },
+    { name: 'Two halves', show: true, halves: true, dur: 3.0,
+      text: 'Why split the busbar? So one fault cannot take down the whole board. Where a ship’s propulsion runs on the main supply, the class rules a ship is built to ask for at least two parts. This busbar has two halves, A and B. Bus-tie Q5 joins them. Close Q5, and every set can feed every load. Open Q5, and a fault on one half leaves the other at full voltage. This board runs with Q5 open.' },
+    { name: 'Twin pumps', show: true, pumps: true, base: { dev: { Q1: false, Q3: false } }, from: {}, lag: 1.0, dur: 3.0,
+      text: 'So where do the two pumps go? One on each half. Pump 1 hangs from half A, fed by G1 and G3. Its twin, pump 2, hangs from half B, fed by G2. Now half A loses both its sets. Q1 and Q3 open, and every load past them goes dark. Pump 2 runs on, because half B has its own set.' },
+    { name: 'One breaker opens', kind: 'typed', field: 'q12', unit: 'loads', mark: 'Q12', fx: 1.4, open: { Q12: false },
+      task: 'Q12 feeds T1, which steps 440 V down to 115 V for a small board. The tie is open and there is no fault. Q12 opens. How many loads lose supply?',
+      answer: A_Q12,
+      slips: [{ value: A_Q12 - 1, hint: 'T1 feeds the whole 115 V board, so both of its loads go.' },
+        { value: A_HALF, hint: 'Only what lies past Q12 goes. Busbar A stays live, so pump 1 and the air conditioning run on.' }],
+      hint: 'Start at Q12 and follow the line down. Count the loads that only Q12 feeds.',
+      why: 'First, follow the line down from Q12. It feeds T1, and T1 feeds the 115 V board. Next, count that board’s loads: the main lighting and the cabin sockets. Last, check busbar A. G1 and G3 keep it live, so nothing else goes. That makes ' + A_Q12 + ' loads.',
+      read: 'Q12 feeds T1, which steps 440 V down to 115 V for a small board. The tie is open and there is no fault. Q12 opens. How many loads lose supply?' },
+    { name: 'Preference trip', show: true, ntags: true, base: { dev: PTDEV, pt: true }, from: {}, lag: 2.0, dur: 3.4, end: (st) => setPtOn(st.b),
+      text: 'What goes first when the sets cannot carry every load? Each load’s tag answers that. E is an emergency load, fed from the emergency board. Ess is essential, like the pumps and the main lighting. N is non-essential, like the galley. The rule: if the main supply is overloaded or partly fails, the preference trip disconnects the N circuits. Here it opens their four breakers. Every other load stays on.',
+      read: 'Preference trip is on, so the four N loads are dark. They are the cabin sockets, the air conditioning, the galley and the accommodation fans. Every other load stays on.' },
+    { name: 'Two at once', kind: 'typed', field: 'pt', unit: 'loads', mark: 'Q12', fx: 1.4, open: { Q12: false }, base: { dev: PTDEV, pt: true },
+      task: 'Preference trip has operated. Then Q12 opens as well. How many loads are now without supply?',
+      answer: A_PT,
+      slips: [{ value: A_PT + 1, hint: 'The cabin sockets were already off. Count each load once.' },
+        { value: A_Q12, hint: 'The four N loads are still off from the preference trip. Add the ones Q12 takes.' },
+        { value: PT_TRIP.length, hint: 'The main lighting sits past Q12 too, and it was still on.' }],
+      hint: 'Start with the four N loads already off. Then add any load past Q12 that was still on.',
+      why: 'First, the preference trip has taken off the ' + PT_TRIP.length + ' N loads. Next, Q12 takes the 115 V board: the main lighting and the cabin sockets. The sockets were already off, so only the lighting is new. Last, add them: ' + PT_TRIP.length + ' + ' + (A_PT - PT_TRIP.length) + ' = ' + A_PT + ' loads.',
+      read: 'Preference trip has operated. Then Q12 opens as well. How many loads are now without supply?' },
+    { name: 'A short', show: true, grow: true, base: { fault: 'f11' }, dur: 3.0, end: (st) => { st.b.fault = 'f11'; },
+      text: 'What happens when a cable shorts? A short is a path of almost no resistance. So every set with a path to it drives a large current in. This short sits on pump 1’s cable, just past Q11. First, G1’s current runs through Q1 onto busbar A. Next, G3’s runs through Q3 and joins it. Last, both run through Q11 into the fault. An outline marks each breaker carrying it. G2 sends nothing, because the open tie breaks its path.',
+      read: 'A short sits on pump 1’s cable, with the tie open. Arrows run from G1 and G3 through Q1, Q3 and Q11 into the fault. An outline marks each of those breakers. G2 sits behind the open tie and sends nothing.' },
+    { name: 'The busbar dips', show: true, dip: true, base: { fault: 'f11' }, dur: 3.4, end: (st) => { st.b.fault = 'f11'; },
+      text: 'What does a short do to the voltage near it? It pulls it down. The rule: a short drags down the busbar it hangs from. The VIR triangle shows why. First, cover V: side by side means multiply, so V = I × R. Next, fill in R: a short has almost none, so V = I × almost 0. Last, work it out: V is almost nothing at the short. Busbar A sits right beside it, so it falls too.' },
+    { name: 'Same half', kind: 'pick', fx: 0.3, base: { fault: 'f11' },
+      task: 'Q13 feeds the air conditioning, on the same half. With this fault on, what happens to the voltage at Q13?',
+      opts: ['It dips, with the whole of half A', 'It stays at 440 V, since the fault is on another feeder', 'It dips, and so does all of half B'],
+      want: 'It dips, with the whole of half A',
+      hint: 'Use the dip rule: a short drags down the busbar it hangs from. Which busbar does Q13 hang from?',
+      hints: { 'It stays at 440 V, since the fault is on another feeder': 'A short drags down the busbar it hangs from. Q13 hangs from busbar A too.', 'It dips, and so does all of half B': 'The tie is open, so half B is not joined to the short. Half B stays normal.' },
+      why: 'First, use the dip rule. V = I × R is almost nothing at the short, so busbar A falls. Next, Q13 hangs from busbar A, so it dips with it. Last, check half B. The tie is open, so half B sits on its own set and stays normal.',
+      read: 'A fault sits on pump 1’s cable, with the tie open. Q13 feeds the air conditioning, on the same half. What happens to the voltage at Q13?' },
+    { name: 'Close the tie', show: true, base: { fault: 'f11', dev: { Q5: true } }, from: { fault: 'f11' }, lag: 0.4, t0: 0.9, dipAt: 1.9, dur: 3.4, end: (st) => { st.b.dev.Q5 = true; },
+      text: 'What changes when the tie closes? G2 gains a path to the fault. First, Q5 closes. Next, a third arrow runs from G2, through Q2 and across Q5 onto busbar A. Q2 and Q5 get outlines too. Last, both halves dip. The closed tie joins half B to busbar A, right beside the short. Each arrow is one set’s share of the fault current.',
+      read: 'The tie is closed. A third arrow runs from G2 through Q2 and across Q5 to the fault. Both halves dip. Each arrow is one set’s share of the fault current.' },
+    { name: 'Shares add', show: true, grow: true, work: true, base: W_B, dipAt: 1.4, dur: 3.6, end: (st) => { st.b.fault = 'f11'; },
+      text: 'How much current does Q11 carry? Use Kirchhoff’s current law: what flows into a junction flows out. So where arrows meet, their currents add. A share stays whole on its only path. Take the tie open, with the short right at Q11’s terminals. Say each set sends ' + SHARE + ' kA. First, trace the paths: ' + W_LINES[0][1] + '. Next, fill in their shares: ' + W_LINES[1][1] + '. Last, add them: ' + W_LINES[2][1] + '. Each set’s own breaker carries just its ' + SHARE + ' kA.' },
+    { name: 'Through the tie', kind: 'typed', field: 'tie', unit: 'kA', fx: 1.4, reveal: true, base: B_TIE,
+      task: 'The tie is closed and all three sets run. A fault sits right at Q11’s terminals. Say each set sends 5 kA into it. What current flows through bus-tie Q5?',
+      answer: A_TIE,
+      slips: [{ value: kA(1) / 2, hint: 'G2’s share does not halve at the tie. All of it has to cross to reach the fault.' },
+        { value: kA(3) / 2, hint: 'That splits the total evenly at the tie. Only G2’s share crosses it.' },
+        { value: kA(3), hint: 'That is the total, which Q11 carries. G1 and G3 reach busbar A without crossing the tie.' },
+        { value: kA(2), hint: 'That is G1’s and G3’s shares together. They are already on half A, so they never cross the tie.' }],
+      hint: 'Trace each set’s path to the fault. Which paths cross Q5?',
+      why: 'First, trace G1 and G3. They sit on half A, beside the fault, so they never cross the tie. Next, trace G2. It sits on half B, and Q5 is its only way to the fault. Last, a share stays whole on its only path. So all of G2’s ' + kA(1) + ' kA crosses Q5: ' + A_TIE + ' kA.',
+      read: 'The tie is closed and all three sets run. A fault sits right at Q11’s terminals. Each set sends 5 kA into it. What current flows through bus-tie Q5?' },
+    { name: 'One board', show: true, trace: TRACE_TIE, traceAt: [[1.0, 1.4]], ringAt: 2.4, base: B_ONE, from: {}, lag: 0.4, dur: 3.2, end: (st) => { st.b.dev.Q5 = true; },
+      text: 'How many paths reach pump 1 once the tie is closed? ' + cap(WORD[P1_PATHS]) + ', one from each set. Here Q5 closes. G2’s path runs through Q2, along half B and across Q5. Then it runs along half A and down through Q11 to pump 1. Every feeder gains a path from every set in the same way. So a fault on any feeder draws a share from every running set.' },
+    { name: 'All the shares', kind: 'typed', field: 'q13', unit: 'kA', fx: 1.4, reveal: true, base: { fault: 'f13', dev: { Q5: true } },
+      task: 'The tie is closed and all three sets run. A fault sits right at Q13’s terminals. Each set sends 5 kA into it. What current flows through Q13?',
+      answer: A_ALL,
+      slips: [{ value: kA(1), hint: 'That is one set’s share. Q13 carries every share at once.' },
+        { value: kA(2), hint: 'G2’s share crosses the closed tie and passes through Q13 too.' },
+        { value: kA(3) / 2, hint: 'Shares add where paths meet. None of them halves on the way to the fault.' }],
+      hint: 'Use Kirchhoff’s current law. Trace a path from each set to the fault, then add every share that passes Q13.',
+      why: 'First, trace the paths: Q13 = ' + Q13_SETS.join(' + ') + ', with G2’s share crossing the closed tie. Next, fill in the shares: Q13 = ' + Q13_SETS.map(() => SHARE).join(' + ') + ' kA. Last, add them: Q13 = ' + A_ALL + ' kA.',
+      read: 'The tie is closed and all three sets run. A fault sits right at Q13’s terminals. Each set sends 5 kA into it. What current flows through Q13?' },
+    { name: 'Who should open?', show: true, base: { fault: 'f11', dev: { Q5: true, Q11: false } }, from: B_TIE, lag: 1.4, dipAt: 1.8, dur: 3.4, end: (st) => { st.b.dev.Q11 = false; },
+      text: 'Every outlined breaker carries fault current. So which one should open? The one whose opening loses least. Open Q1 or Q3, and the other sets still feed the fault. Open Q5, and half A stays dipped. Open Q11, and only pump 1 is lost. The rule: the breaker nearest the fault opens. That is discrimination. It is the same discrimination you design for at home, where the circuit’s MCB trips before the cut-out fuse. Here Q11 opens. The arrows stop, both halves recover and pump 2 runs on.',
+      read: 'Q11 is open, and the fault is cleared. The arrows have stopped and both halves are back to normal. Only pump 1 is dark. Its twin, pump 2 on half B, runs on.' },
+    { name: 'Nearest the fault', kind: 'pick', fx: 1.4, base: { fault: 'f2f' }, open: { F2: false },
+      task: 'A fault sits on the cabin sockets’ cable, just past F2. Which breaker should open?',
+      opts: ['F2, the cabin sockets’ own breaker', 'Q12, the feeder to T1', 'Q1 and Q3, the sets’ breakers'],
+      want: 'F2, the cabin sockets’ own breaker',
+      hint: 'Find every breaker on the fault’s path. Then choose the one nearest the fault.',
+      hints: { 'Q12, the feeder to T1': 'That clears it, but it takes the main lighting off too. The breaker nearest the fault loses less.', 'Q1 and Q3, the sets’ breakers': 'That blacks out the whole of half A to clear one circuit.' },
+      why: 'First, trace the fault current: from G1 and G3, through Q1 and Q3, then Q12, T1 and F2. Next, every breaker on that path carries fault current. Last, F2 is nearest the fault, so opening it loses only the cabin sockets.',
+      read: 'The tie is open. A fault sits on the cabin sockets’ cable, just past F2. Which breaker should open?' },
+  ];
+  STEPS.forEach((d) => { if (d.kind === 'typed') d.want = d.answer + ' ' + d.unit; });
+  const I = { path: 0, still: 1, halves: 2, twins: 3, q12: 4, pref: 5, pt: 6, fault: 7, dip: 8, same: 9, tie: 10, add: 11, q5: 12, one: 13, q13: 14, clear: 15, f2: 16 };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const FINISH = 'A fault draws current from every running set, through every closed breaker on its path. It dips every busbar it can reach. The breaker nearest the fault should open, so the fault is isolated at the lowest level possible without a blackout.';
+  const CLASSNK = 'https://ww2.eagle.org/content/dam/eagle/rules-and-resources/vendor-rule-books/Electric%20Motor%20Generator.pdf';
+  const CFR = 'https://www.ecfr.gov/current/title-46/part-111/subpart-111.51';
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+
+  // ---------- each step's state ----------
+  function blank() { return { b: board(), pick: null, res: null, why: false, tries: 0, shown: false, fbText: '', touched: false, was: null }; }
+  function fresh(i) {
+    const d = STEPS[i], st = blank();
+    st.b = board(d.base);
+    if (d.show && d.grow) { st.was = clone(st.b); st.was.fault = null; }
+    if (d.show && d.from) st.was = board(d.from);
+    return st;
+  }
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false, T = Infinity, motionEnd = 0, drag = null;
+  const arr = (t0) => K.arrive(T, t0, K.SOFT);
+  const prog = (t0, dur) => (T === Infinity ? 1 : K.clamp((T - t0) / dur, 0, 1));
+  const halvesHidden = (i) => i === I.fault || i === I.dip || (i === I.same && S[i].res !== 'right');
+  const loadsHidden = (i) => STEPS[i].unit === 'loads' && S[i].res !== 'right';
+  const arrowsHidden = (i) => !!STEPS[i].reveal && S[i].res !== 'right';
+  const tapsOn = (i) => !!STEPS[i].show || S[i].res === 'right';
+
+  // What the sheet shows now: blades, live lines, the fault arrows and outlines, and the step's marks.
+  function look(i) {
+    const d = STEPS[i], st = S[i], b = st.b, moving = T !== Infinity, demo = !!d.show && !st.touched && moving;
+    const L = { open: {}, node: {}, arrows: [], gone: [], ring: {}, glow: [1, 1, 1], nt: {}, target: 1, after: 1, trace: (d.trace || []).map(() => 1), tring: 1, pumps: 1, work: [1, 1, 1], dip: [1, 1, 1, 1], dipFrom: null };
+    const m = liveMap(b), was = moving && st.was ? st.was : null;
+    // A demonstration's own move waits lag seconds, so every part arrives after the screen opens.
+    const o = demo ? (d.lag || 0) : 0;
+    DORDER.forEach((k) => { L.open[k] = b.dev[k] ? 0 : 1; });
+    Object.keys(NODES).forEach((n) => { L.node[n] = m[n].length ? 1 : 0; });
+    if (was) {
+      const wm = liveMap(was), pb = K.ease(prog(o, 0.45)), pl = K.ease(prog(o + 0.2, 0.5));
+      DORDER.forEach((k) => { if (was.dev[k] !== b.dev[k]) L.open[k] = K.lerp(was.dev[k] ? 0 : 1, L.open[k], pb); });
+      Object.keys(NODES).forEach((n) => { L.node[n] = K.lerp(wm[n].length ? 1 : 0, L.node[n], pl); });
+    }
+    const now = arrowsHidden(i) ? [] : arrowsOf(b), before = was ? arrowsOf(was) : now;
+    const had = new Set(before.map((a) => a.key)), has = new Set(now.map((a) => a.key));
+    const t0 = d.show && !st.touched ? (d.t0 || 0.4) : 0.15;
+    now.forEach((a) => { a.p = was && !had.has(a.key) ? K.ease(prog(t0, 1.0)) : 1; L.arrows.push(a); });
+    if (was) before.forEach((a) => { if (!has.has(a.key)) { a.p = 1; a.alpha = 1 - prog(o, 0.4); if (a.alpha > 0.001) L.gone.push(a); } });
+    L.arrows.concat(L.gone).forEach((a) => {
+      const v = a.alpha != null ? a.alpha : K.clamp(a.p * 1.6 - 0.6, 0, 1);
+      a.devs.forEach((k) => { L.ring[k] = Math.max(L.ring[k] || 0, v); });
+    });
+    // the halves keep their old state until the motion that changes them has arrived
+    if (was && demo && d.dipAt && T < d.dipAt) L.dipFrom = was;
+    if (d.halves) L.glow = [0.4, 1.1, 1.8].map((t) => (demo ? arr(t) : 1));
+    if (d.ntags) LORDER.filter((l) => LOAD[l].tag === 'N').forEach((l, k) => { L.nt[l] = demo ? arr(0.4 + 0.4 * k) : 1; });
+    if (d.target) L.target = demo ? arr(0.4) : 1;
+    if (d.trace && demo) { L.trace = (d.traceAt || [[0.4, 1.2], [1.8, 0.8]]).map((t) => K.ease(prog(t[0], t[1]))); L.tring = arr(d.ringAt || 1.6); }
+    if (d.dip && demo) L.dip = [0.5, 1.2, 1.9, 2.6].map((t) => arr(t));
+    if (d.pumps && demo) L.pumps = arr(0.4);
+    if (d.work && demo) L.work = [1.5, 2.1, 2.7].map((t) => arr(t));
+    if (d.markAfter) L.after = demo ? arr(1.4) : 1;
+    return L;
+  }
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const r3 = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r3(x), y: r3(y), width: r3(Math.max(0, w)), height: r3(Math.max(0, h)), rx: rx || 0 });
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r3(x1), y1: r3(y1), x2: r3(x2), y2: r3(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r3(cx), cy: r3(cy), r });
+  const path = (g, d, cls) => add(g, 'path', { class: cls, d });
+  const poly = (g, pts, cls) => add(g, 'polyline', { class: cls, points: pts.map((p) => r3(p[0]) + ',' + r3(p[1])).join(' ') });
+  const text = (g, x, y, s, cls, anchor, extra) => g.appendChild(K.svg('text', Object.assign({ class: cls, x: r3(x), y: r3(y), 'text-anchor': anchor || 'middle' }, extra || {}), String(s)));
+  let meterSvg = null;
+  const widths = {};
+  function tw(s, cls) {
+    const key = cls + '|' + s;
+    if (widths[key]) return widths[key];
+    let w = 0;
+    if (meterSvg) {
+      const t = meterSvg.appendChild(K.svg('text', { class: cls, x: 0, y: -40 }, s));
+      try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+      meterSvg.removeChild(t);
+    }
+    if (w > 0) { widths[key] = w; return w; }
+    return s.length * 7.6;
+  }
+  function hlBehind(g, x, y, s, cls, a) {
+    const w = tw(s, cls) + 10;
+    K.fade(rect(g, x - w / 2, y - 12, w, 16, 'hlbg', 4), a, 0);
+  }
+  function xmark(g, x, y) { line(g, x - 3.5, y - 3.5, x + 3.5, y + 3.5, 'sk'); line(g, x - 3.5, y + 3.5, x + 3.5, y - 3.5, 'sk'); }
+  // A breaker: the blade turns about its pivot, from closed (0) to open (1).
+  function drawDev(g, k, open, alpha) {
+    const D = DEV[k], th = open * OPEN;
+    if (D.h) {
+      const px = D.x - 14, y = D.y, ex = px + 28 * Math.cos(th), ey = y - 28 * Math.sin(th);
+      line(g, px, y, ex, ey, 'bl'); K.fade(line(g, px, y, ex, ey, 'bl on'), alpha, 0);
+      xmark(g, D.x + 14, y); circle(g, px, y, 2.4, 'fk');
+      return;
+    }
+    const x = D.x, fy = D.y - 14, py = D.y + 14, s = sideOf(k) === 'L' ? 1 : -1;
+    const ex = x + s * 28 * Math.sin(th), ey = py - 28 * Math.cos(th);
+    line(g, x, py, ex, ey, 'bl'); K.fade(line(g, x, py, ex, ey, 'bl on'), alpha, 0);
+    xmark(g, x, fy); circle(g, x, py, 2.4, 'fk');
+  }
+  function drawLoad(g, l) {
+    const P = LOAD[l], x = P.x, y = P.y;
+    if (P.sym === 'motor') { circle(g, x, y, 14, 'sym'); text(g, x, y + 5, 'M', 't15b'); }
+    else if (P.sym === 'light') { circle(g, x, y, 12, 'sym'); line(g, x - 8.5, y - 8.5, x + 8.5, y + 8.5, 'sk'); line(g, x - 8.5, y + 8.5, x + 8.5, y - 8.5, 'sk'); }
+    else if (P.sym === 'socket') { rect(g, x - 12, y - 12, 24, 24, 'sym', 2); line(g, x - 4, y - 5, x - 4, y + 3, 'sk'); line(g, x + 4, y - 5, x + 4, y + 3, 'sk'); }
+    else { rect(g, x - 12, y - 12, 24, 24, 'sym', 2); path(g, 'M' + (x - 7) + ' ' + (y + 5) + 'l3.5 -10l3.5 10l3.5 -10l3.5 10', 'sk'); }
+  }
+  // An arrow along a path of straight runs, drawn as far as p (0 to 1), with its head at the tip.
+  function drawArrow(g, pts, p, alpha) {
+    if (!(p > 0.001) || !(alpha > 0.001)) return;
+    const seg = [];
+    let total = 0;
+    for (let k = 1; k < pts.length; k++) { const l = Math.abs(pts[k][0] - pts[k - 1][0]) + Math.abs(pts[k][1] - pts[k - 1][1]); seg.push(l); total += l; }
+    let left = total * p, dir = [0, 1];
+    const out = [pts[0]];
+    for (let k = 1; k < pts.length && left > 0; k++) {
+      const a = pts[k - 1], c = pts[k], f = Math.min(1, left / seg[k - 1]);
+      out.push([a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f]);
+      dir = [Math.sign(c[0] - a[0]), Math.sign(c[1] - a[1])];
+      left -= seg[k - 1];
+    }
+    const grp = add(g, 'g'), e = out[out.length - 1], bx = e[0] - dir[0] * 6, by = e[1] - dir[1] * 6;
+    out[out.length - 1] = [bx, by];
+    poly(grp, out, 'arw');
+    // small heads along the way, so each line reads as current flowing towards the fault
+    for (let s = 34; s < total * p - 16; s += 60) {
+      const q = along(pts, s), u = q.dir;
+      path(grp, 'M' + r3(q.x + u[0] * 2.5) + ' ' + r3(q.y + u[1] * 2.5) + 'L' + r3(q.x - u[0] * 2.5 - u[1] * 2.6) + ' ' + r3(q.y - u[1] * 2.5 + u[0] * 2.6) + 'L' + r3(q.x - u[0] * 2.5 + u[1] * 2.6) + ' ' + r3(q.y - u[1] * 2.5 - u[0] * 2.6) + 'Z', 'arh');
+    }
+    path(grp, 'M' + r3(e[0]) + ' ' + r3(e[1]) + 'L' + r3(bx - dir[1] * 3) + ' ' + r3(by + dir[0] * 3) + 'L' + r3(bx + dir[1] * 3) + ' ' + r3(by - dir[0] * 3) + 'Z', 'arh');
+    K.fade(grp, alpha, 0);
+  }
+  // The point a distance s along a path of straight runs, and the way it runs there.
+  function along(pts, s) {
+    for (let k = 1; k < pts.length; k++) {
+      const a = pts[k - 1], c = pts[k], l = Math.abs(c[0] - a[0]) + Math.abs(c[1] - a[1]);
+      if (s <= l || k === pts.length - 1) { const f = l ? Math.min(1, s / l) : 0; return { x: a[0] + (c[0] - a[0]) * f, y: a[1] + (c[1] - a[1]) * f, dir: [Math.sign(c[0] - a[0]), Math.sign(c[1] - a[1])] }; }
+      s -= l;
+    }
+    return { x: pts[0][0], y: pts[0][1], dir: [0, 1] };
+  }
+  // An outline round a breaker and its name; pad makes a second ring outside the first.
+  function markDev(g, k, a, cls, pad) {
+    const D = DEV[k], w = tw(k, 'tg'), p = pad || 0;
+    let x0, x1, y0, y1;
+    if (D.h) { x0 = D.x - 20; x1 = D.x + 20; y0 = D.y - 33; y1 = D.y + 4; }
+    else if (sideOf(k) === 'R') { x0 = D.x - 5; x1 = D.x + 11 + w; y0 = D.y - 19; y1 = D.y + 17; }
+    else { x0 = D.x - 11 - w; x1 = D.x + 5; y0 = D.y - 19; y1 = D.y + 17; }
+    x0 = Math.max(2, x0 - p); x1 = Math.min(338, x1 + p);
+    K.fade(rect(g, x0, y0 - p, x1 - x0, y1 - y0 + 2 * p, cls, 7), a, 0);
+  }
+  // A path drawn as far as p (0 to 1) along its straight runs.
+  function cut(pts, p) {
+    const out = [pts[0]];
+    let total = 0;
+    for (let k = 1; k < pts.length; k++) total += Math.abs(pts[k][0] - pts[k - 1][0]) + Math.abs(pts[k][1] - pts[k - 1][1]);
+    let left = total * p;
+    for (let k = 1; k < pts.length && left > 0; k++) {
+      const a = pts[k - 1], c = pts[k], l = Math.abs(c[0] - a[0]) + Math.abs(c[1] - a[1]), f = Math.min(1, left / l);
+      out.push([a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f]);
+      left -= l;
+    }
+    return out;
+  }
+  // The worked example's numbered steps: a number, a short name, then the whole expression again.
+  function drawWork(g, y0, a, lines, x0, xe) {
+    const x = x0 || 18, ex = xe || 84;
+    (lines || W_LINES).forEach((w, k) => {
+      const grp = add(g, 'g'), y = y0 + 26 * k;
+      circle(grp, x, y - 4.5, 9, 'sym'); text(grp, x, y, String(k + 1), 'tg');
+      text(grp, x + 16, y, w[0], 'tg', 'start'); text(grp, ex, y, w[1], 't13', 'start');
+      K.fade(grp, a[k], 0);
+    });
+  }
+  // The VIR triangle (Dan, 7 Dec: "V at the top, I and R at the bottom. Cover whichever one you want").
+  function triangle(g, cx, top, w, h, cover) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
+    path(g, 'M' + r3(cx) + ' ' + r3(top) + ' L' + r3(Rt) + ' ' + r3(bot) + ' L' + r3(L) + ' ' + r3(bot) + ' Z', 'tri');
+    line(g, cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    line(g, cx, mid, cx, bot, 'tri');
+    const spot = { V: [cx, mid - h * 0.06], I: [cx - w * 0.16, bot - h * 0.14], R: [cx + w * 0.16, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const p = spot[k];
+      if (k === cover) rect(g, p[0] - 10, p[1] - 14, 20, 18, 'cover', 4);
+      else text(g, p[0], p[1], k, 't15b');
+    });
+  }
+  // The dip: the triangle with V covered, then the three numbered steps beside it.
+  function drawDip(g, a) {
+    const tg = add(g, 'g');
+    triangle(tg, 42, 482, 72, 60, 'V');
+    text(tg, 42, 558, 'cover V', 'kt');
+    K.fade(tg, a[0], 0);
+    drawWork(g, 500, a.slice(1), DIP_LINES, 100, 182);
+  }
+  function drawMarker(g, x, y) {
+    circle(g, x, y, 9, 'fault');
+    poly(g, [[x + 2, y - 6], [x - 2.5, y + 0.5], [x + 2.5, y - 0.5], [x - 2, y + 6]], 'bolt');
+  }
+  function drawKey(g, y0) {
+    poly(g, [[12, y0], [36, y0]], 'lv'); text(g, 42, y0 + 4.5, 'Live', 'kt', 'start');
+    const x2 = 42 + tw('Live', 'kt') + 18;
+    poly(g, [[x2, y0], [x2 + 24, y0]], 'ln'); text(g, x2 + 30, y0 + 4.5, 'Dead', 'kt', 'start');
+    circle(g, 18, y0 + 22, 5, 'lamp on'); text(g, 30, y0 + 26.5, 'Has supply', 'kt', 'start');
+    circle(g, 18, y0 + 44, 5, 'lamp'); text(g, 30, y0 + 48.5, 'No supply', 'kt', 'start');
+    drawArrow(g, [[12, y0 + 66], [38, y0 + 66]], 1, 1); text(g, 44, y0 + 70.5, 'Fault current', 'kt', 'start');
+  }
+
+  // ---------- the whole sheet ----------
+  const el = (id) => document.getElementById(id);
+  const sceneSvg = el('scene'), art = el('art');
+  function paint() {
+    const i = at(), d = STEPS[i], st = S[i], b = st.b, lk = look(i), g = art;
+    meterSvg = sceneSvg;
+    g.textContent = '';
+    const G = {};
+    ['hl', 'halo', 'pale', 'live', 'sym', 'lamp', 'arw', 'text', 'mark', 'key', 'flt', 'hit'].forEach((n) => { G[n] = add(g, 'g'); });
+    // highlights behind: the two halves, the N tags
+    if (d.halves) ['busA', 'busB'].forEach((n, k) => { K.fade(poly(G.halo, NODES[n].bus, 'halo'), lk.glow[k], 0); });
+    if (d.trace) d.trace.forEach((pts, k) => { if (lk.trace[k] > 0.001) poly(G.halo, cut(pts, lk.trace[k]), 'halo'); });
+    LORDER.forEach((l) => { if (lk.nt[l] > 0) hlBehind(G.hl, LOAD[l].x, LOAD[l].y + 46, LOAD[l].tag, 'tm12', lk.nt[l]); });
+    // lines: pale underneath, bold ink over them as far as each is live
+    Object.keys(NODES).forEach((n) => {
+      const N = NODES[n], lay = (layer, cls) => { if (N.bus) poly(layer, N.bus, cls + ' bus'); if (N.bar) poly(layer, N.bar, cls + ' board'); N.p.forEach((pp) => poly(layer, pp, cls)); };
+      lay(G.pale, 'ln');
+      if (lk.node[n] > 0.001) { const lg = add(G.live, 'g'); lay(lg, 'lv'); K.fade(lg, lk.node[n], 0); }
+    });
+    // symbols
+    SETS.forEach((s) => { circle(G.sym, SRC[s].x, SRC[s].y, 16, 'sym'); text(G.sym, SRC[s].x, SRC[s].y + 5, s, 't15b'); });
+    rect(G.sym, 278, 26, 44, 28, 'sym', 3); text(G.sym, 300, 44.5, 'Shore', 't13');
+    circle(G.sym, 78, 195, 9, 'sk'); circle(G.sym, 78, 209, 9, 'sk');
+    LORDER.forEach((l) => drawLoad(G.sym, l));
+    DORDER.forEach((k) => drawDev(G.sym, k, lk.open[k], lk.node[DEV[k].b]));
+    LORDER.forEach((l) => {
+      const P = LOAD[l];
+      circle(G.lamp, P.lamp[0], P.lamp[1], 5, 'lamp');
+      K.fade(circle(G.lamp, P.lamp[0], P.lamp[1], 5, 'lamp on'), P.node === b.fault ? 0 : lk.node[P.node], 0);
+    });
+    // fault current: one arrow per set, and an outline on every breaker it passes
+    lk.arrows.forEach((a) => drawArrow(G.arw, a.pts, a.p, 1));
+    lk.gone.forEach((a) => drawArrow(G.arw, a.pts, 1, a.alpha));
+    Object.keys(lk.ring).forEach((k) => { if (lk.ring[k] > 0.001) markDev(G.mark, k, lk.ring[k], 'ring ink'); });
+    // words on the sheet
+    const W = G.text;
+    text(W, 336, 14, 'Not connected', 'tm12', 'end');
+    text(W, 170, 78, '440 V', 'tg');
+    // a half that dips says so in red, in place of its name
+    const dipped = (h) => !halvesHidden(i) && halfState(lk.dipFrom || b, h) === 'Dipped';
+    if (dipped('busA')) text(W, 64, 117, 'A dipped', 'dip'); else text(W, 66, 117, 'Half A', 't13');
+    if (dipped('busB')) text(W, 262, 117, 'B dipped', 'dip'); else text(W, 262, 117, 'Half B', 't13');
+    DORDER.forEach((k) => {
+      const D = DEV[k];
+      if (D.h) text(W, D.x, D.y - 21, k, 'tg');
+      else if (sideOf(k) === 'R') text(W, D.x + 8, D.y + 4.5, k, 'tg', 'start');
+      else text(W, D.x - 8, D.y + 4.5, k, 'tg', 'end');
+    });
+    text(W, 92, 199, 'T1', 'tg', 'start'); text(W, 33, 306, '115 V', 'tm12', 'end');
+    text(W, 186, 300, 'Section', 'tm12', 'end'); text(W, 186, 314, 'board', 'tm12', 'end');
+    text(W, 172, 462, 'Emergency board', 'tm12', 'end');
+    text(W, 318, 380, 'Interconnector', 'tm12', 'middle', { transform: 'rotate(-90 318 380)' });
+    LORDER.forEach((l) => { const P = LOAD[l]; text(W, P.x, P.y + 32, P.short, 't13'); text(W, P.x, P.y + 46, P.tag, 'tm12'); });
+    // marks: the halves' tie, the breaker a puzzle names, the breaker to tap
+    if (d.halves) markDev(G.mark, 'Q5', lk.glow[2], 'ring');
+    if (d.mark && st.res !== 'right') markDev(G.mark, d.mark, 1, 'ring', 4);
+    if (d.markAfter && b.dev[d.markAfter] && b.fault) markDev(G.mark, d.markAfter, lk.after, 'ring', 4);
+    if (d.trace) K.fade(circle(G.mark, LOAD.p1.x, LOAD.p1.y, 19, 'ring'), lk.tring, 0);
+    if (d.pumps) ['p1', 'p2'].forEach((l) => K.fade(circle(G.mark, LOAD[l].x, LOAD[l].y, 19, 'ring'), lk.pumps, 0));
+    if (d.work) drawWork(G.key, 494, lk.work); else if (d.dip) drawDip(G.key, lk.dip); else drawKey(G.key, 486);
+    // the fault marker: in its tray, on a cable, or under his finger
+    rect(G.flt, 300, 490, 36, 66, 'tray', 8);
+    text(G.flt, 318, 548, 'Fault', 'tm12');
+    const can = tapsOn(i), spotsOn = can && !b.fault && i >= I.fault;
+    if (drag || spotsOn) Object.keys(SPOT).forEach((n) => circle(G.flt, SPOT[n][0], SPOT[n][1], 6, 'spot'));
+    if (d.target && !b.fault) K.fade(circle(G.flt, SPOT[d.target][0], SPOT[d.target][1], 14, 'ring'), lk.target, 0);
+    const mp = drag ? [drag.x, drag.y] : b.fault ? SPOT[b.fault] : TRAY;
+    drawMarker(G.flt, mp[0], mp[1]);
+    // touch areas
+    if (can) {
+      DORDER.forEach((k) => { if (!DEV[k].fixed) rect(G.hit, DEV[k].x - 20, DEV[k].y - 20, 40, 40, 'hit').dataset.dev = k; });
+      if (spotsOn) Object.keys(SPOT).forEach((n) => { rect(G.hit, SPOT[n][0] - 18, SPOT[n][1] - 12, 36, 24, 'hit').dataset.spot = n; });
+      const mk = circle(G.hit, mp[0], mp[1], 20, 'hit');
+      mk.dataset.marker = '1';
+      mk.style.touchAction = 'none';
+    }
+    sceneSvg.setAttribute('aria-label', sheetAlt(i));
+    // a demonstration's words and readouts fade in as its motion settles
+    const wordsA = !!d.show && !st.touched && T !== Infinity ? K.arrive(T, d.dur - 0.45, 0.4) : 1;
+    K.fade(el('say'), wordsA, 3); K.fade(el('outs'), wordsA, 3); K.fade(el('lost'), wordsA, 3);
+  }
+
+  // ---------- words: the .say line, the list of dark loads and the sheet's text alternative ----------
+  function halvesWords(b) {
+    const a = halfState(b, 'busA'), c = halfState(b, 'busB');
+    if (a === c) return a === 'Dipped' ? 'Both halves dip.' : a === 'Normal' ? 'Both halves are normal.' : 'Both halves are dead.';
+    const w = (h, s) => 'Half ' + h + (s === 'Dipped' ? ' dips.' : s === 'Normal' ? ' stays normal.' : ' is dead.');
+    return w('A', a) + ' ' + w('B', c);
+  }
+  function feedWords(b) {
+    const m = liveMap(b), A = m.busA, Bs = m.busB;
+    let s;
+    if (b.dev.Q5 && A.length) s = 'Bus-tie Q5 is closed, so ' + listOf(A) + (A.length > 1 ? ' feed' : ' feeds') + ' both halves.';
+    else s = (A.length ? listOf(A) + (A.length > 1 ? ' feed' : ' feeds') + ' half A' : 'Half A is dead') + ', and ' + (Bs.length ? listOf(Bs) + (Bs.length > 1 ? ' feed' : ' feeds') + ' half B.' : 'half B is dead.');
+    if (b.pt) s += ' Preference trip is on.';
+    return s;
+  }
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i], b = st.b;
+    if (!d.show && st.res !== 'right') return '';
+    if (!b.fault) return feedWords(b);
+    const fed = feeders(b), halves = halvesHidden(i) ? '' : ' ' + halvesWords(b);
+    if (!fed.length) return 'No set has a closed path to the fault on ' + PLACE[b.fault] + ', so no fault current flows.' + halves;
+    return listOf(fed) + (fed.length > 1 ? ' feed' : ' feeds') + ' the fault on ' + PLACE[b.fault] + ', through ' + listOf(carrying(b)) + '.' + halves;
+  }
+  const darkNames = (b) => darkLoads(b).sort((x, y) => RANK[LOAD[x].tag] - RANK[LOAD[y].tag] || LORDER.indexOf(x) - LORDER.indexOf(y)).map((l) => LOAD[l].name);
+  function sheetAlt(i) {
+    const b = S[i].b, open = DORDER.filter((k) => !b.dev[k]), fed = feeders(b), dark = darkNames(b);
+    let s = 'A single-line diagram of an example main switchboard. G1 and G3 sit over busbar half A, G2 and the shore supply over half B, with bus-tie Q5 between the halves. Open: ' + listOf(open) + '.';
+    if (b.fault && arrowsHidden(i)) s += ' A fault sits on ' + PLACE[b.fault] + '.';
+    else if (b.fault) s += ' A fault sits on ' + PLACE[b.fault] + '. ' + (fed.length ? 'Fault current flows from ' + listOf(fed) + ' through ' + listOf(carrying(b)) + '.' : 'No set feeds it.');
+    s += dark.length ? ' No supply: ' + listOf(dark) + '.' : ' Every load has supply.';
+    return s;
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()), 0, STEPS.length - 1);
+  K.readout({ id: 'halfA', label: 'Half A', fmt: () => (halvesHidden(at()) ? '?' : halfState(S[at()].b, 'busA')), into: '#outs' });
+  K.readout({ id: 'halfB', label: 'Half B', fmt: () => (halvesHidden(at()) ? '?' : halfState(S[at()].b, 'busB')), into: '#outs' });
+  K.readout({ id: 'feeding', label: 'Sets feeding the fault', decimals: 0, fmt: () => (arrowsHidden(at()) ? '?' : K.fmt(feeders(S[at()].b).length, { decimals: 0 })), into: '#outs' });
+  K.readout({ id: 'dark', label: 'Loads without supply', decimals: 0, fmt: () => (loadsHidden(at()) ? '?' : K.fmt(darkLoads(S[at()].b).length, { decimals: 0 })), into: '#outs' });
+  el('asdrawn').textContent = 'As drawn: G1, G2 and G3 running. Bus-tie Q5 and shore breaker Q4 open. Every other breaker closed. Tags: E emergency, Ess essential, N non-essential.';
+
+  function snap(i) { S[i].was = clone(S[i].b); }
+  function tapDev(i, k) { snap(i); S[i].b.dev[k] = !S[i].b.dev[k]; play(1.4); }
+  function togglePt(i) { const b = S[i].b; snap(i); b.pt = !b.pt; PT_TRIP.forEach((k) => { b.dev[k] = !b.pt; }); play(1.4); }
+  function placeFault(i, n) { if (S[i].b.fault === n) return; snap(i); S[i].b.fault = n; play(n ? 1.4 : 0.5); }
+  function act(fn) { const i = at(); if (finished || !tapsOn(i)) return; takeOver(i); fn(i); K.reveal(); K.refresh(); }
+  const tieBtn = K.button({ label: 'Bus-tie Q5: open', secondary: true, into: '#switches', press: () => act((i) => tapDev(i, 'Q5')) });
+  const ptBtn = K.button({ label: 'Preference trip: off', secondary: true, into: '#switches', press: () => act((i) => togglePt(i)) });
+  const clrBtn = K.button({ label: 'Clear fault', secondary: true, into: '#switches', press: () => act((i) => placeFault(i, null)) });
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The motion after a right answer: the breaker the puzzle names opens on the sheet.
+  function afterRight(i) {
+    const d = STEPS[i], st = S[i];
+    st.was = null;
+    if (d.open) { snap(i); Object.assign(st.b.dev, d.open); }
+    if (d.reveal) { st.was = clone(st.b); st.was.fault = null; }
+    play(d.fx);
+  }
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: 0, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = 'That’s it.'; afterRight(i); }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); afterRight(i); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    if (st.pick === d.want) { st.res = 'right'; afterRight(i); } else st.res = 'wrong';
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#tools', press: () => {
+    const i = at(), d = STEPS[i];
+    if (finished || !d.show) return;
+    S[i] = fresh(i);
+    drag = null;
+    play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+  } });
+  // The read-through's still of each demonstration: the state its sentence ends on.
+  STEPS.forEach((d, i) => { if (d.show) d.still = () => { anim.pause(); T = Infinity; drag = null; S[i] = fresh(i); if (d.end) d.end(S[i]); S[i].touched = true; S[i].was = null; K.refresh(); }; });
+
+  // One animation plays each demonstration, the motion after an answer and each tap; with reduced
+  // motion (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    if (T >= motionEnd) { T = Infinity; paint(); return false; }
+    paint();
+    return true;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    if (REDUCE || testing()) { T = Infinity; anim.pause(); return; }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+  // Dan takes over: any motion snaps to its end, and his move starts from there.
+  function takeOver(i) {
+    if (anim.playing()) anim.pause();
+    T = Infinity;
+    S[i].touched = true;
+  }
+
+  // ---------- tapping breakers and spots, dragging the fault ----------
+  sceneSvg.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('[data-dev],[data-spot]') : null;
+    if (!t || finished) return;
+    const i = at();
+    if (!tapsOn(i)) return;
+    takeOver(i);
+    if (t.dataset.spot) placeFault(i, t.dataset.spot); else tapDev(i, t.dataset.dev);
+    K.reveal();
+    K.refresh();
+  });
+  function svgPt(e) {
+    const m = sceneSvg.getScreenCTM && sceneSvg.getScreenCTM();
+    if (!m) return null;
+    const p = sceneSvg.createSVGPoint();
+    p.x = e.clientX; p.y = e.clientY;
+    const q = p.matrixTransform(m.inverse());
+    return [K.clamp(q.x, 10, 330), K.clamp(q.y, 10, 556)];
+  }
+  sceneSvg.addEventListener('pointerdown', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('[data-marker]') : null, i = at();
+    if (!t || finished || !tapsOn(i)) return;
+    const q = svgPt(e);
+    if (!q) return;
+    e.preventDefault();
+    takeOver(i);
+    drag = { id: e.pointerId, x: q[0], y: q[1] };
+    try { sceneSvg.setPointerCapture(e.pointerId); } catch (er) { /* no capture: moves still arrive */ }
+    paint();
+  });
+  sceneSvg.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const q = svgPt(e);
+    if (!q) return;
+    drag.x = q[0]; drag.y = q[1];
+    paint();
+  });
+  function endDrag(e, cancel) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const i = at(), d0 = drag;
+    drag = null;
+    let best = null, bd = 30;
+    if (!cancel) Object.keys(SPOT).forEach((n) => { const dd = Math.hypot(SPOT[n][0] - d0.x, SPOT[n][1] - d0.y); if (dd < bd) { bd = dd; best = n; } });
+    if (best) placeFault(i, best);
+    else if (!cancel && Math.hypot(TRAY[0] - d0.x, TRAY[1] - d0.y) < 30) placeFault(i, null);
+    K.reveal();
+    K.refresh();
+  }
+  sceneSvg.addEventListener('pointerup', (e) => endDrag(e, false));
+  sceneSvg.addEventListener('pointercancel', (e) => endDrag(e, true));
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const i = K.clamp(Math.round(p.step), 0, STEPS.length - 1), b = S[i].b;
+    // A word readout shows the model's value as it is, so a hidden half reads ? here, not only in fmt.
+    const hid = halvesHidden(i);
+    return { halfA: hid ? '?' : halfState(b, 'busA'), halfB: hid ? '?' : halfState(b, 'busB'), feeding: feeders(b).length, dark: darkLoads(b).length };
+  });
+  el('finish').textContent = FINISH;
+  K.update((p) => {
+    const i = K.clamp(Math.round(p.step), 0, STEPS.length - 1), d = STEPS[i];
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; drag = null; enter('stepbox');
+      if (d.show) { S[i] = fresh(i); play(d.dur); } else { anim.pause(); T = Infinity; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const st = S[i], b = st.b, right = st.res === 'right', can = tapsOn(i);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    task.textContent = d.show ? d.text : d.task;
+
+    tieBtn.setLabel(b.dev.Q5 ? 'Bus-tie Q5: closed' : 'Bus-tie Q5: open');
+    ptBtn.setLabel(b.pt ? 'Preference trip: on' : 'Preference trip: off');
+    tieBtn.el.setAttribute('aria-pressed', b.dev.Q5 ? 'true' : 'false');
+    ptBtn.el.setAttribute('aria-pressed', b.pt ? 'true' : 'false');
+    el('switches').hidden = !d.show;
+    [tieBtn, ptBtn].forEach((x) => { x.el.disabled = !can; });
+    clrBtn.el.disabled = !can || !b.fault;
+    clrBtn.el.hidden = i < I.fault;
+    clrBtn.el.style.visibility = b.fault ? '' : 'hidden';
+
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = say;
+    const names = loadsHidden(i) ? [] : darkNames(b), lost = el('lost');
+    lost.hidden = !names.length;
+    lost.textContent = names.length ? 'Without supply: ' + listOf(names) + '.' : '';
+
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('tools').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, k) => {
+      x.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, opts[k]));   // one flex item, so the words wrap as one line of text
+      x.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((k) => { BOX[k].hidden = +k !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? (d.rightFb || 'That’s it.') : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = f;
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    why.textContent = d.show ? '' : d.why;
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    paint();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  K.check('Where the main supply is needed for propulsion, the main bus bar is subdivided into at least two sections, normally connected by circuit breakers: this board’s busbar is two halves, A and B, joined by bus-tie breaker Q5', () =>
+    Object.keys(NODES).filter((n) => NODES[n].bus).length === 2 && DEV.Q5.a === 'busB' && DEV.Q5.b === 'busA' && !DEV.Q5.fixed, { source: CLASSNK });
+  K.check('A preference trip disconnects the non-essential circuits from the main busbar on partial failure or overload: here it opens F2, Q13, F3 and F4, and exactly the four loads tagged N lose supply', () => {
+    const b = board();
+    setPtOn(b);
+    return PT_TRIP.join() === 'F2,Q13,F3,F4' && darkLoads(b).join() === 'cs,ac,ga,fa' && LORDER.filter((l) => LOAD[l].tag === 'N').join() === 'cs,ac,ga,fa';
+  });
+  K.check('Fault current comes from the aggregate contribution of all generators that can operate in parallel: with the tie closed, G1, G3 and G2 all feed a fault at Q11’s terminals; with it open, only G1 and G3 do', () =>
+    feeders(board(B_TIE)).join() === 'G1,G3,G2' && feeders(board({ fault: 'f11' })).join() === 'G1,G3', { source: CFR });
+  K.check('Discrimination: the device immediately upstream of the fault clears it while all the others remain unaffected. Opening Q11 clears a fault on pump 1’s cable and only pump 1 loses supply; opening Q1 instead leaves G3 and G2 still feeding it', () => {
+    const a = board({ fault: 'f11', dev: { Q5: true, Q11: false } }), c = board({ fault: 'f11', dev: { Q5: true, Q1: false } });
+    return feeders(a).length === 0 && darkLoads(a).join() === 'p1' && feeders(c).join() === 'G3,G2';
+  });
+  K.check('Worked by hand: opening Q12 takes off 2 loads (slips 1 and 4); preference trip then Q12 leaves 5 off (slips 6, 2 and 4); with the tie closed Q5 carries G2’s 5 kA (slips 2.5, 7.5, 15 and 10) and Q13 carries 5 + 5 + 5 = 15 kA (slips 5, 10 and 7.5)', () => {
+    const v = (k) => STEPS[k].slips.map((x) => x.value).join();
+    return STEPS[I.q12].answer === 2 && v(I.q12) === '1,4' && STEPS[I.pt].answer === 5 && v(I.pt) === '6,2,4' &&
+      STEPS[I.q5].answer === 5 && v(I.q5) === '2.5,7.5,15,10' && STEPS[I.q13].answer === 15 && v(I.q13) === '5,10,7.5' &&
+      shares(board(B_TIE), 'Q11') === 3 && shares(board(B_TIE), 'Q1') === 1 &&
+      STEPS[I.q12].want === '2 loads' && STEPS[I.pt].want === '5 loads' && STEPS[I.q5].want === '5 kA' && STEPS[I.q13].want === '15 kA';
+  });
+  K.check('A fault dips every half it can reach: on pump 1’s cable with the tie open, half A dips and half B stays normal; close the tie and both dip; open Q11 and both are normal again. A fault past F2 draws current through Q1, Q3, Q12 and F2', () => {
+    const a = board({ fault: 'f11' }), c = board(B_TIE), e = board({ fault: 'f11', dev: { Q5: true, Q11: false } }), f = board({ fault: 'f2f' });
+    return halfState(a, 'busA') === 'Dipped' && halfState(a, 'busB') === 'Normal' && halfState(c, 'busA') === 'Dipped' && halfState(c, 'busB') === 'Dipped' &&
+      halfState(e, 'busA') === 'Normal' && halfState(e, 'busB') === 'Normal' && carrying(f).join() === 'Q1,Q3,Q12,F2' && STEPS[I.f2].want === STEPS[I.f2].opts[0];
+  });
+  K.check('Every arrow starts under its own set, stays on the sheet and ends at the fault, wherever the fault is placed', () =>
+    Object.keys(SPOT).every((n) => {
+      const as = arrowsOf(board({ fault: n, dev: { Q5: true } }));
+      return as.length === 3 && as.every((a) => {
+        const s = a.pts[0], e = a.pts[a.pts.length - 1];
+        return Math.abs(s[0] - SRC[a.s].x) <= 18 && Math.hypot(e[0] - SPOT[n][0], e[1] - SPOT[n][1]) <= 19 && a.pts.every((q) => q[0] > 2 && q[0] < 338 && q[1] > 2 && q[1] < 564);
+      });
+    }));
+  K.check('Before an answer nothing gives it away: each puzzle opens unanswered, the loads readout shows ? on both load-count puzzles, and the half readouts show ? on the first fault screens, and the share puzzles hide their arrows and the sets readout', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      return DO.every((i) => S[i].res === null && S[i].pick === null) && loadsHidden(I.q12) && loadsHidden(I.pt) && halvesHidden(I.fault) && halvesHidden(I.dip) && halvesHidden(I.same) && !halvesHidden(I.tie) && arrowsHidden(I.q5) && arrowsHidden(I.q13) && !arrowsHidden(I.clear);
+    } finally { S = keep; }
+  });
+  K.check('Every demonstration settles within 4.5 s of its screen opening, and every answer’s motion within 2.5 s', () =>
+    STEPS.every((d) => (d.show ? d.dur > 0 && d.dur <= 4.5 : d.fx > 0 && d.fx <= 2.5)));
+
+  K.ready();
+</script>

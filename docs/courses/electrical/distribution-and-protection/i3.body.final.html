@@ -75,6 +75,14 @@
   .pic .rl.warnt { fill: var(--k-warn); }
   .pic .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
   .pic .ky { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  /* The worked pictures: the VIR triangle, the peak sketch and the numbered steps */
+  .pic .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .pic .cover { fill: var(--k-accent2); }
+  .pic .tb { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .pic .wt { font: 400 15px var(--k-font); fill: var(--k-ink); }
+  .pic .big { font: 700 19px var(--k-font); fill: var(--k-ink); }
+  .pic .big.nv { fill: var(--k-accent2); }
+  .pic .wv0 { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-dasharray: 6 4; }
 </style>
 
 <p class="lead">An example main board at 440 V and 60 Hz, with three 630 kVA sets, two 200 A motors, and the fault current through breaker Q11.</p>
@@ -85,7 +93,7 @@
     <p class="k-label count" id="count"></p>
     <p class="task" id="task"></p>
     <div class="board">
-      <figure class="pane">
+      <figure class="pane" id="pane">
         <div class="wrap" id="wrap">
           <svg class="pic" id="bsvg" viewBox="0 0 340 314" width="100%" role="img" aria-label=""><g id="bart"></g></svg>
           <div class="cgrip" id="cgrip" role="slider" aria-label="Fault point along pump 1’s cable" tabindex="-1" hidden></div>
@@ -97,7 +105,8 @@
           <div class="grp" id="strikeGrp"><p class="k-label">The fault strikes</p><div class="row sw" id="strikeRow"></div></div>
           <div class="grp" id="minGrp"><div class="row sw" id="minRow"></div></div>
         </div>
-        <svg class="pic" id="gsvg" viewBox="0 0 340 330" width="100%" role="img" aria-label=""><g id="gart"></g></svg>
+        <svg class="pic" id="gsvg" viewBox="0 0 340 342" width="100%" role="img" aria-label=""><g id="gart"></g></svg>
+        <svg class="pic" id="wsvg" viewBox="0 0 340 300" width="100%" role="img" aria-label="" hidden><g id="wart"></g></svg>
       </figure>
       <div class="side">
         <div class="k-readouts" id="outs"></div>
@@ -127,10 +136,11 @@
   const I2S = IR / XD2 / 1000, I1S = IR / XD1 / 1000, ILS = LATER * IR / 1000;   // one set: first, transient and later levels, kA rms
   const T2 = 0.02, T1 = 0.3, TM = 0.02, TA = 0.016;                                // time constants, s
   const MOT_A = 200, MOT_X = 6, IM = MOT_X * MOT_A / 1000;                        // one direct-on-line motor's first feed, kA
+  const TX_A = 400, TX_Z = 5, TX_X = 100 / TX_Z, TX_I = TX_A * TX_X;                // the recall: a transformer's rated A and Z%; times rated and its fault current, A
   const ICU = 18, ICM = 36, TRIP = 2.5;                                            // Q11's plate, kA
   const ZC = 0.4, LEN = 200, SNAP = 10, TICK = 50;                                 // pump 1's cable: mΩ per m, m
   const SRC = ['G1', 'G3', 'G2', 'M1', 'M2'], SETS = ['G1', 'G3', 'G2'];
-  const CAT = { G1: 'cat1', G3: 'cat2', G2: 'cat3', M1: 'cat4', M2: 'cat4' };
+  const CAT = { G1: 'cat1', G3: 'cat2', G2: 'cat3', M1: 'muted', M2: 'muted' };   // the motors grey: green means finished
 
   // A source feeds the fault when it runs and a closed path joins it to the fault. Q11 is on half A,
   // so G2 and the motors (on half B) reach it only through a closed Q5. Shares at the board, kA.
@@ -188,90 +198,120 @@
   const B0 = { on: ALL, tie: true, mot: 'dol', d: 0 };   // every source on, Q5 closed, the motors direct-on-line, the fault at the board
   const OM = ['No: the running motors feed the fault too', 'Yes: motors take current, they do not give it', 'Yes: the motors are on half B, away from the fault'];
   const OW = ['Icu and Icm against the biggest, the trip against the smallest', 'All three against the biggest fault', 'All three against the usual running fault'];
+  // ---------- the worked screens' numbers, each computed from the rule ----------
+  const atS = (over) => calc(mk(Object.assign({}, B0, over || {})));
+  const N_PU = fx(1 / XD2, 2), N_IA = fx(IR / XD2, 0), N_ONE = fx(I2S, 1), N_ONE2 = fx(I2S, 2), N_IR = fx(IR, 1);   // 6.67, 5511 A, 5.5 kA, 5.51 kA, 826.7 A
+  const N_THREE = fx(3 * I2S, 1), N_MOT = fx(IM, 1), N_TOT = fx(atS().tot, 1), N_VPH = fx(VPH, 0);                   // 16.5, 1.2, 18.9 kA, 254 V
+  const N_ZS = fx(atS().zs, 1), N_C50 = fx(ZC * 50, 0), N_Z50 = fx(atS().zs + ZC * 50, 1), N_I50 = fx(atS({ d: 50 }).tot, 1);   // 13.4, 20, 33.4 mΩ, 7.6 kA
+  const N_Z1 = fx(VPH / I2S, 1), N_C200 = fx(ZC * LEN, 0), N_Z200 = fx(VPH / I2S + ZC * LEN, 1), N_I200 = fx(atS({ on: ONE, mot: 'stop', d: LEN }).tot, 1);   // 46.1, 80, 126.1 mΩ, 2.0 kA
+  const PK_Z = fx(atS({ strike: 'zero' }).pk.v, 1), PK_P = fx(atS({ strike: 'peak' }).pk.v, 1);                      // 38.6 and 24.4 kA
+  const N_R2 = fx(Math.SQRT2, 2), N_R22 = fx(2 * Math.SQRT2, 2);                                                     // 1.41 and 2.83
   const STEPS = [
-    { name: 'Still there?', kind: 'typed', field: 'tx', unit: 'A', decimals: 0, base: { on: ONE, d: 0 },
-      task: 'A transformer’s secondary is rated 100 A. Its impedance is 5%. With a stiff supply behind it, what is the most fault current it can give?',
-      answer: 2000, want: '2000 A',
-      slips: [{ value: 20, hint: 'That divides by 5 but leaves out the × 100.' }, { value: 500, hint: 'Divide by Z%. Do not multiply.' }],
-      hint: 'fault current = rated current × 100 ÷ Z%.', rightFb: 'Still there.',
-      why: '100 × 100 ÷ 5 = 2000 A. In per unit, 5% is 0.05. And 1 ÷ 0.05 = 20 times rated.',
-      read: 'A transformer’s secondary is rated 100 A. Its impedance is 5%. With a stiff supply behind it, what is the most fault current it can give?' },
+    { name: 'Still there?', kind: 'typed', field: 'tx', unit: 'A', decimals: 0, base: { on: ONE, d: 0 }, bare: true,
+      task: 'A transformer’s secondary is rated ' + TX_A + ' A. Its impedance is ' + TX_Z + '%. With a stiff supply behind it, what is the most fault current it can give?',
+      answer: TX_I, want: TX_I + ' A',
+      slips: [{ value: TX_A / TX_Z, hint: 'That divides ' + TX_A + ' A by ' + TX_Z + ' but leaves out the × 100.' }, { value: TX_A * TX_Z, hint: 'Divide by Z%. Do not multiply.' },
+        { value: TX_X, hint: 'That is how many times rated flows. Now multiply by the rated ' + TX_A + ' A.' }],
+      hint: 'Divide 100 by the ' + TX_Z + '% to find how many times rated flows. Then multiply by the rated ' + TX_A + ' A.', rightFb: 'Still there.',
+      why: 'First, 100 ÷ ' + TX_Z + ' = ' + TX_X + ', so ' + TX_X + ' times rated flows. Next, multiply by the rated current: ' + TX_X + ' × ' + TX_A + ' A. Last, that is ' + TX_I + ' A. In per unit, ' + TX_Z + '% is ' + fx(TX_Z / 100, 2) + ', and 1 ÷ ' + fx(TX_Z / 100, 2) + ' = ' + TX_X + ': the same sum.',
+      read: 'A transformer’s secondary is rated ' + TX_A + ' A. Its impedance is ' + TX_Z + '%. With a stiff supply behind it, what is the most fault current it can give?' },
     { name: 'One set', show: true, demo: 'strike', base: { on: ONE, d: 0 },
-      text: 'Each source pushes current into a fault through its own impedance. Here only G1 runs. At the first instant, a set’s impedance is its sub-transient reactance. Here that is 0.15 per unit. Its voltage is 1 per unit, so its current is 1 ÷ 0.15 = 6.67 per unit. That is 6.67 times its rated current.[^1] So G1 gives 6.67 × 826.7 A = 5.5 kA rms. It is the transformer’s rule again, with 0.15 in place of 0.05.',
-      read: 'Only G1 runs. Its bar reads 5.5 kA, 6.67 times its rated current.',
+      text: 'How much current can one set push into a short? Just Ohm’s law: its own voltage over its own impedance. At the first instant, that impedance is its sub-transient reactance, X″d, said “X d double-prime”. That gives the highest current. Here only G1 runs, with X″d of ' + XD2 + ' per unit. Per unit is the same idea as your transformer’s ' + TX_Z + '%: an X″d of ' + XD2 + ' is a ' + fx(XD2 * 100, 0) + '% impedance. G1’s bar reads ' + N_ONE + ' kA.',
+      read: 'Only G1 runs. Its bar reads ' + N_ONE + ' kA, ' + N_PU + ' times its rated current.',
+      end: () => {} },
+    { name: 'Work out one set', show: true, pic: 'one', base: { on: ONE, d: 0 },
+      text: 'Use the VIR triangle, with Z in place of R. V sits on top, with I and Z side by side below. Cover I, and V is over Z, so I = V ÷ Z. Work in per unit: 1 per unit of volts over ' + XD2 + ' of impedance. First, cover I: I = 1 ÷ ' + XD2 + ' = ' + N_PU + ' times rated.[^1] Next, put in the rated current. 1 per unit is the rated ' + N_IR + ' A, so I = ' + N_IR + ' A ÷ ' + XD2 + ' = ' + N_IA + ' A. Last, one rung up the prefix ladder: ' + N_ONE + ' kA. Your transformer rule is the same sum, with 0.05.',
+      read: 'The VIR triangle with Z in place of R. Covering I leaves I = V ÷ Z. In per unit, 1 ÷ ' + XD2 + ' = ' + N_PU + ' times rated. So ' + N_IR + ' A ÷ ' + XD2 + ' = ' + N_IA + ' A, which is ' + N_ONE + ' kA.',
       end: () => {} },
     { name: 'A second set', kind: 'typed', field: 'two', unit: 'kA', decimals: 1, base: { on: TWO, d: 0, pend: ['G3'] }, hide: ['rms', 'pk'], grow: true,
       task: 'G3 starts and joins half A. It is the same size as G1. What rms fault current flows through Q11? Give it to one decimal place.',
       answer: 11.0, accept: [11.02], want: '11.0 kA',
       slips: [{ value: 5.5, hint: 'That is one set. G3 adds its own.' }, { value: 2.8, hint: 'The sets do not share one set’s current. Each adds its own.' }],
-      hint: 'Each set gives 826.7 A ÷ 0.15.',
-      why: 'Each set gives 826.7 ÷ 0.15 = 5.5 kA. Both drive into the same fault. So 5.5 + 5.5 = 11.0 kA flows through Q11.',
+      hint: 'Work one set first: cover I, so 826.7 A ÷ 0.15. Then add one share for each set.',
+      why: 'First, one set: 826.7 A ÷ 0.15 = 5.5 kA. Next, G3 is the same size, so it gives 5.5 kA too. Last, the currents into the fault add, by Kirchhoff’s current law: 5.5 + 5.5 = 11.0 kA through Q11.',
       onRight: (st) => { st.pend = []; },
       read: 'G3 starts and joins half A. It is the same size as G1. What rms fault current flows through Q11?' },
     { name: 'Close the bus-tie', show: true, ctl: ['sets', 'tie'], base: { on: ALL, tie: false, d: 0 },
-      text: 'Close bus-tie Q5, and G2 joins in. The three currents add. The fault holds the busbar near zero volts. So each set has its full voltage across its own impedance, whatever the others do. Each pushes its own 5.5 kA, so 16.5 kA flows. Q11 must be able to break that. Its breaking capacity, Icu, must be at least the fault current where it is fitted.[^2] Here it is an example 18 kA.',
-      read: 'With Q5 closed, three bars of 5.5 kA stack to 16.5 kA. That is inside Q11’s Icu of 18 kA.',
+      text: 'What happens when more sets feed one fault? Their currents add. That is Kirchhoff’s current law: what flows into a point flows out. The fault holds the busbar near zero volts. So each set has its full voltage across its own impedance, whatever the others do. Each pushes its own ' + N_ONE + ' kA: ' + N_ONE + ' + ' + N_ONE + ' + ' + N_ONE + ' = ' + N_THREE + ' kA. Press Q5 closed, and watch G2 join G1 and G3.',
+      read: 'With Q5 closed, G2 joins G1 and G3. Three shares of ' + N_ONE + ' kA stack to ' + N_THREE + ' kA.',
       end: (st) => { st.tie = true; } },
+    { name: 'Breaking capacity', show: true, base: { on: ALL, tie: true, d: 0 },
+      text: 'Can Q11 break ' + N_THREE + ' kA? Its breaking capacity, Icu, decides. The rule: Icu must be at least the fault current where the breaker is fitted.[^2] It is the breaking capacity check you already make under BS 7671. If it falls short, a device upstream with enough capacity must back it up, just as under BS 7671. Here Q11’s Icu is an example ' + ICU + ' kA. ' + N_THREE + ' kA is under ' + ICU + ' kA, so Q11 can break this fault.',
+      read: 'Three sets give ' + N_THREE + ' kA. The bar stops short of Q11’s Icu line at ' + ICU + ' kA.',
+      end: () => {} },
     { name: 'The motors start', kind: 'pick', base: { on: ALL, tie: true, d: 0 }, grow: true,
       task: 'The two big motors on half B start, direct-on-line. Q5 stays closed. Does Q11 stay inside its 18 kA?',
       opts: OM, want: OM[0], hints: opt3(OM, 'A spinning motor keeps its field for a moment. So it can push current out.', 'Q5 is closed, so half B is joined straight to the fault.'),
-      why: 'A running motor keeps turning, and its field lasts a moment. With the busbar pulled down, it drives current back out like a small generator. 16.5 kA plus the motors’ share passes 18 kA.',
+      why: 'First, Q5 is closed, so half B is joined to the fault. Next, a running motor keeps turning, and its field lasts a moment. With the busbar pulled down, it drives current back out like a small generator. Last, 16.5 kA plus the motors’ share passes 18 kA.',
       onRight: (st) => { st.mot = 'dol'; },
       read: 'The two big motors on half B start, direct-on-line. Q5 stays closed. Does Q11 stay inside its 18 kA?' },
     { name: 'Motors feed it', show: true, ctl: ['mot'], base: B0,
-      text: 'A running motor feeds a fault for a few cycles. Its rotor still spins and still holds its field. With the busbar pulled down, the motor acts as a generator. It feeds about its starting current. Here that is an example 6 × 200 A each. Nothing keeps its field up, so its share dies away. Tap On drives, and their bar goes. A drive’s diode rectifier lets almost nothing flow back.',
-      read: 'Direct-on-line, the motors’ 2.4 kA stacks on the sets’ 16.5 kA. The total is 18.9 kA, and Q11’s Icu line has turned red. On drives, the motors’ bar goes.',
+      text: 'Can a running motor push current back into a fault? Yes, for a few cycles. Its rotor still spins and still holds its field. With the busbar pulled down, the motor acts as a generator. It feeds about its starting current, here an example ' + MOT_X + ' × ' + MOT_A + ' A = ' + N_MOT + ' kA each. Nothing keeps its field up, so its share dies away. Switch the motors to On drives, and their bar goes. A drive’s diode rectifier lets almost nothing flow back.',
+      read: 'Direct-on-line, the motors’ ' + fx(2 * IM, 1) + ' kA stacks on the sets’ ' + N_THREE + ' kA. The total is ' + N_TOT + ' kA, and Q11’s Icu line has turned red. On drives, the motors’ bar goes.',
       end: (st) => { st.mot = 'dol'; } },
     { name: 'One on a drive', kind: 'typed', field: 'drv', unit: 'kA', decimals: 1, base: { on: ALL, tie: true, mot: 'dol', mix: true, d: 0, pend: ['M2'] }, hide: ['rms', 'pk'], grow: true,
       task: 'One motor now runs on a drive with a diode rectifier. The other stays direct-on-line. What rms fault current flows through Q11? Give it to one decimal place.',
       answer: 17.7, accept: [17.73], want: '17.7 kA',
       slips: [{ value: 18.9, hint: 'The motor on a drive feeds almost nothing back.' }, { value: 16.5, hint: 'The direct-on-line motor still adds 6 × 200 A.' }],
-      hint: 'Add the sets, then only the motor that can feed back.',
-      why: 'The sets give 3 × 5.5 = 16.5 kA. The direct-on-line motor adds 6 × 200 A = 1.2 kA. The motor on a drive adds almost nothing. 16.5 + 1.2 = 17.7 kA, just inside Q11’s 18 kA.',
+      hint: 'Add the three sets first. Then add only the motor that can feed back.',
+      why: 'First, the sets: 3 × 5.5 = 16.5 kA. Next, the direct-on-line motor: 6 × 200 A = 1.2 kA. The motor on a drive adds almost nothing. Last, add them: 16.5 + 1.2 = 17.7 kA, just inside Q11’s 18 kA.',
       onRight: (st) => { st.pend = []; },
       read: 'One motor now runs on a drive with a diode rectifier. The other stays direct-on-line. What rms fault current flows through Q11?' },
-    { name: 'Closing onto it', show: true, ctl: ['strike'], base: Object.assign({}, B0, { strike: 'peak' }),
-      text: 'Q11 may also have to close onto a fault. Its making capacity, Icm, must not be less than the prospective peak.[^3] Tap At a voltage zero. In an inductive circuit the current lags the voltage by a quarter cycle. So its steady wave would start at a peak. Yet it must start from zero, and an offset fills the gap. The first peak can be almost twice the normal peak.[^4] That is 2 × √2 = 2.83 times the rms value. Resistance and the sets’ fall pull it lower. Here it reaches 38.6 kA, past Q11’s Icm of 36 kA.',
-      read: 'Struck at a voltage zero, the trace starts offset. Its first peak reaches 38.6 kA, and the Icm line has turned red. Struck at a peak, it is 24.4 kA.',
+    { name: 'Closing onto it', show: true, pic: 'peak', base: Object.assign({}, B0, { strike: 'zero' }),
+      text: 'Icm, the making capacity, is the biggest peak a breaker can close onto. The rule: the first peak can reach ' + N_R22 + ' × the rms value, and Icm must cover it.[^3] Why so high? A fault struck at a voltage zero gets an offset that lifts its first cycle.[^4] First, the normal peak is √2 × rms = ' + N_R2 + ' × rms. Next, the offset can double it: first peak = 2 × √2 × rms = ' + N_R22 + ' × rms. Last, Icm must cover that first peak.',
+      read: 'The first peak can reach ' + N_R22 + ' times the rms value. The normal peak is ' + N_R2 + ' times. An offset can double it. Icm must cover the first peak.',
+      end: () => {} },
+    { name: 'Struck at a zero', show: true, ctl: ['strike'], base: Object.assign({}, B0, { strike: 'peak' }),
+      text: 'When does the offset come? It depends when the fault strikes. CIVIL: in an L, V leads I by a quarter cycle. Struck at a voltage peak, the current is passing zero anyway. There is no offset, so the first peak is ' + PK_P + ' kA. Struck at a voltage zero, the current should be at its peak. It must start from zero, so an offset fills the gap. Then the first peak reaches ' + PK_Z + ' kA, past Q11’s Icm of ' + ICM + ' kA. A set’s current also falls within a few cycles as its field weakens. That fall and resistance keep the peak under the ' + N_R22 + ' ceiling. Press At a voltage zero to watch the first peak pass Icm.',
+      read: 'Struck at a voltage zero, the trace starts offset. Its first peak reaches ' + PK_Z + ' kA, and the Icm line has turned red. Struck at a voltage peak, it is ' + PK_P + ' kA.',
       end: (st) => { st.strike = 'zero'; } },
     { name: 'The worst peak', kind: 'typed', field: 'pkw', unit: 'kA', decimals: 1, base: Object.assign({}, B0, { strike: 'zero' }),
       task: 'An 18.9 kA rms fault is struck at a voltage zero. Take the worst case, with no resistance and no fall in the sets. What is the highest its first peak could be? Give it to one decimal place.',
       answer: 53.5, accept: [53.6], want: '53.5 kA',
-      slips: [{ value: 26.7, hint: 'That is the normal peak, with no offset. The offset can nearly double it.' }, { value: 37.8, hint: 'That doubles the rms value. Double the peak instead.' }],
-      hint: 'Multiply the rms value by 2 × √2 = 2.83.',
-      why: 'The normal peak is √2 × 18.9 = 26.7 kA. A full offset nearly doubles it: 2.83 × 18.9 = 53.5 kA. That is a ceiling. Resistance and the sets’ fall hold the trace to 38.6 kA.',
+      slips: [{ value: 26.7, hint: 'That is the normal peak, with no offset. A full offset doubles it.' }, { value: 37.8, hint: 'That doubles the rms value. Double the peak instead.' },
+        { value: +PK_Z, hint: 'That is the trace, held down by resistance and the sets’ fall. The ceiling takes neither.' }],
+      hint: 'Use the ceiling: first peak = 2 × √2 × rms = 2.83 × rms.',
+      why: 'First, the normal peak: √2 × 18.9 = 26.7 kA. Next, a full offset doubles it: 2 × √2 × 18.9 = 2.83 × 18.9. Last, 2.83 × 18.9 = 53.5 kA. That is a ceiling. Resistance and the sets’ fall hold the trace to 38.6 kA.',
       read: 'An 18.9 kA rms fault is struck at a voltage zero. Take the worst case, with no resistance and no fall in the sets. What is the highest its first peak could be?' },
     { name: 'Further out', show: true, ctl: ['drag'], base: B0,
-      text: 'A fault further out is smaller. Drag the fault down pump 1’s cable, and every bar shrinks together. The cable’s impedance adds in series with all the sources at once. Divide the phase voltage by the impedance in the path. Here that is 254 V over the sources’ 13.4 mΩ plus 0.4 mΩ per metre of each line. A three-phase fault has no return conductor to add. At 50 m the cable adds 20 mΩ. The fault current falls to 7.6 kA.',
-      read: 'With the fault 50 m down pump 1’s cable, every bar has shrunk. The total is 7.6 kA, down from 18.9 kA.',
+      text: 'What happens to a fault further down a cable? It gets smaller. The cable’s impedance adds in series with every source at once. So every share of the bar shrinks together. Drag the fault down pump 1’s cable to watch it.',
+      read: 'With the fault 50 m down pump 1’s cable, every bar has shrunk. The total is ' + N_I50 + ' kA, down from ' + N_TOT + ' kA.',
       end: (st) => { st.d = 50; } },
+    { name: 'Work out 50 m', show: true, pic: 'fifty', base: Object.assign({}, B0, { d: 50 }),
+      text: 'Work it with the VIR triangle again. Use one line and the phase voltage. Star: the volts get √3, so ' + VLL + ' ÷ √3 = ' + N_VPH + ' V. A three-phase fault has no return conductor to add. First, cover Z: the sources are ' + N_VPH + ' V ÷ ' + N_TOT + ' kA = ' + N_ZS + ' mΩ. Next, add the cable: ' + N_ZS + ' + 50 × ' + fx(ZC, 1) + ' = ' + N_Z50 + ' mΩ. Last, cover I: ' + N_VPH + ' V ÷ ' + N_Z50 + ' mΩ = ' + N_I50 + ' kA. Volts over milliohms give kiloamps.',
+      read: 'Covering Z gives the sources ' + N_VPH + ' V ÷ ' + N_TOT + ' kA = ' + N_ZS + ' mΩ. The cable adds 50 × ' + fx(ZC, 1) + ' = ' + N_C50 + ' mΩ, making ' + N_Z50 + ' mΩ. Covering I gives ' + N_VPH + ' V ÷ ' + N_Z50 + ' mΩ = ' + N_I50 + ' kA.',
+      end: () => {} },
     { name: 'At 100 m', kind: 'typed', field: 'far', unit: 'kA', decimals: 1, base: Object.assign({}, B0, { d: 50 }), hide: ['rms'], slideTo: 100,
       task: 'The sources together act as 13.4 mΩ in each line. Pump 1’s cable adds 0.4 mΩ per metre in each line. The fault is 100 m out. What rms fault current flows? Give it to one decimal place.',
       answer: 4.8, accept: [4.76], want: '4.8 kA',
       slips: [{ value: 6.4, hint: 'That leaves out the sources’ own 13.4 mΩ.' }, { value: 18.9, hint: 'The cable’s impedance adds to every source’s, so the current falls.' }],
-      hint: 'Add the impedances, then divide 254 V by the total.',
-      why: 'The cable adds 100 × 0.4 = 40 mΩ. The total is 13.4 + 40 = 53.4 mΩ. 254 V ÷ 0.0534 Ω = 4.8 kA.',
+      hint: 'Add the impedances first. Then cover I in the triangle: I = V ÷ Z.',
+      why: 'First, the cable: 100 × 0.4 = 40 mΩ. Next, add the sources: 13.4 + 40 = 53.4 mΩ. Last, cover I: 254 V ÷ 53.4 mΩ = 4.8 kA, as volts over milliohms give kiloamps.',
       read: 'The sources together act as 13.4 mΩ in each line. Pump 1’s cable adds 0.4 mΩ per metre in each line. The fault is 100 m out. What rms fault current flows?' },
     { name: 'The smallest fault', show: true, ctl: ['min', 'drag'], base: B0,
-      text: 'Breakers are rated for the biggest fault. Protection must also work on the smallest. Press Minimum: one set and no motors. A set’s fault current must still be enough to trip its own breaker.[^5] The same check goes for every breaker it feeds. Now drag the fault to the far end, 200 m out. Only 2.0 kA flows at first. That is below Q11’s 2.5 kA instant trip. The set’s fall takes it lower still within cycles. So Q11 falls back on a slower setting. This is the check behind your maximum Zs.',
-      read: 'With one set, no motors and the fault 200 m out, only 2.0 kA flows. That is below Q11’s instant trip of 2.5 kA.',
+      text: 'Will protection still trip on the smallest fault? Breakers are rated for the biggest. The rule: one set alone must still give enough current to trip its own breaker, with the breaker nearest the fault still tripping first.[^5] The smallest has the fewest sources and the fault far out. Press Minimum for one set and no motors. Then drag the fault to the far end, ' + LEN + ' m out. The set’s current also falls within cycles, so check the trip against that later, lower current.',
+      read: 'With one set, no motors and the fault 200 m out, only ' + N_I200 + ' kA flows. That is below Q11’s instant trip of ' + fx(TRIP, 1) + ' kA.',
       end: (st) => { st.on = Object.assign({}, ONE); st.mot = 'stop'; st.d = LEN; } },
+    { name: 'Work out the smallest', show: true, pic: 'small', base: { on: ONE, mot: 'stop', d: LEN },
+      text: 'Work it the same way, for one set and the fault ' + LEN + ' m out. First, cover Z: one set is ' + N_VPH + ' V ÷ ' + N_ONE2 + ' kA = ' + N_Z1 + ' mΩ. Next, add the cable: ' + N_Z1 + ' + ' + LEN + ' × ' + fx(ZC, 1) + ' = ' + N_Z200 + ' mΩ. Then cover I: ' + N_VPH + ' V ÷ ' + N_Z200 + ' mΩ = ' + N_I200 + ' kA. Last, compare: ' + N_I200 + ' kA is under Q11’s ' + fx(TRIP, 1) + ' kA instant trip. It is your maximum Zs check: too much impedance, too little current to trip fast.',
+      read: 'One set is ' + N_Z1 + ' mΩ. With ' + N_C200 + ' mΩ of cable the path is ' + N_Z200 + ' mΩ. ' + N_VPH + ' V ÷ ' + N_Z200 + ' mΩ = ' + N_I200 + ' kA, under Q11’s ' + fx(TRIP, 1) + ' kA instant trip.',
+      end: () => {} },
     { name: 'A rule of thumb', kind: 'typed', field: 'us', unit: 'kA', decimals: 1, base: B0,
       task: 'A US rule for small systems assumes 10 times the sets’ rated currents, plus 4 times the running motors’.[^6] Say this board counts as small. Three 826.7 A sets and two 200 A motors run. What fault current must be assumed? Give it in kA to one decimal place.',
       answer: 26.4, want: '26.4 kA',
       slips: [{ value: 24.8, hint: 'Add the motors’ share, 4 × 400 A.' }, { value: 9.9, hint: 'That counts one set. All three run.' }],
-      hint: '10 × the sets’ total, plus 4 × the motors’ total.',
-      why: 'The sets: 10 × 3 × 826.7 A = 24 801 A. The motors: 4 × 2 × 200 A = 1 600 A. Together that is 26 401 A, or 26.4 kA. It is an rms value that allows for the offset. So it sits above 18.9 kA, but it is not a peak to set against Icm. Larger systems are worked out in full, by the method in IEC 61363-1.',
+      hint: 'Start with the sets: 10 × 3 × 826.7 A. Then add 4 × the motors’ total.',
+      why: 'First, the sets: 10 × 3 × 826.7 A = 24 801 A. Next, the motors: 4 × 2 × 200 A = 1 600 A. Last, add them: 24 801 + 1 600 = 26 401 A. One rung up the prefix ladder, that is 26.4 kA. It is an rms value that allows for the offset, not a peak to set against Icm. Larger systems are worked out in full, by the method in IEC 61363-1.',
       read: 'A US rule for small systems assumes 10 times the sets’ rated currents, plus 4 times the running motors’. Say this board counts as small. Three 826.7 A sets and two 200 A motors run. What fault current must be assumed?' },
     { name: 'Which check?', kind: 'pick', base: { on: ONE, tie: true, mot: 'stop', d: LEN },
       task: 'Q11 has an Icu, an Icm and an instant trip. Which fault current do you check each one against?',
       opts: OW, want: OW[0], hints: opt3(OW, 'The biggest fault trips a breaker easily. The test is whether the smallest still does.', 'A breaker must survive the worst case it can meet, not the usual one.'),
-      why: 'A breaker must break and close onto the biggest fault. That is every source on and the fault at the board. The smallest fault has the fewest sources and sits far out. It must still trip the breaker.',
+      why: 'First, Icu: Q11 must break the biggest fault, every source on and the fault at the board. Next, Icm: it must close onto that fault’s first peak. Last, the instant trip: the smallest fault, with the fewest sources and far out, must still trip it.',
       read: 'Q11 has an Icu, an Icm and an instant trip. Which fault current do you check each one against?' },
   ];
-  const I = { tx: 0, one: 1, two: 2, tie: 3, mot: 4, feed: 5, drv: 6, strike: 7, pkw: 8, out: 9, far: 10, min: 11, us: 12, which: 13 };
+  const I = { tx: 0, one: 1, work1: 2, two: 3, tie: 4, brk: 5, mot: 6, feed: 7, drv: 8, strike: 9, zero: 10, pkw: 11, out: 12, w50: 13, far: 14, min: 15, wmin: 16, us: 17, which: 18 };
   const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
-  const DUR = { grow: 0.8, sweep: 1.8, demoDelay: 0.3, demoGrow: 1.2, demoSweep: 2.4, slideDelay: 0.2, slide: 1.2 };
+  const DUR = { grow: 0.8, sweep: 1.8, demoDelay: 0.3, demoGrow: 1.2, demoSweep: 2.4, slideDelay: 0.2, slide: 1.2, work: 3.4 };
   const FINISH = 'A fault draws current from every source that can reach it. Each running set and each direct-on-line motor pushes its own share, and the shares add. Every breaker there must break that total and close onto its first peak. Protection must still trip on the smallest fault, with the fewest sources and the fault far out.';
   const URL1 = 'https://service.multiquip.com/files/2-20230808-083811.pdf';
   const URL2 = 'https://www.electrical-installation.org/enwiki/Selection_of_a_circuit-breaker';
@@ -313,7 +353,7 @@
   const dOf = (pts) => pts.map((p, k) => (k ? 'L' : 'M') + r2(p[0]) + ' ' + r2(p[1])).join('');
   const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));
   const el = (id) => document.getElementById(id);
-  const bSvg = el('bsvg'), bArt = el('bart'), gSvg = el('gsvg'), gArt = el('gart');
+  const bSvg = el('bsvg'), bArt = el('bart'), gSvg = el('gsvg'), gArt = el('gart'), wSvg = el('wsvg'), wArt = el('wart');
 
   // The board's geometry.
   const SX = { G1: 40, G3: 110, G2: 236 }, SY = 60, BUSY = 122, QX = 70, MX = 282, MOTX = [258, 306], MOTY = 204;
@@ -393,7 +433,7 @@
 
   // The bar: 0 to 25 kA across 300 units. The trace: five cycles, ±45 kA.
   const BX0 = 20, BU = 12, BY = 44, BH = 22;
-  const PX0 = 46, PX1 = 326, PM = 226, PH = 56, YMAX = 45;
+  const PX0 = 46, PX1 = 326, PM = 238, PH = 56, YMAX = 45, TY = 162;   // TY: the trace's title, a fixed gap below the key's second row
   const xT = (t) => PX0 + t / WIN * (PX1 - PX0), yI = (v) => PM - K.clamp(v, -YMAX, YMAX) / YMAX * PH;
   let gState = { icu: false, icm: false, trip: false };
   function drawGraphs(st, v, disp, sweep) {
@@ -423,11 +463,11 @@
       text(g, kx + 18, ky, k + ' ' + fx(v.src[k], 1) + ' kA', 'ky', 'start');
     });
     // The trace of the first five cycles.
-    text(g, 12, 150, 'First five cycles through Q11 (kA)', 'hd', 'start');
+    text(g, 12, TY, 'First five cycles through Q11 (kA)', 'hd', 'start');
     line(g, PX0, PM - PH - 2, PX0, PM + PH + 2, 'ax');
     line(g, PX0, PM, PX1, PM, 'zl');
     [[YMAX, String(YMAX)], [0, '0'], [-YMAX, '−' + YMAX]].forEach((a) => { line(g, PX0 - 4, yI(a[0]), PX0, yI(a[0]), 'ax'); text(g, PX0 - 7, yI(a[0]) + 4.5, a[1], 'tk', 'end'); });
-    [0, 20, 40, 60, 80].forEach((t) => { line(g, xT(t), PM - 3, xT(t), PM + 3, 'ax'); text(g, xT(t), 300, t === 80 ? '80 ms' : String(t), 'tk'); });
+    [0, 20, 40, 60, 80].forEach((t) => { line(g, xT(t), PM - 3, xT(t), PM + 3, 'ax'); text(g, xT(t), PM + 74, t === 80 ? '80 ms' : String(t), 'tk'); });
     const ss = disp.G1 + disp.G3 + disp.G2, sm = disp.M1 + disp.M2, flows = st.d != null && ss + sm > 1e-9;
     const fp = flows ? firstPeak(ss, sm, st.strike) : null;
     const icmBad = !!fp && fp.v > ICM + 1e-9 && sweep >= fp.t - 1e-9;
@@ -439,10 +479,10 @@
     if (end > 0.05) path(g, dOf(pts), 'cur');
     if (fp && sweep >= fp.t - 1e-9) circle(g, xT(fp.t), yI(fp.sign * fp.v), 4, 'dot');
     if (fp && fp.v < 9) text(g, PX0 + 8, PM + PH - 4, 'Fixed scale: a small fault looks flat.', 'tk', 'start');
-    line(g, 12, 317.5, 32, 317.5, 'cur');
-    text(g, 38, 322, 'current through Q11', 'ky', 'start');
-    circle(g, 196, 317.5, 4, 'dot');
-    text(g, 206, 322, 'first peak', 'ky', 'start');
+    line(g, 12, PM + 91.5, 32, PM + 91.5, 'cur');
+    text(g, 38, PM + 96, 'current through Q11', 'ky', 'start');
+    circle(g, 196, PM + 91.5, 4, 'dot');
+    text(g, 206, PM + 96, 'first peak', 'ky', 'start');
     gState = { icu: icuBad, icm: icmBad, trip: tripBad };
   }
   function graphAlt(st) {
@@ -454,6 +494,93 @@
     if (gState.trip) w.push('The bar falls short of the instant trip.');
     return s + (w.length ? ' ' + w.join(' ') : '');
   }
+
+  // ---------- the worked pictures: the VIR triangle with Z for R, the peak sketch, numbered steps ----------
+  const WVB = { one: 300, peak: 372, fifty: 358, small: 316 };
+  // How far a part due at a seconds has arrived; the finished picture (no motion running) is all there.
+  const arrived = (a) => (tw.work ? K.arrive(clock - tw.work.t0, a, 0.35) : 1);
+  const VIZ = ['V', 'I', 'Z'];
+  function triangle(g, cx, top, w, h, labs, cover, big) {
+    const mid = top + h * 0.5, bot = top + h;
+    path(g, 'M' + r2(cx) + ' ' + r2(top) + 'L' + r2(cx + w / 2) + ' ' + r2(bot) + 'L' + r2(cx - w / 2) + ' ' + r2(bot) + 'Z', 'tri');
+    line(g, cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    line(g, cx, mid, cx, bot, 'tri');
+    const spot = [[cx, mid - h * (big ? 0.03 : 0.08)], [cx - w * 0.17, bot - h * 0.14], [cx + w * 0.17, bot - h * 0.14]];
+    labs.forEach((s, k) => {
+      const p = spot[k];
+      if (k === cover) rect(g, p[0] - (big ? 14 : 10), p[1] - (big ? 20 : 14), big ? 28 : 20, big ? 26 : 19, 'cover', 4);
+      else text(g, p[0], p[1], s, big ? 'big' : 'tb');
+    });
+  }
+  // A numbered step: its short name, then the whole expression written again.
+  const stepRow = (g, y, label, expr, cls) => { text(g, 16, y, label, 'lab', 'start'); text(g, 16, y + (cls === 'big nv' ? 30 : 24), expr, cls || 'wt', 'start'); };
+  function drawWork(pic) {
+    const G = wArt;
+    const part = (a, fn) => { const g = add(G, 'g'); fn(g); K.fade(g, arrived(a), 4); };
+    if (pic === 'one') {
+      part(0.4, (g) => {
+        triangle(g, 84, 10, 148, 100, VIZ, null, true);
+        text(g, 182, 40, 'one over the other:', 'ky', 'start'); text(g, 182, 58, 'divide', 'lab', 'start');
+        text(g, 182, 86, 'side by side:', 'ky', 'start'); text(g, 182, 104, 'multiply', 'lab', 'start');
+      });
+      part(1.1, (g) => { triangle(g, 294, 124, 64, 46, VIZ, 1, false); stepRow(g, 140, '1  cover I, in per unit', 'I = 1 ÷ ' + XD2 + ' = ' + N_PU + ' × rated'); });
+      part(1.8, (g) => stepRow(g, 198, '2  put in the rated current', 'I = ' + N_IR + ' A ÷ ' + XD2 + ' = ' + N_IA + ' A'));
+      part(2.5, (g) => stepRow(g, 256, '3  A to kA: one rung up, ÷ 1000', 'I = ' + N_ONE + ' kA', 'big nv'));
+      return;
+    }
+    if (pic === 'peak') {
+      const X0 = 50, X1 = 326, Y0 = 124, KU = 30, CY = 1.25;
+      const xw = (c) => X0 + c / CY * (X1 - X0), yw = (u) => Y0 - u * KU;
+      const wave = (f) => { const pts = []; for (let k = 0; k <= 100; k++) { const c = k / 100 * CY; pts.push([xw(c), yw(f(c))]); } return dOf(pts); };
+      part(0.4, (g) => {
+        text(g, 12, 16, 'Fault current, in × rms: a sketch', 'hd', 'start');
+        line(g, X0, yw(N_R22 * 1) - 8, X0, yw(-Math.SQRT2) + 8, 'ax');
+        line(g, X0, Y0, X1, Y0, 'zl');
+        [[2 * Math.SQRT2, N_R22], [Math.SQRT2, N_R2], [0, '0'], [-Math.SQRT2, '−' + N_R2]].forEach((a) => { line(g, X0 - 4, yw(a[0]), X0, yw(a[0]), 'ax'); text(g, X0 - 7, yw(a[0]) + 4.5, a[1], 'tk', 'end'); });
+        line(g, X0, yw(Math.SQRT2), X1, yw(Math.SQRT2), 'refd');
+        path(g, wave((c) => -Math.SQRT2 * Math.cos(2 * Math.PI * c)), 'wv0');
+        text(g, X1, yw(Math.SQRT2) - 6, 'normal peak', 'tk', 'end');
+      });
+      part(0.9, (g) => {
+        line(g, X0, yw(2 * Math.SQRT2), X1, yw(2 * Math.SQRT2), 'refm');
+        path(g, wave((c) => Math.SQRT2 * (1 - Math.cos(2 * Math.PI * c))), 'cur');
+        circle(g, xw(0.5), yw(2 * Math.SQRT2), 4, 'dot');
+        text(g, X1, yw(2 * Math.SQRT2) - 6, 'first peak', 'rl', 'end');
+        line(g, 12, 196, 32, 196, 'cur'); text(g, 38, 200.5, 'with the offset', 'ky', 'start');
+        line(g, 170, 196, 190, 196, 'wv0'); text(g, 196, 200.5, 'normal wave', 'ky', 'start');
+      });
+      part(1.4, (g) => stepRow(g, 230, '1  the normal peak', 'peak = √2 × rms = ' + N_R2 + ' × rms'));
+      part(2.0, (g) => stepRow(g, 284, '2  the offset can double it', 'first peak = 2 × √2 × rms = ' + N_R22 + ' × rms'));
+      part(2.6, (g) => stepRow(g, 336, '3  Icm must cover it', 'Icm ≥ first peak', 'big nv'));
+      return;
+    }
+    if (pic === 'fifty') {
+      part(0.4, (g) => {
+        triangle(g, 70, 6, 92, 64, VIZ, 2, false); text(g, 70, 90, 'cover Z', 'ky'); text(g, 70, 110, 'Z = V ÷ I', 'tb');
+        triangle(g, 214, 6, 92, 64, VIZ, 1, false); text(g, 214, 90, 'cover I', 'ky'); text(g, 214, 110, 'I = V ÷ Z', 'tb');
+      });
+      part(0.9, (g) => stepRow(g, 142, 'star: the volts get √3', 'V = ' + VLL + ' ÷ √3 = ' + N_VPH + ' V'));
+      part(1.5, (g) => stepRow(g, 196, '1  cover Z for the sources', 'Z = ' + N_VPH + ' V ÷ ' + N_TOT + ' kA = ' + N_ZS + ' mΩ'));
+      part(2.1, (g) => stepRow(g, 250, '2  add 50 m of cable at ' + fx(ZC, 1) + ' mΩ per m', 'Z = ' + N_ZS + ' + 50 × ' + fx(ZC, 1) + ' = ' + N_Z50 + ' mΩ'));
+      part(2.7, (g) => stepRow(g, 304, '3  cover I and divide', 'I = ' + N_VPH + ' V ÷ ' + N_Z50 + ' mΩ = ' + N_I50 + ' kA', 'big nv'));
+      return;
+    }
+    part(0.4, (g) => {
+      text(g, 16, 26, 'one set, no motors,', 'tb', 'start'); text(g, 16, 46, 'the fault ' + LEN + ' m out', 'tb', 'start');
+      triangle(g, 226, 4, 66, 50, VIZ, 2, false); text(g, 226, 74, 'cover Z', 'ky');
+      triangle(g, 300, 4, 66, 50, VIZ, 1, false); text(g, 300, 74, 'cover I', 'ky');
+    });
+    part(1.0, (g) => stepRow(g, 100, '1  one set: cover Z', 'Z = ' + N_VPH + ' V ÷ ' + N_ONE2 + ' kA = ' + N_Z1 + ' mΩ'));
+    part(1.6, (g) => stepRow(g, 156, '2  add ' + LEN + ' m of cable', 'Z = ' + N_Z1 + ' + ' + LEN + ' × ' + fx(ZC, 1) + ' = ' + N_Z200 + ' mΩ'));
+    part(2.2, (g) => stepRow(g, 212, '3  cover I and divide', 'I = ' + N_VPH + ' V ÷ ' + N_Z200 + ' mΩ = ' + N_I200 + ' kA'));
+    part(2.8, (g) => stepRow(g, 268, '4  against the instant trip', N_I200 + ' kA < ' + fx(TRIP, 1) + ' kA instant trip', 'big nv'));
+  }
+  const WALT = {
+    one: 'The VIR triangle with Z in place of R: V on top, I and Z side by side. Covering I leaves I = V ÷ Z. Step 1, in per unit, I = 1 ÷ ' + XD2 + ' = ' + N_PU + ' × rated. Step 2, I = ' + N_IR + ' A ÷ ' + XD2 + ' = ' + N_IA + ' A. Step 3, one rung up, I = ' + N_ONE + ' kA.',
+    peak: 'A sketch of the fault current in units of the rms value. The normal wave peaks at ' + N_R2 + '. With the offset the first peak reaches ' + N_R22 + '. Step 1, peak = √2 × rms = ' + N_R2 + ' × rms. Step 2, first peak = 2 × √2 × rms = ' + N_R22 + ' × rms. Step 3, Icm must cover the first peak.',
+    fifty: 'Two VIR triangles with Z in place of R, one with Z covered and one with I covered. Star: V = ' + VLL + ' ÷ √3 = ' + N_VPH + ' V. Step 1, Z = ' + N_VPH + ' V ÷ ' + N_TOT + ' kA = ' + N_ZS + ' mΩ. Step 2, Z = ' + N_ZS + ' + 50 × ' + fx(ZC, 1) + ' = ' + N_Z50 + ' mΩ. Step 3, I = ' + N_VPH + ' V ÷ ' + N_Z50 + ' mΩ = ' + N_I50 + ' kA.',
+    small: 'One set, no motors, the fault ' + LEN + ' m out. Step 1, Z = ' + N_VPH + ' V ÷ ' + N_ONE2 + ' kA = ' + N_Z1 + ' mΩ. Step 2, Z = ' + N_Z1 + ' + ' + LEN + ' × ' + fx(ZC, 1) + ' = ' + N_Z200 + ' mΩ. Step 3, I = ' + N_VPH + ' V ÷ ' + N_Z200 + ' mΩ = ' + N_I200 + ' kA. Step 4, ' + N_I200 + ' kA is under the ' + fx(TRIP, 1) + ' kA instant trip.',
+  };
 
   // ---------- motion: one animation, a few tweens ----------
   let tw = {}, clock = 0, runStep = -1, lastDisp = { G1: 0, G3: 0, G2: 0, M1: 0, M2: 0 };
@@ -489,6 +616,11 @@
     const sw = tw.sw ? tv('sw', true) : WIN;
     bArt.textContent = '';
     gArt.textContent = '';
+    const wk = STEPS[i].pic || null, bare = !!STEPS[i].bare;   // a bare screen, the recall question, shows no picture
+    el('wrap').hidden = !!wk || bare; gSvg.toggleAttribute('hidden', !!wk || bare); wSvg.toggleAttribute('hidden', !wk);   // an svg has no .hidden property
+    el('pane').hidden = bare;
+    wArt.textContent = '';
+    if (wk) { wSvg.setAttribute('viewBox', '0 0 340 ' + WVB[wk]); drawWork(wk); wSvg.setAttribute('aria-label', WALT[wk]); }
     drawBoard(st, v, live(i), i);
     drawGraphs(st, v, disp, sw);
     placeGrip(st, hasCtl(i, 'drag'));
@@ -511,7 +643,8 @@
   // ---------- words: the .say line ----------
   function sayFor(i) {
     const d = STEPS[i], st = S[i];
-    if (!d.show && st.res !== 'right') return '';
+    if (d.bare || (!d.show && st.res !== 'right')) return '';
+    if (d.pic) return d.say || '';
     if (d.say) return d.say;
     if (st.d == null) return 'There is no fault yet, so G1 simply carries its load.';
     const v = calc(st), sets = SETS.filter((n) => v.src[n] > 1e-9), mots = ['M1', 'M2'].filter((n) => v.src[n] > 1e-9);
@@ -533,8 +666,8 @@
     else if (v.tot > ICU) tail = 'That passes Q11’s Icu of ' + ICU + ' kA.';
     else if (v.tot < TRIP) tail = 'That is below Q11’s instant trip of ' + fx(TRIP, 1) + ' kA.';
     else if (st.d > 0) tail = 'The cable’s impedance adds to every source’s.';
-    else tail = 'That is inside Q11’s Icu of ' + ICU + ' kA.';
-    return pre + core + ' ' + tail;
+    else if (i >= I.brk) tail = 'That is inside Q11’s Icu of ' + ICU + ' kA.';   // Icu is met first on Breaking capacity
+    return pre + core + (tail ? ' ' + tail : '');
   }
 
   // ---------- controls ----------
@@ -632,6 +765,7 @@
   } });
   // A screen's opening motion: on One set, G1's bar grows as the fault strikes and the trace is drawn.
   function entry(i) {
+    if (STEPS[i].pic && !still()) { tw.work = { from: 0, to: 1, t0: clock, dur: DUR.work }; anim.play(); return; }
     if (STEPS[i].demo !== 'strike' || still()) return;
     lastDisp = { G1: 0, G3: 0, G2: 0, M1: 0, M2: 0 };
     grow(DUR.demoGrow, DUR.demoDelay);
@@ -733,6 +867,7 @@
 
     const has = (c) => hasCtl(i, c);
     el('ctl').hidden = !['sets', 'tie', 'mot', 'strike', 'min'].some(has);
+    el('outs').hidden = !!d.pic || !!d.bare;
     el('setsGrp').hidden = !has('sets');
     el('tieGrp').hidden = !has('tie');
     el('motGrp').hidden = !has('mot');
@@ -826,17 +961,17 @@
     const m200 = atB({ on: ONE, mot: 'stop', d: LEN }), m0 = atB({ on: ONE, mot: 'stop', d: 0 });
     return fx(m200.tot, 1) === '2.0' && m200.tot < TRIP && m0.tot > TRIP && fx(m0.tot, 1) === '5.5' && isMin(mk({ on: ONE, mot: 'stop' })) && !isMin(mk(B0));
   });
-  K.check('Worked by hand: 100 × 100 ÷ 5 = 2000 A (slips 20, 500); 5.5 + 5.5 = 11.0 kA (slips 5.5, 2.8); 16.5 + 1.2 = 17.7 kA (slips 18.9, 16.5); 2.83 × 18.9 = 53.5 kA (slips 26.7, 37.8); 254 ÷ 53.4 mΩ = 4.8 kA (slips 6.4, 18.9); 10 × 2480 + 4 × 400 A = 26.4 kA (slips 24.8, 9.9)', () => {
+  K.check('Worked by hand: 400 × 100 ÷ 5 = 8000 A (slips 80, 2000, 20); 5.5 + 5.5 = 11.0 kA (slips 5.5, 2.8); 16.5 + 1.2 = 17.7 kA (slips 18.9, 16.5); 2.83 × 18.9 = 53.5 kA (slips 26.7, 37.8, 38.6); 254 ÷ 53.4 mΩ = 4.8 kA (slips 6.4, 18.9); 10 × 2480 + 4 × 400 A = 26.4 kA (slips 24.8, 9.9)', () => {
     const sl = (k) => STEPS[k].slips.map((s) => s.value).join();
-    return 100 * 100 / 5 === 2000 && STEPS[I.tx].answer === 2000 && sl(I.tx) === '20,500' && fx(100 * 100 / 5 / 100, 0) === '20' &&
+    return 400 * 100 / 5 === 8000 && STEPS[I.tx].answer === 8000 && sl(I.tx) === '80,2000,20' && fx(400 * 100 / 5 / 400, 0) === '20' && fx(400 / 5, 0) === '80' && fx(400 * 5, 0) === '2000' &&
       fx(2 * I2S, 1) === '11.0' && STEPS[I.two].answer === 11 && sl(I.two) === '5.5,2.8' && fx(I2S / 2, 1) === '2.8' &&
       fx(3 * I2S + IM, 1) === '17.7' && fx(calc(mk(Object.assign({}, STEPS[I.drv].base, { pend: [] }))).tot, 1) === '17.7' && STEPS[I.drv].answer === 17.7 && sl(I.drv) === '18.9,16.5' &&
-      fx(2.83 * 18.9, 1) === '53.5' && fx(Math.SQRT2 * 18.9, 1) === '26.7' && fx(2 * 18.9, 1) === '37.8' && fx(2 * Math.SQRT2, 2) === '2.83' && STEPS[I.pkw].answer === 53.5 && sl(I.pkw) === '26.7,37.8' &&
+      fx(2.83 * 18.9, 1) === '53.5' && fx(Math.SQRT2 * 18.9, 1) === '26.7' && fx(2 * 18.9, 1) === '37.8' && fx(2 * Math.SQRT2, 2) === '2.83' && STEPS[I.pkw].answer === 53.5 && sl(I.pkw) === '26.7,37.8,38.6' && PK_Z === '38.6' &&
       fx(VPH / (13.4 + 40), 1) === '4.8' && fx(VPH / 40, 1) === '6.4' && STEPS[I.far].answer === 4.8 && sl(I.far) === '6.4,18.9' &&
       fx(10 * 3 * IR / 1000, 1) === '24.8' && fx((10 * IR + 4 * 2 * MOT_A) / 1000, 1) === '9.9' && sl(I.us) === '24.8,9.9' &&
-      STEPS[I.tx].want === '2000 A' && STEPS[I.two].want === '11.0 kA' && STEPS[I.drv].want === '17.7 kA' && STEPS[I.pkw].want === '53.5 kA' && STEPS[I.far].want === '4.8 kA' && STEPS[I.us].want === '26.4 kA';
+      STEPS[I.tx].want === '8000 A' && STEPS[I.two].want === '11.0 kA' && STEPS[I.drv].want === '17.7 kA' && STEPS[I.pkw].want === '53.5 kA' && STEPS[I.far].want === '4.8 kA' && STEPS[I.us].want === '26.4 kA';
   });
-  K.check('Before an answer nothing gives it away: every puzzle opens unanswered; Fault current shows ? on screens 3, 7 and 11 and First peak on screens 3 and 7; G3’s share waits for screen 3’s answer and M2’s for screen 7’s; and both show their readouts after the answer', () => {
+  K.check('Before an answer nothing gives it away: every puzzle opens unanswered; Fault current shows ? on screens 4, 9 and 15 and First peak on screens 4 and 9; G3’s share waits for screen 4’s answer and M2’s for screen 9’s; and both show their readouts after the answer', () => {
     const keep = S;
     try {
       S = STEPS.map((d, i) => fresh(i));
@@ -846,8 +981,13 @@
       return ok && K.at({ step: I.drv }).rms !== '?' && K.at({ step: I.two }).rms !== '?';
     } finally { S = keep; }
   });
-  K.check('Every motion settles within 4.5 s, and each move shows its effect within about 3 s: the bars grow in ' + DUR.grow + ' s, the trace is drawn in ' + DUR.sweep + ' s, and the fault slides to 100 m in ' + DUR.slide + ' s', () =>
-    DUR.grow <= 1 && DUR.sweep <= 3 && DUR.demoDelay + Math.max(DUR.demoGrow, DUR.demoSweep) <= 4.5 && DUR.slideDelay + DUR.slide <= 3);
+  K.check('Every motion settles within 4.5 s, and each move shows its effect within about 3 s: the bars grow in ' + DUR.grow + ' s, the trace is drawn in ' + DUR.sweep + ' s, the fault slides to 100 m in ' + DUR.slide + ' s, and a worked picture arrives in ' + DUR.work + ' s', () =>
+    DUR.grow <= 1 && DUR.sweep <= 3 && DUR.demoDelay + Math.max(DUR.demoGrow, DUR.demoSweep) <= 4.5 && DUR.slideDelay + DUR.slide <= 3 && DUR.work >= 3 && DUR.work <= 4.5);
+  K.check('The worked screens, from the same rule as the picture: 826.7 A ÷ 0.15 = 5511 A = 5.5 kA; the sources are 254 V ÷ 18.9 kA = 13.4 mΩ, plus 20 mΩ at 50 m gives 33.4 mΩ and 7.6 kA; one set is 254 V ÷ 5.51 kA = 46.1 mΩ, plus 80 mΩ at 200 m gives 126.1 mΩ and 2.0 kA; struck at a peak 24.4 kA, at a zero 38.6 kA; √2 = 1.41 and 2 × √2 = 2.83', () =>
+    N_IA === '5511' && N_ONE === '5.5' && N_VPH === '254' && N_TOT === '18.9' && N_ZS === '13.4' && N_C50 === '20' && N_Z50 === '33.4' && N_I50 === '7.6' &&
+    fx(+N_ZS + 50 * ZC, 1) === N_Z50 && fx(VPH / (N_Z50 / 1000) / 1000, 1) === N_I50 && N_ONE2 === '5.51' && N_Z1 === '46.1' && N_C200 === '80' && N_Z200 === '126.1' &&
+    fx(+N_Z1 + LEN * ZC, 1) === N_Z200 && N_I200 === '2.0' && fx(VPH / N_Z200, 1) === N_I200 && PK_P === '24.4' && PK_Z === '38.6' && N_R2 === '1.41' && N_R22 === '2.83' &&
+    STEPS.filter((d) => d.pic).every((d) => WVB[d.pic] && WALT[d.pic]));
 
   K.ready();
 </script>

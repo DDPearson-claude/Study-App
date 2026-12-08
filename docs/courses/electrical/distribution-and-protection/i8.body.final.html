@@ -81,6 +81,22 @@
   svg .st { font: 600 12px var(--k-font); fill: var(--k-muted); }
   svg .sto { font: 700 12px var(--k-font); fill: var(--k-ink); }
   svg .stb { font: 700 12px var(--k-font); fill: var(--k-warn); }
+  /* The working: numbered steps under the picture, each arriving in turn; a formula triangle where one is used. */
+  .work { max-width: 26rem; margin-inline: auto; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+  .work > div + div { margin-top: 8px; }
+  .work p { margin: 0; line-height: 1.45; }
+  .work .wkl { font-size: .9rem; font-weight: 700; color: var(--k-accent); white-space: pre-wrap; }
+  .work .wke { font-size: 1rem; padding-left: 1.3rem; }
+  .work .wk-in { animation: wk-fade .3s ease-out both; }
+  @keyframes wk-fade { from { opacity: 0; } to { opacity: 1; } }
+  html.k-testing .work .wk-in { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .work .wk-in { animation: none; } }
+  svg.trisvg { display: block; width: 100%; max-width: 16rem; height: auto; }
+  svg .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  svg .cover { fill: var(--k-accent2); }
+  svg .tlet { font: 700 18px var(--k-font); fill: var(--k-ink); }
+  svg .tsay { font: 600 14px var(--k-font); fill: var(--k-muted); }
+  svg .tform { font: 700 16px var(--k-font); fill: var(--k-ink); }
 </style>
 
 <p class="lead">An example 220 V battery board with a short past its two-pole breaker, its fault current against time, and a protection chain from CT to breaker trip.</p>
@@ -99,6 +115,7 @@
         <div id="card2" hidden>
           <svg class="pic" id="chain" viewBox="0 0 340 236" width="100%" role="img" aria-label=""><g id="hart"></g></svg>
         </div>
+        <div class="panel work" id="work" hidden></div>
         <div class="k-controls ctl" id="ctl">
           <div id="c-pole"></div>
           <div id="c-tau"></div>
@@ -134,7 +151,8 @@
   // ---------- the rule: the example board, its loop and the relay ----------
   const T_END = 40, F_AC = 60;                      // plot length in ms; lesson 2's AC wave
   const W_AC = 2 * Math.PI * F_AC / 1000;           // radians per ms
-  const HALF = 1000 / (2 * F_AC);                   // half a cycle, 8.33 ms
+  const CYC = 1000 / F_AC;                          // one cycle, 16.7 ms
+  const HALF = CYC / 2;                             // half a cycle, 8.33 ms
   const PLUG = 2.5, TMS = 0.5, K_SI = 0.14, A_SI = 0.02, SEC_I = 10, PRI_I = 1000;
   const NB = ' ';
   const el = (id) => document.getElementById(id);
@@ -151,11 +169,13 @@
 
   function mkState(base) {
     return Object.assign({ U: 220, R: 0.05, Ip: 2000, pole: 50, tau: 4, ac: false, ef: false, cur: T_END,
-      test: 'sec', fault: 'none', ran: null, rp: 1, secI: SEC_I,
+      faults: 'short', test: 'sec', fault: 'none', ran: null, rp: 1, secI: SEC_I,
       res: null, pick: null, tries: 0, why: false, fbText: '', shown: false, seq: null, seqT0: 0, tw: [] }, base || {});
   }
   // Breaking DC: L × di/dt = U − iR − Ua, with Ua the poles' arc voltages added.
   const nPoles = (st) => (st.ef ? 1 : 2);
+  // With no fault, or the first earth fault alone, no loop is made and no fault current flows.
+  const noPath = (st) => !st.ef && st.faults !== 'short';
   const Ua = (st) => st.pole * nPoles(st);
   const Ipros = (st) => st.U / st.R;                       // prospective current, U ÷ R
   const Lmh = (st) => st.R * st.tau;                       // L in mH, from L ÷ R in ms
@@ -166,6 +186,7 @@
   const fall = (st) => (Ua(st) - st.U + st.Ip * st.R) / Lmh(st);   // A per ms at the moment of parting
   function cur(st, t) {
     const tp = tPart(st);
+    if (noPath(st)) return 0;
     if (st.ac) return t <= HALF ? Math.max(0, Ipros(st) * Math.sin(W_AC * t)) : 0;
     if (t <= tp) return Ipros(st) * (1 - Math.exp(-t / st.tau));
     const dt = t - tp;
@@ -195,93 +216,160 @@
   const ranPri = (s) => { s.test = 'pri'; s.ran = 'pri'; s.rp = 1; s.tw = []; };
   const CONT = [[0, sweep('tp', 2.2)]];
 
+  // ---------- numbers the words and the working write, each from the rule above ----------
+  const B0 = mkState({}), U0 = B0.U, R0 = B0.R, IP0 = B0.Ip;
+  const nf = (v, d) => String(+(+v).toFixed(d == null ? 2 : d));
+  const vu = (v, u, d) => nf(v, d) + NB + u;
+  const mkA = (o) => mkState(o);
+  const PROS = Ipros(B0), IR0 = IP0 * R0;                       // 4400 A; 100 V across R at parting
+  const UA = (p, ef) => Ua(mkA({ pole: p, ef: !!ef }));
+  const LV = (p, ef) => level(mkA({ pole: p, ef: !!ef }));
+  const TZ = (p, tau) => tZero(mkA({ pole: p, tau: tau || B0.tau }));
+  const IN3 = 1 + IR0 / (UA(135) - U0), LN3 = Math.log(IN3), LNS = 'ln ' + nf(IN3), TAU2 = 8;   // ln 3; L ÷ R doubled
+  const CT_P = 500, CT_S = 5, CT_W = 1000, RATIO = CT_P / CT_S, RATIO_W = CT_W / CT_S;
+  const BOT = (I) => Math.pow(I / PLUG, A_SI) - 1;              // the curve's bottom line, PSM^0.02 − 1
+  const VIR = { t: 'V', l: 'I', r: 'R', cover: 'I', a: 'cover I', b: 'I = V ÷ R' };
+  // The current from the volts left for R: add the arcs, take them from U, then cover I.
+  const settle = (p, ef) => [
+    [0.4, ef ? '1  One arc' : '1  Add the arcs', ef ? 'Ua = ' + vu(UA(p, ef), 'V', 0) : 'Ua = 2 × ' + p + ' = ' + vu(UA(p), 'V', 0)],
+    [1.2, '2  Take it from U', 'iR = ' + U0 + ' − ' + UA(p, ef) + ' = ' + vu(U0 - UA(p, ef), 'V', 0)],
+    [2.0, '3  Cover I', 'i = ' + (U0 - UA(p, ef)) + ' ÷ ' + R0 + ' = ' + vu(LV(p, ef), 'A', 0)]];
+
   // ---------- the lesson: SHOW screens demonstrate, DO screens are puzzles ----------
   const STEPS = [
+    { name: 'How big it gets', show: true, card: 1, base: { cur: 0 }, demo: [[0.3, sweep(0, 3.2)]],
+      veil: ['post', 'fall', 'zero'], mute: ['ua', 'arcs'], tri: VIR,
+      work: () => [[0.4, '1  Cover I', 'I = V ÷ R'], [1.2, '2  Divide', U0 + ' ÷ ' + R0 + ' = ' + vu(PROS, 'A', 0)], [2.2, '3  The contacts part on the way up', 'at ' + vu(IP0, 'A', 0)]],
+      text: 'How big can a short on a battery board get? Here a short strikes past the breaker of a ' + vu(U0, 'V', 0) + ' board. The whole loop has ' + vu(R0, 'Ω') + ', the battery’s own included. Use the VIR triangle. First, cover I: I = V ÷ R. Next, divide: ' + U0 + ' ÷ ' + R0 + ' = ' + vu(PROS, 'A', 0) + '. That is the prospective current, the most it could reach. Last, the breaker parts its contacts on the way up, at ' + vu(IP0, 'A', 0) + '.' },
     { name: 'No current zero', show: true, card: 1, ctl: ['supply'], base: { cur: 0 }, demo: [[0.3, sweep(0, 3.2)]],
-      veil: ['post', 'fall', 'zero'],
-      text: 'On AC, the arc in lesson 2 died at a current zero. A DC supply has no natural current zero. So a DC breaker must force one.[^1] Here a short hits a 220\u00a0V battery board. The loop’s resistance is 0.05\u00a0Ω. With nothing to stop it, the current would climb to 220 ÷ 0.05 = 4400\u00a0A. Switch the supply to AC and back. The AC arc usually dies at its next zero. DC has no zero to wait for.',
-      read: 'On AC, the arc in lesson 2 died at a current zero. A DC supply has no natural current zero. So a DC breaker must force one. Here a short hits a 220\u00a0V battery board. The loop’s resistance is 0.05\u00a0Ω. With nothing to stop it, the current would climb to 220 ÷ 0.05 = 4400\u00a0A. On AC, the arc usually dies at the next zero, within 8.3\u00a0ms. DC has no zero to wait for.' },
+      veil: ['post', 'fall', 'zero'], mute: ['ua', 'arcs'],
+      work: () => [[0.4, '1  One cycle', '1000 ÷ ' + F_AC + ' = ' + vu(CYC, 'ms', 1)], [1.0, '2  Two zeros a cycle', nf(CYC, 1) + ' ÷ 2 = ' + vu(HALF, 'ms', 1) + ' at most'],
+        [1.6, '3  DC: no zero comes', 'the current flows one way only'], [2.2, '4  So force one', 'the breaker must make its own zero']],
+      text: 'How does a breaker put out its arc? On AC, it just waits. The current passes through zero twice a cycle, and the arc usually dies there. First, ' + vu(F_AC, 'Hz', 0) + ' is ' + F_AC + ' cycles a second, and a second is 1000 ms. So a cycle lasts 1000 ÷ ' + F_AC + ' = ' + vu(CYC, 'ms', 1) + '. Next, each cycle has two zeros. So one comes within ' + nf(CYC, 1) + ' ÷ 2 = ' + vu(HALF, 'ms', 1) + '. Then, a battery’s current flows one way only. So DC has no zero to wait for. Last, a DC breaker must force one.[^1] Switch the supply to AC and back.',
+      read: 'How does a breaker put out its arc? On AC, it just waits. The current passes through zero twice a cycle, and the arc usually dies there. First, ' + vu(F_AC, 'Hz', 0) + ' is ' + F_AC + ' cycles a second, and a second is 1000 ms. So a cycle lasts 1000 ÷ ' + F_AC + ' = ' + vu(CYC, 'ms', 1) + '. Next, each cycle has two zeros. So one comes within ' + nf(CYC, 1) + ' ÷ 2 = ' + vu(HALF, 'ms', 1) + '. Then, a battery’s current flows one way only. So DC has no zero to wait for. Last, a DC breaker must force one. The picture shows the DC short climbing until the contacts part.' },
     { name: 'After the contacts part', kind: 'pick', card: 1, base: {}, hide: ['post', 'fall', 'zero'], after: CONT,
-      task: 'The contacts have parted on the DC short. Each pole arcs at 50\u00a0V. What does the current do?',
+      task: 'The contacts have parted on the DC short. Each pole arcs at 50 V. What does the current do?',
       opts: ['Keeps flowing, heading for a new steady value', 'Falls to zero within half a cycle, as on AC', 'Stops the moment the contacts part'],
       want: 'Keeps flowing, heading for a new steady value',
-      hint: 'A battery has no half cycles. Its current has no zero to reach.',
+      hint: 'Start from the last screen: DC has no zero to wait for. Then add up what the arcs hold.',
       hints: { 'Falls to zero within half a cycle, as on AC': 'A battery has no half cycles. Its current has no zero to reach.', 'Stops the moment the contacts part': 'Parting the contacts starts an arc. It does not stop the current.' },
-      why: 'The arcs hold 100\u00a0V against 220\u00a0V. So the battery still drives current through them.' },
-    { name: 'Round the loop', show: true, card: 1, ctl: ['pole'], base: { pole: 0, cur: 0 }, demo: [[0.3, sweep(0, 3.2)]], end: setK('pole', 50),
-      text: 'Go round the loop. The battery’s 220\u00a0V is shared three ways. Part drives current through the resistance, iR. Part appears across the inductance, L × di/dt. The rest holds the arcs, Ua. So L × di/dt = U − iR − Ua. The two arcs are in series. So their voltages add. While U − iR − Ua is above zero, the current climbs. Drag the arc voltage per pole from 0 up to 50\u00a0V. The red trace still climbs.',
-      read: 'Go round the loop. The battery’s 220\u00a0V is shared three ways. Part drives current through the resistance, iR. Part appears across the inductance, L × di/dt. The rest holds the arcs, Ua. So L × di/dt = U − iR − Ua. The two arcs are in series. So their voltages add. While U − iR − Ua is above zero, the current climbs. At 50\u00a0V per pole, the arcs hold 100\u00a0V in all. The current climbs from 2\u00a0kA towards 2.4\u00a0kA.' },
-    { name: 'Where it levels off', kind: 'typed', field: 'lvl', unit: 'A', dec: 0, card: 1, base: { pole: 80 }, hide: ['post'], after: CONT, ctlAfter: ['pole'],
-      task: 'The contacts part at 2\u00a0kA, and each pole’s arc holds 80\u00a0V. Where does the current level off?',
+      why: 'First, DC has no natural zero, so nothing ends the arc for free. Next, the two arcs hold 2 × 50 = ' + vu(UA(50), 'V', 0) + '. Last, that is less than the battery’s ' + vu(U0, 'V', 0) + '. So the battery still drives current through them.' },
+    { name: 'Round the loop', show: true, card: 1, base: { pole: 0, cur: 0 }, demo: [[0.3, sweep(0, 3.2)]],
+      work: () => [[0.4, '1  Add the drops', U0 + ' = iR + L × di/dt + Ua'], [1.0, '2  Get the L term alone', 'L × di/dt = ' + U0 + ' − iR − Ua'], [1.6, '3  Above zero', 'the current climbs'],
+        [2.2, '4  Start with no arc voltage', 'Ua = 0, so it climbs towards ' + kA1(PROS)]],
+      text: 'Where does the battery’s ' + vu(U0, 'V', 0) + ' go? Round any loop, the drops add up to the supply. That is Kirchhoff’s voltage law. Here there are three. iR is the drop across R. L × di/dt is the voltage across L: L times how fast the current changes. Ua is what the arcs hold. First, add them: U = iR + L × di/dt + Ua. Next, get the L term alone: L × di/dt = U − iR − Ua. Then, while that is above zero, the current climbs. Last, start with no arc voltage: Ua = 0, so the current climbs towards ' + kA1(PROS) + '.' },
+    { name: 'Where it settles', show: true, card: 1, ctl: ['pole'], base: { pole: 50, cur: 0 }, demo: [[0.3, sweep(0, 3.2)]], tri: VIR,
+      work: () => settle(50),
+      text: 'Where does the climb stop? When the current stops changing, L × di/dt is zero. Then iR = U − Ua. The two arcs are in series, so their voltages add, just as drops in series do. Take ' + vu(50, 'V', 0) + ' per pole. First, add the arcs: Ua = 2 × 50 = ' + vu(UA(50), 'V', 0) + '. Next, take it from the battery: iR = ' + U0 + ' − ' + UA(50) + ' = ' + vu(U0 - UA(50), 'V', 0) + '. Last, cover I in the VIR triangle: i = ' + (U0 - UA(50)) + ' ÷ ' + R0 + ' = ' + vu(LV(50), 'A', 0) + '. So the current climbs on past ' + vu(IP0, 'A', 0) + '.' },
+    { name: 'Where it levels off', kind: 'typed', field: 'lvl', unit: 'A', dec: 0, card: 1, base: { pole: 80 }, hide: ['post', 'ua', 'fall'], after: CONT, ctlAfter: ['pole'],
+      task: 'The contacts part at 2 kA, and each pole’s arc holds 80 V. Where does the current level off?',
       answer: 1200,
-      slips: [{ value: 4400, hint: 'That leaves the arcs out. Take Ua from U first.' }, { value: 2800, hint: 'That counts one arc. The two poles’ arcs add, so Ua = 160\u00a0V.' }, { value: 2000, hint: 'That is where it started. The arcs pull it down from there.' }],
-      hint: 'It levels off when L × di/dt = 0, so iR = U − Ua.',
-      why: 'Ua = 2 × 80 = 160\u00a0V. So (220 − 160) ÷ 0.05 = 1200\u00a0A.' },
-    { name: 'Beating the battery', show: true, card: 1, ctl: ['pole'], base: {}, end: setK('pole', 120),
-      text: 'The chute cools and stretches the arcs. That makes their voltage climb.[^2] Drag the arc voltage up to 100\u00a0V per pole. Ua is now 200\u00a0V. The current falls, but it levels off at 400\u00a0A. As the current falls, iR shrinks. Near zero, only Ua is left to oppose the battery. So the current reaches zero only if Ua > U.[^3] Drag on to 120\u00a0V per pole, 240\u00a0V in all. The trace stops being red and reaches zero.',
-      read: 'The chute cools and stretches the arcs. That makes their voltage climb. At 100\u00a0V per pole, Ua is 200\u00a0V. The current falls, but it levels off at 400\u00a0A. As the current falls, iR shrinks. Near zero, only Ua is left to oppose the battery. So the current reaches zero only if Ua > U. At 120\u00a0V per pole, 240\u00a0V in all, it reaches zero 7.2\u00a0ms after parting.' },
+      slips: [{ value: 4400, hint: 'That leaves the arcs out. Take Ua from U first.' }, { value: 2800, hint: 'That counts one arc. The two poles’ arcs add, so Ua = 160 V.' }, { value: 2000, hint: 'That is where it started. The arcs pull it down from there.' }],
+      hint: 'Add the two arcs first. Then take Ua from U, and cover I in the VIR triangle.',
+      why: 'First, add the arcs: Ua = 2 × 80 = ' + vu(UA(80), 'V', 0) + '. Next, take it from the battery: iR = ' + U0 + ' − ' + UA(80) + ' = ' + vu(U0 - UA(80), 'V', 0) + '. Last, cover I: i = ' + (U0 - UA(80)) + ' ÷ ' + R0 + ' = ' + vu(LV(80), 'A', 0) + '.' },
+    { name: 'Raise the arcs', show: true, card: 1, ctl: ['pole'], base: { pole: 100 }, tri: VIR,
+      work: () => settle(100),
+      text: 'How does a breaker push back harder? Its chute cools and stretches the arcs. That raises their voltage.[^2] Take ' + vu(100, 'V', 0) + ' per pole. First, add the arcs: Ua = 2 × 100 = ' + vu(UA(100), 'V', 0) + '. Next, take it from the battery: iR = ' + U0 + ' − ' + UA(100) + ' = ' + vu(U0 - UA(100), 'V', 0) + '. Last, cover I: i = ' + (U0 - UA(100)) + ' ÷ ' + R0 + ' = ' + vu(LV(100), 'A', 0) + '. The current falls now. But it levels off there, and the arcs burn on.' },
+    { name: 'Beating the battery', show: true, card: 1, ctl: ['pole'], base: { pole: 120 }, mute: ['zero'],
+      work: () => [[0.4, '1  Add the arcs', 'Ua = 2 × 120 = ' + vu(UA(120), 'V', 0)], [1.2, '2  Compare with U', UA(120) + ' − ' + U0 + ' = ' + vu(UA(120) - U0, 'V', 0) + ' to spare'], [2.0, '3  Ua > U, so it breaks', 'the current reaches zero and the arcs go out']],
+      text: 'So when does the current reach zero? The rule: only when Ua > U.[^3] As the current falls, iR shrinks. Near zero, only Ua is left to push back against the battery. Take ' + vu(120, 'V', 0) + ' per pole. First, add the arcs: Ua = 2 × 120 = ' + vu(UA(120), 'V', 0) + '. Next, compare: ' + UA(120) + ' − ' + U0 + ' = ' + vu(UA(120) - U0, 'V', 0) + ' to spare. Last, so the current reaches zero and the arcs go out.' },
     { name: 'Volts per pole', kind: 'typed', field: 'pole', unit: 'V', dec: 0, card: 1, base: { pole: 100 }, hide: ['ua'], after: [[0.2, tween('pole', 115, 1.4)]], ctlAfter: ['pole'],
       task: 'Both poles hold the same arc voltage. Above what voltage per pole can this breaker bring the current to zero?',
       answer: 110,
-      slips: [{ value: 220, hint: 'That is both poles together. Each holds half.' }, { value: 100, hint: 'At 100\u00a0V per pole it levels off at 400\u00a0A. Each pole needs a little more.' }],
-      hint: 'Both arcs together must beat 220\u00a0V.',
-      why: '2 × 110 = 220\u00a0V. Any more than that, and Ua beats U.' },
-    { name: 'The pace', show: true, card: 1, ctl: ['tau'], base: { pole: 135 }, end: setK('tau', 8),
-      text: 'Once Ua beats U, L ÷ R sets the pace. It is the time constant from Differential equations. At the moment of parting, the voltage across L is Ua − U + iR. With 135\u00a0V per pole, Ua is 270\u00a0V. At 2\u00a0kA, iR is 2000 × 0.05 = 100\u00a0V. So the current falls at first at (270 − 220 + 100) ÷ 0.2\u00a0mH = 750\u00a0A per ms. It reaches zero 4.4\u00a0ms later. Drag L ÷ R from 4\u00a0ms to 8\u00a0ms. L doubles. So the break takes twice as long.',
-      read: 'Once Ua beats U, L ÷ R sets the pace. It is the time constant from Differential equations. At the moment of parting, the voltage across L is Ua − U + iR. With 135\u00a0V per pole, Ua is 270\u00a0V. At 2\u00a0kA, iR is 2000 × 0.05 = 100\u00a0V. So the current falls at first at (270 − 220 + 100) ÷ 0.2\u00a0mH = 750\u00a0A per ms. It reaches zero 4.4\u00a0ms later. At 8\u00a0ms, L doubles. So the break takes twice as long, 8.8\u00a0ms.' },
+      slips: [{ value: 220, hint: 'That is both poles together. Each holds half.' }, { value: 100, hint: 'At 100 V per pole it levels off at 400 A. Each pole needs a little more.' }],
+      hint: 'The two arcs together must beat ' + vu(U0, 'V', 0) + '. Share that equally between the two poles.',
+      why: 'First, the rule: Ua must beat U, so the two arcs need more than ' + vu(U0, 'V', 0) + '. Next, two equal poles share it: ' + U0 + ' ÷ 2 = ' + vu(U0 / 2, 'V', 0) + ' each. Last, so each pole must hold more than ' + vu(U0 / 2, 'V', 0) + '.' },
+    { name: 'The pace', show: true, card: 1, ctl: ['tau'], base: { pole: 135 }, mute: ['ua', 'fall', 'zero', 'arcs'],
+      say: (st) => 'L ÷ R is ' + Math.round(st.tau) + NB + 'ms, so L = ' + fmtL(Lmh(st)) + NB + 'mH.',
+      tri: { t: 'L', l: 'τ', r: 'R', cover: 'L', a: 'cover L', b: 'L = τ × R' },
+      work: () => [[0.4, '1  Cover L', 'L = τ × R'], [1.2, '2  Multiply', B0.tau + ' ms × ' + R0 + ' Ω = ' + vu(Lmh(B0), 'mH')]],
+      text: 'What sets the pace of the break? It is L ÷ R, the time constant. Write it τ and read it “tau”. You met it in Differential equations. Here τ is ' + vu(B0.tau, 'ms', 0) + '. To find L, use a triangle like VIR: L at the top, τ and R side by side at the bottom. First, cover L: L = τ × R. Next, multiply: ' + vu(B0.tau, 'ms', 0) + ' × ' + vu(R0, 'Ω') + ' = ' + vu(Lmh(B0), 'mH') + '. Milliseconds times ohms gives millihenries.' },
+    { name: 'The fall rate', show: true, card: 1, base: { pole: 135 }, mute: ['zero'],
+      work: () => [[0.4, '1  Add the arcs', 'Ua = 2 × 135 = ' + vu(UA(135), 'V', 0)], [1.0, '2  Find iR at parting', 'iR = ' + IP0 + ' × ' + R0 + ' = ' + vu(IR0, 'V', 0)],
+        [1.6, '3  Volts across L', UA(135) + ' − ' + U0 + ' + ' + IR0 + ' = ' + vu(UA(135) - U0 + IR0, 'V', 0)], [2.2, '4  Divide by L', (UA(135) - U0 + IR0) + ' ÷ ' + nf(Lmh(B0)) + ' = ' + vu(fall(mkA({ pole: 135 })), 'A per ms', 0)]],
+      text: 'How fast does the current fall at first? The current now falls, so the loop rule turns round: L × fall rate = Ua − U + iR. Take ' + vu(135, 'V', 0) + ' per pole. First, add the arcs: Ua = 2 × 135 = ' + vu(UA(135), 'V', 0) + '. Next, find iR at parting: ' + IP0 + ' × ' + R0 + ' = ' + vu(IR0, 'V', 0) + '. Then the volts across L: ' + UA(135) + ' − ' + U0 + ' + ' + IR0 + ' = ' + vu(UA(135) - U0 + IR0, 'V', 0) + '. Last, divide by L: ' + (UA(135) - U0 + IR0) + ' ÷ ' + nf(Lmh(B0)) + ' = ' + vu(fall(mkA({ pole: 135 })), 'A per ms', 0) + '.' },
+    { name: 'Time to zero', show: true, card: 1, ctl: ['tau'], base: { pole: 135 }, end: setK('tau', TAU2),
+      work: () => [[0.4, '1  iR at parting', IP0 + ' × ' + R0 + ' = ' + vu(IR0, 'V', 0)], [0.9, '2  Spare volts', 'Ua − U = ' + UA(135) + ' − ' + U0 + ' = ' + vu(UA(135) - U0, 'V', 0)],
+        [1.4, '3  Inside the log', '1 + ' + IR0 + ' ÷ ' + (UA(135) - U0) + ' = ' + nf(1 + IR0 / (UA(135) - U0))],
+        [1.9, '4  Multiply by τ', B0.tau + ' × ' + LNS + ' = ' + B0.tau + ' × ' + nf(LN3, 3) + ' = ' + vu(TZ(135), 'ms', 1)], [2.4, '5  Double τ', TAU2 + ' × ' + LNS + ' = ' + TAU2 + ' × ' + nf(LN3, 3) + ' = ' + vu(TZ(135, TAU2), 'ms', 1)]],
+      text: 'How long until it reaches zero? The rule: t = τ × ln(1 + iR ÷ (Ua − U)). Read it as tau times the natural log of one plus iR over the spare volts. First, iR at parting: ' + IP0 + ' × ' + R0 + ' = ' + vu(IR0, 'V', 0) + '. Next, the spare volts: ' + UA(135) + ' − ' + U0 + ' = ' + vu(UA(135) - U0, 'V', 0) + '. Then, inside the log: 1 + ' + IR0 + ' ÷ ' + (UA(135) - U0) + ' = ' + nf(IN3) + '. Last, multiply: ' + B0.tau + ' × ' + LNS + ' = ' + B0.tau + ' × ' + nf(LN3, 3) + ' = ' + vu(TZ(135), 'ms', 1) + '. Drag L ÷ R to ' + vu(TAU2, 'ms', 0) + '. τ doubles, ' + LNS + ' stays, so the time doubles to ' + vu(TZ(135, TAU2), 'ms', 1) + '.',
+      read: 'How long until it reaches zero? The rule: t = τ × ln(1 + iR ÷ (Ua − U)). Read it as tau times the natural log of one plus iR over the spare volts. First, iR at parting: ' + IP0 + ' × ' + R0 + ' = ' + vu(IR0, 'V', 0) + '. Next, the spare volts: ' + UA(135) + ' − ' + U0 + ' = ' + vu(UA(135) - U0, 'V', 0) + '. Then, inside the log: 1 + ' + IR0 + ' ÷ ' + (UA(135) - U0) + ' = ' + nf(IN3) + '. Last, multiply: ' + B0.tau + ' × ' + LNS + ' = ' + B0.tau + ' × ' + nf(LN3, 3) + ' = ' + vu(TZ(135), 'ms', 1) + '. The picture shows L ÷ R at ' + vu(TAU2, 'ms', 0) + '. τ doubles, ' + LNS + ' stays, so the time doubles: ' + TAU2 + ' × ' + nf(LN3, 3) + ' = ' + vu(TZ(135, TAU2), 'ms', 1) + '.' },
     { name: 'How fast it falls', kind: 'typed', field: 'fall', unit: 'A per ms', dec: 0, card: 1, base: { pole: 135, tau: 10 }, hide: ['fall'], ctlAfter: ['tau'],
-      task: 'L ÷ R is 10\u00a0ms, so L is 0.5\u00a0mH. Ua is 270\u00a0V, and the contacts part at 2\u00a0kA. How fast does the current fall at first?',
+      task: 'L ÷ R is 10 ms, so L is 0.5 mH. Ua is 270 V, and the contacts part at 2 kA. How fast does the current fall at first?',
       answer: 300,
-      slips: [{ value: 750, hint: 'That uses 0.2\u00a0mH. L is now 0.5\u00a0mH.' }, { value: 375, hint: 'That uses 0.4\u00a0mH, from 8\u00a0ms. L is now 0.5\u00a0mH.' }, { value: 100, hint: 'That leaves out iR. At 2\u00a0kA, R drops 100\u00a0V.' }],
-      hint: 'Rate = (Ua − U + iR) ÷ L.',
-      why: '(270 − 220 + 100) ÷ 0.5 = 300\u00a0A per ms.' },
-    { name: 'A second earth fault', show: true, card: 1, ctl: ['ef'], base: { pole: 150 }, end: setK('ef', true),
-      text: 'An insulated DC board can run with one earth fault. Say the negative touches the hull at the battery. Then the positive feeder touches the hull past the breaker. The fault current now runs through the positive pole only. That one pole must break the full 220\u00a0V with one arc.[^4] Switch on the second earth fault, with 150\u00a0V per pole. The trace turns red and levels off.',
-      read: 'An insulated DC board can run with one earth fault. Say the negative touches the hull at the battery. Then the positive feeder touches the hull past the breaker. The fault current now runs through the positive pole only. That one pole must break the full 220\u00a0V with one arc. At 150\u00a0V per pole, both poles hold 300\u00a0V and clear it in 3.2\u00a0ms. One pole alone holds 150\u00a0V and cannot. The current levels off at 1.4\u00a0kA.' },
-    { name: 'One pole', kind: 'typed', field: 'one', unit: 'A', dec: 0, card: 1, base: { pole: 180, ef: true }, hide: ['post', 'zero'], after: CONT, ctlAfter: ['pole'],
-      task: 'Each pole holds 180\u00a0V, and the second earth fault is on. Where does the current level off?',
+      slips: [{ value: 750, hint: 'That uses 0.2 mH. L is now 0.5 mH.' }, { value: 375, hint: 'That uses 0.4 mH, from 8 ms. L is now 0.5 mH.' }, { value: 100, hint: 'That leaves out iR. At 2 kA, R drops 100 V.' }],
+      hint: 'Find the volts across L first: Ua − U + iR. Then divide by the new L, ' + vu(Lmh(mkA({ tau: 10 })), 'mH') + '.',
+      why: 'First, find iR at parting: ' + IP0 + ' × ' + R0 + ' = ' + vu(IR0, 'V', 0) + '. Next, the volts across L: ' + UA(135) + ' − ' + U0 + ' + ' + IR0 + ' = ' + vu(UA(135) - U0 + IR0, 'V', 0) + '. Last, divide by L: ' + (UA(135) - U0 + IR0) + ' ÷ ' + nf(Lmh(mkA({ tau: 10 }))) + ' = ' + vu(fall(mkA({ pole: 135, tau: 10 })), 'A per ms', 0) + '.' },
+    { name: 'A second earth fault', show: true, card: 1, ctl: ['ef'], base: { pole: 150, cur: 0, faults: 'none' }, end: setK('ef', true),
+      demo: [[0.4, setK('faults', 'ef1')], [1.2, (s) => { s.ef = true; sweep(0, 2.6)(s); }]],
+      veil: ['post'], mute: ['ua', 'fall', 'zero', 'arcs'],
+      say: (st) => (st.ef ? 'Both earth faults are on. The fault current runs through the hull and the positive pole only. The negative pole carries none.'
+        : st.faults === 'ef1' ? 'Only the negative touches the hull. That makes no loop, so no fault current flows, and the board runs on.'
+          : 'The board runs with no fault.'),
+      work: () => [[0.4, '1  First earth fault', 'the negative touches the hull: the board runs on'], [1.2, '2  Second earth fault', 'the positive feeder touches the hull'], [2.0, '3  One pole in the loop', 'it breaks the full ' + vu(U0, 'V', 0) + ' alone']],
+      text: 'How can one pole end up breaking alone? An insulated DC board can run on with one earth fault. Say the negative touches the hull at the battery. Then the positive feeder touches the hull past the breaker. The fault current now runs through the hull and the positive pole only. That one pole must break the full ' + vu(U0, 'V', 0) + ' with one arc.[^4] Switch the second earth fault off and on.',
+      read: 'How can one pole end up breaking alone? An insulated DC board can run on with one earth fault. Say the negative touches the hull at the battery. Then the positive feeder touches the hull past the breaker. The fault current now runs through the hull and the positive pole only. That one pole must break the full ' + vu(U0, 'V', 0) + ' with one arc. The picture shows both earth faults on. The current runs through the hull and the positive pole only.' },
+    { name: 'One arc too few', show: true, card: 1, ctl: ['ef'], base: { pole: 150, ef: true }, tri: VIR,
+      work: () => settle(150, true),
+      text: 'What can one arc do? Take ' + vu(150, 'V', 0) + ' per pole. Both poles would hold 2 × 150 = ' + vu(UA(150), 'V', 0) + '. That beats ' + vu(U0, 'V', 0) + ', so both poles would clear it. Now only one pole is in the loop. First, one arc: Ua = ' + vu(UA(150, true), 'V', 0) + ', less than ' + vu(U0, 'V', 0) + '. Next, iR = ' + U0 + ' − ' + UA(150, true) + ' = ' + vu(U0 - UA(150, true), 'V', 0) + '. Last, cover I: i = ' + (U0 - UA(150, true)) + ' ÷ ' + R0 + ' = ' + vu(LV(150, true), 'A', 0) + '. The current levels off there, and the arc burns on.' },
+    { name: 'One pole', kind: 'typed', field: 'one', unit: 'A', dec: 0, card: 1, base: { pole: 180, ef: true }, hide: ['post', 'zero', 'ua', 'fall'], after: CONT, ctlAfter: ['pole'],
+      task: 'Each pole holds 180 V, and the second earth fault is on. Where does the current level off?',
       answer: 800,
-      slips: [{ value: 0, hint: 'Only one pole is in the loop. 180\u00a0V is below 220\u00a0V.' }, { value: 2800, hint: 'That counts both poles. Only the positive pole is in the loop.' }],
-      hint: 'One pole, so Ua = 180\u00a0V. Level = (U − Ua) ÷ R.',
-      why: '(220 − 180) ÷ 0.05 = 800\u00a0A.' },
+      slips: [{ value: 0, hint: 'Only one pole is in the loop. 180 V is below 220 V.' }, { value: 2800, hint: 'That counts both poles. Only the positive pole is in the loop.' }],
+      hint: 'Only one pole is in the loop, so Ua = 180 V. Take it from U, then cover I in the VIR triangle.',
+      why: 'First, one pole: Ua = ' + vu(UA(180, true), 'V', 0) + '. Next, take it from the battery: iR = ' + U0 + ' − ' + UA(180, true) + ' = ' + vu(U0 - UA(180, true), 'V', 0) + '. Last, cover I: i = ' + (U0 - UA(180, true)) + ' ÷ ' + R0 + ' = ' + vu(LV(180, true), 'A', 0) + '.' },
+    { name: 'The chain', show: true, card: 2, base: {},
+      work: () => [[0.4, '1  The CT ratio', CT_P + ' ÷ ' + CT_S + ' = ' + RATIO + ' to 1'], [1.2, '2  Current at the relay', PRI_I + ' ÷ ' + RATIO + ' = ' + vu(PRI_I / RATIO, 'A', 0)]],
+      text: 'What must work for the breaker to trip? Four links in a chain. The CT turns the feeder current into a small one. Its wiring carries that to the relay. The relay times it, then trips the breaker. Settings work only if every link works. Read the CT like a transformer ratio. First, ' + CT_P + '/' + CT_S + ' means ' + CT_P + ' ÷ ' + CT_S + ' = ' + RATIO + ' to 1. Next, ' + vu(PRI_I, 'A', 0) + ' on the feeder gives ' + PRI_I + ' ÷ ' + RATIO + ' = ' + vu(PRI_I / RATIO, 'A', 0) + ' at the relay.' },
     { name: 'Proving the chain', show: true, card: 2, ctl: ['test', 'run'], base: {}, end: ranPri,
-      text: 'Settings work only if every part of the chain works. A CT feeds the relay through its wiring. The relay times the current, then trips the breaker. Secondary injection tests the relay. Primary injection tests the relay and the CT circuit that feeds it.[^5] Run Secondary. Only the relay lights as tested. Run Primary. Every box lights, and the breaker opens.[^6]',
-      read: 'Settings work only if every part of the chain works. A CT feeds the relay through its wiring. The relay times the current, then trips the breaker. Secondary injection tests the relay. Primary injection tests the relay and the CT circuit that feeds it. Secondary proves the relay, not the CT or its wiring. Primary proves the CT, its wiring, the relay and the breaker trip.' },
+      work: () => [[0.4, '1  Secondary', vu(SEC_I, 'A', 0) + ' into the relay: the relay is proved'], [1.2, '2  Primary', vu(PRI_I, 'A', 0) + ' through the CT: all four are proved']],
+      text: 'How do you prove the chain? Two tests. Secondary injection feeds current straight into the relay’s terminals. It proves the relay only.[^5] Primary injection drives current through the CT itself. It proves the CT, its wiring, the relay and the breaker trip.[^6] Run Secondary, then Primary.',
+      read: 'How do you prove the chain? Two tests. Secondary injection feeds current straight into the relay’s terminals. It proves the relay only. Primary injection drives current through the CT itself. It proves the CT, its wiring, the relay and the breaker trip. The picture shows a primary test: every box is tested, and the breaker opens.' },
+    { name: 'Time the relay', show: true, card: 2, base: { ran: 'sec' },
+      work: () => [[0.4, '1  Find PSM', SEC_I + ' ÷ ' + PLUG + ' = ' + nf(SEC_I / PLUG)], [1.2, '2  The bottom line', nf(SEC_I / PLUG) + '^0.02 − 1 = ' + nf(BOT(SEC_I) + 1, 5) + ' − 1 = ' + nf(BOT(SEC_I), 5)], [2.0, '3  Divide', TMS + ' × ' + K_SI + ' ÷ ' + nf(BOT(SEC_I), 5) + ' = ' + vu(EXPECT, 's', 2)]],
+      text: 'How long should the relay take? Use its standard inverse curve: t = TMS × 0.14 ÷ (PSM^0.02 − 1).[^9] PSM is the current over the plug setting. Take ' + vu(SEC_I, 'A', 0) + ' into a relay at plug ' + vu(PLUG, 'A') + ', TMS ' + TMS + '. First, PSM = ' + SEC_I + ' ÷ ' + PLUG + ' = ' + nf(SEC_I / PLUG) + '. Next, ' + nf(SEC_I / PLUG) + '^0.02 − 1 = ' + nf(BOT(SEC_I) + 1, 5) + ' − 1 = ' + nf(BOT(SEC_I), 5) + '. Last, t = ' + TMS + ' × ' + K_SI + ' ÷ ' + nf(BOT(SEC_I), 5) + ' = ' + vu(EXPECT, 's', 2) + '.' },
     { name: 'Secondary trip time', kind: 'typed', field: 'trip', unit: 's', dec: 2, card: 2, base: { ran: 'sec', secI: 20 }, hide: ['ttrip'], ctlAfter: ['test', 'run'],
-      task: 'The relay is standard inverse, plug 2.5\u00a0A, TMS 0.5. Secondary injection feeds it 20\u00a0A. What trip time should it give?',
+      task: 'The relay is standard inverse, plug 2.5 A, TMS 0.5. Secondary injection feeds it 20 A. What trip time should it give?',
       answer: 1.65,
-      slips: [{ value: 3.3, hint: 'That is at TMS 1. Multiply by 0.5.' }, { value: 2.49, hint: 'That is PSM 4. Divide 20\u00a0A by the 2.5\u00a0A plug.' }],
-      hint: 'PSM = 20 ÷ 2.5. Then t = TMS × 0.14 ÷ (PSM^0.02 − 1).',
-      why: 'PSM = 8. 8^0.02 = 1.0425, so t = 0.5 × 0.14 ÷ 0.0425 = 1.65\u00a0s.' },
-    { name: 'A wrong CT', show: true, card: 2, ctl: ['test', 'run', 'fault'], base: { fault: 'ratio' }, end: ranPri,
-      text: 'A 1000/5 CT is fitted where the drawing shows 500/5. Run Secondary. The relay still trips in 2.49\u00a0s and passes. That test tells you nothing about the CT or its wiring.[^7] Run Primary with 1000\u00a0A. The relay sees only 5\u00a0A, so PSM is 2. It trips in 5.01\u00a0s, about twice as long. Primary injection checks the CT’s ratio and polarity too.[^8]',
-      read: 'A 1000/5 CT is fitted where the drawing shows 500/5. Secondary injection still trips the relay in 2.49\u00a0s and passes. That test tells you nothing about the CT or its wiring. Primary injection of 1000\u00a0A gives the relay only 5\u00a0A, so PSM is 2. It trips in 5.01\u00a0s, about twice as long. Primary injection checks the CT’s ratio and polarity too.' },
+      slips: [{ value: 3.3, hint: 'That is at TMS 1. Multiply by 0.5.' }, { value: 2.49, hint: 'That is PSM 4. Divide 20 A by the 2.5 A plug.' }],
+      hint: 'Find PSM first: the current over the ' + vu(PLUG, 'A') + ' plug. Then work the bottom line, PSM^0.02 − 1.',
+      why: 'First, PSM = 20 ÷ ' + PLUG + ' = ' + nf(20 / PLUG) + '. Next, ' + nf(20 / PLUG) + '^0.02 − 1 = ' + nf(BOT(20) + 1, 5) + ' − 1 = ' + nf(BOT(20), 5) + '. Last, t = ' + TMS + ' × ' + K_SI + ' ÷ ' + nf(BOT(20), 5) + ' = ' + vu(tripT(20, TMS), 's', 2) + '.' },
+    { name: 'A wrong CT', show: true, card: 2, ctl: ['test', 'run', 'fault'], base: { fault: 'ratio', ran: 'sec' },
+      work: () => [[0.4, '1  Start at the relay', 'the CT is left out'], [1.2, '2  The same ' + vu(SEC_I, 'A', 0) + ' goes in', 'it trips in ' + vu(EXPECT, 's', 2) + ': Pass'], [2.0, '3  Nothing proved', 'about the CT or its wiring']],
+      text: 'Would a secondary test catch a wrong CT? Say a ' + CT_W + '/' + CT_S + ' CT is fitted where the drawing shows ' + CT_P + '/' + CT_S + '. First, secondary injection starts at the relay, after the CT. Next, the relay still gets its ' + vu(SEC_I, 'A', 0) + ' and trips in ' + vu(EXPECT, 's', 2) + '. Last, it passes. That pass tells you nothing about the CT or its wiring.[^7]' },
+    { name: 'Primary finds it', show: true, card: 2, ctl: ['test', 'run', 'fault'], base: { fault: 'ratio', test: 'pri', ran: 'pri' },
+      work: () => [[0.4, '1  The CT ratio', CT_W + ' ÷ ' + CT_S + ' = ' + RATIO_W + ', so ' + PRI_I + ' ÷ ' + RATIO_W + ' = ' + vu(PRI_I / RATIO_W, 'A', 0)], [1.0, '2  Find PSM', nf(PRI_I / RATIO_W) + ' ÷ ' + PLUG + ' = ' + nf(PRI_I / RATIO_W / PLUG)],
+        [1.6, '3  The bottom line', nf(PRI_I / RATIO_W / PLUG) + '^0.02 − 1 = ' + nf(BOT(PRI_I / RATIO_W) + 1, 5) + ' − 1 = ' + nf(BOT(PRI_I / RATIO_W), 5)],
+        [2.2, '4  Trip time', TMS + ' × ' + K_SI + ' ÷ ' + nf(BOT(PRI_I / RATIO_W), 5) + ' = ' + vu(tripT(PRI_I / RATIO_W, TMS), 's', 2) + ': Slow']],
+      text: 'What does a primary test see? It drives ' + vu(PRI_I, 'A', 0) + ' through the CT itself. A ' + CT_W + '/' + CT_S + ' CT divides by ' + RATIO_W + ', not ' + RATIO + '. First, ' + PRI_I + ' ÷ ' + RATIO_W + ' = ' + vu(PRI_I / RATIO_W, 'A', 0) + ' at the relay. Next, PSM = ' + nf(PRI_I / RATIO_W) + ' ÷ ' + PLUG + ' = ' + nf(PRI_I / RATIO_W / PLUG) + '. Then, the bottom line: ' + nf(PRI_I / RATIO_W / PLUG) + '^0.02 − 1 = ' + nf(BOT(PRI_I / RATIO_W) + 1, 5) + ' − 1 = ' + nf(BOT(PRI_I / RATIO_W), 5) + '. Last, t = ' + TMS + ' × ' + K_SI + ' ÷ ' + nf(BOT(PRI_I / RATIO_W), 5) + ' = ' + vu(tripT(PRI_I / RATIO_W, TMS), 's', 2) + '. That is about twice as long, so it reads Slow. Primary injection checks the CT’s ratio and polarity too.[^8]' },
     { name: 'Which test finds it', kind: 'pick', card: 2, base: { fault: 'rev', ran: 'sec' }, after: [[0.3, setK('test', 'pri')], [0.6, runTest]], ctlAfter: ['test', 'run'],
       task: 'Secondary injection passed. Later, a CT on that feeder turns out to be wired backwards. Which test would have found it?',
       opts: ['Primary injection, through the CT', 'Secondary injection again, at a higher current', 'Neither: CT faults show only in service'],
       want: 'Primary injection, through the CT',
-      hint: 'Secondary current never passes through the CT.',
+      hint: 'Ask which test sends current through the CT itself.',
       hints: { 'Secondary injection again, at a higher current': 'Secondary current never passes through the CT.', 'Neither: CT faults show only in service': 'One test drives current through the CT itself.' },
-      why: 'Secondary injection starts at the relay, after the CT. Primary injection drives current through the CT, so it sees which way the CT sends it. Polarity matters to directional, differential and earth-fault relays.[^11] Plain overcurrent ignores it, so this relay still tripped on time.' },
+      why: 'First, secondary injection starts at the relay, after the CT. So it never sees the CT. Next, primary injection drives current through the CT. So it sees which way the CT sends it. Polarity matters to directional, differential and earth-fault relays.[^11] Last, so primary injection would have found it.' },
     { name: 'Mixed: grading the incomer', kind: 'typed', field: 'mix', unit: 's', dec: 2, card: 2, base: {}, ctlAfter: ['test', 'run'],
-      task: 'A feeder relay waits 0.34\u00a0s at the maximum fault current. The grading margin is 0.3\u00a0s. What is the shortest time the incomer may wait at that current?',
+      task: 'A feeder relay waits 0.34 s at the maximum fault current. The grading margin is 0.3 s. What is the shortest time the incomer may wait at that current?',
       answer: 0.64,
       slips: [{ value: 0.3, hint: 'That is the margin alone. Add it to the feeder’s time.' }, { value: 0.04, hint: 'That takes the margin away. The incomer must wait longer.' }],
-      hint: 'The incomer waits the feeder’s time plus the margin.',
-      why: '0.34 + 0.3 = 0.64\u00a0s. A primary test then proves each relay will keep that gap.' },
+      hint: 'Start from the feeder’s time. The incomer waits that long plus the margin.',
+      why: 'First, take the feeder’s time: 0.34 s. Next, add the margin: 0.34 + 0.3 = ' + vu(0.34 + 0.3, 's', 2) + '. Last, so the incomer may wait no less than that.' },
     { name: 'Mixed: an AC rating', kind: 'pick', card: 1, base: { ac: true }, after: [[0.3, (s) => { s.ac = false; sweep(0, 2.6)(s); }]],
-      task: 'A spare breaker is rated 440\u00a0V AC. Can you assume it breaks a fault on a 220\u00a0V DC board?',
-      opts: ['No: check its DC rating. No current zero comes to help.', 'Yes: 220\u00a0V is half its rating', 'Yes, if the DC fault current is smaller'],
+      task: 'A spare breaker is rated 440 V AC. Can you assume it breaks a fault on a 220 V DC board?',
+      opts: ['No: check its DC rating. No current zero comes to help.', 'Yes: 220 V is half its rating', 'Yes, if the DC fault current is smaller'],
       want: 'No: check its DC rating. No current zero comes to help.',
-      hint: 'Its AC rating counts on a current zero to finish the break.',
-      hints: { 'Yes: 220\u00a0V is half its rating': 'Its AC rating counts on a current zero to finish the break.', 'Yes, if the DC fault current is smaller': 'A small DC fault can arc for longer. Its chute’s magnetic drive weakens at low current.' },
-      why: 'An AC break ends at a natural zero. A DC break ends only once the arcs beat the supply.' },
+      hint: 'Ask what finishes an AC break. Then ask whether DC has it.',
+      hints: { 'Yes: 220 V is half its rating': 'Its AC rating counts on a current zero to finish the break.', 'Yes, if the DC fault current is smaller': 'A DC breaker can arc for longer at a low fault current.' },
+      why: 'First, an AC break ends at a natural current zero. Next, DC has no zero to wait for. A DC break ends only once the arcs beat the supply. Last, so an AC rating says nothing about DC. Check the breaker’s DC rating.' },
   ];
   STEPS.forEach((d) => {
     if (d.kind === 'typed') d.want = d.answer + ' ' + d.unit;
     if (!d.read) d.read = d.show ? d.text : d.task;
   });
-  const I = { zero: 0, after: 1, loop: 2, lvl: 3, beat: 4, pole: 5, pace: 6, fall: 7, ef: 8, one: 9, chain: 10, trip: 11, wrong: 12, which: 13, mix: 14, acr: 15 };
+  const IX = (n) => { const k = STEPS.findIndex((d) => d.name === n); if (k < 0) throw new Error('No step ' + n); return k; };
+  const I = { zero: IX('No current zero'), after: IX('After the contacts part'), lvl: IX('Where it levels off'), pole: IX('Volts per pole'), fall: IX('How fast it falls'),
+    one: IX('One pole'), trip: IX('Secondary trip time'), which: IX('Which test finds it'), mix: IX('Mixed: grading the incomer'), acr: IX('Mixed: an AC rating') };
   const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
   const FINISH = 'A DC break succeeds only once the arcs’ voltage beats the supply’s. Protection is proved only when the test reaches every part. Secondary injection proves the relay. Primary injection proves the whole chain.';
   const SIE = 'https://assets.new.siemens.com/siemens/assets/api/uuid:cacbc29b-5d0d-4b12-9053-696eb0b43e74/Protections-for-Data-Centers-Powered-by-Direct-Current-Technical-Paper_original.pdf';
@@ -297,6 +385,8 @@
   let finished = false, lastStep = -1, lastDone = false;
   // A puzzle hides what would give its answer until Check says it is right.
   const hid = (i, what) => { const d = STEPS[i]; if (d.veil && !S[i].ac && d.veil.indexOf(what) >= 0) return true; return !d.show && S[i].res !== 'right' && (d.hide || []).indexOf(what) >= 0; };
+  // A demonstration shows a dash in a tile (and a chute's label) its words have not reached yet.
+  const muted = (i, what) => (STEPS[i].mute || []).indexOf(what) >= 0;
   // The controls a screen lets Dan use: a SHOW screen's own, and a puzzle's once it is answered.
   function live(i, k) {
     if (finished) return false;
@@ -325,14 +415,15 @@
     const g = cart;
     g.textContent = '';
     const tp = tPart(st), tS = hid(i, 'post') ? Math.min(st.cur, tp) : st.cur;
-    const parted = tS >= tp - 1e-9, flowing = cur(st, tS) > 0.5;
+    const parted = !noPath(st) && tS >= tp - 1e-9, flowing = cur(st, tS) > 0.5;
+    const shortOn = !st.ef && st.faults === 'short', earth1 = st.ef || st.faults === 'ef1';
     const base = add(g, 'g'), lv = add(g, 'g'), sym = add(g, 'g'), tx = add(g, 'g');
     const XF = 306;
-    if (st.ef) { rect(base, 48, 204, 286, 6, 'hull'); rect(base, 328, 60, 6, 150, 'hull'); }
+    if (earth1) { rect(base, 48, 204, 286, 6, 'hull'); rect(base, 328, 60, 6, 150, 'hull'); }
     // the wires, pale; the loop the current takes, bold while it flows
     const src = st.ac ? [[[34, 98], [34, 74], [66, 74]], [[34, 122], [34, 140], [188, 140]]] : [[[34, 101], [34, 74], [66, 74]], [[34, 119], [34, 140], [188, 140]]];
     [src[0], [[96, 74], [108, 74]], [[152, 74], [188, 74]], [[212, 74], [XF, 74]], src[1], [[212, 140], [XF, 140]]].forEach((p) => poly(base, p, 'w'));
-    if (!st.ef) { poly(base, [[262, 74], [262, 95]], 'w'); poly(base, [[262, 119], [262, 140]], 'w'); }
+    if (shortOn) { poly(base, [[262, 74], [262, 95]], 'w'); poly(base, [[262, 119], [262, 140]], 'w'); }
     coil(base, 'w');
     if (flowing) {
       [src[0], [[96, 74], [108, 74]], [[152, 74], [188, 74]]].forEach((p) => poly(lv, p, 'wl'));
@@ -350,10 +441,9 @@
       line(sym, 22, 113, 46, 113, 'plate'); line(sym, 28, 119, 40, 119, 'plate s');
     }
     // the fault: a short across the conductors, or two earth faults through the hull
-    if (st.ef) {
-      poly(sym, [[XF, 74], [312, 67], [318, 81], [324, 67], [328, 74]], 'fz');
-      poly(sym, [[60, 140], [60, 160], [53, 166], [67, 174], [53, 182], [60, 188], [60, 204]], 'fz');
-    } else poly(sym, [[262, 95], [255, 99], [269, 103], [255, 107], [269, 111], [255, 115], [262, 119]], 'fz');
+    if (st.ef) poly(sym, [[XF, 74], [312, 67], [318, 81], [324, 67], [328, 74]], 'fz');
+    if (earth1) poly(sym, [[60, 140], [60, 160], [53, 166], [67, 174], [53, 182], [60, 188], [60, 204]], 'fz');
+    if (shortOn) poly(sym, [[262, 95], [255, 99], [269, 103], [255, 107], [269, 111], [255, 115], [262, 119]], 'fz');
     // the two poles, each with its chute; an arc grows taller as its voltage rises
     function drawPole(y, dir, active) {
       const cy = dir < 0 ? 20 : 148;
@@ -362,14 +452,14 @@
       if (!parted) line(sym, 188, y, 212, y, 'ctc');
       else {
         line(sym, 186, y, 192, y, 'ctc'); line(sym, 208, y, 214, y, 'ctc');
-        if (active && flowing) {
+        if (active && st.pole > 0 && flowing) {
           const h = 10 + 36 * K.clamp(st.pole, 0, 300) / 300, top = y + dir * h, mid = y + dir * h * 0.7;
           const d = 'M192 ' + y + ' C190 ' + r2(mid) + ' 194 ' + r2(top) + ' 200 ' + r2(top) + ' C206 ' + r2(top) + ' 210 ' + r2(mid) + ' 208 ' + y;
           add(sym, 'path', { class: 'glow', d }); add(sym, 'path', { class: 'arc', d });
         }
       }
-      const burning = parted && active && flowing;
-      text(tx, 230, dir < 0 ? 46 : 180, !parted ? 'Closed' : !active ? 'No arc' : flowing ? Math.round(st.pole) + NB + 'V' : 'Out', burning ? 'tg' : 'kt', 'start');
+      const lit = active && st.pole > 0, burning = parted && lit && flowing;
+      text(tx, 230, dir < 0 ? 46 : 180, !parted ? 'Closed' : !lit ? 'No arc' : !flowing ? 'Out' : muted(i, 'arcs') ? '—' : Math.round(st.pole) + NB + 'V', burning ? 'tg' : 'kt', 'start');
     }
     drawPole(74, -1, true);
     drawPole(140, 1, !st.ef);
@@ -384,10 +474,12 @@
     text(tx, 170, 46, 'Chute', 'kt12', 'end');
     text(tx, 200, 113, 'Breaker', 'kt12');
     text(tx, XF, 64, 'Feeder', 'kt12', 'end');
-    if (st.ef) { text(tx, 300, 199, 'Hull', 'kt12'); text(tx, 70, 182, 'Earth fault', 'tw12', 'start'); text(tx, 322, 96, 'Earth fault', 'tw12', 'end'); }
-    else text(tx, 277, 111, 'Short', 'tw12', 'start');
+    if (earth1) { text(tx, 300, 199, 'Hull', 'kt12'); text(tx, 70, 182, 'Earth fault', 'tw12', 'start'); }
+    if (st.ef) text(tx, 322, 96, 'Earth fault', 'tw12', 'end');
+    if (shortOn) text(tx, 277, 111, 'Short', 'tw12', 'start');
     circSvg.setAttribute('aria-label', 'A sketch of ' + (st.ac ? 'an AC' : 'a ' + st.U + ' V battery') + ' board. ' +
-      (st.ef ? 'The negative touches the hull at the battery, and the positive feeder touches the hull past the breaker.' : 'A short joins the two conductors past a two-pole breaker.') + ' ' +
+      (st.ef ? 'The negative touches the hull at the battery, and the positive feeder touches the hull past the breaker.' : earth1 ? 'The negative touches the hull at the battery. No loop is made, so no fault current flows.'
+        : shortOn ? 'A short joins the two conductors past a two-pole breaker.' : 'There is no fault.') + ' ' +
       (!parted ? 'The breaker’s contacts are still closed.' : flowing ? (st.ef ? 'The positive pole arcs in its chute. The negative pole carries no current.' : 'Both poles arc in their chutes.') : 'The contacts are open and the arcs are out.'));
   }
 
@@ -403,6 +495,11 @@
     line(g, 46, 164, 326, 164, 'ax');
     [0, 10, 20, 30, 40].forEach((t) => { line(g, X(t), 164, X(t), 169, 'ax'); text(g, X(t), 180, t === 40 ? '40 ms' : String(t), 'kt12', t === 40 ? 'end' : 'middle'); });
     text(g, 8, 13, 'Current i, kA', 'tm12', 'start');
+    if (noPath(st)) {
+      plotSvg.setAttribute('aria-label', 'A plot of the current in kA against time, 0 to 40 ms. No fault current flows, so it stays empty.');
+      if (!el('card1').hidden) K.labels(plab, [{ x: 186, y: 100, anchor: 'middle', text: 'No fault current flows', class: 'kt' }], { avoid: [] });
+      return;
+    }
     const avoid = [];
     const yP = Y(Ipros(st));
     avoid.push(line(g, 46, yP, 326, yP, 'ref'));
@@ -524,8 +621,50 @@
       (done ? ' ' + o.tested.length + ' of 4 boxes are marked tested' + (o.found ? ', and one is marked with the fault found.' : '.') : ''));
   }
 
+  // ---------- the working panel: built once per screen visit, so each row fades in once, in turn ----------
+  // The formula triangle (Dan, 7 Dec): the product at the top, its two factors side by side; the one you want is covered.
+  function triangle(g, cx, top, w, h, t) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
+    add(g, 'path', { class: 'tri', d: 'M' + r2(cx) + ' ' + r2(top) + ' L' + r2(Rt) + ' ' + r2(bot) + ' L' + r2(L) + ' ' + r2(bot) + ' Z' });
+    line(g, cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    line(g, cx, mid, cx, bot, 'tri');
+    const spot = { t: [cx, mid - h * 0.08], l: [cx - w * 0.16, bot - h * 0.14], r: [cx + w * 0.16, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const p = spot[k];
+      if (t[k] === t.cover) rect(g, p[0] - 11, p[1] - 16, 22, 21, 'cover', 4);
+      else text(g, p[0], p[1], t[k], 'tlet');
+    });
+  }
+  function triSvg(t) {
+    const s = K.svg('svg', { class: 'trisvg', viewBox: '0 0 250 86', role: 'img',
+      'aria-label': 'A formula triangle: ' + t.t + ' at the top, ' + t.l + ' and ' + t.r + ' side by side at the bottom, with ' + t.cover + ' covered. ' + t.b + '.' });
+    triangle(s, 46, 6, 86, 74, t);
+    text(s, 108, 38, t.a + ':', 'tsay', 'start');
+    text(s, 108, 62, t.b, 'tform', 'start');
+    return s;
+  }
+  let wkSt = null, STILL = false;
+  function drawWork(i, st) {
+    const wk = el('work'), d = STEPS[i], rows = !finished && d.work ? d.work() : null;
+    wk.hidden = !rows;
+    if (!rows) { wkSt = null; wk.textContent = ''; return; }
+    if (wkSt === st) return;
+    wkSt = st;
+    wk.textContent = '';
+    const moving = !instant() && !STILL;
+    if (d.tri) {
+      const box = wk.appendChild(K.el('div', {}));
+      box.appendChild(triSvg(d.tri));
+      if (moving) { box.className = 'wk-in'; box.style.animationDelay = rows[0][0] + 's'; }
+    }
+    rows.forEach((r) => {
+      const box = wk.appendChild(K.el('div', {}, [K.el('p', { class: 'wkl' }, r[1]), K.el('p', { class: 'wke' }, r[2])]));
+      if (moving) { box.className = 'wk-in'; box.style.animationDelay = r[0] + 's'; }
+    });
+  }
+
   // ---------- words ----------
-  function say1(st) {
+  function say1(st, i) {
     if (st.cur < tPart(st) - 1e-9) return st.ac ? 'The short has just struck. The current rises with the AC wave until the contacts part at ' + kA1(st.Ip) + '.'
       : 'The short has just struck. The current climbs towards ' + kA1(Ipros(st)) + ' until the contacts part at ' + kA1(st.Ip) + '.';
     if (st.ac) return 'On AC, the current follows its wave down to a natural zero ' + f1(tZero(st)) + NB + 'ms after the contacts part. The arc usually goes out there, whatever its voltage.';
@@ -539,7 +678,7 @@
       return hold + ', less than the battery’s ' + st.U + NB + 'V. The current falls, but levels off at ' + amps(lv) + ', and ' + burn + '.';
     }
     if (ua === st.U) return hold + ', exactly the battery’s ' + st.U + NB + 'V. The current creeps towards zero but never reaches it, so ' + burn + '.';
-    return hold + ', more than the battery’s ' + st.U + NB + 'V. So the current falls to zero ' + f1(tZero(st)) + NB + 'ms after the contacts part, and ' + (one ? 'the arc goes' : 'the arcs go') + ' out.';
+    return hold + ', more than the battery’s ' + st.U + NB + 'V. So the current falls to zero' + (muted(i, 'zero') ? ',' : ' ' + f1(tZero(st)) + NB + 'ms after the contacts part,') + ' and ' + (one ? 'the arc goes' : 'the arcs go') + ' out.';
   }
   function say2(st) {
     const o = outcome(st);
@@ -547,7 +686,7 @@
     if (st.rp < 0.999) return o.pri ? 'Primary injection is driving 1000 A through the CT.' : 'Secondary injection is feeding ' + st.secI + NB + 'A into the relay’s terminals.';
     const t = K.fmt(o.t, { decimals: 2 }) + NB + 's';
     if (!o.pri) return 'Secondary injection fed ' + st.secI + NB + 'A straight into the relay’s terminals. ' + (st.fault === 'tms' ? 'It took ' + t + ' to trip, twice the time it should. Its TMS is set to 1.'
-      : 'It tripped in ' + t + ' and passed. The CT and its wiring stay unproved. With its trip output isolated, so does the breaker trip.');
+      : 'It tripped in ' + t + ' and passed. The CT and its wiring stay unproved. Its trip output was isolated, so the breaker trip stays unproved too.');
     const a = 'Primary injection drove 1000 A through the CT. ';
     if (st.fault === 'ratio') return a + 'The relay saw only 5 A, so it tripped late, in ' + t + '. The CT fitted is 1000/5, not the 500/5 drawn.';
     if (st.fault === 'rev') return a + 'The current reached the relay the wrong way round. The CT is wired backwards. An overcurrent relay ignores direction, so it still tripped in ' + t + '. Directional, differential and earth-fault relays would not.';
@@ -557,8 +696,9 @@
   function sayFor(i) {
     const d = STEPS[i], st = S[i];
     if (!d.show && st.res !== 'right') return '';
+    if (d.say) return d.say(st);
     if (d.card === 1 && hid(i, 'post') && st.cur >= tPart(st) - 1e-9) return 'The current climbed until the contacts parted at ' + kA1(st.Ip) + '. What it does next on DC is hidden for now.';
-    return d.card === 2 ? say2(st) : say1(st);
+    return d.card === 2 ? say2(st) : say1(st, i);
   }
   function richInto(node, s) {
     node.textContent = '';
@@ -611,6 +751,9 @@
     test: K.choice({ id: 'test', label: 'Test', options: [{ value: 'sec', label: 'Secondary' }, { value: 'pri', label: 'Primary' }], value: 'sec', into: '#c-test' }),
     fault: K.choice({ id: 'fault', label: 'Planted fault', options: [{ value: 'none', label: 'None' }, { value: 'ratio', label: 'Wrong CT ratio' }, { value: 'rev', label: 'CT wired backwards' }, { value: 'tms', label: 'TMS set to 1' }], value: 'none', into: '#c-fault' }),
   };
+  // The L ÷ R scale's ends name the time only; the value line above it shows L too.
+  const tauEnds = CTL.tau.el.querySelector('.k-scale');
+  if (tauEnds && tauEnds.children.length === 2) { tauEnds.children[0].textContent = '2' + NB + 'ms'; tauEnds.children[1].textContent = '20' + NB + 'ms'; }
   const CK = Object.keys(CTL);
   const pushed = {};
   CK.forEach((k) => { pushed[k] = CTL[k].get(); });
@@ -626,7 +769,7 @@
     if (k === 'pole') st.pole = +v;
     else if (k === 'tau') st.tau = +v;
     else if (k === 'supply') { st.ac = v === 'AC'; replay(st, 0); }
-    else if (k === 'ef') { st.ef = !!v; replay(st, 'tp'); }
+    else if (k === 'ef') { st.ef = !!v; replay(st, st.faults === 'short' ? 'tp' : 0); }
     else { st[k] = v; st.ran = null; st.rp = 1; st.tw = st.tw.filter((w) => w.k !== 'rp'); }
   }
   // The page moves the controls itself (silently, so it is not taken for Dan's move).
@@ -646,6 +789,7 @@
   function fallText(i) {
     const st = S[i];
     if (hid(i, 'fall')) return '?';
+    if (muted(i, 'fall')) return '—';
     if (st.ac) return 'follows the wave';
     const r = fall(st);
     if (Math.abs(r) < 0.5) return 'holds steady';
@@ -654,10 +798,11 @@
   function zeroText(i) {
     const st = S[i];
     if (hid(i, 'zero')) return '?';
+    if (muted(i, 'zero')) return '—';
     return breaks(st) ? f1(tZero(st)) + NB + 'ms' : 'never';
   }
   const doneRun = (st) => !!st.ran && st.rp >= 0.999;
-  const uaText = (i) => (hid(i, 'ua') ? '?' : Math.round(Ua(S[i])) + NB + 'V');
+  const uaText = (i) => (hid(i, 'ua') ? '?' : muted(i, 'ua') ? '—' : Math.round(Ua(S[i])) + NB + 'V');
   const irText = (i) => { const st = S[i], o = outcome(st); return !doneRun(st) ? '—' : o.I + NB + 'A' + (o.rev ? ', reversed' : ''); };
   const ttText = (i) => { const st = S[i]; return hid(i, 'ttrip') ? '?' : !doneRun(st) ? '—' : K.fmt(outcome(st).t, { decimals: 2 }) + NB + 's'; };
   const resText = (i) => { const st = S[i]; return !st.ran ? 'Not run' : !doneRun(st) ? 'Running' : outcome(st).result; };
@@ -765,7 +910,8 @@
         if (d.end) d.end(st);
       } finally { FAST = false; }
       push();
-      K.refresh();
+      STILL = true;
+      try { K.refresh(); } finally { STILL = false; }
     };
   });
 
@@ -843,6 +989,7 @@
     nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
     el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
     if (c1) { paintCirc(i, st); paintPlot(i, st); } else paintChain(i, st);
+    drawWork(i, st);
     kick();
   });
 
@@ -889,12 +1036,12 @@
       K.near(STEPS[I.trip].answer, +tripT(20, TMS).toFixed(2), 1e-9) && eq(sl(I.trip), [+tripT(20, 1).toFixed(2), +EXPECT.toFixed(2)]) && outcome(mk({ ran: 'sec', secI: 20 })).result === 'Pass' &&
       STEPS[I.trip].want === '1.65 s' && STEPS[I.fall].want === '300 A per ms' && K.near(Lmh(at4({})), 0.2, 1e-9) && K.near(HALF, 8.333, 0.001);
   });
-  K.check('Each puzzle opens unanswered and gives nothing away: screens 2, 4 and 10 hide the current after parting, screen 6 shows ? for the arc voltage with its slider held back, screen 8 ? for the fall rate, screen 12 ? for the trip time; screen 1 hides the DC current after parting too', () => {
+  K.check('Each puzzle opens unanswered and gives nothing away: After the contacts part, Where it levels off and One pole hide the current after parting, Volts per pole shows ? for the arc voltage with its slider held back, How fast it falls ? for the fall rate, Secondary trip time ? for the trip time; No current zero hides the DC current after parting too', () => {
     const keep = S;
     try {
       S = STEPS.map((d, i) => fresh(i));
       return DO.every((i) => S[i].res === null && S[i].pick === null) && hid(I.after, 'post') && hid(I.after, 'fall') && hid(I.after, 'zero') &&
-        hid(I.lvl, 'post') && hid(I.pole, 'ua') && !live(I.pole, 'pole') && hid(I.fall, 'fall') && !live(I.fall, 'tau') && hid(I.one, 'post') && hid(I.one, 'zero') &&
+        hid(I.lvl, 'post') && hid(I.lvl, 'fall') && hid(I.one, 'fall') && hid(I.pole, 'ua') && !live(I.pole, 'pole') && hid(I.fall, 'fall') && !live(I.fall, 'tau') && hid(I.one, 'post') && hid(I.one, 'zero') &&
         hid(I.trip, 'ttrip') && hid(I.zero, 'post') && !hid(I.zero, 'ua') && outcome(S[I.which]).result === 'Pass' && S[I.acr].ac === true;
     } finally { S = keep; }
   });

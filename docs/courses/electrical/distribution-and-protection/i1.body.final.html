@@ -66,6 +66,9 @@
   svg .tm12 { font: 600 12px var(--k-font); fill: var(--k-accent); }
   svg .kt { font: 400 13px var(--k-font); fill: var(--k-muted); }
   svg .dip { font: 600 12px var(--k-font); fill: var(--k-warn); }
+  /* The VIR triangle: V at the top, I and R side by side, the covered letter as a block. */
+  svg .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  svg .cover { fill: var(--k-accent2); }
 </style>
 
 <p class="lead">A single-line diagram of an example main switchboard, with a 440 V busbar in two halves, three generator sets and a 115 V board.</p>
@@ -170,6 +173,9 @@
   const SPOT = { f11: [26, 198], f13: [134, 198], f21: [202, 198], f1f: [50, 362], f2f: [106, 362], f3f: [208, 362], f4f: [270, 362], em: [236, 486], busA: [60, BUS_Y], busB: [284, BUS_Y] };
   const PLACE = { f11: 'pump 1’s cable', f13: 'the air conditioning’s cable', f21: 'pump 2’s cable', f1f: 'the main lighting’s cable', f2f: 'the cabin sockets’ cable', f3f: 'the galley’s cable', f4f: 'the accommodation fans’ cable', em: 'the emergency lighting’s cable', busA: 'busbar half A', busB: 'busbar half B' };
   const TRAY = [318, 512];
+  // The paths that keep pump 1 running, from G1 and from G3.
+  const TRACE = [[[36, 58], [36, BUS_Y], [26, BUS_Y], [26, 218]], [[106, 58], [106, BUS_Y], [26, BUS_Y]]];
+  const TRACE_TIE = [[[224, 58], [224, BUS_Y], [26, BUS_Y], [26, 218]]];
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const listOf = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
 
@@ -268,85 +274,109 @@
   const A_PT = lostBy(board({ dev: Object.assign({ Q12: false }, PTDEV), pt: true }));
   const A_TIE = kA(shares(board(B_TIE), 'Q5'));
   const A_ALL = kA(shares(board({ fault: 'f13', dev: { Q5: true } }), 'Q13'));
+  // The worked example on the Shares add screen: the tie open, a short right at Q11's terminals.
+  const W_B = { fault: 'f11' };
+  const W_SETS = feeders(board(W_B));
+  const W_LINES = [['Trace', 'Q11 = ' + W_SETS.join(' + ')],
+    ['Fill in', 'Q11 = ' + W_SETS.map(() => SHARE).join(' + ') + ' kA'],
+    ['Add', 'Q11 = ' + kA(shares(board(W_B), 'Q11')) + ' kA']];
+  // The dip, read off the VIR triangle: cover V, fill in a short's almost-nothing R, work it out.
+  const DIP_LINES = [['Cover V', 'V = I × R'], ['Fill in', 'V ≈ I × 0'], ['Work out', 'V ≈ 0']];
+  // With the tie closed, every set has a path to pump 1.
+  const B_ONE = { dev: { Q5: true } };
+  const P1_PATHS = liveMap(board(B_ONE)).f11.length;
+  const WORD = ['no', 'one', 'two', 'three', 'four'];
+  // The question on All the shares: the sets whose paths pass Q13.
+  const Q13_SETS = feeders(board({ fault: 'f13', dev: { Q5: true } }));
   const STEPS = [
+    { name: 'Follow the path', show: true, trace: TRACE, dur: 3.2,
+      text: 'Why is pump 1 running? Follow its cable back to a set. The rule: a load has supply while a path of closed breakers joins it to a running set. Here the path runs from G1, through Q1 and along busbar half A. Then it runs down through Q11 to pump 1. G3 gives it a second path, through Q3. A load goes dark only when every path to it is broken.' },
     { name: 'Still there?', kind: 'pick', fx: 0.3,
       task: 'Bus-tie Q5 is open. Which loads does G2 feed?',
       opts: ['Only half B’s: pump 2, the galley, the fans and the emergency lighting', 'Every load on the board, through both halves', 'Half A’s, alongside G1 and G3'],
       want: 'Only half B’s: pump 2, the galley, the fans and the emergency lighting',
-      hint: 'An open tie breaks the only path from G2 to half A.',
+      hint: 'Start at G2 and follow its closed breakers. An open tie breaks the only path from G2 to half A.',
       hints: { 'Every load on the board, through both halves': 'An open tie breaks the only path from G2 to half A.', 'Half A’s, alongside G1 and G3': 'G2’s breaker Q2 joins it to half B. G1 and G3 are the sets on half A.' },
       rightFb: 'Still there.',
-      why: 'A load has supply while a path of closed breakers joins it to a running set. With Q5 open, G2’s only path runs along busbar B.',
+      why: 'First, start at G2. Q2 is closed, so G2 feeds busbar B. Next, follow busbar B to the tie. Q5 is open, so the path stops there. Last, list what hangs from busbar B: pump 2, the galley, the fans and the emergency lighting.',
       read: 'Bus-tie Q5 is open. Which loads does G2 feed?' },
-    { name: 'Two halves', show: true, halves: true, dur: 2.6,
-      text: 'The main busbar is split into halves, A and B. Where a ship’s propulsion runs on the main supply, the rules ask for at least two parts. Bus-tie Q5 joins them. With Q5 closed, every set can feed every load and share it. With Q5 open, a fault on one half leaves the other at full voltage. This board runs with Q5 open. Pump 1 sits on half A, fed by G1 and G3. Its twin, pump 2, sits on half B, fed by G2. Lose one half, and the other pump runs on.' },
-    { name: 'One breaker opens', kind: 'typed', field: 'q12', unit: 'loads', mark: 'Q12', fx: 1.4, open: { Q12: false },
+    { name: 'Two halves', show: true, halves: true, dur: 3.0,
+      text: 'Why split the busbar? So one fault cannot take down the whole board. Where a ship’s propulsion runs on the main supply, the class rules a ship is built to ask for at least two parts. This busbar has two halves, A and B. Bus-tie Q5 joins them. Close Q5, and every set can feed every load. Open Q5, and a fault on one half leaves the other at full voltage. This board runs with Q5 open.' },
+    { name: 'Twin pumps', show: true, pumps: true, base: { dev: { Q1: false, Q3: false } }, from: {}, lag: 1.0, dur: 3.0,
+      text: 'So where do the two pumps go? One on each half. Pump 1 hangs from half A, fed by G1 and G3. Its twin, pump 2, hangs from half B, fed by G2. Now half A loses both its sets. Q1 and Q3 open, and every load past them goes dark. Pump 2 runs on, because half B has its own set.' },
+    { name: 'One breaker opens', still: false, kind: 'typed', field: 'q12', unit: 'loads', mark: 'Q12', fx: 1.4, open: { Q12: false },
       task: 'Q12 feeds T1, which steps 440 V down to 115 V for a small board. The tie is open and there is no fault. Q12 opens. How many loads lose supply?',
       answer: A_Q12,
       slips: [{ value: A_Q12 - 1, hint: 'T1 feeds the whole 115 V board, so both of its loads go.' },
         { value: A_HALF, hint: 'Only what lies past Q12 goes. Busbar A stays live, so pump 1 and the air conditioning run on.' }],
-      hint: 'Follow the line down from Q12 and count the lamps past it.',
-      why: 'Q12 feeds T1, and T1 feeds the 115 V board. That board has two loads: the main lighting and the cabin sockets. Both lose supply. Busbar A stays live from G1 and G3.',
+      hint: 'Start at Q12 and follow the line down. Count the loads that only Q12 feeds.',
+      why: 'First, follow the line down from Q12. It feeds T1, and T1 feeds the 115 V board. Next, count that board’s loads: the main lighting and the cabin sockets. Last, check busbar A. G1 and G3 keep it live, so nothing else goes. That makes ' + A_Q12 + ' loads.',
       read: 'Q12 feeds T1, which steps 440 V down to 115 V for a small board. The tie is open and there is no fault. Q12 opens. How many loads lose supply?' },
-    { name: 'Preference trip', show: true, ntags: true, dur: 2.4, end: (st) => setPtOn(st.b),
-      text: 'Each load’s tag says how much it matters. E is an emergency load, fed from the emergency board. Ess is essential, like the pumps and the main lighting. N is non-essential, like the galley and the air conditioning. If the main supply is overloaded or partly fails, the preference trip disconnects the non-essential circuits. That keeps the running sets within what they can carry. Tap Preference trip. The four N loads go dark, and every other load stays on.',
+    { name: 'Preference trip', show: true, ntags: true, base: { dev: PTDEV, pt: true }, from: {}, lag: 2.0, dur: 3.4, end: (st) => setPtOn(st.b),
+      text: 'What goes first when the sets cannot carry every load? Each load’s tag answers that. E is an emergency load, fed from the emergency board. Ess is essential, like the pumps and the main lighting. N is non-essential, like the galley. The rule: if the main supply is overloaded or partly fails, the preference trip disconnects the N circuits. Here it opens their four breakers. Every other load stays on.',
       read: 'Preference trip is on, so the four N loads are dark. They are the cabin sockets, the air conditioning, the galley and the accommodation fans. Every other load stays on.' },
-    { name: 'Two at once', kind: 'typed', field: 'pt', unit: 'loads', mark: 'Q12', fx: 1.4, open: { Q12: false }, base: { dev: PTDEV, pt: true },
+    { name: 'Two at once', still: false, kind: 'typed', field: 'pt', unit: 'loads', mark: 'Q12', fx: 1.4, open: { Q12: false }, base: { dev: PTDEV, pt: true },
       task: 'Preference trip has operated. Then Q12 opens as well. How many loads are now without supply?',
       answer: A_PT,
       slips: [{ value: A_PT + 1, hint: 'The cabin sockets were already off. Count each load once.' },
         { value: A_Q12, hint: 'The four N loads are still off from the preference trip. Add the ones Q12 takes.' },
         { value: PT_TRIP.length, hint: 'The main lighting sits past Q12 too, and it was still on.' }],
-      hint: 'Count the four N loads, then add any load past Q12 that was still lit.',
-      why: 'Preference trip took off the four N loads. Q12 then takes the 115 V board, with the main lighting and the cabin sockets. The sockets were already off. Only the main lighting is new. 4 + 1 = 5 loads.',
+      hint: 'Start with the four N loads already off. Then add any load past Q12 that was still on.',
+      why: 'First, the preference trip has taken off the ' + PT_TRIP.length + ' N loads. Next, Q12 takes the 115 V board: the main lighting and the cabin sockets. The sockets were already off, so only the lighting is new. Last, add them: ' + PT_TRIP.length + ' + ' + (A_PT - PT_TRIP.length) + ' = ' + A_PT + ' loads.',
       read: 'Preference trip has operated. Then Q12 opens as well. How many loads are now without supply?' },
-    { name: 'A short', show: true, target: 'f11', dur: 1.3, end: (st) => { st.b.fault = 'f11'; },
-      text: 'Drag the fault onto pump 1’s cable, just past Q11. A short is a path of almost no resistance. So every running set with a closed path to it drives a large current into it. Arrows run from G1 and G3 through Q1 and Q3. They run along busbar A and through Q11 into the fault. Those three breakers outline, because each one carries fault current. The tie is open, so G2 has no path and sends nothing.',
-      read: 'A fault sits on pump 1’s cable, with the tie open. Arrows run from G1 and G3 through Q1, Q3 and Q11 into the fault. Those three breakers outline. G2 sits behind the open tie and sends nothing.' },
-    { name: 'Same half', kind: 'pick', fx: 0.3, base: { fault: 'f11' },
+    { name: 'A short', show: true, grow: true, base: { fault: 'f11' }, dur: 3.0, end: (st) => { st.b.fault = 'f11'; },
+      text: 'What happens when a cable shorts? A short is a path of almost no resistance. So every set with a path to it drives a large current in. This short sits on pump 1’s cable, just past Q11. First, G1’s current runs through Q1 onto busbar A. Next, G3’s runs through Q3 and joins it. Last, both run through Q11 into the fault. An outline marks each breaker carrying it. G2 sends nothing, because the open tie breaks its path.',
+      read: 'A short sits on pump 1’s cable, with the tie open. Arrows run from G1 and G3 through Q1, Q3 and Q11 into the fault. An outline marks each of those breakers. G2 sits behind the open tie and sends nothing.' },
+    { name: 'The busbar dips', show: true, dip: true, base: { fault: 'f11' }, dur: 3.4, end: (st) => { st.b.fault = 'f11'; },
+      text: 'What does a short do to the voltage near it? It pulls it down. The rule: a short drags down the busbar it hangs from. The VIR triangle shows why. First, cover V: side by side means multiply, so V = I × R. Next, fill in R: a short has almost none, so V ≈ I × 0. Last, work it out: V is almost nothing at the short. Busbar A sits right beside it, so it falls too.' },
+    { name: 'Same half', still: false, kind: 'pick', fx: 0.3, base: { fault: 'f11' },
       task: 'Q13 feeds the air conditioning, on the same half. With this fault on, what happens to the voltage at Q13?',
       opts: ['It dips, with the whole of half A', 'It stays at 440 V, since the fault is on another feeder', 'It dips, and so does all of half B'],
       want: 'It dips, with the whole of half A',
-      hint: 'The fault current flows out of G1 and G3 and drags busbar A down. Q13 hangs from busbar A too.',
-      hints: { 'It stays at 440 V, since the fault is on another feeder': 'The fault current flows out of G1 and G3 and drags busbar A down. Q13 hangs from busbar A too.', 'It dips, and so does all of half B': 'The tie is open, so G2 sends no current to the fault, and half B stays normal.' },
-      why: 'A set driving that much current drops much of its voltage inside its own windings. With no cable in between, busbar A’s voltage falls hard, nearly to nothing. Every feeder on it falls too. Half B sits on its own set, behind an open tie.',
+      hint: 'Use the dip rule: a short drags down the busbar it hangs from. Which busbar does Q13 hang from?',
+      hints: { 'It stays at 440 V, since the fault is on another feeder': 'A short drags down the busbar it hangs from. Q13 hangs from busbar A too.', 'It dips, and so does all of half B': 'The tie is open, so half B is not joined to the short. Half B stays normal.' },
+      why: 'First, use the dip rule. V = I × R is almost nothing at the short, so busbar A falls. Next, Q13 hangs from busbar A, so it dips with it. Last, check half B. The tie is open, so half B sits on its own set and stays normal.',
       read: 'A fault sits on pump 1’s cable, with the tie open. Q13 feeds the air conditioning, on the same half. What happens to the voltage at Q13?' },
-    { name: 'Close the tie', show: true, grow: true, base: { fault: 'f11' }, dur: 2.0, end: (st) => { st.b.dev.Q5 = true; },
-      text: 'Keep the fault on pump 1’s cable and tap Bus-tie Q5 to close it. A third arrow joins. It runs from G2 through Q2 and across Q5 onto busbar A. Q2 and Q5 outline too. Now both halves dip, and this close to the fault they fall nearly to nothing. Each arrow carries one set’s share. Where arrows meet, their currents add. So Q11 carries all three shares at once. Each set’s breaker carries only its own.',
-      read: 'The tie is closed. A third arrow runs from G2 through Q2 and across Q5 to the fault. Both halves dip. Q11 carries all three sets’ shares. Each set’s breaker carries only its own.' },
-    { name: 'Through the tie', kind: 'typed', field: 'tie', unit: 'kA', fx: 1.4, reveal: true, base: B_TIE,
-      task: 'The tie is closed and all three sets run. A fault sits right at Q11’s terminals. Say each set sends 5 kA into it, roughly a 630 kVA set’s share. What current flows through bus-tie Q5?',
+    { name: 'Close the tie', show: true, base: { fault: 'f11', dev: { Q5: true } }, from: { fault: 'f11' }, lag: 0.4, t0: 0.9, dipAt: 1.9, dur: 3.4, end: (st) => { st.b.dev.Q5 = true; },
+      text: 'What changes when the tie closes? G2 gains a path to the fault. First, Q5 closes. Next, a third arrow runs from G2, through Q2 and across Q5 onto busbar A. Q2 and Q5 get outlines too. Last, both halves dip. The closed tie joins half B to busbar A, right beside the short. Each arrow is one set’s share of the fault current.',
+      read: 'The tie is closed. A third arrow runs from G2 through Q2 and across Q5 to the fault. Both halves dip. Each arrow is one set’s share of the fault current.' },
+    { name: 'Shares add', show: true, grow: true, work: true, base: W_B, dipAt: 1.4, dur: 3.6, end: (st) => { st.b.fault = 'f11'; },
+      text: 'How much current does Q11 carry? Use Kirchhoff’s current law: what flows into a junction flows out. So where arrows meet, their currents add. A share stays whole on its only path. Take the tie open, with the short right at Q11’s terminals. Say each set sends ' + SHARE + ' kA. First, trace the paths: ' + W_LINES[0][1] + '. Next, fill in their shares: ' + W_LINES[1][1] + '. Last, add them: ' + W_LINES[2][1] + '. Each set’s own breaker carries just its ' + SHARE + ' kA.' },
+    { name: 'Through the tie', still: false, kind: 'typed', field: 'tie', unit: 'kA', fx: 1.4, reveal: true, base: B_TIE,
+      task: 'The tie is closed and all three sets run. A fault sits right at Q11’s terminals. Say each set sends 5 kA into it. What current flows through bus-tie Q5?',
       answer: A_TIE,
       slips: [{ value: kA(1) / 2, hint: 'G2’s share does not halve at the tie. All of it has to cross to reach the fault.' },
         { value: kA(3) / 2, hint: 'That splits the total evenly at the tie. Only G2’s share crosses it.' },
         { value: kA(3), hint: 'That is the total, which Q11 carries. G1 and G3 reach busbar A without crossing the tie.' },
         { value: kA(2), hint: 'That is G1’s and G3’s shares together. They are already on half A, so they never cross the tie.' }],
       hint: 'Trace each set’s path to the fault. Which paths cross Q5?',
-      why: 'G1 and G3 sit on half A, beside the fault. Only G2 is on half B, so only its share crosses the tie. All 5 kA of it crosses, because the tie is its only way to the fault.',
-      read: 'The tie is closed and all three sets run. A fault sits right at Q11’s terminals. Each set sends 5 kA into it, roughly a 630 kVA set’s share. What current flows through bus-tie Q5?' },
-    { name: 'Who should open?', show: true, grow: true, base: B_TIE, markAfter: 'Q11', dur: 2.2, end: (st) => { st.b.dev.Q11 = false; },
-      text: 'Every outlined breaker carries fault current, so any of them could open. But each one loses a different amount. Open Q1 or Q3, and the other sets still feed the fault. Open Q5, and half B recovers but half A stays dipped. Open Q11, and the fault ends. Only pump 1 is lost, and pump 2 runs on. So the breaker that should open is the one nearest the fault. Tap Q11 to open it. The arrows stop and both halves return to normal.',
-      read: 'Q11 is open, and the fault is cleared. The arrows have stopped and both halves are back to normal. Only pump 1 is dark. Its twin, pump 2 on half B, runs on.' },
-    { name: 'Nearest the fault', kind: 'pick', fx: 1.4, base: { fault: 'f2f' }, open: { F2: false },
-      task: 'A fault sits on the cabin sockets’ cable, just past F2. Which breaker should open?',
-      opts: ['F2, the cabin sockets’ own breaker', 'Q12, the feeder to T1', 'Q1 and Q3, the sets’ breakers'],
-      want: 'F2, the cabin sockets’ own breaker',
-      hint: 'That clears it, but it takes the main lighting off too. Pick the breaker nearest the fault.',
-      hints: { 'Q12, the feeder to T1': 'That clears it, but it takes the main lighting off too. Pick the breaker nearest the fault.', 'Q1 and Q3, the sets’ breakers': 'That blacks out the whole of half A to clear one circuit.' },
-      why: 'The fault current runs from G1 and G3 through Q1 and Q3, then Q12, T1 and F2. Every breaker on that path carries fault current. F2 is nearest the fault, so opening it loses only the cabin sockets.',
-      read: 'The tie is open. A fault sits on the cabin sockets’ cable, just past F2. Which breaker should open?' },
-    { name: 'All the shares', kind: 'typed', field: 'q13', unit: 'kA', fx: 1.4, reveal: true, base: { fault: 'f13', dev: { Q5: true } },
+      why: 'First, trace G1 and G3. They sit on half A, beside the fault, so they never cross the tie. Next, trace G2. It sits on half B, and Q5 is its only way to the fault. Last, a share stays whole on its only path. So all of G2’s ' + kA(1) + ' kA crosses Q5: ' + A_TIE + ' kA.',
+      read: 'The tie is closed and all three sets run. A fault sits right at Q11’s terminals. Each set sends 5 kA into it. What current flows through bus-tie Q5?' },
+    { name: 'One board', show: true, trace: TRACE_TIE, traceAt: [[1.0, 1.4]], ringAt: 2.4, base: B_ONE, from: {}, lag: 0.4, dur: 3.2, end: (st) => { st.b.dev.Q5 = true; },
+      text: 'How many paths reach pump 1 once the tie is closed? ' + cap(WORD[P1_PATHS]) + ', one from each set. Here Q5 closes. G2’s path runs through Q2, along half B and across Q5. Then it runs along half A and down through Q11 to pump 1. Every feeder gains a path from every set in the same way. So a fault on any feeder draws a share from every running set.' },
+    { name: 'All the shares', still: false, kind: 'typed', field: 'q13', unit: 'kA', fx: 1.4, reveal: true, base: { fault: 'f13', dev: { Q5: true } },
       task: 'The tie is closed and all three sets run. A fault sits right at Q13’s terminals. Each set sends 5 kA into it. What current flows through Q13?',
       answer: A_ALL,
       slips: [{ value: kA(1), hint: 'That is one set’s share. Q13 carries every share at once.' },
         { value: kA(2), hint: 'G2’s share crosses the closed tie and passes through Q13 too.' },
         { value: kA(3) / 2, hint: 'Shares add where paths meet. None of them halves on the way to the fault.' }],
-      hint: 'Trace a path from each set to the fault. Which of them pass through Q13?',
-      why: 'G1 and G3 feed busbar A directly. G2’s share crosses the closed tie. All three then pass through Q13 to reach the fault. 5 + 5 + 5 = 15 kA. Each set’s breaker carries only its own 5 kA.',
+      hint: 'Use Kirchhoff’s current law. Trace a path from each set to the fault, then add every share that passes Q13.',
+      why: 'First, trace the paths: Q13 = ' + Q13_SETS.join(' + ') + ', with G2’s share crossing the closed tie. Next, fill in the shares: Q13 = ' + Q13_SETS.map(() => SHARE).join(' + ') + ' kA. Last, add them: Q13 = ' + A_ALL + ' kA.',
       read: 'The tie is closed and all three sets run. A fault sits right at Q13’s terminals. Each set sends 5 kA into it. What current flows through Q13?' },
+    { name: 'Who should open?', show: true, base: { fault: 'f11', dev: { Q5: true, Q11: false } }, from: B_TIE, lag: 1.4, dipAt: 1.8, dur: 3.4, end: (st) => { st.b.dev.Q11 = false; },
+      text: 'Every outlined breaker carries fault current. So which one should open? The one whose opening loses least. Open Q1 or Q3, and the other sets still feed the fault. Open Q5, and half A stays dipped. Open Q11, and only pump 1 is lost. The rule: the breaker nearest the fault opens. That is discrimination. It is the same discrimination you design for at home, where the circuit’s MCB trips before the cut-out fuse. Here Q11 opens. The arrows stop, both halves recover and pump 2 runs on.',
+      read: 'Q11 is open, and the fault is cleared. The arrows have stopped and both halves are back to normal. Only pump 1 is dark. Its twin, pump 2 on half B, runs on.' },
+    { name: 'Nearest the fault', kind: 'pick', fx: 1.4, base: { fault: 'f2f' }, open: { F2: false },
+      task: 'A fault sits on the cabin sockets’ cable, just past F2. Which breaker should open?',
+      opts: ['F2, the cabin sockets’ own breaker', 'Q12, the feeder to T1', 'Q1 and Q3, the sets’ breakers'],
+      want: 'F2, the cabin sockets’ own breaker',
+      hint: 'Find every breaker on the fault’s path. Then choose the one nearest the fault.',
+      hints: { 'Q12, the feeder to T1': 'That clears it, but it takes the main lighting off too. The breaker nearest the fault loses less.', 'Q1 and Q3, the sets’ breakers': 'That blacks out the whole of half A to clear one circuit.' },
+      why: 'First, trace the fault current: from G1 and G3, through Q1 and Q3, then Q12, T1 and F2. Next, every breaker on that path carries fault current. Last, F2 is nearest the fault, so opening it loses only the cabin sockets.',
+      read: 'The tie is open. A fault sits on the cabin sockets’ cable, just past F2. Which breaker should open?' },
   ];
   STEPS.forEach((d) => { if (d.kind === 'typed') d.want = d.answer + ' ' + d.unit; });
-  const I = { still: 0, halves: 1, q12: 2, pref: 3, pt: 4, fault: 5, same: 6, tie: 7, q5: 8, clear: 9, f2: 10, q13: 11 };
+  const I = { path: 0, still: 1, halves: 2, twins: 3, q12: 4, pref: 5, pt: 6, fault: 7, dip: 8, same: 9, tie: 10, add: 11, q5: 12, one: 13, q13: 14, clear: 15, f2: 16 };
   const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
   const FINISH = 'A fault draws current from every running set, through every closed breaker on its path. It dips every busbar it can reach. The breaker nearest the fault should open, so the fault is isolated at the lowest level possible without a blackout.';
   const CLASSNK = 'https://ww2.eagle.org/content/dam/eagle/rules-and-resources/vendor-rule-books/Electric%20Motor%20Generator.pdf';
@@ -360,13 +390,14 @@
     const d = STEPS[i], st = blank();
     st.b = board(d.base);
     if (d.show && d.grow) { st.was = clone(st.b); st.was.fault = null; }
+    if (d.show && d.from) st.was = board(d.from);
     return st;
   }
   let S = STEPS.map((d, i) => fresh(i));
   let finished = false, lastStep = -1, lastDone = false, T = Infinity, motionEnd = 0, drag = null;
   const arr = (t0) => K.arrive(T, t0, K.SOFT);
   const prog = (t0, dur) => (T === Infinity ? 1 : K.clamp((T - t0) / dur, 0, 1));
-  const halvesHidden = (i) => i === I.fault || (i === I.same && S[i].res !== 'right');
+  const halvesHidden = (i) => i === I.fault || i === I.dip || (i === I.same && S[i].res !== 'right');
   const loadsHidden = (i) => STEPS[i].unit === 'loads' && S[i].res !== 'right';
   const arrowsHidden = (i) => !!STEPS[i].reveal && S[i].res !== 'right';
   const tapsOn = (i) => !!STEPS[i].show || S[i].res === 'right';
@@ -374,27 +405,35 @@
   // What the sheet shows now: blades, live lines, the fault arrows and outlines, and the step's marks.
   function look(i) {
     const d = STEPS[i], st = S[i], b = st.b, moving = T !== Infinity, demo = !!d.show && !st.touched && moving;
-    const L = { open: {}, node: {}, arrows: [], gone: [], ring: {}, glow: [1, 1, 1], nt: {}, target: 1, after: 1 };
+    const L = { open: {}, node: {}, arrows: [], gone: [], ring: {}, glow: [1, 1, 1], nt: {}, target: 1, after: 1, trace: (d.trace || []).map(() => 1), tring: 1, pumps: 1, work: [1, 1, 1], dip: [1, 1, 1, 1], dipFrom: null };
     const m = liveMap(b), was = moving && st.was ? st.was : null;
+    // A demonstration's own move waits lag seconds, so every part arrives after the screen opens.
+    const o = demo ? (d.lag || 0) : 0;
     DORDER.forEach((k) => { L.open[k] = b.dev[k] ? 0 : 1; });
     Object.keys(NODES).forEach((n) => { L.node[n] = m[n].length ? 1 : 0; });
     if (was) {
-      const wm = liveMap(was), pb = K.ease(prog(0, 0.45)), pl = K.ease(prog(0.2, 0.5));
+      const wm = liveMap(was), pb = K.ease(prog(o, 0.45)), pl = K.ease(prog(o + 0.2, 0.5));
       DORDER.forEach((k) => { if (was.dev[k] !== b.dev[k]) L.open[k] = K.lerp(was.dev[k] ? 0 : 1, L.open[k], pb); });
       Object.keys(NODES).forEach((n) => { L.node[n] = K.lerp(wm[n].length ? 1 : 0, L.node[n], pl); });
     }
     const now = arrowsHidden(i) ? [] : arrowsOf(b), before = was ? arrowsOf(was) : now;
     const had = new Set(before.map((a) => a.key)), has = new Set(now.map((a) => a.key));
-    const t0 = d.grow && !st.touched ? 0.3 : 0.15;
+    const t0 = d.show && !st.touched ? (d.t0 || 0.4) : 0.15;
     now.forEach((a) => { a.p = was && !had.has(a.key) ? K.ease(prog(t0, 1.0)) : 1; L.arrows.push(a); });
-    if (was) before.forEach((a) => { if (!has.has(a.key)) { a.p = 1; a.alpha = 1 - prog(0, 0.4); if (a.alpha > 0.001) L.gone.push(a); } });
+    if (was) before.forEach((a) => { if (!has.has(a.key)) { a.p = 1; a.alpha = 1 - prog(o, 0.4); if (a.alpha > 0.001) L.gone.push(a); } });
     L.arrows.concat(L.gone).forEach((a) => {
       const v = a.alpha != null ? a.alpha : K.clamp(a.p * 1.6 - 0.6, 0, 1);
       a.devs.forEach((k) => { L.ring[k] = Math.max(L.ring[k] || 0, v); });
     });
-    if (d.halves) L.glow = [0.3, 1.0, 1.7].map((t) => (demo ? arr(t) : 1));
-    if (d.ntags) LORDER.filter((l) => LOAD[l].tag === 'N').forEach((l, k) => { L.nt[l] = demo ? arr(0.3 + 0.4 * k) : 1; });
-    if (d.target) L.target = demo ? arr(0.3) : 1;
+    // the halves keep their old state until the motion that changes them has arrived
+    if (was && demo && d.dipAt && T < d.dipAt) L.dipFrom = was;
+    if (d.halves) L.glow = [0.4, 1.1, 1.8].map((t) => (demo ? arr(t) : 1));
+    if (d.ntags) LORDER.filter((l) => LOAD[l].tag === 'N').forEach((l, k) => { L.nt[l] = demo ? arr(0.4 + 0.4 * k) : 1; });
+    if (d.target) L.target = demo ? arr(0.4) : 1;
+    if (d.trace && demo) { L.trace = (d.traceAt || [[0.4, 1.2], [1.8, 0.8]]).map((t) => K.ease(prog(t[0], t[1]))); L.tring = arr(d.ringAt || 1.6); }
+    if (d.dip && demo) L.dip = [0.5, 1.2, 1.9, 2.6].map((t) => arr(t));
+    if (d.pumps && demo) L.pumps = arr(0.4);
+    if (d.work && demo) L.work = [1.5, 2.1, 2.7].map((t) => arr(t));
     if (d.markAfter) L.after = demo ? arr(1.4) : 1;
     return L;
   }
@@ -492,6 +531,49 @@
     x0 = Math.max(2, x0 - p); x1 = Math.min(338, x1 + p);
     K.fade(rect(g, x0, y0 - p, x1 - x0, y1 - y0 + 2 * p, cls, 7), a, 0);
   }
+  // A path drawn as far as p (0 to 1) along its straight runs.
+  function cut(pts, p) {
+    const out = [pts[0]];
+    let total = 0;
+    for (let k = 1; k < pts.length; k++) total += Math.abs(pts[k][0] - pts[k - 1][0]) + Math.abs(pts[k][1] - pts[k - 1][1]);
+    let left = total * p;
+    for (let k = 1; k < pts.length && left > 0; k++) {
+      const a = pts[k - 1], c = pts[k], l = Math.abs(c[0] - a[0]) + Math.abs(c[1] - a[1]), f = Math.min(1, left / l);
+      out.push([a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f]);
+      left -= l;
+    }
+    return out;
+  }
+  // The worked example's numbered steps: a number, a short name, then the whole expression again.
+  function drawWork(g, y0, a, lines, x0, xe) {
+    const x = x0 || 18, ex = xe || 84;
+    (lines || W_LINES).forEach((w, k) => {
+      const grp = add(g, 'g'), y = y0 + 26 * k;
+      circle(grp, x, y - 4.5, 9, 'sym'); text(grp, x, y, String(k + 1), 'tg');
+      text(grp, x + 16, y, w[0], 'tg', 'start'); text(grp, ex, y, w[1], 't13', 'start');
+      K.fade(grp, a[k], 0);
+    });
+  }
+  // The VIR triangle (Dan, 7 Dec: "V at the top, I and R at the bottom. Cover whichever one you want").
+  function triangle(g, cx, top, w, h, cover) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
+    path(g, 'M' + r3(cx) + ' ' + r3(top) + ' L' + r3(Rt) + ' ' + r3(bot) + ' L' + r3(L) + ' ' + r3(bot) + ' Z', 'tri');
+    line(g, cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    line(g, cx, mid, cx, bot, 'tri');
+    const spot = { V: [cx, mid - h * 0.06], I: [cx - w * 0.16, bot - h * 0.14], R: [cx + w * 0.16, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const p = spot[k];
+      if (k === cover) rect(g, p[0] - 10, p[1] - 14, 20, 18, 'cover', 4);
+      else text(g, p[0], p[1], k, 't15b');
+    });
+  }
+  // The dip: the triangle with V covered, then the three numbered steps under it.
+  function drawDip(g, a) {
+    const tg = add(g, 'g');
+    triangle(tg, 34, 440, 56, 42, 'V');
+    K.fade(tg, a[0], 0);
+    drawWork(g, 500, a.slice(1), DIP_LINES, 18, 98);
+  }
   function drawMarker(g, x, y) {
     circle(g, x, y, 9, 'fault');
     poly(g, [[x + 2, y - 6], [x - 2.5, y + 0.5], [x + 2.5, y - 0.5], [x - 2, y + 6]], 'bolt');
@@ -516,6 +598,7 @@
     ['hl', 'halo', 'pale', 'live', 'sym', 'lamp', 'arw', 'text', 'mark', 'key', 'flt', 'hit'].forEach((n) => { G[n] = add(g, 'g'); });
     // highlights behind: the two halves, the N tags
     if (d.halves) ['busA', 'busB'].forEach((n, k) => { K.fade(poly(G.halo, NODES[n].bus, 'halo'), lk.glow[k], 0); });
+    if (d.trace) d.trace.forEach((pts, k) => { if (lk.trace[k] > 0.001) poly(G.halo, cut(pts, lk.trace[k]), 'halo'); });
     LORDER.forEach((l) => { if (lk.nt[l] > 0) hlBehind(G.hl, LOAD[l].x, LOAD[l].y + 46, LOAD[l].tag, 'tm12', lk.nt[l]); });
     // lines: pale underneath, bold ink over them as far as each is live
     Object.keys(NODES).forEach((n) => {
@@ -543,7 +626,7 @@
     text(W, 336, 14, 'Not connected', 'tm12', 'end');
     text(W, 170, 78, '440 V', 'tg');
     // a half that dips says so in red, in place of its name
-    const dipped = (h) => !halvesHidden(i) && halfState(b, h) === 'Dipped';
+    const dipped = (h) => !halvesHidden(i) && halfState(lk.dipFrom || b, h) === 'Dipped';
     if (dipped('busA')) text(W, 64, 117, 'A dipped', 'dip'); else text(W, 66, 117, 'Half A', 't13');
     if (dipped('busB')) text(W, 262, 117, 'B dipped', 'dip'); else text(W, 262, 117, 'Half B', 't13');
     DORDER.forEach((k) => {
@@ -561,7 +644,9 @@
     if (d.halves) markDev(G.mark, 'Q5', lk.glow[2], 'ring');
     if (d.mark && st.res !== 'right') markDev(G.mark, d.mark, 1, 'ring', 4);
     if (d.markAfter && b.dev[d.markAfter] && b.fault) markDev(G.mark, d.markAfter, lk.after, 'ring', 4);
-    drawKey(G.key, 486);
+    if (d.trace) K.fade(circle(G.mark, LOAD.p1.x, LOAD.p1.y, 19, 'ring'), lk.tring, 0);
+    if (d.pumps) ['p1', 'p2'].forEach((l) => K.fade(circle(G.mark, LOAD[l].x, LOAD[l].y, 19, 'ring'), lk.pumps, 0));
+    if (d.work) drawWork(G.key, 494, lk.work); else if (d.dip) drawDip(G.key, lk.dip); else drawKey(G.key, 486);
     // the fault marker: in its tray, on a cable, or under his finger
     rect(G.flt, 300, 490, 36, 66, 'tray', 8);
     text(G.flt, 318, 548, 'Fault', 'tm12');
@@ -783,7 +868,9 @@
   // ---------- the page ----------
   K.model((p) => {
     const i = K.clamp(Math.round(p.step), 0, STEPS.length - 1), b = S[i].b;
-    return { halfA: halfState(b, 'busA'), halfB: halfState(b, 'busB'), feeding: feeders(b).length, dark: darkLoads(b).length };
+    // A word readout shows the model's value as it is, so a hidden half reads ? here, not only in fmt.
+    const hid = halvesHidden(i);
+    return { halfA: hid ? '?' : halfState(b, 'busA'), halfB: hid ? '?' : halfState(b, 'busB'), feeding: feeders(b).length, dark: darkLoads(b).length };
   });
   el('finish').textContent = FINISH;
   K.update((p) => {
@@ -891,7 +978,7 @@
     const keep = S;
     try {
       S = STEPS.map((d, i) => fresh(i));
-      return DO.every((i) => S[i].res === null && S[i].pick === null) && loadsHidden(I.q12) && loadsHidden(I.pt) && halvesHidden(I.fault) && halvesHidden(I.same) && !halvesHidden(I.tie) && arrowsHidden(I.q5) && arrowsHidden(I.q13) && !arrowsHidden(I.clear);
+      return DO.every((i) => S[i].res === null && S[i].pick === null) && loadsHidden(I.q12) && loadsHidden(I.pt) && halvesHidden(I.fault) && halvesHidden(I.dip) && halvesHidden(I.same) && !halvesHidden(I.tie) && arrowsHidden(I.q5) && arrowsHidden(I.q13) && !arrowsHidden(I.clear);
     } finally { S = keep; }
   });
   K.check('Every demonstration settles within 4.5 s of its screen opening, and every answer’s motion within 2.5 s', () =>

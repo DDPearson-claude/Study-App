@@ -1,0 +1,1233 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done, .work { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; }
+  /* The picture and the puzzle: stacked on a phone, side by side when there is room. */
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  .pane .dev { max-width: 26rem; margin: 0 auto; }
+  .pane .dev + .wrap { margin-top: 6px; }
+  .wrap { position: relative; max-width: 26rem; margin-inline: auto; }
+  svg.pic { display: block; width: 100%; max-width: 26rem; margin-inline: auto; height: auto; -webkit-user-select: none; user-select: none; }
+  svg.pic * { pointer-events: none; }
+  /* Touch areas over the drawing: the fault handle's track, and the curve itself. */
+  .grip { position: absolute; touch-action: none; border-radius: 10px; }
+  .grip:focus { outline: none; }
+  .grip:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; }
+  .fgrip { cursor: ew-resize; }
+  .pgrip { cursor: move; }
+  .ctl { max-width: 26rem; margin-inline: auto; display: grid; gap: 12px; }
+  .grp .k-label { margin: 0 0 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ctl .row .k-btn { flex: 1 1 6.5rem; min-height: 44px; white-space: normal; }
+  .sw .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .spins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 8px 16px; }
+  .spin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+  .spin .nm { flex: 1 1 6rem; font-weight: 600; }
+  .spin .ud { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .spin .ud .k-btn { width: 44px; min-width: 44px; height: 44px; padding: 0; font-size: 1.25rem; line-height: 1; }
+  .spin .val { min-width: 4.8rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ghint { margin: 0; }
+  .side .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 10px; }
+  .work { font-variant-numeric: tabular-nums; line-height: 1.65; }
+  .work p { margin: 0; }
+  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+
+  /* The chart */
+  .pic .grid { stroke: var(--k-line); stroke-width: 1; }
+  .pic .ax { stroke: var(--k-muted); stroke-width: 1.2; }
+  .pic .crv { fill: none; stroke: var(--k-ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .pic .ghost { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-dasharray: 6 5; }
+  .pic .gcrv { fill: none; stroke: var(--k-accent); stroke-width: 2.2; stroke-dasharray: 7 5; }
+  .pic .fline { stroke: var(--k-accent2); stroke-width: 2; }
+  .pic .guide { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .pic .dot { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  .pic .knob { fill: var(--k-accent2); }
+  .pic .knobr { fill: none; stroke: var(--k-on-accent2); stroke-width: 1.6; }
+  .pic .ring { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2; }
+  .pic text { paint-order: stroke fill; stroke: var(--k-bg); stroke-width: 3.5px; stroke-linejoin: round; }
+  .pic .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .pic .hd { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .pic .lab { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .pic .ky { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  /* A label the fault line has to cross sits on a paper-coloured plate, so the line never runs through its words. */
+  .pic .plate { fill: var(--k-bg); stroke: none; }
+  /* The worked pictures: a formula triangle, and sums written again after each numbered step. */
+  .pic .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .pic .cover { fill: var(--k-accent2); }
+  .pic .tb { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .pic .wt { font: 400 15px var(--k-font); fill: var(--k-ink); }
+  .pic .big { font: 700 19px var(--k-font); fill: var(--k-ink); }
+  .pic .big.nv { fill: var(--k-accent2); }
+</style>
+
+<p class="lead">Q11, an example 400 A breaker, and a relay rated 5 A fed by a CT, each drawn as a curve of time against current.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="board">
+      <figure class="pane">
+        <p class="k-label dev" id="dev"></p>
+        <div class="wrap" id="wrap">
+          <svg class="pic" id="csvg" viewBox="0 0 340 362" width="100%" role="img" aria-label=""><g id="cart"></g></svg>
+          <div class="grip pgrip" id="pgrip" aria-hidden="true" hidden></div>
+          <div class="grip fgrip" id="fgrip" role="slider" aria-label="Fault current" tabindex="-1" hidden></div>
+        </div>
+        <div class="ctl" id="ctl">
+          <div class="grp" id="modeGrp"><p class="k-label">Mode</p><div class="row sw" id="modeRow"></div></div>
+          <div class="spins" id="tripSpins"></div>
+          <div class="grp" id="swGrp"><p class="k-label">Switches</p><div class="row sw" id="swRow"></div></div>
+          <div class="grp" id="ctGrp"><p class="k-label">CT</p><div class="row sw" id="ctRow"></div></div>
+          <div class="grp" id="crvGrp"><p class="k-label">Curve</p><div class="row sw" id="crvRow"></div></div>
+          <div class="spins" id="relSpins"></div>
+          <p class="k-hint ghint" id="ghint"></p>
+        </div>
+      </figure>
+      <div class="side">
+        <div class="k-readouts" id="outs"></div>
+        <div class="work" id="work"></div>
+        <p class="say" id="say"></p>
+        <div class="row tools" id="tools"></div>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every setting is an example. The curves are sketches of the rules, not a maker’s data.</p>
+
+<script>
+  // ---------- the chart: current 100 A to 100 kA, time 0.01 s to 1000 s, both on power-of-ten scales ----------
+  const PL = 44, PR = 330, PT = 26, PB = 276, VBH = 362;
+  const DX = (PR - PL) / 3, DY = (PB - PT) / 5;
+  const TICKY = PB + 15, HY = PB + 40, HR = 17, TITLEY = PB + 78, TITLE0 = PB + 40, VB0 = PB + 50;
+  let vbh = VBH;
+  const xI = (a) => PL + (Math.log10(a) - 2) * DX;
+  const yT = (t) => PB - (Math.log10(t) + 2) * DY;
+  const Iof = (x) => Math.pow(10, (x - PL) / DX + 2);
+  const Tof = (y) => Math.pow(10, (PB - y) / DY - 2);
+  const SNAPS = [];
+  [100, 1000, 10000].forEach((dec) => [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8].forEach((m) => SNAPS.push(Math.round(m * dec))));
+  SNAPS.push(100000);
+  const snapFault = (a) => SNAPS.reduce((b, v) => (Math.abs(Math.log(v / a)) < Math.abs(Math.log(b / a)) ? v : b), SNAPS[0]);
+  const EPS = 1e-9;
+
+  // ---------- the trip unit's rule: Q11, an example 400 A breaker ----------
+  const LT_K = 360, INST_T = 0.02, G_PU = 120, G_T = 0.2;
+  const TRIP0 = { L: 320, S: 1200, Sd: 0.2, Ip: 2500, Ion: true, G: false };
+  const RANGE = { L: [160, 400, 20], S: [600, 3000, 100], Sd: [0.1, 0.4, 0.1], Ip: [1500, 10000, 500] };
+  // Each part's own time at a current (Infinity where it never trips).
+  function tripParts(c, a) {
+    return { L: a > c.L ? LT_K * Math.pow(c.L / a, 2) : Infinity, S: a >= c.S ? c.Sd : Infinity, I: c.Ion && a >= c.Ip ? INST_T : Infinity };
+  }
+  // Which part trips Q11: each part takes over above its own pickup. Long-time handles overload below
+  // the short-time pickup; above it short-time waits its delay; above the instantaneous pickup, 0.02 s.
+  function tripAt(c, a) {
+    if (a == null) return { t: null, on: 'none' };
+    if (c.Ion && a >= c.Ip) return { t: INST_T, on: 'I' };
+    if (a >= c.S) return { t: c.Sd, on: 'S' };
+    if (a > c.L) return { t: LT_K * Math.pow(c.L / a, 2), on: 'L' };
+    return { t: null, on: 'none' };
+  }
+  const ceil500 = (s) => Math.max(RANGE.Ip[0], Math.ceil(s / 500 - EPS) * 500);
+  // S pickup pushes I pickup along: I pickup never sits below it.
+  const fixTrip = (c) => { c.Ip = Math.max(c.Ip, ceil500(c.S)); return c; };
+  const snapTo = (v, step, lo, hi) => +K.clamp(Math.round(v / step) * step, lo, hi).toFixed(6);
+  function bumpVal(k, v, dir) {
+    if (RANGE[k]) { const R = RANGE[k]; return snapTo(v + dir * R[2], R[2], R[0], R[1]); }
+    if (k === 'plug') return snapTo(v + dir * 25, 25, 50, 200);
+    return snapTo(v + dir * 0.05, 0.05, 0.05, 1);
+  }
+
+  // ---------- the relay's rule: rated 5 A, fed by a CT ----------
+  const IR = 5, PSM_MAX = 20, T_TOP = 1000;
+  const CURVES = {
+    SI: { k: 0.14, a: 0.02, name: 'Standard inverse', btn: 'Standard' },
+    VI: { k: 13.5, a: 1, name: 'Very inverse', btn: 'Very' },
+    EI: { k: 80, a: 2, name: 'Extremely inverse', btn: 'Extremely' },
+  };
+  const ORDER = ['SI', 'VI', 'EI'], CTS = [200, 500, 1000], RELK = ['ct', 'curve', 'plug', 'tms'];
+  const REL0 = { ct: 500, curve: 'SI', plug: 50, tms: 0.1 };
+  const tCurve = (cv, tms, psm) => tms * CURVES[cv].k / (Math.pow(psm, CURVES[cv].a) - 1);
+  // Is = plug % of 5 A (secondary); × the CT ratio for primary amps. Secondary = fault ÷ ratio. PSM = secondary ÷ Is.
+  function relay(c, f) {
+    const R = c.ct / IR, Is = c.plug / 100 * IR, o = { R, Is, IsP: Is * R, sec: null, psm: null, t: null };
+    if (f == null) return o;
+    o.sec = f / R; o.psm = o.sec / Is;
+    if (o.psm > 1 + EPS && o.psm <= PSM_MAX + EPS) o.t = tCurve(c.curve, c.tms, o.psm);
+    return o;
+  }
+  const startPsm = (cv, tms) => Math.pow(1 + tms * CURVES[cv].k / T_TOP, 1 / CURVES[cv].a);   // where it drops below 1000 s
+
+  // ---------- numbers as the lesson writes them ----------
+  const fx = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d);
+  const trim = (v, d) => String(+(+v).toFixed(d));
+  const fmtA = (a, mode) => ((mode === 'trip' ? a >= 1000 : a >= 10000) ? trim(a / 1000, 2) + ' kA' : trim(a, 0) + ' A');
+  const clean = (s) => String(s).replace(/\[\^\d+\]/g, '');
+  const opt3 = (o, want, h1, h2) => { const w = o.filter((x) => x !== want), m = {}; m[w[0]] = h1; m[w[1]] = h2; return m; };
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const OI = ['Nothing: waiting longer can only help', 'That the incomer can carry the fault for its whole short-time delay', 'That its long-time pickup is above the load'];
+  const OP = ['The TMS', 'The curve', 'The plug setting'];
+  const OJ = ['They set the current where it starts', 'They set how long it waits', 'They set how big a fault it can break'];
+  // Figures the new screens quote, worked from the relay's rule (never typed).
+  const tFix = (over, f) => fx(relay(Object.assign({}, REL0, over), f).t, 2);
+  const P10 = Math.pow(10, 0.02).toFixed(4), P10M = (Math.pow(10, 0.02) - 1).toFixed(4), T10 = tFix({ tms: 1 }, 2500);
+  const T8 = tFix({}, 2000), T8X2 = tFix({ tms: 0.2 }, 2000);
+  const T8V = tFix({ curve: 'VI' }, 2000), T8E = tFix({ curve: 'EI' }, 2000), T2 = tFix({}, 500), T2V = tFix({ curve: 'VI' }, 500), T2E = tFix({ curve: 'EI' }, 500);
+  // The opening recall: 2000 A in the primary of the 500/5 CT; the opening picture of Three parts stands at 1 kA, on long-time.
+  const F_CT = 2000, F_PARTS = 1000;
+  const STEPS = [
+    { name: 'Still there?', kind: 'typed', field: 'ct', unit: 'A', decimals: 0, bare: true, base: { mode: 'work', pic: 'ct' },
+      task: 'A 500/5 CT carries 2000 A in its primary. What current flows round its secondary?',
+      answer: 20, want: '20 A',
+      slips: [{ value: 400, hint: 'That divides by 5 alone. 500/5 is 100 to 1.' }, { value: 4, hint: 'That divides by 500 alone. 500/5 is 100 to 1, so divide by 100.' }],
+      hint: 'Read the ratio first. 500/5 is 100 to 1, so divide the primary current by 100.', rightFb: 'Still there.',
+      why: 'First, read the ratio: 500 ÷ 5 = 100, so the CT steps the current down 100 to 1. Last, divide: 2000 ÷ 100 = 20 A.',
+      read: 'A 500/5 CT carries 2000 A in its primary. What current flows round its secondary?' },
+    { name: 'Three parts', show: true, demo: 'parts', base: { mode: 'trip', fault: F_PARTS }, ctl: ['mode', 'fault', 'L', 'S', 'Sd', 'Ip'],
+      text: 'How long should a breaker wait at this current? A trip unit answers with a curve of time against current. Your fuses and MCBs each had one fixed curve. Q11’s trip unit draws its curve in three parts, and each part moves. Long-time trips sooner as the overload grows. Short-time waits a set delay, so a breaker nearer the fault clears it first. Instantaneous trips with no deliberate delay. The rule: the highest pickup the current has passed sets the time.',
+      read: 'Q11’s curve has three parts. Long-time handles overload. Short-time waits a set delay. Instantaneous has none. The highest pickup the current has passed sets the time. At ' + fmtA(F_PARTS, 'trip') + ', that is long-time.' },
+    { name: 'Which part trips?', kind: 'typed', field: 'tq', unit: 's', decimals: 1, base: { mode: 'trip', fault: 2000 }, hide: ['trip', 'on'],
+      task: 'Q11 is set to L 320 A, S 1.2 kA with a 0.2 s delay, and I 2.5 kA. A 2 kA fault flows. How long does Q11 wait?',
+      answer: 0.2, want: '0.2 s',
+      slips: [{ value: 9.2, hint: 'That is the long-time part. Past the short-time pickup, short-time takes over.' }, { value: 0.02, hint: '2 kA is short of the 2.5 kA instantaneous pickup.' }],
+      hint: 'Compare 2 kA with each pickup in turn. The highest pickup it has passed sets the time.',
+      why: 'First, 2 kA is past the 320 A long-time pickup and the 1.2 kA short-time pickup. Next, it is short of the 2.5 kA instantaneous pickup. Last, so short-time has taken over, and Q11 waits its 0.2 s delay. Long-time alone would take 360 × (320 ÷ 2000)² = 9.2 s.',
+      read: 'Q11 is set to L 320 A, S 1.2 kA with a 0.2 s delay, and I 2.5 kA. A 2 kA fault flows. How long does Q11 wait?' },
+    { name: 'The earth-fault part', show: true, demo: 'move', base: { mode: 'trip', fault: 2000 }, ctl: ['mode', 'fault', 'G'],
+      text: 'What about a fault to earth? A fourth part, G, watches earth-fault current. Here G switches on, and a dashed earth-fault curve joins the chart. G can only act on real earth-fault current. So it works on an earthed board. On an insulated board, a first earth fault draws very little. You met that in Insulated systems. Grade G as carefully as the other parts.',
+      read: 'With G on, a dashed earth-fault curve joins Q11’s curve. It is labelled G: earth-fault current only.',
+      end: (st) => { st.trip.G = true; } },
+    { name: 'Switch instantaneous off', show: true, demo: 'move', base: { mode: 'trip', fault: 10000 }, ctl: ['mode', 'fault', 'Ion', 'Sd'],
+      text: 'What happens if you switch instantaneous off? Here it switches off. The short-time step runs on to the right edge. A 10 kA fault now waits the 0.2 s delay, not 0.02 s. That is ten times as long. The heat is I²t: the current squared, times the time. Same current, ten times the time, so ten times the heat. The breaker must carry the fault for all of it.',
+      read: 'With instantaneous off, the short-time step runs on to the right edge. A 10 kA fault now waits 0.2 s, not 0.02 s.',
+      end: (st) => { st.trip.Ion = false; } },
+    { name: 'Switch it off?', kind: 'pick', base: { mode: 'trip', fault: 10000 },
+      cap: 'The chart shows Q11 alone. Lesson 5 draws the two curves together.',
+      task: 'An incomer’s instantaneous region overlaps Q11’s. So both trip on a big fault. Someone suggests switching the incomer’s instantaneous off. What must be checked first?',
+      opts: OI, want: OI[1], hints: opt3(OI, OI[1], 'Waiting longer lets the fault’s I²t grow. Something must survive that.', 'Long-time handles overload. This fault is far bigger.'),
+      why: 'First, with I off, the incomer waits its whole short-time delay on the biggest fault. Next, the I²t grows with every bit of that wait. Last, so check the incomer is rated to carry that current for that time.',
+      read: 'An incomer’s instantaneous region overlaps Q11’s. So both trip on a big fault. Someone suggests switching the incomer’s instantaneous off. What must be checked first? The chart shows Q11 alone. Lesson 5 draws the two curves together.' },
+    { name: 'A relay', show: true, base: { mode: 'relay', rel: { plug: 100 }, fault: null }, ctl: ['mode', 'ct'],
+      text: 'A relay makes the same decision from outside the breaker. A CT feeds it a small copy of the line current. When its time runs out, it trips the breaker through its trip coil. At what current does the relay wake up? That is its plug setting, Is, said “I s”. It is a percentage of the relay’s rated 5 A. At 100%, Is is 5 A. A 500/5 CT is 100 to 1, so that is 500 A in the primary.',
+      read: 'At 100% on a 500/5 CT, the relay starts at 5 A, or 500 A in the primary. Its curve begins at 500 A.' },
+    { name: 'How many times?', show: true, fixed: true, demo: 'work', base: { mode: 'work', pic: 'times' },
+      text: 'How many times its start current is the relay seeing? That is the plug setting multiplier, PSM.[^1] Use a triangle: I, the current the relay sees, on top, with PSM and Is side by side. Cover PSM. I sits over Is, so PSM = I ÷ Is. Take a 2000 A fault on the 500/5 CT, plug 100%. First, step down the CT: 2000 ÷ 100 = 20 A. Next, find Is: 100% of 5 A is 5 A. Last, divide: PSM = 20 ÷ 5 = 4.',
+      read: 'PSM worked for a 2000 A fault on a 500/5 CT at plug 100%. The CT steps it down to 20 A. Is is 5 A. So PSM = 20 ÷ 5 = 4.',
+      say: 'Keep I and Is on one side of the CT. On the primary side, 2000 ÷ 500 gives the same 4.',
+      end: () => {} },
+    { name: 'Work the PSM', kind: 'typed', field: 'psm', unit: '', decimals: 0, base: { mode: 'relay', fault: 2000 }, hide: ['psm', 't'],
+      task: 'The plug is now at 50%. The fault is still 2000 A in the primary of the 500/5 CT. What is the PSM?',
+      answer: 8, want: '8',
+      slips: [{ value: 4, hint: 'That divides by the full 5 A. At 50%, it starts at 2.5 A.' }, { value: 0.08, hint: 'That divides secondary amps by a primary setting. Keep both on one side.' }, { value: 800, hint: 'That divides primary amps by a secondary setting. Keep both on one side.' }],
+      hint: 'Step down the CT: 2000 ÷ 100 = 20 A. Then find Is in secondary amps: 50% of 5 A. Then cover PSM in the triangle and divide.',
+      why: 'First, step down the CT: 2000 ÷ 100 = 20 A. Next, find Is: 50% × 5 A = 2.5 A. Last, cover PSM, so I sits over Is: PSM = 20 ÷ 2.5 = 8. On the primary side, 2000 ÷ 250 A gives 8 too.',
+      read: 'The plug is now at 50%. The fault is still 2000 A in the primary of the 500/5 CT. What is the PSM?' },
+    { name: 'The time rule', show: true, base: { mode: 'relay', rel: { tms: 1 }, fault: 2500 }, ctl: ['mode', 'fault', 'tms'],
+      text: 'Once the relay has woken, how long does it wait? It works that out from PSM. The rule is t = TMS × k ÷ (PSM^α − 1). Say it as: the time is TMS times k, divided by one less than PSM to the power alpha. TMS is the time multiplier setting. It scales every time on the curve. The constants k and α fix the curve’s shape. Standard inverse uses k = 0.14 and α = 0.02.[^2]',
+      read: 'At PSM 10 and TMS 1, the working reads t = 1.00 × 0.14 ÷ (10^0.02 − 1) = ' + T10 + ' s.' },
+    { name: 'Check the rule', show: true, fixed: true, demo: 'work', base: { mode: 'work', pic: 'check' },
+      text: 'Check the rule at PSM 10 and TMS 1. PSM 10 means ten times the start current. First, work the power: 10^0.02 = ' + P10 + '. Next, take 1 away: ' + P10 + ' − 1 = ' + P10M + '. Last, divide: 1 × 0.14 ÷ ' + P10M + ' = ' + T10 + ' s. Engineers use this as a check: standard inverse gives about 3 s at ten times setting and TMS 1.[^3]',
+      read: 'The rule checked at PSM 10 and TMS 1. 10^0.02 is ' + P10 + '. Take 1 away to get ' + P10M + '. Then 1 × 0.14 ÷ ' + P10M + ' = ' + T10 + ' s, about 3 s.',
+      say: 'About 3 s at ten times setting and TMS 1 is the quick check on any working.',
+      end: () => {} },
+    { name: 'How long?', kind: 'typed', field: 'tsi', unit: 's', decimals: 2, base: { mode: 'relay', fault: 2000 }, hide: ['t'],
+      task: 'Back to PSM 8 and the 2000 A fault. Standard inverse, TMS 0.1. How long does the relay wait? Give it to two decimal places.',
+      answer: 0.33, want: '0.33 s',
+      slips: [{ value: 3.3, hint: 'That leaves out TMS. Multiply by 0.1.' }, { value: 0.19, hint: 'Those are very inverse constants. Standard is 0.14 and 0.02.' }, { value: 0.35, hint: 'Keep four decimals in 8^0.02. It is 1.0425.' }],
+      hint: 'Start with the power, as in the check. Work 8^0.02 to four decimals, then take 1 away.',
+      why: 'First, work the power: 8^0.02 = 1.0425. Next, take 1 away: 1.0425 − 1 = 0.0425. Last, divide: t = 0.1 × 0.14 ÷ 0.0425 = 0.33 s.',
+      read: 'Back to PSM 8 and the 2000 A fault. Standard inverse, TMS 0.1. How long does the relay wait?' },
+    { name: 'The plug slides it', show: true, demo: 'move', base: { mode: 'relay', fault: 2000 }, ctl: ['mode', 'fault', 'plug'],
+      text: 'What does the plug do to the curve? For a given TMS, the time depends only on PSM. So double the plug, and every point on the curve needs double the current. On this chart each power of ten is the same width. So doubling moves every point the same step right. The whole curve slides sideways. That is why a relay’s own chart puts PSM along the bottom. One curve then serves every plug.',
+      read: 'From 50% to 100%, the curve slides right of its ghost. At 2000 A the trip time rises from 0.33 s to 0.50 s.',
+      end: (st) => { st.ghost = Object.assign({}, st.rel); st.rel.plug = 100; } },
+    { name: 'TMS lifts it', show: true, demo: 'move', base: { mode: 'relay', fault: 2000 }, ctl: ['mode', 'fault', 'tms'],
+      text: 'What does TMS do to the curve? It multiplies every time on it. Double the TMS and every wait doubles. The start current stays where it was. So the curve slides straight up. At 2000 A, PSM 8, the wait goes from ' + T8 + ' s to ' + T8X2 + ' s.',
+      read: 'From TMS 0.1 to 0.2, the curve slides straight up from its ghost. At 2000 A the trip time doubles from ' + T8 + ' s to ' + T8X2 + ' s.',
+      end: (st) => { st.ghost = Object.assign({}, st.rel); st.rel.tms = 0.2; } },
+    { name: 'Where it starts', kind: 'pick', base: { mode: 'relay', fault: null },
+      task: 'The relay now starts at 250 A in the primary. You want it to ignore everything up to 450 A. Which setting do you change?',
+      opts: OP, want: OP[2], hints: opt3(OP, OP[2], 'TMS slides the curve up or down. It still starts at 250 A.', 'Every curve starts at the same Is. Only the shape changes.'),
+      why: 'First, the plug setting is Is, the current the relay starts at. Next, at 50% it starts at 250 A, so at 100% it starts at 500 A, above 450 A. Last, TMS and the curve change only how long it waits.',
+      read: 'The relay now starts at 250 A in the primary. You want it to ignore everything up to 450 A. Which setting do you change?' },
+    { name: 'Curve shapes', show: true, demo: 'move', base: { mode: 'relay', fault: 2000 }, ctl: ['mode', 'fault', 'curve'],
+      text: 'Which curve shape should you pick? Very and extremely inverse fall more steeply than standard. Very inverse uses k = ' + CURVES.VI.k + ' and α = ' + CURVES.VI.a + '. Extremely inverse uses ' + CURVES.EI.k + ' and ' + CURVES.EI.a + '. On a big fault, steeper means faster. At 2000 A, PSM 8, standard waits ' + T8 + ' s, very ' + T8V + ' s and extremely ' + T8E + ' s.',
+      read: 'Very inverse falls more steeply than the standard curve’s ghost. At 2000 A it waits ' + T8V + ' s, against standard’s ' + T8 + ' s.',
+      end: (st) => { st.ghost = Object.assign({}, st.rel); st.rel.curve = 'VI'; } },
+    { name: 'The order flips', show: true, demo: 'move', base: { mode: 'relay', fault: 500 }, ctl: ['mode', 'fault', 'curve'],
+      text: 'Now take a small overcurrent: 500 A, PSM 2. The order flips. Standard waits ' + T2 + ' s, very ' + T2V + ' s and extremely ' + T2E + ' s. So the rule is: a steeper curve waits longer on a small overcurrent and acts faster on a big fault. That is why extremely inverse suits grading with fuses. It also rides through switch-on surges on feeders such as pumps.[^8]',
+      read: 'At 500 A the order flips. Very inverse waits ' + T2V + ' s, against standard’s ' + T2 + ' s.',
+      end: (st) => { st.ghost = Object.assign({}, st.rel); st.rel.curve = 'VI'; } },
+    { name: 'The incomer', kind: 'typed', field: 'inc', unit: 's', decimals: 2, base: { mode: 'relay', rel: { ct: 1000, curve: 'VI', plug: 100, tms: 0.2 }, fault: 2000 }, hide: ['sec', 'psm', 't'],
+      task: 'An incomer’s relay has a 1000/5 CT, plug 100%, very inverse, TMS 0.2. Very inverse uses k = 13.5 and α = 1. A 2 kA fault flows. How long does it wait? Give it to two decimal places.',
+      answer: 2.7, want: '2.70 s',
+      slips: [{ value: 13.5, hint: 'That leaves out TMS.' }, { value: 1.35, hint: 'Take 1 from PSM before dividing.' }],
+      hint: 'Start with the CT. 1000/5 is 200 to 1, so find the secondary current, then the PSM.',
+      why: 'First, step down the CT: 2000 ÷ 200 = 10 A. Next, at 100% the relay starts at 5 A, so PSM = 10 ÷ 5 = 2. Then work the power: 2^1 = 2. Then take 1 away: 2 − 1 = 1. Last, divide: t = 0.2 × 13.5 ÷ 1 = 2.70 s.',
+      read: 'An incomer’s relay has a 1000/5 CT, plug 100%, very inverse, TMS 0.2. Very inverse uses k = 13.5 and α = 1. A 2 kA fault flows. How long does it wait?' },
+    { name: 'Same kind of job', kind: 'pick', base: { mode: 'trip', fault: 2000 },
+      task: 'Q11’s short-time delay and a relay’s TMS do the same kind of job. What is it?',
+      opts: OJ, want: OJ[1], hints: opt3(OJ, OJ[1], 'That is the job of a pickup or a plug setting.', 'Breaking capacity is the breaker’s rating, Icu. No setting changes it.'),
+      why: 'First, a pickup or a plug says where each device starts. Next, a delay or a TMS says how long it waits once it has. Last, so Q11’s short-time delay and a relay’s TMS both set how long it waits.',
+      read: 'Q11’s short-time delay and a relay’s TMS do the same kind of job. What is it?' },
+  ];
+  const IX = { ct: 0, parts: 1, tq: 2, earth: 3, sw: 4, off: 5, relay: 6, times: 7, psm: 8, rule: 9, check: 10, tsi: 11, jobs: 12, lift: 13, start: 14, shapes: 15, flip: 16, inc: 17, same: 18 };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const KEYS = ['fault', 'trip', 'on', 'sec', 'psm', 't'];
+  const TRIP_ALL = ['mode', 'fault', 'L', 'S', 'Sd', 'Ip', 'Ion', 'G'], REL_ALL = ['mode', 'fault', 'ct', 'curve', 'plug', 'tms'];
+  const DUR = { move: 0.5, partsDelay: 0.3, partGap: 0.6, partFade: 0.5, demoDelay: 0.8, demo: 1.2, work: 3.0, soft: 0.35 };
+  const FINISH = 'A trip unit and a relay answer one question. How long should the breaker wait at this current? A pickup or a plug setting says where each part starts. A delay or a TMS says how long it waits once it has.';
+  const URL1 = 'https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf';
+  const URL2 = 'https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants';
+  const URL4 = 'https://etemengineering.ca/articles/circuit-breaker-lsi-lsig';
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+
+  // ---------- each step's state ----------
+  function mk(b) {
+    b = b || {};
+    return { mode: b.mode || 'trip', pic: b.pic || null, trip: Object.assign({}, TRIP0, b.trip || {}), rel: Object.assign({}, REL0, b.rel || {}), fault: b.fault == null ? null : b.fault,
+      ghost: null, pick: null, res: null, why: false, tries: 0, shown: false, fbText: '', touched: false };
+  }
+  const fresh = (i) => mk(STEPS[i].base);
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false;
+  const idx = (v) => K.clamp(Math.round(v), 0, STEPS.length - 1);
+  const live = (i) => !finished && !!STEPS[i].show && !STEPS[i].fixed;
+  const ctlOf = (i) => (S[i].mode === STEPS[i].base.mode ? STEPS[i].ctl || [] : S[i].mode === 'trip' ? TRIP_ALL : REL_ALL);
+  const hasCtl = (i, c) => live(i) && ctlOf(i).includes(c);
+  const hiddenK = (i, k) => (STEPS[i].hide || []).includes(k) && S[i].res !== 'right';
+  const dotHidden = (i) => hiddenK(i, S[i].mode === 'trip' ? 'trip' : 't');
+  const relLive = (i) => S[i].mode === 'relay' && (hasCtl(i, 'plug') || hasCtl(i, 'tms'));
+  const plotLive = (i) => (S[i].mode === 'trip' ? ['L', 'S', 'Sd', 'Ip'].some((k) => hasCtl(i, k)) : relLive(i));
+  function values(st) {
+    const v = { fault: '—', trip: '—', on: '—', sec: '—', psm: '—', t: '—' }, f = st.fault;
+    if (f == null || st.mode === 'work') return v;
+    if (st.mode === 'trip') {
+      const r = tripAt(st.trip, f);
+      v.fault = fmtA(f, 'trip'); v.trip = r.t == null ? 'no trip' : fx(r.t, 2) + ' s'; v.on = r.on;
+    } else {
+      const r = relay(st.rel, f);
+      v.sec = fx(r.sec, 1) + ' A';
+      v.psm = r.psm <= 1 + EPS ? 'no trip' : r.psm > PSM_MAX + EPS ? 'past 20' : fx(r.psm, 2);
+      v.t = r.t == null ? v.psm : fx(r.t, 2) + ' s';
+    }
+    return v;
+  }
+
+  // ---------- words: the working, the .say line ----------
+  const NB = '\u00a0';   // a number and its unit stay on one line
+  function workLines(i, st) {
+    const out = [];
+    if (st.mode !== 'relay' || hiddenK(i, 'sec') || STEPS[i].bare) return out;
+    const r = relay(st.rel, st.fault), C = CURVES[st.rel.curve], hp = hiddenK(i, 'psm');
+    if (!hp) out.push('Is = ' + st.rel.plug + '% × 5' + NB + 'A = ' + trim(r.Is, 2) + NB + 'A, or ' + trim(r.IsP, 0) + NB + 'A primary');
+    if (st.fault == null) return out;
+    out.push('Secondary = ' + trim(st.fault, 0) + ' ÷ ' + trim(st.rel.ct / IR, 0) + ' = ' + trim(r.sec, 2) + NB + 'A');   // the CT ratio, read as so many to 1
+    if (hp) return out;
+    if (r.psm <= 1 + EPS) { out.push('PSM = ' + trim(r.sec, 2) + ' ÷ ' + trim(r.Is, 2) + ' = ' + fx(r.psm, 2) + '. That is not above 1, so no trip.'); return out; }
+    out.push('PSM = ' + trim(r.sec, 2) + ' ÷ ' + trim(r.Is, 2) + ' = ' + fx(r.psm, 2));
+    if (hiddenK(i, 't')) return out;
+    if (r.psm > PSM_MAX + EPS) { out.push('PSM is past 20, where the curve stops.'); return out; }
+    out.push('t = ' + fx(st.rel.tms, 2) + ' × ' + C.k + ' ÷ (' + trim(r.psm, 2) + '^' + C.a + ' − 1) = ' + fx(r.t, 2) + NB + 's');
+    return out;
+  }
+  function ghostNote(st) {
+    const g = st.ghost, c = st.rel;
+    if (!g) return '';
+    if (g.curve !== c.curve) return 'The dashed ghost is the ' + CURVES[g.curve].name.toLowerCase() + ' curve. The new one falls ' + (ORDER.indexOf(c.curve) > ORDER.indexOf(g.curve) ? 'more' : 'less') + ' steeply.';
+    const a = relay(g, null).IsP, b = relay(c, null).IsP;
+    const side = b > a + EPS ? 'right' : b < a - EPS ? 'left' : '', up = c.tms > g.tms + EPS ? 'up' : c.tms < g.tms - EPS ? 'down' : '';
+    if (side && up) return 'The curve has slid ' + side + ' and ' + up + ' from its dashed ghost.';
+    if (side) return 'The curve now sits ' + side + ' of its dashed ghost. It starts at ' + fmtA(b, 'relay') + '.';
+    if (up) return 'The curve now sits ' + (up === 'up' ? 'above' : 'below') + ' its dashed ghost. Every time on it is ' + (up === 'up' ? 'longer' : 'shorter') + '.';
+    return '';
+  }
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return d.cap || '';
+    if (d.bare) return '';
+    if (st.mode === 'work') return d.say || '';
+    const f = st.fault;
+    if (st.mode === 'trip') {
+      const c = st.trip;
+      if (f == null) return 'Q11 is set and waiting. No fault current flows yet.';
+      const r = tripAt(c, f), F = fmtA(f, 'trip');
+      let s;
+      if (r.on === 'none') s = 'At ' + F + ', the current is below the ' + fmtA(c.L, 'trip') + ' long-time pickup, so Q11 never trips.';
+      else if (r.on === 'L') s = F + ' is past the ' + fmtA(c.L, 'trip') + ' long-time pickup but short of the ' + fmtA(c.S, 'trip') + ' short-time pickup. So long-time trips Q11 after ' + fx(r.t, 2) + ' s.';
+      else if (r.on === 'S') s = F + ' is past the ' + fmtA(c.S, 'trip') + ' short-time pickup' + (c.Ion ? ' but short of the ' + fmtA(c.Ip, 'trip') + ' instantaneous pickup' : ', and instantaneous is off') + '. So Q11 waits its ' + fx(c.Sd, 1) + ' s delay.';
+      else s = F + ' is past the ' + fmtA(c.Ip, 'trip') + ' instantaneous pickup. So Q11 trips with no deliberate delay, in 0.02 s.';
+      if (c.G) return 'The dashed curve is G, the earth-fault part. It acts on earth-fault current only, so the readouts leave it out.';
+      return s;
+    }
+    const r = relay(st.rel, f), IsT = trim(r.Is, 2) + ' A';
+    let s;
+    if (f == null) s = 'The relay starts at ' + IsT + ' in the secondary. That is ' + fmtA(r.IsP, 'relay') + ' in the primary. No fault current flows yet.';
+    else if (r.psm <= 1 + EPS) s = 'A ' + fmtA(f, 'relay') + ' fault gives ' + fx(r.sec, 1) + ' A in the secondary. That is not above the ' + IsT + ' it starts at, so the relay never trips.';
+    else if (r.psm > PSM_MAX + EPS) s = 'A ' + fmtA(f, 'relay') + ' fault gives a PSM past 20. The curve is not drawn that far.';
+    else s = 'A ' + fmtA(f, 'relay') + ' fault gives ' + fx(r.sec, 1) + ' A in the secondary, ' + fx(r.psm, 2) + ' times the ' + IsT + ' it starts at. So the relay waits ' + fx(r.t, 2) + ' s.';
+    const g = ghostNote(st);
+    return g ? s + ' ' + g : s;
+  }
+  function altText(st) {
+    if (st.mode === 'work') return st.pic === 'ct' ? ctAlt(st) : WORK_ALT[st.pic];
+    const f = st.fault == null ? ' No fault line is drawn.' : ' A fault line stands at ' + fmtA(st.fault, st.mode) + '.';
+    if (st.mode === 'trip') {
+      const c = st.trip;
+      return 'A time-current chart for Q11’s trip unit: long-time from ' + fmtA(c.L, 'trip') + ', short-time from ' + fmtA(c.S, 'trip') + ' waiting ' + fx(c.Sd, 1) + ' s, ' +
+        (c.Ion ? 'instantaneous from ' + fmtA(c.Ip, 'trip') : 'instantaneous off') + (c.G ? ', and a dashed earth-fault curve.' : '.') + f;
+    }
+    const c = st.rel;
+    return 'A time-current chart for the relay on a ' + c.ct + '/5 CT: ' + CURVES[c.curve].name.toLowerCase() + ', plug ' + c.plug + '%, TMS ' + fx(c.tms, 2) +
+      ', starting at ' + fmtA(relay(c, null).IsP, 'relay') + (st.ghost ? ', with the last setting as a dashed ghost.' : '.') + f;
+  }
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const el = (id) => document.getElementById(id);
+  const cSvg = el('csvg'), cArt = el('cart');
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r });
+  const dOf = (pts) => pts.map((p, k) => (k ? 'L' : 'M') + r2(p[0]) + ' ' + r2(p[1])).join('');
+  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const fade = (node, op) => { if (op < 1) node.setAttribute('opacity', r2(Math.max(0, op))); return node; };
+  function drawPath(g, pts, cls, op, segs) {
+    if (pts.length < 2 || op <= 0.01) return null;
+    const p = fade(add(g, 'path', { class: cls, d: dOf(pts) }), op);
+    for (let k = 1; k < pts.length; k++) segs.push([pts[k - 1][0], pts[k - 1][1], pts[k][0], pts[k][1]]);
+    return p;
+  }
+  // A label's width, measured once (estimated while the drawing is not laid out).
+  const WC = new Map();
+  function textW(s, cls) {
+    const key = cls + '|' + s;
+    if (WC.has(key)) return WC.get(key);
+    let w = 0;
+    try { const t = text(cArt, 0, -40, s, cls, 'start'); w = t.getComputedTextLength(); t.remove(); } catch (e) { w = 0; }
+    if (!(w > 0)) return s.length * (cls === 'lab' || cls === 'hd' ? 7.8 : 7.2);
+    WC.set(key, w + 2);
+    return w + 2;
+  }
+  // Labels go to the first spot clear of every line, mark and other label (each has a halo as well).
+  function segHitsBox(s, b) {
+    const x1 = s[0], y1 = s[1], dx = s[2] - x1, dy = s[3] - y1;
+    const p = [-dx, dx, -dy, dy], q = [x1 - b.x, b.x + b.w - x1, y1 - b.y, b.y + b.h - y1];
+    let t0 = 0, t1 = 1;
+    for (let k = 0; k < 4; k++) {
+      if (p[k] === 0) { if (q[k] < 0) return false; continue; }
+      const r = q[k] / p[k];
+      if (p[k] < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; }
+    }
+    return t0 <= t1;
+  }
+  const boxHit = (a, b, m) => a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m;
+  // A part's label stays beside its part: if no spot there is clear of the fault line, it may cross
+  // that line, and its halo keeps it readable.
+  function place(g, items, segs, boxes, soft) {
+    items.forEach((it) => {
+      for (let pass = 0; pass < 2; pass++) {
+        let done = false;
+        for (const c of it.cands) {
+          const lines = c[3] || it.lines, w = Math.max.apply(null, lines.map((s) => textW(s, it.cls))), h = 15 * lines.length - 1;
+          const x0 = c[2] === 'end' ? c[0] - w : c[2] === 'middle' ? c[0] - w / 2 : c[0];
+          const b = { x: x0, y: c[1] - 11, w, h };
+          if (b.x < PL + 3 || b.x + b.w > PR - 2 || b.y < PT + 2 || b.y + b.h > PB - 2) continue;
+          const pad = { x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4 };
+          if (segs.some((s) => segHitsBox(s, pad)) || (pass === 0 && soft.some((s) => segHitsBox(s, pad))) || boxes.some((o) => boxHit(o, b, 5))) continue;
+          boxes.push(b);
+          if (pass === 1) fade(add(g, 'rect', { class: 'plate', x: r2(b.x - 2), y: r2(b.y - 1), width: r2(b.w + 4), height: r2(b.h + 3), rx: 3 }), it.op == null ? 1 : it.op);
+          lines.forEach((s, k) => fade(text(g, c[0], c[1] + 15 * k, s, it.cls, c[2]), it.op == null ? 1 : it.op));
+          done = true;
+          break;
+        }
+        if (done) break;
+      }
+    });
+  }
+  function keyLine(g, s, cls, op) {
+    const w = textW(s, 'ky'), x0 = 336 - w;
+    fade(line(g, x0 - 28, 10.5, x0 - 6, 10.5, cls), op);
+    fade(text(g, 336, 15, s, 'ky', 'end'), op);
+  }
+
+  // ---------- the worked pictures: PSM by the triangle, and the time rule checked, in numbered steps ----------
+  const WVB = { ct: 196, times: 316, check: 290 };
+  const WORK_DEV = { ct: 'A 500/5 CT', times: 'Relay on a 500/5 CT', check: 'Standard inverse relay' };
+  const CT_R = REL0.ct / IR, CT_SEC = F_CT / CT_R;
+  const ctAlt = (st) => 'A ' + REL0.ct + '/5 CT round a conductor carrying ' + F_CT + ' A, its secondary loop below. ' +
+    (st.res === 'right' ? 'Secondary = ' + F_CT + ' ÷ ' + CT_R + ' = ' + CT_SEC + ' A.' : 'The secondary current is a question mark.');
+  const WORK_ALT = {
+    times: 'The PSM triangle: I, the current the relay sees, on top, with PSM and Is side by side below. With PSM covered, I sits over Is, so PSM = I ÷ Is. Worked for a 2000 A fault on a 500/5 CT at plug 100%. Step 1, step down the CT, 2000 ÷ 100: PSM = 20 A ÷ Is. Step 2, find Is, 100% of 5 A: PSM = 20 A ÷ 5 A. Step 3, divide: PSM = 4.',
+    check: 'The time rule checked for standard inverse at PSM 10 and TMS 1: t = 1 × 0.14 ÷ (10^0.02 − 1). Step 1, work the power, 10^0.02 = ' + P10 + ': t = 1 × 0.14 ÷ (' + P10 + ' − 1). Step 2, take 1 away: t = 1 × 0.14 ÷ ' + P10M + '. Step 3, divide: t = ' + T10 + ' s, about 3 s at ten times setting and TMS 1.',
+  };
+  // How far a part due at a seconds has arrived; with no motion running the picture is all there.
+  const arrived = (a) => (tw.work ? K.arrive(clock - tw.work.t0, a, DUR.soft) : 1);
+  // Text with powers written x^{p}: the power is raised, and never smaller than 13 px.
+  function rtext(g, x, y, s, cls, anchor) {
+    const t = g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }));
+    let up = false;
+    String(s).split(/(\^\{[^}]*\})/).forEach((bit) => {
+      if (!bit) return;
+      const m = /^\^\{(.*)\}$/.exec(bit);
+      if (m) { t.appendChild(K.svg('tspan', { dy: -6, 'font-size': '13px' }, m[1])); up = true; }
+      else { t.appendChild(K.svg('tspan', up ? { dy: 6 } : {}, bit)); up = false; }
+    });
+    return t;
+  }
+  // A formula triangle: labs[0] on top, labs[1] and labs[2] side by side; labs[cover] hidden under a block.
+  function triangle(g, cx, top, w, h, labs, cover) {
+    const mid = top + h * 0.5, bot = top + h;
+    add(g, 'path', { class: 'tri', d: 'M' + r2(cx) + ' ' + r2(top) + 'L' + r2(cx + w / 2) + ' ' + r2(bot) + 'L' + r2(cx - w / 2) + ' ' + r2(bot) + 'Z' });
+    line(g, cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    line(g, cx, mid, cx, bot, 'tri');
+    const spot = [[cx, mid - h * 0.05], [cx - w * 0.2, bot - h * 0.14], [cx + w * 0.2, bot - h * 0.14]];
+    labs.forEach((s, k) => {
+      const p = spot[k];
+      if (k === cover) add(g, 'rect', { class: 'cover', x: r2(p[0] - 22), y: r2(p[1] - 17), width: 44, height: 22, rx: 4 });
+      else text(g, p[0], p[1], s, 'big');
+    });
+  }
+  function drawWork(G, st) {
+    const part = (a, fn) => { const g = add(G, 'g'); fn(g); K.fade(g, arrived(a), 4); };
+    if (st.pic === 'ct') {
+      const ok = st.res === 'right';
+      part(0.4, (g) => {
+        text(g, 16, 22, 'A ' + REL0.ct + '/5 CT, ' + F_CT + ' A in the primary', 'lab', 'start');
+        line(g, 24, 86, 316, 86, 'crv');
+        add(g, 'ellipse', { class: 'tri', cx: 170, cy: 86, rx: 13, ry: 30 });
+        text(g, 30, 74, 'primary: ' + F_CT + ' A', 'ky', 'start');
+        add(g, 'path', { class: 'tri', d: 'M164 115V150H176V115' });
+        text(g, 188, 142, 'secondary: ' + (ok ? CT_SEC + ' A' : '?'), ok ? 'tb' : 'ky', 'start');
+      });
+      if (ok) part(0.4, (g) => text(g, 16, 184, 'Secondary = ' + F_CT + ' ÷ ' + CT_R + ' = ' + CT_SEC + ' A', 'big nv', 'start'));
+      return;
+    }
+    const step = (a, y, lab, sum, cls) => part(a, (g) => { rtext(g, 16, y, lab, 'lab', 'start'); rtext(g, 16, y + (cls ? 30 : 24), sum, cls || 'wt', 'start'); });
+    if (st.pic === 'times') {
+      part(0.4, (g) => {
+        text(g, 16, 22, '500/5 CT, plug 100%, a 2000 A fault', 'lab', 'start');
+        triangle(g, 92, 34, 160, 88, ['I', 'PSM', 'Is'], 1);
+        text(g, 184, 58, 'cover PSM:', 'ky', 'start');
+        text(g, 184, 78, 'I sits over Is', 'ky', 'start');
+        text(g, 184, 108, 'PSM = I ÷ Is', 'tb', 'start');
+      });
+      step(1.1, 152, '1  step down the CT: 2000 ÷ 100', 'PSM = 20 A ÷ Is');
+      step(1.8, 212, '2  find Is: 100% of 5 A', 'PSM = 20 A ÷ 5 A');
+      step(2.5, 272, '3  divide', 'PSM = 4', 'big nv');
+      return;
+    }
+    part(0.4, (g) => {
+      text(g, 16, 22, 'Standard inverse, PSM 10, TMS 1', 'lab', 'start');
+      rtext(g, 16, 54, 't = 1 × 0.14 ÷ (10^{0.02} − 1)', 'tb', 'start');
+    });
+    step(1.1, 92, '1  work the power: 10^{0.02} = ' + P10, 't = 1 × 0.14 ÷ (' + P10 + ' − 1)');
+    step(1.8, 152, '2  take 1 away', 't = 1 × 0.14 ÷ ' + P10M);
+    part(2.5, (g) => {
+      text(g, 16, 212, '3  divide', 'lab', 'start');
+      text(g, 16, 242, 't = ' + T10 + ' s', 'big nv', 'start');
+      text(g, 16, 274, 'about 3 s at ten times setting and TMS 1', 'ky', 'start');
+    });
+  }
+
+  // ---------- the curves as drawn (they glide between settings) ----------
+  const tripTarget = (c) => ({ L: c.L, S: c.S, Sd: c.Sd, Ip: c.Ip, sEnd: c.Ion ? xI(c.Ip) : PR, iOp: c.Ion ? 1 : 0, gOp: c.G ? 1 : 0 });
+  const relTarget = (r) => ({ IsP: r.plug / 100 * IR * r.ct / IR, tms: r.tms, cA: r.curve, cB: r.curve, mix: 1 });
+  const targetOf = (st) => ({ mode: st.mode, p: 1, trip: tripTarget(st.trip), rel: relTarget(st.rel) });
+  let tw = {}, clock = 0, DRAW = null;
+  function drawnNow(st) {
+    const T = targetOf(st), m = tw.m;
+    if (!m || !m.from || m.from.mode !== T.mode) return T;
+    const p = K.ease(K.clamp((clock - m.t0) / m.dur, 0, 1)), F = m.from;
+    const lg = (a, b) => Math.exp(K.lerp(Math.log(a), Math.log(b), p));
+    const ft = F.trip, tt = T.trip, fr = F.rel, tr = T.rel, fromC = fr.mix >= 0.5 ? fr.cB : fr.cA;
+    return { mode: T.mode, p,
+      trip: { L: lg(ft.L, tt.L), S: lg(ft.S, tt.S), Sd: lg(ft.Sd, tt.Sd), Ip: lg(ft.Ip, tt.Ip), sEnd: K.lerp(ft.sEnd, tt.sEnd, p), iOp: K.lerp(ft.iOp, tt.iOp, p), gOp: K.lerp(ft.gOp, tt.gOp, p) },
+      rel: { IsP: lg(fr.IsP, tr.IsP), tms: lg(fr.tms, tr.tms), cA: fromC, cB: tr.cB, mix: fromC === tr.cB ? 1 : p } };
+  }
+  // The relay curve as drawn: between two shapes, each time is blended on the log scale.
+  function tMorph(d, psm) {
+    if (!(psm > 1)) return Infinity;
+    if (d.mix >= 1 || d.cA === d.cB) return tCurve(d.cB, d.tms, psm);
+    const a = Math.min(T_TOP, tCurve(d.cA, d.tms, psm)), b = Math.min(T_TOP, tCurve(d.cB, d.tms, psm));
+    return Math.exp(K.lerp(Math.log(a), Math.log(b), d.mix));
+  }
+  function relPts(d) {
+    const ps = d.mix >= 1 || d.cA === d.cB ? startPsm(d.cB, d.tms) : Math.min(startPsm(d.cA, d.tms), startPsm(d.cB, d.tms));
+    const u0 = Math.log10(ps - 1), u1 = Math.log10(PSM_MAX - 1), n = 90, pts = [];
+    for (let k = 0; k <= n; k++) {
+      const psm = 1 + Math.pow(10, u0 + (u1 - u0) * k / n), t = K.clamp(tMorph(d, psm), 0.01, T_TOP);
+      pts.push([xI(psm * d.IsP), yT(t)]);
+    }
+    return pts;
+  }
+  function tripPts(c) {
+    const xL = xI(c.L), xS = xI(c.S), ySd = yT(c.Sd), tLS = LT_K * Math.pow(c.L / c.S, 2), n = 32;
+    const L = [[xL, PT], [xL, yT(LT_K)]];
+    for (let k = 1; k <= n; k++) { const a = c.L * Math.pow(c.S / c.L, k / n); L.push([xI(a), yT(LT_K * Math.pow(c.L / a, 2))]); }
+    const xP = xI(c.Ip);
+    return { L, S: [[xS, yT(tLS)], [xS, ySd], [Math.max(xS, c.sEnd), ySd]], I: [[xP, ySd], [xP, yT(INST_T)], [PR, yT(INST_T)]] };
+  }
+  // A ring on each part that can be dragged; the delay's ring keeps clear of the fault line.
+  function tripHandles(c, on, xf) {
+    const tLS = LT_K * Math.pow(c.L / c.S, 2), xS = xI(c.S), xE = on ? xI(c.Ip) : PR;
+    let xd = (xS + xE) / 2;
+    if (xf != null) { const alt = [0.5, 0.25, 0.75].map((f) => xS + (xE - xS) * f).concat([xS + 6, xE - 6]).filter((x) => Math.abs(x - xf) >= 13); if (alt.length) xd = alt[0]; }
+    const yS0 = yT(tLS), ySd = yT(c.Sd);
+    const h = { L: [xI(c.L), (PT + yT(LT_K)) / 2], S: [xS, yS0 + 0.35 * (ySd - yS0)], Sd: [xd, ySd] };
+    if (on) h.Ip = [xI(c.Ip), ySd + 0.75 * (yT(INST_T) - ySd)];
+    return h;
+  }
+  const PART = { L: 0, S: 1, Sd: 1, Ip: 2 };
+  function partOps() {
+    if (!tw.parts) return [1, 1, 1];
+    return [0, 1, 2].map((k) => K.ease(K.clamp((clock - tw.parts.t0 - k * DUR.partGap) / DUR.partFade, 0, 1)));
+  }
+  function tripLabels(c, op) {
+    const items = [], xS = xI(c.S), ySd = yT(c.Sd), yIn = yT(INST_T), tLS = LT_K * Math.pow(c.L / c.S, 2), xP = xI(c.Ip);
+    const sc = [], xEnd = Math.max(xS + 12, c.sEnd + 2);
+    [ySd - 9, ySd - 24, ySd - 39, ySd + 20].forEach((y) => { for (let x = xS + 12; x <= xEnd + EPS; x += 8) sc.push([x, y, 'start']); });
+    items.push({ cls: 'lab', lines: ['Short-time: waits'], op: op[1], cands: sc });
+    if (c.iOp > 0.01) {
+      const two = ['Instantaneous:', 'no delay'];
+      items.push({ cls: 'lab', lines: two, op: op[2] * c.iOp, cands: [[xP + 16, ySd + 20, 'start'], [xP - 16, ySd + 20, 'end'], [xP + 16, ySd - 24, 'start'], [xP + 16, yIn - 8, 'start', ['Instantaneous: no delay']], [xP - 16, ySd - 24, 'end']] });
+    }
+    const lc = [], lc2 = [];
+    [250, 150, 90, 50, 28, 16, 9, 5, 3].forEach((t) => {
+      if (!(t > tLS * 1.15 && t < LT_K * 0.95)) return;
+      const cx = xI(c.L * Math.sqrt(LT_K / t));
+      lc.push([cx + 14, yT(t) + 5, 'start']);
+      lc2.push([cx - 12, yT(t) + 16, 'end', ['Long-time:', 'overload']]);
+    });
+    lc.push([xI(c.L) + 12, PT + 15, 'start'], [xI(c.L) + 12, PT + 31, 'start']);
+    items.push({ cls: 'lab', lines: ['Long-time: overload'], op: op[0], cands: lc.concat(lc2) });
+    return items;
+  }
+  const faultCands = (xf) => [[xf + 6, PT + 15, 'start'], [xf - 6, PT + 15, 'end'], [xf + 6, PT + 31, 'start'], [xf - 6, PT + 31, 'end'], [xf + 6, PT + 47, 'start'], [xf - 6, PT + 47, 'end'], [xf + 6, PB - 6, 'start'], [xf - 6, PB - 6, 'end']];
+  const YTL = { '-2': '0.01', '-1': '0.1', '0': '1', '1': '10', '2': '100', '3': '1000' };
+  const XTL = [[100, '100 A', 'start', -2], [1000, '1 kA', 'middle', 0], [10000, '10 kA', 'middle', 0], [100000, '100 kA', 'end', 2]];
+  function drawAxes(g, ty) {
+    text(g, 6, 15, 'Time (s)', 'hd', 'start');
+    for (let e = -2; e <= 3; e++) {
+      const y = yT(Math.pow(10, e));
+      if (e > -2 && e < 3) line(g, PL, y, PR, y, 'grid');
+      line(g, PL - 4, y, PL, y, 'ax');
+      text(g, PL - 7, y + 4.5, YTL[e], 'tk', 'end');
+      if (e < 3) for (let m = 2; m <= 9; m++) { const ym = yT(m * Math.pow(10, e)); line(g, PL - 2.5, ym, PL, ym, 'ax'); }
+    }
+    XTL.forEach((t) => {
+      const x = xI(t[0]);
+      if (t[0] > 100 && t[0] < 100000) line(g, x, PT, x, PB, 'grid');
+      line(g, x, PB, x, PB + 4, 'ax');
+      text(g, x + t[3], TICKY, t[1], 'tk', t[2]);
+    });
+    for (let e = 2; e < 5; e++) for (let m = 2; m <= 9; m++) { const xm = xI(m * Math.pow(10, e)); line(g, xm, PB, xm, PB + 2.5, 'ax'); }
+    line(g, PL, PT, PL, PB, 'ax');
+    line(g, PL, PB, PR, PB, 'ax');
+    text(g, (PL + PR) / 2, ty, 'Fault current, in primary amps', 'tk');
+  }
+
+  // ---------- the picture ----------
+  function paint() {
+    const i = at(), st = S[i], g = cArt;
+    g.textContent = '';
+    if (st.mode === 'work') {
+      vbh = WVB[st.pic];
+      cSvg.setAttribute('viewBox', '0 0 340 ' + vbh);
+      drawWork(g, st);
+      DRAW = null;
+      cSvg.setAttribute('aria-label', altText(st));
+      placeGrips(i, st);
+      return;
+    }
+    const dr = drawnNow(st), m = tw.m;
+    const hand = st.fault != null && hasCtl(i, 'fault');
+    vbh = hand ? VBH : VB0;
+    cSvg.setAttribute('viewBox', '0 0 340 ' + vbh);
+    drawAxes(g, hand ? TITLEY : TITLE0);
+    const segs = [], soft = [], boxes = [], items = [], f = st.fault, xf = f == null ? null : xI(f);
+    let dotY = null, dotOp = 1;
+    if (st.mode === 'trip') {
+      const c = dr.trip, op = partOps();
+      if (c.gOp > 0.01) {
+        keyLine(g, 'G: earth-fault current only', 'gcrv', c.gOp);
+        drawPath(g, [[xI(G_PU), PT], [xI(G_PU), yT(G_T)], [PR, yT(G_T)]], 'gcrv', c.gOp, segs);
+      }
+      const P = tripPts(c);
+      drawPath(g, P.L, 'crv', op[0], segs);
+      drawPath(g, P.S, 'crv', op[1], segs);
+      drawPath(g, P.I, 'crv', op[2] * c.iOp, segs);
+      const H = tripHandles(c, c.iOp > 0.5, xf);
+      Object.keys(H).forEach((k) => {
+        if (!hasCtl(i, k)) return;
+        fade(circle(g, H[k][0], H[k][1], 7, 'ring'), op[PART[k]]);
+        boxes.push({ x: H[k][0] - 9, y: H[k][1] - 9, w: 18, h: 18 });
+      });
+      if (f != null && !dotHidden(i)) {
+        const fin = tripAt(st.trip, f).t, yFin = fin == null ? null : yT(fin);
+        dotY = yFin;
+        if (m && m.from && m.from.mode === 'trip' && m.dotFrom != null && yFin != null) dotY = K.lerp(m.dotFrom, yFin, dr.p);
+        dotOp = Math.min(op[0], op[1], op[2]);
+      }
+      items.push.apply(items, tripLabels(c, op));
+    } else {
+      const c = dr.rel;
+      if (st.ghost) {
+        keyLine(g, 'last setting', 'ghost', m && m.newGhost ? dr.p : 1);
+        drawPath(g, relPts(relTarget(st.ghost)), 'ghost', 1, segs);
+      }
+      drawPath(g, relPts(c), 'crv', 1, segs);
+      if (relLive(i)) {
+        const psm = [3, 5, 2, 8].find((q) => xf == null || Math.abs(xI(q * c.IsP) - xf) >= 16) || 3, t = tMorph(c, psm);
+        const hx = xI(psm * c.IsP), hy = yT(K.clamp(t, 0.01, T_TOP));
+        circle(g, hx, hy, 7, 'ring');
+        boxes.push({ x: hx - 9, y: hy - 9, w: 18, h: 18 });
+      }
+      if (f != null && !dotHidden(i)) {
+        const psm = f / c.IsP;
+        if (psm > 1 + EPS && psm <= PSM_MAX + EPS) { const t = tMorph(c, psm); if (t <= T_TOP && t >= 0.01) dotY = yT(t); }
+      }
+      const xs = xI(startPsm(c.cB, c.tms) * c.IsP);
+      items.push({ cls: 'lab', lines: ['starts at ' + fmtA(relay(st.rel, null).IsP, 'relay')],
+        cands: [[xs + 8, PT + 15, 'start'], [xs + 8, PT + 31, 'start'], [xs + 8, PT + 47, 'start'], [xs - 6, PT + 15, 'end'], [xs - 6, PT + 31, 'end'], [xs - 6, PT + 47, 'end']] });
+    }
+    if (f != null) {
+      line(g, xf, PT, xf, PB, 'fline');
+      soft.push([xf, PT, xf, PB]);
+      if (dotY != null) {
+        if (xf - 7 > PL + 2) { fade(line(g, PL, dotY, xf - 7, dotY, 'guide'), dotOp); segs.push([PL, dotY, xf - 7, dotY]); }
+        fade(circle(g, xf, dotY, 5, 'dot'), dotOp);
+        boxes.push({ x: xf - 7, y: dotY - 7, w: 14, h: 14 });
+      }
+      if (hasCtl(i, 'fault')) { circle(g, xf, HY, HR, 'knob'); circle(g, xf, HY, HR - 6, 'knobr'); }
+      items.push({ cls: 'lab', lines: ['fault'], cands: faultCands(xf) });
+    }
+    place(g, items, segs, boxes, soft);
+    DRAW = { mode: dr.mode, trip: dr.trip, rel: dr.rel, dotY };
+    cSvg.setAttribute('aria-label', altText(st));
+    placeGrips(i, st);
+  }
+
+  // ---------- motion: one animation, a few tweens ----------
+  const still = () => REDUCE || testing();
+  function stopAll() { tw = {}; if (anim.playing()) anim.pause(); }
+  function finishEntry() { delete tw.parts; delete tw.demo; }
+  function startTween(newGhost) {
+    if (still() || !DRAW || DRAW.mode !== S[at()].mode) return;
+    tw.m = { from: DRAW, t0: clock, dur: DUR.move, dotFrom: DRAW.dotY, newGhost: !!newGhost };
+    anim.play();
+  }
+  // A screen's opening motion: on Three parts the parts arrive in turn; on the G, instantaneous, plug, TMS
+  // and curve screens the setting the words describe changes by itself (a relay leaves a ghost behind).
+  function entry(i) {
+    const d = STEPS[i];
+    if (!d.demo || still()) return;
+    if (d.demo === 'parts') tw.parts = { t0: clock + DUR.partsDelay };
+    else if (d.demo === 'work') tw.work = { t0: clock };   // the worked picture arrives part by part
+    else tw.demo = { at: clock + DUR.demoDelay, i };
+    anim.play();
+  }
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) { tw = {}; return false; }
+    clock += dt;
+    if (tw.demo && clock >= tw.demo.at) {
+      const dd = tw.demo;
+      delete tw.demo;
+      if (dd.i === at()) {
+        const st = S[dd.i], from = DRAW, had = !!st.ghost;
+        STEPS[dd.i].end(st);
+        if (from && from.mode === st.mode) tw.m = { from, t0: clock, dur: DUR.demo, dotFrom: from.dotY, newGhost: !had };
+        K.refresh();
+        return true;
+      }
+    }
+    if (tw.m && clock - tw.m.t0 >= tw.m.dur) delete tw.m;
+    if (tw.parts && clock - tw.parts.t0 >= 2 * DUR.partGap + DUR.partFade) delete tw.parts;
+    if (tw.work && clock - tw.work.t0 >= DUR.work) delete tw.work;
+    paint();
+    return Object.keys(tw).length > 0;
+  } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || anim.playing() || !Object.keys(tw).length) return;
+    tw = {}; K.refresh();
+  });
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => idx(stepper.get());
+  // A control acts only on a screen that offers it (a hidden button changes nothing).
+  function act(c, fn) {
+    const i = at();
+    if (finished || !hasCtl(i, c)) return;
+    finishEntry();
+    S[i].touched = true;
+    fn(i, S[i]);
+    K.reveal();
+    K.refresh();
+  }
+  function relSet(st, patch) {
+    const before = Object.assign({}, st.rel), after = Object.assign({}, st.rel, patch);
+    if (RELK.every((k) => before[k] === after[k])) return;
+    const first = !st.ghost;
+    st.ghost = before; st.rel = after;
+    startTween(first);
+  }
+  function tripSet(st, patch) {
+    const after = fixTrip(Object.assign({}, st.trip, patch));
+    if (['L', 'S', 'Sd', 'Ip', 'Ion', 'G'].every((k) => after[k] === st.trip[k])) return;
+    st.trip = after;
+    startTween(false);
+  }
+  const SPINS = [['L', 'L pickup', '#tripSpins'], ['S', 'S pickup', '#tripSpins'], ['Sd', 'S delay', '#tripSpins'], ['Ip', 'I pickup', '#tripSpins'], ['plug', 'Plug setting', '#relSpins'], ['tms', 'TMS', '#relSpins']];
+  const SP = {};
+  SPINS.forEach((s) => {
+    const wrap = K.el('div', { class: 'spin' }), ud = K.el('div', { class: 'ud' }), val = K.el('output', { class: 'val' });
+    wrap.appendChild(K.el('span', { class: 'nm' }, s[1]));
+    wrap.appendChild(ud);
+    document.querySelector(s[2]).appendChild(wrap);
+    SP[s[0]] = { wrap, ud, val, name: s[1] };
+  });
+  function spinBtn(k, dir) {
+    const b = K.button({ label: dir > 0 ? '+' : '−', secondary: true, into: SP[k].ud, press: () => act(k, (i, st) => {
+      if (k === 'plug' || k === 'tms') relSet(st, { [k]: bumpVal(k, st.rel[k], dir) });
+      else tripSet(st, { [k]: bumpVal(k, st.trip[k], dir) });
+    }) });
+    b.el.setAttribute('aria-label', (dir > 0 ? 'Raise ' : 'Lower ') + SP[k].name);
+    return b;
+  }
+  const UP = {}, DN = {};
+  UP.Sd = spinBtn('Sd', 1);   // made first, so a first press lands on Three parts' delay
+  DN.Sd = spinBtn('Sd', -1);
+  ['L', 'S', 'Ip', 'plug', 'tms'].forEach((k) => { DN[k] = spinBtn(k, -1); UP[k] = spinBtn(k, 1); });
+  SPINS.forEach((s) => { const sp = SP[s[0]]; sp.ud.appendChild(DN[s[0]].el); sp.ud.appendChild(sp.val); sp.ud.appendChild(UP[s[0]].el); });
+  const swI = K.button({ label: 'I: on', secondary: true, into: '#swRow', press: () => act('Ion', (i, st) => tripSet(st, { Ion: !st.trip.Ion })) });
+  const swG = K.button({ label: 'G: off', secondary: true, into: '#swRow', press: () => act('G', (i, st) => tripSet(st, { G: !st.trip.G })) });
+  const MODES = [['trip', 'Trip unit'], ['relay', 'Relay']];
+  const modeBtns = MODES.map((mm) => K.button({ label: mm[1], secondary: true, into: '#modeRow', press: () => act('mode', (i, st) => {
+    if (st.mode === mm[0]) return;
+    st.mode = mm[0]; st.ghost = null; delete tw.m;
+    if (st.fault == null) st.fault = 2000;
+  }) }));
+  const ctBtns = CTS.map((v) => K.button({ label: v + '/5', secondary: true, into: '#ctRow', press: () => act('ct', (i, st) => relSet(st, { ct: v })) }));
+  const crvBtns = ORDER.map((cv) => K.button({ label: CURVES[cv].btn, secondary: true, into: '#crvRow', press: () => act('curve', (i, st) => relSet(st, { curve: cv })) }));
+  function spinText(st, k) {
+    const c = st.trip, r = st.rel;
+    return { L: trim(c.L, 0) + ' A', S: fx(c.S / 1000, 1) + ' kA', Sd: fx(c.Sd, 1) + ' s', Ip: fx(c.Ip / 1000, 1) + ' kA', plug: r.plug + '%', tms: fx(r.tms, 2) }[k];
+  }
+  function hintFor(i) {
+    const out = [], st = S[i];
+    if (hasCtl(i, 'fault') && st.fault != null) out.push('Drag the round handle under the chart to change the fault current.');
+    if (st.mode === 'trip' && ['L', 'S', 'Sd', 'Ip'].some((k) => hasCtl(i, k))) out.push('You can also drag a ring on the curve.');
+    if (st.mode === 'relay') {
+      const pl = hasCtl(i, 'plug'), tm = hasCtl(i, 'tms');
+      if (pl && tm) out.push('You can also drag the curve. Sideways sets the plug. Up or down sets the TMS.');
+      else if (tm) out.push('You can also drag the curve up or down to set the TMS.');
+      else if (pl) out.push('You can also drag the curve sideways to set the plug.');
+    }
+    return out.join(' ');
+  }
+  const RO = {
+    fault: K.readout({ id: 'fault', label: 'Fault current', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),
+    trip: K.readout({ id: 'trip', label: 'Trip time', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),
+    on: K.readout({ id: 'on', label: 'Trips on', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),
+    sec: K.readout({ id: 'sec', label: 'Secondary current', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),
+    psm: K.readout({ id: 'psm', label: 'PSM', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),
+    t: K.readout({ id: 't', label: 'Trip time', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),
+  };
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = d.rightFb || 'That’s it.'; }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+  } });
+  const replayBtn = K.button({ label: 'Start this screen again', secondary: true, into: '#tools', press: () => {
+    const i = at();
+    if (!live(i)) return;
+    stopAll(); S[i] = fresh(i); DRAW = null; entry(i); K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    stopAll(); finished = true;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    stopAll(); S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+  } });
+  // The read-through's still of each step: the state its sentence ends on, or the puzzle answered.
+  STEPS.forEach((d, i) => {
+    if (d.show) d.still = () => { stopAll(); S[i] = fresh(i); if (d.end) d.end(S[i]); S[i].touched = true; DRAW = null; K.refresh(); };
+    else d.still = () => { stopAll(); const st = S[i]; st.res = 'right'; if (d.kind === 'pick') st.pick = d.want; else st.fbText = d.rightFb || 'That’s it.'; K.refresh(); };
+  });
+
+  // ---------- dragging: the fault handle, and the curve itself ----------
+  const fg = el('fgrip'), pg = el('pgrip');
+  const pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+  function placeGrips(i, st) {
+    const fOn = hasCtl(i, 'fault') && st.fault != null, pOn = plotLive(i);
+    fg.hidden = !fOn; fg.tabIndex = fOn ? 0 : -1;
+    if (fOn) {
+      fg.style.left = pct(PL - 24, 340); fg.style.width = pct(PR - PL + 32, 340);
+      fg.style.top = pct(HY - 26, VBH); fg.style.height = pct(52, VBH);
+      fg.setAttribute('aria-valuemin', '100'); fg.setAttribute('aria-valuemax', '100000');
+      fg.setAttribute('aria-valuenow', String(st.fault)); fg.setAttribute('aria-valuetext', fmtA(st.fault, st.mode));
+    }
+    pg.hidden = !pOn;
+    if (pOn) { pg.style.left = pct(PL, 340); pg.style.width = pct(PR - PL, 340); pg.style.top = pct(PT, vbh); pg.style.height = pct(PB - PT, vbh); }
+  }
+  function vbPt(e) {
+    const r = cSvg.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    return [(e.clientX - r.left) / r.width * 340, (e.clientY - r.top) / r.height * vbh];
+  }
+  function setFault(v) {
+    const i = at();
+    if (v == null || !isFinite(v) || !hasCtl(i, 'fault')) return;
+    finishEntry();
+    if (S[i].fault === v) { K.reveal(); return; }
+    S[i].fault = v; S[i].touched = true;
+    K.reveal(); K.refresh();
+  }
+  let fdrag = null;
+  fg.addEventListener('pointerdown', (e) => {
+    const p = vbPt(e);
+    if (!p || !hasCtl(at(), 'fault')) return;
+    e.preventDefault();
+    fdrag = e.pointerId;
+    try { fg.setPointerCapture(e.pointerId); } catch (er) { /* moves still arrive while over the track */ }
+    setFault(snapFault(K.clamp(Iof(p[0]), 100, 100000)));
+  });
+  fg.addEventListener('pointermove', (e) => { if (fdrag !== e.pointerId) return; const p = vbPt(e); if (p) setFault(snapFault(K.clamp(Iof(p[0]), 100, 100000))); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => fg.addEventListener(n, () => { fdrag = null; }));
+  fg.addEventListener('keydown', (e) => {
+    const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    const i = at();
+    if (by == null || !hasCtl(i, 'fault') || S[i].fault == null) return;
+    e.preventDefault();
+    const k = SNAPS.indexOf(snapFault(S[i].fault));
+    setFault(SNAPS[K.clamp(k + by, 0, SNAPS.length - 1)]);
+  });
+  let pdrag = null;
+  pg.addEventListener('pointerdown', (e) => {
+    const i = at(), st = S[i], p = vbPt(e);
+    if (!p || !plotLive(i)) return;
+    let key = 'curve';
+    if (st.mode === 'trip') {
+      const H = tripHandles(st.trip, st.trip.Ion, st.fault == null ? null : xI(st.fault));
+      let best = 44;
+      key = null;
+      Object.keys(H).forEach((k) => { if (!hasCtl(i, k)) return; const dd = Math.hypot(H[k][0] - p[0], H[k][1] - p[1]); if (dd < best) { best = dd; key = k; } });
+      if (!key) return;
+    }
+    e.preventDefault();
+    finishEntry(); delete tw.m;
+    pdrag = { id: e.pointerId, key, x0: p[0], y0: p[1], rel0: Object.assign({}, st.rel), ghost0: st.ghost };
+    try { pg.setPointerCapture(e.pointerId); } catch (er) { /* moves still arrive while over the chart */ }
+    K.reveal();
+  });
+  pg.addEventListener('pointermove', (e) => {
+    if (!pdrag || pdrag.id !== e.pointerId) return;
+    const i = at(), st = S[i], p = vbPt(e);
+    if (!p || !plotLive(i)) return;
+    if (pdrag.key === 'curve') {
+      const r0 = pdrag.rel0, nx = Object.assign({}, st.rel);
+      if (hasCtl(i, 'plug')) nx.plug = snapTo(r0.plug * Math.pow(10, (p[0] - pdrag.x0) / DX), 25, 50, 200);
+      if (hasCtl(i, 'tms')) nx.tms = snapTo(r0.tms * Math.pow(10, (pdrag.y0 - p[1]) / DY), 0.05, 0.05, 1);
+      if (nx.plug === st.rel.plug && nx.tms === st.rel.tms) return;
+      st.rel = nx;
+      st.ghost = nx.plug === r0.plug && nx.tms === r0.tms ? pdrag.ghost0 : r0;
+    } else {
+      const k = pdrag.key, R = RANGE[k], v = k === 'Sd' ? Tof(p[1]) : Iof(p[0]);
+      const nt = fixTrip(Object.assign({}, st.trip, { [k]: snapTo(v, R[2], R[0], R[1]) }));
+      if (['L', 'S', 'Sd', 'Ip'].every((q) => nt[q] === st.trip[q])) return;
+      st.trip = nt;
+    }
+    st.touched = true;
+    K.refresh();
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => pg.addEventListener(n, () => { pdrag = null; }));
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const i = idx(p.step), vv = values(S[i]), o = {};
+    KEYS.forEach((k) => { o[k] = hiddenK(i, k) ? '?' : vv[k]; });
+    return o;
+  });
+  el('finish').textContent = FINISH;
+  const GROUPS = { modeGrp: ['mode'], tripSpins: ['L', 'S', 'Sd', 'Ip'], swGrp: ['Ion', 'G'], ctGrp: ['ct'], crvGrp: ['curve'], relSpins: ['plug', 'tms'] };
+  let reentry = false;
+  K.update((p) => {
+    const i = idx(p.step), d = STEPS[i];
+    if (i !== lastStep) {
+      lastStep = i; stopAll(); enter('stepbox'); DRAW = null;
+      if (d.show) { S[i] = fresh(i); entry(i); }
+      if (!reentry) { reentry = true; try { K.refresh(); } finally { reentry = false; } return; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+
+    const st = S[i], right = st.res === 'right', lv = live(i);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    task.textContent = clean(d.show ? d.text : d.task);
+    el('dev').textContent = st.mode === 'trip' ? 'Q11’s trip unit' : st.mode === 'work' ? WORK_DEV[st.pic] : 'Relay on a ' + st.rel.ct + '/5 CT';
+
+    const has = (c) => hasCtl(i, c);
+    let any = false;
+    Object.keys(GROUPS).forEach((gid) => { const on = GROUPS[gid].some(has); el(gid).hidden = !on; if (on) any = true; });
+    SPINS.forEach((s) => { SP[s[0]].wrap.hidden = !has(s[0]); SP[s[0]].val.textContent = spinText(st, s[0]); });
+    swI.el.hidden = !has('Ion'); swG.el.hidden = !has('G');
+    swI.setLabel(st.trip.Ion ? 'I: on' : 'I: off'); swI.el.setAttribute('aria-pressed', st.trip.Ion ? 'true' : 'false');
+    swG.setLabel(st.trip.G ? 'G: on' : 'G: off'); swG.el.setAttribute('aria-pressed', st.trip.G ? 'true' : 'false');
+    modeBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.mode === MODES[k][0] ? 'true' : 'false'));
+    ctBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.rel.ct === CTS[k] ? 'true' : 'false'));
+    crvBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.rel.curve === ORDER[k] ? 'true' : 'false'));
+    const hint = lv ? hintFor(i) : '';
+    el('ghint').textContent = hint;
+    el('ghint').hidden = !hint;
+    el('ctl').hidden = !any && !hint;
+
+    ['fault', 'trip', 'on'].forEach((k) => { RO[k].el.hidden = st.mode !== 'trip'; });
+    ['sec', 'psm', 't'].forEach((k) => { RO[k].el.hidden = st.mode !== 'relay'; });
+    el('outs').hidden = !!d.bare || st.mode === 'work';
+    const wk = el('work'), lines = workLines(i, st);
+    wk.textContent = '';
+    lines.forEach((s) => wk.appendChild(K.el('p', {}, s)));
+    wk.hidden = !lines.length;
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = say;
+
+    replayBtn.el.hidden = !lv;
+    el('tools').hidden = !lv;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, k) => {
+      x.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, opts[k]));   // one flex item, so the words wrap as one line of text
+      x.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((k) => { BOX[k].hidden = +k !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? (d.rightFb || 'That’s it.') : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = f;
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    why.textContent = d.show ? '' : d.why;
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    paint();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const near = (a, b, tol) => K.near(a, b, tol == null ? 1e-9 : tol);
+  const REL = (over) => Object.assign({}, REL0, over || {});
+  const tAt = (over, f) => relay(REL(over), f).t;
+  K.check('The ratio of the measured current to the current threshold Is is the plug setting multiplier, PSM: for every CT, plug and fault, the relay’s PSM is its secondary current divided by its Is', () => {
+    for (const ct of CTS) for (let plug = 50; plug <= 200; plug += 25) for (const f of SNAPS) {
+      const r = relay(REL({ ct, plug }), f);
+      if (!near(r.psm, (f * IR / ct) / (plug / 100 * IR), 1e-9 * r.psm) || !near(r.IsP, plug / 100 * ct, 1e-9)) return false;
+    }
+    return true;
+  }, { source: URL1 });
+  K.check('The classic inverse families: standard inverse k = 0.14, α = 0.02; very inverse k = 13.5, α = 1; extremely inverse k = 80, α = 2', () =>
+    CURVES.SI.k === 0.14 && CURVES.SI.a === 0.02 && CURVES.VI.k === 13.5 && CURVES.VI.a === 1 && CURVES.EI.k === 80 && CURVES.EI.a === 2, { source: URL2 });
+  K.check('At ten times setting current and a TMS of one, the standard inverse relay operates in about three seconds', () => {
+    const r = relay(REL({ tms: 1 }), 2500);
+    return r.psm === 10 && fx(r.t, 2) === '2.97' && Math.abs(r.t - 3) < 0.05;
+  }, { source: URL1 });
+  K.check('Long-time has an inverse-time response: the greater the overload, the shorter the operating time, at every current from just past its pickup to the short-time pickup', () => {
+    for (const L of [160, 320, 400]) {
+      const c = Object.assign({}, TRIP0, { L, S: 3000, Ip: 3000 });
+      let prev = Infinity;
+      for (let a = L + 1; a < c.S; a *= 1.05) { const r = tripAt(c, a); if (r.on !== 'L' || !(r.t < prev)) return false; prev = r.t; }
+    }
+    return true;
+  }, { source: URL4 });
+  K.check('Short-time responds to higher overcurrents with an intentional delay: from its pickup up to the instantaneous pickup, Q11 waits exactly its delay, at every delay setting', () => {
+    for (let Sd = 0.1; Sd <= 0.4 + EPS; Sd += 0.1) {
+      const c = Object.assign({}, TRIP0, { Sd: +Sd.toFixed(1) });
+      for (const a of SNAPS) if (a >= c.S && a < c.Ip) { const r = tripAt(c, a); if (r.on !== 'S' || r.t !== c.Sd) return false; }
+    }
+    return true;
+  }, { source: URL4 });
+  K.check('Instantaneous trips without intentional delay above its pickup: there Q11 waits only the breaker’s own opening time, at every instantaneous pickup; switched off, the short-time step runs on to the right edge', () => {
+    for (let Ip = 1500; Ip <= 10000; Ip += 500) {
+      const c = Object.assign({}, TRIP0, { Ip }), off = Object.assign({}, c, { Ion: false });
+      for (const a of SNAPS) if (a >= Ip) { if (tripAt(c, a).on !== 'I' || tripAt(c, a).t !== INST_T || tripAt(off, a).on !== 'S') return false; }
+    }
+    return true;
+  }, { source: URL4 });
+  K.check('Each part takes over above its own pickup, and at the opening settings that is always the quickest part up to 10 kA, with I on and with I off', () => {
+    for (const c of [TRIP0, Object.assign({}, TRIP0, { Ion: false })]) for (const a of SNAPS) {
+      if (a > 10000) continue;
+      const pp = tripParts(c, a), mn = Math.min(pp.L, pp.S, pp.I), r = tripAt(c, a);
+      if (mn === Infinity) { if (r.t !== null || r.on !== 'none') return false; continue; }
+      if (!near(r.t, mn) || pp[r.on] !== mn) return false;
+    }
+    return true;
+  });
+  K.check('The lesson’s trip-unit figures: at 2 kA long-time would take 360 × (320 ÷ 2000)² = 9.2 s and short-time trips Q11 after 0.2 s; with I off a 10 kA fault waits 0.2 s, ten times the 0.02 s with I on; S pickup taken past I pickup pushes it along', () => {
+    const pp = tripParts(TRIP0, 2000), a = tripAt(TRIP0, 2000), b = tripAt(Object.assign({}, TRIP0, { Ion: false }), 10000), c = tripAt(TRIP0, 10000);
+    return fx(pp.L, 1) === '9.2' && a.on === 'S' && a.t === 0.2 && b.on === 'S' && b.t === 0.2 && c.on === 'I' && near(b.t / c.t, 10) &&
+      fixTrip(Object.assign({}, TRIP0, { S: 2600 })).Ip === 3000 && fixTrip(Object.assign({}, TRIP0, { Ip: 1000 })).Ip === 1500 && bumpVal('Sd', 0.2, 1) === 0.3;
+  });
+  K.check('The lesson’s relay figures: 2000 A on a 500/5 CT gives 20 A; Is is 2.5 A, or 250 A primary, at 50% and 500 A at 100%; PSM 8 and 4; standard inverse at TMS 0.1 gives 0.33 s at PSM 8 and 0.50 s at PSM 4; very 0.19 s and extremely 0.13 s at PSM 8; at PSM 2, 1.00 s, 1.35 s and 2.67 s; 10^0.02 = 1.0471 and 8^0.02 = 1.0425', () => {
+    const r50 = relay(REL(), 2000), r100 = relay(REL({ plug: 100 }), 2000);
+    return r50.sec === 20 && r50.Is === 2.5 && r50.IsP === 250 && r100.IsP === 500 && r50.psm === 8 && r100.psm === 4 &&
+      fx(r50.t, 2) === '0.33' && fx(r100.t, 2) === '0.50' && fx(tAt({ curve: 'VI' }, 2000), 2) === '0.19' && fx(tAt({ curve: 'EI' }, 2000), 2) === '0.13' &&
+      fx(tAt({}, 500), 2) === '1.00' && fx(tAt({ curve: 'VI' }, 500), 2) === '1.35' && fx(tAt({ curve: 'EI' }, 500), 2) === '2.67' &&
+      Math.pow(10, 0.02).toFixed(4) === '1.0471' && Math.pow(8, 0.02).toFixed(4) === '1.0425';
+  });
+  K.check('The plug slides the curve sideways and the TMS slides it up or down: doubling the plug doubles the current at every time on the curve, and doubling the TMS doubles every time, for all three shapes', () => {
+    for (const curve of ORDER) for (const f of [600, 1000, 1500, 2000, 3000, 4000]) {
+      const a = tAt({ curve, plug: 50 }, f), b = tAt({ curve, plug: 100 }, 2 * f), c = tAt({ curve, tms: 0.2 }, f);
+      if (!(a > 0) || !near(a, b, 1e-9 * a) || !near(c, 2 * a, 1e-9 * a)) return false;
+    }
+    return true;
+  });
+  K.check('The edges: at PSM 1 the relay reads no trip; past PSM 20 it reads past 20; below the long-time pickup Q11 reads no trip and none; with no fault every readout reads a dash; the curve runs from 1000 s down to PSM 20', () => {
+    const one = values(mk({ mode: 'relay', fault: 250 })), past = values(mk({ mode: 'relay', fault: 6000 })), edge = values(mk({ mode: 'relay', fault: 5000 }));
+    const low = values(mk({ mode: 'trip', fault: 300 })), none = values(mk({ mode: 'trip', fault: null }));
+    const pts = relPts(relTarget(REL0));
+    return one.psm === 'no trip' && one.t === 'no trip' && past.psm === 'past 20' && past.t === 'past 20' && edge.psm === '20.00' && edge.t !== 'past 20' &&
+      low.trip === 'no trip' && low.on === 'none' && KEYS.every((k) => none[k] === '—') &&
+      near(pts[0][1], PT, 1e-6) && near(pts[pts.length - 1][0], xI(PSM_MAX * 250), 1e-6);
+  });
+  K.check('Worked by hand: 2000 × 5 ÷ 500 = 20 A (slips 400, 4); Q11 waits 0.2 s at 2 kA (slips 9.2, 0.02); PSM = 20 ÷ 2.5 = 8 (slips 4, 0.08, 800); 0.1 × 0.14 ÷ 0.0425 = 0.33 s (slips 3.30, 0.19, 0.35); 0.2 × 13.5 ÷ (2 − 1) = 2.70 s (slips 13.5, 1.35)', () => {
+    const sl = (k) => STEPS[k].slips.map((s) => s.value).join();
+    return 2000 * 5 / 500 === 20 && STEPS[IX.ct].answer === 20 && sl(IX.ct) === '400,4' && 2000 / 5 === 400 && 2000 / 500 === 4 &&
+      tripAt(TRIP0, 2000).t === STEPS[IX.tq].answer && sl(IX.tq) === '9.2,0.02' && fx(360 * Math.pow(320 / 2000, 2), 1) === '9.2' &&
+      relay(REL(), 2000).psm === STEPS[IX.psm].answer && sl(IX.psm) === '4,0.08,800' && 20 / 5 === 4 && 20 / 250 === 0.08 && 2000 / 2.5 === 800 &&
+      fx(relay(REL(), 2000).t, 2) === '0.33' && STEPS[IX.tsi].answer === 0.33 && sl(IX.tsi) === '3.3,0.19,0.35' && fx(0.14 / (Math.pow(8, 0.02) - 1), 2) === '3.30' && fx(0.1 * 13.5 / 7, 2) === '0.19' && fx(0.1 * 0.14 / 0.04, 2) === '0.35' &&
+      fx(relay(REL({ ct: 1000, curve: 'VI', plug: 100, tms: 0.2 }), 2000).t, 2) === '2.70' && STEPS[IX.inc].answer === 2.7 && sl(IX.inc) === '13.5,1.35' && fx(0.2 * 13.5 / 2, 2) === '1.35' &&
+      STEPS[IX.ct].want === '20 A' && STEPS[IX.tq].want === '0.2 s' && STEPS[IX.psm].want === '8' && STEPS[IX.tsi].want === '0.33 s' && STEPS[IX.inc].want === '2.70 s';
+  });
+  K.check('Before an answer nothing gives it away: every puzzle opens unanswered; Trip time and Trips on show ? on screen ' + (IX.tq + 1) + ', PSM and Trip time on screen ' + (IX.psm + 1) + ', Trip time on screen ' + (IX.tsi + 1) + ' and all three on screen ' + (IX.inc + 1) + '; the dot waits for the answer; each shows its value once answered', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      const o3 = K.at({ step: IX.tq }), o7 = K.at({ step: IX.psm }), o9 = K.at({ step: IX.tsi }), o13 = K.at({ step: IX.inc });
+      const ok = DO.every((i) => S[i].res === null && S[i].pick === null) && o3.trip === '?' && o3.on === '?' && o3.fault === '2 kA' &&
+        o7.psm === '?' && o7.t === '?' && o7.sec === '20.0 A' && o9.t === '?' && o9.psm === '8.00' && o13.sec === '?' && o13.psm === '?' && o13.t === '?' &&
+        [IX.tq, IX.psm, IX.tsi, IX.inc].every((i) => dotHidden(i)) && workLines(IX.inc, S[IX.inc]).length === 0 && workLines(IX.psm, S[IX.psm]).length === 1;
+      [IX.tq, IX.psm, IX.tsi, IX.inc].forEach((i) => { S[i].res = 'right'; });
+      return ok && K.at({ step: IX.tq }).trip === '0.20 s' && K.at({ step: IX.psm }).psm === '8.00' && K.at({ step: IX.tsi }).t === '0.33 s' && K.at({ step: IX.inc }).t === '2.70 s' && !dotHidden(IX.inc);
+    } finally { S = keep; }
+  });
+  K.check('Every motion settles within about 3 s: a setting glides in ' + DUR.move + ' s, the three parts arrive ' + DUR.partGap + ' s apart and are all in by ' + (DUR.partsDelay + 2 * DUR.partGap + DUR.partFade) + ' s, each demonstration ends by ' + (DUR.demoDelay + DUR.demo) + ' s, and each worked picture’s last part is in by ' + (2.5 + DUR.soft) + ' s of its ' + DUR.work + ' s', () =>
+    DUR.move <= 1 && DUR.partsDelay + 2 * DUR.partGap + DUR.partFade <= 3 && DUR.demoDelay + DUR.demo <= 3 && DUR.work <= 3 && 0.4 > DUR.soft && 2.5 + DUR.soft <= DUR.work);
+  K.check('The worked pictures: 2000 A on a 500/5 CT is 2000 ÷ 100 = 20 A, Is at 100% is 5 A, so PSM = 20 ÷ 5 = 4, the same as 2000 ÷ 500 on the primary side; at PSM 10 and TMS 1, 10^0.02 = ' + P10 + ', less 1 is ' + P10M + ', and 1 × 0.14 ÷ ' + P10M + ' = ' + T10 + ' s; TMS 0.1 to 0.2 at PSM 8 doubles ' + T8 + ' s to ' + T8X2 + ' s', () => {
+    const r = relay(REL({ plug: 100 }), 2000);
+    return 500 / 5 === 100 && r.sec === 2000 / 100 && r.Is === 5 && r.psm === 4 && 2000 / r.IsP === 4 && WVB.times && WVB.check &&
+      P10 === '1.0471' && P10M === '0.0471' && fx(0.14 / 0.0471, 2) === T10 && T10 === '2.97' && fx(relay(REL({ tms: 1 }), 2500).psm, 0) === '10' &&
+      T8 === '0.33' && T8X2 === '0.66' && near(tAt({ tms: 0.2 }, 2000), 2 * tAt({}, 2000), 1e-9) &&
+      STEPS[IX.times].fixed && STEPS[IX.check].fixed && STEPS[IX.times].text.includes('PSM = 20 ÷ 5 = 4') && STEPS[IX.check].text.includes(T10 + ' s');
+  });
+  K.check('Each idea has its own screen, and a demonstration sits straight before every question but the opening recall and the closing mixed puzzle: the screens run 14 + 5 = ' + STEPS.length + ', with G, I off, the start current, PSM, the time rule, its check, the plug, TMS and the two curve orders each on a screen of their own', () =>
+    STEPS.length === 19 && DO.every((i) => i === 0 || i === IX.same || STEPS[i - 1].show) && IX.earth < IX.sw && IX.sw + 1 === IX.off && IX.relay + 1 === IX.times && IX.times + 1 === IX.psm &&
+    IX.rule + 1 === IX.check && IX.check + 1 === IX.tsi && IX.jobs + 1 === IX.lift && IX.lift + 1 === IX.start && IX.flip + 1 === IX.inc &&
+    Object.keys(IX).every((k) => STEPS[IX[k]] != null));
+
+  K.check('The new demonstrations: Three parts opens at ' + F_PARTS + ' A on long-time, so the 2 kA question is new; G switches on and instantaneous switches off by themselves; the recall shows only the CT, 2000 ÷ 100 = 20 A once answered; the rule for which part trips is on Three parts', () => {
+    const a = tripAt(TRIP0, F_PARTS), d = STEPS[IX.parts], e = STEPS[IX.earth], w = STEPS[IX.sw], g = mk(e.base), x = mk(w.base);
+    e.end(g); w.end(x);
+    return a.on === 'L' && fx(a.t, 2) === fx(360 * Math.pow(320 / 1000, 2), 2) && d.text.includes('highest pickup the current has passed sets the time') &&
+      e.demo === 'move' && g.trip.G === true && w.demo === 'move' && x.trip.Ion === false && tripAt(x.trip, 10000).on === 'S' && tripAt(x.trip, 10000).t === 0.2 &&
+      STEPS[IX.ct].base.mode === 'work' && CT_SEC === STEPS[IX.ct].answer && CT_R === 100 &&
+      T8V === '0.19' && T8E === '0.13' && T2 === '1.00' && T2V === '1.35' && T2E === '2.67';
+  });
+
+  K.ready();
+</script>

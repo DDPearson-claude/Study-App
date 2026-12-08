@@ -84,6 +84,13 @@
   .pic .labk { font: 600 13px var(--k-font); fill: var(--k-ink); }
   .pic .labw { font: 600 13px var(--k-font); fill: var(--k-warn); }
   .pic .labm { font: 600 13px var(--k-font); fill: var(--k-muted); }
+  /* The worked pictures: the TMS triangle and the numbered grading steps. */
+  .pic .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .pic .cover { fill: var(--k-accent2); }
+  .pic .tb { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .pic .wt { font: 400 15px var(--k-font); fill: var(--k-ink); }
+  .pic .big { font: 700 19px var(--k-font); fill: var(--k-ink); }
+  .pic .big.nv { fill: var(--k-accent2); }
 
   /* The single-line diagram */
   .sl text { paint-order: stroke fill; stroke: var(--k-bg); stroke-width: 3.5px; stroke-linejoin: round; }
@@ -137,6 +144,7 @@
           <div class="grip pgrip" id="pgrip" aria-hidden="true" hidden></div>
           <div class="grip fgrip" id="fgrip" role="slider" aria-label="Fault current" tabindex="-1" hidden></div>
         </div>
+        <svg class="pic" id="wsvg" viewBox="0 0 340 320" width="100%" role="img" aria-label="" hidden><g id="wart"></g></svg>
         <div class="ctl" id="ctl">
           <div class="grp" id="modeGrp"><p class="k-label">Mode</p><div class="row sw" id="modeRow"></div></div>
           <div class="grp" id="onGrp"><p class="k-label">Fault on</p><div class="row sw" id="onRow"></div></div>
@@ -240,7 +248,24 @@
   const snapTo = (v, step, lo, hi) => +K.clamp(Math.round(v / step) * step, lo, hi).toFixed(6);
 
   // ---------- motion ----------
-  const DUR = { move: 0.5, demoDelay: 0.8, glide: 1.0, sweep: 2.4, second: 2.0, slide: 1.2, climbDelay: 0.6, climb: 1.8, fade: 0.5 };
+  const DUR = { move: 0.5, demoDelay: 0.8, glide: 1.0, sweep: 2.4, second: 2.0, slide: 1.2, climbDelay: 0.6, climb: 1.8, fade: 0.5, work: 3.4, open: 1.2 };
+
+  // ---------- the worked grading: t = TMS × t₁, where t₁ is the time at TMS 1 (the relay rule with TMS taken out) ----------
+  const MG = 0.3, MQ = 0.4, LOW = 2000, TOP = 10000, FQ = 8000;
+  const n2 = (v) => fx(v, 2), n3 = (v) => fx(v, 3), mg = trim(MG, 2), mq = trim(MQ, 2);
+  const t1At = (I) => r2d(tSI(1, I / INC_IS));
+  // Grade the incomer against the feeder relay at current I with margin m: read, add, cover TMS (divide by t₁), round up.
+  function grade(I, m) {
+    const tf = r2d(relT(FDR_IS, FDR_TMS, I)), t1 = t1At(I), need = r2d(tf + m), raw = need / t1;
+    const tms = Math.ceil(raw * 100 - EPS) / 100, t = r2d(tms * t1), lo = r2d(tms - 0.01);
+    return { I, psm: I / INC_IS, tf, t1, need, raw, tms, t, gap: r2d(t - tf), lo, tLo: r2d(lo * t1) };
+  }
+  const GL = grade(LOW, MG), GT = grade(TOP, MG), GQ = grade(TOP, MQ);
+  const T1Q = t1At(FQ), TQ = r2d(0.11 * T1Q), PW8 = fx(Math.pow(FQ / INC_IS, A_SI) - 1, 5);
+  const relN = (tms, I) => n2(relT(INC_IS, tms, I)), fdrN = (I) => n2(relT(FDR_IS, FDR_TMS, I));
+  const gapN = (o, I) => n2(judge(mk(Object.assign({ fault: I }, o)), I).gapR);
+  const CROSS = Math.round(crossAt(0.11) / 1000);
+  const B250 = band(250, 1000), R10 = fx(Math.sqrt(10), 2);
 
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   const O3 = ['Both: they carry the same current, so half A goes dark', 'The feeder breaker: the section board goes dark', 'The incomer: it is the bigger breaker, so half A goes dark'];
@@ -251,79 +276,94 @@
     { name: 'Halfway', kind: 'typed', field: 'half', unit: 'A', decimals: 0, bare: true, base: { fault: null },
       task: 'On the current axis, the 100 A and 1000 A marks are one decade apart. What current sits exactly halfway between them? Give it to the nearest amp.',
       answer: 316, want: '316 A',
-      slips: [{ value: 550, hint: 'That reads the axis as linear. Equal steps are equal ratios.' }, { value: 500, hint: '500 A sits about 70% of the way across.' }],
-      hint: 'Halfway means the same ratio each side.',
-      why: 'Each half is the same ratio: √10 = 3.16. 100 × 3.16 = 316 A. And 316 × 3.16 = about 1000 A.',
+      slips: [{ value: 550, hint: 'That reads the axis as linear. On a log axis, equal steps are equal ratios.' }, { value: 500, hint: '500 A sits about 70% of the way across.' }],
+      hint: 'On a log axis, × becomes +, so equal steps are equal ratios. Halfway is the same ratio each side.',
+      why: 'First, on a log axis × becomes +. Next, a decade is × 10, which is 10¹. Halfway is half that power: 10^0.5. Then 10^0.5 = √10 = ' + R10 + '. Last, step up from 100 A: 100 × ' + R10 + ' = ' + Math.round(100 * Math.sqrt(10)) + ' A. Check it: ' + Math.round(100 * Math.sqrt(10)) + ' × ' + R10 + ' = about 1000 A.',
       read: 'On the current axis, the 100 A and 1000 A marks are one decade apart. What current sits exactly halfway between them? Give it to the nearest amp.' },
-    { name: 'Follow the line', show: true, climb: true, noSay: true, base: { fault: 2000 }, ctl: ['fault', 'on'],
-      text: 'Only the device nearest the fault should open. That is discrimination. BS 7671 and the makers call it [[selectivity]]. Every device between the fault and its source carries the same current at once. So each is set to wait a different time. The nearest device’s time must run out first. Follow the fault line up the chart. The first curve it meets opens.',
-      read: 'At 2 kA the fault line meets the feeder relay’s curve first, at 0.75 s. The incomer’s curve is higher, at 2.21 s. Only the section board goes dark.' },
+    { name: 'Only the nearest', show: true, slOnly: true, noSay: true, base: { fault: LOW },
+      text: 'A fault strikes a section board. Which breaker should open? Just the one nearest the fault, so only that board goes dark. That is discrimination. BS 7671 and the makers call it [[selectivity]]. Every breaker between the fault and its source carries the same current at once. So each is set to wait a different time. The nearest one’s time runs out first.',
+      read: 'A fault on the section board. The feeder breaker opens, so only the section board goes dark. The incomer stays closed, and the rest of half A stays on.' },
+    { name: 'Follow the line', show: true, climb: true, noSay: true, base: { fault: LOW }, ctl: ['fault', 'on'],
+      text: 'How do you see which device opens first? Draw every device’s curve on one chart of time against current. Then follow the fault current straight up the page. The rule: the first curve the line meets trips first. At ' + fmtA(LOW) + ' the line meets the feeder relay’s curve at ' + fdrN(LOW) + ' s. The incomer’s curve is higher, at ' + relN(0.22, LOW) + ' s. So the feeder breaker opens.',
+      read: 'At ' + fmtA(LOW) + ' the fault line meets the feeder relay’s curve first, at ' + fdrN(LOW) + ' s. The incomer’s curve is higher, at ' + relN(0.22, LOW) + ' s. Only the section board goes dark.' },
     { name: 'Which opens?', kind: 'pick', base: { fault: 1500 }, hide: ['opens', 'gap', 'brk', 'out'],
       task: 'A fault on the section board draws 1.5 kA. Which breaker opens, and what goes dark?',
       opts: O3, want: O3[1], hints: opt3(O3, O3[1], 'Both carry it. Which time runs out first?', 'Size does not decide it. Time does.'),
-      why: 'Both carry 1.5 kA. The feeder relay waits 0.95 s. The incomer waits 3.78 s. So the fault is gone before the incomer’s time runs out.',
+      why: 'First, both breakers carry the same 1.5 kA. Next, read their times: the feeder relay waits ' + fdrN(1500) + ' s and the incomer ' + relN(0.22, 1500) + ' s. Last, ' + fdrN(1500) + ' s runs out first. So the feeder breaker opens, and only the section board goes dark.',
       read: 'A fault on the section board draws 1.5 kA. Which breaker opens, and what goes dark?' },
-    { name: 'The gap', show: true, base: { fault: 10000 }, ctl: ['margin', 'fault'],
+    { name: 'The gap', show: true, base: { fault: TOP }, ctl: ['margin', 'fault'],
       demo: [{ at: DUR.demoDelay, dur: DUR.glide, set: (st) => { st.margin = 0.35; } }],
-      text: 'The gap is the time between the nearest device’s curve and the next, at one current. Engineers call it the [[coordination time interval]]. It must be at least a margin. The margin leaves room for the first breaker to open and for errors in the relays. A typical margin is 0.2 to 0.4 s.[^1] [[Grading]] means setting each device’s start current and TMS so every gap covers the margin. At 10 kA this pair’s gap is 0.31 s. Below the margin it turns red.',
-      read: 'At 10 kA the gap is 0.65 − 0.34 = 0.31 s. Against a 0.35 s margin it turns red.' },
-    { name: 'Enough gap?', kind: 'pick', base: { tms: 0.15, fault: 10000, margin: 0.3 }, hide: ['gap', 'brk'],
+      text: 'How much later must the next device wait? The gap is the next device’s time minus the nearest device’s, at one current. It is called the [[coordination time interval]]. The rule: the gap must be at least a margin, typically 0.2 to 0.4 s.[^1] The margin covers the breaker’s opening time and the relays’ errors. At 10 kA the gap is ' + relN(0.22, TOP) + ' − ' + fdrN(TOP) + ' = ' + gapN({}, TOP) + ' s. Against a 0.35 s margin it turns red.',
+      read: 'At 10 kA the gap is ' + relN(0.22, TOP) + ' − ' + fdrN(TOP) + ' = ' + gapN({}, TOP) + ' s. Against a 0.35 s margin it turns red.' },
+    { name: 'Enough gap?', kind: 'pick', base: { tms: 0.15, fault: TOP, margin: MG }, hide: ['gap', 'brk'],
       task: 'The incomer is now at TMS 0.15. Its curve never crosses the feeder relay’s. At 10 kA it waits 0.11 s longer. With a 0.3 s margin, do they discriminate?',
-      opts: O5, want: O5[1], hints: opt3(O5, O5[1], 'Not crossing is not enough. The gap must cover the margin.', 'Not crossing is not enough. The gap must cover the margin.'),
-      why: 'The feeder breaker takes time to open. Real relays have errors too. 0.11 s may not cover them, so the incomer could trip as well.',
+      opts: O5, want: O5[1], hints: opt3(O5, O5[1], 'Not crossing is not enough. The gap must cover the margin.', 'Waiting longer is not enough. The gap must cover the margin.'),
+      why: 'First, at 10 kA the gap is ' + gapN({ tms: 0.15 }, TOP) + ' s. Next, compare it with the margin: ' + gapN({ tms: 0.15 }, TOP) + ' s is less than ' + mg + ' s. Last, the margin covers the breaker’s opening time and the relays’ errors. ' + gapN({ tms: 0.15 }, TOP) + ' s may not, so the incomer could trip as well.',
       read: 'The incomer is now at TMS 0.15. Its curve never crosses the feeder relay’s. At 10 kA it waits 0.11 s longer. With a 0.3 s margin, do they discriminate?' },
-    { name: 'Grade low', show: true, base: { tms: 0.1, fault: 2000 }, ctl: ['fault'],
-      demo: [{ at: DUR.demoDelay, dur: DUR.glide, set: (st) => { st.tms = 0.11; } }],
-      end: (st) => { st.fault = 10000; },
-      text: 'Now grade the incomer at 2 kA, where the feeder relay waits 0.75 s. With a 0.3 s margin, the incomer needs 0.75 + 0.3 = 1.05 s. TMS 0.10 gives only 1.00 s, a gap of 0.25 s. So round up to 0.11, which waits 1.10 s. Now drag the fault up towards 10 kA. As the current rises, the gap shrinks. The curves cross near 7 kA. Above that the incomer opens first, and all of half A goes dark.',
-      read: 'Graded at 2 kA, TMS 0.11 leaves a gap of 0.35 s. At 10 kA the incomer’s curve is below the feeder relay’s. So half A goes dark.' },
-    { name: 'How long?', kind: 'typed', field: 'tinc', unit: 's', decimals: 2, base: { tms: 0.11, fault: 8000 }, hide: ['opens', 'tN', 'gap', 'work', 'brk', 'out', 'idot'],
+    { name: 'The TMS triangle', show: true, pic: 'tri', base: { fault: LOW },
+      text: 'How does the TMS change a relay’s time? It just scales it. Read t₁ as “the time at TMS 1”. Then t = TMS × t₁. Use a triangle, just like VIR. t sits on top, with TMS and t₁ side by side below. Cover t: t = TMS × t₁. Cover TMS: TMS = t ÷ t₁. At ' + fmtA(LOW) + ' the incomer’s PSM is ' + GL.psm + ', so t₁ = 0.14 ÷ (' + GL.psm + '^0.02 − 1) = ' + n2(GL.t1) + ' s. At TMS ' + n2(GL.lo) + ' it waits ' + n2(GL.lo) + ' × ' + n2(GL.t1) + ' = ' + n2(GL.tLo) + ' s.',
+      read: 'The triangle for t = TMS × t₁: t on top, TMS and t₁ side by side below. Cover t and t = TMS × t₁. Cover TMS and TMS = t ÷ t₁. For the incomer at ' + fmtA(LOW) + ', t₁ = 0.14 ÷ (' + GL.psm + '^0.02 − 1) = ' + n2(GL.t1) + ' s, so TMS ' + n2(GL.lo) + ' gives ' + n2(GL.lo) + ' × ' + n2(GL.t1) + ' = ' + n2(GL.tLo) + ' s.' },
+    { name: 'Grade low', show: true, pic: 'low', base: { tms: GL.tms, fault: LOW },
+      text: 'Now grade the incomer at ' + fmtA(LOW) + '. [[Grading]] just asks: what setting makes the next device wait long enough? You set each device’s start current and TMS so every gap covers the margin. Use a ' + mg + ' s margin. First, read the feeder relay’s time: ' + n2(GL.tf) + ' s. Next, add the margin: ' + n2(GL.tf) + ' + ' + mg + ' = ' + n2(GL.need) + ' s. Then cover TMS: ' + n2(GL.need) + ' ÷ ' + n2(GL.t1) + ' = ' + n3(GL.raw) + '. Last, round up to ' + n2(GL.tms) + ', since ' + n2(GL.lo) + ' gives only ' + n2(GL.tLo) + ' s. It waits ' + n2(GL.tms) + ' × ' + n2(GL.t1) + ' = ' + n2(GL.t) + ' s, a gap of ' + n2(GL.t) + ' − ' + n2(GL.tf) + ' = ' + n2(GL.gap) + ' s.',
+      read: 'Graded at ' + fmtA(LOW) + ' with a ' + mg + ' s margin: the feeder relay waits ' + n2(GL.tf) + ' s, so the incomer needs ' + n2(GL.tf) + ' + ' + mg + ' = ' + n2(GL.need) + ' s. TMS = ' + n2(GL.need) + ' ÷ ' + n2(GL.t1) + ' = ' + n3(GL.raw) + ', rounded up to ' + n2(GL.tms) + '. It waits ' + n2(GL.tms) + ' × ' + n2(GL.t1) + ' = ' + n2(GL.t) + ' s, a gap of ' + n2(GL.gap) + ' s.' },
+    { name: 'They cross', show: true, base: { tms: GL.tms, fault: LOW }, ctl: ['fault'],
+      demo: [{ at: DUR.demoDelay, dur: DUR.sweep, set: (st) => { st.fault = TOP; } }],
+      text: 'Graded at ' + fmtA(LOW) + ', does the incomer hold at every current? Watch the fault rise to 10 kA with TMS ' + n2(GL.tms) + '. The gap shrinks as the current rises. The curves cross near ' + CROSS + ' kA. Above that the incomer’s curve is the lower one. So the incomer opens first, and all of half A goes dark. Grading at one low current is not enough.',
+      read: 'With TMS ' + n2(GL.tms) + ' the fault has risen to 10 kA. The incomer’s curve is now below the feeder relay’s, at ' + relN(GL.tms, TOP) + ' s against ' + fdrN(TOP) + ' s. The curves crossed near ' + CROSS + ' kA, so all of half A goes dark.' },
+    { name: 'How long?', kind: 'typed', field: 'tinc', unit: 's', decimals: 2, base: { tms: 0.11, fault: FQ }, hide: ['opens', 'tN', 'gap', 'work', 'brk', 'out', 'idot'],
       task: 'The incomer starts at 1000 A, standard inverse, TMS 0.11. An 8 kA fault flows on the section board. How long does the incomer wait? Give it to two decimal places.',
       answer: 0.36, want: '0.36 s',
-      slips: [{ value: 1.1, hint: 'That is its time at 2 kA. At 8 kA its PSM is 8.' }, { value: 0.27, hint: 'That uses the feeder relay’s PSM of 16. The incomer starts at 1000 A.' }, { value: 3.3, hint: 'That leaves out the TMS. Multiply by 0.11.' }],
-      hint: 'Find its PSM first. Then use the standard inverse rule.',
-      why: 'Its PSM is 8, and 8^0.02 = 1.0425. So t = 0.11 × 0.14 ÷ 0.0425 = 0.36 s. The feeder relay waits 0.37 s. So the incomer trips first.',
+      slips: [{ value: 1.1, hint: 'That is its time at 2 kA. At 8 kA its PSM is 8.' }, { value: 0.27, hint: 'That uses the feeder relay’s PSM of 16. The incomer starts at 1000 A.' }, { value: 3.3, hint: 'That is t₁, the time at TMS 1. Cover t: multiply it by the TMS, 0.11.' }],
+      hint: 'Find the PSM first: ' + FQ + ' ÷ ' + INC_IS + '. Then cover t in the triangle: t = TMS × t₁.',
+      why: 'First, find the PSM: ' + FQ + ' ÷ ' + INC_IS + ' = ' + FQ / INC_IS + '. Next, find the time at TMS 1: t₁ = 0.14 ÷ (' + FQ / INC_IS + '^0.02 − 1) = 0.14 ÷ ' + PW8 + ' = ' + n2(T1Q) + ' s. Last, cover t: t = 0.11 × ' + n2(T1Q) + ' = ' + n2(TQ) + ' s. The feeder relay waits ' + fdrN(FQ) + ' s, so the incomer trips first.',
       read: 'The incomer starts at 1000 A, standard inverse, TMS 0.11. An 8 kA fault flows on the section board. How long does the incomer wait? Give it to two decimal places.' },
-    { name: 'Grade at the top', show: true, cmp: 2000, base: { tms: 0.22, fault: 2000 }, ctl: ['tms', 'fault'],
-      demo: [{ at: DUR.demoDelay, dur: DUR.sweep, set: (st) => { st.fault = 10000; } }],
-      text: 'For two curves of one shape, the gap is smallest at the maximum fault current. So grade there. Here is why. The incomer’s curve has the feeder relay’s shape. Its higher start current slides it right. Its TMS slides it up. Low down, both curves are steep. There the slide right lifts the incomer’s time a long way. High up, both curves flatten. There the TMS does most of the work.',
-      read: 'At TMS 0.22 the gap is 0.31 s at 10 kA and 1.46 s at 2 kA. Lowering the TMS closes the gap at 10 kA first.' },
-    { name: 'The right TMS', kind: 'typed', field: 'tmsq', unit: '', decimals: 2, base: { tms: 0.11, fault: 10000, margin: 0.4 }, hide: ['opens', 'tN', 'gap'],
-      task: 'Grade at 10 kA instead, with a 0.4 s margin. The feeder relay waits 0.34 s. At TMS 1 the incomer would wait 2.97 s. What is the smallest TMS that leaves a gap of at least 0.4 s? Give it to two decimal places.',
+    { name: 'Grade at the top', show: true, cmp: LOW, base: { tms: 0.22, fault: LOW }, ctl: ['tms', 'fault'],
+      demo: [{ at: DUR.demoDelay, dur: DUR.sweep, set: (st) => { st.fault = TOP; } }],
+      text: 'Where is the gap smallest? For two curves of one shape, at the maximum fault current. So grade there. At high currents both curves flatten, so the gap comes mostly from the TMS. Watch the fault rise at TMS 0.22. The gap falls from ' + gapN({}, LOW) + ' s at ' + fmtA(LOW) + ' to ' + gapN({}, TOP) + ' s at 10 kA.',
+      read: 'At TMS 0.22 the gap is ' + gapN({}, TOP) + ' s at 10 kA and ' + gapN({}, LOW) + ' s at ' + fmtA(LOW) + '. Lowering the TMS closes the gap at 10 kA first.' },
+    { name: 'Grade at 10 kA', show: true, pic: 'top', base: { tms: GT.tms, fault: TOP },
+      text: 'Now grade at the top, 10 kA, with the same ' + mg + ' s margin. The incomer’s PSM is ' + GT.psm + ', so t₁ = 0.14 ÷ (' + GT.psm + '^0.02 − 1) = ' + n2(GT.t1) + ' s. First, read the feeder relay’s time: ' + n2(GT.tf) + ' s. Next, add the margin: ' + n2(GT.tf) + ' + ' + mg + ' = ' + n2(GT.need) + ' s. Then cover TMS: ' + n2(GT.need) + ' ÷ ' + n2(GT.t1) + ' = ' + n3(GT.raw) + '. Last, round up to ' + n2(GT.tms) + '. It waits ' + n2(GT.tms) + ' × ' + n2(GT.t1) + ' = ' + n2(GT.t) + ' s, a gap of ' + n2(GT.t) + ' − ' + n2(GT.tf) + ' = ' + n2(GT.gap) + ' s.',
+      read: 'Graded at 10 kA with a ' + mg + ' s margin, t₁ = ' + n2(GT.t1) + ' s. The incomer needs ' + n2(GT.tf) + ' + ' + mg + ' = ' + n2(GT.need) + ' s. TMS = ' + n2(GT.need) + ' ÷ ' + n2(GT.t1) + ' = ' + n3(GT.raw) + ', rounded up to ' + n2(GT.tms) + '. It waits ' + n2(GT.tms) + ' × ' + n2(GT.t1) + ' = ' + n2(GT.t) + ' s, a gap of ' + n2(GT.gap) + ' s.' },
+    { name: 'The right TMS', kind: 'typed', field: 'tmsq', unit: '', decimals: 2, base: { tms: GT.tms, fault: TOP, margin: MQ }, hide: ['opens', 'tN', 'gap'],
+      task: 'Grade at 10 kA again, now with a 0.4 s margin. The feeder relay waits 0.34 s. At TMS 1 the incomer would wait 2.97 s. What is the smallest TMS that leaves a gap of at least 0.4 s? Give it to two decimal places.',
       answer: 0.25, want: '0.25',
       slips: [{ value: 0.24, hint: 'Round up. 0.24 leaves a gap of 0.37 s.' }, { value: 0.14, hint: 'Add the feeder relay’s 0.34 s first.' }, { value: 0.22, hint: 'That is the TMS for a 0.3 s margin. This one is 0.4 s.' }],
-      hint: 'Find the time the incomer needs. Then divide by 2.97 s.',
-      why: '0.34 + 0.4 = 0.74 s. 0.74 ÷ 2.97 = 0.249, so round up to 0.25. It waits 0.74 s, which leaves a gap of 0.40 s.',
+      hint: 'Add the margin to the feeder relay’s ' + n2(GQ.tf) + ' s first. Then cover TMS in the triangle: TMS = t ÷ t₁.',
+      why: 'First, add the margin: ' + n2(GQ.tf) + ' + ' + mq + ' = ' + n2(GQ.need) + ' s. Next, cover TMS: ' + n2(GQ.need) + ' ÷ ' + n2(GQ.t1) + ' = ' + n3(GQ.raw) + '. Last, round up to ' + n2(GQ.tms) + '. It waits ' + n2(GQ.tms) + ' × ' + n2(GQ.t1) + ' = ' + n2(GQ.t) + ' s, a gap of ' + n2(GQ.t) + ' − ' + n2(GQ.tf) + ' = ' + n2(GQ.gap) + ' s.',
       rightSet: (st) => { st.tms = 0.25; },
-      read: 'Grade at 10 kA instead, with a 0.4 s margin. The feeder relay waits 0.34 s. At TMS 1 the incomer would wait 2.97 s. What is the smallest TMS that leaves a gap of at least 0.4 s? Give it to two decimal places.' },
+      read: 'Grade at 10 kA again, now with a 0.4 s margin. The feeder relay waits 0.34 s. At TMS 1 the incomer would wait 2.97 s. What is the smallest TMS that leaves a gap of at least 0.4 s? Give it to two decimal places.' },
     { name: 'Fuses by heat', show: true, base: { mode: 'fuse', major: 200 }, ctl: ['mode', 'major'],
       demo: [{ at: DUR.demoDelay, dur: DUR.glide, set: (st) => { st.major = 160; } }],
-      text: 'Fuses grade by heat. Both fuses carry the same fault current for the same time. So the major fuse must not even start to melt while the minor one clears. That means the minor fuse’s total I²t must stay below the I²t that starts the major’s element melting. Typically the major fuse needs at least 160% of the minor’s rating.[^2] A ratio above two generally grades well. The bars here are a sketch, built to match the 160% rule.',
-      read: 'A 200 A major’s bar is 2.56. That is over the 125 A minor’s 2.5, so only the minor blows. A 160 A major’s bar is 1.64, so both blow.' },
+      text: 'How do two fuses in series grade? By heat. I²t, said “I squared t”, is current squared times time. It measures the heat a fault lets through. The minor fuse is the one nearer the load. The major fuse sits behind it. The rule: the minor fuse’s total I²t must stay below the major’s pre-arcing I²t. That is the heat that starts the major’s element melting. Typically the major needs at least 160% of the minor’s rating.[^2] A ratio above two generally grades well. The bars are a sketch.',
+      read: 'A 200 A major’s bar is ' + n2(fuse(200).bar) + '. That is over the 125 A minor’s ' + TOT + ', so only the minor blows. A 160 A major’s bar is ' + n2(fuse(160).bar) + ', so both blow.' },
     { name: 'The smallest fuse', kind: 'typed', field: 'maj', unit: 'A', decimals: 0, base: { mode: 'fuse', major: 160 }, hide: ['ratio', 'disc'],
       task: 'A 125 A fuse protects a feeder. The fuse behind it must be at least 160% of its rating. What is the smallest rating it can have?',
       answer: 200, want: '200 A',
       slips: [{ value: 285, hint: 'That adds 160 A on top. Take 160% of 125 A.' }, { value: 250, hint: 'That is the comfortable ratio of two. The minimum is lower.' }, { value: 78, hint: 'That divides by 1.6. The major fuse is the bigger one.' }],
-      hint: 'Multiply 125 A by 1.6.',
-      why: '125 × 1.6 = 200 A. Its bar is 2.56, which just clears the minor’s 2.5.',
+      hint: '160% means × 1.6. So multiply 125 A by 1.6.',
+      why: 'First, 160% means × 1.6. Next, multiply: ' + MINOR + ' × ' + RULE + ' = ' + fx(MINOR * RULE, 0) + ' A. Last, check its bar: the ' + fx(MINOR * RULE, 0) + ' A major reads ' + n2(fuse(MINOR * RULE).bar) + ', just over the minor’s ' + TOT + '.',
       rightSet: (st) => { st.major = 200; },
       read: 'A 125 A fuse protects a feeder. The fuse behind it must be at least 160% of its rating. What is the smallest rating it can have?' },
-    { name: 'A band', show: true, base: { on: 'pump', fault: 10000, mccb: 160 }, ctl: ['mccb', 'fault', 'on'],
+    { name: 'A band', show: true, base: { on: 'pump', fault: LOW, mccb: 160 }, ctl: ['fault', 'on'],
+      demo: [{ at: DUR.demoDelay, dur: DUR.sweep, set: (st) => { st.fault = TOP; } }],
+      text: 'Now the fault is on the pump circuit, past a 160 A MCCB. Why is its curve a band? A real breaker’s time falls within limits, and a line would hide an overlap. So read the gap from the band’s top edge, its latest time. At 10 kA this MCCB clears within ' + n2(T_MAG_HI) + ' s. The gap is ' + fdrN(TOP) + ' − ' + n2(T_MAG_HI) + ' = ' + gapN({ on: 'pump' }, TOP) + ' s. All the way up, the band stays below the relay’s curve.',
+      read: 'At 10 kA the 160 A MCCB clears within ' + n2(T_MAG_HI) + ' s, the top of its band. The gap is ' + fdrN(TOP) + ' − ' + n2(T_MAG_HI) + ' = ' + gapN({ on: 'pump' }, TOP) + ' s. Its band stays below the feeder relay’s curve at every current.' },
+    { name: 'Shapes differ', show: true, base: { on: 'pump', fault: TOP, mccb: 160 }, ctl: ['mccb', 'fault', 'on'],
       demo: [{ at: DUR.demoDelay, dur: DUR.glide, set: (st) => { st.mccb = 250; } }, { at: DUR.second, dur: DUR.slide, set: (st) => { st.fault = 1000; } }],
-      text: 'Now the fault is on the pump circuit, past a 160 A MCCB. Its curve is a band, because a real breaker’s time falls within limits. A line would hide an overlap. Read the gap from the band’s top edge. This MCCB clears 10 kA within 0.02 s. That leaves a gap of 0.32 s. Now switch to a 250 A MCCB. Its band has a different shape from the relay’s curve. Low down, the band rises into the curve.',
-      read: 'The 160 A MCCB’s band stays below the feeder relay’s curve at every current. A 250 A MCCB’s band overlaps it near 1 kA.' },
-    { name: 'Every current?', kind: 'pick', base: { on: 'pump', mccb: 250, fault: 10000 },
+      text: 'Now swap in a 250 A MCCB. At 10 kA the gap is still ' + gapN({ on: 'pump', mccb: 250 }, TOP) + ' s. Is the top still the worst case? Not here. Curves of one shape are closest at the top. A band has a different shape from a relay’s curve. So it can meet the curve lower down. Here it rises into the relay’s curve near 1 kA. So check the gap at every current.',
+      read: 'A 250 A MCCB’s band leaves ' + gapN({ on: 'pump', mccb: 250 }, TOP) + ' s at 10 kA. At 1 kA it overlaps the feeder relay’s curve, so both may open.' },
+    { name: 'Every current?', kind: 'pick', base: { on: 'pump', mccb: 250, fault: TOP },
       task: 'A 250 A MCCB replaces the 160 A one. At 10 kA the gap to the feeder relay is still 0.32 s. At 1 kA the feeder relay waits 1.50 s, and the MCCB clears somewhere from 1.33 to 2.67 s. Does the pair discriminate at every current?',
       opts: O13, want: O13[1], hints: opt3(O13, O13[1], 'That holds for curves of one shape. These differ.', 'Nearer only wins if its time runs out first.'),
-      why: 'At 1 kA the feeder relay’s 1.50 s falls inside the MCCB’s band, from 1.33 to 2.67 s. So either may open. Check the whole range.',
+      why: 'First, at 10 kA the gap is ' + gapN({ on: 'pump', mccb: 250 }, TOP) + ' s, which covers the margin. Next, at 1 kA the MCCB clears somewhere from ' + n2(B250.lo) + ' to ' + n2(B250.hi) + ' s. Last, the feeder relay’s ' + fdrN(1000) + ' s falls inside that band, so either may open. Check the whole range.',
       read: 'A 250 A MCCB replaces the 160 A one. At 10 kA the gap to the feeder relay is still 0.32 s. At 1 kA the feeder relay waits 1.50 s, and the MCCB clears somewhere from 1.33 to 2.67 s. Does the pair discriminate at every current?' },
     { name: 'Earth faults', kind: 'pick', base: { fault: null }, cap: 'The chart draws no earth-fault settings.', rightOut: 'inc',
       task: 'Imagine half A were earthed, with an earth-fault setting on each relay. For an earth fault on the section board, the feeder relay’s setting would trip in 0.5 s and the incomer’s in 0.3 s. What happens?',
       opts: O14, want: O14[1], hints: opt3(O14, O14[1], 'Nearer only wins if its time runs out first.', 'That holds on an insulated board. This puzzle imagines it earthed.'),
-      why: 'The incomer’s 0.3 s runs out before the feeder’s 0.5 s. So half A goes dark. Earth-fault settings need grading like the rest.',
+      why: 'First, the incomer’s earth-fault setting trips in 0.3 s. Next, the feeder relay’s trips in 0.5 s. Last, 0.3 s runs out first. So the incomer opens, and half A goes dark. Earth-fault settings need grading like the rest.',
       read: 'Imagine half A were earthed, with an earth-fault setting on each relay. For an earth fault on the section board, the feeder relay’s setting would trip in 0.5 s and the incomer’s in 0.3 s. What happens?' },
   ];
-  const IX = { half: 0, follow: 1, which: 2, gapS: 3, disc: 4, low: 5, tinc: 6, top: 7, tmsq: 8, fuses: 9, maj: 10, band: 11, every: 12, earth: 13 };
+  const IX = { half: 0, near: 1, follow: 2, which: 3, gapS: 4, disc: 5, tri: 6, low: 7, cross: 8, tinc: 9, top: 10, top10: 11, tmsq: 12, fuses: 13, maj: 14, band: 15, shape: 16, every: 17, earth: 18 };
   const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
   const OUTK = ['opens', 'tN', 'gap', 'ratio', 'disc'];
   const REL_ALL = ['mode', 'fault', 'on', 'tms', 'margin', 'mccb'], FUSE_ALL = ['mode', 'major'];
@@ -369,12 +409,14 @@
   }
   function mccbWork(In, I) {
     if (!(I > In * (1 + EPS))) return [{ name: 'MCCB:', parts: [fmtA(I) + ' is not above', 'its ' + In + ' A rating,', 'so it never trips.'] }];
-    if (I >= MAG_HI * In - EPS) return [{ name: 'MCCB:', parts: [fmtA(I) + ' is past 12 × ' + In + ' A,', 'so its top edge is 0.02 s.'] }];
-    return [{ name: 'MCCB:', parts: ['top edge = 2 × 20 × ' + In + '²', '÷ (' + num(I) + '² − ' + In + '²)', '= ' + fx(MC_TOP * thermal(In, I), 2) + ' s'] }];
+    // Read off the sketched band, so no sketch constant appears on the screen.
+    const B = band(In, I), nm = 'MCCB, from its sketched band:';
+    if (B.hi <= T_MAG_HI + EPS) return [{ name: nm, parts: ['at ' + fmtA(I) + ' it clears', 'within ' + fx(B.hi, 2) + ' s.'] }];
+    return [{ name: nm, parts: ['at ' + fmtA(I) + ' it clears', 'between ' + fx(B.lo, 2), 'and ' + fx(B.hi, 2) + ' s.'] }];
   }
   function workLines(i, st) {
     const d = STEPS[i];
-    if (st.mode !== 'rel' || d.bare || st.fault == null || hiddenK(i, 'work')) return [];
+    if (st.mode !== 'rel' || d.bare || d.pic || d.slOnly || st.fault == null || hiddenK(i, 'work')) return [];
     const I = st.fault, out = [];
     if (st.on === 'pump') out.push.apply(out, mccbWork(st.mccb, I));
     out.push.apply(out, relWork('Feeder relay', FDR_IS, FDR_TMS, I));
@@ -388,16 +430,15 @@
     const met = n === 'mccb' ? 'At ' + F + ' the MCCB clears within ' + fx(r.tN, 2) + ' s, the top of its band.' : 'At ' + F + ' the fault line meets ' + CRVW[n] + ' first, at ' + fx(r.tN, 2) + ' s.';
     if (r.opens === 'n' && r.gap === Infinity) return met + ' Nothing behind it trips at this current, so only ' + AREA_W[AREA[n]] + ' goes dark.';
     if (r.opens === 'n') {
-      let s = met + ' ' + cap1(CRVW[b]) + ' is ' + fx(r.gapR, 2) + ' s higher, so only ' + AREA_W[AREA[n]] + ' goes dark.';
-      if (isBad(r, st.margin)) s += ' That gap is below the ' + fx(st.margin, 2) + ' s margin, so ' + BRKW[b] + ' could trip as well.';
-      return s;
+      if (isBad(r, st.margin)) return met + ' ' + cap1(CRVW[b]) + ' is ' + fx(r.gapR, 2) + ' s higher. ' + cap1(BRKW[n]) + ' should open first. But that gap is below the ' + fx(st.margin, 2) + ' s margin, so ' + BRKW[b] + ' could trip as well.';
+      return met + ' ' + cap1(CRVW[b]) + ' is ' + fx(r.gapR, 2) + ' s higher, so only ' + AREA_W[AREA[n]] + ' goes dark.';
     }
     if (r.opens === 'b') return 'At ' + F + ' ' + CRVW[b] + ' is below ' + CRVW[n] + '. So ' + BRKW[b] + ' opens first, and ' + AREA_W[AREA[b]] + ' goes dark.';
     return 'At ' + F + ' ' + CRVW[b] + (n === 'mccb' ? ' runs inside the MCCB’s band.' : ' meets ' + CRVW[n] + '.') + ' Either may open, so ' + AREA_W[AREA[b]] + ' may go dark.';
   }
   function sayFor(i) {
     const d = STEPS[i], st = S[i];
-    if (d.bare || d.noSay) return '';
+    if (d.bare || d.noSay || d.pic) return '';
     if (!d.show && st.res !== 'right') return d.cap || '';
     if (st.mode === 'fuse') {
       const f = fuse(st.major), v = fx(f.bar, 2);
@@ -464,9 +505,11 @@
     const failed = [];
     items.forEach((it) => {
       let done = false;
-      for (let pass = 0; pass < 2 && !done; pass++) {
+      const forms = [it.lines].concat(it.alt || []);
+      for (let pass = 0; pass < 2 && !done; pass++) for (const lines of forms) {
+        if (done) break;
         for (const c of it.cands) {
-          const lines = it.lines, w = Math.max.apply(null, lines.map((s) => textW(s, it.cls))), h = 15 * lines.length - 1;
+          const w = Math.max.apply(null, lines.map((s) => textW(s, it.cls))), h = 15 * lines.length - 1;
           const x0 = c[2] === 'end' ? c[0] - w : c[2] === 'middle' ? c[0] - w / 2 : c[0];
           const b = { x: x0, y: c[1] - 11, w, h };
           if (b.x < PL + 3 || b.x + b.w > PR - 2 || b.y < PT + 2 || b.y + b.h > PB - 2) continue;
@@ -582,7 +625,7 @@
     drawPath(g, relPts(FDR_IS, FDR_TMS), 'crv', 1, segs);
     drawPath(g, relPts(INC_IS, dr.tms), 'crv dash', 1, segs);
     devs.push({ cls: 'lab', lines: ['feeder relay'], key: 'crv', cands: relCands(FDR_IS, FDR_TMS, 'left') });
-    devs.push({ cls: 'lab', lines: ['incomer relay'], key: 'crv dash', cands: relCands(INC_IS, dr.tms, 'right') });
+    devs.push({ cls: 'lab', lines: ['incomer relay'], alt: [['incomer', 'relay']], key: 'crv dash', cands: relCands(INC_IS, dr.tms, 'right') });
     if (relLive(i)) {
       const xt = st.fault == null ? null : xI(st.fault);
       const psm = [3, 5, 2, 8].find((q) => xt == null || Math.abs(xI(q * INC_IS) - xt) >= 18) || 3;
@@ -612,7 +655,7 @@
         line(g, xb, ya, xb, yb, cls); line(g, xf + 3, ya, xb, ya, cls); line(g, xf + 3, yb, xb, yb, cls);
         segs.push([xb, ya, xb, yb], [xf + 3, ya, xb, ya], [xf + 3, yb, xb, yb]);
         const top = Math.min(ya, yb), bot = Math.max(ya, yb), ym = (ya + yb) / 2;
-        first.push({ cls: bad ? 'labw' : 'labk', lines: [bad ? 'below margin' : 'gap'],
+        first.push({ cls: bad ? 'labw' : 'labk', lines: bad ? ['gap', 'below margin'] : ['gap'], alt: bad ? [['gap', 'below', 'margin']] : [],
           cands: [[xb + 6, ym + 4.5, 'start'], [xb + 6, top + 4, 'start'], [xb + 6, bot + 4, 'start'], [xb + 2, top - 7, 'start'], [xb + 2, bot + 16, 'start'], [xb + 6, top - 21, 'start'], [xb + 6, bot + 31, 'start'], [xf - 16, ym + 4.5, 'end']] });
       }
       if (i >= IX.gapS && r.tN < Infinity) {
@@ -655,6 +698,73 @@
     text(g, 206, FB + 18, 'Major ' + st.major + ' A', 'lab');
     text(g, 206, FB + 33, 'pre-arcing I²t', 'tk');
   }
+
+  // ---------- the worked pictures: the TMS triangle, then grading in four numbered steps ----------
+  const wSvg = el('wsvg'), wArt = el('wart');
+  const WVB = { tri: 372, low: 316, top: 316 };
+  // How far a part due at a seconds has arrived; the finished picture (no motion running) is all there.
+  const arrived = (a) => (tw.work && tw.work.pic ? K.arrive(clock - tw.work.t0, a, 0.35) : 1);
+  const PARTS = [0.4, 1.1, 1.8, 2.5];
+  const TLAB = ['t', 'TMS', 't₁'];
+  // t on top, TMS and t₁ side by side below; the covered letter is a filled box.
+  function triangle(g, cx, top, w, h, cover, big) {
+    const mid = top + h * 0.5, bot = top + h, f = big ? 'big' : 'tb';
+    add(g, 'path', { class: 'tri', d: 'M' + rd(cx) + ' ' + rd(top) + 'L' + rd(cx + w / 2) + ' ' + rd(bot) + 'L' + rd(cx - w / 2) + ' ' + rd(bot) + 'Z' });
+    line(g, cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    line(g, cx, mid, cx, bot, 'tri');
+    const spot = [[cx, mid - h * (big ? 0.06 : 0.08)], [cx - w * 0.21, bot - h * 0.14], [cx + w * 0.21, bot - h * 0.14]];
+    TLAB.forEach((s, k) => {
+      const p = spot[k];
+      if (k === cover) {
+        const cw = (big ? 13 : 10) * Math.max(2, s.length) + 6, ch = big ? 26 : 20;
+        add(g, 'rect', { class: 'cover', x: rd(p[0] - cw / 2), y: rd(p[1] - ch + 5), width: rd(cw), height: ch, rx: 4 });
+      } else text(g, p[0], p[1], s, f);
+    });
+  }
+  // A numbered step: its short name, then the whole sum written again.
+  const stepRow = (g, y, label, expr, cls) => { text(g, 16, y, label, 'lab', 'start'); text(g, 16, y + 22, expr, cls || 'wt', 'start'); };
+  function drawWork(pic) {
+    const G = wArt;
+    const part = (a, fn) => { const g = add(G, 'g'); fn(g); K.fade(g, arrived(a), 4); };
+    if (pic === 'tri') {
+      part(PARTS[0], (g) => {
+        triangle(g, 100, 10, 170, 100, null, true);
+        text(g, 200, 44, 'one over the other:', 'ky', 'start'); text(g, 200, 62, 'divide', 'lab', 'start');
+        text(g, 200, 90, 'side by side:', 'ky', 'start'); text(g, 200, 108, 'multiply', 'lab', 'start');
+      });
+      [[0, 't = TMS × t₁'], [1, 'TMS = t ÷ t₁']].forEach((c, k) => part(PARTS[1 + k], (g) => {
+        const cx = 90 + k * 160;
+        triangle(g, cx, 132, 120, 72, c[0], false);
+        text(g, cx, 226, 'cover ' + TLAB[c[0]], 'ky');
+        text(g, cx, 248, c[1], 'tb');
+      }));
+      part(PARTS[3], (g) => {
+        stepRow(g, 282, 'incomer at ' + fmtA(LOW) + ': PSM = ' + LOW + ' ÷ ' + INC_IS + ' = ' + GL.psm, 't₁ = 0.14 ÷ (' + GL.psm + '^0.02 − 1) = ' + n2(GL.t1) + ' s');
+        text(g, 16, 334, 'cover t, at TMS ' + n2(GL.lo), 'lab', 'start');
+        text(g, 16, 362, 't = ' + n2(GL.lo) + ' × ' + n2(GL.t1) + ' = ' + n2(GL.tLo) + ' s', 'big nv', 'start');
+      });
+      return;
+    }
+    const W = pic === 'low' ? GL : GT;
+    part(PARTS[0], (g) => {
+      text(g, 16, 20, 'Incomer at ' + fmtA(W.I) + ', margin ' + mg + ' s', 'hd', 'start');
+      text(g, 16, 42, 't₁ = 0.14 ÷ (' + W.psm + '^0.02 − 1) = ' + n2(W.t1) + ' s', 'ky', 'start');
+      stepRow(g, 78, '1  read the feeder relay’s time', 'feeder: t = ' + n2(W.tf) + ' s');
+    });
+    part(PARTS[1], (g) => stepRow(g, 134, '2  add the margin', 't = ' + n2(W.tf) + ' + ' + mg + ' = ' + n2(W.need) + ' s'));
+    part(PARTS[2], (g) => { stepRow(g, 190, '3  cover TMS: divide by t₁', 'TMS = ' + n2(W.need) + ' ÷ ' + n2(W.t1) + ' = ' + n3(W.raw)); triangle(g, 288, 172, 96, 60, 1, false); });
+    part(PARTS[3], (g) => {
+      stepRow(g, 246, '4  round up to ' + n2(W.tms) + ', never down', 't = ' + n2(W.tms) + ' × ' + n2(W.t1) + ' = ' + n2(W.t) + ' s');
+      text(g, 16, 304, 'gap = ' + n2(W.t) + ' − ' + n2(W.tf) + ' = ' + n2(W.gap) + ' s', 'big nv', 'start');
+    });
+  }
+  const WALT = {
+    tri: 'The triangle for t = TMS × t₁: t on top, TMS and t₁ side by side below. One over the other means divide; side by side means multiply. Cover t and t = TMS × t₁. Cover TMS and TMS = t ÷ t₁. For the incomer at ' + fmtA(LOW) + ', PSM ' + GL.psm + ', t₁ = 0.14 ÷ (' + GL.psm + '^0.02 − 1) = ' + n2(GL.t1) + ' s. Cover t at TMS ' + n2(GL.lo) + ': t = ' + n2(GL.lo) + ' × ' + n2(GL.t1) + ' = ' + n2(GL.tLo) + ' s.',
+  };
+  [['low', GL], ['top', GT]].forEach((p) => {
+    const W = p[1];
+    WALT[p[0]] = 'Grading the incomer at ' + fmtA(W.I) + ' with a ' + mg + ' s margin, t₁ = ' + n2(W.t1) + ' s. Step 1, read the feeder relay’s time: ' + n2(W.tf) + ' s. Step 2, add the margin: ' + n2(W.tf) + ' + ' + mg + ' = ' + n2(W.need) + ' s. Step 3, cover TMS in the triangle and divide by t₁: ' + n2(W.need) + ' ÷ ' + n2(W.t1) + ' = ' + n3(W.raw) + '. Step 4, round up to ' + n2(W.tms) + ': t = ' + n2(W.tms) + ' × ' + n2(W.t1) + ' = ' + n2(W.t) + ' s. The gap is ' + n2(W.t) + ' − ' + n2(W.tf) + ' = ' + n2(W.gap) + ' s.';
+  });
 
   // ---------- the single-line diagram: built once, its state changes by class ----------
   const SLY = 44;
@@ -737,9 +847,10 @@
   let slSnap = true;
   function paintSL(i, st, dr) {
     const d = STEPS[i];
-    el('dev').hidden = !!d.bare;
-    slSvg.style.display = d.bare ? 'none' : '';
-    if (d.bare) return;
+    const noSL = !!(d.bare || d.pic);
+    el('dev').hidden = noSL;
+    slSvg.style.display = noSL ? 'none' : '';
+    if (noSL) return;
     if (slSnap) slSvg.classList.add('snap');
     const fz = dr.mode === 'fuse';
     sgR.style.display = fz ? 'none' : '';
@@ -758,7 +869,7 @@
     } else {
       let out = null;
       if (st.res === 'right' && d.rightOut) out = { who: d.rightOut, n: null, may: false };
-      else if (dr.fault != null && !hiddenK(i, 'out') && !climbing(i)) { const r = judge(dr, dr.fault); if (r.who) out = { who: r.who, n: r.n, may: r.may }; }
+      else if (dr.fault != null && !hiddenK(i, 'out') && !climbing(i) && !(d.slOnly && tw.work)) { const r = judge(dr, dr.fault); if (r.who) out = { who: r.who, n: r.n, may: r.may }; }
       const area = out ? AREA[out.who] : null, lvl = { pump: 1, sec: 2, half: 3 }[area] || 0;
       Object.keys(SR.zones).forEach((k) => tog(SR.zones[k], 'on', k === area));
       tog(SR.zl, 'on', !!area);
@@ -780,6 +891,11 @@
     if (dr.mode === 'fuse') paintFuse(cArt, i, st, dr); else paintRel(cArt, i, st, dr);
     DRAW = dr;
     cSvg.setAttribute('aria-label', altText(i, st));
+    const d = STEPS[i];
+    el('wrap').hidden = !!(d.pic || d.slOnly);
+    wSvg.toggleAttribute('hidden', !d.pic);   // an svg has no .hidden property
+    wArt.textContent = '';
+    if (d.pic) { wSvg.setAttribute('viewBox', '0 0 340 ' + WVB[d.pic]); drawWork(d.pic); wSvg.setAttribute('aria-label', WALT[d.pic]); }
     paintSL(i, st, dr);
     placeGrips(i, st);
   }
@@ -807,6 +923,8 @@
   function entry(i) {
     const d = STEPS[i];
     if (still()) { (d.demo || []).forEach((sg) => sg.set(S[i])); return; }
+    // A worked picture arrives part by part; on Only the nearest the breaker opens after a beat.
+    if (d.pic || d.slOnly) { tw.work = { t0: clock, dur: d.pic ? DUR.work : DUR.open, pic: !!d.pic }; anim.play(); return; }
     if (d.climb) tw.climb = { t0: clock + DUR.climbDelay, i };
     if (d.demo) tw.demo = { t0: clock, stages: d.demo, k: 0, i };
     if (d.climb || d.demo) anim.play();
@@ -830,6 +948,7 @@
     if (tw.climb && !tw.climb.arrived && clock >= tw.climb.t0 + DUR.climb) { tw.climb.arrived = true; K.refresh(); }
     if (tw.climb && clock >= tw.climb.t0 + DUR.climb + DUR.fade) delete tw.climb;
     if (tw.m && clock - tw.m.t0 >= tw.m.dur) delete tw.m;
+    if (tw.work && clock - tw.work.t0 >= tw.work.dur) delete tw.work;
     paint();
     return Object.keys(tw).length > 0;
   } });
@@ -1085,7 +1204,7 @@
     el('ghint').hidden = !hint;
     el('ctl').hidden = !any && !hint;
 
-    const relRO = rel && !d.bare && st.fault != null;
+    const relRO = rel && !d.bare && !d.pic && !d.slOnly && st.fault != null;
     ['opens', 'tN', 'gap'].forEach((k) => { RO[k].el.hidden = !relRO; });
     ['ratio', 'disc'].forEach((k) => { RO[k].el.hidden = rel; });
     el('outs').hidden = !relRO && rel;
@@ -1200,7 +1319,7 @@
       fx(MINOR * RULE, 0) === '200' && STEPS[IX.maj].answer === 200 && sl(IX.maj) === '285,250,78' && MINOR + 160 === 285 && 2 * MINOR === 250 && fx(MINOR / RULE, 0) === '78' &&
       STEPS[IX.half].want === '316 A' && STEPS[IX.tinc].want === '0.36 s' && STEPS[IX.tmsq].want === '0.25' && STEPS[IX.maj].want === '200 A';
   });
-  K.check('Before an answer nothing gives it away: Opens first and the gap show ? on screen 3, the gap on screen 5, all three tiles and the working on screen 7, all three tiles on screen 9, and both fuse tiles on screen 11; each shows its value once answered', () => {
+  K.check('Before an answer nothing gives it away: Opens first and the gap show ? on screen 4, the gap on screen 6, all three tiles and the working on screen 10, all three tiles on screen 13, and both fuse tiles on screen 15; each shows its value once answered', () => {
     const keep = S;
     try {
       S = STEPS.map((d, i) => fresh(i));
@@ -1226,6 +1345,16 @@
   });
   K.check('Every motion settles within about 3.5 s: a setting glides in ' + DUR.move + ' s; the climb up the fault line arrives by ' + (DUR.climbDelay + DUR.climb) + ' s; each demonstration ends by ' + Math.max(DUR.demoDelay + DUR.sweep, DUR.second + DUR.slide) + ' s', () =>
     DUR.move <= 1 && DUR.climbDelay + DUR.climb + DUR.fade <= 3.5 && DUR.demoDelay + DUR.sweep <= 3.5 && DUR.second + DUR.slide <= 3.5 && DUR.demoDelay + DUR.glide <= DUR.second);
+
+  K.check('The worked grading, from the triangle t = TMS × t₁, agrees with the relay rule: at 2 kA t₁ = 10.03 s, TMS 0.10 gives 1.00 s; 0.75 + 0.3 = 1.05 s, 1.05 ÷ 10.03 = 0.105, rounded up to 0.11, which gives 1.10 s and a gap of 0.35 s; at 10 kA t₁ = 0.14 ÷ 0.0471 = 2.97 s, 0.34 + 0.3 = 0.64 s, 0.64 ÷ 2.97 = 0.215, rounded up to 0.22, which gives 0.65 s and a gap of 0.31 s; at 8 kA t₁ = 0.14 ÷ 0.04247 = 3.30 s and 0.11 × 3.30 = 0.36 s; with a 0.4 s margin 0.74 ÷ 2.97 = 0.249, rounded up to 0.25, which gives 0.74 s and a gap of 0.40 s; the curves cross near 7 kA', () =>
+    f2(GL.t1) === '10.03' && f2(GL.tLo) === '1.00' && f2(GL.tLo) === f2(relT(INC_IS, GL.lo, LOW)) && f2(GL.tf) === '0.75' && f2(GL.need) === '1.05' && fx(GL.raw, 3) === '0.105' && GL.tms === 0.11 &&
+    f2(GL.t) === '1.10' && f2(GL.t) === f2(relT(INC_IS, GL.tms, LOW)) && f2(GL.gap) === '0.35' && f2(GL.gap) === f2(gapRAt({ tms: GL.tms }, LOW)) &&
+    f2(GT.t1) === '2.97' && f2(0.14 / +fx(Math.pow(10, A_SI) - 1, 4)) === '2.97' && f2(GT.tf) === '0.34' && f2(GT.need) === '0.64' && fx(GT.raw, 3) === '0.215' && GT.tms === 0.22 && f2(GT.t) === '0.65' && f2(GT.t) === f2(relT(INC_IS, GT.tms, TOP)) && f2(GT.gap) === '0.31' &&
+    f2(T1Q) === '3.30' && PW8 === '0.04247' && f2(0.14 / +PW8) === '3.30' && f2(TQ) === f2(STEPS[IX.tinc].answer) && f2(TQ) === f2(relT(INC_IS, 0.11, FQ)) &&
+    f2(GQ.need) === '0.74' && fx(GQ.raw, 3) === '0.249' && GQ.tms === STEPS[IX.tmsq].answer && f2(GQ.t) === '0.74' && f2(GQ.gap) === '0.40' && CROSS === 7 && f2(0.14 / +fx(Math.pow(2, A_SI) - 1, 5)) === '10.03');
+  K.check('Each worked picture arrives part by part in ' + DUR.work + ' s, every part after 0.35 s and settled by then; on Only the nearest the breaker opens after ' + DUR.open + ' s; every worked screen has its picture and its words', () =>
+    DUR.work >= 3 && DUR.work <= 4.5 && PARTS[0] >= 0.35 && PARTS[PARTS.length - 1] + 0.35 <= DUR.work && DUR.open <= 3.5 &&
+    STEPS.filter((d) => d.pic).every((d) => WVB[d.pic] && WALT[d.pic]) && STEPS.length === 19 && STEPS.filter((d) => d.show).length === 11);
 
   K.ready();
 </script>

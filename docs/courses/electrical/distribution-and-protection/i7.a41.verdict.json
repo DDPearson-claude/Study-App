@@ -1,0 +1,237 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "The interconnector is disconnected automatically at the emergency switchboard upon failure of the main supply: Q33 is closed at −0.5 s and open from 0 s on, while Q23 at the main board end stays closed",
+        "ok": true,
+        "source": "https://www.imorules.com/GUID-7F31AD5F-EA75-4FB7-AFA1-04BCEFA9462B.html"
+      },
+      {
+        "label": "The transitional battery supplies automatically when the main supply fails: from 0 s until Q34 closes it carries the lighting and navigation lights with its lamp lit, and the steering gear has no supply",
+        "ok": true,
+        "source": "https://www.imorules.com/GUID-7F31AD5F-EA75-4FB7-AFA1-04BCEFA9462B.html"
+      },
+      {
+        "label": "The emergency generator is to supply the load within 45 seconds at most: the red line stands at 45 s, a 39 s delay with a 6 s run-up connects in time, and a 40 s delay with a 6 s run-up is marked late",
+        "ok": true,
+        "source": "https://www.classnk.com/hp/pdf/rules/501_passenger_e_202606.pdf"
+      },
+      {
+        "label": "Before back-feeding from the emergency switchboard, breakers for non-essential equipment are opened to prevent tripping the emergency generator breaker: shed, 140 kW lands on the 200 kW EG and Q34 holds; unshed, 290 kW trips Q34",
+        "ok": true,
+        "source": "https://marine-offshore.bureauveritas.com/sites/g/files/zypfnx136/files/media/document/PropulsionLoss_FINAL_web_0.pdf"
+      },
+      {
+        "label": "Q34 closes after the start delay plus the run-up, onto the dead emergency board: open at 20.5 s and closed at 21 s; with 25 s and 12 s, closed from 37 s; the trace is 0 until 15 s, half way at 18 s and full at 21 s",
+        "ok": true
+      },
+      {
+        "label": "Worked by hand: 15 + 6 = 21 s; 25 + 12 = 37 s (slips 25, 12, 45); 110 × 0.88 = 96.8 V (slips 98, 123.2, 99), and 24 V gives 21.12 V to 26.88 V; 60 + 80 + 150 = 290 kW (slips 140, 230, 150); 45 − 10 = 35 s (slips 45, 55, 10)",
+        "ok": true
+      },
+      {
+        "label": "Stopping the EG by hand opens Q34: the steering gear goes dark, the battery takes the lights again with its lamp lit, and the EG runs down; Restart puts it back",
+        "ok": true
+      },
+      {
+        "label": "Main supply back: G1 feeds the main board and the EG the emergency board with Q33 open; after the answer Q34 opens first and Q33 then closes onto a dead emergency board, so the two boards are never joined live to live",
+        "ok": true
+      },
+      {
+        "label": "Each puzzle opens unanswered and gives nothing away: screens 1 and 2 hide the light bands, screen 2 the battery lamp and EG word, screen 7 shows ? for when the EG connects, screen 10 ? for the band, screen 12 ? for the EG load with back-feed open, and screen 16 ? for the limit with its start delay slider held back",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "time",
+      "delay",
+      "runup",
+      "bf",
+      "shed"
+    ],
+    "readouts": [
+      "conn",
+      "load"
+    ],
+    "outputs": [
+      "conn",
+      "load"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 16,
+        "step": 1,
+        "steps": [
+          "Normal running",
+          "One second in",
+          "The blackout",
+          "The EG takes over",
+          "Why Q33 opens",
+          "The 45 s line",
+          "Time to connect",
+          "The battery",
+          "The 12% band",
+          "The lowest voltage",
+          "Back-feed",
+          "Unshed back-feed",
+          "Stopping the EG",
+          "The right order",
+          "Turn the rule round",
+          "The longest delay",
+          "Main supply back"
+        ],
+        "value": 0
+      },
+      {
+        "id": "time",
+        "kind": "control",
+        "label": "Time after failure",
+        "min": -5,
+        "max": 60,
+        "step": 0.5,
+        "log": false,
+        "value": -5,
+        "shown": false,
+        "snap": [
+          0,
+          1,
+          10,
+          21,
+          25,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "id": "delay",
+        "kind": "control",
+        "label": "Start delay",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "log": false,
+        "value": 15,
+        "shown": false,
+        "snap": [
+          15,
+          20,
+          25,
+          35
+        ]
+      },
+      {
+        "id": "runup",
+        "kind": "control",
+        "label": "Run-up",
+        "min": 2,
+        "max": 20,
+        "step": 1,
+        "log": false,
+        "value": 6,
+        "shown": false,
+        "snap": [
+          6,
+          10,
+          12
+        ]
+      },
+      {
+        "id": "bf",
+        "kind": "toggle",
+        "label": "Back-feed",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "shed",
+        "kind": "toggle",
+        "label": "Shed non-essentials",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Stop EG by hand",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The timeline"
+    ],
+    "answers": [
+      {
+        "id": "conn",
+        "answer": 37,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "low",
+        "answer": 96.8,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "unshed",
+        "answer": 290,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "limit",
+        "answer": 35,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

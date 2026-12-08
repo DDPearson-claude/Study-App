@@ -36,6 +36,16 @@
   .done .row { margin-top: 14px; }
   #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
   @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  /* The working: numbered steps under the timeline, each arriving in turn. */
+  .work { max-width: 26rem; margin-inline: auto; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+  .work > div + div { margin-top: 8px; }
+  .work p { margin: 0; line-height: 1.45; }
+  .work .wl { font-size: .9rem; font-weight: 700; color: var(--k-accent); white-space: pre-wrap; }
+  .work .we { font-size: 1rem; padding-left: 1.3rem; }
+  .work .wk-in { animation: fade-in .3s ease-out both; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  html.k-testing .work .wk-in { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .work .wk-in { animation: none; } }
   svg .late { animation: blink .8s ease-in-out 0s 4; }
   @keyframes blink { 50% { opacity: .2; } }
   html.k-testing #stepbox.enter, html.k-testing #done.enter, html.k-testing svg .late { animation: none; }
@@ -104,6 +114,7 @@
         <svg class="pic" id="gauge" viewBox="0 0 340 84" width="100%" role="img" aria-label="" hidden><g id="gart"></g></svg>
         <svg class="pic tl" id="tline" viewBox="0 0 340 190" width="100%" role="img" aria-label=""><g id="tart"></g></svg>
         <p class="limit" id="limit" hidden></p>
+        <div class="panel work" id="work" hidden></div>
         <div class="k-controls ctl" id="ctl">
           <div id="c-time"></div>
           <div id="c-delay"></div>
@@ -137,8 +148,10 @@
   // ---------- the rule: the example board, its loads and the 45 s limit ----------
   const LIMIT = 45;                                        // the EG must take the load within this, in s
   const RATING = 200, EM_KW = 60, ESS_KW = 80, FAN_KW = 150;   // example settings, in kW
+  const CASE_D = 15, CASE_ON = 21;   // one real blackout: its start delay, and when power came back, in s
   const T0 = -5, T1 = 60;                                  // the timeline, in s from the failure
   const BAT_N = 24, BAND = 0.12;                           // the example battery, and its band either side
+  const D0 = 15, R0 = 6;                                   // the example EG's start delay and run-up, in s
   const NB = ' ';
   const connectAt = (D, R) => D + R;
   const demand = (bf, shed) => EM_KW + (bf ? ESS_KW + (shed ? 0 : FAN_KW) : 0);
@@ -155,7 +168,7 @@
   const instant = () => REDUCE || FAST || testing();
 
   function mkState(base) {
-    return Object.assign({ t: T0, D: 15, R: 6, bf: false, shed: false, stop: null, restored: false, q33: false, q34: true, gauge: 0,
+    return Object.assign({ t: T0, D: D0, R: R0, bf: false, shed: false, stop: null, restored: false, q33: false, q34: true, gauge: 0,
       res: null, pick: null, tries: 0, why: false, fbText: '', shown: false, seq: null, seqT0: 0, tw: [], tripT: null }, base || {});
   }
   // The EG's voltage and frequency, as a share of 440 V and 60 Hz: both run up together.
@@ -208,90 +221,110 @@
   const tweenD = (to, dur) => (s) => { s.tw.push({ k: 'D', from: s.D, to, dur, t0: CLK }); };
   const setK = (k, val) => (s) => { s[k] = val; };
 
+  // Numbers the words and the working write, each from the constants above.
+  const TC0 = connectAt(D0, R0), SPARE0 = LIMIT - TC0, SHED_KW = demand(true, true), UNSHED_KW = demand(true, false);
+  const PCT = Math.round(BAND * 100), MLO = vf(1 - BAND), MHI = vf(1 + BAND), B2 = 110;
+  const TURN = LIMIT - R0;
+
   // ---------- the lesson: SHOW screens demonstrate, DO screens are puzzles ----------
+  // A SHOW screen's work() is its numbered working, under the timeline: [arrives at, step, line].
   const STEPS = [
     { name: 'Normal running', show: true, base: { t: -5 },
-      text: 'In normal running, the main board feeds the emergency board through one cable, the [[interconnector]]. Q23 sits at the main board and protects the cable against overload and short circuit. Q33 joins it to the emergency board. The emergency generator, the EG, stands stopped. Its breaker, Q34, is open. The steering gear hangs on the emergency board. A battery waits on charge below it. The lighting and the navigation lights hang on the battery’s own bar.' },
+      text: 'What feeds the emergency board when all is well? The main board does, through one cable, the [[interconnector]]. Q23 at the main board end protects that cable against overload and short circuit. Q33 joins it to the emergency board. The steering gear hangs on the emergency board. Two standbys wait. The emergency generator, the EG, stands stopped, with its breaker Q34 open. A battery sits on charge, with the lighting and the navigation lights on its own bar.',
+      work: () => [[0.4, '1  The feed', 'main board, Q23, interconnector, Q33: all closed'], [1.0, '2  The EG', 'stopped, ' + RATING + ' kW, Q34 open'], [1.6, '3  The battery', BAT_N + ' V, on charge, under the lights']] },
     { name: 'One second in', kind: 'pick', base: { t: 1 },
       task: 'The main supply failed one second ago. What is lighting the emergency lamps now?',
       opts: ['The battery', 'The EG: it starts the moment the main supply fails', 'Nothing: they stay dark until the main board is back'],
       want: 'The battery',
-      hint: 'A diesel needs time to crank and run up.',
+      hint: 'Start with the EG. Could a diesel crank and run up in one second?',
       hints: { 'The EG: it starts the moment the main supply fails': 'A diesel needs time to crank and run up.', 'Nothing: they stay dark until the main board is back': 'The battery on charge is there for gaps like this.' },
-      why: 'The EG needs seconds to crank and run up. The battery supplies automatically when the main supply fails. So the lights do not wait.[^1]' },
-    { name: 'The blackout', show: true, base: { t: -5 }, ctl: ['time'], demo: [[0.4, playT(25, 4.4)]], end: setK('t', 25),
-      text: 'Drag time on from the moment the main supply fails. Q33 opens automatically. It sits at the emergency board end. The battery takes the lighting and the navigation lights. A lamp on the main board shows it discharging. The steering gear waits. After its start delay, the EG cranks. Its voltage and frequency run up. Then Q34 closes onto the dead emergency board. That is a plain close. The steering gear comes back, and the battery hands over.',
-      read: 'Q33 opens and the battery takes the lights. The EG starts and runs up. At 21 s, Q34 closes and the battery hands over.' },
+      why: 'First, the main board is dead, so it feeds nothing. Next, the EG needs seconds to crank and run up. Last, the battery supplies by itself the moment the main supply fails. So the lights do not wait.[^1]' },
+    { name: 'The blackout', show: true, base: { t: -5 }, ctl: ['time'], demo: [[0.4, playT(10, 3.0)]], end: setK('t', 10),
+      text: 'What happens the moment the main supply fails? First, the main board goes dead. Q33 opens by itself, at the emergency board end. Next, the battery takes the lighting and the navigation lights at once. A lamp on the main board shows it discharging. Last, the steering gear goes dark. It must wait for the EG.',
+      work: () => [[1.4, '1  At 0 s', 'main board dead, Q33 opens'], [2.0, '2  The battery', 'takes the lights; its lamp lights'], [2.6, '3  The steering gear', 'dark, waiting for the EG']] },
+    { name: 'The EG takes over', show: true, base: { t: 10 }, ctl: ['time'], demo: [[0.4, playT(25, 3.6)]], end: setK('t', 25),
+      text: 'When does the EG take over? Add its two waits. The rule: time to connect = start delay + run-up. Why wait? The delay gives a standby main set the first chance to restore power. First, the EG waits out its start delay and cranks at ' + D0 + ' s. Next, it runs up to 440 V and 60 Hz. That takes ' + R0 + ' s more. Last, Q34 closes at ' + D0 + ' + ' + R0 + ' = ' + TC0 + ' s. It joins live to dead, so it is a plain close. The steering gear comes back, and the battery hands over.',
+      work: () => [[1.6, '1  Wait out the start delay', 'the EG cranks at ' + D0 + ' s'], [2.3, '2  Run up to 440 V, 60 Hz', R0 + ' s more'], [3.0, '3  Close Q34', D0 + ' + ' + R0 + ' = ' + TC0 + ' s; the battery hands over']] },
     { name: 'Why Q33 opens', kind: 'pick', base: { t: 25 },
       task: 'Why does Q33 open when the main supply fails?',
       opts: ['So the EG feeds only the emergency board, not the dead main board too', 'So the battery can recharge from the main board', 'Because every breaker opens when its voltage is lost'],
       want: 'So the EG feeds only the emergency board, not the dead main board too',
-      hint: 'Ask what the EG would try to carry if Q33 stayed shut.',
-      hints: { 'So the battery can recharge from the main board': 'The main board is dead. There is nothing to recharge from.', 'Because every breaker opens when its voltage is lost': 'Ask what the EG would try to carry if Q33 stayed shut.' },
-      why: 'With Q33 shut, the EG would try to carry the main board’s loads too. It would overload and trip Q34. The main board may also be dead from a fault. The EG must not feed that fault. Opening Q33 keeps the EG for the emergency loads.' },
+      hint: 'Picture Q33 staying shut. What would the EG then try to carry?',
+      hints: { 'So the battery can recharge from the main board': 'The main board is dead. There is nothing to recharge from.', 'Because every breaker opens when its voltage is lost': 'Not every breaker does: the main board’s feeder breakers stay shut, which is why a later back-feed lands their loads. So ask what the EG would carry if Q33 stayed shut.' },
+      why: 'First, picture Q33 shut. The EG would then try to carry the main board’s loads too. Next, it would overload and trip Q34. Last, Q33 opens to stop that, so the EG is kept for the emergency loads.' },
     { name: 'The 45 s line', show: true, base: { t: 25 }, ctl: ['delay', 'runup'],
-      text: 'The time to connect is the start delay plus the run-up. Here that is 15 + 6 = 21 s. On a passenger ship, the emergency generator must take the load within 45 s.[^2] The red line marks 45 s. Slide the start delay up. The connection creeps towards the line. Past it, the line flashes red. In one real blackout, no standby set was available. The design delay there was 15 s. Power reached the emergency circuits after 21 s. That is the whole wait, not split into delay and run-up.',
-      read: 'With a 15 s delay and a 6 s run-up, Q34 closes at 21 s. That is well inside the 45 s line.' },
+      text: 'How long may the gap last? On a passenger ship, the EG must take the load within ' + LIMIT + ' s.[^2] In one real blackout the start delay was ' + CASE_D + ' s, and power came back at ' + CASE_ON + ' s. First, add the two waits: ' + D0 + ' + ' + R0 + ' = ' + TC0 + ' s. Next, compare with the red line: ' + TC0 + ' s is inside ' + LIMIT + ' s. Last, find the time to spare: ' + LIMIT + ' − ' + TC0 + ' = ' + SPARE0 + ' s. Slide the start delay up, and past ' + LIMIT + ' s the line flashes red.',
+      read: 'With a ' + D0 + ' s delay and a ' + R0 + ' s run-up, Q34 closes at ' + TC0 + ' s. That is well inside the ' + LIMIT + ' s line.',
+      work: () => [[0.4, '1  Add the two waits', D0 + ' + ' + R0 + ' = ' + TC0 + ' s'], [1.0, '2  Compare with the line', TC0 + ' s is inside ' + LIMIT + ' s'], [1.6, '3  Find the time to spare', LIMIT + ' − ' + TC0 + ' = ' + SPARE0 + ' s']] },
     { name: 'Time to connect', kind: 'typed', field: 'conn', unit: 's', dec: 0, base: { t: 0, D: 25, R: 12 }, after: [[0.3, playT(40, 2.6)]],
       task: 'The start delay is 25 s and the run-up 12 s. How many seconds after the main supply fails does Q34 close?',
       answer: 37,
       slips: [{ value: 25, hint: 'That is when the EG starts cranking. Add its run-up.' },
         { value: 12, hint: 'That is the run-up alone. The delay comes first.' },
         { value: 45, hint: 'That is the limit, not this generator’s time.' }],
-      hint: 'Time to connect = start delay + run-up.',
-      why: '25 + 12 = 37 s. That is inside the 45 s line, with 8 s to spare.' },
-    { name: 'The battery', show: true, base: { t: 10, gauge: BAT_N },
-      text: 'The battery is the [[transitional source]]. It takes over automatically when the main supply fails. It supplies its loads for at least half an hour.[^1] It does that without recharging. That half hour covers the emergency generator failing too. Its voltage must stay within 12% of nominal throughout.[^5] This example battery is 24 V. So its band runs from 21.12 V to 26.88 V. Its lamp on the main board stays lit while it supplies.' },
+      hint: 'Use the rule: time to connect = start delay + run-up. Add the two waits.',
+      why: 'First, the EG waits out its start delay: 25 s. Next, add its run-up: 25 + 12 = ' + connectAt(25, 12) + ' s. Last, compare with the line: ' + LIMIT + ' − ' + connectAt(25, 12) + ' = ' + (LIMIT - connectAt(25, 12)) + ' s to spare.' },
+    { name: 'The battery', show: true, base: { t: 10 },
+      text: 'How long must the battery last? At least half an hour, without recharging.[^1] It is the [[transitional source]]. It bridges the gap until the EG takes over. Its half hour also covers the EG failing to start. Think of a self-contained emergency luminaire. This battery does the same job for whole circuits, from one place. Its lamp on the main board stays lit while it supplies.',
+      work: () => [[0.4, '1  The main supply fails', 'the battery takes over at 0 s, by itself'], [1.0, '2  How long it must last', 'at least half an hour, 30 min'], [1.6, '3  Its lamp', 'lit while it supplies']] },
+    { name: 'The 12% band', show: true, base: { t: 10, gauge: BAT_N },
+      text: 'How low may the battery’s voltage fall? It must stay within ' + PCT + '% of nominal, above or below, all through the discharge.[^5] Here is the shortcut: ' + PCT + '% off leaves ' + (100 - PCT) + '%, and ' + PCT + '% on makes ' + (100 + PCT) + '%. So just multiply. First, make the multipliers: 1 − ' + vf(BAND) + ' = ' + MLO + ' and 1 + ' + vf(BAND) + ' = ' + MHI + '. Next, the lowest: ' + BAT_N + ' × ' + MLO + ' = ' + vf(lowV(BAT_N)) + ' V. Last, the highest: ' + BAT_N + ' × ' + MHI + ' = ' + vf(highV(BAT_N)) + ' V.',
+      work: () => [[0.4, '1  Make the multipliers', '1 − ' + vf(BAND) + ' = ' + MLO + ',  1 + ' + vf(BAND) + ' = ' + MHI], [1.0, '2  The lowest', BAT_N + ' × ' + MLO + ' = ' + vf(lowV(BAT_N)) + ' V'], [1.6, '3  The highest', BAT_N + ' × ' + MHI + ' = ' + vf(highV(BAT_N)) + ' V']] },
     { name: 'The lowest voltage', kind: 'typed', field: 'low', unit: 'V', dec: 1, base: { t: 10, gauge: 110 },
       task: 'Another board’s transitional battery is 110 V nominal. Its voltage must stay within 12% of that. What is the lowest voltage it may fall to?',
       answer: 96.8,
       slips: [{ value: 98, hint: 'That takes away 12 volts. Take away 12 per cent.' },
         { value: 123.2, hint: 'That is the top of the band. Take the 12% away.' },
         { value: 99, hint: 'That is 10% off. Use 12%.' }],
-      hint: 'Lowest = 110 × (1 − 0.12).',
-      why: '110 × 0.88 = 96.8 V.' },
-    { name: 'Back-feed', show: true, base: { t: 30 }, ctl: ['bf', 'shed'], end: (s) => { s.shed = true; s.bf = true; },
-      text: 'The emergency board can also feed the main board back. That lets the EG power the main board while the main sets are down. Back-feed closes Q33 while the EG runs. Then the EG carries every load switched on at the main board. So open the breakers for non-essential loads first.[^6] Otherwise they overload the EG and trip Q34. Switch Shed non-essentials on, then Back-feed. The EG carries 140 kW of its 200 kW.',
-      read: 'With the non-essentials shed, back-feed puts 140 kW on the 200 kW EG. Q34 holds.' },
+      hint: PCT + '% off leaves ' + (100 - PCT) + '%. So multiply ' + B2 + ' by ' + MLO + '.',
+      why: 'First, ' + PCT + '% off leaves ' + (100 - PCT) + '%: 1 − ' + vf(BAND) + ' = ' + MLO + '. Next, multiply: ' + B2 + ' × ' + MLO + ' = ' + vf(lowV(B2)) + ' V. Last, check: ' + B2 + ' − ' + vf(lowV(B2)) + ' = ' + vf(B2 - lowV(B2)) + ' V, and ' + B2 + ' × ' + vf(BAND) + ' = ' + vf(B2 * BAND) + ' V.' },
+    { name: 'Back-feed', show: true, base: { t: 30 }, ctl: ['bf', 'shed'], demo: [[0.6, setK('shed', true)], [1.6, setK('bf', true)]], end: (s) => { s.shed = true; s.bf = true; },
+      text: 'Can the EG feed the main board too? Yes. Closing Q33 while the EG runs back-feeds the main board. The EG then carries every load switched on there. So the rule is: shed the non-essential loads first.[^6] Otherwise they can overload the EG and trip Q34. First, open the fans and galley breaker. Next, close Q33. Last, add what lands: ' + EM_KW + ' kW emergency + ' + ESS_KW + ' kW essential = ' + SHED_KW + ' kW. That sits inside the EG’s ' + RATING + ' kW.',
+      read: 'With the non-essentials shed, back-feed puts ' + SHED_KW + ' kW on the ' + RATING + ' kW EG. Q34 holds.',
+      work: () => [[0.6, '1  Open the fans and galley breaker', FAN_KW + ' kW shed'], [1.6, '2  Close Q33', 'the EG back-feeds the main board'], [2.2, '3  Add what lands on the EG', EM_KW + ' kW emergency + ' + ESS_KW + ' kW essential = ' + SHED_KW + ' kW, inside ' + RATING + ' kW']] },
     { name: 'Unshed back-feed', kind: 'typed', field: 'unshed', unit: 'kW', dec: 0, base: { t: 30 }, ctlAfter: ['bf', 'shed'], after: [[0.3, setK('bf', true)]],
       task: 'Nobody opened the breakers for the fans and galley, which take 150 kW. The emergency loads take 60 kW and the essential loads 80 kW. What load lands on the EG when back-feed closes?',
       answer: 290,
       slips: [{ value: 140, hint: 'That is with the non-essentials shed. Here they are still on.' },
         { value: 230, hint: 'That leaves out the emergency loads.' },
         { value: 150, hint: 'That is the fans and galley alone.' }],
-      hint: 'Add every load still switched on.',
-      why: '60 + 80 + 150 = 290 kW. That is far over 200 kW. Q34 trips on overload and the steering gear goes dark.' },
-    { name: 'Stopping the EG', show: true, base: { t: 40 }, ctl: ['stop'], end: (s) => { s.stop = s.t; },
-      text: 'The EG runs and the ship looks calm. It is tempting to stop it. But while the main board is dead, the EG is the only generator the emergency board has. Press Stop EG by hand. Q34 opens and the steering gear goes dark. The battery takes back the lighting and the navigation lights. It carries them only as long as its charge lasts. Get the main supply back first. Only then stop the EG.',
-      read: 'The EG is stopped by hand. The steering gear is dark, and the battery carries the lights again.' },
+      hint: 'List every load still switched on, the emergency loads included. Then add them.',
+      why: 'First, list what is on: ' + EM_KW + ' kW emergency, ' + ESS_KW + ' kW essential and ' + FAN_KW + ' kW fans and galley. Next, add them: ' + EM_KW + ' + ' + ESS_KW + ' + ' + FAN_KW + ' = ' + UNSHED_KW + ' kW. Last, compare: ' + UNSHED_KW + ' kW is far over the EG’s ' + RATING + ' kW. So Q34 trips on overload and the steering gear goes dark.' },
+    { name: 'Stopping the EG', show: true, base: { t: 40 }, ctl: ['stop'], demo: [[0.8, setK('stop', 40)]], end: (s) => { s.stop = s.t; },
+      text: 'Can you stop the EG once all looks calm? Not while the main board is dead. The EG is then the emergency board’s only generator. First, stopping it opens Q34. Next, the steering gear goes dark. Last, the battery takes back the lights, but only while its charge lasts. So the rule is: get the main supply back first. Only then stop the EG.',
+      read: 'The EG is stopped by hand. The steering gear is dark, and the battery carries the lights again.',
+      work: () => [[0.8, '1  Stop the EG', 'Q34 opens'], [1.4, '2  The steering gear', 'dark: no supply'], [2.0, '3  The battery', 'carries the lights again, while its charge lasts']] },
     { name: 'The right order', kind: 'pick', base: { t: 40 }, after: [[0.3, setK('shed', true)], [1.1, setK('bf', true)]],
       task: 'You need to back-feed the main board from the EG. Which order is right?',
       opts: ['Open the non-essential breakers, then close the back-feed', 'Close the back-feed, then open the non-essential breakers as the load climbs', 'Stop the EG, close the back-feed, then restart the EG'],
       want: 'Open the non-essential breakers, then close the back-feed',
-      hint: 'Q34 trips the moment the overload lands. There is no later.',
+      hint: 'Ask when Q34 would trip. It trips the moment the overload lands.',
       hints: { 'Close the back-feed, then open the non-essential breakers as the load climbs': 'Q34 trips the moment the overload lands. There is no later.', 'Stop the EG, close the back-feed, then restart the EG': 'Stopping the EG darkens the steering gear and gains nothing.' },
-      why: 'Shed first, so only 140 kW lands on the 200 kW EG.[^6] Then close the back-feed.' },
+      why: 'First, open the non-essential breakers. Next, add what will land: ' + EM_KW + ' kW emergency + ' + ESS_KW + ' kW essential = ' + SHED_KW + ' kW, inside the ' + RATING + ' kW EG.[^6] Last, close the back-feed. Q34 holds.' },
+    { name: 'Turn the rule round', show: true, base: { t: 50 }, ctl: ['delay'], demo: [[0.4, tweenD(TURN, 2.6)]], end: setK('D', TURN),
+      text: 'How long can the start delay be and still make ' + LIMIT + ' s? Turn the rule round. Time to connect = start delay + run-up, so the longest delay = ' + LIMIT + ' − run-up. First, take the run-up from the line: ' + LIMIT + ' − ' + R0 + ' = ' + TURN + ' s. Next, check it: ' + TURN + ' + ' + R0 + ' = ' + connectAt(TURN, R0) + ' s, right on the line. Last, one second more gives ' + (TURN + 1) + ' + ' + R0 + ' = ' + connectAt(TURN + 1, R0) + ' s. That is late.',
+      work: () => [[0.4, '1  Take the run-up from the line', LIMIT + ' − ' + R0 + ' = ' + TURN + ' s'], [1.6, '2  Check it', TURN + ' + ' + R0 + ' = ' + connectAt(TURN, R0) + ' s: on the line'], [2.4, '3  One second more', (TURN + 1) + ' + ' + R0 + ' = ' + connectAt(TURN + 1, R0) + ' s: late']] },
     { name: 'The longest delay', kind: 'typed', field: 'limit', unit: 's', dec: 0, base: { t: 50, D: 20, R: 10 }, ctlAfter: ['delay'], after: [[0.2, tweenD(35, 1.2)]],
       task: 'The run-up is 10 s. What is the longest start delay that still has Q34 closed by the 45 s line?',
       answer: 35,
       slips: [{ value: 45, hint: 'That forgets the run-up.' },
         { value: 55, hint: 'That adds the run-up. Take it away.' },
         { value: 10, hint: 'That is the run-up itself.' }],
-      hint: 'Start delay = 45 − run-up.',
-      why: '45 − 10 = 35 s. Any longer crosses the red line.' },
+      hint: 'Turn the rule round: longest start delay = ' + LIMIT + ' − run-up.',
+      why: 'First, turn the rule round: longest start delay = ' + LIMIT + ' − run-up. Next, take the run-up away: ' + LIMIT + ' − 10 = ' + (LIMIT - 10) + ' s. Last, check: ' + (LIMIT - 10) + ' + 10 = ' + LIMIT + ' s, on the line. Any longer crosses it.' },
     { name: 'Main supply back', kind: 'pick', base: { restored: true, q33: false, q34: true }, after: [[0.3, setK('q34', false)], [1.1, setK('q33', true)]],
       task: 'The main supply is back and Q23 is closed. The EG still feeds the emergency board. Q33 is open. What does closing Q33 now join?',
       opts: ['Live to live: synchronise, or open Q34 first so Q33 closes onto a dead board', 'Live to dead: a plain close', 'Nothing: Q33 closes by itself, whatever is live'],
       want: 'Live to live: synchronise, or open Q34 first so Q33 closes onto a dead board',
-      hint: 'The EG keeps the emergency board live.',
+      hint: 'Ask the one question: what is live on each side of Q33?',
       hints: { 'Live to dead: a plain close': 'The EG keeps the emergency board live.', 'Nothing: Q33 closes by itself, whatever is live': 'Never close a breaker between two live sources unless they are synchronised.' },
-      why: 'Both sides are live, fed by separate generators. So Q33 joins live to live. Synchronise, where the board is built for it. Otherwise open Q34, so the emergency board goes dead for a moment.' },
+      why: 'First, ask what is live on each side. The main board is live from G1. Next, the emergency board is live from the EG. Last, so Q33 joins live to live. Synchronise, where the board is built for it. Otherwise open Q34 first, so Q33 closes onto a dead board.' },
   ];
   STEPS.forEach((d) => {
     if (d.kind === 'typed') d.want = d.answer + ' ' + d.unit;
     if (!d.read) d.read = d.show ? d.text : d.task;
   });
-  const I = { normal: 0, fail: 1, blackout: 2, why33: 3, line45: 4, conn: 5, battery: 6, low: 7, backfeed: 8, unshed: 9, stop: 10, order: 11, limit: 12, back: 13 };
+  const I = { normal: 0, fail: 1, blackout: 2, takeover: 3, why33: 4, line45: 5, conn: 6, battery: 7, band: 8, low: 9, backfeed: 10, unshed: 11, stop: 12, order: 13, turn: 14, limit: 15, back: 16 };
   const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
   const FINISH = 'When the main supply fails, Q33 opens and the battery bridges the gap. The EG connects after its start delay plus its run-up. Open the non-essential breakers before any back-feed.';
   const IMO = 'https://www.imorules.com/GUID-7F31AD5F-EA75-4FB7-AFA1-04BCEFA9462B.html';
@@ -305,8 +338,8 @@
   const unanswered = (i, k) => i === k && S[i].res !== 'right';
   const bandsHidden = (i) => i === I.normal || unanswered(i, I.fail);   // screen 1 shows nothing after the failure yet
   const batHidden = (i) => unanswered(i, I.fail);                       // screen 2's lamp and EG word wait for Check
-  const planHidden = (i) => unanswered(i, I.conn);
-  const connHidden = (i) => unanswered(i, I.conn);
+  const planHidden = (i) => unanswered(i, I.conn) || unanswered(i, I.limit);   // the start delay would give the answer away
+  const connHidden = (i) => unanswered(i, I.conn) || unanswered(i, I.limit);
   const gaugeHidden = (i) => unanswered(i, I.low);
   const loadHidden = (i) => unanswered(i, I.unshed);
   const limitHidden = (i) => unanswered(i, I.limit);
@@ -466,6 +499,7 @@
     T.appendChild(K.svg('text', { class: 'kt12', x: 0, y: 0, transform: 'translate(318 134) rotate(-90)', 'text-anchor': 'middle' }, 'Interconnector'));
     text(T, 310, 190, 'Q33', 'tg', 'start');
     text(T, 91, 188, 'Q34', v.trip ? 'tw' : 'tg');
+    text(T, 122, 180, 'Emergency loads ' + EM_KW + ' kW', 't12', 'start');
     text(T, 122, 196, 'Emergency board', 'tm12', 'start');
     text(T, 44, 236, RATING + ' kW', 't12');
     text(T, 44, 252, batHidden(i) ? '?' : v.egWord, 'tm12');
@@ -610,6 +644,22 @@
       hide ? 'The EG’s state and the battery’s lamp are marked with question marks.' : 'The EG: ' + v.egWord.toLowerCase() + '.',
       hide ? '' : v.bat ? 'The battery carries the lighting and the navigation lights, and its lamp on the main board is lit.' : 'The battery is on charge, and its lamp is out.',
       v.em ? 'The steering gear has supply.' : 'The steering gear is dark.'].filter(Boolean).join(' ');
+  }
+  // The working panel: rebuilt only when its lines change, so each row fades in once, in turn.
+  let wkKey = null, STILL = false;
+  function drawWork(i, st) {
+    const wk = el('work'), d = STEPS[i], rows = !finished && d.work ? d.work(st) : null;
+    wk.hidden = !rows;
+    if (!rows) { wkKey = null; wk.textContent = ''; return; }
+    const key = i + '|' + JSON.stringify(rows);
+    if (wkKey && wkKey.st === st && wkKey.key === key) return;
+    const moving = !instant() && !STILL && !(wkKey && wkKey.st === st);
+    wkKey = { st, key };
+    wk.textContent = '';
+    rows.forEach((r) => {
+      const box = wk.appendChild(K.el('div', {}, [K.el('p', { class: 'wl' }, r[1]), K.el('p', { class: 'we' }, r[2])]));
+      if (moving) { box.className = 'wk-in'; box.style.animationDelay = r[0] + 's'; }
+    });
   }
   function richInto(node, s) {
     node.textContent = '';
@@ -795,7 +845,8 @@
         st.tripT = null;
       } finally { FAST = false; }
       snapNext = true; push();
-      K.refresh();
+      STILL = true;
+      try { K.refresh(); } finally { STILL = false; }
     };
   });
 
@@ -848,7 +899,7 @@
     tlSvg.classList.toggle('live', live(i, 'time'));
     el('outs').hidden = st.restored;
     const lim = el('limit');
-    lim.hidden = i !== I.limit;
+    lim.hidden = i !== I.limit && i !== I.turn;
     lim.textContent = 'Longest start delay for a ' + st.R + ' s run-up: ' + (limitHidden(i) ? '?' : LIMIT - st.R) + ' s';
     const shows = { time: live(i, 'time'), delay: live(i, 'delay'), runup: live(i, 'runup'), bf: live(i, 'bf'), shed: live(i, 'shed'), stop: live(i, 'stop') };
     el('c-time').hidden = !shows.time;
@@ -904,6 +955,7 @@
     roConn.set(Math.round(st.D) + st.R);
     roLoad.set(v.load);
     paint();
+    drawWork(i, st);
     kick();
   });
 
@@ -952,12 +1004,12 @@
     const mid = view(mk({ restored: true, q33: false, q34: false }), 0), end = view(s, 0);
     return first.q34 && !first.q33 && first.main && first.em && joined.every((x) => !x) && !mid.em && mid.bat && end.q33 && !end.q34 && end.em && !end.bat;
   });
-  K.check('Each puzzle opens unanswered and gives nothing away: screens 1 and 2 hide the light bands, screen 2 the battery lamp and EG word, screen 6 shows ? for when the EG connects, screen 8 ? for the band, screen 10 ? for the EG load with back-feed open, and screen 13 ? for the limit with its start delay slider held back', () => {
+  K.check('Each puzzle opens unanswered and gives nothing away: screens 1 and 2 hide the light bands, screen 2 the battery lamp and EG word, screen 7 shows ? for when the EG connects, screen 10 ? for the band, screen 12 ? for the EG load with back-feed open, and screen 16 ? for the limit and for when the EG connects, with its start delay slider held back', () => {
     const keep = S;
     try {
       S = STEPS.map((d, i) => fresh(i));
       return DO.every((i) => S[i].res === null && S[i].pick === null) && bandsHidden(I.normal) && bandsHidden(I.fail) && batHidden(I.fail) && !live(I.limit, 'delay') && planHidden(I.conn) && connHidden(I.conn) &&
-        gaugeHidden(I.low) && loadHidden(I.unshed) && !S[I.unshed].bf && limitHidden(I.limit) && !view(S[I.unshed], 30, false).trip;
+        gaugeHidden(I.low) && loadHidden(I.unshed) && !S[I.unshed].bf && limitHidden(I.limit) && connHidden(I.limit) && planHidden(I.limit) && !view(S[I.unshed], 30, false).trip;
     } finally { S = keep; }
   });
 

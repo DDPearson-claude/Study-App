@@ -10,35 +10,20 @@
         "id": "step",
         "label": "Screen",
         "min": 0,
-        "max": 13,
+        "max": 18,
         "step": 1,
         "value": 0,
         "unit": ""
       }
     ],
     "outputs": [],
-    "whatAmILookingAt": "Fourteen small screens share one picture. Five show an idea and nine ask you to try it.\n\nTop to bottom on a phone. First, a sketch of the example main board. Every value on it is an example. Bus-tie Q5 joins busbar halves A and B. G1 and G3 sit on half A, G2 on half B. Each is a 630 kVA set at 440 V, 826.7 A rated, with an on/off switch. Each set is labelled “X″d 0.15, 1 ÷ 0.15 = 6.67 × rated”. On half B, feeder Q24 feeds a motor group M. It holds two big motors, M1 and M2, 200 A each, labelled “6 × rated each”. Each can sit behind its own drive. On half A, breaker Q11 feeds pump 1’s cable. The cable runs down the sheet, with ticks every 50 m to 200 m. A red fault marker, about 40 px across, sits on the cable. Q11’s plate reads Icu 18 kA, Icm 36 kA, instant trip 2.5 kA. Second, a horizontal stacked bar of the rms fault current through Q11. Its fixed scale runs 0 to 25 kA. Each source that can reach the fault adds its own segment. A key under it names each segment and its kA. A line marks Icu at 18 kA. A dashed line marks the instant trip at 2.5 kA. Third, a trace of the fault current through Q11 over the first five cycles. It runs 0 to 83.3 ms at 60 Hz, on a fixed scale of ±45 kA. A line marks Icm at 36 kA. Each line turns red once the current passes it. When the first peak is under 9 kA, a faint note in the trace says “Fixed scale: a small fault looks flat.”\n\nThe controls wrap onto rows on a phone, and no word splits. Bus-tie Q5: open or closed. Motors, three choices: Direct-on-line, On drives, Stopped. The fault strikes, two choices: At a voltage peak, At a voltage zero. A Minimum button runs G1 alone with the motors stopped. Drag the fault marker along the cable, or tap a tick. It snaps every 10 m.\n\nThe rule. A source feeds the fault when it runs and a closed path joins it to the fault. With Q5 open, only G1 and G3 can. Each set gives its rated 826.7 A ÷ 0.15 = 5.5 kA rms at first. Each direct-on-line motor gives 6 × 200 A = 1.2 kA at first. On drives or stopped, the motors give nothing. The shares add. Down the cable, every share is multiplied by Zs ÷ (Zs + 0.4 mΩ × the distance). Zs is the sources’ own impedance. It is the phase voltage, 440 ÷ √3 = 254 V, over the total at the board.\n\nThe trace. Each set’s part falls as you saw in generator protection. It falls from 5.5 kA towards 3.3 kA with a 0.02 s time constant. Then it falls on towards 2.5 kA with 0.3 s. The motors’ part dies away with a 0.02 s time constant. Struck at a voltage peak, the wave starts at zero with no offset. Struck at a voltage zero, the inductive current must still start from zero. Yet its steady wave would start at a peak. An offset fills the gap, then dies away with an example 16 ms time constant.\n\nThe readouts are three tiles that wrap. Fault current, rms, in kA to one decimal. First peak: the highest point of the trace’s first cycle, in kA to one decimal. Fault point, in m. Under them, a caption in short sentences says what feeds the fault and how much, then which line it passes.\n\nScreen 1, try it, typed, Still there?. G1 alone, Q5 open, already feeding a fault just past Q11. “A transformer’s secondary is rated 100 A. Its impedance is 5%. With a stiff supply behind it, what is the most fault current it can give?” A field in A. Answer 2000 A. Slips: 20, “That divides by 5 but leaves out the × 100.”; 500, “Divide by Z%. Do not multiply.” Hint when wrong: “fault current = rated current × 100 ÷ Z%.” A right Check says “Still there.” Why: “100 × 100 ÷ 5 = 2000 A. In per unit, 5% is 0.05. And 1 ÷ 0.05 = 20 times rated.” Read: the question. Still: as above.\n\nScreen 2, show. G1 alone, Q5 open, the fault just past Q11. The words: “Each source pushes current into a fault through its own impedance. Here only G1 runs. At the first instant, a set’s impedance is its sub-transient reactance. Here that is 0.15 per unit. Its voltage is 1 per unit, so its current is 1 ÷ 0.15 = 6.67 per unit. That is 6.67 times its rated current.[^1] So G1 gives 6.67 × 826.7 A = 5.5 kA rms. It is the transformer’s rule again, with 0.15 in place of 0.05.” Read: “Only G1 runs. Its bar reads 5.5 kA, 6.67 times its rated current.” Still: as above.\n\nScreen 3, try it, typed. G1 and G3 run, Q5 open, Fault current as ?. “G3 starts and joins half A. It is the same size as G1. What rms fault current flows through Q11? Give it to one decimal place.” A field in kA. Answer 11.0 kA, accepting 11.02. Slips: 5.5, “That is one set. G3 adds its own.”; 2.8, “The sets do not share one set’s current. Each adds its own.” Hint when wrong: “Each set gives 826.7 A ÷ 0.15.” Why: “Each set gives 826.7 ÷ 0.15 = 5.5 kA. Both drive into the same fault. So 5.5 + 5.5 = 11.0 kA flows through Q11.” A right Check shows Fault current. Read: the question. Still: as above.\n\nScreen 4, show. All three sets, Q5 to tap. The words: “Close bus-tie Q5, and G2 joins in. The three currents add. The fault holds the busbar near zero volts. So each set has its full voltage across its own impedance, whatever the others do. Each pushes its own 5.5 kA, so 16.5 kA flows. Q11 must be able to break that. Its breaking capacity, Icu, must be at least the fault current where it is fitted.[^2] Here it is an example 18 kA.” Read: “With Q5 closed, three bars of 5.5 kA stack to 16.5 kA. That is inside Q11’s Icu of 18 kA.” Still: three sets, Q5 closed, the motors stopped.\n\nScreen 5, try it, predict. The screen 4 still. “The two big motors on half B start, direct-on-line. Q5 stays closed. Does Q11 stay inside its 18 kA?” Three choices, in this order: “No: the running motors feed the fault too”; “Yes: motors take current, they do not give it”; “Yes: the motors are on half B, away from the fault”. Right, the first. Hint for the second: “A spinning motor keeps its field for a moment. So it can push current out.” Hint for the third: “Q5 is closed, so half B is joined straight to the fault.” Why: “A running motor keeps turning, and its field lasts a moment. With the busbar pulled down, it drives current back out like a small generator. 16.5 kA plus the motors’ share passes 18 kA.” A right Check sets the motors direct-on-line. Read: the question. Still: as above.\n\nScreen 6, show. Three sets, Q5 closed, Motors to switch. The words: “A running motor feeds a fault for a few cycles. Its rotor still spins and still holds its field. With the busbar pulled down, the motor acts as a generator. It feeds about its starting current. Here that is an example 6 × 200 A each. Nothing keeps its field up, so its share dies away. Tap On drives, and their bar goes. A drive’s diode rectifier lets almost nothing flow back.” Read: “Direct-on-line, the motors’ 2.4 kA stacks on the sets’ 16.5 kA. The total is 18.9 kA, and Q11’s Icu line has turned red. On drives, the motors’ bar goes.” Still: three sets, Q5 closed, the motors direct-on-line.\n\nScreen 7, try it, typed. Three sets, Q5 closed, M1 drawn behind a drive and M2 direct-on-line. M2’s segment and key wait for the answer, the way G3 waits on screen 3. Fault current and First peak show ?. “One motor now runs on a drive with a diode rectifier. The other stays direct-on-line. What rms fault current flows through Q11? Give it to one decimal place.” A field in kA. Answer 17.7 kA, accepting 17.73. Slips: 18.9, “The motor on a drive feeds almost nothing back.”; 16.5, “The direct-on-line motor still adds 6 × 200 A.” Hint when wrong: “Add the sets, then only the motor that can feed back.” Why: “The sets give 3 × 5.5 = 16.5 kA. The direct-on-line motor adds 6 × 200 A = 1.2 kA. The motor on a drive adds almost nothing. 16.5 + 1.2 = 17.7 kA, just inside Q11’s 18 kA.” A right Check grows M2’s segment and shows Fault current. Read: the question. Still: as above.\n\nScreen 8, show. The screen 6 still, Strike to switch. The words: “Q11 may also have to close onto a fault. Its making capacity, Icm, must not be less than the prospective peak.[^3] Tap At a voltage zero. In an inductive circuit the current lags the voltage by a quarter cycle. So its steady wave would start at a peak. Yet it must start from zero, and an offset fills the gap. The first peak can be almost twice the normal peak.[^4] That is 2 × √2 = 2.83 times the rms value. Resistance and the sets’ fall pull it lower. Here it reaches 38.6 kA, past Q11’s Icm of 36 kA.” Read: “Struck at a voltage zero, the trace starts offset. Its first peak reaches 38.6 kA, and the Icm line has turned red. Struck at a peak, it is 24.4 kA.” Still: the screen 6 still, struck at a zero.\n\nScreen 9, try it, typed. The screen 8 still. “An 18.9 kA rms fault is struck at a voltage zero. Take the worst case, with no resistance and no fall in the sets. What is the highest its first peak could be? Give it to one decimal place.” A field in kA. Answer 53.5 kA, accepting 53.6. Slips: 26.7, “That is the normal peak, with no offset. The offset can nearly double it.”; 37.8, “That doubles the rms value. Double the peak instead.” Hint when wrong: “Multiply the rms value by 2 × √2 = 2.83.” Why: “The normal peak is √2 × 18.9 = 26.7 kA. A full offset nearly doubles it: 2.83 × 18.9 = 53.5 kA. That is a ceiling. Resistance and the sets’ fall hold the trace to 38.6 kA.” Read: the question. Still: as above.\n\nScreen 10, show. The screen 6 still, the fault marker to drag. The words: “A fault further out is smaller. Drag the fault down pump 1’s cable, and every bar shrinks together. The cable’s impedance adds in series with all the sources at once. Divide the phase voltage by the impedance in the path. Here that is 254 V over the sources’ 13.4 mΩ plus 0.4 mΩ per metre of each line. A three-phase fault has no return conductor to add. At 50 m the cable adds 20 mΩ. The fault current falls to 7.6 kA.” Read: “With the fault 50 m down pump 1’s cable, every bar has shrunk. The total is 7.6 kA, down from 18.9 kA.” Still: as above, the fault at 50 m.\n\nScreen 11, try it, typed. The screen 10 picture, Fault current as ?. “The sources together act as 13.4 mΩ in each line. Pump 1’s cable adds 0.4 mΩ per metre in each line. The fault is 100 m out. What rms fault current flows? Give it to one decimal place.” A field in kA. Answer 4.8 kA, accepting 4.76. Slips: 6.4, “That leaves out the sources’ own 13.4 mΩ.”; 18.9, “The cable’s impedance adds to every source’s, so the current falls.” Hint when wrong: “Add the impedances, then divide 254 V by the total.” Why: “The cable adds 100 × 0.4 = 40 mΩ. The total is 13.4 + 40 = 53.4 mΩ. 254 V ÷ 0.0534 Ω = 4.8 kA.” A right Check moves the fault to 100 m. Read: the question. Still: the fault at 100 m.\n\nScreen 12, show. Minimum to press, the fault marker to drag. The words: “Breakers are rated for the biggest fault. Protection must also work on the smallest. Press Minimum: one set and no motors. A set’s fault current must still be enough to trip its own breaker.[^5] The same check goes for every breaker it feeds. Now drag the fault to the far end, 200 m out. Only 2.0 kA flows at first. That is below Q11’s 2.5 kA instant trip. The set’s fall takes it lower still within cycles. So Q11 falls back on a slower setting. This is the check behind your maximum Zs.” Read: “With one set, no motors and the fault 200 m out, only 2.0 kA flows. That is below Q11’s instant trip of 2.5 kA.” Still: Minimum, the fault at 200 m.\n\nScreen 13, try it, typed, the first of two mixed puzzles. Every source on. “A US rule for small systems assumes 10 times the sets’ rated currents, plus 4 times the running motors’.[^6] Say this board counts as small. Three 826.7 A sets and two 200 A motors run. What fault current must be assumed? Give it in kA to one decimal place.” A field in kA. Answer 26.4 kA. Slips: 24.8, “Add the motors’ share, 4 × 400 A.”; 9.9, “That counts one set. All three run.” Hint when wrong: “10 × the sets’ total, plus 4 × the motors’ total.” Why: “The sets: 10 × 3 × 826.7 A = 24 801 A. The motors: 4 × 2 × 200 A = 1 600 A. Together that is 26 401 A, or 26.4 kA. It is an rms value that allows for the offset. So it sits above 18.9 kA, but it is not a peak to set against Icm. Larger systems are worked out in full, by the method in IEC 61363-1.” Read: the question. Still: as above.\n\nScreen 14, try it, the last mixed puzzle. The screen 12 still. “Q11 has an Icu, an Icm and an instant trip. Which fault current do you check each one against?” Three choices, in this order: “Icu and Icm against the biggest, the trip against the smallest”; “All three against the biggest fault”; “All three against the usual running fault”. Right, the first. Hint for the second: “The biggest fault trips a breaker easily. The test is whether the smallest still does.” Hint for the third: “A breaker must survive the worst case it can meet, not the usual one.” Why: “A breaker must break and close onto the biggest fault. That is every source on and the fault at the board. The smallest fault has the fewest sources and sits far out. It must still trip the breaker.” Read: the question. Still: as above.",
-    "ignores": "Each share is added as a plain number. Real currents add as phasors at slightly different angles. The cable is one impedance per metre. It is drawn shrinking every share without changing the shape of the trace. Its resistance really makes the offset die faster. The fault is a bolted three-phase short with no arc. An arc would lower the current, and so would a fault between just two lines. Pump 1’s own motor, past the fault, would feed it too. It feeds from the far side, not through Q11, so it is left out. A motor on a drive is drawn adding nothing. A little can still come back. A drive with an active front end can feed back more. The rms bar shows the first instant. A full calculation also works out how far the current has fallen when the contacts part. Using the first value is the cautious choice for the breaker ratings. For the smallest fault it is not. There, the later, lower current is the one the slower setting must catch.",
+    "whatAmILookingAt": "A frame of small screens. Some show an idea, and you can play with most of them. The others ask you a question, with a Check, a Why? and hints for a wrong answer. The opening question recalls the transformer rule and shows no picture. Continue moves you on, and Back goes back.\n\nThe board. A sketch of an example main board at 440 V and 60 Hz. Every value on it is an example. Bus-tie Q5 joins busbar halves A and B. G1 and G3 sit on half A, G2 on half B. Each is a 630 kVA set, 826.7 A rated, labelled “X″d 0.15, 1 ÷ 0.15 = 6.67 × rated”. On half B, feeder Q24 feeds two big motors, M1 and M2, 200 A each, labelled “6 × rated each”. Each can sit behind its own drive. On half A, breaker Q11 feeds pump 1’s cable, 0.4 mΩ per metre, with ticks every 50 m to 200 m. A red fault marker sits on the cable. Q11’s plate reads Icu 18 kA, Icm 36 kA, instant trip 2.5 kA. Its rule: a source feeds the fault when it runs and a closed path joins it to the fault. Each set gives 826.7 A ÷ 0.15 = 5.5 kA at first, and each direct-on-line motor 6 × 200 A = 1.2 kA. A motor on a drive, or stopped, gives nothing. The shares add. Down the cable every share is multiplied by Zs ÷ (Zs + 0.4 mΩ × the distance). Zs is the sources’ own impedance: the phase voltage, 440 ÷ √3 = 254 V, over the total at the board.\n\nThe bar. A horizontal stacked bar of the rms fault current through Q11, on a fixed scale of 0 to 25 kA. Each source that reaches the fault adds its own segment, named with its kA in a key below. Each set has its own colour, and the motors are grey. A line marks Icu at 18 kA, and a dashed line the instant trip at 2.5 kA. The Icu line turns red when the current passes it. The trip line turns red when the current falls short of it.\n\nThe trace. The fault current through Q11 over the first five cycles, 0 to 83.3 ms at 60 Hz, on a fixed scale of ±45 kA. A dot marks the first peak, and a line marks Icm at 36 kA, red once the peak passes it. Its rule: each set’s part falls from 5.5 kA towards 3.3 kA with a 0.02 s time constant, then on towards 2.5 kA with 0.3 s. The motors’ part dies away with 0.02 s. Struck at a voltage peak, the wave starts at zero with no offset. Struck at a voltage zero, an offset fills the gap, then dies away with an example 16 ms time constant. When the first peak is under 9 kA, a faint note says “Fixed scale: a small fault looks flat.”\n\nThe readouts. Fault current, rms, and First peak, each in kA to one decimal, and Fault point, in m. They wrap on a phone. A caption under them says what feeds the fault and how much, then which line it passes.\n\nThe VIR triangle for one set. V on top, with I and Z side by side, beside “one over the other: divide” and “side by side: multiply”. A small triangle with I covered. Three numbered steps, the expression written again after each: I = 1 ÷ 0.15 = 6.67 × rated; put in the rated current, I = 826.7 A ÷ 0.15 = 5511 A; one rung up, I = 5.5 kA. Its rule: covering I leaves I = V ÷ Z.\n\nThe peak sketch. The fault current in units of the rms value, over one and a quarter cycles. The normal wave is dashed and peaks at 1.41. The wave with the offset is solid, and a dot marks its first peak at 2.83. Three numbered steps: peak = √2 × rms = 1.41 × rms; first peak = 2 × √2 × rms = 2.83 × rms; Icm ≥ first peak. Its rule: an offset can double the normal peak.\n\nThe worked fault 50 m out. Two small triangles, one with Z covered, Z = V ÷ I, and one with I covered, I = V ÷ Z. Star: V = 440 ÷ √3 = 254 V. Three numbered steps: Z = 254 V ÷ 18.9 kA = 13.4 mΩ; Z = 13.4 + 50 × 0.4 = 33.4 mΩ; I = 254 V ÷ 33.4 mΩ = 7.6 kA. Its rule: the cable’s impedance adds to the sources’, and volts over milliohms give kiloamps.\n\nThe worked smallest fault. One set, no motors and the fault 200 m out, beside the same two triangles. Four numbered steps: Z = 254 V ÷ 5.51 kA = 46.1 mΩ; Z = 46.1 + 200 × 0.4 = 126.1 mΩ; I = 254 V ÷ 126.1 mΩ = 2.0 kA; 2.0 kA < 2.5 kA instant trip. Its rule: too much impedance gives too little current to trip fast. The parts of each worked picture arrive one after another.\n\nThe controls, on the screens you can play with. They wrap onto rows on a phone, and no word splits. Sets: G1, G2 and G3, each on or off. Bus-tie Q5: open or closed. Motors: Direct-on-line, On drives or Stopped. The fault strikes: At a voltage peak or At a voltage zero. Minimum runs G1 alone with the motors stopped. Drag the fault marker along the cable, or tap a tick. It snaps every 10 m. Start this screen again plays a screen from the top.",
+    "ignores": "Each share is added as a plain number. Real currents add as phasors at slightly different angles. The cable is one impedance per metre. It is drawn shrinking every share without changing the shape of the trace. Its resistance really makes the offset die faster. The fault is a bolted three-phase short with no arc. An arc would lower the current, and so would a fault between just two lines. Pump 1’s own motor, past the fault, would feed it too. It feeds from the far side, not through Q11, so it is left out. A motor on a drive is drawn adding nothing. A little can still come back. A drive with an active front end can feed back more. The rms bar shows the first instant. A full calculation also works out how far the current has fallen when the contacts part. Using the first value is the cautious choice for the breaker ratings. For the smallest fault it is not. There, the later, lower current is the one the slower setting must catch. The peak sketch has no resistance and no fall in the sets, so its offset never dies away.",
     "numbers": [
       {
-        "label": "Screen, 1 to 14 (the stepper)",
+        "label": "Screen (the stepper)",
         "value": 0,
         "kind": "control"
-      },
-      {
-        "label": "Number of screens",
-        "value": 14,
-        "kind": "assumed"
-      },
-      {
-        "label": "Screens that show an idea",
-        "value": 5,
-        "kind": "assumed"
-      },
-      {
-        "label": "Screens that ask you to try it",
-        "value": 9,
-        "kind": "assumed"
       },
       {
         "label": "Example set rating, in kVA",
@@ -246,12 +231,12 @@
         "kind": "computed"
       },
       {
-        "label": "Screen 9 slip: normal peak, √2 × 18.9, in kA",
+        "label": "Worst peak slip: normal peak, √2 × 18.9, in kA",
         "value": 26.7,
         "kind": "computed"
       },
       {
-        "label": "Screen 9 slip: twice the rms, in kA",
+        "label": "Worst peak slip: twice the rms, in kA",
         "value": 37.8,
         "kind": "computed"
       },
@@ -296,68 +281,68 @@
         "kind": "assumed"
       },
       {
-        "label": "Screen 10: fault point, in m",
+        "label": "Further out: fault point, in m",
         "value": 50,
         "kind": "control"
       },
       {
-        "label": "Screen 10: cable impedance, 50 × 0.4, in mΩ",
+        "label": "Further out: cable impedance, 50 × 0.4, in mΩ",
         "value": 20,
         "kind": "computed"
       },
       {
-        "label": "Screen 10: fault current at 50 m, in kA",
+        "label": "Further out: fault current at 50 m, 254 ÷ 33.4 mΩ, in kA",
         "value": 7.6,
         "kind": "computed"
       },
       {
-        "label": "Screen 11: fault point, in m",
+        "label": "100 m question: fault point, in m",
         "value": 100,
         "kind": "control"
       },
       {
-        "label": "Screen 11: cable impedance, 100 × 0.4, in mΩ",
+        "label": "100 m question: cable impedance, 100 × 0.4, in mΩ",
         "value": 40,
         "kind": "computed"
       },
       {
-        "label": "Screen 11: total impedance, 13.4 + 40, in mΩ",
+        "label": "100 m question: total impedance, 13.4 + 40, in mΩ",
         "value": 53.4,
         "kind": "computed"
       },
       {
-        "label": "Screen 11: total impedance, in Ω",
+        "label": "100 m question: total impedance, in Ω",
         "value": 0.0534,
         "kind": "computed"
       },
       {
-        "label": "Screen 11: fault current, 254 ÷ 53.4 mΩ, in kA",
+        "label": "100 m question: fault current, 254 ÷ 53.4 mΩ, in kA",
         "value": 4.8,
         "kind": "computed"
       },
       {
-        "label": "Screen 11: unrounded, in kA",
+        "label": "100 m question: unrounded, in kA",
         "value": 4.76,
         "kind": "computed"
       },
       {
-        "label": "Screen 11 slip: cable alone, 254 ÷ 40 mΩ, in kA",
+        "label": "100 m question slip: cable alone, 254 ÷ 40 mΩ, in kA",
         "value": 6.4,
         "kind": "computed"
       },
       {
-        "label": "Screen 12: minimum at 200 m, 254 ÷ (46.1 + 80) mΩ, in kA",
+        "label": "Smallest fault at 200 m, 254 ÷ 126.1 mΩ, in kA",
         "value": 2,
         "kind": "computed"
       },
       {
-        "label": "Screen 12: cable impedance at 200 m, in mΩ",
+        "label": "Smallest fault: cable impedance, 200 × 0.4, in mΩ",
         "value": 80,
         "kind": "computed"
       },
       {
         "label": "Example transformer secondary rating, in A",
-        "value": 100,
+        "value": 400,
         "kind": "assumed"
       },
       {
@@ -371,27 +356,27 @@
         "kind": "computed"
       },
       {
-        "label": "Transformer fault current, 100 × 100 ÷ 5, in A",
+        "label": "Transformer fault current, 400 × 100 ÷ 5, in A",
+        "value": 8000,
+        "kind": "computed"
+      },
+      {
+        "label": "Transformer fault current, times rated, 100 ÷ 5 or 1 ÷ 0.05",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Transformer slip: × 100 left out, 400 ÷ 5, in A",
+        "value": 80,
+        "kind": "computed"
+      },
+      {
+        "label": "Transformer slip: multiplied by 5, 400 × 5, in A",
         "value": 2000,
         "kind": "computed"
       },
       {
-        "label": "Transformer fault current, times rated, 1 ÷ 0.05",
-        "value": 20,
-        "kind": "computed"
-      },
-      {
-        "label": "Screen 1 slip: × 100 left out, in A",
-        "value": 20,
-        "kind": "computed"
-      },
-      {
-        "label": "Screen 1 slip: multiplied by 5, in A",
-        "value": 500,
-        "kind": "computed"
-      },
-      {
-        "label": "Screen 3 slip: one set's current halved, in kA",
+        "label": "Second set slip: one set's current halved, in kA",
         "value": 2.8,
         "kind": "computed"
       },
@@ -433,12 +418,12 @@
         "kind": "computed"
       },
       {
-        "label": "Screen 13 slip: motors left out, in kA",
+        "label": "US rule slip: motors left out, in kA",
         "value": 24.8,
         "kind": "computed"
       },
       {
-        "label": "Screen 13 slip: one set counted, in kA",
+        "label": "US rule slip: one set counted, in kA",
         "value": 9.9,
         "kind": "computed"
       },
@@ -467,18 +452,58 @@
         "label": "Sets on the example board",
         "value": 3,
         "kind": "assumed"
+      },
+      {
+        "label": "One set, 826.7 A ÷ 0.15, in A",
+        "value": 5511,
+        "kind": "computed"
+      },
+      {
+        "label": "Sub-transient reactance as a percentage, 0.15 × 100",
+        "value": 15,
+        "kind": "computed"
+      },
+      {
+        "label": "Further out: sources plus cable, 13.4 + 20, in mΩ",
+        "value": 33.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Smallest fault: one set plus cable, 46.1 + 80, in mΩ",
+        "value": 126.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Normal peak over the rms value, √2",
+        "value": 1.41,
+        "kind": "computed"
+      },
+      {
+        "label": "Peak sketch length, in cycles",
+        "value": 1.25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Transformer slip: times rated only, 100 ÷ 5",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Worst peak slip: the trace’s first peak, in kA",
+        "value": 38.6,
+        "kind": "computed"
       }
     ]
   },
   "explain": {
-    "text": "A short draws current from every source that can reach it. Each running set pushes its own current into the fault through its own impedance. So does each running direct-on-line motor. Those currents add. Their total at a point is that point’s [[fault level]]. Every breaker there must be able to break it, or be backed up by one that can. It must also be able to close onto its first peak.\n\nStart with one set. At the first instant its impedance is its sub-transient reactance. That gives the highest current. For the example 630 kVA set it is 0.15 per unit. With 1 per unit of voltage behind it, the current is 1 ÷ Z. So the set gives 1 ÷ 0.15 = 6.67 times its rated 826.7 A. That is 5.5 kA.[^1] You know this rule for a transformer: fault current = rated current × 100 ÷ Z%. Here it is written in per unit.\n\nNow add a second set. Its current adds to the first. The sets do not share one current. A bolted fault holds the busbar near zero volts. So each set has its full voltage across its own impedance, whatever the other does. Each pushes its own 5.5 kA, and the two add to 11.0 kA. Close the bus-tie, and the third set adds its 5.5 kA as well.\n\nRunning motors add a share too, though the sets give most of it. A spinning motor holds its magnetic field for a moment. When the busbar collapses, the motor acts as a small generator. A direct-on-line induction motor feeds about its starting current. That share dies away within a few cycles as its field decays. A motor behind a drive with a diode rectifier feeds almost nothing back.\n\nSo the fault current is worked out from three things:\n- every set that can run in parallel;\n- the largest motor load likely to be running;\n- a three-phase fault at the breaker’s load terminals.\n\nThat total sets two duties. The first is to break it. A breaker’s Icu must be at least the prospective fault current where it is fitted.[^2] As in BS 7671, a device upstream with enough capacity can back it up instead. The second is to close onto it. The breaker’s [[making capacity]], Icm, must not be less than the prospective peak.[^3]\n\nThe peak depends on when the fault strikes. In an inductive circuit the current cannot jump. It also lags the voltage by a quarter cycle. So struck at a voltage zero, its steady wave would start at a peak. Yet the current starts from zero. A [[DC offset]] makes up the difference. It works like a transformer’s flux switched on at a zero. The first peak can then be almost twice the normal peak. That is up to 2 × √2 = 2.83 times the rms value. Resistance makes the offset die away, so real peaks fall short of that.\n\nThe fault level falls further from the board. A feeder’s cable adds impedance in series with every source at once. So every share shrinks together. Breakers are rated for the biggest fault: every source running and the fault at the board. Protection must also work for the smallest: the fewest sources and the fault far out. A set’s short-circuit current must still be enough to trip its own breaker.[^5] The same goes for every breaker it feeds. Check it with the current after the set’s fall. That is lower than at the first instant.\n\nFor small systems, a US rule assumes 10 times the sets’ rated currents, plus 4 times the running motors’. Its figure is an rms value that allows for the offset. Larger systems are worked out in full, by the method in IEC 61363-1.\n\nThis picture is simplified. It adds the shares as plain numbers. It sketches the offset with an example rate.\n\n**Every running set and direct-on-line motor can feed a fault, and their currents add. Each breaker must break that total or be backed up. It must close onto the fault’s first peak, and still trip on the smallest fault.**"
+    "text": "A short draws current from every source that can reach it. Their total at a point is that point’s [[fault level]].\n\n**1. What one set gives**\nHow much current can one set push into a short? Just Ohm’s law: its own voltage over its own impedance. At the first instant that impedance is its sub-transient reactance, X″d, said “X d double-prime”. That gives the highest current. Per unit is the same idea as your transformer’s 5%: an X″d of 0.15 is a 15% impedance.\n\nThe rule: one set gives 1 ÷ X″d times its rated current at first.[^1]\n\nUse the VIR triangle with Z in place of R. V sits on top, with I and Z side by side below. Cover I, and V is over Z, so I = V ÷ Z. Take the example 630 kVA set at 440 V, rated 826.7 A, with X″d of 0.15.\n1. Cover I, in per unit: I = 1 ÷ 0.15 = 6.67 × rated.\n2. Put in the rated current. 1 per unit is the rated 826.7 A, so I = 826.7 A ÷ 0.15 = 5511 A.\n3. One rung up the prefix ladder: I = 5.5 kA.\n\nYour transformer rule, rated current × 100 ÷ Z%, is the same sum with 0.05.\n\n**2. Every source adds its own share**\nWhat happens when more sets feed one fault? Their currents add. That is Kirchhoff’s current law: what flows into a point flows out. A bolted fault holds the busbar near zero volts. So each set has its full voltage across its own impedance, whatever the others do. Three sets give 5.5 + 5.5 + 5.5 = 16.5 kA.\n\nCan a running motor push current back into a fault? Yes, for a few cycles. Its rotor still spins and still holds its field, so it acts as a generator. A direct-on-line motor feeds about its starting current, here 6 × 200 A = 1.2 kA each. Its share dies away as the field fades. A motor behind a drive with a diode rectifier feeds almost nothing back. With both motors running, the total is 16.5 + 2.4 = 18.9 kA.\n\nSo the fault current is worked out from three things:\n- every set that can run in parallel;\n- the largest motor load likely to be running;\n- a three-phase fault at the breaker’s load terminals.\n\n**3. Breaking it: Icu**\nThe rule: a breaker’s breaking capacity, Icu, must be at least the prospective fault current where it is fitted.[^2] It is the check you already make under BS 7671. As there, a device upstream with enough capacity can back it up instead. An Icu of 18 kA covers three sets’ 16.5 kA. It does not cover 18.9 kA with the motors running.\n\n**4. Closing onto it: Icm**\nIcm, the [[making capacity]], is the biggest peak a breaker can close onto. The rule: the first peak can reach 2.83 × the rms value, and Icm must cover it.[^3] Why so high? A fault struck at a voltage zero gets a [[DC offset]] that lifts its first cycle.\n1. The normal peak: √2 × rms = 1.41 × rms.\n2. The offset can double it: first peak = 2 × √2 × rms = 2.83 × rms.[^4]\n3. Icm must cover that first peak.\n\nWhen does the offset come? CIVIL: in an L, V leads I by a quarter cycle. Struck at a voltage peak, the current is passing zero anyway. There is no offset, so on the example board the first peak is 24.4 kA. Struck at a voltage zero, the current should be at its peak. It must start from zero, so an offset fills the gap. Then the first peak reaches 38.6 kA, past an Icm of 36 kA. A set’s current also falls within a few cycles as its field weakens. That fall and resistance keep real peaks under the 2.83 ceiling.\n\n**5. Further out, and the smallest fault**\nWhat happens to a fault further down a cable? It gets smaller. The cable’s impedance adds in series with every source at once, so every share of the fault current shrinks together. Work it on one line with the phase voltage. Star: the volts get √3, so 440 ÷ √3 = 254 V. A three-phase fault has no return conductor to add. Take a fault 50 m out on a cable of 0.4 mΩ per metre.\n1. Cover Z for the sources: Z = 254 V ÷ 18.9 kA = 13.4 mΩ.\n2. Add the cable: Z = 13.4 + 50 × 0.4 = 33.4 mΩ.\n3. Cover I: I = 254 V ÷ 33.4 mΩ = 7.6 kA. Volts over milliohms give kiloamps.\n\nBreakers are rated for the biggest fault. Protection must also trip on the smallest: the fewest sources and the fault far out. The rule: one set alone must still give enough current to trip its own breaker, with the breaker nearest the fault still tripping first.[^5] Take one set, no motors and the fault 200 m out.\n1. Cover Z: one set is 254 V ÷ 5.51 kA = 46.1 mΩ.\n2. Add the cable: Z = 46.1 + 200 × 0.4 = 126.1 mΩ.\n3. Cover I: I = 254 V ÷ 126.1 mΩ = 2.0 kA.\n4. Compare: 2.0 kA is under a 2.5 kA instant trip.\n\nIt is your maximum Zs check: too much impedance, too little current to trip fast. The set’s current also falls within cycles, so check the trip against that later, lower current.\n\nFor small systems, a US rule assumes 10 times the sets’ rated currents, plus 4 times the running motors’.[^6] Its figure is an rms value that allows for the offset. Larger systems are worked out in full, by the method in IEC 61363-1.\n\nThis picture is simplified. It adds the shares as plain numbers. It sketches the offset with an example rate.\n\n**Every running set and direct-on-line motor can feed a fault, and their currents add. Each breaker must break that total or be backed up. It must close onto the fault’s first peak, and still trip on the smallest fault.**"
   },
   "analogy": {
     "text": "Put two identical batteries in parallel across a dead short. Each drives its own current through its own internal resistance. So the short draws twice what one battery would. Add a third, and it draws three times as much. A direct-on-line motor is like one more battery that goes flat within a few cycles.",
     "breaks": "A battery holds much of its short-circuit current for far longer. A set’s fault current falls within cycles as its field weakens. A motor’s dies out almost entirely. DC also has no voltage zero to strike at. So there is no AC offset and no first peak of this kind."
   },
   "practice": {
-    "text": "- Safety first: run the board only in the arrangements its short-circuit calculation covers. Closing a bus-tie or adding a set raises the fault level at every breaker on the joined board.\n- List every source that can reach the point. That is each set that can run in parallel, and the largest motor load likely to be running.\n- For each set, divide its rated current by its sub-transient reactance in per unit. For each direct-on-line motor, take about its starting current. A drive with a diode rectifier adds close to nothing.\n- Add the shares. That gives the rms fault current at the board.\n- Check each breaker’s Icu is at least that. If it is not, check that a device upstream backs it up.\n- Take the first peak as up to 2.83 times the rms value. Check Icm is not less than it.\n- Work the smallest fault too: the fewest sets, no motors, the fault at the far end. Divide the phase voltage by the sources’ impedance plus the cable’s. The sets’ fall gives less. So does an arc, or a fault between two lines. Allow for that, and check it still trips the device fast.\n\n**Rules of thumb:** A set gives about 1 ÷ X″d times its rated current at first. For 0.15 that is 6.67 times. Sources in parallel add their currents. The first peak can approach 2.83 times the rms value. Cable impedance shrinks every share together.\n\n**Worked example:** Three 630 kVA sets run at 440 V. Each is 826.7 A rated, with X″d of 0.15. Each gives 826.7 ÷ 0.15 = 5.5 kA, so 16.5 kA together. Two 200 A motors run direct-on-line. They add 6 × 400 A = 2.4 kA. The fault level at the board is 18.9 kA rms. A feeder breaker with Icu 18 kA is too small. The first peak could reach 2.83 × 18.9 = 53.5 kA, against an Icm of 36 kA. Open the bus-tie, and only the two sets on that half feed it: 11.0 kA. Now take the smallest case. One set runs, acting as 46.1 mΩ. The fault is 200 m down a cable of 0.4 mΩ per metre. 254 V ÷ (46.1 + 80) mΩ = 2.0 kA. That is below an instant trip of 2.5 kA.\n\n**Common mistakes**\n- Splitting one set’s current between the sets. Each set adds its own.\n- Leaving out the running motors. Their share is largest in the first cycles. That is when a fast breaker opens and a closing breaker meets the peak.\n- Checking only the rms current. Icm must cover the first peak.\n- Taking rated current × 100 ÷ Z% as a transformer’s fault current on every board. It assumes a stiff supply. The sets’ own impedance adds in series and lowers it.\n- Checking protection only at the biggest fault. The smallest is the one that may not trip it fast.\n- Treating the 10 and 4 multiples as physics. They are a US rule for small systems.[^6]"
+    "text": "- Safety first: run the board only in the arrangements its short-circuit calculation covers. Closing a bus-tie or adding a set raises the fault level at every breaker on the joined board.\n- List every source that can reach the point. That is each set that can run in parallel, and the largest motor load likely to be running.\n- For each set, cover I in the VIR triangle: its rated current ÷ X″d in per unit. For each direct-on-line motor, take about its starting current. A drive with a diode rectifier adds close to nothing.\n- Add the shares. That gives the rms fault current at the board.\n- Check each breaker’s Icu is at least that. If it is not, check that a device upstream backs it up.\n- Take the first peak as up to 2.83 times the rms value. Check Icm covers it.\n- Work the smallest fault too: the fewest sets, no motors, the fault at the far end. Cover Z for the sources, add the cable, then cover I. The sets’ fall gives less. So does an arc, or a fault between two lines. Allow for that, and check it still trips the device fast.\n\n**Rules of thumb:** A set gives about 1 ÷ X″d times its rated current at first. For 0.15 that is 6.67 times. Sources in parallel add their currents. The first peak can reach 2.83 times the rms value. Cable impedance shrinks every share together.\n\n**Worked example:** Three 630 kVA sets run at 440 V, each 826.7 A rated with X″d of 0.15. Two 200 A motors run direct-on-line.\n1. One set, cover I: 826.7 A ÷ 0.15 = 5511 A, which is 5.5 kA.\n2. Add the sets: 5.5 + 5.5 + 5.5 = 16.5 kA.\n3. Add the motors: 2 × 6 × 200 A = 2.4 kA. So 16.5 + 2.4 = 18.9 kA rms at the board.\n4. Check Icu: 18.9 kA is over 18 kA, so an 18 kA feeder breaker is too small.\n5. Check Icm: the first peak could reach 2.83 × 18.9 = 53.5 kA. An Icm of 36 kA does not cover it.\n6. Open the bus-tie: only the two sets on that half feed it, 5.5 + 5.5 = 11.0 kA.\n7. The smallest fault: one set is 254 V ÷ 5.51 kA = 46.1 mΩ. Add 200 m at 0.4 mΩ per metre: 46.1 + 80 = 126.1 mΩ. Cover I: 254 V ÷ 126.1 mΩ = 2.0 kA. That is under an instant trip of 2.5 kA.\n\n**Common mistakes**\n- Splitting one set’s current between the sets. Each set adds its own.\n- Leaving out the running motors. Their share is largest in the first cycles. That is when a fast breaker opens and a closing breaker meets the peak.\n- Checking only the rms current. Icm must cover the first peak.\n- Taking rated current × 100 ÷ Z% as a transformer’s fault current on every board. It assumes a stiff supply. The sets’ own impedance adds in series and lowers it.\n- Checking protection only at the biggest fault. The smallest is the one that may not trip it fast.\n- Treating the 10 and 4 multiples as physics. They are a US rule for small systems.[^6]"
   },
   "say": null,
   "checks": [],

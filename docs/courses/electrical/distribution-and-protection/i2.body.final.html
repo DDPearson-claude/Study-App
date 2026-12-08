@@ -35,6 +35,8 @@
   .done strong { color: var(--k-accent2); }
   .done .row { margin-top: 14px; }
   .k-readout.bad .k-readout-value { color: var(--k-warn); }
+  /* Two tiles to a row on a phone: a long word such as Recovered stays whole. */
+  .pz .k-readout-value { font-size: 1.1rem; }
   #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
   @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
@@ -74,6 +76,11 @@
   .pic .labi { font: 700 14px var(--k-font); fill: var(--k-ink); }
   .pic .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
   .pic .ky { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  /* The worked pictures: the I²t rule and the numbered steps */
+  .pic .tb { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .pic .wt { font: 400 15px var(--k-font); fill: var(--k-ink); }
+  .pic .big { font: 700 19px var(--k-font); fill: var(--k-ink); }
+  .pic .big.nv { fill: var(--k-accent2); }
 </style>
 
 <p class="lead">An air breaker’s contacts and arc chute, or a fuse, above two cycles of an example 10 kA fault on a 60 Hz supply.</p>
@@ -216,37 +223,45 @@
   const O11 = ['It melts after the first peak, and clears at a current zero', 'It cuts the current before the first peak', 'It never melts at this current'];
   const O13 = ['The fuse, which cuts the current before its first peak', 'The breaker, which cools its arc in the plates', 'Neither, as both must wait for a current zero'];
   const FUSE10 = { mode: 'fuse', ka: KA0, t: WIN };
+  const FUSE10A = { mode: 'fuse', ka: KA0, t: WIN, noi2t: true };   // the first fuse screen: the current only, before I²t is taught
+  // The worked I²t: the example fault for half a cycle, in amps and seconds.
+  const W_A = KA0 * 1000, W_SQ = W_A * W_A, W_S = sig3(HALF / 1000), W_MS = fx(HALF, 2), W_HEAT = W_SQ * W_S;
+  const T_A = grp(W_A, ' '), T_SQ = grp(W_SQ, ' '), T_S = String(W_S), T_HEAT = grp(W_HEAT, ' ');
   const STEPS = [
     { name: 'Still there?', kind: 'pick', base: { t: WIN }, demo: 'run',
       task: 'An arcing earth fault on an AC board goes out by itself, for a moment. When?',
-      opts: O1, want: O1[0], hints: opt3(O1, 'At the peak the arc is fed the most power.', 'An AC arc can die with no breaker, each time its current passes zero.'),
+      opts: O1, want: O1[0], hints: opt3(O1, 'At the peak the arc is fed the most power, so it burns hardest.', 'No breaker is needed. An AC arc dies each time its current passes zero.'),
       rightFb: 'Right: at every current zero.',
-      why: 'AC current passes zero twice a cycle. For that instant nothing drives the arc, so it goes out. Whether it stays out depends on what happens next.',
+      why: 'First, AC current passes zero twice every cycle. Next, at that instant nothing drives the arc. Last, with no power, the arc goes out. Whether it stays out depends on what happens next.',
       read: 'An arcing earth fault on an AC board goes out by itself, for a moment. When?' },
     { name: 'The contacts part', show: true, base: { t: PART },
-      text: 'Opening the contacts does not stop the current. This is an air circuit breaker, the kind fitted where a generator joins the board. Feeders mostly have smaller moulded-case breakers. A short sits past this one, and the wave below is its fault current. Tap Part the contacts. The moving contact swings away, yet the current carries straight on. An arc of glowing gas fills the gap and carries all of it.',
+      text: 'Does opening the contacts stop the current? No. This is an air circuit breaker, the kind fitted where a generator joins the board. A short sits past this one, and the wave below is its fault current. Part the contacts with the button. The moving contact swings away, yet the current carries straight on. An arc of glowing gas fills the gap and carries all of it. Pull a plug out under load and you may see a small spark. That spark is this same arc.',
       read: 'The contacts have parted. An arc burns between them, and the current wave runs on unchanged.',
       end: (st) => { st.part = PART; st.ev = []; st.t = 6; } },
     { name: 'Still flowing?', kind: 'pick', base: { t: 6, part: PART }, hide: 'now',
       task: 'The contacts are apart. Is current flowing in the circuit?',
-      opts: O3, want: O3[0], hints: opt3(O3, 'Look at the solid line. It did not drop when the contacts parted.', 'The arc is hot conducting gas. It carries the whole current.'),
-      why: 'Parting the contacts makes a gap. The arc fills that gap with gas that conducts. The circuit’s inductance keeps the current going, so all of it flows through the arc.',
+      opts: O3, want: O3[0], hints: opt3(O3, 'Look at the solid line. It did not drop when the contacts parted.', 'The arc is hot gas that conducts. It carries the whole current.'),
+      why: 'First, parting the contacts makes a gap. Next, the arc fills that gap with hot gas that conducts. Last, the circuit’s inductance keeps the current going. So all of it flows through the arc.',
       read: 'The contacts are apart. Is current flowing in the circuit?' },
     { name: 'Into the plates', show: true, base: { t: 6, part: PART },
-      text: 'The plates cool the arc, and a current zero puts it out. Drag the arc up into the splitter plates. It splits into short arcs in series, stretched into loops and cooled.[^1] Each holds its own voltage, so the arc voltage steps up. That higher voltage pushes back on the supply and holds the current down a little. Drag time on to the next current zero. There the arc gets no power, as volts times zero amps is zero.[^2] The cooled gap stops conducting.',
-      read: 'In the plates, the arc has split into short arcs and the arc voltage has stepped up. At the next current zero the gap recovered. The current stays at zero.',
+      text: 'What does the chute do to the arc? Drag the arc up into the splitter plates. It splits into short arcs in series, stretched into loops and cooled.[^1] Each short arc holds its own voltage. Like cells in series, their voltages add. So the arc voltage steps up. That higher voltage pushes back on the supply and holds the current down a little. The arc still burns, though.',
+      read: 'In the plates, the arc has split into short arcs and the arc voltage has stepped up. The current still flows through them.',
+      end: (st) => { st.part = PART; st.ev = [{ t: 6, p: true }]; st.t = 7; } },
+    { name: 'The current zero', show: true, demo: 'zero', base: { t: 6, part: PART, ev: [{ t: 6, p: true }] },
+      text: 'When does the cooled arc go out? At a current zero. Watch time run on to the next one. There the arc gets no power, as volts times zero amps is zero.[^2] With nothing heating it, the cooled gas stops conducting. The gap now holds off the voltage that comes back. So the current stops at the zero and stays stopped.',
+      read: 'Time has run on to the next current zero. The arc went out there, and the current stays at zero.',
       end: (st) => { st.part = PART; st.ev = [{ t: 6, p: true }]; st.t = 12; } },
     { name: 'Zero to zero', kind: 'typed', field: 'zz', unit: 'ms', decimals: 1, base: {},
       task: 'The supply is ' + F + ' Hz. How long is it from one current zero to the next? Give it to one decimal place.',
       answer: Number(T_HALF), accept: [8.33], want: T_HALF + ' ms',
       slips: [{ value: Number(T_CYC), hint: 'That is a whole cycle. It holds two zeros.' },
         { value: Number(fx(CYCLE / 4, 1)), hint: 'That is a quarter cycle, from a zero to a peak.' },
-        { value: 0.0083, hint: 'That is in seconds. The field is in milliseconds.' }],
-      hint: 'One cycle lasts 1 ÷ 60 of a second, and it holds two zeros.',
-      why: 'One cycle lasts 1 ÷ 60 s = ' + T_CYC + ' ms. The current passes zero twice in each cycle, so the zeros come ' + T_CYC + ' ÷ 2 = ' + T_HALF + ' ms apart.',
+        { value: 0.0083, hint: 'That is in seconds. Step one rung down the prefix ladder to milliseconds.' }],
+      hint: 'Start with one cycle: it lasts 1 ÷ ' + F + ' of a second. Each cycle holds two zeros.',
+      why: 'First, one cycle lasts 1 ÷ ' + F + ' s. Next, a cycle holds two zeros, so they come 1 ÷ ' + 2 * F + ' s apart. Last, step one rung down the prefix ladder to ms: 1000 ÷ ' + 2 * F + ' = ' + T_HALF + ' ms.',
       read: 'The supply is ' + F + ' Hz. How long is it from one current zero to the next?' },
     { name: 'Struck again', show: true, base: { t: 6, part: PART },
-      text: 'A gap that is still hot at the zero lets the arc strike again. Leave the arc on the contacts and drag time past the next current zero. The current reaches zero, but the gap is still full of hot gas. The supply’s voltage returns across it and strikes the arc again. That extra half cycle is drawn in red. Then drag the arc into the plates. It clears at the zero after that.',
+      text: 'What if the gap is still hot at the zero? Then the arc strikes again. Leave the arc on the contacts and drag time past the next current zero. The current reaches zero, but the gap is still full of hot gas. The voltage comes back across it and strikes the arc again. That extra half cycle is drawn in red. Then drag the arc into the plates. It clears at the zero after that.',
       read: 'Held on the contacts, the arc struck again at the current zero. The current ran a further half cycle, drawn in red. Once moved into the plates, the arc cleared at the next zero.',
       end: (st) => { st.part = PART; st.ev = [{ t: 10, p: true }]; st.t = 20; } },
     { name: 'When it stops', kind: 'typed', field: 'stop', unit: 'ms', decimals: 1, hide: 'clr', runTo: 12, fx: 1.5,
@@ -257,54 +272,69 @@
         { value: PART, hint: 'That is the time before the parting. Count on from the parting.' },
         { value: Number((2 * Number(T_HALF) - PART).toFixed(1)), hint: 'The arc is cooled in the plates, so it clears at the first zero.' },
         { value: Number(fx(2 * HALF - PART, 1)), hint: 'The arc is cooled in the plates, so it clears at the first zero.' }],
-      hint: 'The current stops at the next current zero. How far away is it?',
-      why: 'The arc is cooled in the plates, so the gap recovers at the next current zero. That zero comes ' + T_HALF + ' ms after the last one. The contacts parted 2 ms in, so ' + T_HALF + ' − 2 = ' + fx(A_STOP, 1) + ' ms remain. The Cleared readout counts from the fault’s start, so it shows ' + T_HALF + ' ms.',
+      hint: 'The current stops at the next current zero. Count from the moment the contacts part.',
+      why: 'First, the arc is cooled in the plates, so it clears at the next zero. That zero comes ' + T_HALF + ' ms after the last one. Next, the contacts parted 2 ms after that last zero. Last, take those 2 ms off: ' + T_HALF + ' − 2 = ' + fx(A_STOP, 1) + ' ms. The Cleared readout counts from the fault’s start, so it shows ' + T_HALF + ' ms.',
       read: 'The supply is ' + F + ' Hz. The contacts part 2 ms after a current zero. The arc reaches the plates at once. How long after the contacts part does the current stop?' },
     { name: 'Without the chute', show: true, fixed: true, demo: 'flash', base: { t: 8, part: PART, bare: true },
-      text: 'This arc is far hotter than it looks. Its core reaches about 20 000 K.[^8] The chute splits and cools it. Here the chute is taken away. With the chute or the covers off, nothing holds the arc in. Its heat and light blast out at whoever stands in front of the board. That is an arc flash. In a confined space there is little room to step back. So operate a breaker only with its covers and chute in place.',
+      text: 'How hot is this arc? Its core reaches about 20 000 K.[^8] Here the chute is taken away. Now nothing splits or cools the arc. With the chute or the covers off, its heat and light blast out at whoever stands in front of the board. That is an arc flash. In a confined space there is little room to step back. So operate a breaker only with its covers and chute in place.',
       read: 'With the chute taken away, the arc burns in the open between the contacts. Nothing splits or cools it.',
       say: 'With no chute, nothing splits or cools the arc, so it burns in the open between the contacts.',
       end: (st) => { st.part = PART; st.ev = []; st.bare = true; st.t = 8; } },
-    { name: 'The fuse', show: true, base: FUSE10, demo: 'run',
-      text: 'A current-limiting fuse does not wait for a current zero. A ' + RATING + ' A fuse of this kind now guards the same circuit. The dashed wave is the prospective current, which would flow with nothing in the way. It would peak at ' + T_PK + ' kA. The element melts in the first rise. The fuse’s own arc then forces the current down to zero. So the current is cut before its first peak.[^3] The shaded areas are I²t, the current squared times the time.[^4] I²t measures the heat a fault delivers.',
-      read: 'In Fuse mode, the current is cut at ' + T_CUT + ' kA. That is before the prospective peak of ' + T_PK + ' kA. The let-through I²t is a small part of the prospective area.',
-      end: (st) => { st.mode = 'fuse'; st.ka = KA0; st.t = WIN; } },
+    { name: 'The fuse', show: true, base: FUSE10A, demo: 'run',
+      text: 'Does a fuse wait for a current zero? A current-limiting fuse does not. Here a ' + RATING + ' A one guards the same circuit. The dashed wave is the prospective current: what would flow with nothing in the way. It is the same prospective fault current you measure at every board. Here it is ' + KA0 + ' kA rms. Its peak is the rms times √2: ' + KA0 + ' × √2 = ' + T_PK + ' kA. The element melts in the first rise. Then the fuse’s own arc forces the current down to zero. So the current is cut before its ' + T_PK + ' kA peak.[^3]',
+      read: 'The fuse cut the current at ' + T_CUT + ' kA. That is before the prospective peak of ' + T_PK + ' kA.',
+      end: (st) => { st.mode = 'fuse'; st.ka = KA0; st.t = WIN; st.noi2t = true; } },
+    { name: 'I squared t', show: true, fixed: true, demo: 'work', base: { mode: 'work', pic: 'rule' },
+      text: 'How much heat does a fault dump into a cable? That is its I²t, said “I squared t”. I²t is just I² times t: square the rms current, then multiply by the time it flows.[^4] It is the same I²t as in your adiabatic check, I²t ≤ k²S². There the fault’s I²t must stay at or under the cable’s k²S².',
+      read: 'I²t = I² × t: the rms current squared, times the time it flows. Your adiabatic check keeps I²t at or under the cable’s k²S².',
+      say: 'Square the current, then multiply by the time. The current counts twice, because it is squared.',
+      end: () => {} },
+    { name: 'Work out I²t', show: true, fixed: true, demo: 'work', base: { mode: 'work', pic: 'calc' },
+      text: 'Now work one out: the ' + KA0 + ' kA fault for half a cycle, ' + W_MS + ' ms. Work in amps and seconds, as in your adiabatic check. First, step one rung down the prefix ladder: ' + KA0 + ' kA × 1000 = ' + T_A + ' A. Next, square it: ' + T_A + '² = ' + T_SQ + '. Then step one rung up for the time: ' + W_MS + ' ms ÷ 1000 = ' + T_S + ' s. Last, multiply: ' + T_SQ + ' × ' + T_S + ' = ' + T_HEAT + ' A²s.',
+      read: 'I²t worked for ' + KA0 + ' kA over ' + W_MS + ' ms. ' + T_A + ' A squared is ' + T_SQ + '. Times ' + T_S + ' s, that gives ' + T_HEAT + ' A²s.',
+      say: 'That ' + T_HEAT + ' A²s is the prospective I²t shaded under the fuse’s wave.',
+      end: () => {} },
     { name: 'Heat in a fault', kind: 'typed', field: 'i2t', unit: 'A²s', decimals: 0, base: FUSE10,
       task: 'A steady 10 kA flows for 0.01 s. What is its I²t?',
       answer: 1000000, want: '1 000 000 A²s',
       slips: [{ value: 100, hint: 'That is the current times the time. Square the current first.' },
-        { value: 1, hint: 'That squares 10 kA as 10. Work in amps, so use 10 000 A.' },
+        { value: 1, hint: 'That squares 10 kA as 10. Step down the ladder to 10 000 A first.' },
         { value: 100000, hint: '10 000 squared is 100 000 000, eight noughts.' }],
-      hint: 'Square the current in amps, then multiply by the time in seconds.',
-      why: 'I²t is the current squared times the time. 10 000² = 100 000 000. Times 0.01 s gives 1 000 000 A²s.',
+      hint: 'Step down the prefix ladder first: 10 kA is 10 000 A. Then square it and multiply by the time.',
+      why: 'First, change to amps: 10 kA × 1000 = 10 000 A. Next, square it: 10 000² = 100 000 000. Last, multiply by the time: 100 000 000 × 0.01 = 1 000 000 A²s.',
       read: 'A steady 10 kA flows for 0.01 s. What is its I²t?' },
-    { name: 'The threshold', show: true, base: FUSE10,
-      text: 'A current-limiting fuse limits only faults above its threshold current. Slide Fault size down. A smaller fault builds its I²t more slowly, so the element melts later. Below ' + T_THR + ' kA it melts after the first peak and clears at a current zero, like an ordinary fuse. High-voltage fuses usually have a threshold of about 20 to 30 times their rating.[^5] This example uses ' + THR_X + ' times, a value picked for the picture. Take a real fuse’s threshold from its maker’s data.',
-      read: 'At 2 kA the fuse melts after the first peak. The current runs on to the current zero. Limiting reads No. The fuse limits only above ' + T_THR + ' kA.',
-      end: (st) => { st.mode = 'fuse'; st.ka = 2; st.t = WIN; } },
-    { name: 'Below the threshold', kind: 'pick', base: { mode: 'fuse', ka: 1.5, t: 0 }, hide: 'lim', runTo: WIN, fx: 2.5,
-      task: 'The example fuse, rated ' + RATING + ' A, has a threshold of ' + T_THR + ' kA. A 1.5 kA fault strikes. What does the fuse do?',
-      opts: O11, want: O11[0], hints: opt3(O11, '1.5 kA is below its ' + T_THR + ' kA threshold.', '1.5 kA is ' + fx(1500 / RATING, 0) + ' times its rating. It still melts, just later.'),
-      why: 'A 1.5 kA fault builds the element’s I²t slowly, so it melts after the first peak. Below its threshold the fuse cannot limit. Its arc lasts to the next current zero, like an ordinary timed fuse.',
-      read: 'The example fuse, rated ' + RATING + ' A, has a threshold of ' + T_THR + ' kA. A 1.5 kA fault strikes. What does the fuse do?' },
     { name: 'A quarter of the time', kind: 'typed', field: 'qt', unit: 'A²s', decimals: 0, base: FUSE10,
       task: 'Now a steady 10 kA lasts only 0.0025 s. That is a quarter of 0.01 s. What is its I²t?',
       answer: 250000, want: '250 000 A²s',
       slips: [{ value: 1000000, hint: 'That is for 0.01 s. The time is now a quarter of that.' },
         { value: 62500, hint: 'Only the time is a quarter. The current is still 10 000 A.' },
         { value: 25, hint: 'That is the current times the time. Square the current first.' }],
-      hint: 'Square 10 000, then multiply by 0.0025.',
-      why: '10 000² = 100 000 000. Times 0.0025 s gives 250 000 A²s. That is a quarter of the 1 000 000 A²s for 0.01 s. A fuse also holds the current down. So it lets through even less, because the current is squared.',
+      hint: 'The current is still 10 000 A, so its square is the same as before. Multiply that by 0.0025 s.',
+      why: 'First, square the current: 10 000² = 100 000 000. Next, multiply by the time: 100 000 000 × 0.0025 = 250 000 A²s. Last, compare: that is a quarter of the 1 000 000 A²s.',
       read: 'Now a steady 10 kA lasts only 0.0025 s. That is a quarter of 0.01 s. What is its I²t?' },
-    { name: 'Breaker or fuse?', kind: 'pick', base: FUSE10,
+    { name: 'The threshold', show: true, base: FUSE10,
+      text: 'Does the fuse limit every fault? No, only faults above its threshold current. Slide Fault size down. A smaller fault heats the element more slowly. Below the threshold it melts after the first peak, and clears at a current zero like an ordinary fuse. High-voltage fuses usually have a threshold of about 20 to 30 times their rating.[^5] This one uses ' + THR_X + ' × ' + RATING + ' A = ' + grp(THR_X * RATING, '') + ' A, one rung up: ' + T_THR + ' kA. Take a real fuse’s threshold from its maker’s data.',
+      read: 'At 2 kA the fuse melts after the first peak. The current runs on to the current zero. Limiting reads No. The fuse limits only above ' + T_THR + ' kA.',
+      end: (st) => { st.mode = 'fuse'; st.ka = 2; st.t = WIN; } },
+    { name: 'Below the threshold', kind: 'pick', base: { mode: 'fuse', ka: 1.5, t: 0 }, hide: ['peak', 'lt', 'lim'], runTo: WIN, fx: 2.5,
+      task: 'The example fuse, rated ' + RATING + ' A, has a threshold of ' + T_THR + ' kA. A 1.5 kA fault strikes. What does the fuse do?',
+      opts: O11, want: O11[0], hints: opt3(O11, '1.5 kA is below its ' + T_THR + ' kA threshold.', '1.5 kA is ' + fx(1500 / RATING, 0) + ' times its rating. It still melts, just later.'),
+      why: 'First, compare: 1.5 kA is below the ' + T_THR + ' kA threshold. Next, a small fault heats the element slowly, so it melts after the first peak. Last, its arc lasts to the next current zero, like an ordinary fuse.',
+      read: 'The example fuse, rated ' + RATING + ' A, has a threshold of ' + T_THR + ' kA. A 1.5 kA fault strikes. What does the fuse do?' },
+    { name: 'Breaker or fuse?', kind: 'pick', base: { mode: 'fuse', ka: KA0, t: 0 }, hide: ['peak', 'lt', 'lim'], runTo: WIN, fx: 2.5,
       task: 'The same 10 kA fault strikes at a current zero on a ' + F + ' Hz supply. On a ' + RATING + ' A feeder it meets either a moulded-case breaker that waits for a current zero, or the ' + RATING + ' A fuse. Which lets through less I²t?',
       opts: O13, want: O13[0], hints: opt3(O13, 'The breaker cools its arc, but the current still runs on to a zero.', 'Above its threshold the fuse forces the current down itself.'),
-      why: 'A breaker that waits for a zero cannot clear before the first one, ' + T_HALF + ' ms in. By then a full half cycle has flowed: ' + T_PR + ' A²s. The fuse cuts the current at ' + T_CUT + ' kA. It lets through ' + T_LT + ' A²s, less than a tenth. That means less heating and less force on the cables and busbars. The voltage dip across the whole board is shorter too.',
+      why: 'First, the breaker must wait for a zero. The first comes ' + T_HALF + ' ms in, after a full half cycle: ' + T_PR + ' A²s. Next, the fuse cuts the current at ' + T_CUT + ' kA and lets through ' + T_LT + ' A²s. Last, compare: ' + T_LT + ' is less than a tenth of ' + T_PR + '.',
       read: 'The same 10 kA fault strikes at a current zero on a ' + F + ' Hz supply. On a ' + RATING + ' A feeder it meets either a moulded-case breaker that waits for a current zero, or the ' + RATING + ' A fuse. Which lets through less I²t?' },
+    { name: 'What limiting buys', show: true, fixed: true, base: FUSE10, demo: 'run',
+      text: 'What does cutting early buy you? Here the same ' + KA0 + ' kA fault meets the fuse again. It lets through ' + T_LT + ' A²s. A breaker that waits for the zero lets through the whole half cycle, ' + T_PR + ' A²s. A lower peak and a smaller I²t mean less heating and less force in the cables and busbars. The voltage dip every load on the board feels is smaller and shorter too.[^7]',
+      read: 'The fuse let through ' + T_LT + ' A²s, against ' + T_PR + ' A²s for the whole half cycle. Less heat, less force and a shorter dip follow.',
+      say: 'Cutting early means less heat and less force in the cables and busbars, and a shorter dip on the board.',
+      end: (st) => { st.mode = 'fuse'; st.ka = KA0; st.t = WIN; } },
   ];
-  const I = { still: 0, part: 1, flow: 2, plates: 3, zz: 4, again: 5, stop: 6, flash: 7, fuse: 8, i2t: 9, thr: 10, below: 11, quarter: 12, less: 13 };
+  const I = { still: 0, part: 1, flow: 2, plates: 3, zero: 4, zz: 5, again: 6, stop: 7, flash: 8, fuse: 9, heat: 10, calc: 11, i2t: 12, quarter: 13, thr: 14, below: 15, less: 16, buys: 17 };
   const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
-  const DUR = { swing: 0.5, run: 1.4, delay: 0.35, climb: 0.45, fuse: 3.0 };
+  const DUR = { swing: 0.5, run: 1.4, delay: 0.35, climb: 0.45, fuse: 3.0, work: 3.4 };
   const FINISH = 'Parting a breaker’s contacts does not stop a fault current. The current carries on across the gap as an arc. On AC, an ordinary air breaker makes that gap stop conducting at a current zero, once its arc has been cooled. A current-limiting fuse does not wait for a zero. On a big fault it forces the current down before its first peak.';
   const URL1 = 'https://www.nrc.gov/docs/ML1123/ML11238A225.pdf';
   const URL2 = 'https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf';
@@ -322,7 +352,7 @@
   let finished = false, lastStep = -1, lastDone = false;
   const idx = (v) => K.clamp(Math.round(v), 0, STEPS.length - 1);
   const live = (i) => !finished && !!STEPS[i].show && !STEPS[i].fixed;
-  const hidden = (i, k) => STEPS[i].hide === k && S[i].res !== 'right';
+  const hidden = (i, k) => { const h = STEPS[i].hide; return (Array.isArray(h) ? h.indexOf(k) >= 0 : h === k) && S[i].res !== 'right'; };
 
   // What the readouts say for a state.
   const KEYS = ['now', 'arc', 'gap', 'clr', 'peak', 'lt', 'pros', 'lim'];
@@ -331,7 +361,7 @@
     if (st.mode === 'brk') {
       const b = brk(st, st.t);
       v.now = fx(iBrk(b, st.t), 1) + ' kA'; v.arc = ARCW[b.state]; v.gap = gapWord(b); v.clr = b.tc != null ? fx(b.tc, 1) + ' ms' : '—';
-    } else {
+    } else if (st.mode === 'fuse') {
       const f = fuse(st.ka);
       v.peak = fx(peakUpTo(f, st.t), 2) + ' kA'; v.lt = grp(sig3(ltUpTo(f, st.t)), NB) + ' A²s';
       v.pros = grp(sig3(f.pros1), NB) + ' A²s'; v.lim = f.lim ? 'Yes' : 'No';
@@ -341,6 +371,8 @@
 
   // ---------- drawing helpers (K.svg, never innerHTML) ----------
   const VB_H = 488, PX0 = 46, PX1 = 326, PY0 = 186, PYM = 250, PH = 64, PY1 = PYM + PH, TLY = 331, SLY = 362, SYM = 391, SB = 412, SH = 38, KY = 434;
+  const noHeat = (st) => st.mode === 'fuse' && !!st.noi2t;
+  const vbOf = (st) => (st.mode === 'work' ? WVB[st.pic] : noHeat(st) ? VB_H - (KY - SLY) - 22 : VB_H);
   const r2 = (v) => Math.round(v * 100) / 100;
   const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
   const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r2(x), y: r2(y), width: r2(Math.max(0, w)), height: r2(Math.max(0, h)), rx: rx || 0 });
@@ -392,6 +424,36 @@
   }
   function stopAll() { tw = {}; if (anim.playing()) anim.pause(); }
   function takeOver(i) { stopAll(); S[i].touched = true; }
+
+  // ---------- the worked pictures: the I²t rule, and I²t worked in numbered steps ----------
+  const WVB = { rule: 262, calc: 312 };
+  // How far a part due at a seconds has arrived; the finished picture (no motion running) is all there.
+  const arrived = (a) => (tw.work ? K.arrive(clock - tw.work.t0, a, 0.35) : 1);
+  function drawWork(G, st) {
+    const part = (a, fn) => { const g = add(G.xs, 'g'); fn(g); K.fade(g, arrived(a), 4); };
+    if (st.pic === 'rule') {
+      part(0.4, (g) => text(g, 170, 40, 'I²t = I² × t', 'big'));
+      part(1.1, (g) => {
+        text(g, 24, 84, 'I²', 'tb', 'start'); text(g, 64, 84, 'the rms current squared, in A²', 'ky', 'start');
+        text(g, 24, 112, 't', 'tb', 'start'); text(g, 64, 112, 'the time it flows, in s', 'ky', 'start');
+      });
+      part(1.8, (g) => { text(g, 170, 152, 'square the current,', 'lab'); text(g, 170, 172, 'then multiply by the time', 'lab'); });
+      part(2.6, (g) => {
+        text(g, 16, 218, 'your adiabatic check:', 'lab', 'start'); text(g, 184, 220, 'I²t ≤ k²S²', 'big', 'start');
+        text(g, 170, 248, 'k²S² is what the cable can take', 'ky');
+      });
+      return;
+    }
+    part(0.4, (g) => {
+      text(g, 16, 24, KA0 + ' kA for half a cycle, ' + W_MS + ' ms', 'labi', 'start');
+      text(g, 16, 56, 'I²t = I² × t', 'big', 'start');
+    });
+    [[1.0, 92, 'Step 1: kA to A, one rung down, × 1000', 'I²t = ' + T_A + '² × t'],
+      [1.6, 150, 'Step 2: square the current', 'I²t = ' + T_SQ + ' × t'],
+      [2.2, 208, 'Step 3: ms to s, one rung up, ÷ 1000', 'I²t = ' + T_SQ + ' × ' + T_S]]
+      .forEach((r) => part(r[0], (g) => { text(g, 16, r[1], r[2], 'lab', 'start'); text(g, 16, r[1] + 24, r[3], 'wt', 'start'); }));
+    part(2.8, (g) => { text(g, 16, 266, 'Step 4: multiply', 'lab', 'start'); text(g, 16, 296, 'I²t = ' + T_HEAT + ' A²s', 'big nv', 'start'); });
+  }
 
   // ---------- the picture ----------
   const el = (id) => document.getElementById(id);
@@ -473,7 +535,7 @@
     // the time now: a cursor through the plot and the strip
     const cx = P.xOf(x);
     avoid.push(line(G.top, cx, PY0 - 6, cx, PY1, 'curs'));
-    line(G.top, cx, SLY + 8, cx, SB, 'curs');
+    if (!noHeat(st)) line(G.top, cx, SLY + 8, cx, SB, 'curs');
     if (lv) circle(G.top, cx, PY0 - 8, 6, 'cgrip');
   }
   function drawStrip(G, st) {
@@ -489,7 +551,7 @@
         for (let k = 1; k < bp.length; k++) { const a = bp[k - 1], c = Math.min(bp[k], end), v = vArc(st, b, (a + c) / 2); pts.push([P.xOf(a), SYM - v], [P.xOf(c), SYM - v]); }
         if (pts.length) path(g, dOf(pts), 'vs');
       }
-    } else {
+    } else if (!noHeat(st)) {
       text(g, 8, SLY, 'current squared: its area is I²t', 'lab', 'start');
       const ka = st.ka, f = fuse(ka), I2 = Math.pow(ipk(ka) * 1000, 2), ys = (v) => SB - v / I2 * SH;
       const base = 'L' + r2(PX0) + ' ' + SB + 'Z';
@@ -500,7 +562,7 @@
     }
   }
   function drawKey(G, st, b) {
-    const g = G.key, y1 = KY, y2 = KY + 22, y3 = KY + 44;
+    const nh = noHeat(st), g = G.key, y1 = nh ? SLY : KY, y2 = y1 + 22, y3 = nh ? y2 : y1 + 44;
     line(g, 8, y1 - 4.5, 32, y1 - 4.5, 'pros'); text(g, 38, y1, 'prospective current', 'ky', 'start');
     line(g, 176, y1 - 4.5, 200, y1 - 4.5, 'cur'); text(g, 206, y1, 'current that flows', 'ky', 'start');
     if (st.mode === 'brk') {
@@ -508,8 +570,8 @@
       if (b && b.part != null) { line(g, 176, y2 - 4.5, 200, y2 - 4.5, 'ev'); text(g, 206, y2, 'contacts part', 'ky', 'start'); }
       if (b && b.rs.length) { line(g, 8, y3 - 4.5, 32, y3 - 4.5, 'cur bad'); text(g, 38, y3, 'after a restrike', 'ky', 'start'); }
     } else {
-      rect(g, 8, y2 - 11, 24, 12, 'pa', 2); text(g, 38, y2, 'prospective I²t', 'ky', 'start');
-      rect(g, 176, y2 - 11, 24, 12, 'la', 2); text(g, 206, y2, 'let-through I²t', 'ky', 'start');
+      if (!nh) { rect(g, 8, y2 - 11, 24, 12, 'pa', 2); text(g, 38, y2, 'prospective I²t', 'ky', 'start'); }
+      if (!nh) { rect(g, 176, y2 - 11, 24, 12, 'la', 2); text(g, 206, y2, 'let-through I²t', 'ky', 'start'); }
       const f = fuse(st.ka);
       if (f.tm != null && st.t >= f.tm - EPS) {
         line(g, 8, y3 - 4.5, 32, y3 - 4.5, 'ev'); text(g, 38, y3, 'element melts', 'ky', 'start');
@@ -518,6 +580,9 @@
     }
   }
   function altFor(st) {
+    if (st.mode === 'work') return st.pic === 'rule'
+      ? 'The rule I²t = I² × t. I² is the rms current squared, in A². t is the time it flows, in s. Square the current, then multiply by the time. Your adiabatic check: I²t ≤ k²S², where k²S² is what the cable can take.'
+      : 'I²t = I² × t, worked for ' + KA0 + ' kA over half a cycle, ' + W_MS + ' ms. Step 1: kA to A, one rung down: I²t = ' + T_A + '² × t. Step 2: square the current: I²t = ' + T_SQ + ' × t. Step 3: ms to s, one rung up: I²t = ' + T_SQ + ' × ' + T_S + '. Step 4: multiply: I²t = ' + T_HEAT + ' A²s.';
     if (st.mode === 'brk') {
       const b = brk(st, st.t);
       const s = { closed: 'The contacts are closed.', contacts: b.rs.length ? 'The contacts are apart, and the arc has struck again between them.' : 'The contacts are apart, and an arc burns between them.',
@@ -527,13 +592,19 @@
     }
     const a = fuseAt(st.ka, st.t);
     const s = a.state === 'intact' ? 'The element is intact.' : a.f.lim ? 'The element melted before the first peak, and the current is forced down.' : 'The element melted after the first peak, and the current runs on to a current zero.';
-    return 'A ' + RATING + ' A fuse above a plot of two cycles of a ' + fx(st.ka, 1) + ' kA fault, and of the current squared. ' + s;
+    return 'A ' + RATING + ' A fuse above a plot of two cycles of a ' + fx(st.ka, 1) + ' kA fault' + (noHeat(st) ? '. ' : ', and of the current squared. ') + s;
   }
   function paint() {
     const i = at(), st = S[i], lv = live(i);
     art.textContent = '';
     const G = {};
     ['xs', 'arc', 'txt', 'plot', 'strip', 'top', 'key', 'lab'].forEach((n) => { G[n] = add(art, 'g'); });
+    if (st.mode === 'work') {
+      scene.setAttribute('viewBox', '0 0 340 ' + WVB[st.pic]);
+      drawWork(G, st); placeOverlays(null, false, st); scene.setAttribute('aria-label', altFor(st));
+      return;
+    }
+    scene.setAttribute('viewBox', '0 0 340 ' + vbOf(st));
     let hc = null, b = null;
     if (st.mode === 'brk') { b = brk(st, st.t); hc = drawBreaker(G, st, b, lv); } else drawFuse(G, st, fuseAt(st.ka, st.t));
     const labs = [], avoid = [];
@@ -549,13 +620,14 @@
     tg.hidden = !lv; tg.tabIndex = lv ? 0 : -1;
     if (lv) {
       tg.style.left = pct(PX0 - 12, 340); tg.style.width = pct(PX1 - PX0 + 24, 340);
-      tg.style.top = pct(PY0 - 20, VB_H); tg.style.height = pct(SB + 4 - (PY0 - 20), VB_H);
+      const vh = vbOf(st), bot = noHeat(st) ? TLY + 6 : SB + 4;
+      tg.style.top = pct(PY0 - 20, vh); tg.style.height = pct(bot - (PY0 - 20), vh);
       tg.setAttribute('aria-valuemin', '0'); tg.setAttribute('aria-valuemax', fx(WIN, 1));
       tg.setAttribute('aria-valuenow', fx(st.t, 1)); tg.setAttribute('aria-valuetext', 'time ' + fx(st.t, 1) + ' ms');
     }
     const aOn = lv && st.mode === 'brk' && hc != null;
     ag.hidden = !aOn; ag.tabIndex = aOn ? 0 : -1;
-    if (aOn) { ag.style.left = pct(hc[0] - 24, 340); ag.style.top = pct(hc[1] - 24, VB_H); ag.style.width = pct(48, 340); ag.style.height = pct(48, VB_H); }
+    if (aOn) { ag.style.left = pct(hc[0] - 24, 340); ag.style.top = pct(hc[1] - 24, vbOf(st)); ag.style.width = pct(48, 340); ag.style.height = pct(48, vbOf(st)); }
   }
 
   // ---------- words: the .say line ----------
@@ -571,7 +643,8 @@
       return 'In the plates the arc is split into short arcs and cooled, and its voltage has stepped up, but it carries the current on until the next current zero.';
     }
     const a = fuseAt(st.ka, st.t);
-    if (a.state === 'intact') return st.t < 0.05 ? 'The fault is just starting, and the dashed wave shows the current it would drive.' : 'The fault current is flowing, and the element heats as its I²t builds.';
+    if (a.state === 'intact') return st.t < 0.05 ? 'The fault is just starting, and the dashed wave shows the current it would drive.' : noHeat(st) ? 'The fault current is flowing, and the element heats up.' : 'The fault current is flowing, and the element heats as its I²t builds.';
+    if (noHeat(st) && a.state === 'cleared' && a.f.lim) return 'The fuse cut the current at ' + fx(a.f.im, 2) + ' kA, before its ' + fx(ipk(st.ka), 1) + ' kA peak.';
     if (a.state === 'arcing') return a.f.lim ? 'The element has melted, and the fuse’s own arc forces the current down before the first peak.' : 'The element melted after the first peak, so its arc carries the current on to the next current zero.';
     return a.f.lim ? 'The fuse cut the current before its first peak, so it let through a small part of the prospective I²t.' : 'This fault is below the fuse’s threshold, so the element melted after the first peak and the fuse cleared at a current zero.';
   }
@@ -695,12 +768,18 @@
     finished = false; lastStep = -1; stepper.set(0, true);
   } });
   // A screen's opening motion: the fuse screen runs its fault through once.
-  function entry(i) { if (STEPS[i].demo === 'run') runFrom(i, 0, WIN, DUR.fuse, 0.4); else if (STEPS[i].demo === 'flash') runFrom(i, PART, 8, DUR.run, 0.3); }
+  function entry(i) {
+    const m = STEPS[i].demo;
+    if (m === 'run') runFrom(i, 0, WIN, DUR.fuse, 0.4);
+    else if (m === 'flash') runFrom(i, PART, 8, DUR.run, 0.3);
+    else if (m === 'zero') runFrom(i, 6, 12, DUR.run, DUR.delay);   // time runs on to the next current zero
+    else if (m === 'work') tween('work', 0, 1, DUR.work);            // the worked picture arrives part by part
+  }
   // The read-through's still of each step: the state its sentence ends on.
   STEPS.forEach((d, i) => {
     if (d.show) d.still = () => { stopAll(); adrag = null; S[i] = fresh(i); d.end(S[i]); S[i].touched = true; syncSliders(i); K.refresh(); };
   });
-  [I.flow, I.stop, I.below].forEach((i) => {
+  [I.flow, I.stop, I.below, I.less].forEach((i) => {
     const d = STEPS[i];
     d.still = () => { stopAll(); const st = S[i]; st.res = 'right'; if (d.kind === 'pick') st.pick = d.want; if (d.runTo != null) st.t = d.runTo; syncSliders(i); K.refresh(); };
   });
@@ -844,7 +923,8 @@
     platesBtn.el.setAttribute('aria-pressed', brkMode && b.state === 'plates' ? 'true' : 'false');
 
     el('outsB').hidden = !brkMode;
-    el('outsF').hidden = brkMode;
+    el('outsF').hidden = st.mode !== 'fuse';
+    RO.lt.el.hidden = noHeat(st); RO.pros.el.hidden = noHeat(st);   // I²t comes in from the I²t screens on
     RO.gap.el.classList.toggle('bad', brkMode && roText('gap') === 'Restruck');
     const say = sayFor(i);
     el('say').hidden = !say;
@@ -920,7 +1000,7 @@
       !f15.lim && f15.tm > HALF / 2 && near(f15.tcl, 2 * HALF) && !fuse(2).lim && near(fuse(2).tcl, HALF) &&
       STEPS[I.zz].want === '8.3 ms' && STEPS[I.stop].want === '6.3 ms' && STEPS[I.i2t].want === '1 000 000 A²s' && STEPS[I.quarter].want === '250 000 A²s';
   });
-  K.check('Before an answer nothing gives it away: every puzzle opens unanswered, Current now shows ? on screen 3, Cleared on screen 7 and Limiting on screen 12, and screens 7 and 12 open before their current stops', () => {
+  K.check('Before an answer nothing gives it away: every puzzle opens unanswered, Current now shows ? on screen 3, Cleared on screen 8 and Limiting on screen 16, and screens 8 and 16 open before their current stops', () => {
     const keep = S;
     try {
       S = STEPS.map((d, i) => fresh(i));
@@ -929,8 +1009,22 @@
         brk(S[I.stop], S[I.stop].t).tc === null && fuseAt(S[I.below].ka, S[I.below].t).state === 'intact';
     } finally { S = keep; }
   });
+  K.check('Breaker or fuse? opens at 0 ms with the fault not yet run: Peak let-through, Let-through I²t and Limiting show ? until it is answered, and the fuse screen before I²t is taught shows no I²t strip or I²t readouts', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      const o = K.at({ step: I.less });
+      return S[I.less].t === 0 && o.peak === '?' && o.lt === '?' && o.lim === '?' && STEPS[I.less].runTo === WIN &&
+        noHeat(S[I.fuse]) && !noHeat(S[I.heat + 2]) && !noHeat(S[I.thr]) && !noHeat(S[I.buys]) && vbOf(S[I.fuse]) < VB_H &&
+        STEPS[I.less].why.slice(-('less than a tenth of ' + T_PR + '.').length) === 'less than a tenth of ' + T_PR + '.';
+    } finally { S = keep; }
+  });
   K.check('Every motion settles within 4.5 s, and each move shows its answer within about 3 s: parting runs time on in ' + DUR.run + ' s, the switch to Fuse runs in ' + DUR.fuse + ' s, and the answers’ run-ons take 1.5 and 2.5 s', () =>
-    DUR.delay + DUR.run <= 3 && DUR.swing <= 1 && DUR.climb <= 1 && 0.4 + DUR.fuse <= 4.5 && STEPS.every((d) => d.fx == null || d.fx <= 3));
+    DUR.delay + DUR.run <= 3 && DUR.swing <= 1 && DUR.climb <= 1 && 0.4 + DUR.fuse <= 4.5 && STEPS.every((d) => d.fx == null || d.fx <= 3) &&
+    DUR.work >= 3 && DUR.work <= 4.5 && 2.8 + 0.35 <= DUR.work);
+  K.check('I²t worked in amps and seconds: ' + KA0 + ' kA is ' + T_A + ' A, squared ' + T_SQ + '; ' + W_MS + ' ms is ' + T_S + ' s; the product ' + T_HEAT + ' A²s is the prospective I²t of the first half cycle, ' + T_PR + ' A²s', () =>
+    W_A === 10000 && W_SQ === 1e8 && W_S === 0.00833 && W_MS === '8.33' && T_HEAT === '833 000' && T_HEAT === T_PR && near(W_HEAT, F10.pros1, 0.001 * F10.pros1) &&
+    STEPS[I.heat].show && STEPS[I.calc].show && STEPS[I.calc].text.indexOf(T_HEAT + ' A²s') > 0 && STEPS[I.i2t].text == null && STEPS[I.calc + 1] === STEPS[I.i2t]);
 
   K.ready();
 </script>

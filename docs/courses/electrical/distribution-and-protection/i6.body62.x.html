@@ -1,0 +1,1084 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; }
+  /* The sheet and the puzzle: stacked on a phone, side by side when there is room. */
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  svg.pic { display: block; width: 100%; height: auto; max-width: 26rem; margin-inline: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .asdrawn, .rule, #syncrow, .shore { max-width: 26rem; margin-inline: auto; }
+  .rule { color: var(--k-warn); font-weight: 700; line-height: 1.5; min-height: 3em; }
+  .rule.blank { visibility: hidden; }
+  .rule.in, #syncrow.in { animation: fade-in .3s ease-out both; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 8rem; min-height: 44px; }
+  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter, html.k-testing .rule.in, html.k-testing #syncrow.in, html.k-testing .shore.tryme { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter, .rule.in, #syncrow.in, .shore.tryme { animation: none; } }
+
+  /* The working: numbered steps under the sheet, each arriving in turn. */
+  .work { max-width: 26rem; margin-inline: auto; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+  .work > div + div { margin-top: 8px; }
+  .work p { margin: 0; line-height: 1.45; }
+  .work .wl { font-size: .9rem; font-weight: 700; color: var(--k-accent); white-space: pre-wrap; }
+  .work .we { font-size: 1rem; padding-left: 1.3rem; }
+  .work .wk-in { animation: fade-in .3s ease-out both; }
+  html.k-testing .work .wk-in { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .work .wk-in { animation: none; } }
+
+  /* The shore panel: four meters, two choices and the phase sequence test. */
+  .shore { padding: 12px; }
+  .shore > * + * { margin-top: 12px; }
+  .shore.tryme { outline: 2px dashed var(--k-accent); outline-offset: 3px; animation: try-pulse 1.2s ease-in-out .5s 1; }
+  @keyframes try-pulse { 50% { outline-offset: 9px; outline-color: var(--k-accent2); } }
+  .meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .meter { background: var(--k-bg); border-radius: var(--k-r); padding: 8px 10px; min-width: 0; }
+  .meter .ml { display: block; font-size: .85rem; color: var(--k-muted); }
+  .meter .mv { display: block; font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg .k-label { flex: 1 0 100%; margin: 0; }
+  .seg .k-btn { flex: 1 1 7rem; min-height: 44px; white-space: normal; }
+  .seg .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .lamps { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; flex: 1 1 10rem; }
+  .lampx { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--k-muted); }
+  .lampx i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
+  .lampx.lit.ok { color: var(--k-ink); }
+  .lampx.lit.ok i { background: var(--k-ink); }
+  .lampx.lit.bad { color: var(--k-warn); }
+  .lampx.lit.bad i { background: var(--k-warn); }
+
+  /* The sheet. A dead line is pale; a live one is bold ink. */
+  svg .ln { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  svg .ln.bus { stroke-width: 4; }
+  svg .ln.board { stroke-width: 3; }
+  svg .lv { fill: none; stroke: var(--k-ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  svg .lv.bus { stroke-width: 8; }
+  svg .lv.board { stroke-width: 6; }
+  svg .sym { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  svg .sk { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linecap: round; }
+  svg .bl { stroke: var(--k-muted); stroke-width: 2; stroke-linecap: round; }
+  svg .bl.on { stroke: var(--k-ink); stroke-width: 3.4; }
+  svg .fk { fill: var(--k-ink); }
+  svg .lamp { fill: var(--k-bg); stroke: var(--k-muted); stroke-width: 1.5; }
+  svg .lamp.on { fill: var(--k-ink); stroke: var(--k-ink); }
+  svg .ring { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-dasharray: 4 3; }
+  svg .ring.bad { stroke: var(--k-warn); stroke-width: 2.6; stroke-dasharray: none; }
+  svg .turn { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linecap: round; }
+  svg .turnh { fill: var(--k-accent2); }
+  svg .turn.bad { stroke: var(--k-warn); }
+  svg .turnh.bad { fill: var(--k-warn); }
+  svg .dialf { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  svg .win { fill: var(--k-accent); fill-opacity: .3; stroke: none; }
+  svg .tick { stroke: var(--k-muted); stroke-width: 1.4; }
+  svg .ptr { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }
+  svg .hub { fill: var(--k-accent2); }
+  svg .hit { fill: transparent; cursor: pointer; }
+  svg .t13 { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  svg .t15b { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  svg .tg { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  svg .tm12 { font: 600 12px var(--k-font); fill: var(--k-accent); }
+  svg .kt { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  svg .dip { font: 700 12px var(--k-font); fill: var(--k-warn); }
+</style>
+
+<p class="lead">A single-line sketch of an example 440 V, 60 Hz switchboard, with three sets, a shore connection and an emergency board.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="board">
+      <figure class="pane">
+        <svg class="pic" id="scene" viewBox="0 0 340 548" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+        <p class="rule" id="rule" aria-live="polite" hidden></p>
+        <div class="row tools" id="syncrow"></div>
+        <div class="panel work" id="work" hidden></div>
+        <div class="panel shore" id="shore">
+          <p class="k-label">Shore panel</p>
+          <div class="meters">
+            <div class="meter"><span class="ml">Board voltage</span><span class="mv" id="mBV"></span></div>
+            <div class="meter"><span class="ml">Board frequency</span><span class="mv" id="mBF"></span></div>
+            <div class="meter"><span class="ml">Shore voltage</span><span class="mv" id="mSV"></span></div>
+            <div class="meter"><span class="ml">Shore frequency</span><span class="mv" id="mSF"></span></div>
+          </div>
+          <div class="seg" id="segF"><p class="k-label">Shore frequency</p></div>
+          <div class="seg" id="segP"><p class="k-label">Shore phases</p></div>
+          <div class="seg" id="segT"><p class="k-label">Phase sequence</p></div>
+          <div class="lamps" id="lamps"><span class="lampx ok" id="lOk"><i></i>CORRECT</span><span class="lampx bad" id="lBad"><i></i>WRONG</span></div>
+        </div>
+        <p class="small muted asdrawn" id="asdrawn"></p>
+      </figure>
+      <div class="side">
+        <div class="k-readouts" id="outs"></div>
+        <p class="say" id="say"></p>
+        <div class="row tools" id="tools"></div>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption" id="foot"></p>
+
+<script>
+  // ---------- the board: lines (nodes), the breakers that join them, sources and loads ----------
+  const BUS_Y = 126, EM_Y = 430, OPEN = 0.46;
+  const NODES = {
+    sh: { p: [[[30, 54], [30, 70]]] },
+    g1: { p: [[[84, 56], [84, 70]]] },
+    g3: { p: [[[136, 56], [136, 70]]] },
+    g2: { p: [[[232, 56], [232, 70]]] },
+    busA: { bus: [[20, BUS_Y], [156, BUS_Y]], p: [[[30, 98], [30, BUS_Y]], [[84, 98], [84, BUS_Y]], [[136, 98], [136, BUS_Y]], [[60, BUS_Y], [60, 190]]] },
+    busB: { bus: [[184, BUS_Y], [330, BUS_Y]], p: [[[232, 98], [232, BUS_Y]], [[200, BUS_Y], [200, 190]], [[262, BUS_Y], [262, 302]], [[316, BUS_Y], [316, 156]]] },
+    em: { bar: [[200, EM_Y], [330, EM_Y]], p: [[[316, 184], [316, EM_Y]], [[270, EM_Y], [270, 452]]] },
+  };
+  const NODE_KEYS = Object.keys(NODES);
+  // Breakers. a: the fixed contact's line; b: the line on the blade's side; inc: the incoming side,
+  // the one a synchroniser trims. tag: which side the name sits (the blade swings the other way).
+  const DEV = {
+    Q4: { x: 30, y: 84, a: 'sh', b: 'busA', inc: 'sh' },
+    Q1: { x: 84, y: 84, a: 'g1', b: 'busA', inc: 'g1' },
+    Q3: { x: 136, y: 84, a: 'g3', b: 'busA', inc: 'g3' },
+    Q2: { x: 232, y: 84, a: 'g2', b: 'busB', inc: 'g2' },
+    Q5: { x: 170, y: BUS_Y, a: 'busB', b: 'busA', inc: 'busB', h: true },
+    Q23: { x: 316, y: 170, a: 'busB', b: 'em', inc: 'busB', tag: 'L' },
+  };
+  const DORDER = Object.keys(DEV);
+  const sideOf = (k) => (DEV[k].tag === 'L' ? 'L' : 'R');
+  const SETS = ['G1', 'G3', 'G2'];
+  const SRC = { G1: { node: 'g1', x: 84, y: 40 }, G3: { node: 'g3', x: 136, y: 40 }, G2: { node: 'g2', x: 232, y: 40 }, shore: { node: 'sh' } };
+  const SOURCES = ['G1', 'G3', 'G2', 'shore'];
+  const SETB = { Q1: 'G1', Q3: 'G3', Q2: 'G2' };
+  const SET_BRK = ['Q1', 'Q3', 'Q2'];
+  const LOAD = {
+    p1: { node: 'busA', x: 60, y: 204, poles: 4, name: 'Pump 1' },
+    p2: { node: 'busB', x: 200, y: 204, poles: 4, name: 'Pump 2' },
+    fa: { node: 'busB', x: 262, y: 316, poles: 6, name: 'Fans' },
+    el: { node: 'em', x: 270, y: 464, name: 'Emergency lighting' },
+  };
+  const LORDER = Object.keys(LOAD);
+  LORDER.forEach((l) => { LOAD[l].lamp = [LOAD[l].x + 28, LOAD[l].y - (LOAD[l].poles ? 18 : 16)]; });
+  const MOTORS = LORDER.filter((l) => LOAD[l].poles);
+  const DC = [80, 364], DR = 40;
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const listOf = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+  const clean = (s) => String(s).replace(/\[\^\d+\]/g, '');
+
+  // ---------- the rules ----------
+  const BOARD_HZ = 60;                       // the example board's frequency
+  const DF = { G1: 0, G3: -0.05, G2: 0.1 };  // G2 runs 0.1 Hz fast and G3 0.05 Hz slow, examples
+  const PH0 = { G1: 0, G3: 100, G2: 60 };    // where each set's wave stands as a screen opens, in degrees
+  const WINDOW = 10;                         // this example check-sync relay's window, in degrees
+  const VPH = 440 / Math.sqrt(3);            // each phase's voltage, 254 V
+  const ns = (f, p) => 120 * f / p;          // synchronous speed, rev/min
+  const mod360 = (v) => ((v % 360) + 360) % 360;
+  const angMag = (th) => { const t = mod360(th); return Math.min(t, 360 - t); };
+  const poleV = (deg) => 2 * VPH * Math.sin(mod360(deg) * Math.PI / 360);
+  const R_SYNC = 'Live to live: synchronise first.';
+  const R_CHK = 'Out of step: wait for the window.';
+  const R_DEAD = 'Shore needs a dead board: open every set’s breaker.';
+  const R_ON = 'Shore is on: no set’s breaker may close.';
+  let CLK = 0, FAST = false;
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const instant = () => REDUCE || FAST || testing();
+
+  const DEFAULT = { Q4: false, Q1: false, Q3: false, Q2: false, Q5: false, Q23: true };
+  function mkState(base) {
+    base = base || {};
+    const st = { dev: Object.assign({}, DEFAULT, base.dev || {}), sf: base.sf || BOARD_HZ, sw: !!base.sw, test: base.test || null,
+      dial: base.dial || null, hold: base.hold != null ? base.hold : null, refused: null, sync: null, synced: null, dialT: -99,
+      arr: [], ph: {}, t0: CLK, tr: null, seq: null, acted: false,
+      pick: null, res: null, why: false, tries: 0, shown: false, fbText: '', touched: false };
+    SET_BRK.forEach((k) => { if (st.dev[k]) st.arr.push(SETB[k]); });
+    SETS.forEach((s) => { st.ph[s] = PH0[s] - 360 * DF[s] * CLK; });
+    return st;
+  }
+  // Every line reached from start through closed breakers.
+  function reach(st, start) {
+    const seen = new Set([start]), q = [start];
+    while (q.length) {
+      const n = q.shift();
+      DORDER.forEach((k) => {
+        if (!st.dev[k]) return;
+        const D = DEV[k], o = D.a === n ? D.b : D.b === n ? D.a : null;
+        if (o && !seen.has(o)) { seen.add(o); q.push(o); }
+      });
+    }
+    return seen;
+  }
+  // A line is live when closed breakers join it to a running set or to shore.
+  const srcsAt = (st, n) => SOURCES.filter((s) => reach(st, SRC[s].node).has(n));
+  function liveMap(st) {
+    const m = {};
+    NODE_KEYS.forEach((n) => { m[n] = []; });
+    SOURCES.forEach((s) => { reach(st, SRC[s].node).forEach((n) => m[n].push(s)); });
+    return m;
+  }
+  const liveNodes = (st) => { const m = liveMap(st); return new Set(NODE_KEYS.filter((n) => m[n].length)); };
+  // Sets in parallel run in step with the one that was on first.
+  const rank = (st, s) => { const k = st.arr.indexOf(s); return k >= 0 ? k : 10 + SETS.indexOf(s); };
+  function leadAt(st, n) { const s = srcsAt(st, n).filter((x) => x !== 'shore'); return s.length ? s.sort((a, b) => rank(st, a) - rank(st, b))[0] : null; }
+  const phase = (st, s) => st.ph[s] + 360 * DF[s] * CLK;
+  function relock(st) { st.arr.forEach((s) => { const L = leadAt(st, SRC[s].node); if (L && L !== s) st.ph[s] = phase(st, L) - 360 * DF[s] * CLK; }); }
+  const otherSide = (k) => (DEV[k].inc === DEV[k].a ? DEV[k].b : DEV[k].a);
+  // The angle between the two live sides of an open breaker: incoming minus running, 0 to 360.
+  function freeAngle(st, k) {
+    const li = leadAt(st, DEV[k].inc), lo = leadAt(st, otherSide(k));
+    if (!li || !lo || li === lo) return null;
+    return mod360(phase(st, li) - phase(st, lo));
+  }
+  function dialMode(st) {
+    if (st.sync) return 'sync';
+    if (st.synced && st.dev[st.synced]) return 'synced';
+    return st.dial && !st.dev[st.dial] && freeAngle(st, st.dial) != null ? 'live' : null;
+  }
+  function dialK(st) { const m = dialMode(st); return m === 'sync' ? st.sync.k : m === 'synced' ? st.synced : m === 'live' ? st.dial : null; }
+  function curAngle(st) {
+    const m = dialMode(st);
+    if (m === 'sync') return st.sync.th;
+    if (m === 'live') return st.hold != null ? st.hold : freeAngle(st, st.dial);
+    return 0;
+  }
+
+  // Q5's check-sync relay: the angle across it now, inside the window or not.
+  function inWindow(st, k) {
+    const a = st.hold != null && st.dial === k ? st.hold : freeAngle(st, k);
+    return a != null && angMag(a) <= WINDOW;
+  }
+  // The interlock: what a close would join, and the rule that refuses it.
+  function judge(st, k) {
+    if (SETB[k] && st.dev.Q4) return R_ON;
+    if (k === 'Q4' && SET_BRK.some((b) => st.dev[b])) return R_DEAD;
+    if (SETB[k] && srcsAt(st, DEV[k].a).length && srcsAt(st, DEV[k].b).length) return R_SYNC;
+    if (k === 'Q5' && srcsAt(st, DEV[k].a).length && srcsAt(st, DEV[k].b).length && !inWindow(st, k)) return R_CHK;
+    return null;
+  }
+  const isSyncRule = (r) => r === R_SYNC || r === R_CHK;
+  function change(st, fn) {
+    relock(st);
+    st.tr = { t0: CLK, was: Object.assign({}, st.dev), live: liveNodes(st) };
+    st.hold = null;
+    fn();
+  }
+  // Opening is always allowed. A close is plain live to dead, or refused with its rule.
+  function tap(st, k) {
+    st.synced = null; st.acted = true;
+    if (st.dev[k]) {
+      change(st, () => { st.dev[k] = false; if (SETB[k]) st.arr = st.arr.filter((s) => s !== SETB[k]); });
+      st.refused = null;
+      return 'opened';
+    }
+    const rule = judge(st, k);
+    if (rule) {
+      st.refused = { k, rule, t: CLK };
+      if (isSyncRule(rule)) { if (!dialMode(st) || st.dial !== k) st.dialT = CLK; st.dial = k; }
+      return 'refused';
+    }
+    change(st, () => { st.dev[k] = true; if (SETB[k]) { st.arr = st.arr.filter((s) => s !== SETB[k]); st.arr.push(SETB[k]); } });
+    st.refused = null;
+    return 'closed';
+  }
+  // Synchronise: trim the incoming set so the pointer turns on to twelve o'clock, slowing as it
+  // nears, and close once it is inside the window.
+  function startSync(st, k, inst) {
+    const free = freeAngle(st, k);
+    if (free == null || st.dev[k] || st.sync) return false;
+    const from = st.hold != null && st.dial === k ? st.hold : free;
+    const R = angMag(from) <= 8 ? (from > 180 ? 360 - from : -from) : 360 - from;
+    if (!dialMode(st) || st.dial !== k) st.dialT = CLK;
+    st.dial = k; st.hold = null; st.refused = null; st.synced = null; st.acted = true;
+    st.sync = { k, inc: leadAt(st, DEV[k].inc), from, R, el: 0, dur: 1 + 2 * Math.abs(R) / 360, th: from, closed: false, thClose: null };
+    if (inst) finishSync(st);
+    return true;
+  }
+  function closeIn(st) {
+    const s = st.sync, k = s.k, run = leadAt(st, otherSide(k));
+    const incSets = srcsAt(st, DEV[k].inc).filter((x) => x !== 'shore');
+    s.closed = true; s.thClose = s.th;
+    change(st, () => {
+      if (run) incSets.forEach((x) => { st.ph[x] = phase(st, run) - 360 * DF[x] * CLK; });
+      st.dev[k] = true;
+      st.arr = st.arr.filter((x) => incSets.indexOf(x) < 0).concat(incSets);
+    });
+  }
+  function syncTick(st, dt) {
+    const s = st.sync;
+    if (!s) return false;
+    s.el += dt;
+    const p = K.clamp(s.el / s.dur, 0, 1), e = 1 - (1 - p) * (1 - p);
+    s.th = s.from + s.R * e;
+    let did = false;
+    if (!s.closed && angMag(s.th) <= 8) { closeIn(st); did = true; }
+    if (p >= 1) { if (!s.closed) closeIn(st); st.sync = null; st.synced = s.k; did = true; }
+    return did;
+  }
+  function finishSync(st) { let g = 0; while (st.sync && g++ < 50) syncTick(st, st.sync.dur); }
+  // A motor turns at 120 f ÷ p, the way the phase order sets.
+  function motorInfo(st, l) {
+    const s = srcsAt(st, LOAD[l].node);
+    if (!s.length) return { on: false, n: 0, rev: false, f: 0 };
+    const shore = s.indexOf('shore') >= 0, f = shore ? st.sf : BOARD_HZ;
+    return { on: true, f, rev: shore && st.sw, n: LOAD[l].poles ? ns(f, LOAD[l].poles) : 0 };
+  }
+  function halfText(st, h) { const s = srcsAt(st, h); return s.length ? 'Live from ' + s.join(', ') : 'Dead'; }
+
+  // ---------- timed motion: a demonstration, or what happens after a right answer ----------
+  function startSeq(st, list) {
+    if (!list || !list.length) return;
+    st.seq = { t0: CLK, items: list.map((x) => ({ at: x[0], fn: x[1], done: false })) };
+    if (instant()) { runSeq(st, true); finishSync(st); }
+  }
+  function runSeq(st, all) {
+    if (!st.seq) return false;
+    let did = false;
+    for (const it of st.seq.items) {
+      if (it.done) continue;
+      if (!all && CLK - st.seq.t0 < it.at) break;
+      if (all) finishSync(st);
+      it.done = true; it.fn(st); did = true;
+    }
+    if (st.seq && st.seq.items.every((it) => it.done)) st.seq = null;
+    return did;
+  }
+  const tapA = (k) => (st) => { tap(st, k); };
+  const syncA = (k) => (st) => { startSync(st, k, instant()); };
+  const sfA = (v) => (st) => { st.sf = v; };
+  const testA = (st) => { st.test = st.sw ? 'wrong' : 'ok'; };
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // Numbers the words and the working write, each from the constants above.
+  const nf = (v) => String(+(+v).toFixed(2));
+  const LINE_V = 440;                         // the example board's line voltage
+  const V_PH = Math.round(VPH);               // 440 ÷ √3 = 254 V
+  const V_180 = Math.round(poleV(180));       // 254 + 254 = 508 V
+  const DRIFT = DF.G2 - DF.G1;                // 0.1 Hz
+  const TURN_S = 1 / DRIFT;                   // 10 s for one turn of the pointer
+  const SHORE_HZ = 50;
+  const FLUX = BOARD_HZ / SHORE_HZ;           // 60 ÷ 50 = 1.2
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const WORD = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 10: 'tenth', 20: 'twentieth' };
+  const FIFTHS = WORD[BOARD_HZ / gcd(BOARD_HZ, SHORE_HZ)] + ' fifths';   // 60 ÷ 50 = 6 ÷ 5, six fifths
+  const PER_S = 'a ' + WORD[Math.round(TURN_S)];   // G2 gains 0.1 of a turn a second: a tenth
+  const sp = (f, p) => 'ns = 120 × ' + f + ' ÷ ' + p + ' = ' + nf(120 * f) + ' ÷ ' + p + ' = ' + nf(ns(f, p)) + ' rev/min';
+  const STEPS = [
+    { name: 'What must match?', kind: 'pick', mark: 'Q3', base: { dev: { Q1: true, Q2: true } },
+      task: 'G3 is running, and its breaker Q3 is open. G1 already feeds half A. Before Q3 closes, what must match?',
+      opts: ['Only the voltage: that is all a breaker ever sees', 'Voltage, frequency, phase sequence and phase angle', 'Nothing: the interlock takes care of all of that'],
+      want: 'Voltage, frequency, phase sequence and phase angle',
+      hint: 'Two waves at one voltage can still be out of step.',
+      hints: { 'Only the voltage: that is all a breaker ever sees': 'Two waves at one voltage can still be out of step.', 'Nothing: the interlock takes care of all of that': 'The interlock refuses a bad close. It cannot make one good.' },
+      why: 'First, both sides are live, so each has a wave of its own. Next, the waves must match in voltage, frequency and phase sequence. Last, they must be in step, at the same phase angle, as the breaker closes. That is synchronising.',
+      read: 'G3 is running, and its breaker Q3 is open. G1 already feeds half A. Before Q3 closes, what must match?' },
+    { name: 'Live to dead', show: true, target: 'Q1', demo: [[1.0, tapA('Q1')]],
+      text: 'Before you close any breaker, ask one question. What is live on each side? Live to dead is a plain close. The dead side has no wave of its own to match. Live to live needs synchronising. Both waves must be in step as the breaker closes. Here G1 is running and half A is dead. So Q1 joins live to dead, and closes at once.',
+      work: () => [[0.4, '1  Ask what is live', 'G1’s side: live. Half A: dead.'], [1.0, '2  Live to dead', 'a plain close, so Q1 closes']] },
+    { name: 'The interlock', show: true, noPole: true, base: { dev: { Q1: true } }, demo: [[1.0, tapA('Q3')]],
+      text: 'What stops a bad close? The [[interlock]]. It is that one question built into the wiring. It refuses any close that breaks the rule, and names the rule. Here G1 already feeds half A, and G3 is running too. So Q3 would join live to live. The interlock refuses it: “' + R_SYNC + '”',
+      work: () => [[0.4, '1  Ask what is live', 'G3’s side: live. Half A: live, from G1.'], [1.0, '2  Live to live, not in step', 'Q3 is refused']] },
+    { name: 'A dead half', kind: 'pick', mark: 'Q5', base: { dev: { Q1: true } }, after: [[0.2, tapA('Q5')]],
+      task: 'G1 feeds half A. Half B is dead, and bus-tie Q5 is open. You tap Q5. What does the interlock do?',
+      opts: ['Refuses until the two halves are synchronised', 'Refuses: a bus-tie only closes with the board dead', 'Closes it: half B is dead, so this is a plain close'],
+      want: 'Closes it: half B is dead, so this is a plain close',
+      hint: 'Ask the one question first: what is live on each side of Q5?',
+      hints: { 'Refuses until the two halves are synchronised': 'Synchronise with what? Half B has no wave of its own.', 'Refuses: a bus-tie only closes with the board dead': 'Only one side is live. Closing onto a dead side is allowed.' },
+      why: 'First, ask what is live. G1 feeds half A, and half B is dead. Next, live to dead is a plain close. Last, so Q5 closes, and half B’s loads land on G1.',
+      read: 'G1 feeds half A. Half B is dead, and bus-tie Q5 is open. You tap Q5. What does the interlock do?' },
+    { name: 'Loads land at once', show: true, target: 'Q5', base: { dev: { Q1: true } }, demo: [[1.0, tapA('Q5')]],
+      text: 'What happens when a dead half comes back? Its loads land on the running sets at once. Here G1 feeds half A, and Q5 closes onto dead half B. Pump 2, the fans and the emergency board now all draw from G1. So before you close onto a dead half, check the running sets can carry what lands on them.',
+      work: () => [[0.4, '1  Close Q5 onto dead half B', 'live to dead: a plain close'], [1.0, '2  Half B’s loads land on G1', 'pump 2, the fans and the emergency board'], [1.6, '3  Check before you close', 'can G1 carry what lands on it?']] },
+    { name: 'Out of step', show: true, noPole: true, base: { dev: { Q1: true, Q2: true }, dial: 'Q5' }, demo: [[1.2, tapA('Q5')]],
+      text: 'Now both halves are live, from different sets. Can Q5 just close? Not yet. Two separate sets rarely run at exactly the same speed. Here G2 runs ' + nf(DRIFT) + ' Hz fast. So G2 gains ' + PER_S + ' of a turn every second. A whole turn takes 1 ÷ ' + nf(DRIFT) + ' = ' + nf(TURN_S) + ' s. Time for one turn = 1 ÷ the difference in hertz. The [[synchroscope]]’s pointer shows that slip. Twelve o’clock means in step. Out of step, Q5 is refused.',
+      work: () => [[0.4, '1  Find the drift', 'G2 runs ' + nf(DRIFT) + ' Hz faster than G1'], [0.8, '2  One turn: 1 ÷ the difference', '1 ÷ ' + nf(DRIFT) + ' = ' + nf(TURN_S) + ' s'], [1.2, '3  Out of step', 'Q5 is refused']] },
+    { name: 'Live to live', show: true, noPole: true, base: { dev: { Q1: true, Q2: true }, dial: 'Q5' }, demo: [[1.0, syncA('Q5')]],
+      text: 'So when may Q5 close? Only in step. Its [[check-sync relay]] lets it close only while the pointer sits within ' + WINDOW + '° of twelve o’clock. Closing out of step drives a violent surge of current and torque. That can damage the sets and their engines. The Synchronise button trims G2 until the pointer reaches the window. Then Q5 closes, and the two sets run in parallel.',
+      work: () => [[0.4, '1  Outside the window', 'Q5 waits'], [1.0, '2  The button trims G2', 'the pointer turns to twelve o’clock'], [2.8, '3  Within ' + WINDOW + '°', 'Q5 closes in step']] },
+    { name: 'Volts across a pole', show: true, base: { dev: { Q1: true, Q2: true }, dial: 'Q5', hold: 0 },
+      text: 'What voltage sits across an open pole of Q5? Each phase on one side has a twin on the other side: L1 faces L1 across the pole. The pole sees the difference between the twins. Use the star shortcut: the line volts are √3 times the phase volts. First, find each phase: ' + LINE_V + ' ÷ √3 = ' + V_PH + ' V. Next, in step both twins point the same way. So take one from the other: ' + V_PH + ' − ' + V_PH + ' = ' + Math.round(poleV(0)) + ' V. That is why in step is safe.',
+      work: () => [[0.4, '1  Each phase: line volts ÷ √3', LINE_V + ' ÷ √3 = ' + V_PH + ' V'], [1.0, '2  In step: take one from the other', V_PH + ' − ' + V_PH + ' = ' + Math.round(poleV(0)) + ' V']] },
+    { name: 'Across the pole', still: false, kind: 'typed', field: 'pole', unit: 'V', base: { dev: { Q1: true, Q2: true }, dial: 'Q5', hold: 180 },
+      task: 'Each half is 440 V line to line, so 254 V on each phase. The halves are 180° apart. What voltage sits across one pole of open Q5?',
+      answer: 508,
+      slips: [{ value: 0, hint: 'That is the in-step case. At 180° nothing cancels.' },
+        { value: 254, hint: 'That is one side alone. At 180° the two sides add.' },
+        { value: 440, hint: 'That is the line voltage. Here a phase faces its own twin, reversed.' }],
+      hint: 'Take one twin from the other, as you did when they were in step. At 180° the twin points the other way.',
+      why: 'First, each phase is ' + LINE_V + ' ÷ √3 = ' + V_PH + ' V. Next, at 180° the twin points the other way, so it counts as −' + V_PH + ' V. Last, take one from the other: ' + V_PH + ' − (−' + V_PH + ') = ' + V_PH + ' + ' + V_PH + ' = ' + V_180 + ' V.',
+      read: 'Each half is 440 V line to line, so 254 V on each phase. The halves are 180° apart. What voltage sits across one pole of open Q5?' },
+    { name: 'Shore and the sets', show: true, target: 'Q4', base: { dev: { Q1: true, Q2: true } }, demo: [[1.0, tapA('Q4')]],
+      text: 'How does shore come on? Shore is not locked in step with the sets. When the change to shore goes through a blackout, shore may only close onto a dead board.[^2] Here G1 and G2 still feed the board. So Q4 is refused, and the interlock names its rule.',
+      work: () => [[0.4, '1  Ask what is live', 'Half A: live, from G1.'], [1.0, '2  Shore needs a dead board', 'Q4 is refused']] },
+    { name: 'Locked both ways', show: true, base: { dev: { Q4: true, Q5: true } }, demo: [[1.0, tapA('Q1')]],
+      text: 'Does the lock work the other way too? Yes. On this board, Q4 cannot close while any set’s breaker is closed. No set’s breaker can close while Q4 is closed. So shore never runs in parallel with a set. The lock must hold even if part of it fails, such as the circuit that senses the blackout. Here shore is on, so Q1 is refused.',
+      work: () => [[0.4, '1  Shore is on', 'Q4 closed'], [1.0, '2  A set’s breaker', 'Q1 is refused']] },
+    { name: 'Shore and one set', still: false, kind: 'pick', mark: 'Q4', base: { dev: { Q2: true } }, after: [[0.2, tapA('Q4')]],
+      task: 'G2 feeds half B. Half A is dead, and Q5 is open. You tap Q4 to put shore on half A. What does the interlock do?',
+      opts: ['Refuses: a set’s breaker is still closed', 'Closes it once shore is synchronised to G2', 'Closes it: half A is dead'],
+      want: 'Refuses: a set’s breaker is still closed',
+      hint: 'Ask what is live on the whole board, not just half A. Look at Q2.',
+      hints: { 'Closes it: half A is dead': 'Half A is dead, but the board is not. Look at Q2.', 'Closes it once shore is synchronised to G2': 'This board never runs shore in parallel with a set, even in step.' },
+      why: 'First, ask what is live. Q2 is closed, so G2 feeds half B. Next, shore may only close onto a dead board, and half B is live, so the board is not dead. Last, so Q4 stays locked while any set’s breaker is closed.',
+      read: 'G2 feeds half B. Half A is dead, and Q5 is open. You tap Q4 to put shore on half A. What does the interlock do?' },
+    { name: 'Check shore', show: true, panel: true, base: { dev: { Q5: true } },
+      text: 'What is shore sending? Check before Q4 closes. The shore panel has a voltmeter and a frequency meter for the board, and a pair for shore. Shore should match the voltage and frequency the board’s loads are built for. First, compare the volts: shore ' + LINE_V + ' V, board built for ' + LINE_V + ' V. Next, compare the hertz: shore ' + BOARD_HZ + ' Hz, board built for ' + BOARD_HZ + ' Hz. Both match. The board’s own meters read zero, because it is dead.',
+      work: () => [[0.4, '1  Compare the volts', 'shore ' + LINE_V + ' V, board built for ' + LINE_V + ' V'], [1.0, '2  Compare the hertz', 'shore ' + BOARD_HZ + ' Hz, board built for ' + BOARD_HZ + ' Hz']] },
+    { name: 'Phase sequence', show: true, base: { dev: { Q5: true } }, demo: [[1.0, testA]],
+      text: 'Right volts and right hertz. Is shore ready now? Not yet. The three phases must also arrive in the ship’s order. The phase sequence test checks that. CORRECT lights when they do. If WRONG lights, isolate the shore supply, change over two phases and test again. Here the test lights CORRECT, so shore may go onto this dead board.',
+      work: () => [[0.4, '1  Test the phase order', 'the phase sequence test'], [1.0, '2  Read the lamp', 'CORRECT: the ship’s order']] },
+    { name: 'Two swapped', kind: 'pick', mark: 'Q4', base: { dev: { Q5: true }, sw: true, test: 'wrong' }, after: [[0.2, tapA('Q4')]],
+      task: 'The test lights WRONG, but shore reads 440 V and 60 Hz. Suppose Q4 is closed anyway. Q5 is closed too. What do pumps 1 and 2 do?',
+      opts: ['Run normally: the voltage and frequency are right', 'Stop: the swapped phases cancel', 'Run backwards'],
+      want: 'Run backwards',
+      hint: 'Volts and hertz are right. The order is not.',
+      hints: { 'Run normally: the voltage and frequency are right': 'Volts and hertz are right. The order is not.', 'Stop: the swapped phases cancel': 'Each phase still brings its full voltage.' },
+      why: 'First, a three-phase motor turns the way its field rotates. Next, the order of the phases sets that direction, so swapping two reverses it. Last, every three-phase motor fed straight from the board runs backwards, both pumps included.',
+      read: 'The test lights WRONG, but shore reads 440 V and 60 Hz. Suppose Q4 is closed anyway. Q5 is closed too. What do pumps 1 and 2 do?' },
+    { name: 'Shore at 50 Hz', show: true, base: { dev: { Q4: true, Q5: true } }, demo: [[0.9, sfA(SHORE_HZ)]],
+      text: 'What does ' + SHORE_HZ + ' Hz shore do to this ' + BOARD_HZ + ' Hz board’s motors? It slows them. The rule is ns = 120 f ÷ p. Synchronous speed, ns, is 120 times the frequency f, divided by the number of poles p. First, the four-pole pumps on the board: 120 × ' + BOARD_HZ + ' ÷ 4 = ' + ns(BOARD_HZ, 4) + ' rev/min. Next, on shore: 120 × ' + SHORE_HZ + ' ÷ 4 = ' + ns(SHORE_HZ, 4) + ' rev/min. Last, check with the ratio: ' + ns(BOARD_HZ, 4) + ' × ' + SHORE_HZ + ' ÷ ' + BOARD_HZ + ' = ' + nf(ns(BOARD_HZ, 4) * SHORE_HZ / BOARD_HZ) + '. Speed just follows frequency.',
+      work: () => [[0.4, '1  Pumps on the ' + BOARD_HZ + ' Hz board', sp(BOARD_HZ, 4)], [1.2, '2  Pumps on ' + SHORE_HZ + ' Hz shore', sp(SHORE_HZ, 4)], [2.0, '3  Check: speed follows frequency', ns(BOARD_HZ, 4) + ' × ' + SHORE_HZ + ' ÷ ' + BOARD_HZ + ' = ' + nf(ns(BOARD_HZ, 4) * SHORE_HZ / BOARD_HZ) + ' rev/min']] },
+    { name: 'The fans on shore', kind: 'typed', field: 'fan', unit: 'rev/min', base: { dev: { Q4: true, Q5: true }, sf: 50 },
+      task: 'The accommodation fans have six-pole motors. Their synchronous speed on the 60 Hz board is 1200 rev/min. What is their synchronous speed on 50 Hz shore?',
+      answer: 1000,
+      slips: [{ value: 1440, hint: 'That multiplies by 60 ÷ 50. Lower frequency means lower speed.' },
+        { value: 1200, hint: 'Speed follows frequency, and the frequency fell.' },
+        { value: 1500, hint: 'That is a four-pole motor at 50 Hz. These have six poles.' }],
+      hint: 'Use ns = 120 f ÷ p with shore’s ' + SHORE_HZ + ' Hz and the fans’ six poles.',
+      why: 'First, multiply: 120 × ' + SHORE_HZ + ' = ' + nf(120 * SHORE_HZ) + '. Next, divide by the poles: ' + nf(120 * SHORE_HZ) + ' ÷ 6 = ' + ns(SHORE_HZ, 6) + ' rev/min. Last, check with the ratio: ' + ns(BOARD_HZ, 6) + ' × ' + SHORE_HZ + ' ÷ ' + BOARD_HZ + ' = ' + nf(ns(BOARD_HZ, 6) * SHORE_HZ / BOARD_HZ) + ' rev/min.',
+      read: 'The accommodation fans have six-pole motors. Their synchronous speed on the 60 Hz board is 1200 rev/min. What is their synchronous speed on 50 Hz shore?' },
+    { name: 'Flow and flux', show: true, base: { dev: { Q4: true, Q5: true }, sf: SHORE_HZ },
+      text: 'What else changes on ' + SHORE_HZ + ' Hz? Slower pumps move less water. Slower fans move less air. The magnetism in the motors changes too. Flux follows volts ÷ hertz. So at the same volts, fewer hertz means more flux. Divide the hertz: ' + BOARD_HZ + ' ÷ ' + SHORE_HZ + ' = ' + nf(FLUX) + ', so the flux rises to ' + FIFTHS + '.',
+      work: () => [[0.4, '1  Flux follows volts ÷ hertz', 'same volts, fewer hertz: more flux'], [1.0, '2  Divide the hertz', BOARD_HZ + ' ÷ ' + SHORE_HZ + ' = ' + nf(FLUX)], [1.6, '3  The flux', nf(FLUX) + ' times: ' + FIFTHS]] },
+    { name: 'Leaving shore', show: true, base: { dev: { Q4: true, Q5: true } }, demo: [[0.6, tapA('Q4')], [1.6, tapA('Q1')], [2.6, tapA('Q3')]],
+      text: 'How do you come off shore? Ask the same question at each breaker. First, open Q4. Opening needs no matching, so it is always allowed. Whatever Q4 alone fed goes dark: here, the whole board. Next, close Q1. Half A is dead, so that is a plain close. Last, Q3. Half A is live now, from G1. So G3 must synchronise, and a plain close is refused.',
+      work: () => [[0.6, '1  Open Q4', 'always allowed: the board goes dead'], [1.6, '2  Close Q1', 'live to dead: a plain close'], [2.6, '3  Close Q3', 'live to live: refused until synchronised']] },
+    { name: 'Each half alone', show: true, target: 'Q5', base: { dev: { Q1: true, Q2: true, Q5: true } }, demo: [[1.0, tapA('Q5')]],
+      text: 'What does opening the tie leave behind? Each half keeps only its own sets. Here G1 and G2 feed both halves through Q5. Open Q5, and G1 carries half A alone. G2 carries half B alone. So first check each half’s sets can carry its whole load. Opening Q5 also breaks load current. A breaker is built to do that. An isolator or disconnecting link is not. So open an isolator only once its load is off.',
+      work: () => [[0.4, '1  Open Q5', 'always allowed'], [1.0, '2  Each half keeps its own sets', 'G1 feeds half A. G2 feeds half B.'], [1.6, '3  Check each half’s sets', 'can they carry its whole load?'], [2.2, '4  Break load with a breaker', 'open an isolator only off load']] },
+    { name: 'Opening the tie', kind: 'pick', mark: 'Q5', base: { dev: { Q1: true, Q5: true } }, after: [[0.2, tapA('Q5')]],
+      task: 'G1 feeds both halves through Q5, and Q2 is open. You open Q5. What happens?',
+      opts: ['Nothing changes: opening is always allowed', 'Half B goes dark: nothing feeds it now', 'The interlock refuses: Q5 is carrying load'],
+      want: 'Half B goes dark: nothing feeds it now',
+      hint: 'Ask what feeds half B once Q5 opens.',
+      hints: { 'Nothing changes: opening is always allowed': 'Allowed is not the same as harmless. What feeds half B once Q5 opens?', 'The interlock refuses: Q5 is carrying load': 'A breaker is built to break load. The interlock guards only closes.' },
+      why: 'First, opening needs no matching, so the interlock allows it. Next, ask what fed half B: only G1, through Q5. Last, so pump 2, the fans and the emergency board lose supply.',
+      read: 'G1 feeds both halves through Q5, and Q2 is open. You open Q5. What happens?' },
+    { name: 'The tie closes', still: false, kind: 'pick', mark: 'Q5', base: { dev: { Q1: true, Q3: true, Q2: true }, dial: 'Q5' }, after: [[0.2, syncA('Q5')]],
+      task: 'G1 and G3 feed half A, and G2 feeds half B. Q5 closes in step. Which breakers must now break a bigger fault?',
+      opts: ['Every breaker on both halves', 'Only half B’s, which gains two sets', 'None: the fault level stays the same'],
+      want: 'Every breaker on both halves',
+      hint: 'With Q5 closed, which sets feed a fault on either half?',
+      hints: { 'Only half B’s, which gains two sets': 'Half A gains G2 just as half B gains G1 and G3.', 'None: the fault level stays the same': 'Closing the tie puts all three sets in parallel. What feeds a fault now?' },
+      why: 'First, closing Q5 puts G1, G3 and G2 in parallel. Next, a fault on either half now draws from all three sets. Last, so every breaker on both halves must be rated for that bigger current.[^1] The grading must still hold at it too.',
+      read: 'G1 and G3 feed half A, and G2 feeds half B. Q5 closes in step. Which breakers must now break a bigger fault?' },
+    { name: 'The emergency board', kind: 'pick', mark: 'Q23', base: { dev: { Q4: true, Q5: true, Q23: false } }, after: [[0.2, tapA('Q23')]],
+      task: 'You are on shore, with Q4 and Q5 closed. The emergency board is dead, and its interconnector breaker Q23 is open. You tap Q23. What does the interlock do?',
+      opts: ['Refuses: shore may only feed the main board', 'Closes it: live to dead is a plain close', 'Refuses until the two are synchronised'],
+      want: 'Closes it: live to dead is a plain close',
+      hint: 'Ask the one question: what is live on each side of Q23?',
+      hints: { 'Refuses: shore may only feed the main board': 'Shore is barred only from meeting another source.', 'Refuses until the two are synchronised': 'Synchronise with what? The emergency board is dead.' },
+      why: 'First, ask what is live. Shore feeds half B through Q5, and the emergency board is dead. Next, live to dead is a plain close. Last, so Q23 closes.',
+      read: 'You are on shore, with Q4 and Q5 closed. The emergency board is dead, and its interconnector breaker Q23 is open. You tap Q23. What does the interlock do?' },
+  ];
+  STEPS.forEach((d) => { if (d.kind === 'typed') d.want = d.answer + ' ' + d.unit; });
+  const IX = (n) => { const k = STEPS.findIndex((d) => d.name === n); if (k < 0) throw new Error('No step ' + n); return k; };
+  const I = { match: IX('What must match?'), dead: IX('Live to dead'), lock: IX('The interlock'), deadB: IX('A dead half'), land: IX('Loads land at once'), drift: IX('Out of step'), live: IX('Live to live'), poleShow: IX('Volts across a pole'), pole: IX('Across the pole'), shoreOn: IX('Shore and the sets'), both: IX('Locked both ways'), oneSet: IX('Shore and one set'), check: IX('Check shore'), seq: IX('Phase sequence'), swap: IX('Two swapped'), hz: IX('Shore at 50 Hz'), fan: IX('The fans on shore'), flux: IX('Flow and flux'), leave: IX('Leaving shore'), alone: IX('Each half alone'), open: IX('Opening the tie'), fault: IX('The tie closes'), em: IX('The emergency board') };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const FINISH = 'Before any close, ask what is live on each side. Live to dead is a plain close. Live to live needs synchronising. The interlock is that rule built into the wiring, and it refuses any close that would break it.';
+  const IIMS = 'https://iims-media-library.s3.eu-west-2.amazonaws.com/wp-content/uploads/2025/02/03145947/Rec-182-New-Dec-2024.pdf';
+
+  function fresh(i) { return mkState(STEPS[i].base); }
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false, wasBusy = false, lastRule = '', lastSync = false;
+  const poleHidden = (i) => i === I.pole && S[i].res !== 'right';
+  const fanHidden = (i) => i === I.hz || (i === I.fan && S[i].res !== 'right');   // the fans' 50 Hz speed waits for its puzzle
+  const tapsOn = (i) => !!STEPS[i].show || S[i].res === 'right';
+  const dialHidden = (i) => i < I.drift;   // the synchroscope waits for the screen that explains it
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const r3 = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r3(x), y: r3(y), width: r3(Math.max(0, w)), height: r3(Math.max(0, h)), rx: rx || 0 });
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r3(x1), y1: r3(y1), x2: r3(x2), y2: r3(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r3(cx), cy: r3(cy), r });
+  const path = (g, d, cls) => add(g, 'path', { class: cls, d });
+  const poly = (g, pts, cls) => add(g, 'polyline', { class: cls, points: pts.map((p) => r3(p[0]) + ',' + r3(p[1])).join(' ') });
+  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r3(x), y: r3(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const pt = (p) => r3(p[0]) + ' ' + r3(p[1]);
+  let meterSvg = null;
+  const widths = {};
+  function tw(s, cls) {
+    const key = cls + '|' + s;
+    if (widths[key]) return widths[key];
+    let w = 0;
+    if (meterSvg) {
+      const t = meterSvg.appendChild(K.svg('text', { class: cls, x: 0, y: -40 }, s));
+      try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+      meterSvg.removeChild(t);
+    }
+    if (w > 0) { widths[key] = w; return w; }
+    return s.length * 7.6;
+  }
+  function xmark(g, x, y) { line(g, x - 3.5, y - 3.5, x + 3.5, y + 3.5, 'sk'); line(g, x - 3.5, y + 3.5, x + 3.5, y - 3.5, 'sk'); }
+  // A breaker: the blade turns about its pivot, from closed (0) to open (1).
+  function drawDev(g, k, open, alpha) {
+    const D = DEV[k], th = open * OPEN;
+    if (D.h) {
+      const px = D.x - 14, y = D.y, ex = px + 28 * Math.cos(th), ey = y - 28 * Math.sin(th);
+      line(g, px, y, ex, ey, 'bl'); K.fade(line(g, px, y, ex, ey, 'bl on'), alpha, 0);
+      xmark(g, D.x + 14, y); circle(g, px, y, 2.4, 'fk');
+      return;
+    }
+    const x = D.x, fy = D.y - 14, py = D.y + 14, s = sideOf(k) === 'L' ? 1 : -1;
+    const ex = x + s * 28 * Math.sin(th), ey = py - 28 * Math.cos(th);
+    line(g, x, py, ex, ey, 'bl'); K.fade(line(g, x, py, ex, ey, 'bl on'), alpha, 0);
+    xmark(g, x, fy); circle(g, x, py, 2.4, 'fk');
+  }
+  // An outline round a breaker and its name.
+  function markDev(g, k, a, cls, pad) {
+    const D = DEV[k], w = tw(k, 'tg'), p = pad || 0;
+    let x0, x1, y0, y1;
+    if (D.h) { x0 = D.x - 20; x1 = D.x + 20; y0 = D.y - 18; y1 = D.y + 27; }
+    else if (sideOf(k) === 'R') { x0 = D.x - 5; x1 = D.x + 11 + w; y0 = D.y - 19; y1 = D.y + 15; }
+    else { x0 = D.x - 11 - w; x1 = D.x + 5; y0 = D.y - 19; y1 = D.y + 15; }
+    x0 = Math.max(2, x0 - p); x1 = Math.min(338, x1 + p);
+    K.fade(rect(g, x0, y0 - p, x1 - x0, y1 - y0 + 2 * p, cls, 7), a, 0);
+  }
+  // A turning arrow round a motor: clockwise forwards, the other way when it runs backwards.
+  function arcArrow(g, cx, cy, r, cw, cls, hcls) {
+    const a0 = 200 * Math.PI / 180, a1 = 420 * Math.PI / 180;
+    const P = (a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    path(g, 'M' + pt(P(a0)) + 'A' + r + ' ' + r + ' 0 1 1 ' + pt(P(a1)), cls);
+    const at0 = cw ? a1 : a0, p = P(at0), t = cw ? [-Math.sin(at0), Math.cos(at0)] : [Math.sin(at0), -Math.cos(at0)], n = [-t[1], t[0]];
+    const tip = [p[0] + t[0] * 5, p[1] + t[1] * 5], b1 = [p[0] - t[0] * 2 + n[0] * 4.2, p[1] - t[1] * 2 + n[1] * 4.2], b2 = [p[0] - t[0] * 2 - n[0] * 4.2, p[1] - t[1] * 2 - n[1] * 4.2];
+    path(g, 'M' + pt(tip) + 'L' + pt(b1) + 'L' + pt(b2) + 'Z', hcls);
+  }
+  function drawKey(g, y0) {
+    poly(g, [[12, y0], [36, y0]], 'lv'); text(g, 42, y0 + 4.5, 'Live', 'kt', 'start');
+    const x2 = 42 + tw('Live', 'kt') + 18;
+    poly(g, [[x2, y0], [x2 + 24, y0]], 'ln'); text(g, x2 + 30, y0 + 4.5, 'Dead', 'kt', 'start');
+    circle(g, 18, y0 + 22, 5, 'lamp on'); text(g, 30, y0 + 26.5, 'Has supply', 'kt', 'start');
+    const x3 = 30 + tw('Has supply', 'kt') + 16;
+    rect(g, x3, y0 + 15, 14, 14, 'ring bad', 3); text(g, x3 + 20, y0 + 26.5, 'Refused', 'kt', 'start');
+    circle(g, 18, y0 + 44, 5, 'lamp'); text(g, 30, y0 + 48.5, 'No supply', 'kt', 'start');
+  }
+
+  // ---------- what the sheet shows now ----------
+  function look(st) {
+    const L = { open: {}, node: {} }, m = liveMap(st), moving = anim.playing() && !instant();
+    DORDER.forEach((k) => { L.open[k] = st.dev[k] ? 0 : 1; });
+    NODE_KEYS.forEach((n) => { L.node[n] = m[n].length ? 1 : 0; });
+    if (st.tr && moving && CLK - st.tr.t0 < 0.8) {
+      const tt = CLK - st.tr.t0, pb = K.ease(K.clamp(tt / 0.45, 0, 1)), pl = K.ease(K.clamp((tt - 0.2) / 0.5, 0, 1));
+      DORDER.forEach((k) => { if (st.tr.was[k] !== st.dev[k]) L.open[k] = K.lerp(st.tr.was[k] ? 0 : 1, L.open[k], pb); });
+      NODE_KEYS.forEach((n) => { L.node[n] = K.lerp(st.tr.live.has(n) ? 1 : 0, L.node[n], pl); });
+    }
+    L.target = moving ? K.clamp((CLK - st.t0) / 0.6, 0, 1) : 1;
+    L.flash = 1;
+    L.dial = moving ? K.ease(K.clamp((CLK - st.dialT) / 0.4, 0, 1)) : 1;
+    if (st.refused && moving && CLK - st.refused.t < 1.2) L.flash = 0.25 + 0.75 * (0.5 + 0.5 * Math.cos(2 * Math.PI * (CLK - st.refused.t) / 0.4));
+    return L;
+  }
+  function poleText(i) { const st = S[i]; return poleHidden(i) ? '? V' : Math.round(poleV(curAngle(st))) + ' V'; }
+
+  const el = (id) => document.getElementById(id);
+  const sceneSvg = el('scene'), art = el('art');
+  let TURN = {}, PTR = null, POLE = null, lastAng = null;
+  const ROT = { p1: 0, p2: 40, fa: 80 };
+  function drawDial(G, i, st, a) {
+    if (dialHidden(i)) return;
+    const m = dialMode(st), k = dialK(st), cx = DC[0], cy = DC[1], r = DR;
+    const P = (deg, rr) => [cx + rr * Math.sin(deg * Math.PI / 180), cy - rr * Math.cos(deg * Math.PI / 180)];
+    text(G.text, cx, 318, 'In step', 'tm12');
+    circle(G.dial, cx, cy, r, 'dialf');
+    // its name under it, so 'In step' stands alone over the window
+    text(G.text, cx, 422, m ? 'Synchroscope, ' + k : 'Synchroscope', 't13');
+    // the window: a band at twelve o'clock, 10° either side
+    const ro = r - 1.5, ri = r - 12;
+    path(G.dial, 'M' + pt(P(-WINDOW, ro)) + 'A' + ro + ' ' + ro + ' 0 0 1 ' + pt(P(WINDOW, ro)) + 'L' + pt(P(WINDOW, ri)) + 'A' + ri + ' ' + ri + ' 0 0 0 ' + pt(P(-WINDOW, ri)) + 'Z', 'win');
+    for (let a = 30; a < 360; a += 30) { const p0 = P(a, r - 6), p1 = P(a, r - 1.5); line(G.dial, p0[0], p0[1], p1[0], p1[1], 'tick'); }
+    if (!m) { text(G.text, cx, cy + 4.5, 'Not in use', 'kt'); return; }
+    const pg = add(G.dial, 'g');
+    K.fade(pg, a, 0);
+    line(pg, cx, cy + 8, cx, cy - r + 7, 'ptr');
+    circle(pg, cx, cy, 3.5, 'hub');
+    PTR = pg;
+    if (m === 'synced') { text(G.text, cx, 440, k + ' closed in step', 'tm12'); return; }
+    if (STEPS[i].noPole) return;   // the pole volts wait for the screen that explains them
+    K.fade(text(G.text, cx, 440, 'Across one pole', 'tm12'), a, 0);
+    POLE = text(G.text, cx, 457, poleText(i), 't15b');
+    K.fade(POLE, a, 0);
+  }
+  function paint() {
+    const i = at(), d = STEPS[i], st = S[i], lk = look(st), g = art;
+    meterSvg = sceneSvg;
+    g.textContent = '';
+    TURN = {}; PTR = null; POLE = null;
+    const G = {};
+    ['pale', 'live', 'sym', 'lamp', 'turn', 'dial', 'text', 'mark', 'key', 'hit'].forEach((n) => { G[n] = add(g, 'g'); });
+    // lines: pale underneath, bold ink over them as far as each is live
+    NODE_KEYS.forEach((n) => {
+      const N = NODES[n], lay = (layer, cls) => { if (N.bus) poly(layer, N.bus, cls + ' bus'); if (N.bar) poly(layer, N.bar, cls + ' board'); N.p.forEach((pp) => poly(layer, pp, cls)); };
+      lay(G.pale, 'ln');
+      if (lk.node[n] > 0.001) { const lg = add(G.live, 'g'); lay(lg, 'lv'); K.fade(lg, lk.node[n], 0); }
+    });
+    // sources and breakers
+    SETS.forEach((s) => { circle(G.sym, SRC[s].x, SRC[s].y, 16, 'sym'); text(G.sym, SRC[s].x, SRC[s].y + 5, s, 't15b'); });
+    rect(G.sym, 8, 26, 44, 28, 'sym', 3); text(G.sym, 30, 44.5, 'Shore', 't13');
+    DORDER.forEach((k) => drawDev(G.sym, k, lk.open[k], lk.node[DEV[k].b]));
+    // loads, their lamps, the motors' turning arrows and speeds
+    LORDER.forEach((l) => {
+      const P = LOAD[l], mi = motorInfo(st, l);
+      if (P.poles) { circle(G.sym, P.x, P.y, 14, 'sym'); text(G.sym, P.x, P.y + 5, 'M', 't15b'); }
+      else { circle(G.sym, P.x, P.y, 12, 'sym'); line(G.sym, P.x - 8.5, P.y - 8.5, P.x + 8.5, P.y + 8.5, 'sk'); line(G.sym, P.x - 8.5, P.y + 8.5, P.x + 8.5, P.y - 8.5, 'sk'); }
+      circle(G.lamp, P.lamp[0], P.lamp[1], 5, 'lamp');
+      K.fade(circle(G.lamp, P.lamp[0], P.lamp[1], 5, 'lamp on'), lk.node[P.node], 0);
+      if (!P.poles) { text(G.text, P.x, P.y + 30, P.name, 't13'); return; }
+      text(G.text, P.x, P.y + 38, P.name + ', ' + P.poles + '-pole', 't13');
+      if (!mi.on) { text(G.text, P.x, P.y + 53, 'Stopped', 'kt'); return; }
+      const fg = add(G.turn, 'g'), tg = add(fg, 'g');
+      arcArrow(tg, P.x, P.y, 21, !mi.rev, mi.rev ? 'turn bad' : 'turn', mi.rev ? 'turnh bad' : 'turnh');
+      K.fade(fg, lk.node[P.node], 0);
+      TURN[l] = { g: tg, cx: P.x, cy: P.y, w: (mi.rev ? -1 : 1) * (mi.n / 1800) * 180 };
+      text(G.text, P.x, P.y + 53, (fanHidden(i) && l === 'fa' ? '?' : String(Math.round(mi.n))) + ' rev/min', 't15b');
+      if (mi.rev) text(G.text, P.x, P.y + 68, 'backwards', 'dip');
+    });
+    drawDial(G, i, st, lk.dial);
+    // words on the sheet
+    const W = G.text;
+    text(W, 334, 14, '440 V, 60 Hz board', 'tm12', 'end');
+    text(W, 57, 119, 'Half A', 't13');
+    text(W, 288, 119, 'Half B', 't13');
+    DORDER.forEach((k) => {
+      const D = DEV[k];
+      if (D.h) text(W, D.x, D.y + 22, k, 'tg');
+      else if (sideOf(k) === 'R') text(W, D.x + 8, D.y + 4.5, k, 'tg', 'start');
+      else text(W, D.x - 8, D.y + 4.5, k, 'tg', 'end');
+    });
+    text(W, 200, 420, 'Emergency board', 'tm12', 'start');
+    // marks: the breaker a puzzle is about, the breaker to tap, a refused breaker
+    if (d.mark && st.res !== 'right') markDev(G.mark, d.mark, 1, 'ring', 4);
+    if (d.target && !st.acted) markDev(G.mark, d.target, lk.target, 'ring', 4);
+    if (st.refused) markDev(G.mark, st.refused.k, lk.flash, 'ring bad', 1);
+    drawKey(G.key, 486);
+    // touch areas
+    if (tapsOn(i) && !finished) DORDER.forEach((k) => { rect(G.hit, DEV[k].x - 20, DEV[k].y - 20, 40, 40, 'hit').dataset.dev = k; });
+    sceneSvg.setAttribute('aria-label', sheetAlt(i));
+    spin(0);
+  }
+  // The parts that turn: each motor's arrow, the synchroscope's pointer and its volts.
+  function spin(dt) {
+    const i = at(), st = S[i];
+    Object.keys(TURN).forEach((l) => {
+      const t = TURN[l];
+      ROT[l] = mod360(ROT[l] + dt * t.w);
+      t.g.setAttribute('transform', 'rotate(' + r3(ROT[l]) + ' ' + t.cx + ' ' + t.cy + ')');
+    });
+    const th = curAngle(st);
+    if (PTR) PTR.setAttribute('transform', 'rotate(' + r3(mod360(th)) + ' ' + DC[0] + ' ' + DC[1] + ')');
+    if (POLE) POLE.textContent = poleText(i);
+    const a = dialMode(st) ? Math.round(angMag(th)) : -1;
+    if (a !== lastAng) { lastAng = a; angleRO.set(angMag(th)); }
+  }
+
+  // ---------- words: the .say line and the sheet's text alternative ----------
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return '';
+    const A = srcsAt(st, 'busA'), B = srcsAt(st, 'busB'), feed = (a) => listOf(a) + (a.length > 1 ? ' feed' : ' feeds');
+    let s;
+    if (!A.length && !B.length) s = 'The whole board is dead.';
+    else if (st.dev.Q5) s = cap(feed(A)) + ' both halves.';
+    else s = (A.length ? cap(feed(A)) + ' half A' : 'Half A is dead') + ', and ' + (B.length ? feed(B) + ' half B.' : 'half B is dead.');
+    if (B.length && !srcsAt(st, 'em').length) s += ' The emergency board is dead.';
+    if (A.indexOf('shore') >= 0) {
+      if (st.sw) s += ' Two of shore’s phases are swapped, so every motor fed straight from the board runs backwards.';
+      if (st.sf !== BOARD_HZ) s += ' Shore sends ' + st.sf + ' Hz, so every motor fed straight from the board turns at five sixths of its speed.';
+    }
+    const m = dialMode(st), k = dialK(st);
+    if (m === 'live') s += k === 'Q5' ? ' Both sides of Q5 are live, so Q5 must wait until they are in step.' : ' Both sides of ' + k + ' are live, so it waits for synchronising.';
+    else if (m === 'sync') s += ' Synchronise is trimming ' + st.sync.inc + ' until the pointer sits near twelve o’clock.';
+    else if (m === 'synced') s += ' ' + k + ' closed with the pointer inside the window.';
+    return s;
+  }
+  function sheetAlt(i) {
+    const st = S[i], closed = DORDER.filter((k) => st.dev[k]);
+    const dark = LORDER.filter((l) => !srcsAt(st, LOAD[l].node).length).map((l) => LOAD[l].name.toLowerCase());
+    const back = MOTORS.filter((l) => motorInfo(st, l).rev).map((l) => LOAD[l].name.toLowerCase());
+    let s = 'A single-line sketch of an example board. Shore, G1 and G3 sit over half A and G2 over half B, with bus-tie Q5 between them and Q23 feeding the emergency board. ' + (closed.length ? 'Closed: ' + listOf(closed) + '.' : 'Every breaker is open.');
+    if (st.refused) s += ' ' + st.refused.k + ' was refused.';
+    if (back.length) s += ' Turning backwards: ' + listOf(back) + '.';
+    s += dark.length ? ' No supply: ' + listOf(dark) + '.' : ' Every load has supply.';
+    return s;
+  }
+  // The working panel: built once per screen visit, so each row fades in once, in turn.
+  let wkSt = null, STILL = false;
+  function drawWork(i, st) {
+    const wk = el('work'), d = STEPS[i], rows = !finished && d.work ? d.work() : null;
+    wk.hidden = !rows;
+    if (!rows) { wkSt = null; wk.textContent = ''; return; }
+    if (wkSt === st) return;
+    wkSt = st;
+    wk.textContent = '';
+    const moving = !instant() && !STILL;
+    rows.forEach((r) => {
+      const box = wk.appendChild(K.el('div', {}, [K.el('p', { class: 'wl' }, r[1]), K.el('p', { class: 'we' }, r[2].replace(/(\d) (V|Hz|s|rev\/min)\b/g, '$1\u00a0$2'))]));
+      if (moving) { box.className = 'wk-in'; box.style.animationDelay = r[0] + 's'; }
+    });
+  }
+  function richInto(node, s) {
+    node.textContent = '';
+    clean(s).split(/(\[\[[^\]]+\]\])/).forEach((part) => {
+      const m = /^\[\[(.+)\]\]$/.exec(part);
+      if (m) node.appendChild(K.el('span', { class: 'term' }, m[1]));
+      else if (part) node.appendChild(document.createTextNode(part));
+    });
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const idx = (v) => K.clamp(Math.round(v), 0, STEPS.length - 1);
+  const at = () => idx(stepper.get());
+  K.readout({ id: 'halfA', label: 'Half A', fmt: () => halfText(S[at()], 'busA'), into: '#outs' });
+  K.readout({ id: 'halfB', label: 'Half B', fmt: () => halfText(S[at()], 'busB'), into: '#outs' });
+  const angleRO = K.readout({ id: 'angle', label: 'Angle', fmt: (v) => (dialMode(S[at()]) ? Math.round(v) + '°' : 'Not in use'), into: '#outs' });
+  el('asdrawn').textContent = 'Every set runs. The pumps have four-pole motors and the fans six-pole.';
+  el('finish').textContent = FINISH;
+
+  // Dan takes over: any motion snaps to its end, and his move starts from there.
+  function takeOver(i) {
+    const st = S[i];
+    FAST = true;
+    try { runSeq(st, true); finishSync(st); } finally { FAST = false; }
+    st.tr = null; st.touched = true;
+  }
+  const syncBtn = K.button({ label: 'Synchronise', into: '#syncrow', press: () => {
+    const i = at(), st = S[i];
+    if (finished || !tapsOn(i) || dialMode(st) !== 'live') return;
+    takeOver(i);
+    if (dialMode(st) === 'live') startSync(st, st.dial, instant());
+    K.reveal(); K.refresh();
+  } });
+  function shoreAct(fn) {
+    const i = at();
+    if (finished || !tapsOn(i) || i < I.check) return;
+    takeOver(i);
+    const st = S[i];
+    fn(st); st.synced = null; st.acted = true;
+    K.reveal(); K.refresh();
+  }
+  const f60 = K.button({ label: '60 Hz', secondary: true, into: '#segF', press: () => shoreAct((st) => { st.sf = 60; }) });
+  const f50 = K.button({ label: '50 Hz', secondary: true, into: '#segF', press: () => shoreAct((st) => { st.sf = 50; }) });
+  const pOk = K.button({ label: 'Correct order', secondary: true, into: '#segP', press: () => shoreAct((st) => { if (st.sw) st.test = null; st.sw = false; }) });
+  const pSw = K.button({ label: 'Two swapped', secondary: true, into: '#segP', press: () => shoreAct((st) => { if (!st.sw) st.test = null; st.sw = true; }) });
+  const tBtn = K.button({ label: 'Phase sequence test', secondary: true, into: '#segT', press: () => shoreAct(testA) });
+  el('segT').appendChild(el('lamps'));
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function afterRight(i) { startSeq(S[i], STEPS[i].after); }
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: 0, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = 'That’s it.'; afterRight(i); }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); afterRight(i); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    if (st.pick === d.want) { st.res = 'right'; afterRight(i); } else st.res = 'wrong';
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#tools', press: () => {
+    const i = at(), d = STEPS[i];
+    if (finished || !d.show) return;
+    S[i] = fresh(i);
+    startSeq(S[i], d.demo);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+  } });
+
+  // One animation runs the board: motors turn while they have supply, the pointer creeps while a
+  // dial is up, and blades, lines and refusals move. With reduced motion (and while the
+  // self-test looks) everything stands at its end.
+  function isBusy(st) { return !!(st.tr && CLK - st.tr.t0 < 0.8) || !!(st.refused && CLK - st.refused.t < 1.3) || CLK - st.t0 < 0.7 || CLK - st.dialT < 0.5; }
+  function wants(st) { return isBusy(st) || !!st.seq || !!st.sync || Object.keys(TURN).length > 0 || dialMode(st) === 'live'; }
+  const anim = K.anim({ button: false, label: 'The board', step: (dt) => {
+    if (finished || instant()) return false;
+    CLK += dt;
+    const st = S[at()];
+    let dirty = runSeq(st, false);
+    if (st.sync && syncTick(st, dt)) dirty = true;
+    if (dirty) K.refresh();
+    else { const busy = isBusy(st); if (busy || wasBusy) paint(); wasBusy = busy; }
+    spin(dt);
+    return wants(S[at()]);
+  } });
+  function kick() { if (!instant() && !finished && wants(S[at()])) anim.play(); }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+  // The read-through's still of each step: the state its sentence ends on.
+  STEPS.forEach((d, i) => {
+    if (d.still === false) return;   // a question page that leaves its picture out of the guide (it must stay under 250 KB)
+    d.still = () => {
+      anim.pause(); FAST = true;
+      try {
+        S[i] = fresh(i);
+        const st = S[i];
+        if (!d.show) { st.res = 'right'; if (d.kind === 'pick') st.pick = d.want; }
+        startSeq(st, d.show ? d.demo : d.after);
+        (d.end || []).forEach((f) => f(st));
+        finishSync(st); st.tr = null; st.touched = true;
+      } finally { FAST = false; }
+      STILL = true;
+      try { K.refresh(); } finally { STILL = false; }
+    };
+  });
+
+  // ---------- tapping breakers ----------
+  sceneSvg.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('[data-dev]') : null;
+    if (!t || finished) return;
+    const i = at();
+    if (!tapsOn(i)) return;
+    takeOver(i);
+    tap(S[i], t.dataset.dev);
+    K.reveal();
+    K.refresh();
+  });
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const st = S[idx(p.step)];
+    return { halfA: halfText(st, 'busA'), halfB: halfText(st, 'busB'), angle: angMag(curAngle(st)) };
+  });
+  K.update((p) => {
+    const i = idx(p.step), d = STEPS[i];
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox');
+      if (d.show) { S[i] = fresh(i); startSeq(S[i], d.demo); }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const st = S[i], right = st.res === 'right', can = tapsOn(i) && !finished;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    richInto(task, d.show ? d.text : d.task);
+
+    // the interlock's refusal, and Synchronise beside it
+    // a space is kept for the rule line wherever a tap could be refused, and the line fades in
+    const rule = el('rule'), ruleKey = st.refused ? i + st.refused.k + st.refused.t : '';
+    rule.hidden = !(can || st.refused);
+    rule.classList.toggle('blank', !st.refused);
+    rule.textContent = st.refused ? st.refused.k + ' refused. ' + st.refused.rule : '';
+    if (ruleKey && ruleKey !== lastRule) { rule.classList.remove('in'); void rule.offsetWidth; rule.classList.add('in'); }
+    lastRule = ruleKey;
+    const m = dialMode(st), k = dialK(st), syncOn = can && !dialHidden(i) && (m === 'live' || m === 'sync'), srow = el('syncrow');
+    angleRO.el.hidden = dialHidden(i);
+    el('foot').textContent = 'An example board. G2 runs ' + nf(DF.G2) + ' Hz fast' + (i >= I.live ? ', G3 runs ' + nf(-DF.G3) + ' Hz slow and the check-sync window is ' + WINDOW + '°, all' : ' and G3 runs ' + nf(-DF.G3) + ' Hz slow, both') + ' example settings.';
+    srow.hidden = !syncOn;
+    if (syncOn && !lastSync) { srow.classList.remove('in'); void srow.offsetWidth; srow.classList.add('in'); }
+    lastSync = syncOn;
+    syncBtn.setLabel(m === 'sync' ? 'Synchronising ' + k : 'Synchronise ' + (k || ''));
+    syncBtn.el.disabled = m !== 'live';
+
+    // the shore panel
+    const A = srcsAt(st, 'busA'), onShore = A.indexOf('shore') >= 0;
+    el('shore').hidden = i < I.check;
+    el('shore').classList.toggle('tryme', !!d.panel && !st.acted);
+    el('mBV').textContent = (A.length ? 440 : 0) + ' V';
+    el('mBF').textContent = (A.length ? (onShore ? st.sf : BOARD_HZ) : 0) + ' Hz';
+    el('mSV').textContent = '440 V';
+    el('mSF').textContent = st.sf + ' Hz';
+    [[f60, st.sf === 60], [f50, st.sf === 50], [pOk, !st.sw], [pSw, st.sw]].forEach((x) => { x[0].el.setAttribute('aria-pressed', x[1] ? 'true' : 'false'); x[0].el.disabled = !can; });
+    tBtn.el.disabled = !can;
+    el('lOk').className = 'lampx ok' + (st.test === 'ok' ? ' lit' : '');
+    el('lBad').className = 'lampx bad' + (st.test === 'wrong' ? ' lit' : '');
+
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = say;
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('tools').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, n) => {
+      x.el.hidden = n >= opts.length;
+      if (n >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, opts[n]));   // one flex item, so the words wrap as one line of text
+      x.el.setAttribute('aria-pressed', st.pick === opts[n] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((n) => { BOX[n].hidden = +n !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? 'That’s it.' : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = f;
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    if (d.show) why.textContent = ''; else richInto(why, d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = d.kind === 'typed' && !right;   // a typed figure's working waits for Check
+
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    drawWork(i, st);
+    paint();
+    kick();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  K.check('Interlocking lets the shore supply connect only to a dead switchboard: Q4 closes on the dead board, and is refused while Q1, Q2 or Q3 is closed', () => {
+    const a = mkState({});
+    return tap(a, 'Q4') === 'closed' && SET_BRK.every((k) => { const b = mkState({ dev: { [k]: true } }); return tap(b, 'Q4') === 'refused' && b.refused.rule === R_DEAD && !b.dev.Q4; });
+  }, { source: IIMS });
+  K.check('The arrangement prevents shore being paralleled with any other supply: with Q4 closed, Q1, Q2 and Q3 are each refused', () =>
+    SET_BRK.every((k) => { const b = mkState({ dev: { Q4: true, Q5: true } }); return tap(b, k) === 'refused' && b.refused.rule === R_ON && !b.dev[k]; }));
+  K.check('The voltage waves must be in step at the instant the breaker closes: Q5 between two live halves 90° apart is refused, a tap 5° apart closes it by check-sync, a set’s breaker live to live is refused, and Synchronise closes Q5 only within 10° of in step', () => {
+    const w = mkState({ dev: { Q1: true, Q2: true } });
+    w.ph.G2 = w.ph.G1 + 5 - 360 * DF.G2 * CLK;
+    const inWin = tap(w, 'Q5') === 'closed' && w.dev.Q5;
+    const gs = mkState({ dev: { Q1: true } });
+    const setRef = tap(gs, 'Q3') === 'refused' && gs.refused.rule === R_SYNC && !gs.dev.Q3;
+    const b = mkState({ dev: { Q1: true, Q2: true } });
+    b.ph.G2 = b.ph.G1 + 90 - 360 * DF.G2 * CLK;
+    const refused = inWin && setRef && tap(b, 'Q5') === 'refused' && b.refused.rule === R_CHK && !b.dev.Q5 && b.dial === 'Q5';
+    if (!refused || !startSync(b, 'Q5', false)) return false;
+    const s = b.sync;
+    let g = 0, openOutside = true;
+    while (b.sync && g++ < 1000) { if (!b.dev.Q5 && angMag(b.sync.th) <= WINDOW && b.sync.closed) openOutside = false; syncTick(b, 0.02); if (!b.dev.Q5 && angMag(s.th) < 8 - 1e-9 && !s.closed) openOutside = false; }
+    return openOutside && angMag(s.from) > WINDOW && s.thClose != null && angMag(s.thClose) <= WINDOW && b.dev.Q5 && b.synced === 'Q5';
+  });
+  K.check('Worked by hand: ns = 120 f ÷ p gives the pumps 1800 and 1500 rev/min and the fans 1200 and 1000 (slips 1440, 1200 and 1500); across a pole 0 V in step and 508 V at 180° (slips 0, 254 and 440); Q5’s dial turns once every 1 ÷ 0.1 = 10 s and Q3’s once every 1 ÷ 0.05 = 20 s', () => {
+    const sl = (k) => STEPS[k].slips.map((x) => x.value).join();
+    return ns(60, 4) === 1800 && ns(50, 4) === 1500 && ns(60, 6) === 1200 && ns(50, 6) === 1000 && Math.round(1200 * 60 / 50) === 1440 &&
+      K.near(poleV(0), 0, 1e-9) && Math.round(poleV(180)) === 508 && Math.round(VPH) === 254 && Math.round(440 / Math.sqrt(3)) === 254 &&
+      K.near(1 / (DF.G2 - DF.G1), 10, 1e-9) && K.near(1 / (DF.G1 - DF.G3), 20, 1e-9) &&
+      STEPS[I.pole].answer === 508 && sl(I.pole) === '0,254,440' && STEPS[I.pole].want === '508 V' &&
+      STEPS[I.fan].answer === 1000 && sl(I.fan) === '1440,1200,1500' && STEPS[I.fan].want === '1000 rev/min';
+  });
+  K.check('On shore with two phases swapped every motor turns the other way; on 50 Hz shore every motor turns at five sixths of its 60 Hz speed', () => {
+    const a = mkState({ dev: { Q4: true, Q5: true }, sw: true }), b = mkState({ dev: { Q4: true, Q5: true }, sf: 50 }), c = mkState({ dev: { Q4: true, Q5: true } });
+    return MOTORS.every((l) => motorInfo(a, l).rev && !motorInfo(c, l).rev && motorInfo(c, l).on && K.near(motorInfo(b, l).n / motorInfo(c, l).n, 5 / 6, 1e-9));
+  });
+  K.check('Live to dead is a plain close: Q1 onto a dead board, Q5 onto dead half B, and Q23 onto the dead emergency board while on shore', () =>
+    tap(mkState({}), 'Q1') === 'closed' && tap(mkState({ dev: { Q1: true } }), 'Q5') === 'closed' && tap(mkState({ dev: { Q4: true, Q5: true, Q23: false } }), 'Q23') === 'closed' &&
+    STEPS[I.deadB].opts.indexOf(STEPS[I.deadB].want) >= 0 && STEPS[I.em].opts.indexOf(STEPS[I.em].want) >= 0);
+  K.check('Opening is always allowed, and what a breaker alone fed goes dead: with G1 feeding both halves through Q5, opening Q5 leaves half B, the fans and the emergency board dead and half A on G1', () => {
+    const s = mkState({ dev: { Q1: true, Q5: true } });
+    return tap(s, 'Q5') === 'opened' && !srcsAt(s, 'busB').length && !srcsAt(s, 'em').length && !motorInfo(s, 'fa').on && srcsAt(s, 'busA').join() === 'G1';
+  });
+  K.check('Closing the tie puts every set in parallel: after Synchronise closes Q5, half A and half B are both fed by G1, G3 and G2', () => {
+    const s = mkState({ dev: { Q1: true, Q3: true, Q2: true }, dial: 'Q5' });
+    startSync(s, 'Q5', true);
+    return s.dev.Q5 && ['busA', 'busB'].every((n) => ['G1', 'G3', 'G2'].every((g) => srcsAt(s, n).indexOf(g) >= 0));
+  });
+  K.check('The right answers sit in different places among the choices', () => new Set(DO.filter((i) => STEPS[i].kind === 'pick').map((i) => STEPS[i].opts.indexOf(STEPS[i].want))).size === 3);
+  K.check('Leaving shore: Q1 is refused while Q4 is closed; open Q4 and Q1 closes as a plain close; Q3 is then refused until synchronised', () => {
+    const s = mkState({ dev: { Q4: true, Q5: true } });
+    const r1 = tap(s, 'Q1') === 'refused' && s.refused.rule === R_ON;
+    tap(s, 'Q4');
+    const r2 = !s.dev.Q4 && tap(s, 'Q1') === 'closed';
+    const r3 = tap(s, 'Q3') === 'refused' && s.refused.rule === R_SYNC && dialMode(s) === 'live';
+    return r1 && r2 && r3;
+  });
+  K.check('Whatever order the breakers are tapped in, shore and a set never feed the same line', () => {
+    const key = (dv) => DORDER.map((k) => (dv[k] ? 1 : 0)).join('');
+    const first = mkState({}), seen = new Set([key(first.dev)]), q = [first];
+    while (q.length) {
+      const s = q.shift(), m = liveMap(s);
+      if (NODE_KEYS.some((n) => m[n].indexOf('shore') >= 0 && m[n].some((x) => x !== 'shore'))) return false;
+      DORDER.forEach((k) => {
+        const t = mkState({ dev: s.dev });
+        if (tap(t, k) === 'refused' && isSyncRule(t.refused.rule)) t.dev[k] = true;   // synchronised, then closed
+        if (!seen.has(key(t.dev))) { seen.add(key(t.dev)); q.push(t); }
+      });
+    }
+    return seen.size > 8;
+  });
+  K.check('Before an answer nothing gives it away: each puzzle opens unanswered, the pole volts show ? on screen ' + (I.pole + 1) + ' and the fans’ speed ? on screens ' + (I.hz + 1) + ' and ' + (I.fan + 1) + ', screen ' + (I.swap + 1) + ' opens with Q4 open and both pumps stopped, and screen ' + (I.deadB + 1) + ' with Q5 open', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      return DO.every((i) => S[i].res === null && S[i].pick === null) && poleHidden(I.pole) && fanHidden(I.fan) && fanHidden(I.hz) && !S[I.swap].dev.Q4 &&
+        !motorInfo(S[I.swap], 'p1').on && !motorInfo(S[I.swap], 'p2').on && !S[I.deadB].dev.Q5 && !S[I.oneSet].refused;
+    } finally { S = keep; }
+  });
+
+  K.ready();
+</script>
