@@ -17,7 +17,12 @@ changing code; it is the contract between modules.
 - Calm reading: narrow column, generous space, key terms highlighted in amber, colour only for meaning
   (ink = progress/controls, green = finished only, red = warnings/mistakes, teal = small labels,
   amber = what is due). The look is D4, "Claude's notes" (Dan's choice, 10 Oct): docs/ARCHITECTURE.md section 12.
-- Light mode by default; dark mode and text size live in reading settings. Phone first (360 px), desktop equally good.
+- Light mode by default; dark mode and text size live in reading settings.
+- Laptop first (Dan, 8 Dec: "I wont use my mobile for proper deep learning it will always be a laptop or a larger
+  screen"): design every screen for a laptop, 1280 to 1440 px wide and about 800 to 900 px tall, and use the width
+  for structure and for fuller explanations. The phone keeps only the daily review. Keep the D4 look; the layout and
+  lesson structure change. Existing lessons are re-laid for the laptop as they are; courses are rebuilt in the laptop
+  lesson format one at a time, starting with a pilot Dan approves (Number for electricians).
 - Nothing ever gets in the way: today's study is one tap away; no guilt mechanics.
 
 ## How to explain: copy this breakdown (Dan, 7 Dec 2026)
