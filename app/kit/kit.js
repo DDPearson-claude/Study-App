@@ -2084,7 +2084,7 @@
       var src = Array.prototype.map.call(document.body.querySelectorAll('script'), function (x) { return x.textContent; }).join('\n');
       var own = false, m, re = /\b(?:clientWidth|offsetWidth|innerWidth)\s*>=?\s*(\d{3,4})\b/g;
       while ((m = re.exec(src))) if (+m[1] >= 560) own = true;
-      wide = { box: box, col: K.el('div', { class: 'k-figcol' }), items: [], byEl: new Map(), byPh: new Map(), dirty: new Set(), mode: 'off', busy: false, mo: null, own: own };
+      wide = { box: box, col: K.el('div', { class: 'k-figcol' }), items: [], byEl: new Map(), byPh: new Map(), dirty: new Set(), mode: 'off', busy: false, mo: null, own: own, vars: {} };
       Array.prototype.forEach.call(box.children, function (el) { wide.dirty.add(el); });
       widePatch();
       if (window.MutationObserver) {
@@ -2176,12 +2176,13 @@
     var first = null;
     for (var k = box.firstElementChild; k; k = apply(nativeNextEl.get, k, [])) if (k !== col) { first = k; break; }
     var root = document.documentElement;
-    root.style.setProperty('--k-wide-rows', String(box.children.length + 1));
     // The picture column: as wide as the page's own column (its cap, where the page was tested in
     // a wide frame) when that leaves room for the words, else as wide as the phone's.
     var rem = parseFloat(getComputedStyle(root).fontSize) || 16, cap = wideCap * rem;
     var room = (apply(parentOf, box, []) || box).getBoundingClientRect().width - WIDE_GAP;
-    root.style.setProperty('--k-wide-col', (cap <= 36 * rem && room - cap >= WIDE_TEXT ? Math.round(cap) : WIDE_COL) + 'px');
+    var vars = { '--k-wide-rows': String(box.children.length + 1), '--k-wide-col': (cap <= 36 * rem && room - cap >= WIDE_TEXT ? Math.round(cap) : WIDE_COL) + 'px' };
+    // Set only when they change: a new value on the root restyles the whole page.
+    Object.keys(vars).forEach(function (k) { if (wide.vars[k] !== vars[k]) { wide.vars[k] = vars[k]; root.style.setProperty(k, vars[k]); moved = true; } });
     root.classList.toggle('k-wide-head', !!first && (first.id === 'count' || first.classList.contains('count')));
     return moved;
   }
