@@ -1934,7 +1934,9 @@
   // removeChild, replaceChild, after, before, replaceWith, next/previousElementSibling) act on
   // that place, so a body that moves its own pieces between screens still works.
   var WIDE_MIN = 700, WIDE_MEASURE = 46;   // px; rem
+  var WIDE_COL = 308, WIDE_GAP = 36, WIDE_TEXT = 340;   // px: the phone's column (a 340 px frame), the gap, the least for words
   var wide = null;                          // null: not tried yet; false: not a steps lesson
+  var wideCap = Infinity;                  // the page's own width cap (.pz max-width), in rem
   var nativeInsert = Node.prototype.insertBefore, nativeRemove = Node.prototype.removeChild;
   var nativeReplace = Node.prototype.replaceChild, nativeAppend = Node.prototype.appendChild;
   var nativeNextEl = Object.getOwnPropertyDescriptor(Element.prototype, 'nextElementSibling');
@@ -2069,6 +2071,7 @@
       // The body's own cap, so a page already laid out for a wide frame keeps its width alone.
       var cap = parseFloat(getComputedStyle(pz).maxWidth) / (parseFloat(getComputedStyle(root).fontSize) || 16);
       root.style.setProperty('--k-wide-measure', isFinite(cap) && cap > WIDE_MEASURE ? cap + 'rem' : WIDE_MEASURE + 'rem');
+      wideCap = isFinite(cap) ? cap : Infinity;
       // A body that picks its own layout from how wide it is (el('pz').clientWidth >= 620) drew for
       // the whole width: it keeps one column.
       var src = Array.prototype.map.call(document.body.querySelectorAll('script'), function (x) { return x.textContent; }).join('\n');
@@ -2167,6 +2170,11 @@
     for (var k = box.firstElementChild; k; k = apply(nativeNextEl.get, k, [])) if (k !== col) { first = k; break; }
     var root = document.documentElement;
     root.style.setProperty('--k-wide-rows', String(box.children.length + 1));
+    // The picture column: as wide as the page's own column (its cap, where the page was tested in
+    // a wide frame) when that leaves room for the words, else as wide as the phone's.
+    var rem = parseFloat(getComputedStyle(root).fontSize) || 16, cap = wideCap * rem;
+    var room = (apply(parentOf, box, []) || box).getBoundingClientRect().width - WIDE_GAP;
+    root.style.setProperty('--k-wide-col', (cap <= 36 * rem && room - cap >= WIDE_TEXT ? Math.round(cap) : WIDE_COL) + 'px');
     root.classList.toggle('k-wide-head', !!first && (first.id === 'count' || first.classList.contains('count')));
     return moved;
   }
