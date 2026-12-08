@@ -68,7 +68,7 @@ const LESSON = `<style>
     const s = p.step;
     el('count').textContent = 'Step ' + (s + 1) + ' of 4';
     task.textContent = ['This bar is one whole.', 'Cut it into equal pieces.', 'Words only on this screen. A fraction names a piece and then counts them.', 'The bar again.'][s];
-    scene.hidden = s === 2;
+    scene.toggleAttribute('hidden', s === 2);   // an <svg> has no .hidden property
     el('ctl').hidden = s === 2;
     el('replay').hidden = s !== 0;
     if (s === 0) { if (el('replay').nextElementSibling !== task) el('replay').after(task); }

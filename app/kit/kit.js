@@ -1941,10 +1941,13 @@
   var WIDE_COL = 308, WIDE_GAP = 36, WIDE_TEXT = 340;   // px: the phone's column (a 340 px frame), the gap, the least for words
   var wide = null;                          // null: not tried yet; false: not a steps lesson
   var wideCap = Infinity;                  // the page's own width cap (.pz max-width), in rem
-  var nativeInsert = Node.prototype.insertBefore, nativeRemove = Node.prototype.removeChild;
-  var nativeReplace = Node.prototype.replaceChild, nativeAppend = Node.prototype.appendChild;
-  var nativeNextEl = Object.getOwnPropertyDescriptor(Element.prototype, 'nextElementSibling');
-  var nativePrevEl = Object.getOwnPropertyDescriptor(Element.prototype, 'previousElementSibling');
+  // The DOM methods wide mode moves elements with, captured before a body runs (guarded: the
+  // unit tests load this file outside a browser).
+  var NODE_P = typeof Node !== 'undefined' && Node.prototype || {}, ELEM_P = typeof Element !== 'undefined' && Element.prototype || {};
+  var nativeInsert = NODE_P.insertBefore, nativeRemove = NODE_P.removeChild;
+  var nativeReplace = NODE_P.replaceChild, nativeAppend = NODE_P.appendChild;
+  var nativeNextEl = Object.getOwnPropertyDescriptor(ELEM_P, 'nextElementSibling');
+  var nativePrevEl = Object.getOwnPropertyDescriptor(ELEM_P, 'previousElementSibling');
   var WIDE_PIC_NAME = /(^|\s)(scene|figs?|[\w-]+-fig|pics?|picture|stage|plot|k-plot|diagram|drawing|gallery)(\s|$)/;
   var WIDE_READS = /(^|\s)(reads|readings)(\s|$)/;
   var WIDE_CTL_NAME = /(^|\s)(k-controls|k-readouts|ctls?)(\s|$)/;
@@ -2021,7 +2024,7 @@
     return null;
   }
   function widePatch() {
-    var NP = Node.prototype, EP = Element.prototype;
+    var NP = NODE_P, EP = ELEM_P;
     NP.insertBefore = function (node, ref) {
       var it = ref && wide && this === wide.box && wideHeld(ref);
       return nativeInsert.call(this, node, it ? it.ph : ref);
@@ -2072,17 +2075,17 @@
     if (wide !== null || !readyCalled || !document.body || document.readyState === 'loading') return;
     wide = false;
     var box = document.getElementById('stepbox');
-    if (!box || stages.length || box === document.body || !box.parentNode) return;
+    if (!box || stages.length || box === document.body || !box.parentNode || !nativeInsert || !nativeNextEl || !nativePrevEl) return;
     try {
       var pz = box.closest('.pz') || box.parentNode, root = document.documentElement;
       // The body's own cap, so a page already laid out for a wide frame keeps its width alone.
       var cap = parseFloat(getComputedStyle(pz).maxWidth) / (parseFloat(getComputedStyle(root).fontSize) || 16);
       root.style.setProperty('--k-wide-measure', isFinite(cap) && cap > WIDE_MEASURE ? cap + 'rem' : WIDE_MEASURE + 'rem');
       wideCap = isFinite(cap) ? cap : Infinity;
-      // A body that picks its own layout from how wide it is (el('pz').clientWidth >= 620) drew for
-      // the whole width: it keeps one column.
-      var src = Array.prototype.map.call(document.body.querySelectorAll('script'), function (x) { return x.textContent; }).join('\n');
-      var own = false, m, re = /\b(?:clientWidth|offsetWidth|innerWidth)\s*>=?\s*(\d{3,4})\b/g;
+      // A body that sizes itself by the frame's width (el('pz').clientWidth >= 620 in its script, vw
+      // units in its style) drew for a column as wide as the frame: it keeps one column.
+      var text = function (sel) { return Array.prototype.map.call(document.body.querySelectorAll(sel), function (x) { return x.textContent; }).join('\n'); };
+      var src = text('script'), own = /(^|[^\w.-])(\d*\.)?\d+vw\b/.test(text('style')), m, re = /\b(?:clientWidth|offsetWidth|innerWidth)\s*>=?\s*(\d{3,4})\b/g;
       while ((m = re.exec(src))) if (+m[1] >= 560) own = true;
       wide = { box: box, col: K.el('div', { class: 'k-figcol' }), items: [], byEl: new Map(), byPh: new Map(), dirty: new Set(), mode: 'off', busy: false, mo: null, own: own, vars: {} };
       Array.prototype.forEach.call(box.children, function (el) { wide.dirty.add(el); });
@@ -2180,7 +2183,10 @@
     // a wide frame) when that leaves room for the words, else as wide as the phone's.
     var rem = parseFloat(getComputedStyle(root).fontSize) || 16, cap = wideCap * rem;
     var room = (apply(parentOf, box, []) || box).getBoundingClientRect().width - WIDE_GAP;
-    var vars = { '--k-wide-rows': String(box.children.length + 1), '--k-wide-col': (cap <= 36 * rem && room - cap >= WIDE_TEXT ? Math.round(cap) : WIDE_COL) + 'px' };
+    var colPx = cap <= 36 * rem && room - cap >= WIDE_TEXT ? Math.round(cap) : WIDE_COL;
+    // Words with little more room than a phone's column get exactly the phone's column (a grid of
+    // tiles that fits the phone two to a row could otherwise be squeezed three to a row).
+    var vars = { '--k-wide-rows': String(box.children.length + 1), '--k-wide-col': colPx + 'px', '--k-wide-text': room - colPx < 360 ? WIDE_COL + 'px' : '42rem' };
     // Set only when they change: a new value on the root restyles the whole page.
     Object.keys(vars).forEach(function (k) { if (wide.vars[k] !== vars[k]) { wide.vars[k] = vars[k]; root.style.setProperty(k, vars[k]); moved = true; } });
     root.classList.toggle('k-wide-head', !!first && (first.id === 'count' || first.classList.contains('count')));
