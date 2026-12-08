@@ -47,6 +47,12 @@ answers, Ask Claude replies, and these chats. Its breakdown of a crammed logs sc
    expression again after every step**, so nothing happens off the page.
 8. **Tie each step to something he already knows**: "treat log p like an x, so 12x − 6x = 6x".
 9. **End on the result, then offer a similar problem to try.**
+**Always the easiest, simplest method** (Dan, 8 Dec: "I always want the easiest, simplest method every time"):
+before writing any working, ask whether a simpler well-known method gets the same answer in fewer steps,
+and teach that one (rise over run for a straight-line law, never two equations and elimination; reading a
+value off the graph; scaling a ratio; product over sum). A detour is a fault even when it is correct. When an
+assignment names a harder method (simultaneous equations by elimination), teach the simple method first,
+then show the named method once, as the same sum written another way.
 **Shortcuts he loves** (Dan, 7 Dec: "I love that method its so simple"): teach a well-known memory shortcut
 wherever one makes a method simpler, then use it in the worked steps. **Ohm's law is always the VIR
 triangle**: V at the top, I and R side by side at the bottom; cover the one you want, then side by side
