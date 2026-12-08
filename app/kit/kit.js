@@ -450,7 +450,7 @@
       try { updates[i](p, out); } catch (e) { fault('K.update', e); }
     }
     if (drags.length) syncDrags();
-    if (readyCalled) { figures(); wideLayout(); }
+    if (readyCalled) figures();
     heightSoon();
   }
   K.refresh = function () { run(); return K; };
@@ -1926,14 +1926,17 @@
   // screen: its words, pictures, controls and answers) and #nav. In a frame at least WIDE_MIN px
   // wide the kit lays #stepbox out in two columns: the pictures, with the controls and readouts
   // that work them, in a column on the right (.k-figcol, first in #stepbox), the words and answers
-  // on the left. A screen with no picture showing keeps one column, its text at a calm measure
-  // (46rem, or the body's own wider cap). In a narrower frame everything is back exactly where the
-  // body put it. Set up once the body's script has run and K.ready() was called; kept up to date
-  // as screens change (after each update, on DOM changes, on resize). Never on a page without
-  // #stepbox, or one laid out with K.stage. The body never has to know: a comment keeps each moved
-  // element's place, and the DOM calls a body makes relative to a moved element (insertBefore,
-  // removeChild, replaceChild, after, before, replaceWith, next/previousElementSibling) act on
-  // that place, so a body that moves its own pieces between screens still works.
+  // on the left. The picture column is as wide as a column the page was tested in (the phone's,
+  // or the page's own cap when there is room for it), so what is in it lays out as tested. A
+  // screen with no picture showing keeps one column, its words at a calm measure (46rem, or the
+  // page's own wider cap). In a narrower frame everything is back exactly where the body put it.
+  // Set up once the body's script has run and K.ready() was called, then kept up to date from the
+  // DOM changes a new screen makes (a microtask after the update that made them, so never inside
+  // an update's timed run) and on resize. Never on a page without #stepbox, nor one laid out with
+  // K.stage. The body never has to know: a comment keeps each moved element's place, and the DOM
+  // calls a body makes relative to a moved element (insertBefore, removeChild, replaceChild,
+  // after, before, replaceWith, next/previousElementSibling) act on that place, so a body that
+  // moves its own pieces between screens still works.
   var WIDE_MIN = 700, WIDE_MEASURE = 46;   // px; rem
   var WIDE_COL = 308, WIDE_GAP = 36, WIDE_TEXT = 340;   // px: the phone's column (a 340 px frame), the gap, the least for words
   var wide = null;                          // null: not tried yet; false: not a steps lesson
