@@ -1004,7 +1004,10 @@
       var need = val.scrollWidth;
       val.style.whiteSpace = '';
       if (need <= w + 1) return;
-      var px = parseFloat(getComputedStyle(val).fontSize), least = typeof r.value === 'number' ? 0.55 : 0.75;
+      // Words may wrap, so they shrink less; a value the page keeps on one line (white-space:
+      // nowrap) can't, so it shrinks as far as a number before it would spill out of its tile.
+      var cs = getComputedStyle(val), px = parseFloat(cs.fontSize);
+      var least = typeof r.value === 'number' || /^(nowrap|pre)$/.test(cs.whiteSpace) ? 0.55 : 0.75;
       val.style.fontSize = Math.max(px * least, Math.floor(px * w / need * 10) / 10) + 'px';
     }
     // A word value's tile widens to fit the widest word it has shown, at the smallest size fit()
@@ -1936,7 +1939,8 @@
   var nativeReplace = Node.prototype.replaceChild, nativeAppend = Node.prototype.appendChild;
   var nativeNextEl = Object.getOwnPropertyDescriptor(Element.prototype, 'nextElementSibling');
   var nativePrevEl = Object.getOwnPropertyDescriptor(Element.prototype, 'previousElementSibling');
-  var WIDE_PIC_NAME = /(^|\s)(scene|figs?|[\w-]+-fig|pics?|picture|stage|plot|k-plot|diagram|drawing)(\s|$)/;
+  var WIDE_PIC_NAME = /(^|\s)(scene|figs?|[\w-]+-fig|pics?|picture|stage|plot|k-plot|diagram|drawing|gallery)(\s|$)/;
+  var WIDE_READS = /(^|\s)(reads|readings|ro)(\s|$)/;
   var WIDE_CTL_NAME = /(^|\s)(k-controls|k-readouts|ctls?)(\s|$)/;
   var WIDE_CTL_ID = /^(ctls?\d*|ctl[A-Z]\w*|controls|switches)$/;
   var WIDE_KEY_NAME = /(^|\s)(key|keys|legend|k-legend|k-key)(\s|$)/;
@@ -1967,13 +1971,18 @@
     if (WIDE_CTL_NAME.test(c) || WIDE_CTL_ID.test(id)) return 'ctl';
     if (tag === 'figure') return wideDrawings(el).length && wideWords(el) <= 200 ? 'pic' : null;
     if (el.children.length && Array.prototype.every.call(el.children, function (k) { return k.classList.contains('k-readout'); })) return 'ctl';
+    // The page's own box of readings, right after the picture or its controls, goes with them.
+    if ((WIDE_READS.test(c) || WIDE_READS.test(id)) && prev && wideWords(el) <= 300) return 'ctl';
     // A picture's key, and the Play again row of a picture's animation, stay with it.
     if (WIDE_KEY_NAME.test(c) && prev && prev.kind === 'pic' && wideWords(el) <= 200) return 'key';
     if ((id === 'replay' || /(^|\s)replay(\s|$)/.test(c)) && prev && wideWords(el) <= 40) return 'key';
     if (!wideDrawings(el).length) return null;
     var words = wideWords(el);
     if (!words) return 'pic';
-    return (WIDE_PIC_NAME.test(c) || /^(wrap|fig|scene|pic|plot)/i.test(id)) && words <= 200 ? 'pic' : null;
+    if ((WIDE_PIC_NAME.test(c) || /^(wrap|fig|scene|pic|plot)/i.test(id)) && words <= 200) return 'pic';
+    // A card of drawings and the controls that work them, nothing else.
+    var kinds = Array.prototype.map.call(el.children, function (k) { return wideKind(k, null); });
+    return kinds.indexOf('pic') >= 0 && kinds.every(function (k) { return k === 'pic' || k === 'ctl'; }) ? 'pic' : null;
   }
   function wideTrack(el, kind) {
     var it = { el: el, kind: kind, ph: document.createComment(' k-figcol ') };
@@ -2058,9 +2067,14 @@
     try {
       var pz = box.closest('.pz') || box.parentNode, root = document.documentElement;
       // The body's own cap, so a page already laid out for a wide frame keeps its width alone.
-      var own = parseFloat(getComputedStyle(pz).maxWidth) / (parseFloat(getComputedStyle(root).fontSize) || 16);
-      root.style.setProperty('--k-wide-measure', isFinite(own) && own > WIDE_MEASURE ? own + 'rem' : WIDE_MEASURE + 'rem');
-      wide = { box: box, col: K.el('div', { class: 'k-figcol' }), items: [], byEl: new Map(), byPh: new Map(), dirty: new Set(), mode: 'off', busy: false, mo: null };
+      var cap = parseFloat(getComputedStyle(pz).maxWidth) / (parseFloat(getComputedStyle(root).fontSize) || 16);
+      root.style.setProperty('--k-wide-measure', isFinite(cap) && cap > WIDE_MEASURE ? cap + 'rem' : WIDE_MEASURE + 'rem');
+      // A body that picks its own layout from how wide it is (el('pz').clientWidth >= 620) drew for
+      // the whole width: it keeps one column.
+      var src = Array.prototype.map.call(document.body.querySelectorAll('script'), function (x) { return x.textContent; }).join('\n');
+      var own = false, m, re = /\b(?:clientWidth|offsetWidth|innerWidth)\s*>=?\s*(\d{3,4})\b/g;
+      while ((m = re.exec(src))) if (+m[1] >= 560) own = true;
+      wide = { box: box, col: K.el('div', { class: 'k-figcol' }), items: [], byEl: new Map(), byPh: new Map(), dirty: new Set(), mode: 'off', busy: false, mo: null, own: own };
       Array.prototype.forEach.call(box.children, function (el) { wide.dirty.add(el); });
       widePatch();
       if (window.MutationObserver) {
@@ -2174,7 +2188,7 @@
     wide.busy = true;
     try {
       wideSync();
-      var mode = document.documentElement.clientWidth < WIDE_MIN ? 'off' : wideShows() ? 'two' : 'solo';
+      var mode = document.documentElement.clientWidth < WIDE_MIN ? 'off' : !wide.own && wideShows() ? 'two' : 'solo';
       if (mode === 'two') changed = wideApply();
       else if (before === 'two') wideRestore();
       wide.mode = mode;
