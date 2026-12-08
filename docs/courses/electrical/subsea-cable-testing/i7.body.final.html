@@ -253,12 +253,14 @@
     + 'It cancels the wave going in, so the impedance dips. '
     + 'Last, say half a wavelength fits. There and back is a whole wavelength, so it arrives in step. It adds, so the impedance peaks.';
 
-  const W7A_P = parts(f7a.work);
+  // d is the distance there and back, worked out first, so each corner of the triangle holds one value.
+  const W7A_P = parts(f7a.work), D_L = 2 * LEN_M, D_L_S = grp(D_L);
   const RULE_TEXT = 'The rule to remember: the dips come every v ÷ 2L. Δf, said "delta f", is the gap between dips. '
     + 'v is the speed along the cable, and L is its length. The 2 is there because each wave goes there and back. '
-    + 'In the triangle, v sits on top, with 2L and Δf side by side. '
-    + 'Take String B, ' + LEN_M + ' m at ' + V_B_S + ' m/µs. First, cover Δf: Δf = v ÷ 2L. '
-    + 'Next, put in metres per second: Δf = ' + W7A_P[0] + '. Last, divide, then go up a rung to kHz: ' + W7A_P.slice(1).join(' = ') + '.';
+    + 'So 2L is just the distance there and back. Call it d. '
+    + 'Take String B, ' + LEN_M + ' m at ' + V_B_S + ' m/µs. First, work out d: d = 2 × ' + LEN_M + ' = ' + D_L_S + ' m. '
+    + 'In the triangle, v sits on top, with d and Δf side by side. Next, cover Δf: Δf = v ÷ d. '
+    + 'Then put in metres per second: Δf = ' + V_B_S + ' × 10⁶ ÷ ' + D_L_S + '. Last, divide, then go up a rung to kHz: ' + W7A_P.slice(1).join(' = ') + '.';
 
   const RING_TEXT = 'Now change the length. A longer cable fits more half wavelengths into the same band. So its dips crowd together. '
     + 'A shorter cable spreads them out.\n\n'
@@ -276,10 +278,10 @@
   const RIP_TEXT = 'The rule: a spot x metres away puts a ripple on the spectrum every v ÷ 2x. Here x is the distance from the set to the spot. '
     + 'The 2 is there because the echo goes there and back.\n\n'
     + 'Why a ripple? The echo is late by its round trip. So it drifts in and out of step as the frequency climbs. In step it adds. Out of step it takes away. '
-    + 'It is the same triangle as the dips, with 2x in place of 2L.';
-  const RIPW_TEXT = 'Take a spot ' + X_MAX + ' m away. In the triangle, v sits on top, with 2x and the ripple side by side. '
-    + 'First, cover the ripple: ripple = v ÷ 2x. '
-    + 'Next, put in the numbers: 2x = 2 × ' + X_MAX + ' = ' + X2 + ' m, so ripple = ' + V_B_S + ' × 10⁶ ÷ ' + X2 + '. '
+    + 'It is the same triangle as the dips. Only d changes: here d is 2x, there and back to the spot.';
+  const RIPW_TEXT = 'Take a spot ' + X_MAX + ' m away. First, work out d, the distance there and back: d = 2 × ' + X_MAX + ' = ' + X2 + ' m. '
+    + 'In the triangle, v sits on top, with d and the ripple side by side. Next, cover the ripple: ripple = v ÷ d. '
+    + 'Then put in the numbers: ripple = ' + V_B_S + ' × 10⁶ ÷ ' + X2 + '. '
     + 'Last, divide, then go up a rung to kHz: ' + RIP2_HZ + ' Hz = ' + fR23.text + '.';
 
   const SPOT_TEXT = "LIRA's software runs the rule backwards. It turns each ripple into a round trip. "
@@ -314,7 +316,7 @@
   const WK2_TEXT = 'Take these practice values. The software finds a ripple every ' + fRipO.text + '. Where is the change? '
     + "First, turn the ripple into a round trip. The round trip is just 1 ÷ the ripple's gap. "
     + 't = 1 ÷ ' + RIP_HZ + ' Hz = ' + fWt.text + '. '
-    + 'Next, cover 2x in the speed triangle: 2x = v × t = ' + V_B_S + ' × ' + fWt.value.toFixed(2) + ' = ' + W2X_S + ' m. '
+    + 'Next, use the speed triangle: d on top, v and t side by side. Cover d, the distance there and back: d = v × t = ' + V_B_S + ' × ' + fWt.value.toFixed(2) + ' = ' + W2X_S + ' m. '
     + 'Then halve it: x = ' + W2X_S + ' ÷ 2 = ' + fWx.text + ' from the OSS. Last, check it against TDR: ' + fWd.work + '.';
   const WK_READ = 'A ripple every ' + fRipO.text + ' means an echo with a round trip of ' + fWt.text + '. At ' + V_B_S + ' m/µs, that is '
     + fWx.work + ' from the OSS. That is within ' + fWd.text + " of TDR's " + f6b.text + '.';
@@ -326,14 +328,14 @@
   const PRE_7B = "From the OSS, L2's spot signature shows one spot at " + SPOT_OSS + ' m, DNORM negative and red. '
     + 'The B01 team then tests L2 from their end. Their spot is at ' + SPOT_B01 + ' m, also negative and red.';
   const Q7B = '(b) Determine where the B01 reading puts the spot, measured from the OSS.';
-  const W7A = ['First, cover Δf in the triangle: Δf = v ÷ 2L.', 'Next, put in metres per second: Δf = ' + W7A_P[0] + '.',
-    'Last, divide, then go up a rung to kHz: ' + W7A_P.slice(1).join(' = ') + '.'];
+  const W7A = ['First, work out d, the distance there and back: d = 2 × ' + LEN_M + ' = ' + D_L_S + ' m.', 'Next, cover Δf in the triangle: Δf = v ÷ d.',
+    'Then put in metres per second: Δf = ' + V_B_S + ' × 10⁶ ÷ ' + D_L_S + '.', 'Last, divide, then go up a rung to kHz: ' + W7A_P.slice(1).join(' = ') + '.'];
   const W7B = ['First, the B01 reading runs back from the far end.', 'Next, take it from the length: ' + parts(f7b.work.split(';')[0])[0] + '.',
     'Last, that is ' + f7b.text + ' from the OSS.'];
   const Q_CH = 'Another cable, open at the far end. Its velocity is ' + CH_V + ' m/µs, and its resonances are ' + CH_DF + ' kHz apart. Determine its length.';
   const CH_2L = grp(CH_V * 1e6 / CH_DF_HZ);
-  const WCH = ['First, cover 2L in the triangle: 2L = v ÷ Δf.', 'Next, divide in hertz: 2L = ' + CH_V + ' × 10⁶ ÷ ' + grp(CH_DF_HZ) + ' = ' + CH_2L + ' m.',
-    'Last, halve it: L = ' + CH_2L + ' ÷ 2 = ' + fChg.text + '.'];
+  const WCH = ['First, cover d, the distance there and back, in the triangle: d = v ÷ Δf.', 'Next, divide in hertz: d = ' + CH_V + ' × 10⁶ ÷ ' + grp(CH_DF_HZ) + ' = ' + CH_2L + ' m.',
+    'Last, d is 2L, so halve it: L = ' + CH_2L + ' ÷ 2 = ' + fChg.text + '.'];
   const AFTER_7B = 'Three readings point to one place: ' + SPOT_OSS + ' m, ' + f7b.text + " and TDR's " + f6b.text + '. '
     + 'The two LIRA readings are ' + fSpread.text + ' apart. LIRA can place a spot within ' + ACC_PCT + '% of the length. On String B, that is ' + fAcc.work + '. '
     + 'Testing from both ends gives the best sensitivity. Two ends that agree confirm the place.\n\n'
@@ -360,13 +362,13 @@
       still: () => { waveT = WAVE_END; drawWave(); } },
     { show: true, pic: 'use', vb: 290, dur: 3.8, name: 'When you use it', label: 'When you use it', text: USE_TEXT, terms: ['baseline'] },
     { show: true, pic: 'ring', vb: 352, dur: 4.0, name: 'Why a cable rings', label: 'Why a cable rings', text: WHY_TEXT, terms: ['upside down'] },
-    { show: true, pic: 'rule', vb: 296, dur: 3.6, name: 'The dips come every v ÷ 2L', label: 'The dips come every v ÷ 2L', text: RULE_TEXT, terms: ['the dips come every v ÷ 2L'] },
+    { show: true, pic: 'rule', vb: 350, dur: 4.0, name: 'The dips come every v ÷ 2L', label: 'The dips come every v ÷ 2L', text: RULE_TEXT, terms: ['the dips come every v ÷ 2L'] },
     { show: true, name: 'Length moves the dips', label: 'Length moves the dips', text: RING_TEXT, terms: ['crowd together'],
       read: RING_TEXT.split('\n\n').join(' ') + ' ' + READ_S,
       still: () => { extL = Math.round(L_MAX * 1000); farCtl.set('open'); lenCtl.set(LEN_KM); K.refresh(); } },
     { show: true, pic: 'wet', vb: 282, dur: 3.2, name: 'What a damaged spot does', label: 'What a damaged spot does', text: WET_TEXT, terms: ['the impedance dips at that spot'] },
     { show: true, pic: 'rip', vb: 296, dur: 3.6, name: 'The echo makes a ripple', label: 'The echo makes a ripple', text: RIP_TEXT, terms: ['every v ÷ 2x'] },
-    { show: true, pic: 'ripw', vb: 300, dur: 3.6, name: 'The ripple rule, worked', label: 'The ripple rule, worked', text: RIPW_TEXT, terms: ['cover the ripple'] },
+    { show: true, pic: 'ripw', vb: 332, dur: 4.0, name: 'The ripple rule, worked', label: 'The ripple rule, worked', text: RIPW_TEXT, terms: ['cover the ripple'] },
     { show: true, name: 'From ripple to spot', label: 'From ripple to spot', text: SPOT_TEXT, terms: ['spot signature'],
       read: SPOT_TEXT.split('\n\n').join(' ') + ' ' + READ_P, still: { x: SPOT_OSS, kind: 'water' } },
     { name: 'Check', label: 'Check', task: C_TASK, opts: [C_O1, C_O2, C_O3], want: C_O1, why: C_RIGHT },
@@ -726,7 +728,7 @@
       slips: [{ value: F('7a.slip').value, hint: 'That is v ÷ L. Each wave goes there and back, so the dips come every v ÷ 2L.' },
         { value: F('7a.slip3').value, hint: 'That is the first dip, where a quarter wavelength fits. The gap between dips is v ÷ 2L.' },
         { value: F('7a.slip2').value, hint: 'That uses ' + V_DEF + " m/µs, a default. Use String B's " + V_B_S + ' m/µs from 6(a).' }],
-      hint: 'Cover Δf in the triangle: Δf = v ÷ 2L. Put v in metres per second and L in metres.',
+      hint: 'First work out d = 2L, the distance there and back, in metres. Then cover Δf in the triangle: Δf = v ÷ d, with v in metres per second.',
       after: 'Turned round, the rule gives the length: L = v ÷ 2Δf = ' + fLenChk.work + ". With v from the cable's data, that checks the route record." },
     [i7B]: { id: '7b', fig: f7b, dec: 0, accept: [], work: () => W7B,
       slips: [{ value: F('7b.slip').value, hint: 'That is from B01. Take it from the length, ' + LEN_M + ' − ' + SPOT_B01 + '.' },
@@ -735,8 +737,8 @@
       after: AFTER_7B },
     [iCh]: { id: 'l7.changed', fig: fChg, dec: 0, accept: [], work: () => WCH,
       slips: [{ value: F('l7.changed.slip').value, hint: 'That is v ÷ Δf, which gives 2L, there and back. Halve it for L.' },
-        { value: F('l7.changed.slip2').value, hint: 'That divides by 4. Cover 2L: 2L = v ÷ Δf. Then halve it once.' }],
-      hint: 'Cover 2L in the triangle: 2L = v ÷ Δf, with Δf in hertz. Then halve it.',
+        { value: F('l7.changed.slip2').value, hint: 'That divides by 4. Cover d: d = v ÷ Δf. d is 2L, so halve it once.' }],
+      hint: 'Cover d, the distance there and back, in the triangle: d = v ÷ Δf, with Δf in hertz. d is 2L, so halve it.',
       after: 'It is longer than String B. So its resonances sit closer together, ' + CH_DF + ' kHz apart against ' + f7a.text + '.' },
   };
   const BOX = { [i7A]: '#ans-7a', [i7B]: '#ans-7b', [iCh]: '#ans-ch' };
@@ -891,19 +893,21 @@
       + 'Step 2, a quarter wavelength fits the cable: there and back is half a wavelength, so the wave arrives upside down and cancels, so the impedance dips. '
       + 'Step 3, half a wavelength fits: there and back is a whole wavelength, so the wave arrives in step and adds, so the impedance peaks.');
   }
-  // The rule, its symbols read out, then the triangle worked on String B.
-  const DF_LAB = { top: '_v_', l: '2_L_', r: 'Δ_f_' };
+  // The rule, its symbols read out, then worked on String B: d, there and back, first, then the triangle with one value a corner.
+  const DF_LAB = { top: '_v_', l: '_d_', r: 'Δ_f_' };
   function drawRule() {
     const A = (t) => arr(t);
     part(A(0.4), () => tx(170, 28, 'Δ_f_ = _v_ ÷ 2_L_', 'big'));
     part(A(0.8), () => { tx(170, 52, 'Δ_f_, "delta _f_": the gap between dips', 'mu'); tx(170, 72, '_v_: the speed, _L_: the length', 'mu'); });
-    part(A(1.3), () => triangle(66, 92, 108, 78, DF_LAB, 'r', true));
-    part(A(1.6), () => { tx(140, 110, '1  cover Δ_f_', 'tl', 'start'); tx(140, 132, '_v_ over 2_L_ is left', 't', 'start'); tx(140, 156, 'Δ_f_ = _v_ ÷ 2_L_', 'tb', 'start'); });
-    part(A(2.2), () => { tx(14, 200, '2  m/µs to m/s: × 10⁶', 'tl', 'start'); tx(14, 222, 'Δ_f_ = ' + W7A_P[0], 't', 'start'); });
-    part(A(2.8), () => { tx(14, 256, '3  divide, then up a rung to kHz', 'tl', 'start'); tx(14, 282, '= ' + W7A_P.slice(1).join(' = '), 'big nv', 'start'); });
+    part(A(1.3), () => { tx(14, 106, '1  work out _d_, there and back', 'tl', 'start'); tx(14, 128, '_d_ = 2 × ' + LEN_M + ' = ' + D_L_S + ' m', 't', 'start'); });
+    part(A(1.8), () => triangle(66, 146, 108, 78, DF_LAB, 'r', true));
+    part(A(2.1), () => { tx(140, 164, '2  cover Δ_f_', 'tl', 'start'); tx(140, 186, '_v_ over _d_ is left', 't', 'start'); tx(140, 210, 'Δ_f_ = _v_ ÷ _d_', 'tb', 'start'); });
+    part(A(2.6), () => { tx(14, 256, '3  m/µs to m/s: × 10⁶', 'tl', 'start'); tx(14, 278, 'Δ_f_ = ' + V_B_S + ' × 10⁶ ÷ ' + D_L_S, 't', 'start'); });
+    part(A(3.1), () => { tx(14, 312, '4  divide, then up a rung to kHz', 'tl', 'start'); tx(14, 338, '= ' + W7A_P.slice(1).join(' = '), 'big nv', 'start'); });
     picSvg.setAttribute('aria-label', 'The rule: Δf = v ÷ 2L. Δf, delta f, is the gap between dips; v is the speed and L the length. '
-      + 'The triangle has v on top, 2L and Δf side by side. Step 1, cover Δf: v over 2L is left, so Δf = v ÷ 2L. '
-      + 'Step 2, m/µs to m/s is × 10⁶: Δf = ' + W7A_P[0] + '. Step 3, divide, then up a rung to kHz: ' + W7A_P.slice(1).join(' = ') + '.');
+      + 'Step 1, work out d, the distance there and back: d = 2 × ' + LEN_M + ' = ' + D_L_S + ' m. '
+      + 'Step 2, the triangle has v on top, d and Δf side by side. Cover Δf: v over d is left, so Δf = v ÷ d. '
+      + 'Step 3, m/µs to m/s is × 10⁶: Δf = ' + V_B_S + ' × 10⁶ ÷ ' + D_L_S + '. Step 4, divide, then up a rung to kHz: ' + W7A_P.slice(1).join(' = ') + '.');
   }
   // A wet length: more capacitance, a dip in the impedance, part of each wave back.
   function drawWet() {
@@ -939,19 +943,21 @@
       + 'A cable with a spot on it: an arrow runs out to the spot and a smaller one runs back, the echo, late by its round trip. '
       + 'Below, a small wave with one ripple bracketed: at a crest the echo is in step and adds; at a trough it is out of step and takes away.');
   }
-  // The ripple rule worked on a spot 2300 m away, in the triangle: v on top, 2x and the ripple side by side.
-  const RIP_LAB = { top: '_v_', l: '2_x_', r: 'ripple' };
+  // The ripple rule worked on a spot 2300 m away: d, there and back, first, then the triangle, v on top, d and the ripple side by side.
+  const RIP_LAB = { top: '_v_', l: '_d_', r: 'ripple' };
   function drawRipW() {
     const A = (t) => arr(t);
     part(A(0.4), () => tx(170, 28, 'a spot ' + X_MAX + ' m away', 'big'));
-    part(A(0.8), () => tx(170, 52, '_v_ on top, 2_x_ and the ripple side by side', 'mu'));
-    part(A(1.3), () => triangle(66, 70, 108, 78, RIP_LAB, 'r', true));
-    part(A(1.6), () => { tx(140, 88, '1  cover the ripple', 'tl', 'start'); tx(140, 110, '_v_ over 2_x_ is left', 't', 'start'); tx(140, 134, 'ripple = _v_ ÷ 2_x_', 'tb', 'start'); });
-    part(A(2.2), () => { tx(14, 180, '2  put in the numbers', 'tl', 'start'); tx(14, 202, '2_x_ = 2 × ' + X_MAX + ' = ' + X2 + ' m', 't', 'start'); tx(14, 224, 'ripple = ' + V_B_S + ' × 10⁶ ÷ ' + X2, 't', 'start'); });
-    part(A(2.8), () => { tx(14, 258, '3  divide, then up a rung to kHz', 'tl', 'start'); tx(14, 284, '= ' + RIP2_HZ + ' Hz = ' + fR23.text, 'big nv', 'start'); });
-    picSvg.setAttribute('aria-label', 'A spot ' + X_MAX + ' m away. The triangle has v on top, 2x and the ripple side by side. '
-      + 'Step 1, cover the ripple: v over 2x is left, so ripple = v ÷ 2x. Step 2, put in the numbers: 2x = 2 × ' + X_MAX + ' = ' + X2 + ' m, so ripple = ' + V_B_S + ' × 10⁶ ÷ ' + X2 + '. '
-      + 'Step 3, divide, then up a rung to kHz: ' + RIP2_HZ + ' Hz = ' + fR23.text + '.');
+    part(A(0.8), () => tx(170, 52, '_d_: the distance there and back to the spot', 'mu'));
+    part(A(1.3), () => { tx(14, 88, '1  work out _d_, there and back', 'tl', 'start'); tx(14, 110, '_d_ = 2 × ' + X_MAX + ' = ' + X2 + ' m', 't', 'start'); });
+    part(A(1.8), () => triangle(66, 128, 108, 78, RIP_LAB, 'r', true));
+    part(A(2.1), () => { tx(140, 146, '2  cover the ripple', 'tl', 'start'); tx(140, 168, '_v_ over _d_ is left', 't', 'start'); tx(140, 192, 'ripple = _v_ ÷ _d_', 'tb', 'start'); });
+    part(A(2.6), () => { tx(14, 238, '3  put in the numbers', 'tl', 'start'); tx(14, 260, 'ripple = ' + V_B_S + ' × 10⁶ ÷ ' + X2, 't', 'start'); });
+    part(A(3.1), () => { tx(14, 294, '4  divide, then up a rung to kHz', 'tl', 'start'); tx(14, 320, '= ' + RIP2_HZ + ' Hz = ' + fR23.text, 'big nv', 'start'); });
+    picSvg.setAttribute('aria-label', 'A spot ' + X_MAX + ' m away. Step 1, work out d, the distance there and back to the spot: d = 2 × ' + X_MAX + ' = ' + X2 + ' m. '
+      + 'Step 2, the triangle has v on top, d and the ripple side by side. Cover the ripple: v over d is left, so ripple = v ÷ d. '
+      + 'Step 3, put in the numbers: ripple = ' + V_B_S + ' × 10⁶ ÷ ' + X2 + '. '
+      + 'Step 4, divide, then up a rung to kHz: ' + RIP2_HZ + ' Hz = ' + fR23.text + '.');
   }
   // DNORM: the sign gives the type, the colour the severity.
   function drawDn() {
@@ -977,33 +983,33 @@
     picSvg.setAttribute('aria-label', 'LIRA at the OSS, on L2. Four numbered steps. ' + SETUP.map((q, k) => (k + 1) + ', ' + q[0] + ': ' + q[1] + '.').join(' ')
       + ' Under them: 18 LIRA tests a cable, typically core to screen and core to core.');
   }
-  const SPEED_LAB = { top: '2_x_', l: '_v_', r: '_t_' };
+  const SPEED_LAB = { top: '_d_', l: '_v_', r: '_t_' };
   function drawWPlace() {
     const A = (t) => arr(t), tS = fWt.value.toFixed(2);
     part(A(0.4), () => tx(14, 18, 'a ripple every ' + fRipO.text + ', from the OSS', 'mu', 'start'));
     part(A(0.8), () => { tx(14, 48, '1  turn the ripple into a round trip', 'tl', 'start'); tx(14, 70, '_t_ = 1 ÷ ' + RIP_HZ + ' Hz = ' + fWt.text, 't', 'start'); });
     part(A(1.4), () => triangle(274, 92, 84, 62, SPEED_LAB, 'top', false));
-    part(A(1.6), () => { tx(14, 104, '2  cover 2_x_: multiply', 'tl', 'start'); tx(14, 126, '2_x_ = _v_ × _t_', 't', 'start'); tx(14, 148, '= ' + V_B_S + ' × ' + tS + ' = ' + W2X_S + ' m', 't', 'start'); });
-    part(A(2.2), () => { tx(14, 184, '3  halve it', 'tl', 'start'); tx(14, 210, '_x_ = ' + W2X_S + ' ÷ 2 = ' + fWx.text, 'big nv', 'start'); });
+    part(A(1.6), () => { tx(14, 104, '2  cover _d_, there and back', 'tl', 'start'); tx(14, 126, '_d_ = _v_ × _t_', 't', 'start'); tx(14, 148, '= ' + V_B_S + ' × ' + tS + ' = ' + W2X_S + ' m', 't', 'start'); });
+    part(A(2.2), () => { tx(14, 184, '3  halve it: _x_ = _d_ ÷ 2', 'tl', 'start'); tx(14, 210, '_x_ = ' + W2X_S + ' ÷ 2 = ' + fWx.text, 'big nv', 'start'); });
     part(A(2.8), () => { tx(14, 244, '4  check it against TDR', 'tl', 'start'); tx(14, 266, fWd.work, 't', 'start'); });
     part(A(3.3), () => tx(14, 296, 'then put the earths back on at both ends', 'mu', 'start'));
     picSvg.setAttribute('aria-label', 'A ripple every ' + fRipO.text + ', from the OSS. Step 1, turn the ripple into a round trip: t = 1 ÷ ' + RIP_HZ + ' Hz = ' + fWt.text + '. '
-      + 'Step 2, cover 2x in the speed triangle and multiply: 2x = v × t = ' + V_B_S + ' × ' + tS + ' = ' + W2X_S + ' m. '
-      + 'Step 3, halve it: x = ' + W2X_S + ' ÷ 2 = ' + fWx.text + '. Step 4, check it against TDR: ' + fWd.work + '. Then put the earths back on at both ends.');
+      + 'Step 2, the speed triangle has d on top, v and t side by side. Cover d, the distance there and back, and multiply: d = v × t = ' + V_B_S + ' × ' + tS + ' = ' + W2X_S + ' m. '
+      + 'Step 3, halve it, x = d ÷ 2: x = ' + W2X_S + ' ÷ 2 = ' + fWx.text + '. Step 4, check it against TDR: ' + fWd.work + '. Then put the earths back on at both ends.');
   }
   const PIC = { use: drawUse, ring: drawWhy, rule: drawRule, wet: drawWet, rip: drawRip, ripw: drawRipW, dn: drawDn, wsetup: drawWSetup, wplace: drawWPlace };
-  // Changed numbers, once solved: the same two steps as its working, in the triangle with 2L covered.
+  // Changed numbers, once solved: the same steps as its working, in the triangle with d, there and back, covered.
   (function solvedChanged() {
     const c = el('csvg'), keep = into;
     into = c.appendChild(K.svg('g'));
     try {
       triangle(66, 12, 108, 78, DF_LAB, 'l', true);
-      tx(140, 32, '1  cover 2_L_', 'tl', 'start'); tx(140, 54, '_v_ over Δ_f_ is left', 't', 'start'); tx(140, 78, '2_L_ = _v_ ÷ Δ_f_', 'tb', 'start');
-      tx(14, 118, '2  divide in hertz', 'tl', 'start'); tx(14, 140, '2_L_ = ' + CH_V + ' × 10⁶ ÷ ' + grp(CH_DF_HZ) + ' = ' + CH_2L + ' m', 't', 'start');
-      tx(14, 172, '3  halve it', 'tl', 'start'); tx(14, 198, '_L_ = ' + CH_2L + ' ÷ 2 = ' + fChg.text, 'big nv', 'start');
+      tx(140, 26, '1  cover _d_, there and back', 'tl', 'start'); tx(140, 48, '_v_ over Δ_f_ is left', 't', 'start'); tx(140, 72, '_d_ = _v_ ÷ Δ_f_', 'tb', 'start');
+      tx(14, 120, '2  divide in hertz', 'tl', 'start'); tx(14, 142, '_d_ = ' + CH_V + ' × 10⁶ ÷ ' + grp(CH_DF_HZ) + ' = ' + CH_2L + ' m', 't', 'start');
+      tx(14, 174, '3  _d_ is 2_L_, so halve it', 'tl', 'start'); tx(14, 200, '_L_ = ' + CH_2L + ' ÷ 2 = ' + fChg.text, 'big nv', 'start');
     } finally { into = keep; }
-    c.setAttribute('aria-label', 'The triangle with v on top, 2L and Δf side by side. Step 1, cover 2L: v over Δf is left, so 2L = v ÷ Δf. '
-      + 'Step 2, divide in hertz: 2L = ' + CH_V + ' × 10⁶ ÷ ' + grp(CH_DF_HZ) + ' = ' + CH_2L + ' m. Step 3, halve it: L = ' + CH_2L + ' ÷ 2 = ' + fChg.text + '.');
+    c.setAttribute('aria-label', 'The triangle with v on top, d and Δf side by side, where d is the distance there and back. Step 1, cover d: v over Δf is left, so d = v ÷ Δf. '
+      + 'Step 2, divide in hertz: d = ' + CH_V + ' × 10⁶ ÷ ' + grp(CH_DF_HZ) + ' = ' + CH_2L + ' m. Step 3, d is 2L, so halve it: L = ' + CH_2L + ' ÷ 2 = ' + fChg.text + '.');
   })();
   function paintPic() {
     const d = STEPS[at()];
@@ -1195,8 +1201,8 @@
     try { PIC[d.pic](); } finally { into = keepInto; T = keepT; }
     return earliest >= 0.35 && latest <= d.dur && d.dur >= 3 && d.dur <= 4.5;
   }));
-  K.check('Triangles: Δf = 168.0 × 10⁶ ÷ (2 × 2400) = 35 000 Hz; 2x = 4600 m gives 36 522 Hz; 2x = 168.0 × 11.44 = 1921.9 m, halved 961.0 m; 2L = 168 × 10⁶ ÷ 25 000 = 6720 m, halved 3360 m', () =>
-    Math.round(VS / (2 * LEN_M)) === 35000 && near(f7a.value, 35.0) && RIP2_HZ === '36 522' && near(r1(VS / X2 / 1000), fR23.value)
+  K.check('Triangles, d there and back first: d = 2 × 2400 = 4800 m, Δf = 168.0 × 10⁶ ÷ 4800 = 35 000 Hz; d = 2 × 2300 = 4600 m gives 36 522 Hz; d = 168.0 × 11.44 = 1921.9 m, halved 961.0 m; d = 168 × 10⁶ ÷ 25 000 = 6720 m, halved 3360 m', () =>
+    D_L === 4800 && D_L_S === '4800' && Math.round(VS / D_L) === 35000 && X2 === 4600 && Math.round(VS / (2 * LEN_M)) === 35000 && near(f7a.value, 35.0) && RIP2_HZ === '36 522' && near(r1(VS / X2 / 1000), fR23.value)
     && near(W2X, 1921.9) && near(r1(W2X / 2), fWx.value) && near(CH_V * 1e6 / CH_DF_HZ, 2 * fChg.value) && CH_2L === '6720' && near(r1(RIP_N / 1000), fRipO.value));
   K.check("Every slip lies outside its answer's accepted figures", () => Object.keys(SPEC).every((k) => {
     const sp = SPEC[k], tol = 0.5;

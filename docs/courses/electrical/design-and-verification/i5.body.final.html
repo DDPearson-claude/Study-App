@@ -184,6 +184,9 @@
     c.dct = r2(c.drop * c.c.ct);
   });
   const MAXMV = Math.floor(LIM * 1000 / (IBH * LH) * 100) / 100;   // rounded down
+  // The chase triangle's three single values: the drop in millivolts, mV/A/m, and the amp-metres, Ib × L.
+  const MVL = Math.round(LIM * 1000), AM = r2(IBH * LH);
+  const grp = (s) => String(s).replace(/\B(?=(\d{3})+(?!\d))/g, ',');   // 11500 -> 11,500; 1108.40 -> 1,108.40
   const C15 = CABLES['1.5'], C4 = CABLES['4'], C6 = CABLES['6'];
   const IT_MIN = r2(16 / CAH);                          // the heater's 16 A device, derated for 35 °C
   const CT_TOP = 230 + 70;                              // 230 + tp for 70 °C thermoplastic
@@ -258,7 +261,7 @@
     { show: true, name: 'Worked example', label: 'Worked example',
       text: 'A 3 kW heater runs on ' + LH + ' m of 70 °C thermoplastic singles, at 35 °C, Reference Method B. Does 1.5 mm² pass? First, cover I in the P, I, V triangle: Ib = 3000 ÷ ' + UN1 + ' = ' + f2(IBH) + ' A. Next, size it for current. With a 16 A device and Ca ' + CAH + ' for 35 °C, It ≥ 16 ÷ ' + CAH + ' = ' + f2(IT_MIN) + ' A, so 1.5 mm², rated ' + C15.it + ' A. Last, the drop at 1.5 mm²\'s ' + C15.mv + ' mV/A/m: ' + C15.mv + ' × ' + f2(IBH) + ' × ' + LH + ' ÷ 1000 = ' + fW85.text + '. That is over ' + f2(LIM) + ' V, so it fails.' },
     { show: true, name: 'Chase the volt drop', label: 'Chase the volt drop',
-      text: 'So chase the volt drop with a bigger cable. Which size is enough? Read the rule as a triangle. VD × 1000 sits at the top, with mV/A/m and Ib × L side by side below. Cover mV/A/m: the top is over the rest, so divide. First, put the ' + f2(LIM) + ' V limit in as VD: ' + f2(LIM) + ' × 1000 ÷ (' + f2(IBH) + ' × ' + LH + ') = ' + f2(MAXMV) + ' mV/A/m, the most that can pass. Next, 4.0 mm² is ' + C4.mv + ', over it: ' + fW4.text + ', a fail. Last, 6.0 mm² is ' + C6.mv + ', under it: ' + fW6.text + ', a pass.' },
+      text: 'So chase the volt drop with a bigger cable. Which size is enough? Make the rule a triangle of three single values. The drop in millivolts sits at the top. Below it, side by side, sit mV/A/m and the *amp-metres*: the current × the length. First, turn the ' + f2(LIM) + ' V limit into millivolts: ' + f2(LIM) + ' × 1000 = ' + grp(MVL) + ' mV. Next, work out the amp-metres: ' + f2(IBH) + ' × ' + LH + ' = ' + grp(f2(AM)) + ' A·m. Then cover mV/A/m. mV is over A·m, so divide: ' + grp(MVL) + ' ÷ ' + grp(f2(AM)) + ' = ' + f2(MAXMV) + ' mV/A/m, rounded down. That is the most that can pass. Next, 4.0 mm² is ' + C4.mv + ', over it: ' + fW4.text + ', a fail. Last, 6.0 mm² is ' + C6.mv + ', under it: ' + fW6.text + ', a pass.' },
     { show: true, name: 'A lightly loaded cable', label: 'A lightly loaded cable',
       text: 'The 6.0 mm² cable carries just ' + f2(IBH) + ' A of its ' + C6.it + ' A. Does it really drop ' + fW6.text + '? A little less. The table assumes the conductor is at its *maximum operating temperature*, 70 °C or 90 °C. It gets that hot only at full load. Less current means a cooler conductor, so less resistance and less drop. The factor *Ct* corrects the drop for this. Switch Ct on: ' + fW6.text + ' becomes ' + fCt6.text + '. Then try 4.0 mm², which failed at ' + fW4.text + '.',
       read: 'In 6.0 mm², Ct ' + C6.c.ct.toFixed(2) + ' takes the drop from ' + fW6.text + ' to ' + fCt6.text + '. In 4.0 mm² the heater circuit drops ' + fW4.text + ', over ' + f2(LIM) + ' V. With Ct ' + C4.c.ct.toFixed(2) + ' it drops ' + fCt4.text + ', inside.' },
@@ -528,14 +531,17 @@
     sc.setAttribute('aria-label', 'A formula triangle: P at the top, I and V at the bottom, with I covered, so P is over V: divide. Step 1: Ib = 3000 ÷ ' + UN1 + ' = ' + f2(IBH) + ' A. Step 2, size it for current: It ≥ 16 ÷ ' + CAH + ' = ' + f2(IT_MIN) + ' A, so 1.5 mm², rated ' + C15.it + ' A. Step 3, the drop: ' + C15.mv + ' × ' + f2(IBH) + ' × ' + LH + ' ÷ 1000 = ' + fW85.text + ', over ' + f2(LIM) + ' V, so 1.5 mm² fails.');
   }
   function drawChase() {
-    vbox(290);
-    triangle(82, 6, 160, 100, { t: ['VD', '× 1000'], l: 'mV/A/m', r: 'Ib × L' }, 'l');
-    tx(184, 34, 'cover mV/A/m:', 'mu'); tx(184, 56, 'the top is over', 'tb'); tx(184, 76, 'the rest,', 'tb'); tx(184, 98, 'so divide', 'tl');
-    rows([[134, '1  put the ' + f2(LIM) + ' V limit in as VD', 'tl'],
-      [156, '= ' + f2(LIM) + ' × 1000 ÷ (' + f2(IBH) + ' × ' + LH + ')', 't'], [178, '= ' + f2(MAXMV) + ' mV/A/m, the most that passes', 't'],
-      [206, '2  try 4.0 mm²: ' + C4.mv + ' is over ' + f2(MAXMV), 'tl'], [228, C4.mv + ' × ' + f2(IBH) + ' × ' + LH + ' ÷ 1000 = ' + fW4.text + ': fails', 'over'],
-      [256, '3  try 6.0 mm²: ' + C6.mv + ' is under ' + f2(MAXMV), 'tl'], [278, C6.mv + ' × ' + f2(IBH) + ' × ' + LH + ' ÷ 1000 = ' + fW6.text + ': passes', 'tb']]);
-    sc.setAttribute('aria-label', 'A formula triangle: VD × 1000 at the top, mV/A/m and Ib × L at the bottom, with mV/A/m covered, so the top is over the rest: divide. Step 1, the most that passes: ' + f2(LIM) + ' × 1000 ÷ (' + f2(IBH) + ' × ' + LH + ') = ' + f2(MAXMV) + ' mV/A/m, rounded down. Step 2, 4.0 mm² at ' + C4.mv + ' is over it: ' + fW4.text + ', fails. Step 3, 6.0 mm² at ' + C6.mv + ' is under it: ' + fW6.text + ', passes.');
+    vbox(390);
+    triangle(82, 6, 160, 100, { t: 'mV', l: 'mV/A/m', r: 'A·m' }, 'l');
+    tx(184, 34, 'cover mV/A/m:', 'mu'); tx(184, 56, 'mV is over A·m,', 'tb'); tx(184, 78, 'so divide', 'tl');
+    tx(184, 100, 'A·m: amp-metres', 'mu');
+    rows([[134, '1  turn the limit into millivolts', 'tl'], [156, f2(LIM) + ' × 1000 = ' + grp(MVL) + ' mV', 't'],
+      [184, '2  work out the amp-metres, Ib × L', 'tl'], [206, f2(IBH) + ' × ' + LH + ' = ' + grp(f2(AM)) + ' A·m', 't'],
+      [234, '3  cover mV/A/m: divide', 'tl'], [256, 'mV/A/m = ' + grp(MVL) + ' ÷ ' + grp(f2(AM)), 't'],
+      [278, '= ' + f2(MAXMV) + ' mV/A/m, the most that passes', 't'],
+      [306, '4  try 4.0 mm²: ' + C4.mv + ' is over ' + f2(MAXMV), 'tl'], [328, C4.mv + ' × ' + f2(IBH) + ' × ' + LH + ' ÷ 1000 = ' + fW4.text + ': fails', 'over'],
+      [356, '5  try 6.0 mm²: ' + C6.mv + ' is under ' + f2(MAXMV), 'tl'], [378, C6.mv + ' × ' + f2(IBH) + ' × ' + LH + ' ÷ 1000 = ' + fW6.text + ': passes', 'tb']]);
+    sc.setAttribute('aria-label', 'A formula triangle of three single values: the drop in millivolts at the top, mV/A/m and the amp-metres at the bottom, with mV/A/m covered, so mV is over A·m: divide. Step 1, turn the limit into millivolts: ' + f2(LIM) + ' × 1000 = ' + grp(MVL) + ' mV. Step 2, the amp-metres, Ib × L: ' + f2(IBH) + ' × ' + LH + ' = ' + grp(f2(AM)) + ' A·m. Step 3, divide: ' + grp(MVL) + ' ÷ ' + grp(f2(AM)) + ' = ' + f2(MAXMV) + ' mV/A/m, rounded down, the most that passes. Step 4, 4.0 mm² at ' + C4.mv + ' is over it: ' + fW4.text + ', fails. Step 5, 6.0 mm² at ' + C6.mv + ' is under it: ' + fW6.text + ', passes.');
   }
   function drawCtForm() {
     vbox(164);
@@ -861,6 +867,8 @@
     [0.5, 0.8, 1].every((pf) => { const g = geo(pf); return K.near((g.B.x - PO.x) / PS, R25 * pf + X25 * Math.sqrt(1 - pf * pf), 1e-9) && K.near(g.B.y, PO.y + PS * (R25 * g.s - X25 * g.c), 1e-9); }));
   K.check('The worked example: 13.04 A, 32.14 V, at most 10.37 mV/A/m, 12.19 V and 8.09 V, as the case file works them', () =>
     near(IBH, 13.04) && near(C15.drop, fW85.value) && near(MAXMV, fWmax.value) && near(C4.drop, fW4.value) && near(C6.drop, fW6.value) && MV4 > MAXMV && MV6 <= MAXMV);
+  K.check('The chase triangle\'s three single values: 11.50 V is 11,500 mV; 13.04 × 85 = 1,108.40 A·m; 11,500 ÷ 1,108.40 is 10.37 mV/A/m, rounded down', () =>
+    MVL === 11500 && near(AM, 1108.4) && grp(MVL) === '11,500' && grp(f2(AM)) === '1,108.40' && near(Math.floor(MVL / AM * 100) / 100, MAXMV) && near(MAXMV, 10.37));
   K.check('The recall and the check: 19.8 V against 19.75 V; 16.20 V, and the slip 12.40 V, as the case file works them', () =>
     near(RC_T, 19.8) && near(r2(RC.u * 0.05), fR.value) && RC_T > fR.value && near(r2(CK.c + CK.s), fC.value) && near(r2(CK.c + r2(CK.s / RT3)), fC1.value) && fC.value <= LIM3 && fC.value > LIM);
   K.check('Part (g) from the rule: 4.00 + 4.21 + 1.24 = 9.45 V (2.36%); the other reading 10.36 V; slips 5.45, 8.21 and 7.76 V; with Ct 3.96 + 1.19, 9.15 V', () => {

@@ -216,7 +216,7 @@
     'Last, divide: ' + f2(CC.root) + ' ÷ ' + K70 + ' = ' + f2(CK.right) + ' mm². The 2.5 mm² cpc holds.'];
   const W_2C = ['First, check the time at the Cmin current from 2(b): ' + f2b.text + '.',
     { note: 'That is past ' + IA25 + ' A, so the 25 A type C opens within 0.1 s.' },
-    'Next, cover I in the triangle at Cmax: ' + UO + ' × ' + CMAX + ' ÷ ' + f3(f2a.value) + ' = ' + f2cI.text + '.',
+    'Next, cover I in the VIR triangle at Cmax: ' + UO + ' × ' + CMAX + ' = ' + VH + ' V, and ' + VH + ' ÷ ' + f3(f2a.value) + ' = ' + f2cI.text + '.',
     'Then square and multiply: ' + f2(f2cI.value) + '² × 0.1 = ' + C2c.heat + '.',
     'Then take the root: √' + C2c.heat + ' = ' + f2(C2c.root) + '.',
     'Last, divide by k: ' + f2(C2c.root) + ' ÷ ' + K90 + ' = ' + f2c.text + '. ' + f2c.text + ' is under the 2.5 mm² fitted, so it satisfies.'];
@@ -227,7 +227,7 @@
     'Next, add Ze: Zs at DBL2 = ' + f3z.work + '.',
     'Then check the time, at Cmin: ' + f3imin.work + '.',
     { note: 'That is far past ' + IA10 + ' A, so the breaker opens within 0.1 s.' },
-    'Then cover I at Cmax: ' + f3imax.work + '.',
+    'Then cover I at Cmax: ' + UO + ' × ' + CMAX + ' = ' + VH + ' V, and ' + VH + ' ÷ ' + f3(f3z.value) + ' = ' + f3imax.text + '.',
     'Next, square and multiply: ' + f2(f3imax.value) + '² × 0.1 = ' + C3f.heat + '.',
     'Then take the root: √' + C3f.heat + ' = ' + f2(C3f.root) + '.',
     'Last, divide by the armour\'s k: ' + f2(C3f.root) + ' ÷ ' + KST + ' = ' + f3f.text + '. ' + f3f.text + ' is under the ' + AARM + ' mm² armour, so the armour can be the cpc.'];
@@ -237,7 +237,9 @@
     'Then check the time, at Cmin: ' + VL + ' ÷ ' + f3(CH.zs) + ' = ' + f2(CH.imin) + ' A.',
     { note: 'That is over ' + CH.ia + ' A, so the breaker opens within 0.1 s.' },
     'Then cover I at Cmax: ' + VH + ' ÷ ' + f3(CH.zs) + ' = ' + f2(CH.imax) + ' A.',
-    'Last, cover t in the heat triangle: t = ' + K90 + '² × ' + CH.s + '² ÷ ' + f2(CH.imax) + '² = ' + NUM(CHT.top) + ' ÷ ' + f2(CHT.bot) + ' = ' + fCh.text + '. ' + fCh.text + ' is far longer than 0.1 s, so the breaker protects them.'];
+    'Next, work the top of t = k² × S² ÷ I²: ' + K90 + '² × ' + CH.s + '² = ' + CHT.k2 + ' × ' + CHT.s2 + ' = ' + NUM(CHT.top) + '.',
+    'Then square the current: ' + f2(CH.imax) + '² = ' + f2(CHT.bot) + '.',
+    'Last, divide: t = ' + NUM(CHT.top) + ' ÷ ' + f2(CHT.bot) + ' = ' + fCh.text + '. ' + fCh.text + ' is far longer than 0.1 s, so the breaker protects them.'];
   const whyOf = (w) => w.map((x) => (typeof x === 'string' ? x : x.note)).join(' ');
 
   // The demonstration screens' words. *term* is a key term, in amber.
@@ -255,8 +257,8 @@
     'Take ' + SC.len + ' m of 2.5 mm² twin and earth, 90 °C, with ' + SC.pscc + ' A measured at the origin. First, cover Zs in the triangle: Ze(l/n) = ' + UO + ' ÷ ' + SC.pscc + ' = ' + f3(SC.ze) + ' Ω. Next, R1+Rn = ' + R25 + ' × ' + M90 + ' × ' + SC.len + ' = ' + f2(SCR) + ' mΩ. One rung up, that is ' + f3(SC.r) + ' Ω. Last, Zs(l/n) = ' + f3(SC.ze) + ' + ' + f3(SC.r) + ' = ' + f3(SC.zs) + ' Ω.';
   const T_SCI = 'Which short-circuit current counts? The same two as before, from the same triangle: cover I, so I = V ÷ Zs(l/n). The least current sets how fast the device opens. The greatest goes into the heat check. A 20 A RCBO protects this circuit. It opens within 0.1 s from ' + SC.rcbo + ' A.\n\n' +
     'First, the least: ' + UO + ' × ' + CMIN + ' = ' + VL + ' V, and ' + VL + ' ÷ ' + f3(SC.zs) + ' = ' + f2(SC.imin) + ' A. That is over ' + SC.rcbo + ' A, so t is 0.1 s. Next, the greatest: ' + UO + ' × ' + CMAX + ' = ' + VH + ' V. Last, divide: ' + VH + ' ÷ ' + f3(SC.zs) + ' = ' + f2(SC.imax) + ' A.';
-  const T_SCT = 'How long can the live conductors carry ' + f2(SC.imax) + ' A? Turn the heat rule round. Put it in a triangle: *k²S²* on top, I² and t side by side below. Cover t: *t = k²S² ÷ I²*. If t is longer than the device takes, the cable holds out. For 90 °C thermosetting copper, k is ' + K90 + '.\n\n' +
-    'First, ' + K90 + '² × 2.5² = ' + NUM(SCT.top) + '. Next, ' + f2(SC.imax) + '² = ' + f2(SCT.bot) + '. Last, ' + NUM(SCT.top) + ' ÷ ' + f2(SCT.bot) + ' = ' + f2(SC.t) + ' s. That is far longer than the RCBO\'s 0.1 s, so they are safe.';
+  const T_SCT = 'How long can the live conductors carry ' + f2(SC.imax) + ' A? Turn the heat rule round to give the time. The rule to remember: *t = k²S² ÷ I²*, said "k squared S squared, divided by I squared". If t is longer than the device takes, the cable holds out. For 90 °C thermosetting copper, k is ' + K90 + '.\n\n' +
+    'First, put in k, S and I: t = ' + K90 + '² × 2.5² ÷ ' + f2(SC.imax) + '². Next, work the top: ' + SCT.k2 + ' × ' + SCT.s2 + ' = ' + NUM(SCT.top) + '. Then square the current: ' + f2(SC.imax) + '² = ' + f2(SCT.bot) + '. Last, divide: ' + NUM(SCT.top) + ' ÷ ' + f2(SCT.bot) + ' = ' + f2(SC.t) + ' s. That is far longer than the RCBO\'s 0.1 s, so they are safe.';
   const T_ICN = 'Can the device break the biggest fault where it sits? *IPF* is that biggest fault current: the larger of the earth fault and the short circuit. *Icn* is the breaker\'s breaking capacity, the most it can break. It is marked on it. The rule to remember: *IPF ≤ Icn*.\n\nOn a three-phase board, the biggest fault is across all three lines. It is about twice the fault from one line.\n\n' +
     'Take a three-phase board with Ze ' + ZEX + ' Ω. First, cover I in the VIR triangle: ' + UO + ' ÷ ' + ZEX + ' = ' + BC.one + ' A. One rung up, that is ' + BC.kA + ' kA. Next, double it for all three lines: 2 × ' + BC.kA + ' = ' + BC.ipf + ' kA. Last, compare. ' + BC.ipf + ' kA is over ' + BC.low + ' kA, so a ' + BC.low + ' kA breaker fails. It is under ' + BC.ok + ' kA, so a ' + BC.ok + ' kA one passes.';
 
@@ -400,7 +402,7 @@
         { value: f2c2.value, hint: 'You used 0.4 s. That is the longest time allowed. Even the least current, ' + f2b.text + ', opens the breaker within 0.1 s.' },
         { value: f2c3.value, hint: K70 + ' is the k for 70 °C thermoplastic. These are 90 °C thermosetting, so k is ' + K90 + '.' },
       ],
-      hint: 'First cover I in the VIR triangle at Cmax: ' + UO + ' × ' + CMAX + ' ÷ Zs. Then S = √(I²t) ÷ k.',
+      hint: 'First, the voltage at Cmax: ' + UO + ' × ' + CMAX + ' = ' + VH + ' V. Then cover I in the VIR triangle: I = ' + VH + ' ÷ Zs. Then S = √(I²t) ÷ k.',
       rightNote: (r) => (differs(r, f2c) ? f2(A2c.acc) + ' mm² comes from Zs taken as 0.37 Ω. Worked from ' + f2a.text + ' it is ' + f2c.text + '.' : ''),
       after: 'Take the starter-to-motor leg as ' + F('p.legLen').value.toFixed(1) + ' m for practice. Zs at the motor is then ' + fAtM.text + '. ' + UO + ' × ' + CMAX + ' ÷ ' + f3(fAtM.value) + ' = ' + f2(LEG.i) + ' A, so S = √(' + f2(LEG.i) + '² × 0.1) ÷ ' + K90 + ' = ' + f2(LEG.s) + ' mm². Its 1.5 mm² cpc holds too. The 25 A breaker at DBP2 guards this smaller leg against fault current. That works because the leg can take the fault\'s heat. Regulation 434.2.1 sets the conditions for a device placed upstream of a step down in size.' },
     [i2e]: { id: '2e', fig: f2e, unit: 'kA', accept: [ICN],
@@ -430,7 +432,7 @@
         { value: fCh2.value, hint: 'Square the area as well: k² × S².' },
         { value: fCh3.value, hint: 'You left out the ' + M90 + ' multiplier.' },
       ],
-      hint: 'First cover Zs in the triangle: Ze(l/n) = ' + UO + ' ÷ ' + CH.pscc + '. Then the greatest current, and cover t in the heat triangle: t = k²S² ÷ I².',
+      hint: 'First cover Zs in the triangle: Ze(l/n) = ' + UO + ' ÷ ' + CH.pscc + '. Then the greatest current, at Cmax. Then t = k²S² ÷ I²: work the top, then divide by the current squared.',
       rightNote: () => '',
       after: '' },
   };
@@ -480,7 +482,6 @@
   const TRI_I = { labels: ['V', 'I', 'Zs'], cover: 'I', say: 'Cover I: I = V ÷ Zs', name: 'The VIR triangle' };
   const TRI_Z = { labels: ['V', 'I', 'Zs'], cover: 'Zs', say: 'Cover Zs: Zs = V ÷ I', name: 'The VIR triangle' };
   const TRI_E = { labels: ['V', 'I', 'Ze'], cover: 'I', say: 'Cover I: I = V ÷ Ze', name: 'The VIR triangle' };
-  const TRI_T = { labels: ['k²S²', 'I²', 't'], cover: 't', say: 'Cover t: t = k²S² ÷ I²', name: 'The heat triangle' };
   function triSvg(t) {
     const g = K.svg('svg', { viewBox: '0 0 160 100', role: 'img', 'aria-label': t.name + ': ' + t.labels[0] + ' at the top, ' + t.labels[1] + ' and ' + t.labels[2] + ' side by side below, ' + t.cover + ' covered. ' + t.say + '.' });
     const add2 = (tag, a, s) => { const n = K.svg(tag, a); if (s != null) n.textContent = s; g.appendChild(n); return n; };
@@ -530,11 +531,12 @@
       ['1  Least, at Cmin: ' + UO + ' × ' + CMIN + ' = ' + VL + ' V', 'I = ' + VL + ' ÷ ' + f3(SC.zs) + ' = ' + f2(SC.imin) + ' A: over ' + SC.rcbo + ' A, so 0.1 s'],
       ['2  Greatest, at Cmax: ' + UO + ' × ' + CMAX + ' = ' + VH + ' V', 'I = ' + VH + ' ÷ ' + f3(SC.zs)],
       ['3  Divide', 'I = ' + f2(SC.imax) + ' A, for the heat check']] },
-    [iScT]: { tri: TRI_T, h: '2.5 mm² copper, 90 °C thermosetting: k = ' + K90 + ', I = ' + f2(SC.imax) + ' A', lines: [
-      ['', 't = ' + K90 + '² × 2.5² ÷ ' + f2(SC.imax) + '²'],
-      ['1  Work the top: ' + SCT.k2 + ' × ' + SCT.s2 + ' = ' + NUM(SCT.top), 't = ' + NUM(SCT.top) + ' ÷ ' + f2(SC.imax) + '²'],
-      ['2  Square the current: ' + f2(SC.imax) + '² = ' + f2(SCT.bot), 't = ' + NUM(SCT.top) + ' ÷ ' + f2(SCT.bot)],
-      ['3  Divide', 't = ' + f2(SC.t) + ' s, far longer than the RCBO\'s 0.1 s']] },
+    [iScT]: { h: '2.5 mm² copper, 90 °C thermosetting: k = ' + K90 + ', I = ' + f2(SC.imax) + ' A', lines: [
+      ['', 't = k² × S² ÷ I²'],
+      ['1  Put in k, S and I', 't = ' + K90 + '² × 2.5² ÷ ' + f2(SC.imax) + '²'],
+      ['2  Work the top: ' + K90 + '² × 2.5² = ' + SCT.k2 + ' × ' + SCT.s2 + ' = ' + NUM(SCT.top), 't = ' + NUM(SCT.top) + ' ÷ ' + f2(SC.imax) + '²'],
+      ['3  Square the current: ' + f2(SC.imax) + '² = ' + f2(SCT.bot), 't = ' + NUM(SCT.top) + ' ÷ ' + f2(SCT.bot)],
+      ['4  Divide', 't = ' + f2(SC.t) + ' s, far longer than the RCBO\'s 0.1 s']] },
     [iIcn]: { tri: TRI_E, h: 'A three-phase board: Ze = ' + ZEX + ' Ω', lines: [
       ['', 'IPF ≤ Icn'],
       ['1  One line: cover I, ' + UO + ' ÷ ' + ZEX, 'I = ' + BC.one + ' A, one rung up ' + BC.kA + ' kA'],
@@ -620,7 +622,7 @@
   const XNOTE = 'The Cmax dot crosses first, near ' + fXmax.text + '. So a check at Cmin would pass a cpc that fails.';
   const ON = { scen: [i2c, i2e, i3f], carryA: [i2c], carryB: [i2e], carryC: [i3f], assume: [i2c, i2e, i3f, iCh],
     plot: [iWhy], dotkey: [iWhy], tnote: [iWhy], ctl: [iWhy], outs: [iWhy], barwrap: [iWhy], say: [iWhy], xnote: [iWhy],
-    tri: [iCur, iLoop, iScI, iScT, iIcn], wsteps: [iFor, iHeat, iRule, iCur, iWk, iLoop, iScI, iScT, iIcn], wnote: [iRule],
+    tri: [iCur, iLoop, iScI, iIcn], wsteps: [iFor, iHeat, iRule, iCur, iWk, iLoop, iScI, iScT, iIcn], wnote: [iRule],
     warn2: [iFor], picks: [iR, iChk],
     'ans-2c': [i2c], 'ans-2e': [i2e], 'ans-3f': [i3f], 'ans-ch': [iCh], wr1: [iB1], keep: [iK], fin: [iK] };
 

@@ -220,7 +220,7 @@
   const A_E40 = +emfAt(40).toFixed(1);                           // 86.8 V
   const A_T40 = +torqueAt(40).toFixed(2);                        // 3.46 N m
   const A_PHI = +(PHI0 * 1000).toFixed(1);                       // 13.4 mWb
-  const MU_SLIPS = (B, H) => [{ value: +(B / H).toPrecision(3), hint: 'That is B ÷ H. In the triangle μ0 sits under B too, so divide by μ0 as well.' },
+  const MU_SLIPS = (B, H) => [{ value: +(B / H).toPrecision(3), hint: 'That is B ÷ H. The bottom is μ0 × H, so divide by μ0 as well.' },
     { value: Math.round(B / (1e-7 * H)), hint: 'μ0 is 4π × 10⁻⁷, not 10⁻⁷.' }];
   // Spot the slip: a test rig's generator coil, 15 cm by 6 cm, 40 turns, 0.6 T, 1800 rev/min.
   // The working finds its EMF at θ = 50°. Slipped, line 4 takes θ from the face along the field,
@@ -251,7 +251,7 @@
   const CL = [[TAB[0], TAB[1]], [TAB[4], TAB[5]]].map((q) => ({ h0: q[0][0], h1: q[1][0], b0: q[0][1], b1: q[1][1], dh: q[1][0] - q[0][0], db: q[1][1] - q[0][1] }));
   const B2 = (v) => v.toFixed(2);
   const climb = (k) => 'H rises ' + CL[k].h1 + ' − ' + CL[k].h0 + ' = ' + CL[k].dh + ' A/m and B climbs ' + (k ? 'only ' : '') + B2(CL[k].b1) + ' − ' + B2(CL[k].b0) + ' = ' + num(CL[k].db) + ' T';
-  // The slopes at 500 and 7000 A/m, worked with the triangle: μr = B ÷ (μ0H).
+  // The slopes at 500 and 7000 A/m, worked from the rule: μr = B ÷ (μ0 × H).
   const MUW = (q) => B2(q[1]) + ' ÷ (4π × 10⁻⁷ × ' + q[0] + ') = ' + B2(q[1]) + ' ÷ ' + num(MU0 * q[0], 6) + ' = ' + Math.round(muR(q[1], q[0]));
   // The gap by SOH at 60°, on the 8 cm coil.
   const SOH_TH = 60, SOH_GAP = SS * 100 * sinD(SOH_TH);
@@ -278,27 +278,27 @@
       text: 'Why wind a coil on iron? Start with the coil\'s push. The *magnetising force*, H, asks: how hard does the coil push on each metre of iron? It is the coil\'s ampere-turns shared over the path round the ring: H = NI ÷ L, in A/m. L is the length of that path. Say this coil has ' + HX.N + ' turns carrying ' + HX.I + ' A, on a ' + num(HX.l) + ' m path. First, count the ampere-turns: ' + HX.N + ' × ' + HX.I + ' = ' + HX_NI + '. Next, share them over the path: H = ' + HX_NI + ' ÷ ' + num(HX.l) + ' = ' + HX_H + ' A/m.',
       rows: ['1. Count the ampere-turns: NI = ' + HX.N + ' × ' + HX.I + ' = ' + HX_NI + ' A', { s: '2. Share them over the path: H = ' + HX_NI + ' ÷ ' + num(HX.l) + ' = ' + HX_H + ' A/m', end: true }],
       still: () => stillWork() },
-    { show: true, pic: 'ring', name: 'How much better than air', dur: 3.6, ring: { name: 'steel', B: RG.B.toFixed(1), H: String(RG.H), tri: 'B', triLab: 'cover B: B = μ0 × μr × H' },
-      text: 'How much better than air does this iron carry flux? Its *relative permeability*, μr, said "mew r", says how many times better. Air\'s μr is 1, near enough. The rule is B = μ0μrH, where μ0 is a fixed number, 4π × 10⁻⁷ H/m. Read it like the VIR triangle: B on top, μ0, μr and H side by side below. Cover B and all three multiply. Air at ' + RG.H + ' A/m gives B = 4π × 10⁻⁷ × 1 × ' + RG.H + ' = ' + num(AIR_B, 6) + ' T. This steel carries ' + RG.B.toFixed(1) + ' T: nearly 1000 times more.',
-      rows: ['1. Cover B: B = μ0 × μr × H', '2. Air, μr = 1: B = 4π × 10⁻⁷ × 1 × ' + RG.H + ' = ' + num(AIR_B, 6) + ' T', { s: '3. The steel at the same H: ' + RG.B.toFixed(1) + ' T, nearly 1000 times more', end: true }],
+    { show: true, pic: 'ring', name: 'How much better than air', dur: 3.6, ring: { name: 'steel', B: RG.B.toFixed(1), H: String(RG.H), law: 'B = μ0 × μr × H' },
+      text: 'How much better than air does this iron carry flux? Its *relative permeability*, μr, said "mew r", says how many times better. Air\'s μr is 1, near enough. The rule is B = μ0 × μr × H: B is μ0 times μr times H. Here μ0 is a fixed number, 4π × 10⁻⁷ H/m. Just multiply the three. Air at ' + RG.H + ' A/m gives B = 4π × 10⁻⁷ × 1 × ' + RG.H + ' = ' + num(AIR_B, 6) + ' T. This steel carries ' + RG.B.toFixed(1) + ' T: nearly 1000 times more.',
+      rows: ['1. Write the rule: B = μ0 × μr × H', '2. Air, μr = 1: B = 4π × 10⁻⁷ × 1 × ' + RG.H + ' = ' + num(AIR_B, 6) + ' T', { s: '3. The steel at the same H: ' + RG.B.toFixed(1) + ' T, nearly 1000 times more', end: true }],
       still: () => stillWork() },
-    { show: true, pic: 'ring', name: 'Find μr', dur: 3.6, ring: { name: 'steel', B: RG.B.toFixed(1), H: String(RG.H), tri: 'μr', triLab: 'cover μr: μr = B ÷ (μ0H)' },
-      text: 'Now find μr for this steel exactly: ' + RG.B.toFixed(1) + ' T at ' + RG.H + ' A/m. First, cover μr in the triangle. B sits over μ0 and H, so μr = B ÷ (μ0H). Next, work out μ0H: 4π × 10⁻⁷ × ' + RG.H + ' = ' + num(RG_MH, 6) + '. That is just what air would carry. Last, divide: ' + RG.B.toFixed(1) + ' ÷ ' + num(RG_MH, 6) + ' = ' + RG_MU + '. The steel carries ' + RG_MU + ' times the flux air would. μr has no unit.',
-      rows: ['1. Cover μr: μr = B ÷ (μ0H)', '2. Work out μ0H: 4π × 10⁻⁷ × ' + RG.H + ' = ' + num(RG_MH, 6), { s: '3. Divide: μr = ' + RG.B.toFixed(1) + ' ÷ ' + num(RG_MH, 6) + ' = ' + RG_MU, end: true }],
+    { show: true, pic: 'ring', name: 'Find μr', dur: 3.6, ring: { name: 'steel', B: RG.B.toFixed(1), H: String(RG.H), law: 'μr = B ÷ (μ0 × H)' },
+      text: 'Now find μr for this steel exactly: ' + RG.B.toFixed(1) + ' T at ' + RG.H + ' A/m. To find μr, divide B by the other two: μr = B ÷ (μ0 × H). Read it as: μr is B divided by μ0 times H. First, work out the bottom: 4π × 10⁻⁷ × ' + RG.H + ' = ' + num(RG_MH, 6) + '. That is just what air would carry. Next, divide: ' + RG.B.toFixed(1) + ' ÷ ' + num(RG_MH, 6) + ' = ' + RG_MU + '. The steel carries ' + RG_MU + ' times the flux air would. μr has no unit.',
+      rows: ['1. Write the rule: μr = B ÷ (μ0 × H)', '2. Work out the bottom: μ0 × H = 4π × 10⁻⁷ × ' + RG.H + ' = ' + num(RG_MH, 6), { s: '3. Divide: μr = ' + RG.B.toFixed(1) + ' ÷ ' + num(RG_MH, 6) + ' = ' + RG_MU, end: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'ring', name: 'Cast iron at 1500 A/m', rdur: 0.8, ring: { name: 'cast iron', B: '0.42', H: '1500' },
       ans: 'mu1', alabel: 'μr', unit: '', answer: A_MU1, decimals: 0, want: '223', mark: '223',
       slips: MU_SLIPS(0.42, 1500),
       task: 'Cast iron carries 0.42 T at H = 1500 A/m. What is its μr, to the nearest whole number?',
-      hint: 'Cover μr in the triangle: μr = B ÷ (μ0H). More in Transformers and magnetism, lesson 2, The magnetic circuit: iron, saturation and loss.',
-      why: 'First, cover μr in the triangle: μr = B ÷ (μ0H). Next, work out μ0H: 4π × 10⁻⁷ × 1500 = 0.001885. Last, divide: μr = 0.42 ÷ 0.001885 = 223.' },
+      hint: 'Use μr = B ÷ (μ0 × H). Work out μ0 × H first, then divide. More in Transformers and magnetism, lesson 2, The magnetic circuit: iron, saturation and loss.',
+      why: 'Use μr = B ÷ (μ0 × H): μr is B divided by μ0 times H. First, work out the bottom: μ0 × H = 4π × 10⁻⁷ × 1500 = 0.001885. Next, divide: μr = 0.42 ÷ 0.001885 = 223.' },
     { show: true, pic: 'curve', name: 'Iron fills up', dur: 3.2,
       text: 'Does iron keep taking more flux as H rises? No. It fills up, and that is *saturation*: past a point, more H adds very little B. Low down, ' + climb(0) + '. High up, ' + climb(1) + '. That push is nearly seven times bigger. Picture the iron\'s tiny magnets. Nearly all have lined up, so more H has little left to turn.',
       rows: ['1. Low down: ' + climb(0), { s: '2. High up: ' + climb(1), end: true }],
       still: () => stillWork() },
     { show: true, pic: 'curve', mu: true, name: 'So μr falls', dur: 3.0,
-      text: 'As the iron fills, μr falls too. A line from the origin to a point has slope B ÷ H, which is μ0μr. It is steepest at 500 A/m. After that each line leans less. Put numbers on it with the triangle. First, cover μr: μr = B ÷ (μ0H). At 500 A/m, μr = ' + MUW(TAB[1]) + '. At 7000 A/m, μr = ' + MUW(TAB[5]) + '. Once the iron is full, each extra A/m buys far less flux.',
-      rows: ['1. Cover μr: μr = B ÷ (μ0H)', '2. At 500 A/m: μr = ' + MUW(TAB[1]), { s: '3. At 7000 A/m: μr = ' + MUW(TAB[5]), end: true }],
+      text: 'As the iron fills, μr falls too. A line from the origin to a point has slope B ÷ H, which is μ0μr. It is steepest at 500 A/m. After that each line leans less. Put numbers on it with μr = B ÷ (μ0 × H), working out the bottom first each time. At 500 A/m, μr = ' + MUW(TAB[1]) + '. At 7000 A/m, μr = ' + MUW(TAB[5]) + '. Once the iron is full, each extra A/m buys far less flux.',
+      rows: ['1. Write the rule: μr = B ÷ (μ0 × H)', '2. At 500 A/m: μr = ' + MUW(TAB[1]), { s: '3. At 7000 A/m: μr = ' + MUW(TAB[5]), end: true }],
       still: () => stillWork() },
     { show: true, pic: 'bh', name: 'What the iron keeps', dur: 3.0,
       text: 'What happens when you take H away again? B does not fall back to zero. The flux left at H = 0 is the *remanence*. To clear it, you push the other way. The reverse H that brings B to zero is the *coercive force*. Soft iron\'s loop is narrow, so it lets its flux go. Hard steel\'s loop is wide, so it holds on. Take H back runs the pen round both loops.',
@@ -745,17 +745,17 @@
     });
     if (sh && m.rule) part(A(2.4), 0, () => tx(hx, 124, m.rule, 'nv'));
     if (!sh) swap(c, hx, 135, 'μr = ?', 'μr = ' + d.answer, 'nv');
-    // The long triangle: B over μ0, μr and H, with the letter wanted covered.
+    // The rule under the ring, in one line: B = μ0 × μr × H, or turned round to find μr.
     let ky = 224;
-    if (m.tri) { part(A(2.9), 0, () => { triangle(hx, 214, 168, 78, m.tri, false, MUT); tx(hx, 314, m.triLab, 'nv'); }); ky = 340; }
+    if (m.law) { part(A(2.9), 0, () => tx(hx, 228, m.law, 'nv')); ky = 252; }
     REC.h = keyRows([kLine('mpath', 'mean path'), { w: 12, sw: (x, y) => chev(x + 6, y, 'r', 'fch'), label: 'flux' }], ky, A(1.4)) + 4;
     REC.said = 'A coil wound on one side of a square ring of ' + m.name + ', driving flux round it' + (m.coil ? ': ' + m.coil + ', so H = NI ÷ L.' : ': ' + m.B + ' tesla at H = ' + m.H + ' amperes per metre round the mean path.') +
-      (m.tri ? ' Below, the triangle with B on top and μ0, μr and H side by side, ' + m.tri + ' covered: ' + m.triLab.replace(/^cover [^:]+: /, '') + '.' : '') +
+      (m.law ? ' Below the ring, the rule: ' + m.law + '.' : '') +
       (sh ? '' : c.sv ? ' Its relative permeability is ' + d.answer + '.' : ' Its relative permeability is unknown.');
   }
   // A formula triangle, as lesson 1's VIR triangle: the top letter over the bottom ones, side by side;
   // the letter wanted is covered by a filled box.
-  const MUT = { t: 'B', b: ['μ0', 'μr', 'H'] }, PHT = { t: 'Φ', b: ['B', 'A'] }, SOHT = { t: 'O', b: ['S', 'H'] };
+  const PHT = { t: 'Φ', b: ['B', 'A'] }, SOHT = { t: 'O', b: ['S', 'H'] };
   function triangle(cx, top, w, h, cover, big, L) {
     const Lx = cx - w / 2, Rx = cx + w / 2, mid = top + h * 0.5, bot = top + h, f = big ? 'pl' : 'tb', n = L.b.length, sp = w * (n === 2 ? 0.32 : 0.27);
     pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rx) + ' ' + r1(bot) + ' L' + r1(Lx) + ' ' + r1(bot) + ' Z', 'tri');
@@ -1419,7 +1419,7 @@
     MUS.join() === '199,286,223,164,119,91' && A_MU1 === 223 && A_MU2 === 91, { source: SRC_IEEE });
   K.check('H is ampere-turns per metre of path, H = NI ÷ l: the practice coil\'s 200 turns × 2 A over 0.5 m is 800 A/m, the steel\'s H; air (μr 1) at 800 A/m carries 4π × 10⁻⁷ × 800 = 0.001005 T, which is μ0H, and the steel\'s 1.0 T is 995 times it', () =>
     HX_NI === 400 && HX_H === RG.H && num(AIR_B, 6) === '0.001005' && near(AIR_B, RG_MH, 1e-15) && RG_MU === 995 && Math.round(RG.B / AIR_B) === 995, { source: SRC_LIB });
-  K.check('Saturation: low down 300 more A/m lift B by 0.13 T, high up 2000 more lift it by only 0.05 T; worked with the triangle, μr = 0.18 ÷ 0.000628 = 286 at 500 A/m and 0.80 ÷ 0.008796 = 91 at 7000 A/m', () =>
+  K.check('Saturation: low down 300 more A/m lift B by 0.13 T, high up 2000 more lift it by only 0.05 T; worked as μr = B ÷ (μ0 × H), μr = 0.18 ÷ 0.000628 = 286 at 500 A/m and 0.80 ÷ 0.008796 = 91 at 7000 A/m', () =>
     CL[0].dh === 300 && num(CL[0].db) === '0.13' && CL[1].dh === 2000 && num(CL[1].db) === '0.05' &&
     MUW(TAB[1]) === '0.18 ÷ (4π × 10⁻⁷ × 500) = 0.18 ÷ 0.000628 = 286' && MUW(TAB[5]) === '0.80 ÷ (4π × 10⁻⁷ × 7000) = 0.80 ÷ 0.008796 = 91', { source: SRC_LIB });
   K.check('SOH: the gap between the force lines is the side opposite θ with the coil\'s width b as hypotenuse, so it is b sin θ; on the drawing the level side opposite θ matches the gap at every slider angle, and at 60° the 8 cm coil\'s gap is 0.866 × 8 = 6.93 cm', () => {

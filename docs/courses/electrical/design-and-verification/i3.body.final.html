@@ -42,7 +42,7 @@
   .scene .nv { font: 700 15px var(--k-font); fill: var(--k-accent2); }
   .scene .big { font: 700 18px var(--k-font); fill: var(--k-ink); }
   .scene .gone { stroke: var(--k-muted); stroke-width: 2.5; stroke-dasharray: 5 4; stroke-linecap: round; }
-  /* The formula triangle: cover the one you want; one over the other means divide, side by side multiply. */
+  /* The formula triangle, three single values: cover the one you want; one over the other means divide, side by side multiply. */
   .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
   .scene .cover { fill: var(--k-accent2); }
   .ctl { display: grid; gap: 12px; }
@@ -219,12 +219,12 @@
     'Next, run up the ratings: ' + BELOW.join(' A and ') + ' A are below ' + f1a.text + '.',
     'Last, the next one up is ' + f1c.text + ': In = ' + f1c.text + '.'];
   const WHY_1D = ['First, In is the relay\'s setting: ' + f1b.text + '.',
-    'Next, cover It and multiply the bottom: 1.00 × 0.80 = ' + f2(1 * 0.8) + '.',
-    'Last, divide: ' + f2(f1b.value) + ' ÷ ' + f2(1 * 0.8) + ' = ' + f1d.text + '.'];
+    'Next, work out C, the combined factor: 1.00 × 0.80 = ' + f2(1 * 0.8) + '.',
+    'Last, cover It and divide: ' + f2(f1b.value) + ' ÷ ' + f2(1 * 0.8) + ' = ' + f1d.text + '.'];
   const WHY_1F = ['First, read column 5 of Table 4E1A.',
     'Next, ' + COL5[0][0] + ' mm² carries ' + COL5[0][1] + ' A, under ' + f1d.text + '.',
     'Last, ' + COL5[1][0] + ' mm² carries ' + COL5[1][1] + ' A, the smallest that passes: ' + f1f.text + '.'];
-  const WHY_CH = ['First, Cf is the only factor: ' + CF + ' for a BS 3036 fuse.',
+  const WHY_CH = ['First, Cf is the only factor, so C is just Cf: ' + CF + ' for a BS 3036 fuse.',
     'Next, cover It: It = 15 ÷ ' + CF + '.',
     'Last, divide: 15 ÷ ' + CF + ' = ' + fCh.text + '.'];
   const CUT = 'You may see 21.28 A printed as 21.2 A, cut short. Rounded, it is 21.3 A. The cable size does not change.';
@@ -239,13 +239,13 @@
       text: 'What does the protective device really protect? The cable. So you choose the device from the load, then the cable from the device. Read *Ib ≤ In ≤ Iz* as a chain. Ib is the design current. In is the device\'s rating or setting. Iz is what the cable carries where it runs. Each is at least the one before. The letters even run in alphabet order: b, n, z.',
       read: 'Ib ≤ In ≤ Iz. The device\'s rating is at least the design current. The cable carries at least the device\'s rating where it runs.' },
     { show: true, name: 'Rating factors', label: 'Rating factors',
-      text: 'Why does a warm or crowded cable carry less? It starts warmer, or sheds its heat less easily. Either way, a smaller current takes it to its limit. A *rating factor* allows for that. Ca is for the ambient, Cg for grouping and Ci for insulation. The table\'s figure, *It*, is for one circuit at the table\'s ambient. The rule: *It ≥ In ÷ (Ca × Cg × Ci)*. Read it like the VIR triangle. Cover It, and In sits over the factors, so divide. The heater\'s clipped part: ' + IN + ' ÷ ' + CA + ' = ' + fClip.text + '.',
-      read: 'The triangle puts In at the top, with It and the factors side by side below. Cover It: It ≥ In ÷ (Ca × Cg × Ci). The heater\'s clipped part needs ' + IN + ' ÷ ' + CA + ' = ' + fClip.text + '.' },
+      text: 'Why does a warm or crowded cable carry less? It starts warmer, or sheds its heat less easily. Either way, a smaller current takes it to its limit. A *rating factor* allows for that. Ca is for the ambient, Cg for grouping and Ci for insulation. The table\'s figure, *It*, is for one circuit at the table\'s ambient. First, multiply the factors acting in one place into one number, *C*, the combined factor: C = Ca × Cg × Ci. Now it is a triangle, just like VIR. In sits at the top, with It and C side by side below. Cover It, and In sits over C, so divide: *It ≥ In ÷ C*. The heater\'s clipped part has only Ca, so C = ' + CA + '. It = ' + IN + ' ÷ ' + CA + ' = ' + fClip.text + '.',
+      read: 'Multiply the factors acting in one place into one number, C. The triangle puts In at the top, with It and C side by side below. Cover It: It ≥ In ÷ C. The heater\'s clipped part has only Ca, so C = ' + CA + ', and It = ' + IN + ' ÷ ' + CA + ' = ' + fClip.text + '.' },
     { show: true, name: 'The run in sections', label: 'The why · Sections',
       text: 'Which factors do you multiply together? Only the ones that act in the same place. A factor counts only where its heat is. So work each part of the run on its own. The part that needs the most sets the cable.',
       read: 'The trunking sets the cable at ' + fR.text + '. You get ' + fRs.text + ' only if all three factors act in one place.' },
     { show: true, name: 'The heater circuit, worked', label: 'Worked example',
-      text: 'Now size the heater circuit\'s cable, In ' + IN + ' A. Cover It in the triangle each time. First, work the trunking: ' + CA + ' × ' + CG + ' = ' + P1 + ', and ' + IN + ' ÷ ' + P1 + ' = ' + fR.text + '. Next, work the wall: ' + CA + ' × ' + CI + ' = ' + P2 + ', and ' + IN + ' ÷ ' + P2 + ' = ' + fRci.text + '. Last, design to the bigger, ' + fR.text + ', on Reference Method B, the method that cuts Iz most. Run down column 7 of Table 4D5 to the smallest size that carries at least ' + fR.text + ': 2.5 mm².',
+      text: 'Now size the heater circuit\'s cable, In ' + IN + ' A. Each time, multiply the factors into C, then cover It. First, work the trunking: C = ' + CA + ' × ' + CG + ' = ' + P1 + ', and It = ' + IN + ' ÷ ' + P1 + ' = ' + fR.text + '. Next, work the wall: C = ' + CA + ' × ' + CI + ' = ' + P2 + ', and It = ' + IN + ' ÷ ' + P2 + ' = ' + fRci.text + '. Last, design to the bigger, ' + fR.text + ', on Reference Method B, the method that cuts Iz most. Run down column 7 of Table 4D5 to the smallest size that carries at least ' + fR.text + ': 2.5 mm².',
       read: 'The heater circuit needs ' + fR.text + ' in the trunking and ' + fRci.text + ' in the wall. Designed to ' + fR.text + ' on Method B, column 7 of Table 4D5 gives 2.5 mm².' },
     { show: true, name: 'Counting the group', label: 'Counting the group',
       text: 'Which circuits count when you find Cg? Every circuit in the group, the one you are installing too. In the heater\'s trunking that is the heater and one other. Two circuits give Cg ' + CG + '. There is one let-off. A cable that will carry not more than 30% of its grouped rating may be left out. Leave it out when you find the factor for the rest. A three-phase circuit\'s three singles count as one circuit, so six singles are 6 ÷ 3 = ' + (6 / 3) + ' circuits.',
@@ -258,7 +258,7 @@
       text: 'A device lets more than its rating flow for a while before it opens. Can the cable take that? *I2* is the current that finally makes the device operate. For most devices it is 1.45 × In. The rule: the cable must survive the current that finally trips the device, so *I2 ≤ 1.45 Iz*. First, a ' + DEV_IN + ' A breaker: I2 = 1.45 × ' + DEV_IN + ' = ' + fI2.text + '. Next, its 1.0 mm² cable, Iz ' + CAB_IZ + ' A: 1.45 × ' + CAB_IZ + ' = ' + fLim.text + '. Last, compare: ' + fI2.text + ' is within ' + fLim.text + ', so the cable lasts.',
       read: 'A ' + DEV_IN + ' A breaker\'s I2 is 1.45 × ' + DEV_IN + ' = ' + fI2.text + '. Its ' + CAB_IZ + ' A cable may take 1.45 × ' + CAB_IZ + ' = ' + fLim.text + '. ' + fI2.text + ' is within it, so the cable lasts.' },
     { show: true, name: 'A rewireable fuse', label: 'The why · The fuse',
-      text: 'Why does a rewireable fuse need a factor of its own? It needs about twice its rating to blow. So its I2 is ' + FF + ' × In, not 1.45 × In. Keep its rating to 1.45 ÷ ' + FF + ' = ' + (1.45 / FF) + ' of the cable\'s Iz. That is *Cf = ' + CF + '*. It joins the factors under In in the triangle. Cf limits the fuse, not the cable, so leave it out when you work Iz. First, the fuse\'s I2: ' + FF + ' × ' + DEV_IN + ' = ' + fFuse.text + ', past the ' + CAB_IZ + ' A cable\'s ' + fLim.text + '. Next, cover It with Cf under In: the cable needs Iz ≥ ' + DEV_IN + ' ÷ ' + CF + ' = ' + fIt.text + '. Last, check: 1.45 × ' + f2(fIt.value) + ' = ' + fMeet.text + ', which meets the fuse\'s ' + fFuse.text + '.',
+      text: 'Why does a rewireable fuse need a factor of its own? It needs about twice its rating to blow. So its I2 is ' + FF + ' × In, not 1.45 × In. Keep its rating to 1.45 ÷ ' + FF + ' = ' + (1.45 / FF) + ' of the cable\'s Iz. That is *Cf = ' + CF + '*. It is one more factor in C. Cf limits the fuse, not the cable, so leave it out when you work Iz. First, the fuse\'s I2: ' + FF + ' × ' + DEV_IN + ' = ' + fFuse.text + ', past the ' + CAB_IZ + ' A cable\'s ' + fLim.text + '. Next, take C as Cf alone, ' + CF + ': the cable needs Iz ≥ ' + DEV_IN + ' ÷ ' + CF + ' = ' + fIt.text + '. Last, check: 1.45 × ' + f2(fIt.value) + ' = ' + fMeet.text + ', which meets the fuse\'s ' + fFuse.text + '.',
       read: 'The picture ends on the ' + DEV_IN + ' A rewireable fuse with Cf applied. The cable then needs Iz ' + fIt.text + ', and 1.45 × ' + f2(fIt.value) + ' = ' + fMeet.text + ' meets the fuse\'s I2. So the ' + CAB_IZ + ' A cable is too small behind this fuse.' },
     { name: 'Section A (c)', label: 'Section A · Question 1', part: '(c) Determine the smallest standard rating of the circuit-breaker at DBP2 for the motor circuit.',
       task: "The showroom's motor has a design current of " + f1a.text + ', from part (a). (c) Determine the smallest standard rating of the circuit-breaker at DBP2 for the motor circuit.',
@@ -444,7 +444,7 @@
         { value: F('1d.slip4').value, hint: "That starts from the breaker's 25 A. For these cables the overload device is the relay, set at " + f1b.text + '.' },
         { value: F('1d.slip5').value, hint: 'That takes Ca as 1.02, from the 25 °C row. That is fair in a design, but the question takes 1.00. The cable comes out the same.' },
       ],
-      hint: "Not quite. Cover It in the triangle: It = In ÷ (Ca × Cg). Here In is the relay's setting, " + f1b.text + '.', steps: WHY_1D,
+      hint: "Not quite. Work out C = Ca × Cg first. Then cover It in the triangle: It = In ÷ C. Here In is the relay's setting, " + f1b.text + '.', steps: WHY_1D,
       missNote: 'Parts (e) and (f) carry on from ' + f1d.text + '.' },
     [iEF]: { id: '1f', fig: f1f, unit: 'mm²', decimals: 1, accept: [],
       slips: [
@@ -460,7 +460,7 @@
         { value: F('l3.practice.cf.slip2').value, hint: 'That multiplies by 0.725. Rating factors divide In.' },
         { value: F('l3.practice.cf.slip3').value, hint: "That is 1.45 × 15, a breaker's I2, not the It the cable needs." },
       ],
-      hint: 'Not quite. Cover It in the triangle, with Cf as the only factor: It = In ÷ ' + CF + '.', steps: WHY_CH,
+      hint: 'Not quite. Here C is just Cf, ' + CF + '. Cover It in the triangle: It = In ÷ ' + CF + '.', steps: WHY_CH,
       missNote: '' },
   };
   const BOX = { [iC]: '#ans-1c', [iD]: '#ans-1d', [iEF]: '#ans-1f', [iCh]: '#ans-ch' };
@@ -612,38 +612,37 @@
 
   // Numbered working: [y, words, class], each line left-aligned at x 12.
   function rows(list) { list.forEach((r) => txt(12, r[0], r[1], r[2])); }
-  // The formula triangle, read like the VIR triangle: In at the top, It and the factors side by
-  // side at the bottom. `cover` names the spot covered ('t', 'l' or 'r').
+  // The formula triangle, read like the VIR triangle: three single values only. In at the top, It and
+  // C, the combined factor worked out first, side by side at the bottom. `cover` names the spot covered ('t', 'l' or 'r').
   function triangle(cx, top, w, h, lab, cover) {
     const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
     add('path', { d: 'M' + cx + ' ' + top + ' L' + Rt + ' ' + bot + ' L' + L + ' ' + bot + ' Z', class: 'tri' });
     add('line', { x1: cx - w / 4, y1: mid, x2: cx + w / 4, y2: mid, class: 'tri' });
     add('line', { x1: cx, y1: mid, x2: cx, y2: bot, class: 'tri' });
-    const spot = { t: [cx, mid - h * 0.1], l: [cx - w * 0.2, bot - h * 0.16], r: [cx + w * 0.2, bot - h * 0.08] };
+    const spot = { t: [cx, mid - h * 0.1], l: [cx - w * 0.2, bot - h * 0.16], r: [cx + w * 0.2, bot - h * 0.16] };
     Object.keys(spot).forEach((k) => {
-      const p = spot[k], s = lab[k];
+      const p = spot[k];
       if (k === cover) { add('rect', { x: p[0] - 15, y: p[1] - 21, width: 30, height: 28, rx: 4, class: 'cover' }); return; }
-      if (Array.isArray(s)) s.forEach((t, j) => txt(p[0], p[1] - (s.length - 1 - j) * 18, t, 'rt', 'middle'));
-      else txt(p[0], p[1], s, 'big', 'middle');
+      txt(p[0], p[1], lab[k], 'big', 'middle');
     });
   }
   function drawFactors() {
-    svg.setAttribute('viewBox', '0 0 340 290');
-    triangle(118, 8, 220, 124, { t: 'In', l: 'It', r: ['Ca × Cg', '× Ci'] }, 'l');
-    txt(244, 40, 'cover It:', 'mu'); txt(244, 62, 'In is over', 'tb'); txt(244, 82, 'the factors,', 'tb'); txt(244, 104, 'so divide', 'tl');
-    txt(170, 160, 'one over the other: divide · side by side: multiply', 'mu', 'middle');
-    txt(170, 190, 'It ≥ In ÷ (Ca × Cg × Ci)', 'nv', 'middle');
-    rows([[218, 'It: the table\'s figure, one circuit', 'lb'], [238, 'Ca, Cg, Ci: ambient, grouping, insulation', 'lb'],
-      [264, 'The heater\'s clipped part, Ca ' + CA + ':', 't'], [286, 'It = ' + IN + ' ÷ ' + CA + ' = ' + fClip.text, 'nv']]);
-    svg.setAttribute('aria-label', 'A formula triangle: In at the top, It and Ca × Cg × Ci side by side at the bottom, with It covered. In is over the factors, so divide: It ≥ In ÷ (Ca × Cg × Ci). It is the table\'s figure for one circuit; Ca, Cg and Ci are for the ambient, grouping and insulation. The heater\'s clipped part, Ca ' + CA + ': It = ' + IN + ' ÷ ' + CA + ' = ' + fClip.text + '.');
+    svg.setAttribute('viewBox', '0 0 340 318');
+    rows([[20, '1  multiply the factors into one: C', 'tl'], [42, 'C = Ca × Cg × Ci', 't'], [62, 'only the ones acting in one place', 'mu'],
+      [92, '2  cover It in the triangle', 'tl']]);
+    triangle(110, 104, 180, 110, { t: 'In', l: 'It', r: 'C' }, 'l');
+    txt(222, 150, 'cover It:', 'mu'); txt(222, 172, 'In is over C,', 'tb'); txt(222, 194, 'so divide', 'tl');
+    txt(170, 240, 'It ≥ In ÷ C', 'nv', 'middle');
+    rows([[270, '3  the heater\'s clipped part: only Ca', 'tl'], [292, 'C = ' + CA, 't'], [314, 'It = ' + IN + ' ÷ ' + CA + ' = ' + fClip.text, 'nv']]);
+    svg.setAttribute('aria-label', 'Step 1, multiply the factors acting in one place into one number, C, the combined factor: C = Ca × Cg × Ci. Ca, Cg and Ci are for the ambient, grouping and insulation. Step 2, a formula triangle: In at the top, It and C side by side at the bottom, with It covered. In is over C, so divide: It ≥ In ÷ C. It is the table\'s figure for one circuit. Step 3, the heater\'s clipped part, where only Ca acts: C = ' + CA + ', and It = ' + IN + ' ÷ ' + CA + ' = ' + fClip.text + '.');
   }
   function drawHeater() {
     svg.setAttribute('viewBox', '0 0 340 290');
-    rows([[20, '1  work the trunking: cover It', 'tl'], [42, 'It = ' + IN + ' ÷ (' + CA + ' × ' + CG + ')', 't'], [64, 'It = ' + IN + ' ÷ ' + P1 + ' = ' + fR.text, 't'],
-      [92, '2  work the wall', 'tl'], [114, 'It = ' + IN + ' ÷ (' + CA + ' × ' + CI + ')', 't'], [136, 'It = ' + IN + ' ÷ ' + P2 + ' = ' + fRci.text, 't'],
+    rows([[20, '1  work the trunking', 'tl'], [42, 'C = ' + CA + ' × ' + CG + ' = ' + P1, 't'], [64, 'cover It: It = ' + IN + ' ÷ ' + P1 + ' = ' + fR.text, 't'],
+      [92, '2  work the wall', 'tl'], [114, 'C = ' + CA + ' × ' + CI + ' = ' + P2, 't'], [136, 'cover It: It = ' + IN + ' ÷ ' + P2 + ' = ' + fRci.text, 't'],
       [164, '3  design to the bigger, on Method B', 'tl'], [186, fR.text + ' > ' + fRci.text, 't'], [208, 'B is the method that cuts Iz most', 't'],
       [236, '4  run down Table 4D5, column 7', 'tl'], [258, 'smallest size carrying ' + fR.text + ' or more', 't'], [284, '2.5 mm²', 'nv']]);
-    svg.setAttribute('aria-label', 'Step 1, work the trunking, covering It: It = ' + IN + ' ÷ (' + CA + ' × ' + CG + ') = ' + IN + ' ÷ ' + P1 + ' = ' + fR.text + '. Step 2, work the wall: It = ' + IN + ' ÷ (' + CA + ' × ' + CI + ') = ' + IN + ' ÷ ' + P2 + ' = ' + fRci.text + '. Step 3, design to the bigger, ' + fR.text + ', on Method B, the method that cuts Iz most. Step 4, run down Table 4D5 column 7 to the smallest size carrying ' + fR.text + ' or more: 2.5 mm².');
+    svg.setAttribute('aria-label', 'Step 1, work the trunking: C = ' + CA + ' × ' + CG + ' = ' + P1 + ', then cover It: It = ' + IN + ' ÷ ' + P1 + ' = ' + fR.text + '. Step 2, work the wall: C = ' + CA + ' × ' + CI + ' = ' + P2 + ', then It = ' + IN + ' ÷ ' + P2 + ' = ' + fRci.text + '. Step 3, design to the bigger, ' + fR.text + ', on Method B, the method that cuts Iz most. Step 4, run down Table 4D5 column 7 to the smallest size carrying ' + fR.text + ' or more: 2.5 mm².');
   }
   function drawGroup() {
     svg.setAttribute('viewBox', '0 0 340 296');

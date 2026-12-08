@@ -181,7 +181,7 @@
   const fRec = F('l6.recall'), fRs1 = F('l6.recall.slip1'), fRs2 = F('l6.recall.slip2');
   const R_T = str(fRec.work, /^([\d.]+)/), R_V = str(fRec.work, /×\s*([\d.]+)/), R_VH = str(fRs2.work, /×\s*([\d.]+)/);
   const fWex = F('l6.wex'), WEX_F = +str(fWex.work, /^([\d.]+)/), WEX_L = +str(fWex.work, /×\s*([\d.]+)/);
-  const WEX_PCT = Math.round(WEX_F * 100), WEX_KM = WEX_L / 1000;
+  const WEX_PCT = Math.round(WEX_F * 100), WEX_KM = WEX_L / 1000, WEX_D = 2 * WEX_L;
   const fChg = F('l6.changed'), CH_T = str(fChg.work, /^([\d.]+)/), CH_V = str(fChg.work, /×\s*([\d.]+)/);
   const fS6b = F('6b.slip'), V_DEF = +str(fS6b.work, /×\s*([\d.]+)/);
   // The picture's ranges, from the lesson: 0 to 30 µs, 1 to 1000 Ω, 152 to 188 m/µs.
@@ -209,7 +209,7 @@
   const lhs = (w) => String(w).slice(0, String(w).lastIndexOf(' = '));
   const O1 = fRs2.text, O2 = fRec.text, O3 = fRs1.text;
   const R_TASK = 'A reflection comes back after ' + R_T + ' µs. The velocity is set at ' + R_V + ' m/µs. How far away is the reflection?';
-  const R_WL = ['First, cover 2L on the triangle and multiply: 2L = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text + '.', 'Last, halve the round trip: ' + fRs1.value + ' ÷ 2 = ' + fRec.text + '.'];
+  const R_WL = ['First, cover d, the round trip there and back, on the speed triangle and multiply: d = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text + '.', 'Last, halve the round trip: ' + fRs1.value + ' ÷ 2 = ' + fRec.text + '.'];
   const R_HALF = 'The time covers the trip there and back, so you halve it.';
   const R_SLIPS = 'The ' + O3 + ' answer leaves out the ÷ 2. The ' + O1 + ' answer puts in half the velocity, then halves again.';
   const R_W1 = 'That uses ' + R_VH + ', half the velocity, and then halves again. Some sets ask for the velocity as v/2. The rule takes the whole v.';
@@ -265,13 +265,14 @@
 
   const TRIP_TEXT = 'How far away is an echo? The set measures time, and the pulse goes there and back. So the time covers the distance twice. '
     + 'Halve the round trip: L = t × v ÷ 2. L is the distance, t the time in µs and v the velocity in m/µs.\n\n'
-    + 'The speed triangle does it: 2L on top, v and t side by side. '
+    + 'Call the round trip d, read "dee": the distance there and back, so d = 2 × L. '
+    + 'The speed triangle holds d, v and t: d on top, v and t side by side. '
     + 'It works just like the VIR triangle: cover what you want; side by side means multiply. Take ' + R_T + ' µs at ' + R_V + ' m/µs again. '
-    + 'First, cover 2L: 2L = v × t. Next, put in the numbers: 2L = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text + '. '
+    + 'First, cover d: d = v × t. Next, put in the numbers: d = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text + '. '
     + 'Last, halve the round trip: L = ' + fRs1.value + ' ÷ 2 = ' + fRec.text + '.';
   const SETV_TEXT = 'Which velocity do you set? The insulation sets it, not the copper, so cables differ. '
     + 'Every distance is its time × v ÷ 2. So a wrong v stretches every distance by the same fraction.\n\n'
-    + "So set v on a length you know. Open the far end and read the end's time. Then cover v in the triangle: v = 2L ÷ t. "
+    + "So set v on a length you know. Open the far end and read the end's time. Double the length for the round trip: d = 2 × L. Then cover v in the triangle: v = d ÷ t. "
     + 'On the set, you move v until the end reads the known length.';
   const READ_V = 'The finished picture has the velocity at ' + V_MAX + ' m/µs. The end reads ' + fmtM(distAt(T_END, V_MAX)) + ', past the known ' + LEN_M + ' m. '
     + 'At the default ' + V_DEF + ' m/µs it read ' + fmtM(distAt(T_END, V_DEF)) + ', short of it. The whole trace stretches as the velocity rises. '
@@ -292,21 +293,24 @@
     + 'Last, when you finish, put the earths back on at both ends.';
   const WK2_TEXT = 'What does a ' + WEX_PCT + '% velocity error cost? Take a ' + WEX_KM + ' km cable with v set ' + WEX_PCT + '% too high. '
     + 'First, the rule: L = t × v ÷ 2, so each distance moves in step with v. Next, every distance reads ' + WEX_PCT + '% long. '
-    + 'Then work it at the far end: ' + fWex.work + ' out. Last, cure it: set v on the known length, v = 2L ÷ t.';
+    + 'Then work it at the far end: ' + fWex.work + ' out. Last, cure it: set v on the known length. '
+    + 'Double it for the round trip: d = 2 × ' + WEX_L + ' = ' + WEX_D + ' m. Then cover v on the speed triangle: v = d ÷ t.';
 
   const PRE_6A = 'L2 broke down in the VLF test and now reads ' + fRf.text + ' from core to screen. Every core is discharged and earthed at both ends. '
     + 'You connect a TDR at the OSS end. On L1, a healthy core, with the far end at B01 open, the end shows at ' + fTEnd.text + '. '
     + 'The route record gives the length as ' + fLen.text + '. These are practice values.';
   const Q6A = '(a) Determine the velocity of the pulse in String B.';
-  const W6A = ['First, cover v on the triangle: 2L sits over t, so v = 2L ÷ t.', 'Next, put in the numbers: v = ' + lhs(f6a.work) + '.', 'Last, v = ' + f6a.text + '.'];
+  const D_6A = 2 * LEN_M;
+  const W6A = ['First, work out the round trip: d = 2 × ' + LEN_M + ' = ' + D_6A + ' m.', 'Next, cover v on the triangle: d sits over t, so v = d ÷ t.',
+    'Then put in the numbers: v = ' + D_6A + ' ÷ ' + T_END_S + '.', 'Last, v = ' + f6a.text + '.'];
   const PRE_6B = 'Back on L2, test with the far end linked and then open. A downward peak stays at ' + fTFault.text + '.';
   const Q6B = '(b) Determine the distance to the fault from the OSS.';
-  const W6B = ['First, cover 2L on the triangle: 2L = v × t.', 'Next, multiply: ' + V_B.toFixed(1) + ' × ' + T_FAULT + ' = ' + F('6b.slip2').text + '.',
+  const W6B = ['First, cover d, the round trip, on the triangle: d = v × t.', 'Next, multiply: ' + V_B.toFixed(1) + ' × ' + T_FAULT + ' = ' + F('6b.slip2').text + '.',
     'Last, halve the round trip: ' + f1(F('6b.slip2').value) + ' ÷ 2 = ' + f6b.text + '.'];
   const Q6C = '(c) Determine the distance to the fault from B01.';
   const W6C = ['First, start from the length: ' + LEN_M + ' m.', 'Next, take away the distance from the OSS: ' + lhs(f6c.work) + '.', 'Last, from B01 = ' + f6c.text + '.'];
   const Q_CH = 'Another cable. Its velocity is ' + CH_V + ' m/µs, found on a known length. A downward peak shows at ' + CH_T + ' µs. Determine the distance to it.';
-  const WCH = ['First, cover 2L on the triangle: 2L = v × t.', 'Next, multiply: ' + CH_V + ' × ' + CH_T + ' = ' + F('l6.changed.slip').text + '.',
+  const WCH = ['First, cover d, the round trip, on the triangle: d = v × t.', 'Next, multiply: ' + CH_V + ' × ' + CH_T + ' = ' + F('l6.changed.slip').text + '.',
     'Last, halve the round trip: ' + f1(F('l6.changed.slip').value) + ' ÷ 2 = ' + fChg.text + '.'];
   const AFTER_6C = 'Now test from B01. The dip should show at ' + fB01.text + ', which is ' + f6c.text + '. '
     + 'Add the distance you measure from B01 to the ' + f6b.text + ' from the OSS. The two should make ' + LEN_M + " m. "
@@ -571,15 +575,15 @@
   const vRaw = 2 * LEN_M / T_END, raw6b = r1(T_FAULT * vRaw / 2), raw6c = r1(LEN_M - T_FAULT * vRaw / 2);
   const SPEC = {
     [i6A]: { id: '6a', fig: f6a, dec: 1, accept: [r1(vRaw)].filter((x) => x !== f6a.value), work: () => W6A,
-      slips: [{ value: F('6a.slip').value, hint: 'That is L ÷ t. The pulse covered the ' + LEN_M + ' m twice, so v = 2L ÷ t.' },
+      slips: [{ value: F('6a.slip').value, hint: 'That is L ÷ t. The pulse covered the ' + LEN_M + ' m twice. So the round trip is d = 2 × ' + LEN_M + ' = ' + D_6A + ' m, and v = d ÷ t.' },
         { value: F('6a.slip2').value, hint: 'That is in km per µs. Work in metres: 2 × ' + LEN_M + ' ÷ ' + T_END_S + '.' }],
-      hint: 'Not quite. Cover v on the speed triangle: v = 2L ÷ t, with L in metres. The pulse went to the open end and back.',
+      hint: 'Not quite. The pulse went to the open end and back. First double the length in metres for the round trip, d = 2 × L. Then cover v on the speed triangle: v = d ÷ t.',
       after: 'VF = ' + fVF.work + '. That is inside the typical ' + VF_LO + ' to ' + VF_HI + ' for XLPE. A set that asks for v/2 takes ' + fV2.work + '.' },
     [i6B]: { id: '6b', fig: f6b, dec: 1, accept: [raw6b].filter((x) => x !== f6b.value), work: () => W6B,
       slips: [{ value: fS6b.value, hint: 'That uses ' + V_DEF + ' m/µs, a default left set. Use the velocity from (a), ' + f6a.text + '.' },
         { value: F('6b.slip2').value, hint: NO_HALF },
         { value: F('6b.slip3').value, hint: 'That uses v/2 and then halves again. The rule takes the whole v.' }],
-      hint: 'Not quite. Cover 2L on the speed triangle and multiply, with the velocity from (a). Then halve the round trip.',
+      hint: 'Not quite. Cover d, the round trip, on the speed triangle and multiply, with the velocity from (a). Then halve the round trip.',
       after: 'The joint at ' + fJoint.text + ' would show at ' + fJt.text + '. So this is not the joint. Treat ' + f6b.text + ' as the middle of a search zone. '
         + "A TDR is generally accurate to within " + Math.round(ZONE * 100) + "% of the cable's length. On String B that is " + fAcc.work + ' either side of ' + f6b.text + '.' },
     [i6C]: { id: '6c', fig: f6c, dec: 1, accept: [raw6c].filter((x) => x !== f6c.value), work: () => W6C,
@@ -590,7 +594,7 @@
     [iCh]: { id: 'l6.changed', fig: fChg, dec: 1, accept: [], work: () => WCH,
       slips: [{ value: F('l6.changed.slip').value, hint: NO_HALF },
         { value: F('l6.changed.slip2').value, hint: 'That uses ' + V_DEF + " m/µs. Use this cable's " + CH_V + ' m/µs.' }],
-      hint: "Not quite. Cover 2L on the speed triangle and multiply, with this cable's velocity. Then halve it.",
+      hint: "Not quite. Cover d, the round trip, on the speed triangle and multiply, with this cable's velocity. Then halve it.",
       after: CH_V + ' m/µs is a velocity factor of ' + CH_V + ' ÷ ' + C_S + ' = ' + f2(+CH_V / C_LIGHT) + '. That is inside the typical range for XLPE.' },
   };
   const BOX = { [i6A]: '#ans-6a', [i6B]: '#ans-6b', [i6C]: '#ans-6c', [iCh]: '#ans-ch' };
@@ -680,14 +684,14 @@
   }
   // A pulse on a trace: a hump of width w from x0, rising h above the line at yb (h below 0 dips).
   const bump = (x0, yb, w, h, cls) => pth('M' + r1(x0) + ' ' + r1(yb) + ' Q' + r1(x0 + w / 2) + ' ' + r1(yb - 2 * h) + ' ' + r1(x0 + w) + ' ' + r1(yb), cls || 'sh');
-  // The speed triangle, read like the VIR triangle: 2L at the top, v and t side by side at the bottom.
+  // The speed triangle, read like the VIR triangle: d, the round trip (2 × L), at the top, v and t side by side at the bottom.
   // The covered letter is a block; side by side means multiply, one over the other means divide.
   function triangle(cx, top, w, h, cover, big) {
     const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h, f = big ? 'big' : 't';
     pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rt) + ' ' + r1(bot) + ' L' + r1(L) + ' ' + r1(bot) + ' Z', 'tri');
     ln(cx - w / 4, mid, cx + w / 4, mid, 'tri');
     ln(cx, mid, cx, bot, 'tri');
-    const spot = { '2L': [cx, mid - h * 0.08, '2_L_'], v: [cx - w * 0.16, bot - h * 0.14, '_v_'], t: [cx + w * 0.16, bot - h * 0.14, '_t_'] };
+    const spot = { d: [cx, mid - h * 0.08, '_d_'], v: [cx - w * 0.16, bot - h * 0.14, '_v_'], t: [cx + w * 0.16, bot - h * 0.14, '_t_'] };
     Object.keys(spot).forEach((k) => {
       const q = spot[k];
       if (k === cover) box(q[0] - (big ? 15 : 12), q[1] - (big ? 20 : 15), big ? 30 : 24, big ? 26 : 20, 'cover', 4);
@@ -795,14 +799,14 @@
     part(A(0.4), () => { box(14, 22, 40, 22, 'tdr', 4); tx(34, 37, 'TDR', 'mu'); ln(54, 33, 326, 33, 'wire'); });
     part(A(0.7), () => { arrow(64, 20, 300, 20); tx(182, 13, 'there: _L_', 'mu'); });
     part(A(1.0), () => { arrow(300, 46, 64, 46); tx(182, 64, 'back: _L_ again', 'mu'); });
-    part(A(1.4), () => triangle(62, 84, 104, 76, '2L', true));
-    part(A(1.8), () => { tx(132, 102, '1  cover 2_L_: multiply', 'tl', 'start'); tx(132, 124, '2_L_ = _v_ × _t_', 'tb', 'start'); tx(132, 146, 'the distance there and back', 'mu', 'start'); });
+    part(A(1.4), () => triangle(62, 84, 104, 76, 'd', true));
+    part(A(1.8), () => { tx(132, 102, '1  cover _d_: multiply', 'tl', 'start'); tx(132, 124, '_d_ = _v_ × _t_', 'tb', 'start'); tx(132, 146, '_d_ = 2 × _L_, there and back', 'mu', 'start'); });
     part(A(2.3), () => tx(14, 192, '2  put in the numbers', 'tl', 'start'));
-    part(A(2.5), () => tx(14, 214, '2_L_ = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text, 't', 'start'));
+    part(A(2.5), () => tx(14, 214, '_d_ = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text, 't', 'start'));
     part(A(2.9), () => tx(14, 246, '3  halve the round trip', 'tl', 'start'));
     part(A(3.2), () => tx(14, 272, '_L_ = ' + fRs1.value + ' ÷ 2 = ' + fRec.text, 'big nv', 'start'));
-    picSvg.setAttribute('aria-label', 'A TDR sends a pulse there, a distance L, and it comes back, L again. The speed triangle: 2L at the top, v and t side by side. '
-      + 'Step 1, cover 2L and multiply: 2L = v × t, the distance there and back. Step 2, put in the numbers: 2L = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text + '. '
+    picSvg.setAttribute('aria-label', 'A TDR sends a pulse there, a distance L, and it comes back, L again. The speed triangle: d, the round trip, at the top, v and t side by side. '
+      + 'Step 1, cover d and multiply: d = v × t, where d = 2 × L, the distance there and back. Step 2, put in the numbers: d = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text + '. '
       + 'Step 3, halve the round trip: L = ' + fRs1.value + ' ÷ 2 = ' + fRec.text + '.');
   }
   // Four numbered boxes, one action each, with a short line under each title.
@@ -829,11 +833,12 @@
     part(A(0.7), () => { tx(14, 46, '1  write the rule', 'tl', 'start'); tx(14, 68, '_L_ = _t_ × _v_ ÷ 2', 't', 'start'); });
     part(A(1.2), () => { tx(14, 100, '2  scale it', 'tl', 'start'); tx(14, 122, '_v_ ' + WEX_PCT + '% high: every _L_ ' + WEX_PCT + '% long', 't', 'start'); });
     part(A(1.7), () => { tx(14, 154, '3  work the error at the far end', 'tl', 'start'); tx(14, 176, fWex.work + ' out', 'tb nv', 'start'); });
-    part(A(2.2), () => { tx(14, 208, '4  cure it: cover _v_', 'tl', 'start'); tx(14, 230, '_v_ = 2_L_ ÷ _t_', 't', 'start'); tx(14, 250, 'on the known length', 'mu', 'start'); });
+    part(A(2.2), () => { tx(14, 208, '4  cure it: on the known length', 'tl', 'start'); tx(14, 230, '_d_ = 2 × ' + WEX_L + ' = ' + WEX_D + ' m', 't', 'start');
+      tx(14, 252, 'cover _v_: _v_ = _d_ ÷ _t_', 'tb', 'start'); });
     part(A(2.5), () => triangle(278, 192, 76, 56, 'v', false));
     picSvg.setAttribute('aria-label', 'A ' + WEX_KM + ' km cable with v set ' + WEX_PCT + '% too high. Step 1, write the rule: L = t × v ÷ 2. '
       + 'Step 2, scale it: v ' + WEX_PCT + '% high makes every L ' + WEX_PCT + '% long. Step 3, work the error at the far end: ' + fWex.work + ' out. '
-      + 'Step 4, cure it: cover v in the speed triangle, v = 2L ÷ t, on the known length.');
+      + 'Step 4, cure it on the known length: the round trip d = 2 × ' + WEX_L + ' = ' + WEX_D + ' m, then cover v in the speed triangle, with d at the top and v and t side by side: v = d ÷ t.');
   }
   const PIC = { bump: drawBump, ends: drawEnds, joint: drawJoint, shapes: drawShapes, par: drawPar, lim: drawLim, trip: drawTrip, wsetup: drawWSetup, werr: drawWErr };
   function paintPic() {
@@ -1038,6 +1043,8 @@
     near(PROD, 948.5) && near(SUM, 62.1) && near(r1(PROD / SUM), ZL) && near(ZL, 15.3) && near(RHO_ZL, F('l6.rho35').value) && near(r2(rhoAt(RF0)), RHO_ZL));
   K.check('Speed triangle: 160 × 20.0 = 3200 m, halved 1600 m; 168.0 × 11.43 = 1920.2 m, halved 960.1 m; 172 × 15.00 = 2580.0 m, halved 1290.0 m', () =>
     near(fRs1.value / 2, fRec.value) && near(r1(F('6b.slip2').value / 2), f6b.value) && near(r1(F('l6.changed.slip').value / 2), fChg.value));
+  K.check('Round trip: 2 × 2400 = 4800 m and 4800 ÷ 28.57 = 168.0 m/µs; 2 × 2000 = 4000 m', () =>
+    D_6A === 4800 && near(r1(D_6A / +T_END_S), f6a.value) && WEX_D === 4000 && near(D_6A, 2 * LEN_M));
   K.check("Every slip lies outside its answer's accepted figures", () => Object.keys(SPEC).every((k) => {
     const sp = SPEC[k], tol = 0.05;
     return sp.slips.every((s) => Math.abs(s.value - sp.fig.value) > tol && sp.accept.every((x) => Math.abs(s.value - x) > tol));

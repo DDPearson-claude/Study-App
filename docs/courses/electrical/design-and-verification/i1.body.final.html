@@ -32,9 +32,6 @@
   .scene .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
   .scene .nv { font: 700 15px var(--k-font); fill: var(--k-accent2); }
   .scene .big { font: 700 18px var(--k-font); fill: var(--k-ink); }
-  /* The formula triangle: cover the one you want; one over the other means divide, side by side multiply. */
-  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
-  .scene .cover { fill: var(--k-accent2); }
   .ctl { display: grid; gap: 12px; }
   .replay { display: flex; justify-content: flex-end; }
   .replay .k-btn { min-height: 44px; padding-inline: 16px; white-space: nowrap; }
@@ -154,16 +151,16 @@
   const WHY_R = ['First, at power factor 1 and efficiency 100%, the rule is just Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UL + ').',
     'Next, multiply the bottom: √3 × ' + UL + ' = ' + f2(D400) + '.',
     'Last, divide: ' + th(OUT * 1000) + ' ÷ ' + f2(D400) + ' = ' + fR.text + '.'];
-  const WHY_K = ['First, cover Ib: Ib = ' + th(CHK.P) + ' ÷ (√3 × ' + UL + ' × ' + CHK.eff + ' × ' + CHK.pf + ').',
+  const WHY_K = ['First, put in the numbers: Ib = ' + th(CHK.P) + ' ÷ (√3 × ' + UL + ' × ' + CHK.eff + ' × ' + CHK.pf + ').',
     'Next, multiply the bottom: √3 × ' + UL + ' = ' + f2(D400) + ', then ' + f2(D400) + ' × ' + CHK.eff + ' × ' + CHK.pf + ' = ' + f2(DCHK) + '.',
     'Last, divide: ' + th(CHK.P) + ' ÷ ' + f2(DCHK) + ' = ' + fK.text + '.'];
-  const WHY_1A = ['First, cover Ib: Ib = ' + th(MOTOR.P) + ' ÷ (√3 × ' + UL + ' × ' + MOTOR.eff + ' × ' + MOTOR.pf + ').',
+  const WHY_1A = ['First, put in the numbers: Ib = ' + th(MOTOR.P) + ' ÷ (√3 × ' + UL + ' × ' + MOTOR.eff + ' × ' + MOTOR.pf + ').',
     'Next, multiply the bottom: √3 × ' + UL + ' = ' + f2(D400) + ', then ' + f2(D400) + ' × ' + MOTOR.eff + ' × ' + MOTOR.pf + ' = ' + f2(D1A) + '.',
     'Last, divide: ' + th(MOTOR.P) + ' ÷ ' + f2(D1A) + ' = ' + f1a.text + '.'];
   const WHY_1B = ['First, take the line current from part (a): ' + f1a.text + '.',
     'Next, in delta the amps get the √3. So each winding carries the line current ÷ √3.',
     'Last, divide: ' + f2(f1a.value) + ' ÷ √3 = ' + f1b.text + '.'];
-  const WHY_CH = ['First, cover Ib, with efficiency and power factor as 1: Ib = ' + th(HEAT.P) + ' ÷ (√3 × ' + HEAT.U + ').',
+  const WHY_CH = ['First, put in the numbers, with efficiency and power factor as 1: Ib = ' + th(HEAT.P) + ' ÷ (√3 × ' + HEAT.U + ').',
     'Next, multiply the bottom: √3 × ' + HEAT.U + ' = ' + f2(D396) + '.',
     'Last, divide: ' + th(HEAT.P) + ' ÷ ' + f2(D396) + ' = ' + fCh.text + '.'];
 
@@ -176,12 +173,12 @@
     { show: true, name: 'What it is for', label: 'What it is for',
       text: 'What current will this circuit carry, day in, day out? That is its *design current*, Ib. You choose the protective device and the cable from it. The rule below ties all three together.' },
     { show: true, name: 'The rule', label: 'The rule',
-      text: 'How much current does a three-phase load draw? Use this rule: *' + RULE + '*. P is the output in watts. √3 is root three, from three-phase power. UL is the line voltage, ' + UL + ' V on a standard supply. eff and pf are the efficiency and the power factor. Read it like the VIR triangle. P sits at the top, with Ib beside the rest at the bottom. Cover Ib and P is over the rest, so divide.' },
+      text: 'How much current does a three-phase load draw? Use this rule: *' + RULE + '*. P is the output in watts. √3 is root three, from three-phase power. UL is the line voltage, ' + UL + ' V on a standard supply. eff and pf are the efficiency and the power factor. Read it as: Ib equals P divided by root three times UL times eff times pf. To use it, first multiply out the bottom. Then divide P by it.' },
     { show: true, name: 'The why', label: 'The why',
       text: 'Why divide by the efficiency and the power factor? Because the cable carries what the load *draws from the supply*, not what it gives out. Losses inside the load add to the draw. So does reactance.',
       read: 'The bars hold the output at ' + OUT + ' kW. At efficiency 0.87 the input is ' + fIn.text + '. At power factor 0.80 the apparent power is ' + fApp.text + '. Ib climbs from ' + fR.text + ' to ' + fIb.text + '.' },
     { show: true, name: 'A motor load, worked', label: 'A motor load, worked',
-      text: 'Now a motor load. It gives out ' + OUT + ' kW at ' + UL + ' V, with efficiency 87% and power factor 0.8. First, cover Ib in the triangle: Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UL + ' × 0.87 × 0.8). Next, multiply the bottom: √3 × ' + UL + ' = ' + f2(D400) + ', then ' + f2(D400) + ' × 0.87 × 0.8 = ' + f2(DPUMP) + '. So Ib = ' + th(OUT * 1000) + ' ÷ ' + f2(DPUMP) + '. Last, divide: ' + th(OUT * 1000) + ' ÷ ' + f2(DPUMP) + ' = ' + fC.text + '. It matches the bars.' },
+      text: 'Now a motor load. It gives out ' + OUT + ' kW at ' + UL + ' V, with efficiency 87% and power factor 0.8. First, put in the numbers: Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UL + ' × 0.87 × 0.8). Next, multiply the bottom: √3 × ' + UL + ' = ' + f2(D400) + ', then ' + f2(D400) + ' × 0.87 × 0.8 = ' + f2(DPUMP) + '. So Ib = ' + th(OUT * 1000) + ' ÷ ' + f2(DPUMP) + '. Last, divide: ' + th(OUT * 1000) + ' ÷ ' + f2(DPUMP) + ' = ' + fC.text + '. It matches the bars.' },
     { name: 'Check', label: 'Check',
       task: 'A 7.5 kW three-phase motor on a 400 V supply, power factor 0.85, efficiency 90%. What is Ib?',
       opts: [fK.text, fK1.text, fK2.text].sort((a, b) => parseFloat(a) - parseFloat(b)), want: fK.text,
@@ -191,7 +188,7 @@
     { show: true, name: 'The voltage at the board', label: 'The voltage at the board',
       text: 'What voltage goes into the rule? Use the voltage at the board that feeds the circuit, whenever you are given it. At a sub-board it is lower than ' + UL + ' V, because the submain drops some on the way. We assume the load still takes its full power there. So the lower voltage means more current. That is near enough for a motor. A plain heater really draws a little less, so its figure errs on the safe side.' },
     { show: true, name: 'Worked at the board', label: 'Worked at the board',
-      text: 'Take the ' + OUT + ' kW heater again, on a sub-board given as ' + UB + ' V. A heater has power factor 1 and loses nothing, so eff and pf drop out. First, cover Ib: Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UB + ' × 1 × 1) = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UB + '). Next, multiply the bottom: √3 × ' + UB + ' = ' + f2(D393) + '. So Ib = ' + th(OUT * 1000) + ' ÷ ' + f2(D393) + '. Last, divide: Ib = ' + fB.text + '. At ' + UL + ' V the same heater is ' + fR.text + '. So working at the board\'s voltage raises Ib by ' + f2(BUMP) + ' A, on the safe side for a heater.' },
+      text: 'Take the ' + OUT + ' kW heater again, on a sub-board given as ' + UB + ' V. A heater has power factor 1 and loses nothing, so eff and pf drop out. First, put in the numbers: Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UB + ' × 1 × 1) = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UB + '). Next, multiply the bottom: √3 × ' + UB + ' = ' + f2(D393) + '. So Ib = ' + th(OUT * 1000) + ' ÷ ' + f2(D393) + '. Last, divide: Ib = ' + fB.text + '. At ' + UL + ' V the same heater is ' + fR.text + '. So working at the board\'s voltage raises Ib by ' + f2(BUMP) + ' A, on the safe side for a heater.' },
     { show: true, name: 'Diversity', label: 'Diversity',
       text: 'Must every load count at full power? Not always. *Diversity* lets you design for less than the total. It is guidance, not a rule, and you need not apply it. The On-Site Guide allows 66% for domestic lighting. Take ten 100 W lamps. First, add them up: 10 × 100 = ' + LAMPS + ' W. Last, take 66%: ' + LAMPS + ' × 0.66 = ' + fD.text + '. That is the On-Site Guide\'s figure. Where to apply it is argued. Many designers size each circuit on its full load. They take diversity only when adding circuits up at a board.' },
     { show: true, name: 'Star and delta', label: 'Star and delta',
@@ -313,7 +310,7 @@
         { value: r2(MOTOR.P / (UL * MOTOR.eff * MOTOR.pf)), hint: 'That leaves out √3. Three-phase divides by √3 × the line voltage.' },
         { value: r2(MOTOR.P / (U0 * MOTOR.eff * MOTOR.pf)), hint: 'That is the single-phase rule at 230 V. This motor is three-phase at 400 V.' },
       ],
-      hint: 'Cover Ib in the triangle: P over √3 × UL × eff × pf. Start with P in watts, ' + th(MOTOR.P) + ' W.',
+      hint: 'Ib = P ÷ (√3 × UL × eff × pf). Multiply out the bottom first, then divide. Start with P in watts, ' + th(MOTOR.P) + ' W.',
       rightNote: (r) => (differs(r, f1a) ? 'That is within rounding of ' + f1a.text + '. With √3 as 1.73 it comes to ' + f2(ib1a(1.73)) + ' A. Part (b) starts from ' + f1a.text + '.' : ''),
       missNote: 'Part (b) starts from ' + f1a.text + '.' },
     [iB]: { id: '1b', fig: f1b, accept: [r2(ib1aRaw / R3), r2(f1a.value / 1.73), r2(ib1a(1.73) / 1.73)], steps: WHY_1B,
@@ -330,7 +327,7 @@
         { value: ibCh(R3, UL), hint: 'That is worked at 400 V. Use the board\'s own 396 V.' },
         { value: r2(HEAT.P / HEAT.U), hint: 'That leaves out √3.' },
       ],
-      hint: 'Cover Ib in the triangle, with efficiency and power factor as 1. Put the board\'s 396 V in for UL.',
+      hint: 'Ib = P ÷ (√3 × UL), with efficiency and power factor as 1. Put the board\'s 396 V in for UL, multiply out the bottom, then divide.',
       rightNote: (r) => (differs(r, fCh) ? 'That is within rounding of ' + fCh.text + '. With √3 as 1.73 it comes to ' + f2(ibCh(1.73, HEAT.U)) + ' A.' : ''),
       missNote: '' },
   };
@@ -406,37 +403,24 @@
     txt(12, 222, f2(o.app) + ' kVA × 1000 ÷ (√3 × 400)', 'tk');
     svg.setAttribute('aria-label', 'Output ' + f2(OUT) + ' kW, input ' + f2(o.inp) + ' kW, apparent ' + f2(o.app) + ' kVA: Ib ' + f2(o.ib) + ' A');
   }
-  // The formula triangle, stretched to a longer product like the VIR triangle: P at the top, Ib and
-  // the rest side by side at the bottom. `cover` names the spot covered ('t', 'l' or 'r').
-  function triangle(cx, top, w, h, lab, cover) {
-    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
-    add('path', { d: 'M' + cx + ' ' + top + ' L' + Rt + ' ' + bot + ' L' + L + ' ' + bot + ' Z', class: 'tri' });
-    add('line', { x1: cx - w / 4, y1: mid, x2: cx + w / 4, y2: mid, class: 'tri' });
-    add('line', { x1: cx, y1: mid, x2: cx, y2: bot, class: 'tri' });
-    const spot = { t: [cx, mid - h * 0.1], l: [cx - w * 0.2, bot - h * 0.16], r: [cx + w * 0.2, bot - h * 0.08] };
-    Object.keys(spot).forEach((k) => {
-      const p = spot[k], s = lab[k];
-      if (k === cover) { add('rect', { x: p[0] - 15, y: p[1] - 21, width: 30, height: 28, rx: 4, class: 'cover' }); return; }
-      if (Array.isArray(s)) s.forEach((t, j) => txt(p[0], p[1] - (s.length - 1 - j) * 18, t, 'rt', 'middle'));
-      else txt(p[0], p[1], s, 'big', 'middle');
-    });
-  }
+  // The rule in one line, read out in words, then the two steps every worked answer follows.
   function drawRule() {
-    svg.setAttribute('viewBox', '0 0 340 272');
-    triangle(118, 8, 220, 124, { t: 'P', l: 'Ib', r: ['√3 × UL', '× eff × pf'] }, 'l');
-    txt(244, 40, 'cover Ib:', 'mu'); txt(244, 62, 'P is over', 'tb'); txt(244, 82, 'the rest,', 'tb'); txt(244, 104, 'so divide', 'tl');
-    txt(170, 160, 'one over the other: divide · side by side: multiply', 'mu', 'middle');
-    txt(170, 190, RULE, 'nv', 'middle');
-    rows([[220, 'P: the output, in watts', 'lb'], [242, 'UL: the line voltage, ' + UL + ' V', 'lb'], [264, 'eff, pf: the efficiency and the power factor', 'lb']]);
-    svg.setAttribute('aria-label', 'A formula triangle: P at the top, Ib and √3 × UL × eff × pf side by side at the bottom, with Ib covered. P is over the rest, so divide: ' + RULE + '. P is the output in watts, UL the line voltage, ' + UL + ' V, eff and pf the efficiency and the power factor.');
+    svg.setAttribute('viewBox', '0 0 340 266');
+    txt(170, 26, RULE, 'nv', 'middle');
+    txt(170, 52, 'In words: Ib equals P divided by', 'mu', 'middle');
+    txt(170, 72, 'root three times UL times eff times pf', 'mu', 'middle');
+    rows([[104, '1  multiply out the bottom', 'tl'], [126, '√3 × UL × eff × pf', 't'],
+      [154, '2  divide', 'tl'], [176, 'Ib = P ÷ the bottom', 't'],
+      [210, 'P: the output, in watts', 'lb'], [232, 'UL: the line voltage, ' + UL + ' V', 'lb'], [254, 'eff, pf: the efficiency and the power factor', 'lb']]);
+    svg.setAttribute('aria-label', 'The rule: ' + RULE + '. In words: Ib equals P divided by root three times UL times eff times pf. Step 1, multiply out the bottom: √3 × UL × eff × pf. Step 2, divide: Ib = P ÷ the bottom. P is the output in watts, UL the line voltage, ' + UL + ' V, eff and pf the efficiency and the power factor.');
   }
   function drawMotor() {
     svg.setAttribute('viewBox', '0 0 340 204');
-    rows([[20, '1  cover Ib, put in the numbers', 'tl'], [42, 'Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UL + ' × 0.87 × 0.8)', 't'],
+    rows([[20, '1  put in the numbers', 'tl'], [42, 'Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UL + ' × 0.87 × 0.8)', 't'],
       [70, '2  multiply the bottom', 'tl'], [92, '√3 × ' + UL + ' = ' + f2(D400), 't'], [114, f2(D400) + ' × 0.87 × 0.8 = ' + f2(DPUMP), 't'],
       [136, 'Ib = ' + th(OUT * 1000) + ' ÷ ' + f2(DPUMP), 't'],
       [164, '3  divide', 'tl'], [190, 'Ib = ' + fC.text, 'nv']]);
-    svg.setAttribute('aria-label', 'Step 1, cover Ib: Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UL + ' × 0.87 × 0.8). Step 2, multiply the bottom: √3 × ' + UL + ' = ' + f2(D400) + ', × 0.87 × 0.8 = ' + f2(DPUMP) + ', so Ib = ' + th(OUT * 1000) + ' ÷ ' + f2(DPUMP) + '. Step 3, divide: Ib = ' + fC.text + '.');
+    svg.setAttribute('aria-label', 'Step 1, put in the numbers: Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UL + ' × 0.87 × 0.8). Step 2, multiply the bottom: √3 × ' + UL + ' = ' + f2(D400) + ', × 0.87 × 0.8 = ' + f2(DPUMP) + ', so Ib = ' + th(OUT * 1000) + ' ÷ ' + f2(DPUMP) + '. Step 3, divide: Ib = ' + fC.text + '.');
   }
   function drawBoard() {
     svg.setAttribute('viewBox', '0 0 340 142');
@@ -454,12 +438,12 @@
   }
   function drawBoardWork() {
     svg.setAttribute('viewBox', '0 0 340 230');
-    rows([[20, '1  cover Ib; a heater\'s eff and pf are 1', 'tl'], [42, 'Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UB + ' × 1 × 1)', 't'],
+    rows([[20, '1  put in the numbers; eff and pf are 1', 'tl'], [42, 'Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UB + ' × 1 × 1)', 't'],
       [64, 'Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UB + ')', 't'],
       [92, '2  multiply the bottom', 'tl'], [114, '√3 × ' + UB + ' = ' + f2(D393), 't'], [136, 'Ib = ' + th(OUT * 1000) + ' ÷ ' + f2(D393), 't'],
       [164, '3  divide', 'tl'], [188, 'Ib = ' + fB.text, 'nv'],
       [218, 'At ' + UL + ' V it is ' + fR.text + ': ' + f2(BUMP) + ' A less.', 'mu']]);
-    svg.setAttribute('aria-label', 'Step 1, cover Ib; a heater\'s efficiency and power factor are 1: Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UB + ' × 1 × 1) = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UB + '). Step 2, multiply the bottom: √3 × ' + UB + ' = ' + f2(D393) + ', so Ib = ' + th(OUT * 1000) + ' ÷ ' + f2(D393) + '. Step 3, divide: Ib = ' + fB.text + '. At ' + UL + ' V it is ' + fR.text + ', ' + f2(BUMP) + ' A less.');
+    svg.setAttribute('aria-label', 'Step 1, put in the numbers; a heater\'s efficiency and power factor are 1: Ib = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UB + ' × 1 × 1) = ' + th(OUT * 1000) + ' ÷ (√3 × ' + UB + '). Step 2, multiply the bottom: √3 × ' + UB + ' = ' + f2(D393) + ', so Ib = ' + th(OUT * 1000) + ' ÷ ' + f2(D393) + '. Step 3, divide: Ib = ' + fB.text + '. At ' + UL + ' V it is ' + fR.text + ', ' + f2(BUMP) + ' A less.');
   }
   function drawDiversity() {
     svg.setAttribute('viewBox', '0 0 340 222');
