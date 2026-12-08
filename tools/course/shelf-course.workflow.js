@@ -22,6 +22,10 @@ const CHOSEN = A.chosen || '24 Oct'
 const VIZ = A.viz ? ` DATA PICTURES (Dan, 25 Oct: "a really cool, pretty and satisfying way of visualising data"): this course has one visual language for data, chosen by a design contest: ${ROOT}/build/${A.shelf || 'maths'}/${A.slug}/dataviz.md (read it; it binds) with its working prototype dataviz.proto.html. Every picture that shows data uses that language and pastes its "Copy this code" helpers unchanged, so all lessons look and move the same; a lesson's own extras build on them, never replace them.` : ''
 const COURSE = A.title
 const UPTO = A.upto || 99
+// A.from is the benchmark course for the brief research (text) and, in a stream run, the first lesson index to
+// build (a number). Only a number moves the start: a full build always starts at lesson 1 (8 Dec: a text
+// benchmark once left the lesson loop with nothing to build).
+const FROM = typeof A.from === 'number' ? A.from : 0
 const earlier = (A.earlier || []).map((c) => c.title).join(', ') || 'none'
 const earlierBriefs = (A.earlier || []).map((c) => `${ROOT}/docs/courses/${c.shelf || SHELF}/${c.slug}/brief.md`).join(', ')
 const CONTEXT = `Dan is an electrician and a Royal Navy submariner on the electrical engineering path; next year he does a Level 3 marine engineering course (general engineering first, then submarine and nuclear propulsion). He asked for foundations that see him through any new topic, not a remake of that course (CLAUDE.md). His built maths courses: all of Foundational maths (Fractions, Negative numbers, Percentages, Proportional reasoning, Solving equations, The coordinate plane, Geometry fundamentals), all of Algebra (Linear equations, Straight-line graphs, Linear systems, Powers and roots, Functions and their graphs, Quadratics and polynomials, Exponentials and logarithms, Trigonometry, Complex numbers) Calculus fundamentals, Vectors, Differential equations, Matrices, Linear algebra and Statistics for engineers; and the electrical courses AC circuits (phasors, reactance, three-phase, star and delta), Electronics and power electronics, Transformers and magnetism (fields, magnetic circuits, Faraday, the ideal and real transformer, regulation, vector groups, CTs), Generators and paralleling (alternator, AVR, governor, synchronising, load sharing, generator protection), Design and verification, Motors, HV Subsea Cable Testing, Insulated systems and earth faults (IT systems, the first and second fault, capacitance to earth, insulation monitoring, insulated DC, fault finding), Batteries (lead-acid cells, state of charge, capacity, charging, hydrogen, strings, faults, other chemistries), Motor starting, control and protection (contactor circuits and stations, interlocks and reversing, starting current, star-delta and autotransformer, soft starters, overload relays and trip classes, motor protection relays, braking) and Switchboards, distribution and protection (the switchboard as a system, breaking the current with arc chutes and fuses, fault level, trip unit and relay settings, discrimination, coupling and breaking connections, the emergency supply, DC boards and proving the protection); and the engineering science courses Mechanics and materials (forces, moments, stress, motion, energy, rotation, gears, vibration) and Heat and fluids (heat, heat transfer, gases, heat engines, pressure, buoyancy, flow, pumps) and Reading drawings and schematics (single-line diagrams, control schematics, fluid power and piping symbols, engineering drawings); and Scientific thinking on the science shelf. ${A.earlier && A.earlier.length ? 'Also built, earlier in this push: ' + earlier + ' (their briefs: ' + earlierBriefs + '). ' : ''}Never teach those again; build on them and use them for examples. This is "${COURSE}" in ${WHERE}, which runs: ${A.folderRuns}. Courses after it (defer their ground and say where it goes): ${(A.later || []).join(', ') || 'none'}.${A.note ? ' ' + A.note : ''}`
@@ -100,7 +104,7 @@ let plan = null, research = null
 if (A.planIdeas) {
   plan = { ideas: A.planIdeas, hook: '', valid: true }
   research = { kept: 0, dropped: 0, ideasCovered: [] }
-  log(`Stream: lessons ${A.planIdeas.slice(A.from || 0, A.upto || 99).map((i) => i.id).join(', ')} of a planned course`)
+  log(`Stream: lessons ${A.planIdeas.slice(FROM, A.upto || 99).map((i) => i.id).join(', ')} of a planned course`)
 } else {
 phase('Plan')
 plan = await agent(`Plan the course "${COURSE}" as tools/course/RUNBOOK.md section 1 says (read it, and ${D}/brief.md, the agreed shape: one idea per lesson, in its order, titles exactly: ${JSON.stringify(brief.lessons.map((l) => l.title))}).
@@ -129,7 +133,7 @@ log(`Research: ${research.kept} sources kept, ${research.dropped} dropped; notes
 
 phase('Lessons')
 const results = []
-for (let k = A.from || 0; k < Math.min(plan.ideas.length, UPTO); k++) {
+for (let k = FROM; k < Math.min(plan.ideas.length, UPTO); k++) {
   const IID = plan.ideas[k].id, TITLE = plan.ideas[k].title
   const pic = (brief.lessons[k] && brief.lessons[k].picture) || 'as the brief says for this lesson'
   const PH = `${IID} ${TITLE}`
