@@ -64,7 +64,13 @@ export async function renderBody(body, out, appFile, o = {}) {
   mkdirSync(dirname(out), { recursive: true });
   const shots = [];
   let report = null, moves = null;
-  for (const width of [360, 1280]) {
+  // Laptop first (Dan, 8 Dec; CLAUDE.md): a lesson is looked at as the laptop shows it, a frame
+  // about 820 px wide in a 1280 px window, and tested at the widths a laptop gives it (a 1100 px
+  // window's 680, the usual 800, a wide 1040). o.phone (attempt.mjs --phone) adds the phone (360).
+  const LAPTOP_FRAME = 820;
+  const widths = o.phone ? [360, 1280] : [1280];
+  const testWidths = o.phone ? [340, 720, 1040] : [680, 800, 1040];
+  for (const width of widths) {
     for (const theme of ['light', 'dark']) {
       const app = await openApp({ width, height: 900, file: appFile });
       // The in-page move loop below uses movedValue.
@@ -72,7 +78,7 @@ export async function renderBody(body, out, appFile, o = {}) {
       await app.page.goto(app.url('#/__eval'));
       await app.page.evaluate((t) => { document.documentElement.dataset.muTheme = t; }, theme);
       if (!report) {
-        report = await app.page.evaluate(async ([html, c]) => { await U.rt.ready; return U.sandbox.test(html, { widths: [340, 720, 1040], timeout: 9000, kase: c.kase, lesson: c.lesson }); }, [body, ctx]);
+        report = await app.page.evaluate(async ([html, c]) => { await U.rt.ready; return U.sandbox.test(html, { widths: c.testWidths, timeout: 9000, kase: c.kase, lesson: c.lesson }); }, [body, Object.assign({}, ctx, { testWidths })]);
       }
       await app.page.evaluate(async ([html, c]) => {
         await U.rt.ready;
@@ -83,12 +89,12 @@ export async function renderBody(body, out, appFile, o = {}) {
         host.style.cssText = 'min-height:100vh;background:var(--bg);padding:1px 0';
         document.body.appendChild(host);
         const box = document.createElement('div');
-        box.style.cssText = 'max-width:' + (window.innerWidth >= 1000 ? 1080 : 720) + 'px;margin:16px auto;padding:0 16px';
+        box.style.cssText = 'max-width:' + (window.innerWidth >= 1000 ? c.laptopFrame + 32 : 720) + 'px;margin:16px auto;padding:0 16px';
         host.appendChild(box);
         window.__render = U.sandbox.mount(box, { html, kase: c.kase, lesson: c.lesson });
         await Promise.race([window.__render.ready, new Promise((r) => setTimeout(r, 6000))]);
         await new Promise((r) => setTimeout(r, 500));
-      }, [body, ctx]);
+      }, [body, Object.assign({}, ctx, { laptopFrame: LAPTOP_FRAME })]);
       const path = `${out}-${width}-${theme}.png`;
       await app.page.screenshot({ path, fullPage: true });
       shots.push(path);

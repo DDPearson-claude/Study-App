@@ -988,7 +988,7 @@
     // first come due tomorrow, so today's list need not wait for this. (With the box hidden, only
     // the check cards of lessons the app wrote: mendPuzzles makes nothing.)
     mendCards();
-    if (!boxOn()) { studyToday(root, ctx); return; }
+    if (!boxOn()) { root.classList.add('td-study-day'); studyToday(root, ctx); return; }
 
     // Claude's notes come after the session (Dan, 10 Oct: before it they would be hints for the very
     // cards he is about to recall). They are read with the rest (the progress of every topic with a

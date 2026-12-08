@@ -28,7 +28,8 @@ starting Claude Code sessions from the page (`create_session` is blocked by poli
 app/
   src/head.html        <title>, meta, non-blocking web fonts, the pre-paint script (prefs, layout)
   src/body.html        shell: #app (top bar, #tabs, #view), #toasts, #sheets
-  src/css/*.css        concatenated in filename order; 80-d4.css (the D4 look, section 12) comes last
+  src/css/*.css        concatenated in filename order; 80-d4.css (the D4 look, section 12), then 85-laptop.css
+                       (the laptop layout, section 11) come last
   src/js/*.js          concatenated in filename order into one <script>, "use strict"
   kit/kit.js kit.css   the in-iframe house kit, inlined into the app as strings
   kit/KIT.md           the kit API, quoted whole in build and repair prompts
@@ -2108,6 +2109,35 @@ topics started here are not source-checked); "Not connected." with the steps to 
   when `#view` is at least 900 px wide, main and rail sit side by side (rail 300-360 px). The
   header, and the planning and failed pages, put the cover in a `.tp-split` with the words: above
   them on a phone, beside them (in the rail's column) at 900 px and up.
+
+- **Laptop first** (Dan, 8 Dec: "I wont use my mobile for proper deep learning it will always be a
+  laptop or a larger screen"; CLAUDE.md). `85-laptop.css`, loaded after D4, holds every rule; all
+  of it is under `html[data-layout="laptop"]`, so the phone layout is unchanged (the phone keeps the
+  daily review; its lessons still open but are no longer designed for). Designed for 1280 to
+  1440 px wide.
+  - The shell: from 900 px the top bar is a sidebar down the left (`--side` 248 px; a 72 px rail of
+    icons under 1200 px): the brand, the tabs (Library, Today, Book), then the Problem generator and
+    Strengths and weak spots (`.tab-more`, laptop only; `U.setTab(tab, screen)` marks one of them,
+    and not its tab, when its screen is open), and the calculator and Aa at its foot. Focus mode
+    hides it as it hid the top bar. Screens start at its edge: the wide screens (library, topic,
+    shelf, book, map, today, strengths) run to `--wide` + padding, the rest keep the 720 px column.
+  - The Library (77-library.js): from 1100 px every shelf with a built course opens out on the
+    home, its folders and every built course as a card (`.lib-course`: title, blurb, where he is
+    from V.summary, a progress bar; green once finished), "n more courses coming" linking to the
+    folder. A phone, or a narrower window, keeps the shelf cards.
+  - A steps lesson (50-lesson-wide.js, `U.lessonWide.attach`): from 1100 px, three columns
+    (`.lsn.lw`): the course's lessons with this one's screens (the guide's page names and the Keep
+    this card when they match the frame's step control, else "Screen n"; any screen he has seen is
+    a button that sets the frame's `step`), the lesson itself (the kit lays a steps body's words
+    and picture side by side in a wide frame, kit.js), and a panel with the lesson's Explanation,
+    its Practice and the course's Formula sheet when it has one (the last tab chosen kept per
+    device, `mu-lw-tab`), Ask Claude at its foot. The lesson bar's back, progress and Ask give way
+    to the outline and the panel; the calculator stays at the top right. Under 1400 px the outline
+    is a rail of lesson numbers whose button opens it over the lesson.
+  - The read-through: each screen is a row, its words (or the question, choices and answer) on the
+    left and its picture on the right (up to 560 px); a screen with no picture keeps its words to
+    `--measure`.
+  - Today (puzzle box hidden): the study on the left, This week beside it.
 
 ## 12. D4: Claude's notes (the look Dan chose on 10 Oct)
 

@@ -215,7 +215,7 @@
       if (bs !== boxSig) { boxSig = bs; U.clear(boxBox); if (bs) boxBox.appendChild(boxRow(box, titleOf)); }
     }
     function loadProgress() {
-      U.store.progress.all().then(function (r) { if (ctx.alive()) { progress = r || {}; paintRows(); } }, function (e) { console.warn('progress', e); });
+      U.store.progress.all().then(function (r) { if (ctx.alive()) { progress = r || {}; paintRows(); if (shelves && wide()) paintShelves(); } }, function (e) { console.warn('progress', e); });
     }
     loadProgress();
     if (U.flags.puzzleBox && U.review && typeof U.review.box === 'function') {
@@ -279,6 +279,7 @@
       hasCourse = list.some(function (t) { return t && t.status === 'ready'; });
       if (U.art) { U.art.want(list); paintInvite(); }
       paintRows();
+      if (shelves && wide()) paintShelves();
       if (look.value.trim()) search();
     }, function () { /* the shelves still show; the rows and pictures wait for the next visit */ });
 
@@ -291,7 +292,15 @@
       U.clear(shelvesBox); U.clear(laterBox);
       if (!list.length && U.rt.savedLate()) { shelvesBox.appendChild(V.savedLate('your shelves')); return; }
       if (!list.length) { shelvesBox.appendChild(U.h('p', { class: 'muted' }, 'Nothing to show here yet.')); return; }
-      ready.forEach(function (s) { shelvesBox.appendChild(SH.card('#/shelf/' + enc(s.__id), SH.str(s.title), SH.str(s.blurb), shelfMeta(s))); });
+      // On a laptop each shelf opens out on the home: its folders, and every built course in them
+      // as a card with where he is (Dan, 8 Dec: laptop first). A phone keeps the shelf cards.
+      if (wide()) {
+        shelvesBox.className = 'lib-shelves-wide';
+        ready.forEach(function (s) { shelvesBox.appendChild(shelfSection(s)); });
+      } else {
+        shelvesBox.className = 'shelf-grid';
+        ready.forEach(function (s) { shelvesBox.appendChild(SH.card('#/shelf/' + enc(s.__id), SH.str(s.title), SH.str(s.blurb), shelfMeta(s))); });
+      }
       if (!later.length) return;
       // Nothing built anywhere yet: the planned shelves are all there is, so they show.
       var open = ui.later == null ? !ready.length : ui.later;
@@ -299,6 +308,43 @@
         U.h('summary', null, U.h('span', null, (later.length === 1 ? '1 more shelf planned: ' : later.length + ' more shelves planned: ') + andList(later.map(function (s) { return SH.str(s.title); }))),
           U.h('span', { class: 'lsn-chev', 'aria-hidden': 'true' }, U.icon('back'))),
         U.h('div', { class: 'lib-fold-body shelf-grid' }, later.map(waitingCard))));
+    }
+    // The laptop's shelves (paintShelves): the layout and the window decide, and a change between
+    // them draws the shelves again.
+    var wideQ = window.matchMedia ? window.matchMedia('(min-width: 1100px)') : null;
+    function wide() { return document.documentElement.getAttribute('data-layout') === 'laptop' && !!(wideQ && wideQ.matches); }
+    var wasWide = wide();
+    function relayout() { var w = wide(); if (w !== wasWide) { wasWide = w; if (shelves) paintShelves(); } }
+    if (wideQ && wideQ.addEventListener) wideQ.addEventListener('change', relayout);
+    var offLayout = U.on ? U.on('layout', relayout) : null;
+    function courseCard(c) {
+      var tid = SH.built(c), title = SH.str(c.title);
+      var t = (topics || []).filter(function (x) { return x && x.id === tid; })[0] || null;
+      var sm = t ? V.summary(t, (progress || {})[tid]) : null;
+      var where = !sm || !sm.total ? 'Ready to browse' : sm.allDone ? 'Finished' : (sm.started || sm.done > 0) ? 'Lesson ' + (sm.index + 1) + ' of ' + sm.total : plural(sm.total, 'lesson');
+      var pct = sm && sm.total ? Math.round(100 * sm.done / sm.total) : 0;
+      return U.h('a', { class: 'lib-course' + (sm && sm.allDone ? ' is-done' : ''), href: '#/t/' + enc(tid), 'data-tone': V.toneOf(title, t) },
+        U.h('span', { class: 'lib-course-t' }, title),
+        SH.str(c.blurb) ? U.h('span', { class: 'lib-course-b' }, SH.str(c.blurb)) : null,
+        U.h('span', { class: 'lib-course-m' }, U.h('span', null, where),
+          U.h('span', { class: 'lib-course-bar', 'aria-hidden': 'true' }, U.h('i', { style: 'width:' + pct + '%' }))));
+    }
+    function shelfSection(s) {
+      var sid = s.__id, title = SH.str(s.title);
+      var parts = SH.folders(s).map(function (f) {
+        var list = SH.courses(f), ready = list.filter(SH.built), more = list.length - ready.length;
+        if (!ready.length) return null;
+        return U.h('div', { class: 'lib-folder' },
+          U.h('h3', { class: 'lib-folder-h' }, U.h('a', { href: '#/shelf/' + enc(sid) + '/' + enc(f.id) }, SH.str(f.title))),
+          U.h('div', { class: 'lib-cgrid' }, ready.map(courseCard)),
+          more ? U.h('p', { class: 'muted small lib-folder-more' }, U.h('a', { class: 'linkish', href: '#/shelf/' + enc(sid) + '/' + enc(f.id) }, more === 1 ? '1 more course coming' : more + ' more courses coming')) : null);
+      }).filter(Boolean);
+      return U.h('section', { class: 'lib-shelf', 'data-tone': V.toneOf(title), 'aria-label': title },
+        U.h('header', { class: 'lib-shelf-head' },
+          U.h('h2', { class: 'lib-shelf-h' }, U.h('a', { href: '#/shelf/' + enc(sid) }, title)),
+          U.h('span', { class: 'lib-shelf-meta' }, shelfMeta(s))),
+        SH.str(s.blurb) ? U.h('p', { class: 'muted lib-shelf-blurb' }, SH.str(s.blurb)) : null,
+        parts);
     }
     var shown = false;
     var stopShelves = U.store.shelves.watch(function (list) {
@@ -314,6 +360,6 @@
       if (shown) { if (!info || !info.retrying) U.clear(liveBox).appendChild(V.liveError('Your shelves', e)); return; }
       U.clear(shelvesBox).appendChild(V.loadError('Your shelves', e, V.reconnecting(e, info)));
     });
-    return function () { stopShelves(); stopTopics(); offPrefs(); };
+    return function () { stopShelves(); stopTopics(); offPrefs(); if (offLayout) offLayout(); if (wideQ && wideQ.removeEventListener) wideQ.removeEventListener('change', relayout); };
   }, { tab: 'library', title: 'Your library', screen: 'library' });
 })();

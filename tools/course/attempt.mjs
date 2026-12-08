@@ -52,13 +52,14 @@ const body = U.interactive.extract(readFileSync(replyFile, 'utf8'));
 const bodyFile = join(D, `${iid}.body${n}.x.html`);
 writeFileSync(bodyFile, body);
 
-// 2. Render: self-test at three widths, screenshots at 360 and 1280, light and dark, opening, moved and end.
+// 2. Render: self-test at three laptop widths, screenshots at 1280 (and 360 with --phone), light and dark, opening, moved and end.
 const out = join(D, `${iid}.a${n}`);
 // A refresher lesson's page gets its written questions, summary and the course's case file
 // (<dir>/case.json), as the app passes them.
 const caseFile = existsSync(join(D, 'case.json')) ? join(D, 'case.json') : null;
 const context = refresherContext(lesson, caseFile ? read(caseFile) : null);
-const rendered = await renderBody(body, out, app, { context });
+const phone = process.argv.includes('--phone');
+const rendered = await renderBody(body, out, app, { context, phone });
 
 // 3. Verdict: the app's own checks on top (foreign addresses, unreachable targets), as prompts.mjs does.
 async function unreachable() {
@@ -83,7 +84,7 @@ writeFileSync(`${out}.verdict.json`, JSON.stringify(verdict, null, 2) + '\n');
 const filmMode = arg('film', 'all');
 let film = null;
 if (filmMode !== 'none') {
-  const f = spawnSync(process.execPath, [join(root, 'tools', 'eval', 'filmstrip.mjs'), bodyFile, '--out', `${out}.film`, '--app', app, '--lesson', lessonFile].concat(caseFile ? ['--case', caseFile] : []), { encoding: 'utf8' });
+  const f = spawnSync(process.execPath, [join(root, 'tools', 'eval', 'filmstrip.mjs'), bodyFile, '--out', `${out}.film`, '--app', app, '--lesson', lessonFile].concat(caseFile ? ['--case', caseFile] : [], phone ? ['--phone'] : []), { encoding: 'utf8' });
   if (f.status === 0 && existsSync(`${out}.film.json`)) {
     film = read(`${out}.film.json`);
   } else {
@@ -108,15 +109,17 @@ const checkLine = Array.isArray(checks) ? `${checks.filter((c) => c.ok !== false
 const DEMO_S = 1;
 const moved = film && Array.isArray(film.steps) ? film.steps.filter((s) => (s.settled || 0) >= DEMO_S).map((s) => s.step) : [];
 const still = film && Array.isArray(film.steps) ? film.steps.filter((s) => (s.settled || 0) < DEMO_S).map((s) => s.step) : [];
+// Laptop first: the laptop's opening, moved and end states and its dark moved state (and, with
+// --phone, the phone's moved state too).
 const lookAt = [
-  `${out}-360-light.png`, `${out}-360-light-moved.png`, `${out}-360-light-end.png`, `${out}-360-dark-moved.png`, `${out}-1280-light-end.png`,
+  `${out}-1280-light.png`, `${out}-1280-light-moved.png`, `${out}-1280-light-end.png`, `${out}-1280-dark-moved.png`, `${out}-360-light-moved.png`,
 ].filter((p) => existsSync(p)).concat(moved.map((s) => `${out}.film-s${s}.png`));
 const summary = {
   attempt: n, ok: verdict.ok, checks: checkLine, problems,
   moved: rendered.moved,
   film: film && film.steps ? { steps: film.steps.length, settledBy: Object.fromEntries(film.steps.map((s) => [s.step, s.settled])), demonstrations: moved, settleUnderASecond: still, errors: film.errors || null } : film,
   lookAt,
-  note: 'Read the lookAt pictures once each (the moved and end states, dark, the laptop end state, and one contact sheet per demonstration step, one that moves for a second or more); nothing else.',
+  note: 'Read the lookAt pictures once each (the laptop opening, moved and end states, dark, and one contact sheet per demonstration step, one that moves for a second or more); nothing else.',
   repairPrompt,
   bodyFile, verdictFile: `${out}.verdict.json`,
 };

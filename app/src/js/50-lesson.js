@@ -1119,10 +1119,20 @@
       try {
         m = U.sandbox.mount(panel, { html: built.html, title: title, minHeight: reserve, onError: function (msg) { trouble({ message: msg }); }, onComplete: finished,
           kase: st.kase, lesson: st.lesson, onWritten: markWritten, onTicked: tickedWritten,
-          onAnswer: U.answers ? U.answers.frame({ tid: tid, iid: iid }) : null });
+          onAnswer: U.answers ? U.answers.frame({ tid: tid, iid: iid }) : null,
+          onChange: function (c) { if (st.wide) st.wide.change(c); } });
       } catch (e) { trouble(e); return null; }
       st.mounts.push(m);
       st.liveMount = m;
+      // A steps lesson on a laptop: the course's outline and the lesson's own words beside the
+      // frame (50-lesson-wide.js; shown only when the laptop layout has the width).
+      if (stepsLesson() && U.lessonWide) {
+        if (st.wide) st.wide.mount(m);
+        else try {
+          st.wide = U.lessonWide.attach({ root: root, tid: tid, iid: iid, topic: st.topic, lesson: st.lesson, progress: st.progress, mount: m, fn: fn, ask: function () { openTutor(); } });
+          st.stops.push(function () { if (st.wide) { st.wide.destroy(); st.wide = null; } });
+        } catch (e) { console.warn('lesson outline', e); }
+      }
       Promise.resolve(m && m.ready).then(function (checks) { settle(Array.isArray(checks) ? checks : null); }, function () { settle(null); });
       return m;
     }

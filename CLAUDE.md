@@ -65,6 +65,14 @@ Tone: warm, direct and confident, talking to him as "you"; short sentences; "jus
 really is simple; no hedging and no showing off. "First principles" (above) means starting from what
 he knows, not proving every rule. In a lesson, one screen holds one of these parts; the picture
 carries the numbered steps and the rewritten expression, and the words say the same in order.
+**The laptop lesson format** (Dan, 8 Dec; courses rebuilt from now on): the frame is about 800 px wide
+(680 to 1040) and shows a screen without scrolling in about 650 px of height; the kit puts the words on
+the left and the picture, its controls and readouts on the right. So a screen holds its whole part: the
+everyday question, the rule in one line read out in words, the worked steps (each one action, the
+expression rewritten), the shortcut where one fits, and a "now you" question on that screen or the next;
+up to about 120 words of explanation on a teaching screen. Pictures are drawn for the right column
+(viewBox about 560 × 420, labels 14 to 16 units). Each STEPS entry names the explanation part it teaches
+(`section: n`), so the outline and the explanation beside the lesson follow him.
 
 ## Dan's background (Dan, 18 Oct 2026)
 Every course brief starts from this: never re-teach what these cover, pitch above it, and use it for examples.

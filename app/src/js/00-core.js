@@ -406,7 +406,7 @@ U._route = function () {
   if (!r) { U._home(); return; }
   view.setAttribute('data-screen', bad ? 'none' : r.screen);
   U.focusMode(!!r.opts.focus);
-  U.setTab(r.opts.tab || null);
+  U.setTab(r.opts.tab || null, bad ? null : r.screen);
   U.setTitle(typeof r.opts.title === 'string' ? r.opts.title : '');
   if (bad) { U.notHere(view); window.scrollTo(0, 0); U._focusScreen(view, seq, prevFocus); return; }
   var ctx = { view: view, hash: hash, query: query, alive: function () { return seq === U._routeSeq; } };
@@ -458,9 +458,14 @@ U.fail = function (view, e) {
   U.clear(view).appendChild(U.h('div', { class: 'notice bad' }, U.h('div', null, U.h('strong', null, 'Something went wrong on this screen. '), String(e && (e.message || e.code) || e))));
 };
 U.focusMode = function (on) { document.documentElement.classList.toggle('focus', !!on); };
-U.setTab = function (tab) {
+// The laptop sidebar also lists two screens that have no tab of their own on a phone (Problem
+// generator, Strengths and weak spots: .tab-more, data-screen). When one of them is open it is
+// the one marked, and its tab (Today for the strengths) is not.
+U.setTab = function (tab, screen) {
+  var more = screen ? document.querySelector('.tab-more[data-screen="' + screen + '"]') : null;
   document.querySelectorAll('.tab').forEach(function (a) {
-    if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    var on = more ? a === more : (a.dataset.tab === tab && !a.classList.contains('tab-more'));
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 };
 

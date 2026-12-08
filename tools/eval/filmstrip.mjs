@@ -31,7 +31,10 @@ const evalJs = arg('eval', '');
 const crop = arg('crop', 'none');
 mkdirSync(dirname(out), { recursive: true });
 
-const app = await openApp({ width: 360, height: 900, file: arg('app') ? resolve(arg('app')) : undefined });
+// Laptop first (Dan, 8 Dec): filmed as the laptop shows it, a frame about 820 px wide in a 1440 px
+// window; --phone films the phone (360 px window, 720 px column) as before.
+const phone = process.argv.includes('--phone');
+const app = await openApp({ width: phone ? 360 : 1440, height: 900, file: arg('app') ? resolve(arg('app')) : undefined });
 const { page } = app;
 await page.goto(app.url('#/__eval'));
 await page.evaluate((t) => { document.documentElement.dataset.muTheme = t; }, theme);
@@ -40,11 +43,11 @@ await page.evaluate(async ([html, c]) => {
   const shell = document.getElementById('app');
   if (shell) shell.style.display = 'none';
   const box = document.createElement('div');
-  box.style.cssText = 'max-width:720px;margin:16px auto;padding:0 16px;background:var(--bg)';
+  box.style.cssText = 'max-width:' + (c.phone ? 720 : 852) + 'px;margin:16px auto;padding:0 16px;background:var(--bg)';
   document.body.appendChild(box);
   window.__film = U.sandbox.mount(box, { html, kase: c.kase, lesson: c.lesson });
   await Promise.race([window.__film.ready, new Promise((r) => setTimeout(r, 6000))]);
-}, [readFileSync(file, 'utf8'), contextArgs(arg)]);
+}, [readFileSync(file, 'utf8'), Object.assign({}, contextArgs(arg), { phone })]);
 const info = await page.evaluate(() => window.__film.inputs());
 const ctl = info.inputs.find((c) => c.id === control);
 if (!ctl) { console.error('no control "' + control + '" (has: ' + info.inputs.map((c) => c.id).join(', ') + ')'); await app.close(); process.exit(1); }
@@ -89,12 +92,12 @@ for (const s of steps) {
   }
   const changes = shots.filter((x) => x.changed).map((x) => x.t);
   const settled = changes.length ? changes[changes.length - 1] : 0;
-  // The contact sheet: frames four to a row at half size, each with its time.
+  // The contact sheet: frames four to a row (three for the laptop's wider frame), each with its time.
   const cells = shots.map((x) => `<figure><img src="data:image/png;base64,${x.buf.toString('base64')}"><figcaption>${x.after ? 'after · ' : ''}${x.t.toFixed(2)} s${x.changed ? ' ·' : ''}</figcaption></figure>`).join('');
   const sheet = await app.context.newPage();
   await sheet.setViewportSize({ width: 1500, height: 900 });
   await sheet.setContent(`<style>body{margin:12px;font:14px system-ui;background:#fff}h1{font-size:16px;margin:0 0 8px}
-    main{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}figure{margin:0}img{width:100%;border:1px solid #ccc}
+    main{display:grid;grid-template-columns:repeat(${phone ? 4 : 3},1fr);gap:10px}figure{margin:0}img{width:100%;border:1px solid #ccc}
     figcaption{text-align:center;color:#333}</style><h1>Step ${s}: a frame every ${every} ms; · marks a change from the frame before. Settled by ${settled.toFixed(2)} s.</h1><main>${cells}</main>`);
   const path = `${out}-s${s}.png`;
   // The last frame alone, so the finished picture can be compared with another version's.

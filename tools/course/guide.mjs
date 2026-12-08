@@ -2,7 +2,8 @@
 // A steps lesson as a still guide to re-read, for its dossier chapter (Dan, 11 Oct: "a re-read guide
 // with visuals, not a test to move on"). Mounts the lesson as the app does (light, reduced motion, so
 // every demonstration opens finished) and walks its STEPS:
-//   SHOW step -> {kind: 'show', text, svg, alt}: its sentence and its finished picture;
+//   SHOW step -> {kind: 'show', text, svg, alt, section?}: its sentence and its finished picture (section: the
+//                number of the explanation's part it teaches, from the step's `section`, laptop format);
 //   DO step   -> {kind: 'example', task, answer, why, svg?, alt?, input?, options?, unit?}: the puzzle
 //                as a worked example. When its answer is a button on screen (or a typed answer,
 //                K.answer, typed into its field), the tool presses it and Check, and keeps the solved
@@ -510,7 +511,7 @@ for (const iid of ideas) {
     const opts = Array.isArray(d.opts) ? d.opts : null;
     const wantAt = opts && Number.isInteger(d.want) && d.want >= 0 && d.want < opts.length && !opts.some((o) => String(o) === String(d.want));
     const rightIndex = opts && opts.indexOf('right') >= 0 ? opts.indexOf('right') : Number.isInteger(d.ok) && d.ok >= 0 ? d.ok : wantAt ? d.want : -1;
-    return { show: !!d.show, text: d.text || '', task: d.task || d.ask || '', part: d.part || '', why: d.why || '', want: wantAt ? undefined : d.want, opts: opts && opts.every((o) => typeof o === 'string' || typeof o === 'number') ? opts : null, name: d.name || '', rightIndex, kind: d.kind || '', written: d.written || '', read: typeof d.read === 'string' ? d.read : '',
+    return { show: !!d.show, text: d.text || '', task: d.task || d.ask || '', part: d.part || '', section: Number.isInteger(d.section) && d.section > 0 ? d.section : null, why: d.why || '', want: wantAt ? undefined : d.want, opts: opts && opts.every((o) => typeof o === 'string' || typeof o === 'number') ? opts : null, name: d.name || '', rightIndex, kind: d.kind || '', written: d.written || '', read: typeof d.read === 'string' ? d.read : '',
       still: d.still === false ? false : typeof d.still === 'function' ? 'fn' : d.still && typeof d.still === 'object' ? d.still : null };
   }));
   // Kept as an image when the step shows more than its scene (see CAPTURE).
@@ -535,7 +536,7 @@ for (const iid of ideas) {
     if (d.kind === 'summary') continue;
     if (d.kind === 'written' || d.written) {
       const w = (lesson.written || {})[d.written];
-      if (w) pages.push({ kind: 'example', name: d.name, task: terms(clean(w.q, d.name)), answer: '', why: terms('A model answer: ' + w.model), svg: null, alt: '', written: d.written });
+      if (w) pages.push({ kind: 'example', name: d.name, task: terms(clean(w.q, d.name)), answer: '', why: terms('A model answer: ' + w.model), svg: null, alt: '', written: d.written, ...(d.section ? { section: d.section } : {}) });
       continue;
     }
     if (d.show && onlyAnswers) continue;
@@ -558,7 +559,7 @@ for (const iid of ideas) {
       await app.page.waitForTimeout(300);
       await finishStill();
       const snap = d.still === false ? null : await frame().evaluate(SNAP), shot = d.still === false ? null : await capture(d, true, !snap);
-      const page = { kind: 'show', name: d.name, text: terms(clean(d.read || d.text, d.name)), svg: shot ? null : snap && snap.svg, alt: shot ? shot.alt : snap ? snap.alt : '' };
+      const page = { kind: 'show', name: d.name, text: terms(clean(d.read || d.text, d.name)), svg: shot ? null : snap && snap.svg, alt: shot ? shot.alt : snap ? snap.alt : '', ...(d.section ? { section: d.section } : {}) };
       if (shot) page.html = shot.html;
       pages.push(page);
       continue;
@@ -630,11 +631,11 @@ for (const iid of ideas) {
         if (right !== false && !onlyAnswers) snap = await f.evaluate(SNAP);
       }
     }
-    if (onlyAnswers) { pages.push({ kind: 'example', name: d.name, task: exampleTask(d, answer), answer, ...(asked || {}) }); continue; }
+    if (onlyAnswers) { pages.push({ kind: 'example', name: d.name, task: exampleTask(d, answer), answer, ...(asked || {}), ...(d.section ? { section: d.section } : {}) }); continue; }
     await finishStill();
     if (d.still === false) snap = null;
     const shot = d.still === false ? null : await capture(d, false, !snap, asked && asked.options);
-    const ex = { kind: 'example', name: d.name, task: exampleTask(d, answer), answer, why: terms(clean(d.why, d.name)), svg: shot ? null : snap && snap.svg, alt: shot ? shot.alt : snap ? snap.alt : '' };
+    const ex = { kind: 'example', name: d.name, task: exampleTask(d, answer), answer, why: terms(clean(d.why, d.name)), svg: shot ? null : snap && snap.svg, alt: shot ? shot.alt : snap ? snap.alt : '', ...(d.section ? { section: d.section } : {}) };
     if (asked) Object.assign(ex, asked);
     if (shot) {
       ex.html = shot.html;
