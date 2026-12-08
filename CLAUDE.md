@@ -47,7 +47,10 @@ wherever one makes a method simpler, then use it in the worked steps. **Ohm's la
 triangle**: V at the top, I and R side by side at the bottom; cover the one you want, then side by side
 means multiply and one over the other means divide (never "do the same to both sides" for V = IR). The
 same triangle serves any three-letter product (P = IV, Q = It, Q = CV, F = ma, W = Fd, E = Pt, F = pA,
-m = ρV), and the idea extends to longer products (B over μ0, μr and H). Others to use where they fit:
+m = ρV). **A triangle holds three single values only** (Dan, 8 Dec: "The triangle only makes sense if you've
+got single unit values that you can cover"): each corner is one quantity, or one plain constant such as √2. A
+formula with a product or power in a corner (P = √3 × UL × Ib × pf, pV = mRT, p1V1 = p2V2, B = μ0μrH, 2x = vt)
+gets no triangle: state the rearranged rule in one line and work it as numbered steps. Others to use where they fit:
 SOH CAH TOA as three triangles, CIVIL for phase (in a C, I leads V; V leads I in an L), Fleming's left
 hand for motors and right hand for generators, product over sum for two in parallel, the prefix ladder
 (each rung × 1000), the log laws in one line (× becomes +, ÷ becomes −, a power drops to the front),

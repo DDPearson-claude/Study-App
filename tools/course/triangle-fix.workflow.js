@@ -1,0 +1,38 @@
+export const meta = {
+  name: 'triangle-fix',
+  description: 'Take out every formula triangle with more than one value in a corner (Dan, 8 Dec), re-test, confirm',
+  phases: [
+    { title: 'Fix', detail: 'per lesson: relabel a corner as one worked-out value, or drop the triangle for a plain rule and numbered steps (Opus, high)' },
+    { title: 'Confirm', detail: 'per lesson: no triangle left with more than one value in a corner, nothing else changed (Sonnet, medium)' },
+  ],
+}
+// Dan, 8 Dec: "The triangle only makes sense if you've got single unit values that you can cover. You've included
+// a triangle in the design and verification section, which has like 4 or 5 values in one corner of the triangle,
+// which it just doesn't make sense." CLAUDE.md's "Shortcuts he loves" now says a triangle holds three single values
+// only. args: {items: [{dir, iid, course, before, refresher, found}], start}. Fix: Opus high; Confirm: Sonnet medium.
+const A = args
+const S = A.start || 90
+const ECONOMY = 'Work in few, large turns: batch shell commands into one call where you can. Every turn re-reads your whole context.'
+const SCHEMA = {
+  done: { type: 'object', properties: { ok: { type: 'boolean' }, attempt: { type: 'number' }, changed: { type: 'array', items: { type: 'string' } }, changedSteps: { type: 'array', items: { type: 'number' } }, kept: { type: 'array', items: { type: 'string' } }, notDone: { type: 'array', items: { type: 'string' } } }, required: ['ok', 'attempt', 'changed', 'changedSteps', 'kept', 'notDone'] },
+  confirmed: { type: 'object', properties: { confirmed: { type: 'boolean' }, answersKept: { type: 'boolean' }, open: { type: 'array', items: { type: 'string' } } }, required: ['confirmed', 'answersKept', 'open'] },
+}
+const results = await pipeline(A.items,
+  (it) => agent(`TRIANGLE FIX on lesson ${it.iid} of "${it.course}" in ${it.dir}. Dan (8 Dec): "The triangle only makes sense if you've got single unit values that you can cover ... The reason V equals IR makes sense as a triangle is because you've only got single values in there, which you cover one, you take the other 2 values, do whatever you want with it, and that gives you the answer." Read CLAUDE.md's "How to explain" and "Shortcuts he loves" (its rule: a triangle holds three single values only; each corner is one quantity or one plain constant such as √2 or 2π).
+Already found in this lesson: ${it.found}
+1. Find EVERY formula triangle in the lesson: the pictures (triangle() calls, drawTri and the like), the words, read sentences, hints, worked answers (why) and slip hints in ${it.dir}/${it.iid}.body.final.html, and the lesson's own texts in ${it.dir}/${it.iid}.lesson.verified.json (explain.text, practice.text, interactive.whatAmILookingAt${it.refresher ? ', the Keep this card summary and each written.<id>.model' : ''}).
+2. A triangle whose three corners are each one single value stays exactly as it is.
+3. A triangle with more than one value in a corner (a product such as √3 × UL × eff × pf or Ca × Cg × Ci, a power such as k²S² or I², a number times a quantity such as 2L, or a group such as Ib × L) is changed one of two ways:
+ a. If that corner is really one quantity the lesson can work out first as a single number (the round trip d = 2 × L; the combined factor C = Ca × Cg × Ci; the current per metre), add a numbered step that works it out with its numbers, then relabel the corner as that one quantity (a short name or letter, read out in words) and keep the triangle.
+ b. Otherwise take the triangle out, in the picture and the words: state the rearranged rule in one line, read out in words, then work it as numbered steps that write every number (for example "Ib = P ÷ (√3 × UL × eff × pf). First, work out the bottom: √3 × 400 × 0.87 × 0.8 = 482.20. Next, divide: 20,000 ÷ 482.20 = 41.48 A."). Never say "do the same to both sides" for a three-letter product.
+ Change every place the triangle appears the same way (words, picture, read, hint, why, the lesson's texts), so nothing still says "cover X in the triangle" for a triangle that is gone. Replace each changed picture with a clean one drawn with the lesson's own helpers (numbered working rows, every number computed from the lesson's constants).
+4. Never change a question's task, its numbers, the answer, accept, the slips' values, the options or the right option${it.refresher ? ', the case file, or any Section A or B point, trap or cite' : ''}. Keep every K.check passing and never weaken one (a check's label that names a triangle you removed may be reworded). Each demonstration's dur stays 3 to 4.5 s with every part arriving after 0.35 s and by dur; each question's rdur at most 2.5 s.
+5. Re-test: copy the edited body to ${it.dir}/${it.iid}.body${S}.html and run node tools/course/attempt.mjs --dir ${it.dir} --idea ${it.iid} --attempt ${S} (then ${S + 1}, then ${S + 2}: at most three). When attempt N passes, copy ${it.dir}/${it.iid}.body<N>.x.html to ${it.dir}/${it.iid}.body.final.html and ${it.dir}/${it.iid}.a<N>.verdict.json to ${it.dir}/${it.iid}.verdict.final.json, then run python3 tools/course/endsheet.py --dir ${it.dir} --idea ${it.iid} --attempt <N> --steps <the steps you changed> and read the sheets it prints (each changed screen must be clean at phone size). Copy every lesson-text field you change into ${it.dir}/${it.iid}.lesson.final.json too, then run node tools/course/assemble.mjs check --dir ${it.dir} --idea ${it.iid} (ok true, nothing in hard). Touch no other lesson's files, ${it.dir}/out or ${it.iid}.attempts.txt.
+${ECONOMY}
+Return ok, the passing attempt's number (0 if the body was not touched), one line per triangle you changed (which, where, and how: relabelled or taken out), the step indices you changed, the single-value triangles you kept, and anything not done.`,
+    { model: 'opus', effort: 'high', phase: 'Fix', label: `${it.course.split(/[ ,:]/)[0]} ${it.iid} fix`, schema: SCHEMA.done }).then((d) => ({ it, done: d })),
+  (r) => r.done && r.done.ok ? agent(`Check the triangle fix on lesson ${r.it.iid} of "${r.it.course}" in ${r.it.dir}. CLAUDE.md's "Shortcuts he loves" says a triangle holds three single values only (each corner one quantity or one plain constant). Run node tools/course/export.mjs --dir ${r.it.dir} --out /tmp/claude-0/-home-user-Study-App/7fcf2d98-963e-5c31-9e09-08bbf5a61c3a/scratchpad/polish/tri-${r.it.dir.split('/').pop()}-${r.it.iid} --app tests/out/kit.html --ideas ${r.it.iid} --md-only --fresh and read the .md it writes (the screens and the lesson's texts). Check: no triangle anywhere has more than one value in a corner; nothing says "cover X in the triangle" for a triangle that is gone; each replaced rule is stated in one line and worked as numbered steps that write their numbers; the single-value triangles are untouched. The fixer reports: ${JSON.stringify(r.done.changed)}. The lesson before is ${r.it.before}/${r.it.iid}.body.final.html: check that no question's task, answer, accept, slip values, options or right option changed (answersKept). Run python3 tools/course/endsheet.py --dir ${r.it.dir} --idea ${r.it.iid} --attempt ${r.done.attempt} --steps ${(r.done.changedSteps || []).join(',') || '0'} and look at the sheets: the changed screens must be clean at phone size. ${ECONOMY}
+Return confirmed, answersKept, and the open points, each naming its screen and what to change.`,
+    { model: 'sonnet', effort: 'medium', phase: 'Confirm', label: `${r.it.course.split(/[ ,:]/)[0]} ${r.it.iid} confirm`, schema: SCHEMA.confirmed }).then((c) => Object.assign(r, { confirm: c })) : Object.assign(r, { confirm: null }),
+)
+return { results, outputTokens: budget.spent() }
