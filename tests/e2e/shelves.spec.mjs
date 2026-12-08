@@ -205,7 +205,7 @@ ok((await page.locator('a.lib-map').getAttribute('href')) === '#/map', 'and link
 await page.locator('a.lib-map').click();
 await page.waitForSelector('.map h1');
 ok((await page.getAttribute('#tabs .tab[data-tab="book"]', 'aria-current')) === 'page', 'the Map sits under the Book tab');
-ok((await page.locator('#tabs .tab').count()) === 3, 'three tabs: no Map tab');
+ok((await page.locator('#tabs .tab:not(.tab-more)').count()) === 3, 'three tabs: no Map tab');
 ok(app.errors.length === 0, 'no page errors ' + app.errors.join(' | '));
 await app.close();
 
@@ -216,7 +216,8 @@ await app.page.waitForTimeout(800);
 ok((await app.page.locator('.lib-open, .lib-box').count()) === 0, 'nothing left open and nothing in the box: no rows, no filler');
 await app.close();
 const wide = await open({ ...MADE, 'shelves/maths': SHELF }, 1280);
-await wide.page.waitForSelector('.lib-home .shelf-card');
+// A laptop opens every shelf out on the home (85-laptop.css, 77-library.js).
+await wide.page.waitForSelector('.lib-home .lib-shelf .lib-course');
 await wide.page.waitForSelector('.lib-open');
 await wide.page.waitForSelector('.lib-box');
 const side = await wide.page.evaluate(() => { const a = document.querySelector('.lib-open').getBoundingClientRect(), b = document.querySelector('.lib-box').getBoundingClientRect(); return { dy: Math.round(Math.abs(a.top - b.top)), beside: b.left >= a.right - 1 }; });

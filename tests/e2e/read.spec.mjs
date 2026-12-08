@@ -133,6 +133,8 @@ await test('Just read it through: the read-through renders the refresher guide, 
         title: document.querySelector('.lsn-title').textContent, one: (document.querySelector('.rd-head .lsn-one') || {}).textContent || '',
         shows: document.querySelectorAll('.rd-show').length, examples: [...document.querySelectorAll('.rd-ex')].map((e) => e.innerText.replace(/\s+/g, ' ')),
         pics: pics.length, loaded: pics.filter((i) => i.naturalWidth > 0).length, wide: [...document.querySelectorAll('.rd-show .rd-pic')].every((i) => i.getBoundingClientRect().width >= col - 26),
+        // On a laptop (85-laptop.css) each screen's picture sits beside its words instead.
+        beside: [...document.querySelectorAll('.rd-show')].every((li) => { const p = li.querySelector('.rd-well, .rd-still'), t = li.querySelector('.rd-text'); return !p || !t || p.getBoundingClientRect().left >= t.getBoundingClientRect().right; }),
         sum: (document.querySelector('.rd-sum') || {}).innerText || '', sumLast: !!document.querySelector('.rd-pages + .rd-sum + .rd-end'),
         term: !!document.querySelector('.rd-text mark.term, .rd-text .term'), fn: document.querySelectorAll('.rd-text button.fn').length,
         frames: document.querySelectorAll('iframe').length, hidden: document.querySelectorAll('.rd-body [hidden], .rd-body details:not([open])').length,
@@ -141,7 +143,7 @@ await test('Just read it through: the read-through renders the refresher guide, 
     eq(r.title, 'What sets the beat', 'the lesson title');
     assert(r.one.length > 10, 'and its one line');
     eq([r.shows, r.examples.length, r.pics, r.loaded], [1, 2, 2, 2], 'the demonstration and both examples, with their pictures');
-    assert(r.wide, 'pictures at the column\'s width');
+    assert(width >= 1100 ? r.beside : r.wide, width >= 1100 ? 'pictures beside their words on a laptop' : 'pictures at the column\'s width');
     assert(/Worked example/i.test(r.examples[0]) && /Answer\s*13\.33 A/i.test(r.examples[0]) && /23\.08 ÷ √3/.test(r.examples[0]), 'the answer shown, no hiding: ' + r.examples[0]);
     assert(/A model answer: The submain drops voltage/.test(r.examples[1]), 'a written question with its model answer');
     assert(r.sumLast && /Keep this/i.test(r.sum) && /Design current, Ib/.test(r.sum) && /Output alone/.test(r.sum) && /23\.08 A/.test(r.sum) && !/Slides p\.1[78]/.test(r.sum), 'the Keep this card, last, its traps with no citation shown');

@@ -169,9 +169,9 @@ const tag = (w, dark) => `${w}-${dark ? 'dark' : 'light'}`;
 await test('home: the Library opens on its shelves, under three tabs: Library, Today, Book', async () => {
   for (const [w, dark] of WIDTHS) {
     const app = await open({ width: w, dark, db: seedDb() });
-    await app.page.waitForSelector('.lib-home .shelf-card');
+    await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
     eq(await text(app, '.lib-home h1'), 'Your library', 'the heading');
-    eq((await app.page.locator('#tabs .tab').allInnerTexts()).map((t) => t.trim()).join('|'), 'Library|Today|Book', 'three tabs');
+    eq((await app.page.locator('#tabs .tab:not(.tab-more)').allInnerTexts()).map((t) => t.trim()).join('|'), 'Library|Today|Book', 'three tabs');
     eq(await app.page.getAttribute('#tabs .tab[data-tab="library"]', 'aria-current'), 'page', 'Library is current');
     eq(await count(app, '#today-badge'), 0, 'no badge on Today');
     eq(await count(app, '.ask, .tcard, .ccard'), 0, 'no ask box, no topic cards');
@@ -475,7 +475,7 @@ await test('settings: changes apply at once, save, and survive a reload', async 
   eq(await app.page.getAttribute('html', 'data-easy'), '1', 'easy kept after reload');
   await app.page.waitForTimeout(400);
   eq((await doc(app, `data/users/${UID}/profile`)).prefs.theme, 'dark', 'adopted into the profile');
-  await app.page.waitForSelector('.lib-shelves .shelf-card, .lib-shelves p.muted');
+  await app.page.waitForSelector('.lib-shelves .shelf-card, .lib-shelves .lib-shelf, .lib-shelves p.muted');
   await shot(app, 'home-after-reload-360-dark-xl');
 });
 
@@ -557,7 +557,7 @@ await test('boot: slow saved work is waited for, said plainly, and shown when it
   assert((await text(app, '.boot-opening')).includes('Your saved work is taking longer than usual to load'), 'says what is slow');
   await app.page.clock.runFor(1000);
   await app.page.waitForFunction(() => U.boot.ready === true);
-  await app.page.waitForSelector('.lib-home .shelf-card');
+  await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
   assert(!/Nothing to show here yet/.test(await text(app, '.lib-home')), 'never an empty Library');
   eq(await notice(app), null, 'no notice');
 
@@ -568,11 +568,11 @@ await test('boot: slow saved work is waited for, said plainly, and shown when it
   await app.page.waitForFunction(() => U.boot.ready === true);
   assert(/Your saved work has not loaded yet/.test(await notice(app)), 'plain notice, not "open this in the Claude app"');
   await app.page.clock.runFor(5000);
-  await app.page.waitForSelector('.lib-home .shelf-card');
+  await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
   eq(await app.page.evaluate(() => U.store.persistent()), true, 'the real db is in use');
   eq(await notice(app), null, 'the notice goes');
   await app.page.waitForFunction(() => /Your saved work has loaded/.test(document.getElementById('toasts').textContent));
-  eq(await count(app, '.lib-home .shelf-card'), 1, 'the shelf is back');
+  eq(await count(app, '.lib-home :is(.shelf-card, .lib-shelf)'), 1, 'the shelf is back');
 
   // The user capability late: the courses show, his progress joins them when the id arrives.
   app = await slowApp('user', 35000);
@@ -614,7 +614,7 @@ await test('boot: saved work that answers null (a host that did not answer) is a
   eq(await app.page.evaluate(() => !!(window.U && U.boot && U.boot.ready)), false, 'still waiting for it');
   await app.page.clock.runFor(1000);
   await app.page.waitForFunction(() => U.boot.ready === true);
-  await app.page.waitForSelector('.lib-home .shelf-card');
+  await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
   eq(await app.page.evaluate(() => window.__asked()), 2, 'asked again');
   assert(!/Nothing to show here yet/.test(await text(app, '.lib-home')), 'never an empty Library');
   eq(await notice(app), null, 'no notice');
@@ -636,12 +636,12 @@ await test('boot: saved work that answers null (a host that did not answer) is a
   eq(await count(app, '.v-empty'), 0, 'nor is the map called empty');
   await app.page.evaluate(() => U.go('#/'));
   await app.page.clock.runFor(8000);
-  await app.page.waitForSelector('.lib-home .shelf-card');
+  await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
   eq(await app.page.evaluate(() => U.store.persistent()), true, 'the real db is in use');
   eq(await app.page.evaluate(() => window.__asked()), 4, 'asked until it answered');
   eq(await notice(app), null, 'the notice goes');
   await app.page.waitForFunction(() => /Your saved work has loaded/.test(document.getElementById('toasts').textContent));
-  eq(await count(app, '.lib-home .shelf-card'), 1, 'the shelf is back');
+  eq(await count(app, '.lib-home :is(.shelf-card, .lib-shelf)'), 1, 'the shelf is back');
 
   // The user capability the same way: his progress joins the courses when it arrives.
   app = await nullApp('user', 3);
@@ -749,7 +749,7 @@ await test('settings: connected, but on a view that cannot run page tools it say
 
 await test('regressions: a dead subscription shows an error with Try again, never an empty Library', async () => {
   const app = await open({ db: seedDb() });
-  await app.page.waitForSelector('.lib-home .shelf-card');
+  await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
   await app.page.evaluate(() => {
     const real = U.rt.db;
     const dying = (ref, code) => new Proxy(ref, { get(t, k) {
@@ -844,7 +844,7 @@ await test('regressions: the Book reads keyed explanations and questions (and ol
 
 await test('a11y: each screen takes focus on its h1, names itself, and the view is not one live region', async () => {
   const app = await open({ db: seedDb() });
-  await app.page.waitForSelector('.lib-home .shelf-card');
+  await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
   eq(await app.page.title(), 'Your library · My University', 'the home names itself');
   eq(await app.page.getAttribute('#view', 'aria-live'), null, 'no aria-live on the whole view');
   eq(await app.page.getAttribute('html', 'lang'), 'en-GB', 'language set');
@@ -864,7 +864,7 @@ await test('a11y: each screen takes focus on its h1, names itself, and the view 
 
 await test('topic: back from a lesson brings the next idea into view; the header offers it', async () => {
   const app = await open({ db: seedDb(), hash: '#/' });
-  await app.page.waitForSelector('.lib-home .shelf-card');
+  await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
   await app.page.evaluate(() => { sessionStorage.setItem('mu-from-lesson', 'how-tides-work-ab12'); U.go('#/t/how-tides-work-ab12'); });
   await app.page.waitForSelector('.pnode.is-current');
   await app.page.waitForTimeout(300);
@@ -951,7 +951,7 @@ await test('ux2: covers come in six motifs, and the three older ones still go to
 
 await test('ux2: on a laptop every tab screen starts at the same left edge', async () => {
   const app = await open({ width: 1280, db: seedDb() });
-  await app.page.waitForSelector('.lib-home .shelf-card');
+  await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
   const lefts = {};
   for (const [hash, sel] of [['#/', '.lib-home h1'], ['#/today', '#fake-today'], ['#/map', '.map h1'], ['#/book', '.lib-page h1']]) {
     await app.page.evaluate((h) => U.go(h), hash);
@@ -1195,7 +1195,7 @@ await test('audit 24: the plan\'s overview says it is Claude\'s and not source-c
 // Audit 40: every state of the topic page has an h1 that takes focus, and a title of its own.
 await test('audit 40: a topic that could not be loaded, was deleted elsewhere, or loads after 6 s gets a heading, focus and a title', async () => {
   const app = await open({ db: seedDb() });
-  await app.page.waitForSelector('.lib-home .shelf-card');
+  await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
   // A watch the db refuses: "could not be loaded", with Try again.
   await app.page.evaluate(() => {
     const real = window.__realDb = U.rt.db;
@@ -1220,7 +1220,7 @@ await test('audit 40: a topic that could not be loaded, was deleted elsewhere, o
     } }) };
   });
   await app.page.click('.backlink');
-  await app.page.waitForSelector('.lib-home .shelf-card');
+  await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
   await app.page.evaluate(() => U.go('#/t/how-tides-work-ab12'));
   await app.page.waitForTimeout(6500);
   eq(await count(app, '#view h1'), 0, 'still loading after 6 s');
@@ -1262,10 +1262,10 @@ await test('finding 7: a parked watch says "Reconnecting…" over the page it ke
     await app.page.waitForFunction(() => !document.querySelector('.tp-conn').children.length, null, { timeout: 8000 });
     // The Library: the shelves watch parks after they were shown.
     await app.page.evaluate(() => U.go('#/'));
-    await app.page.waitForSelector('.lib-home .shelf-card');
+    await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)');
     await app.page.evaluate(() => window.__bridge.drop());
     await app.page.waitForSelector('.lib-live .v-reconnect', { timeout: 10000 });
-    eq(await count(app, '.lib-home .shelf-card'), 1, 'the Library keeps its shelves');
+    eq(await count(app, '.lib-home :is(.shelf-card, .lib-shelf)'), 1, 'the Library keeps its shelves');
     assert(!/could not be loaded/.test(await text(app, '.lib-home')), 'not "could not be loaded" over shelves it shows');
     await shot(app, `finding7-home-reconnecting-${tag(w, dark)}`, { full: false });
     await app.page.evaluate(() => { window.__bridge.down = false; });
@@ -1404,7 +1404,7 @@ await test('views check 3: a watch parked before the screen has loaded says "Rec
     await calm(app, '.lib-shelves', 'the Library');
     await shot(app, `check3-home-parked-before-load-${tag(w, dark)}`, { full: false });
     await app.page.evaluate(() => { window.__bridge.down = false; window.dispatchEvent(new Event('online')); });
-    await app.page.waitForSelector('.lib-home .shelf-card', { timeout: 8000 });
+    await app.page.waitForSelector('.lib-home :is(.shelf-card, .lib-shelf)', { timeout: 8000 });
   }
   // Refused: the topic page's error, with its heading and title; the Library's, with Try again.
   const app = await open({ db: seedDb(), hash: '#/t/how-tides-work-ab12', init: [deadBridge, () => { window.__bridge.down = true; window.__bridge.code = 'permission_denied'; }] });

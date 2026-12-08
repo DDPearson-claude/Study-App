@@ -116,12 +116,15 @@ await test('auto: a phone gets the phone layout, tabs floating at the bottom, no
 await test('auto: a laptop gets the laptop layout and uses the width', async () => {
   const app = await open(1366, 768);
   eq((await layoutOf(app)).layout, 'laptop', 'layout');
-  await app.page.locator('.lib-home .shelf-card').first().waitFor();
+  // Laptop first (8 Dec): the top bar is a sidebar down the left, and the Library opens every
+  // shelf out, its built courses as cards.
+  await app.page.locator('.lib-home .lib-shelf .lib-course').first().waitFor();
   const tabs = await rect(app, '#tabs'), bar = await rect(app, '#topbar');
-  assert(tabs.top >= bar.top && tabs.bottom <= bar.bottom + 1, 'tabs sit in the top bar');
+  assert(bar.left === 0 && bar.width >= 240 && bar.width <= 260 && bar.height >= 760, 'the sidebar runs down the left: ' + JSON.stringify(bar));
+  assert(tabs.left >= bar.left && tabs.right <= bar.right + 1 && tabs.top >= bar.top, 'the tabs sit in the sidebar');
   const view = await rect(app, '#view');
-  assert(view.width > 1100, 'the Library uses the width: ' + view.width);
-  eq(await cols(app, '.lib-home .shelf-grid'), 2, 'shelves side by side');
+  assert(view.left >= bar.right - 1 && view.width > 1000, 'the Library uses the width beside it: ' + JSON.stringify(view));
+  assert(await cols(app, '.lib-home .lib-cgrid') >= 3, 'courses three or more to a row');
   await noSideways(app, 'the Library');
   await shot(app, 'laptop-library');
 
@@ -607,9 +610,9 @@ await test('d4: focus mode (a lesson, a review) makes no room for the hidden tab
   await laptop.page.locator('.lsn-stage').first().waitFor({ timeout: 15000 });
   r = await room(laptop);
   assert(r.focus && r.toasts === '16px', 'a lesson on a laptop: ' + JSON.stringify(r));
-  await go(laptop, '#/', '.lib-home .shelf-card');
+  await go(laptop, '#/', '.lib-home :is(.shelf-card, .lib-shelf)');
   r = await room(laptop);
-  assert(!r.focus && r.toasts === '16px', 'the Library on a laptop (tabs in the top bar): ' + JSON.stringify(r));
+  assert(!r.focus && r.toasts === '16px', 'the Library on a laptop (tabs in the sidebar): ' + JSON.stringify(r));
 });
 
 // Right answers, wrong ones and (at 390 x 844) the wrong one with a common mix-up. A wrong answer
