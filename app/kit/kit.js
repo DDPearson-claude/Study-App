@@ -1953,6 +1953,7 @@
   var WIDE_CTL_NAME = /(^|\s)(k-controls|k-readouts|ctls?)(\s|$)/;
   var WIDE_CTL_ID = /^(ctls?\d*|ctl[A-Z]\w*|controls|switches)$/;
   var WIDE_KEY_NAME = /(^|\s)(key|keys|legend|k-legend|k-key)(\s|$)/;
+  var WIDE_OWN = '.k-controls, .k-readouts, .k-readout, .k-field, .k-anim, .k-btn, button, .say, .replay, .key, .k-legend';
   // The drawings an element shows (itself, or the top-level ones inside it), not a button's icon.
   function wideDrawings(el) {
     if (/^(svg|canvas|img|video)$/i.test(el.tagName)) return [el];
@@ -1991,7 +1992,10 @@
     if (!wideDrawings(el).length) return null;
     var words = wideWords(el);
     if (!words) return 'pic';
-    if ((WIDE_PIC_NAME.test(c) || /^(wrap|fig|scene|pic|plot)/i.test(id)) && words <= 200) return 'pic';
+    // A picture box (named as one) may carry the controls that work its drawings, their readouts,
+    // a Play again row and the sentence that says what the picture shows now (.say): those belong
+    // to the picture, so only the other words in it count (Generators and paralleling 4 to 8).
+    if ((WIDE_PIC_NAME.test(c) || /^(wrap|fig|scene|pic|plot)/i.test(id)) && wideWords(el, WIDE_OWN) <= 200) return 'pic';
     // A card of drawings and the controls that work them, nothing else.
     var kinds = Array.prototype.map.call(el.children, function (k) { return wideKind(k, null); });
     return kinds.indexOf('pic') >= 0 && kinds.every(function (k) { return k === 'pic' || k === 'ctl'; }) ? 'pic' : null;
