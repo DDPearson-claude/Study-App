@@ -11,15 +11,17 @@
 //       '(', ')'); an expr problem's own keys, when it has them, take their place
 //   U.drill.LEVELS  -> ['Easy', 'Medium', 'Hard']
 //   U.drill.make(id, level 1..3, rand?) -> problem | null
-//       {skill, level, q, kind: 'number' | 'fraction' | 'expr', answer (as it reads), steps: [line],
-//        value, dp, unit (a number);  frac: {n, d} (a fraction);  v (which form), g (the givens)}
+//       {skill, level, q, kind: 'number' | 'fraction' | 'expr' | 'code', answer (as it reads), steps: [line],
+//        value, dp, unit (a number);  frac: {n, d} (a fraction);  value, base 2 | 16, width (a code:
+//        a binary or hex pattern, width the bits asked for or 0);  v (which form), g (the givens)}
 //   U.drill.grade(text, problem) -> {state: 'right' | 'wrong' | 'empty' | 'unreadable' | 'lowest' | 'decimal' | 'form', unit?, prefix?, say?}
 //       a number is right to the places the question asks for (U.cards.gradeTyped); a fraction is
 //       right in its lowest terms, proper, improper or mixed ('lowest': the right value, not yet
 //       in lowest terms; 'decimal': a decimal typed where a fraction is asked for). An expression
 //       (kind 'expr': {answer, key, poly, form: 'expanded' | 'factorised', linear, vars, keys}) is
 //       right when it is the same polynomial in the form asked for; the same in another form is
-//       'form', with what to do next in `say`
+//       'form', with what to do next in `say`. A code is right when it is the same pattern in its base
+//       (spaces, 0b and 0x allowed); not a pattern at all, or short of the bits asked for, is 'form' too
 //   U.drill.readExpr(text, vars?) -> {tree, poly} | {bad} | {empty}   typed algebra read, never run
 //   U.drill.rng(seed) -> rand   a seeded generator, for tests
 //   U.drill.sets -> [{id: 'all' | 'calculus' | 'me180', title, groups}]   the topics as the menu shows
@@ -1229,7 +1231,9 @@
       ['Rearrange P = ' + ROOT + '3 ' + TIMES + ' V_L ' + TIMES + ' I_L ' + TIMES + ' cos ' + PHI + ': I_L = P ' + DIV + ' (' + ROOT + '3 ' + TIMES + ' V_L ' + TIMES + ' cos ' + PHI + ').',
         num(P) + ' kW = ' + num(P * 1000) + ' W.', 'I_L = ' + num(P * 1000) + ' ' + DIV + ' (' + num(r3, 4) + ' ' + TIMES + ' ' + V + ' ' + TIMES + ' ' + num(pf) + ') = ' + num(P * 1000 / (r3 * V * pf), 2) + ' A.']);
   });
-  skill('ac', 'tx-ratio', 'Transformer ratios', { calc: true, hint: formula('V_p ' + DIV + ' V_s = N_p ' + DIV + ' N_s = I_s ' + DIV + ' I_p') }, function (L, R) {
+  // The full-load current on a 400 V, 440 V or 115 V transformer is a three-phase sum, with √3; a
+  // single-phase one is only on 230 V and below.
+  skill('ac', 'tx-ratio', 'Transformer ratios', { calc: true, hint: formula('V_p ' + DIV + ' V_s = N_p ' + DIV + ' N_s = I_s ' + DIV + ' I_p.  Full-load current: I = S ' + DIV + ' V single-phase, I = S ' + DIV + ' (' + ROOT + '3 ' + TIMES + ' V_L) three-phase') }, function (L, R) {
     var c = R.pick([[440, 115], [440, 110], [230, 24], [230, 12], [400, 230], [11000, 440], [230, 110], [440, 24], [115, 24]]), Vp = c[0], Vs = c[1], Ns, Np, I, S;
     if (L === 1) {
       Ns = R.int(2, 12) * 10; var k = R.pick([2, 4, 5, 10, 20]), up = R.bool(); Np = up ? Ns : Ns * k; if (up) Ns = Np * k; Vp = R.pick([110, 230, 440]);
@@ -1244,10 +1248,19 @@
       }
       I = R.int(2, 40);
       return number('A ' + Vp + ' V to ' + Vs + ' V transformer takes ' + I + ' A in its primary. Taking it as ideal, find the secondary current.' + dpNote(2), I * Vp / Vs, { dp: 2, unit: 'A', v: 'Is', g: { Vp: Vp, Vs: Vs, Ip: I } },
-        ['An ideal transformer passes on all its power, so V_p I_p = V_s I_s.', 'I_s = I_p ' + TIMES + ' V_p ' + DIV + ' V_s = ' + I + ' ' + TIMES + ' ' + Vp + ' ' + DIV + ' ' + Vs + ' = ' + num(I * Vp / Vs, 2) + ' A.']);
+        ['An ideal transformer passes on all its power, so the current steps the other way to the voltage: I_s ' + DIV + ' I_p = V_p ' + DIV + ' V_s.', 'I_s = I_p ' + TIMES + ' V_p ' + DIV + ' V_s = ' + I + ' ' + TIMES + ' ' + Vp + ' ' + DIV + ' ' + Vs + ' = ' + num(I * Vp / Vs, 2) + ' A.']);
     }
+    var side = R.bool(), three = R.bool();
+    if (three) {
+      c = R.pick([[440, 115], [11000, 440], [11000, 400], [3300, 440], [6600, 440]]); Vp = c[0]; Vs = c[1];
+      S = R.pick([10, 15, 25, 50, 75, 100, 200, 500]);
+      var V3 = side ? Vp : Vs, I3 = S * 1000 / (RT3 * V3);
+      return number('A three-phase ' + num(S) + ' kVA transformer steps ' + Vp + ' V down to ' + Vs + ' V, line to line. Find its full-load ' + (side ? 'primary' : 'secondary') + ' line current.' + dpNote(2), I3,
+        { dp: 2, unit: 'A', v: side ? 'Ip-3ph' : 'Is-3ph', g: { S: S, Vp: Vp, Vs: Vs } },
+        [num(S) + ' kVA = ' + num(S * 1000) + ' VA.', 'Three-phase, so use the rule I_L = S ' + DIV + ' (' + ROOT + '3 ' + TIMES + ' V_L).', 'I_L = ' + num(S * 1000) + ' ' + DIV + ' (' + num(RT3, 4) + ' ' + TIMES + ' ' + V3 + ') = ' + num(I3, 2) + ' A.']);
+    }
+    c = R.pick([[230, 24], [230, 12], [230, 110], [110, 24], [230, 48], [110, 12]]); Vp = c[0]; Vs = c[1];
     S = R.pick([0.5, 1, 2, 3, 5, 10, 15, 25, 50]);
-    var side = R.bool();
     return number('A single-phase ' + num(S) + ' kVA transformer steps ' + Vp + ' V down to ' + Vs + ' V. Find its full-load ' + (side ? 'primary' : 'secondary') + ' current.' + dpNote(2), S * 1000 / (side ? Vp : Vs),
       { dp: 2, unit: 'A', v: side ? 'Ip' : 'Is-kVA', g: { S: S, Vp: Vp, Vs: Vs } },
       [num(S) + ' kVA = ' + num(S * 1000) + ' VA.', 'I = S ' + DIV + ' V = ' + num(S * 1000) + ' ' + DIV + ' ' + (side ? Vp : Vs) + ' = ' + num(S * 1000 / (side ? Vp : Vs), 2) + ' A.']);
@@ -4416,12 +4429,778 @@
       lines.concat(['Times 10: ' + DELTA + 'T = 10 ' + TIMES + ' ' + trim(lr / l2, 4) + ' = ' + trim(dd, 2) + ' °C.', 'Add it to the rating: ' + rating + ' + ' + trim(dd, 2) + ' = ' + num(rating + dd, 1) + ' °C.']));
   });
 
+  // ---------- the electrical curriculum, Stage 3: Modules 9 to 12 (docs/courses/electrical/CURRICULUM.md) ----------
+  // Worked as Stage 2 is: one action a line, the numbers written in again. A triangle only where
+  // each corner holds one value (Φ = MMF ÷ S, V = IR, P = VI for one switch or one Zener, V_out = D × V_in,
+  // Φ = BA, T = 1 ÷ f); a rule in one line where a corner would hold a product, a constant or a power
+  // (S = l ÷ (µ0 × µr × A), E = 4.44 × f × N × Φmax, Z × (N_1 ÷ N_2)², x² × P_c, N_s = 120 × f ÷ P,
+  // E = V − I_a × R_a, V_out = V_in ÷ (1 − D), ΔV = I ÷ (f × C)). Constants come in the question
+  // (µ0, the rectifier factors, a starter's DOL multiple). Supplies: 50 or 60 Hz; single-phase sums on
+  // 230 V or 110 V and below; 400 V or 440 V three-phase with √3, never P = VI on a three-phase supply;
+  // 440 V to 115 V only as a plain step-down, with no sum on either side's supply. Binary and hex
+  // answers are typed as patterns (kind 'code'), read as text, never as a decimal number.
+  var MU0 = 4 * Math.PI * 1e-7, MU0s = '4' + PI + ' ' + TIMES + ' 10^{' + MINUS + '7}';
+  // A pattern as it is written: binary in fours from the right (1011 0110), hex in capitals.
+  function nib(s) { return s.replace(/\B(?=([01]{4})+$)/g, ' '); }
+  function bits(v, w) { var s = (v >>> 0).toString(2); while (s.length < w) s = '0' + s; return nib(s); }
+  function hex(v) { return v.toString(16).toUpperCase(); }
+  // A binary or hex pattern to type: `width` bits asked for (0 when any length will do).
+  function code(q, value, base, width, steps, o) {
+    o = o || {};
+    var s = value.toString(base).toUpperCase();
+    if (base === 2) while (s.length < width) s = '0' + s;
+    return { kind: 'code', q: grouped(q), value: value, base: base, width: base === 2 ? width || 0 : 0, answer: base === 2 ? nib(s) : s, key: s, steps: steps.map(grouped), v: o.v || '', g: o.g || null };
+  }
+  function up(x, a, b, dp) { return 'Turn ' + a + ' into ' + b + '. Going up a rung, divide by 1000: ' + (x >= 1000 ? trim(x, 0) : trim(x, 6)) + ' ' + DIV + ' 1000 = ' + (dp == null ? trim(x / 1000, 9) : num(x / 1000, dp)) + ' ' + b + '.'; }
+  function down(x, a, b, dp) { return 'Turn ' + a + ' into ' + b + '. Going down a rung, multiply by 1000: ' + sig(x, 6) + ' ' + TIMES + ' 1000 = ' + (dp == null ? sig(x * 1000, 6) : num(x * 1000, dp)) + ' ' + b + '.'; }
+  function times(a, b) { return trim(a, 6) + ' ' + TIMES + ' ' + trim(b, 6); }
+  // "= 86.34, which is 86 turns", or "= 270 turns" when it comes out whole.
+  function whole(x, unit) { return Math.abs(x - Math.round(x)) < 1e-9 ? num(Math.round(x)) + ' ' + unit + '.' : num(x, 2) + ', which is ' + num(x, 0) + ' ' + unit + '.'; }
+
+  // Module 9: transformers and magnetism.
+  function cmLines(lcm, Acm) {
+    return ['Turn cm into m. Divide by 100: ' + num(lcm) + ' ' + DIV + ' 100 = ' + num(lcm / 100) + ' m.',
+      'Turn cm² into m². A square metre holds 10 000 cm², so divide by 10 000: ' + num(Acm) + ' ' + DIV + ' 10 000 = ' + num(Acm / 1e4) + ' m².'];
+  }
+  // S = l ÷ (µ0 µr A), l in m and A in m², worked as two lines.
+  function relLines(l, mur, A, who) {
+    var bot = MU0 * mur * A, S = l / bot;
+    return { S: S, lines: ['Use the rule S = l ' + DIV + ' (µ0 ' + TIMES + ' µr ' + TIMES + ' A)' + (who ? ' for the ' + who : '') + '. Multiply the bottom first: ' + MU0s + ' ' + TIMES + ' ' + num(mur) + ' ' + TIMES + ' ' + num(A) + ' = ' + sci(bot, 5) + '.',
+      'Divide: S' + (who ? '_' + who.split(' ')[0] : '') + ' = ' + num(l) + ' ' + DIV + ' (' + sci(bot, 5) + ') = ' + trim(S, 0) + ' A/Wb.'] };
+  }
+  skill('ee-tx', 'ee-reluctance', 'Reluctance and the magnetic circuit', { calc: true, hint: formula('S = l ' + DIV + ' (µ0 ' + TIMES + ' µr ' + TIMES + ' A), with l in m, A in m² and µ0 = ' + MU0s + ' H/m.  Air has µr = 1.  ' + FLUX + ' = MMF ' + DIV + ' S, by the triangle: MMF on top, ' + FLUX + ' and S side by side') }, function (L, R) {
+    var MUR = [400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000], AC = [2, 2.5, 4, 5, 6, 8, 10, 12, 16, 20], S, F, phi, lcm, Acm, mur, o;
+    var mu0Given = ' Take µ0 = ' + MU0s + ' H/m.';
+    if (L === 1) {
+      S = R.int(2, 40) * 50000; var w = R.pick(['phi', 'F', 'S']);
+      if (w === 'phi') {
+        F = R.int(2, 40) * 50; phi = F / S;
+        return number('A magnetic circuit has a reluctance of ' + num(S) + ' A/Wb. A coil drives an MMF of ' + F + ' At round it. Find the flux, in mWb.' + dpNote(3), phi * 1000, { dp: 3, unit: 'mWb', v: 'phi', g: { S: S, F: F } },
+          ['Cover ' + FLUX + ' in the triangle. MMF sits over S, so divide: ' + FLUX + ' = ' + F + ' ' + DIV + ' ' + num(S) + ' = ' + sig(phi, 6) + ' Wb.', down(phi, 'Wb', 'mWb', 3)]);
+      }
+      phi = R.int(1, 40) / 4; F = phi / 1000 * S;
+      if (w === 'F') return number('A flux of ' + num(phi) + ' mWb flows round a magnetic circuit whose reluctance is ' + num(S) + ' A/Wb. What MMF drives it?' + dpNote(1), F, { dp: 1, unit: 'At', v: 'F', g: { S: S, phi: phi } },
+        [up(phi, 'mWb', 'Wb'), 'Cover MMF in the triangle. ' + FLUX + ' and S sit side by side, so multiply: MMF = ' + times(phi / 1000, S) + ' = ' + num(F, 1) + ' At.']);
+      return number('An MMF of ' + num(F) + ' At drives a flux of ' + num(phi) + ' mWb round a magnetic circuit. Find its reluctance.', S, { dp: 0, unit: 'A/Wb', v: 'S', g: { F: F, phi: phi } },
+        [up(phi, 'mWb', 'Wb'), 'Cover S in the triangle. MMF sits over ' + FLUX + ', so divide: S = ' + num(F) + ' ' + DIV + ' ' + trim(phi / 1000, 9) + ' = ' + num(S, 0) + ' A/Wb.']);
+    }
+    lcm = R.int(8, 60); Acm = R.pick(AC); mur = R.pick(MUR);
+    var ring = 'An iron ring has a mean length of ' + lcm + ' cm and a cross-section of ' + num(Acm) + ' cm². Its relative permeability is ' + mur + '.';
+    if (L === 2) {
+      o = relLines(lcm / 100, mur, Acm / 1e4);
+      if (R.bool()) return number(ring + mu0Given + ' Find its reluctance, in kA/Wb.' + dpNote(1), o.S / 1000, { dp: 1, unit: 'kA/Wb', v: 'ring', g: { l: lcm, A: Acm, mur: mur } },
+        cmLines(lcm, Acm).concat(o.lines, [up(o.S, 'A/Wb', 'kA/Wb', 1)]));
+      var N, I, B;
+      do { lcm = R.int(8, 60); Acm = R.pick(AC); mur = R.pick(MUR); N = R.int(2, 40) * 25; I = R.int(1, 20) / 4; o = relLines(lcm / 100, mur, Acm / 1e4); B = N * I / o.S / (Acm / 1e4); } while (B < 0.2 || B > 1.5);
+      phi = N * I / o.S;
+      return number('An iron ring has a mean length of ' + lcm + ' cm and a cross-section of ' + num(Acm) + ' cm². Its relative permeability is ' + mur + '. A coil of ' + N + ' turns on it carries ' + num(I) + ' A.' + mu0Given + ' Find the flux, in mWb.' + dpNote(3), phi * 1000,
+        { dp: 3, unit: 'mWb', v: 'phi2', g: { l: lcm, A: Acm, mur: mur, N: N, I: I } },
+        cmLines(lcm, Acm).concat(o.lines, ['Cover MMF in the triangle. N and I sit side by side, so multiply: MMF = ' + N + ' ' + TIMES + ' ' + num(I) + ' = ' + num(N * I) + ' At.',
+          'Cover ' + FLUX + ' in the triangle. MMF sits over S, so divide: ' + FLUX + ' = ' + num(N * I) + ' ' + DIV + ' ' + trim(o.S, 0) + ' = ' + sig(phi, 6) + ' Wb.', down(phi, 'Wb', 'mWb', 3)]));
+    }
+    var g = R.pick([0.25, 0.5, 1, 1.5, 2]), w3 = R.pick(['ratio', 'total', 'flux']);
+    var core = 'An iron core has a path ' + lcm + ' cm long and a cross-section of ' + num(Acm) + ' cm². Its relative permeability is ' + mur + '. An air gap ' + num(g) + ' mm long is cut across it.';
+    if (w3 === 'ratio') {
+      var gcm = g / 10, ratio = gcm * mur / lcm;
+      return number(core + ' How many times the iron\'s reluctance is the gap\'s?' + dpNote(2), ratio, { dp: 2, v: 'ratio', g: { l: lcm, gap: g, mur: mur } },
+        ['Use the rule S = l ' + DIV + ' (µ0 ' + TIMES + ' µr ' + TIMES + ' A) for each. Air has µr = 1.', 'The gap and the iron share µ0 and A, so those cancel when one S is divided by the other.',
+          'That leaves S_gap ' + DIV + ' S_iron = (gap length ' + DIV + ' 1) ' + DIV + ' (iron length ' + DIV + ' µr) = gap length ' + TIMES + ' µr ' + DIV + ' iron length.',
+          'Put the gap in cm. Divide by 10: ' + num(g) + ' ' + DIV + ' 10 = ' + num(gcm) + ' cm.', 'Ratio = ' + num(gcm) + ' ' + TIMES + ' ' + mur + ' ' + DIV + ' ' + lcm + ' = ' + num(ratio, 2) + '.',
+          'A gap ' + num(g) + ' mm long adds ' + num(ratio, 2) + ' times the reluctance of the whole iron path.']);
+    }
+    var A = Acm / 1e4, oi = relLines(lcm / 100, mur, A, 'iron'), og = relLines(g / 1000, 1, A, 'gap'), St = oi.S + og.S;
+    var gapM = 'Turn the gap into m. Divide by 1000: ' + num(g) + ' ' + DIV + ' 1000 = ' + num(g / 1000) + ' m.';
+    var add = 'The two are in series, so add them: S = ' + trim(oi.S, 0) + ' + ' + trim(og.S, 0) + ' = ' + trim(St, 0) + ' A/Wb.';
+    if (w3 === 'total') return number(core + mu0Given + ' Find the total reluctance, in kA/Wb.' + dpNote(1), St / 1000, { dp: 1, unit: 'kA/Wb', v: 'total', g: { l: lcm, A: Acm, mur: mur, gap: g } },
+      cmLines(lcm, Acm).concat(oi.lines, [gapM], og.lines, [add, up(St, 'A/Wb', 'kA/Wb', 1)]));
+    var N3 = R.int(4, 40) * 50, I3 = R.int(1, 20) / 4, F3 = N3 * I3, ph3 = F3 / St;
+    return number(core + ' A coil of ' + N3 + ' turns on it carries ' + num(I3) + ' A.' + mu0Given + ' Find the flux, in mWb.' + dpNote(3), ph3 * 1000, { dp: 3, unit: 'mWb', v: 'flux', g: { l: lcm, A: Acm, mur: mur, gap: g, N: N3, I: I3 } },
+      cmLines(lcm, Acm).concat(oi.lines, [gapM], og.lines, [add, 'Cover MMF in the triangle. N and I sit side by side, so multiply: MMF = ' + N3 + ' ' + TIMES + ' ' + num(I3) + ' = ' + num(F3) + ' At.',
+        'Cover ' + FLUX + ' in the triangle. MMF sits over S, so divide: ' + FLUX + ' = ' + num(F3) + ' ' + DIV + ' ' + trim(St, 0) + ' = ' + sig(ph3, 6) + ' Wb.', down(ph3, 'Wb', 'mWb', 3)]));
+  });
+  skill('ee-tx', 'ee-tx-emf', 'The transformer EMF equation', { calc: true, hint: formula('E = 4.44 ' + TIMES + ' f ' + TIMES + ' N ' + TIMES + ' ' + FLUX + 'max, with ' + FLUX + 'max in Wb.  Turned round: N = E ' + DIV + ' (4.44 ' + TIMES + ' f ' + TIMES + ' ' + FLUX + 'max) and ' + FLUX + 'max = E ' + DIV + ' (4.44 ' + TIMES + ' f ' + TIMES + ' N)') }, function (L, R) {
+    var PH = [0.5, 1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10], f = R.pick([50, 60]), N, ph, E, Wb;
+    var ruleE = 'Use the rule E = 4.44 ' + TIMES + ' f ' + TIMES + ' N ' + TIMES + ' ' + FLUX + 'max';
+    if (L === 1) {
+      N = R.int(2, 40) * 25; ph = R.pick(PH); Wb = ph / 1000; E = 4.44 * f * N * Wb;
+      return number('A transformer winding has ' + N + ' turns on a core whose flux peaks at ' + num(ph) + ' mWb. The supply is ' + f + ' Hz. Find the EMF induced in the winding.' + dpNote(1), E, { dp: 1, unit: 'V', v: 'E', g: { f: f, N: N, phi: ph } },
+        [up(ph, 'mWb', 'Wb'), ruleE + ': E = 4.44 ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + N + ' ' + TIMES + ' ' + num(Wb) + ' = ' + num(E, 1) + ' V.']);
+    }
+    var EV = [230, 110, 24, 48, 12, 400, 440, 115, 240];
+    E = R.pick(EV);
+    if (L === 2) {
+      ph = R.pick(PH); Wb = ph / 1000;
+      if (R.bool()) {
+        var bot = 4.44 * f * Wb; N = E / bot;
+        return number('A ' + f + ' Hz transformer winding must give ' + E + ' V, with a peak core flux of ' + num(ph) + ' mWb. How many turns does it need?' + dpNote(0).replace('0 decimal places', 'the nearest whole turn'), N,
+          { dp: 0, unit: 'turns', v: 'N', g: { f: f, E: E, phi: ph } },
+          [up(ph, 'mWb', 'Wb'), 'Turn the rule round: N = E ' + DIV + ' (4.44 ' + TIMES + ' f ' + TIMES + ' ' + FLUX + 'max).', 'Multiply the bottom: 4.44 ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + num(Wb) + ' = ' + trim(bot, 6) + '.',
+            'Divide: N = ' + E + ' ' + DIV + ' ' + trim(bot, 6) + ' = ' + whole(N, 'turns')]);
+      }
+      N = R.int(2, 60) * 10; var b2 = 4.44 * f * N, p2 = E / b2;
+      return number('A winding of ' + N + ' turns gives ' + E + ' V on a ' + f + ' Hz supply. Find the peak flux in its core, in mWb.' + dpNote(2), p2 * 1000, { dp: 2, unit: 'mWb', v: 'phi', g: { f: f, E: E, N: N } },
+        ['Turn the rule round: ' + FLUX + 'max = E ' + DIV + ' (4.44 ' + TIMES + ' f ' + TIMES + ' N).', 'Multiply the bottom: 4.44 ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + N + ' = ' + trim(b2, 2) + '.',
+          'Divide: ' + FLUX + 'max = ' + E + ' ' + DIV + ' ' + trim(b2, 2) + ' = ' + sig(p2, 6) + ' Wb.', down(p2, 'Wb', 'mWb', 2)]);
+    }
+    if (R.bool()) {
+      var Acm, B3, b3, p3;
+      do { N = R.int(2, 60) * 10; Acm = R.pick([4, 5, 6, 8, 10, 12, 16, 20, 25, 30]); b3 = 4.44 * f * N; p3 = E / b3; B3 = p3 / (Acm / 1e4); } while (B3 < 0.8 || B3 > 1.7);
+      return number('A ' + f + ' Hz transformer winding of ' + N + ' turns gives ' + E + ' V. Its core has a cross-section of ' + Acm + ' cm². Find the peak flux density in the core.' + dpNote(2), B3, { dp: 2, unit: 'T', v: 'B', g: { f: f, E: E, N: N, A: Acm } },
+        ['Turn the rule round: ' + FLUX + 'max = E ' + DIV + ' (4.44 ' + TIMES + ' f ' + TIMES + ' N).', 'Multiply the bottom: 4.44 ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + N + ' = ' + trim(b3, 2) + '.',
+          'Divide: ' + FLUX + 'max = ' + E + ' ' + DIV + ' ' + trim(b3, 2) + ' = ' + sig(p3, 6) + ' Wb.',
+          'Turn cm² into m². Divide by 10 000: ' + Acm + ' ' + DIV + ' 10 000 = ' + num(Acm / 1e4) + ' m².',
+          'Cover B in the triangle. ' + FLUX + ' sits over A, so divide: B = ' + sig(p3, 6) + ' ' + DIV + ' ' + num(Acm / 1e4) + ' = ' + num(B3, 2) + ' T.']);
+    }
+    var f1 = R.pick([50, 60]), f2 = f1 === 50 ? 60 : 50; ph = R.pick(PH);
+    var ph2 = ph * f1 / f2;
+    return number('A transformer built for ' + E + ' V at ' + f1 + ' Hz has a peak core flux of ' + num(ph) + ' mWb. It is run on ' + E + ' V at ' + f2 + ' Hz. Find its peak flux now, in mWb.' + dpNote(2), ph2, { dp: 2, unit: 'mWb', v: 'freq', g: { phi: ph, f1: f1, f2: f2 } },
+      ['In E = 4.44 ' + TIMES + ' f ' + TIMES + ' N ' + TIMES + ' ' + FLUX + 'max, the volts and the turns stay the same, so ' + FLUX + 'max ' + TIMES + ' f stays the same.', 'Use the rule ' + FLUX + '₂ = ' + FLUX + '₁ ' + TIMES + ' f₁ ' + DIV + ' f₂.',
+        FLUX + '₂ = ' + num(ph) + ' ' + TIMES + ' ' + f1 + ' ' + DIV + ' ' + f2 + ' = ' + num(ph2, 2) + ' mWb.',
+        f2 < f1 ? 'The flux rises at the lower frequency, so the core runs nearer saturation and hotter.' : 'The flux falls at the higher frequency, so the core runs further from saturation.']);
+  });
+  skill('ee-tx', 'ee-tx-reflect', 'A load seen from the primary', { calc: true, hint: formula('Z_p = Z_s ' + TIMES + ' (N_1 ' + DIV + ' N_2)².  The turns ratio is the voltage ratio: N_1 ' + DIV + ' N_2 = V_1 ' + DIV + ' V_2.  The current steps the other way: I_p = I_s ' + TIMES + ' N_2 ' + DIV + ' N_1') }, function (L, R) {
+    var ZS = [2, 4, 5, 8, 10, 12, 15, 16, 20, 25, 50], N1, N2, Z, k;
+    var ruleZ = function (Z, k2, Zp, dp) { return 'Use the rule Z_p = Z_s ' + TIMES + ' (N_1 ' + DIV + ' N_2)²: Z_p = ' + num(Z) + ' ' + TIMES + ' ' + trim(k2, 4) + ' = ' + (dp == null ? trim(Zp, 4) : num(Zp, dp)) + ' ' + OHM + '.'; };
+    if (L === 1) {
+      N2 = R.int(2, 30) * 10; k = R.pick([2, 3, 4, 5, 10, 0.5, 0.25]); N1 = N2 * k; Z = R.pick(ZS);
+      return number('A transformer has ' + N1 + ' turns on its primary and ' + N2 + ' on its secondary. ' + an(num(Z) + ' ' + OHM) + ' load sits on the secondary. What impedance does the primary see?', Z * k * k,
+        { dp: 4, unit: OHM, v: 'Zp', g: { N1: N1, N2: N2, Z: Z } },
+        ['Find the turns ratio: N_1 ' + DIV + ' N_2 = ' + N1 + ' ' + DIV + ' ' + N2 + ' = ' + num(k) + '.', 'Square it: ' + num(k) + '² = ' + num(k * k) + '.', ruleZ(Z, k * k, Z * k * k),
+          k > 1 ? 'Seen from the primary, a step-down transformer makes the load look bigger.' : 'Seen from the primary, a step-up transformer makes the load look smaller.']);
+    }
+    var PAIRS = [[440, 115], [230, 24], [230, 12], [230, 110], [110, 24], [230, 48]], c = R.pick(PAIRS), V1 = c[0], V2 = c[1], r = V1 / V2;
+    if (L === 2) {
+      if (V1 === 440 || R.bool()) {
+        Z = R.int(2, 60);
+        return number('A ' + V1 + ' V to ' + V2 + ' V step-down transformer has ' + an(Z + ' ' + OHM, true) + ' impedance on its ' + V2 + ' V side. What impedance does that look like from the ' + V1 + ' V side?' + dpNote(1), Z * r * r,
+          { dp: 1, unit: OHM, v: 'Zv', g: { V1: V1, V2: V2, Z: Z } },
+          ['The turns ratio is the voltage ratio: N_1 ' + DIV + ' N_2 = ' + V1 + ' ' + DIV + ' ' + V2 + ' = ' + trim(r, 4) + '.', 'Square it: ' + trim(r, 4) + '² = ' + trim(r * r, 4) + '.', ruleZ(Z, r * r, Z * r * r, 1)]);
+      }
+      var heat = R.int(2, 40), Is = V2 / heat, Ip = Is * V2 / V1;
+      return number('A ' + V1 + ' V to ' + V2 + ' V transformer feeds ' + an(heat + ' ' + OHM, true) + ' heater on its secondary. Taking the transformer as ideal, find its primary current.' + dpNote(3), Ip,
+        { dp: 3, unit: 'A', v: 'Ip', g: { V1: V1, V2: V2, R: heat } },
+        [ohmR(V2, heat, 'I_s', Is), 'The current steps the other way to the voltage. Use the rule I_p = I_s ' + TIMES + ' V_2 ' + DIV + ' V_1.', 'I_p = ' + trim(Is, 4) + ' ' + TIMES + ' ' + V2 + ' ' + DIV + ' ' + V1 + ' = ' + num(Ip, 3) + ' A.']);
+    }
+    var Zs = R.pick([2, 4, 8, 15, 16, 32, 50, 75]), Zp = R.pick([100, 150, 200, 300, 450, 600, 800, 1000, 1200, 2000]), q = Zp / Zs, rt = Math.sqrt(q);
+    var lead = 'A signal source works best into ' + Zp + ' ' + OHM + '. Its load is ' + Zs + ' ' + OHM + ', so a transformer is put between them to make the load look like ' + Zp + ' ' + OHM + '.';
+    var lines = ['Turn the rule round: (N_1 ' + DIV + ' N_2)² = Z_p ' + DIV + ' Z_s.', 'Divide: ' + Zp + ' ' + DIV + ' ' + Zs + ' = ' + trim(q, 4) + '.', 'Take the square root: N_1 ' + DIV + ' N_2 = ' + ROOT + trim(q, 4) + ' = ' + trim(rt, 4) + '.'];
+    if (R.bool()) return number(lead + ' What turns ratio N_1 ' + DIV + ' N_2 does it need?' + dpNote(2), rt, { dp: 2, v: 'match', g: { Zp: Zp, Zs: Zs } }, lines.slice(0, 2).concat(['Take the square root: N_1 ' + DIV + ' N_2 = ' + ROOT + trim(q, 4) + ' = ' + num(rt, 2) + '.']));
+    N1 = R.int(4, 40) * 50;
+    return number(lead + ' Its primary has ' + N1 + ' turns. How many turns does its secondary need?' + dpNote(0).replace('0 decimal places', 'the nearest whole turn'), N1 / rt, { dp: 0, unit: 'turns', v: 'N2', g: { Zp: Zp, Zs: Zs, N1: N1 } },
+      lines.concat(['Divide the primary turns by the ratio: N_2 = ' + N1 + ' ' + DIV + ' ' + trim(rt, 4) + ' = ' + whole(N1 / rt, 'turns')]));
+  });
+  skill('ee-tx', 'ee-tx-eff', 'Transformer efficiency and its peak', { calc: true, hint: formula('At a fraction x of full load, copper loss = x² ' + TIMES + ' P_c and iron loss = P_i at any load.  Output = x ' + TIMES + ' kVA ' + TIMES + ' power factor.  Efficiency = output ' + DIV + ' (output + losses) ' + TIMES + ' 100.  Peak efficiency at x = ' + ROOT + '(P_i ' + DIV + ' P_c)') }, function (L, R) {
+    var S = R.pick([25, 50, 100, 150, 200, 250, 315, 500]), Pi = S * R.int(2, 6), Pc = S * R.int(8, 20), pct = R.pick(L === 1 ? [20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 110, 120] : [25, 40, 50, 60, 75, 80, 90, 100]), x = pct / 100, pf = R.pick([0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1]);
+    var lead = 'A ' + S + ' kVA transformer has an iron loss of ' + num(Pi) + ' W and a full-load copper loss of ' + num(Pc) + ' W.';
+    var xLine = 'Write the load as a fraction of full load: x = ' + pct + ' ' + DIV + ' 100 = ' + num(x) + '.';
+    var cu = x * x * Pc, cuLines = function (dp) { return [xLine, 'Square it: ' + num(x) + '² = ' + num(x * x) + '.', 'Use the rule copper loss = x² ' + TIMES + ' P_c: ' + num(x * x) + ' ' + TIMES + ' ' + num(Pc) + ' = ' + (dp == null ? trim(cu, 4) : num(cu, dp)) + ' W.']; };
+    if (L === 1) {
+      if (R.bool()) return number(lead + ' Find its copper loss at ' + pct + '% of full load.' + dpNote(1), cu, { dp: 1, unit: 'W', v: 'cu', g: { Pc: Pc, x: x } }, cuLines(1));
+      return number(lead + ' Find its total loss at ' + pct + '% of full load.' + dpNote(1), cu + Pi, { dp: 1, unit: 'W', v: 'loss', g: { Pc: Pc, Pi: Pi, x: x } },
+        cuLines().concat(['Add the iron loss. It stays the same at any load: ' + trim(cu, 4) + ' + ' + num(Pi) + ' = ' + num(cu + Pi, 1) + ' W.']));
+    }
+    function eta(out, loss, lines, v, g) {
+      var inp = out + loss, e = out / inp * 100;
+      return number(lines.q + dpNote(2), e, { dp: 2, unit: '%', v: v, g: g },
+        lines.pre.concat(['Add the output and the losses to get the input: ' + num(out) + ' + ' + trim(loss, 4) + ' = ' + trim(inp, 4) + ' W.',
+          'Use the rule efficiency = output ' + DIV + ' input ' + TIMES + ' 100: ' + num(out) + ' ' + DIV + ' ' + trim(inp, 4) + ' ' + TIMES + ' 100 = ' + num(e, 2) + '%.']));
+    }
+    if (L === 2) {
+      var outK = x * S * pf, out = outK * 1000;
+      return eta(out, cu + Pi, { q: lead + ' Find its efficiency at ' + pct + '% of full load and a power factor of ' + num(pf) + '.',
+        pre: [xLine, 'Find the output: x ' + TIMES + ' kVA ' + TIMES + ' power factor = ' + num(x) + ' ' + TIMES + ' ' + S + ' ' + TIMES + ' ' + num(pf) + ' = ' + trim(outK, 4) + ' kW, which is ' + num(out) + ' W.']
+          .concat(cuLines().slice(1), ['Add the iron loss: ' + trim(cu, 4) + ' + ' + num(Pi) + ' = ' + trim(cu + Pi, 4) + ' W.']) }, 'eta', { S: S, Pi: Pi, Pc: Pc, x: x, pf: pf });
+    }
+    var xm = Math.sqrt(Pi / Pc), w = R.pick(['x', 'kVA', 'peak']);
+    var xLines = ['Peak efficiency comes where the copper loss equals the iron loss: x² ' + TIMES + ' P_c = P_i.', 'Use the rule x = ' + ROOT + '(P_i ' + DIV + ' P_c): ' + ROOT + '(' + num(Pi) + ' ' + DIV + ' ' + num(Pc) + ') = ' + ROOT + trim(Pi / Pc, 5) + ' = ' + trim(xm, 4) + '.'];
+    if (w === 'x') return number(lead + ' At what percentage of full load is its efficiency highest?' + dpNote(1), xm * 100, { dp: 1, unit: '%', v: 'xmax', g: { Pi: Pi, Pc: Pc } }, xLines.concat(['As a percentage of full load: ' + trim(xm, 4) + ' ' + TIMES + ' 100 = ' + num(xm * 100, 1) + '%.']));
+    if (w === 'kVA') return number(lead + ' At what load, in kVA, is its efficiency highest?' + dpNote(1), xm * S, { dp: 1, unit: 'kVA', v: 'kva', g: { S: S, Pi: Pi, Pc: Pc } },
+      xLines.concat(['Multiply by the rating: ' + trim(xm, 4) + ' ' + TIMES + ' ' + S + ' = ' + num(xm * S, 1) + ' kVA.']));
+    var oK = xm * S * pf, o = oK * 1000;
+    return eta(o, 2 * Pi, { q: lead + ' Find its highest efficiency, at a power factor of ' + num(pf) + '.',
+      pre: xLines.concat(['Find the output there: x ' + TIMES + ' kVA ' + TIMES + ' power factor = ' + trim(xm, 4) + ' ' + TIMES + ' ' + S + ' ' + TIMES + ' ' + num(pf) + ' = ' + trim(oK, 4) + ' kW, which is ' + trim(o, 1) + ' W.',
+        'At the peak the copper loss equals the iron loss, so the losses are 2 ' + TIMES + ' ' + num(Pi) + ' = ' + num(2 * Pi) + ' W.']) }, 'peak', { S: S, Pi: Pi, Pc: Pc, pf: pf });
+  });
+  var VG = [['Yy0', 0], ['Dd0', 0], ['Dz0', 0], ['Dyn1', 1], ['Yd1', 1], ['Yzn1', 1], ['Dyn5', 5], ['Yd5', 5], ['Yy6', 6], ['Dd6', 6], ['Dyn11', 11], ['Yd11', 11], ['Yzn11', 11]];
+  function clock(h) { return h === 0 ? '12 o\'clock, the same place as the HV phasor' : h + ' o\'clock'; }
+  function hourLines(name, h) {
+    return ['The number at the end of ' + name + ' is the hour the LV phasor points to, with the HV phasor at 12: ' + clock(h) + '.', 'Each hour on the clock is 360' + DEG + ' ' + DIV + ' 12 = 30' + DEG + '.'];
+  }
+  skill('ee-tx', 'ee-vector', 'Vector groups: the clock method', { calc: true, keys: [MINUS], hint: rule('The HV phasor sits at 12 o\'clock. The number in the vector group is the hour the LV phasor points to, and each hour is 30' + DEG + ', measured clockwise as a lag. So Dyn1: LV lags by 30' + DEG + '. Dyn11: 330' + DEG + ', which is LV leading by 30' + DEG + '.') }, function (L, R) {
+    var c = R.pick(VG), name = c[0], h = c[1], a = h * 30;
+    if (L === 1) {
+      if (R.bool()) return number('A three-phase transformer is vector group ' + name + '. With the HV phasor at 12 o\'clock, how many degrees clockwise is the LV phasor?', a, { unit: DEG, v: 'angle', g: { h: h } },
+        hourLines(name, h).concat(['Multiply: ' + h + ' ' + TIMES + ' 30' + DEG + ' = ' + a + DEG + '.']));
+      var lag = R.pick([30, 150, 180, 330, 60, 120, 300, 210, 240, 90]), lead = lag === 330 || lag === 300;
+      var said = lead ? 'leads the HV by ' + (360 - lag) + DEG : 'lags the HV by ' + lag + DEG;
+      return number('The LV phasor of a three-phase transformer ' + said + '. What clock number goes at the end of its vector group?', lag / 30, { v: 'hour', g: { lag: lag } },
+        (lead ? ['A lead of ' + (360 - lag) + DEG + ' is a lag of 360' + DEG + ' ' + MINUS + ' ' + (360 - lag) + DEG + ' = ' + lag + DEG + ', clockwise from 12.'] : [])
+          .concat(['Each hour on the clock is 30' + DEG + '.', 'Divide: ' + lag + ' ' + DIV + ' 30 = ' + (lag / 30) + '.', 'So the clock number is ' + (lag / 30) + '.']));
+    }
+    function signed(h) { var d = h * 30; return d > 180 ? 360 - d : -d; }
+    if (L === 2) {
+      if (R.bool()) {
+        do { c = R.pick(VG); } while (c[1] === 6);
+        name = c[0]; h = c[1]; a = h * 30;
+        var s = signed(h);
+        return number('In a ' + name + ' transformer, give the LV phasor\'s angle from the HV phasor the short way round: positive if the LV leads, negative if it lags.', s, { unit: DEG, v: 'signed', g: { h: h } },
+          hourLines(name, h).concat(['Clockwise from 12 is a lag: ' + h + ' ' + TIMES + ' 30' + DEG + ' = ' + a + DEG + '.'],
+            a > 180 ? ['That is more than 180' + DEG + ', so go the short way round: 360' + DEG + ' ' + MINUS + ' ' + a + DEG + ' = ' + (360 - a) + DEG + ' anticlockwise.', 'Anticlockwise is a lead: ' + s + DEG + '.']
+              : a === 0 ? ['The LV and HV phasors line up: 0' + DEG + '.'] : ['A lag counts as negative: ' + num(s) + DEG + '.']));
+      }
+      var d1, d2;
+      do { d1 = R.pick(VG); d2 = R.pick(VG); } while (d1[1] === d2[1]);
+      var diff = Math.abs(d1[1] - d2[1]) * 30, sh = Math.min(diff, 360 - diff);
+      return number('Two transformers, ' + d1[0] + ' and ' + d2[0] + ', are fed from the same HV busbar. How many degrees apart are their LV phasors, the short way round?', sh, { unit: DEG, v: 'pair', g: { h1: d1[1], h2: d2[1] } },
+        ['Each hour on the clock is 30' + DEG + '.', d1[0] + ' points to ' + clock(d1[1]) + ': ' + d1[1] + ' ' + TIMES + ' 30' + DEG + ' = ' + (d1[1] * 30) + DEG + '.', d2[0] + ' points to ' + clock(d2[1]) + ': ' + d2[1] + ' ' + TIMES + ' 30' + DEG + ' = ' + (d2[1] * 30) + DEG + '.',
+          'Take one from the other: ' + Math.max(d1[1], d2[1]) * 30 + ' ' + MINUS + ' ' + Math.min(d1[1], d2[1]) * 30 + ' = ' + diff + DEG + '.'].concat(diff > 180 ? ['That is more than 180' + DEG + ', so go the short way round: 360' + DEG + ' ' + MINUS + ' ' + diff + DEG + ' = ' + sh + DEG + '.'] : [],
+          ['They are ' + sh + DEG + ' apart, so these two must never be run in parallel.']));
+    }
+    if (R.bool()) {
+      do { c = R.pick(VG); } while (c[1] === 0 || c[1] === 6);
+      name = c[0]; h = c[1]; a = h * 30;
+      var f = R.pick([50, 60]), s3 = signed(h), ang = Math.abs(s3), T = 1000 / f, t = ang / 360 * T, after = s3 < 0;
+      return number('A ' + name + ' transformer is on a ' + f + ' Hz supply. How many ms ' + (after ? 'after' : 'before') + ' the HV phase voltage peaks does the matching LV phase voltage peak?' + dpNote(2), t, { dp: 2, unit: 'ms', v: 'ms', g: { h: h, f: f } },
+        hourLines(name, h).concat([h + ' ' + TIMES + ' 30' + DEG + ' = ' + a + DEG + (a > 180 ? ', which is a lead of 360' + DEG + ' ' + MINUS + ' ' + a + DEG + ' = ' + ang + DEG + '.' : ', a lag.'),
+          'Cover T in the triangle. 1 sits over f, so divide: T = 1 ' + DIV + ' ' + f + ' = ' + trim(T, 4) + ' ms.', 'Use the rule t = ' + PHI + ' ' + DIV + ' 360' + DEG + ' ' + TIMES + ' T: ' + ang + ' ' + DIV + ' 360 ' + TIMES + ' ' + trim(T, 4) + ' = ' + num(t, 2) + ' ms.']));
+    }
+    var e1, e2;
+    do { e1 = R.pick(VG); e2 = R.pick(VG); } while (e1[1] === e2[1]);
+    var V = R.pick([400, 440]), df = Math.abs(e1[1] - e2[1]) * 30, th = Math.min(df, 360 - df), dv = 2 * V * Math.sin(th / 2 * Math.PI / 180);
+    return number('A ' + e1[0] + ' and a ' + e2[0] + ' transformer, both ' + V + ' V on the LV side, are wrongly connected in parallel. What voltage is left between their matching LV terminals to drive a circulating current?' + dpNote(1), dv,
+      { dp: 1, unit: 'V', v: 'circ', g: { h1: e1[1], h2: e2[1], V: V } },
+      ['Find each LV phasor\'s angle: ' + e1[1] + ' ' + TIMES + ' 30' + DEG + ' = ' + (e1[1] * 30) + DEG + ' and ' + e2[1] + ' ' + TIMES + ' 30' + DEG + ' = ' + (e2[1] * 30) + DEG + '.',
+        'The short way round, they are ' + th + DEG + ' apart.', 'Two equal phasors ' + th + DEG + ' apart differ by the rule 2 ' + TIMES + ' V ' + TIMES + ' sin(' + PHI + ' ' + DIV + ' 2).',
+        'Halve the angle: ' + th + ' ' + DIV + ' 2 = ' + num(th / 2) + DEG + ', and sin ' + num(th / 2) + DEG + ' = ' + trim(Math.sin(th / 2 * Math.PI / 180), 4) + '.',
+        'Multiply: 2 ' + TIMES + ' ' + V + ' ' + TIMES + ' ' + trim(Math.sin(th / 2 * Math.PI / 180), 4) + ' = ' + num(dv, 1) + ' V.']);
+  });
+  skill('ee-tx', 'ee-ct', 'Current transformers: ratio and burden', { calc: true, hint: formula('A 300/5 CT gives 5 A for 300 A: the ratio is 300 ' + DIV + ' 5 = 60.  I_s = I_p ' + DIV + ' ratio.  Burden VA = I_s² ' + TIMES + ' Z, with Z the meter, relay and leads in ' + OHM + '.  Never open a live CT\'s secondary') }, function (L, R) {
+    var PRI = [50, 75, 100, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1500, 2000], pri = R.pick(PRI), sec = R.pick([5, 5, 1]), k = pri / sec, Ip, Is;
+    var ct = pri + '/' + sec + ' CT';
+    var ratio = 'Find the ratio: ' + pri + ' ' + DIV + ' ' + sec + ' = ' + num(k) + '. Each secondary amp stands for ' + num(k) + ' primary amps.';
+    if (L === 1) {
+      if (R.bool()) {
+        Ip = R.int(4, 20) * pri / 20;
+        return number('A ' + ct + ' has ' + num(Ip) + ' A flowing in its primary. Find its secondary current.' + dpNote(2), Ip / k, { dp: 2, unit: 'A', v: 'Is', g: { pri: pri, sec: sec, Ip: Ip } },
+          [ratio, 'Divide the primary current by it: ' + num(Ip) + ' ' + DIV + ' ' + num(k) + ' = ' + num(Ip / k, 2) + ' A.']);
+      }
+      Is = R.int(4, 20) * sec / 20;
+      return number('An ammeter on a ' + ct + '\'s secondary reads ' + num(Is) + ' A. Find the current in the primary.' + dpNote(1), Is * k, { dp: 1, unit: 'A', v: 'Ip', g: { pri: pri, sec: sec, Is: Is } },
+        [ratio, 'Multiply the secondary current by it: ' + num(Is) + ' ' + TIMES + ' ' + num(k) + ' = ' + num(Is * k, 1) + ' A.']);
+    }
+    if (L === 2) {
+      if (R.bool()) {
+        var relay = R.pick([0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 1, 2]), lead = R.pick([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.5]), Z = relay + lead;
+        return number('A ' + ct + ' feeds a relay of ' + num(relay) + ' ' + OHM + ' through leads of ' + num(lead) + ' ' + OHM + ', there and back. Find its burden at the rated secondary current of ' + sec + ' A.' + dpNote(2), sec * sec * Z,
+          { dp: 2, unit: 'VA', v: 'VA', g: { sec: sec, Z: Z } },
+          ['Add the resistances in the loop: ' + num(relay) + ' + ' + num(lead) + ' = ' + trim(Z, 4) + ' ' + OHM + '.', 'Use the rule VA = I² ' + TIMES + ' Z.', 'Square the current: ' + sec + '² = ' + sec * sec + '.', 'Multiply: ' + sec * sec + ' ' + TIMES + ' ' + trim(Z, 4) + ' = ' + num(sec * sec * Z, 2) + ' VA.']);
+      }
+      var VA = R.pick([2.5, 5, 7.5, 10, 15, 20, 30]);
+      return number('A ' + sec + ' A CT is rated at ' + num(VA) + ' VA. What is the largest total impedance it can drive at its rated current?' + dpNote(2), VA / (sec * sec), { dp: 2, unit: OHM, v: 'Zmax', g: { sec: sec, VA: VA } },
+        ['Turn the rule VA = I² ' + TIMES + ' Z round: Z = VA ' + DIV + ' I².', 'Square the current: ' + sec + '² = ' + sec * sec + '.', 'Divide: ' + num(VA) + ' ' + DIV + ' ' + sec * sec + ' = ' + num(VA / (sec * sec), 2) + ' ' + OHM + '.']);
+    }
+    if (R.bool()) {
+      var VAr = R.pick([5, 7.5, 10, 15, 20, 30]), rel;
+      do { rel = R.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8]); } while (rel >= VAr);
+      var spare = VAr - rel, Rl = spare / (sec * sec);
+      return number('A ' + num(VAr) + ' VA, ' + sec + ' A CT feeds a relay whose burden is ' + num(rel) + ' VA at ' + sec + ' A. What is the most resistance the leads may have, there and back?' + dpNote(3), Rl,
+        { dp: 3, unit: OHM, v: 'leads', g: { sec: sec, VA: VAr, rel: rel } },
+        ['Find the VA left for the leads: ' + num(VAr) + ' ' + MINUS + ' ' + num(rel) + ' = ' + num(spare) + ' VA.', 'Turn the rule VA = I² ' + TIMES + ' Z round: Z = VA ' + DIV + ' I².', 'Square the current: ' + sec + '² = ' + sec * sec + '.',
+          'Divide: ' + num(spare) + ' ' + DIV + ' ' + sec * sec + ' = ' + num(Rl, 3) + ' ' + OHM + '.']);
+    }
+    var Zt = R.pick([0.1, 0.2, 0.25, 0.4, 0.48, 0.5, 0.6, 0.8, 1.2]);
+    Ip = R.int(5, 19) * pri / 20; Is = Ip / k;
+    return number('A ' + ct + ' feeds a meter and its leads, ' + num(Zt) + ' ' + OHM + ' in all. The primary carries ' + num(Ip) + ' A. Find the burden on the CT now.' + dpNote(2), Is * Is * Zt,
+      { dp: 2, unit: 'VA', v: 'part', g: { pri: pri, sec: sec, Ip: Ip, Z: Zt } },
+      [ratio, 'Find the secondary current: ' + num(Ip) + ' ' + DIV + ' ' + num(k) + ' = ' + trim(Is, 4) + ' A.', 'Use the rule VA = I² ' + TIMES + ' Z.', 'Square the current: ' + trim(Is, 4) + '² = ' + trim(Is * Is, 4) + '.',
+        'Multiply: ' + trim(Is * Is, 4) + ' ' + TIMES + ' ' + num(Zt) + ' = ' + num(Is * Is * Zt, 2) + ' VA.']);
+  });
+
+  // Module 10: machines and drives.
+  function nsLines(f, P) {
+    return ['Use the rule N_s = 120 ' + TIMES + ' f ' + DIV + ' P.', 'Multiply: 120 ' + TIMES + ' ' + f + ' = ' + (120 * f) + '.', 'Divide by the poles: ' + (120 * f) + ' ' + DIV + ' ' + P + ' = ' + trim(120 * f / P, 3) + ' rpm.'];
+  }
+  // A nameplate speed a little below synchronous: P poles at f Hz, slip 1.5% to 6%, to the nearest 5 rpm.
+  function plate(R, f, P) { var Ns = 120 * f / P, s = R.int(15, 60) / 1000; return Math.round(Ns * (1 - s) / 5) * 5; }
+  function plateLines(f, N, P) {
+    return ['Use the rule P = 120 ' + TIMES + ' f ' + DIV + ' N_s, with the nameplate speed for a first try: 120 ' + TIMES + ' ' + f + ' ' + DIV + ' ' + N + ' = ' + num(120 * f / N, 2) + '.',
+      'A motor runs a little below its synchronous speed, and poles come in pairs, so take the even number just below: ' + P + ' poles.',
+      'Check: N_s = 120 ' + TIMES + ' ' + f + ' ' + DIV + ' ' + P + ' = ' + trim(120 * f / P, 3) + ' rpm, just above ' + N + ' rpm.'];
+  }
+  skill('ee-mach', 'ee-sync-speed', 'Synchronous speed and poles', { calc: true, hint: formula('N_s = 120 ' + TIMES + ' f ' + DIV + ' P, in rpm, with P the number of poles.  Turned round: P = 120 ' + TIMES + ' f ' + DIV + ' N_s.  A motor runs a little below N_s') }, function (L, R) {
+    var f = R.pick([50, 60]), P = R.pick([2, 4, 6, 8, 10, 12]), Ns = 120 * f / P, N;
+    if (L === 1) {
+      if (R.bool()) return number('An induction motor has ' + P + ' poles and runs on a ' + f + ' Hz supply. Find its synchronous speed.', Ns, { dp: 3, unit: 'rpm', v: 'Ns', g: { f: f, P: P } }, nsLines(f, P));
+      return number('A ' + f + ' Hz motor has a synchronous speed of ' + trim(Ns, 3) + ' rpm. How many poles has it?', P, { unit: 'poles', v: 'P', g: { f: f, Ns: Ns } },
+        ['Turn the rule round: P = 120 ' + TIMES + ' f ' + DIV + ' N_s.', 'Multiply: 120 ' + TIMES + ' ' + f + ' = ' + (120 * f) + '.', 'Divide: ' + (120 * f) + ' ' + DIV + ' ' + trim(Ns, 3) + ' = ' + P + ' poles.']);
+    }
+    P = R.pick([2, 4, 6, 8]); Ns = 120 * f / P; N = plate(R, f, P);
+    var said = 'A ' + f + ' Hz induction motor\'s nameplate gives its full-load speed as ' + N + ' rpm.';
+    if (L === 2) {
+      if (R.bool()) return number(said + ' How many poles has it?', P, { unit: 'poles', v: 'plateP', g: { f: f, N: N } }, plateLines(f, N, P));
+      return number(said + ' Find its synchronous speed.', Ns, { dp: 3, unit: 'rpm', v: 'plateNs', g: { f: f, N: N } }, plateLines(f, N, P));
+    }
+    if (R.bool()) {
+      var w = 2 * Math.PI * Ns / 60;
+      return number(said + ' Find its synchronous speed in rad/s.' + dpNote(1), w, { dp: 1, unit: 'rad/s', v: 'rad', g: { f: f, N: N } },
+        plateLines(f, N, P).concat(['One turn is 2' + PI + ' radians and a minute is 60 s: ω = 2' + PI + ' ' + TIMES + ' ' + trim(Ns, 3) + ' ' + DIV + ' 60 = ' + num(w, 1) + ' rad/s.']));
+    }
+    var f2 = f === 50 ? 60 : 50, Ns2 = 120 * f2 / P;
+    return number(said + ' Find its synchronous speed on a ' + f2 + ' Hz supply.', Ns2, { dp: 3, unit: 'rpm', v: 'move', g: { f: f, N: N, f2: f2 } },
+      plateLines(f, N, P).concat(['The poles stay the same on the new supply. Use N_s = 120 ' + TIMES + ' f ' + DIV + ' P again: 120 ' + TIMES + ' ' + f2 + ' ' + DIV + ' ' + P + ' = ' + trim(Ns2, 3) + ' rpm.']));
+  });
+  skill('ee-mach', 'ee-slip', 'Slip and rotor frequency', { calc: true, hint: formula('s = (N_s ' + MINUS + ' N) ' + DIV + ' N_s, times 100 for a percentage.  Rotor frequency f_r = s ' + TIMES + ' f, with s as a decimal.  Speed N = N_s ' + TIMES + ' (1 ' + MINUS + ' s)') }, function (L, R) {
+    var f = R.pick([50, 60]), P = R.pick([2, 4, 6, 8]), Ns = 120 * f / P, sp = R.int(15, 70) / 10, N = Math.round(Ns * (1 - sp / 100)), s = (Ns - N) / Ns;
+    var sLines = function (Ns, N) {
+      var d = Ns - N, s = d / Ns;
+      return ['Find how far the rotor falls behind the field: N_s ' + MINUS + ' N = ' + trim(Ns, 3) + ' ' + MINUS + ' ' + N + ' = ' + trim(d, 3) + ' rpm.', 'Divide by N_s: s = ' + trim(d, 3) + ' ' + DIV + ' ' + trim(Ns, 3) + ' = ' + trim(s, 6) + '.'];
+    };
+    if (L === 1) return number('An induction motor\'s field turns at ' + trim(Ns, 3) + ' rpm and its rotor at ' + N + ' rpm. Find the slip as a percentage.' + dpNote(2), s * 100, { dp: 2, unit: '%', v: 's', g: { Ns: Ns, N: N } },
+      sLines(Ns, N).concat(['As a percentage: ' + trim(s, 6) + ' ' + TIMES + ' 100 = ' + num(s * 100, 2) + '%.']));
+    var said = an(P + '-pole') + ' induction motor runs at ' + N + ' rpm on a ' + f + ' Hz supply.';
+    if (L === 2) {
+      if (R.bool()) return number(said + ' Find its slip as a percentage.' + dpNote(2), s * 100, { dp: 2, unit: '%', v: 's2', g: { f: f, P: P, N: N } },
+        nsLines(f, P).concat(sLines(Ns, N), ['As a percentage: ' + trim(s, 6) + ' ' + TIMES + ' 100 = ' + num(s * 100, 2) + '%.']));
+      return number(said + ' Find the frequency of the current in its rotor.' + dpNote(2), s * f, { dp: 2, unit: 'Hz', v: 'fr', g: { f: f, P: P, N: N } },
+        nsLines(f, P).concat(sLines(Ns, N), ['Use the rule f_r = s ' + TIMES + ' f: ' + trim(s, 6) + ' ' + TIMES + ' ' + f + ' = ' + num(s * f, 2) + ' Hz.']));
+    }
+    if (R.bool()) {
+      var sp3 = R.int(10, 80) / 10, s3 = sp3 / 100, N3 = Ns * (1 - s3);
+      return number(an(P + '-pole') + ' induction motor on a ' + f + ' Hz supply runs with ' + num(sp3) + '% slip. Find its speed.' + dpNote(1), N3, { dp: 1, unit: 'rpm', v: 'N', g: { f: f, P: P, sp: sp3 } },
+        nsLines(f, P).concat(['Write the slip as a decimal: ' + num(sp3) + ' ' + DIV + ' 100 = ' + num(s3) + '.', 'Use the rule N = N_s ' + TIMES + ' (1 ' + MINUS + ' s): ' + trim(Ns, 3) + ' ' + TIMES + ' (1 ' + MINUS + ' ' + num(s3) + ') = ' + trim(Ns, 3) + ' ' + TIMES + ' ' + num(1 - s3) + ' = ' + num(N3, 1) + ' rpm.']));
+    }
+    var fr = R.int(5, 40) / 10, s4 = fr / f, N4 = Ns * (1 - s4);
+    return number('The rotor current of ' + an(P + '-pole', true) + ' induction motor on a ' + f + ' Hz supply has a frequency of ' + num(fr) + ' Hz. Find the motor\'s speed.' + dpNote(1), N4, { dp: 1, unit: 'rpm', v: 'Nfr', g: { f: f, P: P, fr: fr } },
+      ['Turn the rule f_r = s ' + TIMES + ' f round: s = f_r ' + DIV + ' f = ' + num(fr) + ' ' + DIV + ' ' + f + ' = ' + trim(s4, 6) + '.'].concat(nsLines(f, P),
+        ['Use the rule N = N_s ' + TIMES + ' (1 ' + MINUS + ' s): ' + trim(Ns, 3) + ' ' + TIMES + ' (1 ' + MINUS + ' ' + trim(s4, 6) + ') = ' + num(N4, 1) + ' rpm.']));
+  });
+  skill('ee-mach', 'ee-starting', 'DOL and star-delta starting', { calc: true, keys: [MINUS], hint: rule('Star-delta: at the start each winding gets V_L ' + DIV + ' ' + ROOT + '3 instead of V_L, so the starting current and the starting torque both fall to a third of DOL\'s.  Full-load current I = P ' + DIV + ' (' + ROOT + '3 ' + TIMES + ' V_L ' + TIMES + ' cos ' + PHI + ').') }, function (L, R) {
+    var k = R.pick([5, 6, 6.5, 7, 7.5, 8]), third = 'Star-delta cuts the starting current to a third of DOL\'s, so divide by 3: ';
+    if (L === 1) {
+      if (R.bool()) {
+        var FLC = R.int(4, 120), dol = k * FLC;
+        return number('A motor\'s full-load current is ' + FLC + ' A. Started direct on line, it takes ' + num(k) + ' times that. Find its starting current in star-delta.' + dpNote(1), dol / 3, { dp: 1, unit: 'A', v: 'Isd', g: { FLC: FLC, k: k } },
+          ['Find the DOL starting current: ' + num(k) + ' ' + TIMES + ' ' + FLC + ' = ' + num(dol) + ' A.', third + num(dol) + ' ' + DIV + ' 3 = ' + num(dol / 3, 1) + ' A.']);
+      }
+      var T = R.int(8, 18) * 15;
+      return number('Started direct on line, a motor gives ' + T + '% of its full-load torque. What starting torque does it give in star-delta, as a percentage of full-load torque?' + dpNote(1), T / 3, { dp: 1, unit: '%', v: 'Tsd', g: { T: T } },
+        ['Star-delta cuts the starting torque to a third of DOL\'s too.', 'Divide by 3: ' + T + ' ' + DIV + ' 3 = ' + num(T / 3, 1) + '%.']);
+    }
+    var V = R.pick([400, 440]), P = R.pick([2.2, 4, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55]), pf = R.pick([0.8, 0.82, 0.85, 0.86, 0.88, 0.9]), W = P * 1000, I = W / (RT3 * V * pf), D = k * I;
+    var said = 'A three-phase motor takes ' + num(P) + ' kW from a ' + V + ' V supply at full load, at a power factor of ' + num(pf) + '. Started direct on line, it takes ' + num(k) + ' times its full-load current.';
+    var iLines = ['Turn kW into W. Going down a rung, multiply by 1000: ' + num(P) + ' ' + TIMES + ' 1000 = ' + num(W) + ' W.',
+      'Use the rule I = P ' + DIV + ' (' + ROOT + '3 ' + TIMES + ' V_L ' + TIMES + ' cos ' + PHI + '): I = ' + num(W) + ' ' + DIV + ' (' + num(RT3, 4) + ' ' + TIMES + ' ' + V + ' ' + TIMES + ' ' + num(pf) + ') = ' + trim(I, 3) + ' A.',
+      'Find the DOL starting current: ' + num(k) + ' ' + TIMES + ' ' + trim(I, 3) + ' = ' + trim(D, 3) + ' A.'];
+    if (L === 2) return number(said + ' Find its starting current in star-delta.' + dpNote(1), D / 3, { dp: 1, unit: 'A', v: 'Isd3', g: { P: P, V: V, pf: pf, k: k } },
+      iLines.concat([third + trim(D, 3) + ' ' + DIV + ' 3 = ' + num(D / 3, 1) + ' A.']));
+    if (R.bool()) return number(said + ' By how many amps does a star-delta starter cut its starting current?' + dpNote(1), D * 2 / 3, { dp: 1, unit: 'A', v: 'cut', g: { P: P, V: V, pf: pf, k: k } },
+      iLines.concat([third + trim(D, 3) + ' ' + DIV + ' 3 = ' + trim(D / 3, 3) + ' A.', 'Take one from the other: ' + trim(D, 3) + ' ' + MINUS + ' ' + trim(D / 3, 3) + ' = ' + num(D * 2 / 3, 1) + ' A.']));
+    var Td = R.int(8, 18) * 15, Tl = R.int(2, 16) * 5, m = Td / 3 - Tl;
+    return number('Direct on line, a motor gives ' + Td + '% of its full-load torque at the start. Its load needs ' + Tl + '% of full-load torque to break away. In star-delta, by how many percentage points does the starting torque beat the load? Give a negative answer if it falls short.' + dpNote(1), m,
+      { dp: 1, unit: '%', v: 'margin', g: { Td: Td, Tl: Tl } },
+      ['Star-delta cuts the starting torque to a third of DOL\'s: ' + Td + ' ' + DIV + ' 3 = ' + trim(Td / 3, 3) + '%.', 'Take away what the load needs: ' + trim(Td / 3, 3) + ' ' + MINUS + ' ' + Tl + ' = ' + num(m, 1) + '%.',
+        m >= 0 ? 'Positive, so star-delta can start it.' : 'Negative, so star-delta cannot start it. It needs DOL, a soft starter set higher, or a drive.']);
+  });
+  skill('ee-mach', 'ee-vf', 'V/f control in a drive', { calc: true, hint: formula('V ' + DIV + ' f stays the same, so V_2 = (V_1 ' + DIV + ' f_1) ' + TIMES + ' f_2: find the volts per hertz, then multiply.  N_s = 120 ' + TIMES + ' f ' + DIV + ' P.  Above rated frequency the volts stay at rating, so the flux falls as f_1 ' + DIV + ' f_2') }, function (L, R) {
+    var M = R.pick([[400, 50], [440, 60], [415, 50], [380, 50], [460, 60], [230, 50]]), Vr = M[0], fr = M[1], vh = Vr / fr, P = R.pick([2, 4, 6, 8]);
+    var vhLine = 'Find the volts per hertz: ' + Vr + ' ' + DIV + ' ' + fr + ' = ' + trim(vh, 4) + ' V/Hz.';
+    var said = 'A drive feeds ' + an(Vr + ' V', true) + ', ' + fr + ' Hz motor, keeping V ' + DIV + ' f constant.';
+    var f2;
+    if (L === 1) {
+      f2 = R.int(4, fr / 2.5 - 1) * 2.5;
+      if (R.bool()) return number(said + ' What voltage does it give at ' + num(f2) + ' Hz?' + dpNote(1), vh * f2, { dp: 1, unit: 'V', v: 'V', g: { V: Vr, f: fr, f2: f2 } },
+        [vhLine, 'Keep it the same at the new frequency: V = ' + trim(vh, 4) + ' ' + TIMES + ' ' + num(f2) + ' = ' + num(vh * f2, 1) + ' V.']);
+      var V2 = R.int(4, Vr / 10 - 1) * 10;
+      return number(said + ' At what frequency does it give ' + V2 + ' V?' + dpNote(1), V2 / vh, { dp: 1, unit: 'Hz', v: 'f', g: { V: Vr, f: fr, V2: V2 } },
+        [vhLine, 'Divide the voltage by it: f = ' + V2 + ' ' + DIV + ' ' + trim(vh, 4) + ' = ' + num(V2 / vh, 1) + ' Hz.']);
+    }
+    var motor = 'A drive feeds ' + an(P + '-pole, ' + Vr + ' V', true) + ', ' + fr + ' Hz motor, keeping V ' + DIV + ' f constant.';
+    if (L === 2) {
+      f2 = R.int(4, fr / 2.5 - 1) * 2.5;
+      if (R.bool()) return number(motor + ' Find the synchronous speed when it is set to ' + num(f2) + ' Hz.' + dpNote(1), 120 * f2 / P, { dp: 1, unit: 'rpm', v: 'Ns', g: { P: P, f2: f2 } }, ['Use the rule N_s = 120 ' + TIMES + ' f ' + DIV + ' P.', 'Multiply: 120 ' + TIMES + ' ' + num(f2) + ' = ' + num(120 * f2) + '.', 'Divide by the poles: ' + num(120 * f2) + ' ' + DIV + ' ' + P + ' = ' + num(120 * f2 / P, 1) + ' rpm.']);
+      var Nt = R.int(4, Math.floor(120 * fr / P / 50) - 1) * 50, ft = Nt * P / 120;
+      return number(motor + ' What voltage does it give to make the synchronous speed ' + Nt + ' rpm?' + dpNote(1), vh * ft, { dp: 1, unit: 'V', v: 'VNs', g: { V: Vr, f: fr, P: P, Ns: Nt } },
+        ['Turn N_s = 120 ' + TIMES + ' f ' + DIV + ' P round: f = N_s ' + TIMES + ' P ' + DIV + ' 120 = ' + Nt + ' ' + TIMES + ' ' + P + ' ' + DIV + ' 120 = ' + trim(ft, 4) + ' Hz.', vhLine,
+          'Multiply: V = ' + trim(vh, 4) + ' ' + TIMES + ' ' + trim(ft, 4) + ' = ' + num(vh * ft, 1) + ' V.']);
+    }
+    if (R.bool()) {
+      f2 = fr + R.int(1, 8) * 5;
+      return number('A drive runs ' + an(Vr + ' V', true) + ', ' + fr + ' Hz motor above its rated speed, at ' + f2 + ' Hz. Above ' + fr + ' Hz the drive cannot raise the voltage past ' + Vr + ' V. What percentage of its rated flux does the motor have at ' + f2 + ' Hz?' + dpNote(1), fr / f2 * 100,
+        { dp: 1, unit: '%', v: 'weak', g: { f: fr, f2: f2 } },
+        ['The flux follows V ' + DIV + ' f. The volts stay at ' + Vr + ' V while the frequency rises, so the flux falls.', 'Use the rule flux = f_1 ' + DIV + ' f_2 of rated: ' + fr + ' ' + DIV + ' ' + f2 + ' = ' + trim(fr / f2, 4) + '.',
+          'As a percentage: ' + trim(fr / f2, 4) + ' ' + TIMES + ' 100 = ' + num(fr / f2 * 100, 1) + '%.', 'Less flux means less torque for each amp, so the motor gives less torque up here.']);
+    }
+    var V3 = R.int(4, Vr / 10 - 1) * 10, f3 = V3 / vh, N3 = 120 * f3 / P;
+    return number(motor + ' It is giving ' + V3 + ' V. Find the synchronous speed.' + dpNote(1), N3, { dp: 1, unit: 'rpm', v: 'NsV', g: { V: Vr, f: fr, P: P, V2: V3 } },
+      [vhLine, 'Divide the voltage by it: f = ' + V3 + ' ' + DIV + ' ' + trim(vh, 4) + ' = ' + trim(f3, 4) + ' Hz.', 'Use the rule N_s = 120 ' + TIMES + ' f ' + DIV + ' P: 120 ' + TIMES + ' ' + trim(f3, 4) + ' ' + DIV + ' ' + P + ' = ' + num(N3, 1) + ' rpm.']);
+  });
+  skill('ee-mach', 'ee-dc-motor', 'DC motor: back-EMF and speed', { calc: true, hint: formula('E = V ' + MINUS + ' I_a ' + TIMES + ' R_a.  With the field held constant, speed is in proportion to the back-EMF: N_2 = N_1 ' + TIMES + ' E_2 ' + DIV + ' E_1.  At standstill E = 0, so I = V ' + DIV + ' R_a') }, function (L, R) {
+    var V = R.pick([24, 48, 110, 220, 250]), Ra = R.pick([0.05, 0.08, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5]), Ia, E;
+    if (V <= 48) Ra = R.pick([0.05, 0.08, 0.1, 0.15, 0.2]);
+    var Imax = Math.floor(V * 0.12 / Ra);
+    var drop = function (I) { return 'Cover V in the triangle. I and R sit side by side, so multiply: the drop in the armature is ' + num(I) + ' ' + TIMES + ' ' + num(Ra) + ' = ' + trim(I * Ra, 4) + ' V.'; };
+    var said = 'A DC motor on ' + an(V + ' V', true) + ' supply has an armature resistance of ' + num(Ra) + ' ' + OHM + '.';
+    if (L === 1) {
+      Ia = R.int(Math.max(2, Math.floor(Imax / 4)), Math.max(3, Imax)); E = V - Ia * Ra;
+      if (R.bool()) return number(said + ' Its armature takes ' + Ia + ' A. Find its back-EMF.', E, { dp: 2, unit: 'V', v: 'E', g: { V: V, Ra: Ra, Ia: Ia } },
+        [drop(Ia), 'Use the rule E = V ' + MINUS + ' I_a ' + TIMES + ' R_a: E = ' + V + ' ' + MINUS + ' ' + trim(Ia * Ra, 4) + ' = ' + trim(E, 4) + ' V.']);
+      return number(said + ' Its back-EMF is ' + trim(E, 4) + ' V. Find its armature current.' + dpNote(1), Ia, { dp: 1, unit: 'A', v: 'Ia', g: { V: V, Ra: Ra, E: round(E, 4) } },
+        ['The armature resistance has the difference across it: ' + V + ' ' + MINUS + ' ' + trim(E, 4) + ' = ' + trim(V - E, 4) + ' V.', 'Cover I in the triangle. V sits over R, so divide: I_a = ' + trim(V - E, 4) + ' ' + DIV + ' ' + num(Ra) + ' = ' + num(Ia, 1) + ' A.']);
+    }
+    if (L === 2) {
+      var I1 = R.int(Math.max(2, Math.floor(Imax / 3)), Math.max(3, Imax)), I2, N1 = R.int(20, 60) * 50;
+      do { I2 = R.int(Math.max(1, Math.floor(Imax / 5)), Math.max(3, Imax)); } while (I2 === I1);
+      var E1 = V - I1 * Ra, E2 = V - I2 * Ra, N2 = N1 * E2 / E1;
+      return number('A shunt DC motor on ' + an(V + ' V', true) + ' supply, with an armature resistance of ' + num(Ra) + ' ' + OHM + ', runs at ' + N1 + ' rpm with an armature current of ' + I1 + ' A. The load changes and the armature current becomes ' + I2 + ' A, with the field the same. Find the new speed.' + dpNote(0).replace('0 decimal places', 'the nearest rpm'),
+        N2, { dp: 0, unit: 'rpm', v: 'N2', g: { V: V, Ra: Ra, I1: I1, I2: I2, N1: N1 } },
+        ['Back-EMF before: E_1 = ' + V + ' ' + MINUS + ' ' + I1 + ' ' + TIMES + ' ' + num(Ra) + ' = ' + trim(E1, 4) + ' V.', 'Back-EMF after: E_2 = ' + V + ' ' + MINUS + ' ' + I2 + ' ' + TIMES + ' ' + num(Ra) + ' = ' + trim(E2, 4) + ' V.',
+          'Use the rule N_2 = N_1 ' + TIMES + ' E_2 ' + DIV + ' E_1: ' + N1 + ' ' + TIMES + ' ' + trim(E2, 4) + ' ' + DIV + ' ' + trim(E1, 4) + ' = ' + whole(N2, 'rpm')]);
+    }
+    var Ist = V / Ra;
+    if (R.bool()) return number(said + ' What current would it take if switched straight on at standstill?' + dpNote(1), Ist, { dp: 1, unit: 'A', v: 'start', g: { V: V, Ra: Ra } },
+      ['At standstill the armature is not turning, so there is no back-EMF: E = 0.', 'The whole supply is across R_a. ' + ohmR(V, Ra, 'I', Ist, 1), 'That is why a DC motor needs a starting resistor.']);
+    var FL = R.int(Math.max(4, Math.floor(Imax / 2)), Math.max(5, Imax)), lim = R.pick([1.5, 2, 2.5]), Il = lim * FL, Rt = V / Il, Rs = Rt - Ra;
+    return number(said + ' Its full-load armature current is ' + FL + ' A. What starting resistor holds the current at standstill to ' + num(lim) + ' times full load?' + dpNote(3), Rs, { dp: 3, unit: OHM, v: 'Rs', g: { V: V, Ra: Ra, FL: FL, k: lim } },
+      ['Find the current allowed: ' + num(lim) + ' ' + TIMES + ' ' + FL + ' = ' + num(Il) + ' A.', 'At standstill there is no back-EMF, so the whole supply is across the resistances.',
+        'Cover R in the triangle. V sits over I, so divide: the total resistance = ' + V + ' ' + DIV + ' ' + num(Il) + ' = ' + trim(Rt, 4) + ' ' + OHM + '.', 'Take away the armature\'s own: ' + trim(Rt, 4) + ' ' + MINUS + ' ' + num(Ra) + ' = ' + num(Rs, 3) + ' ' + OHM + '.']);
+  });
+  skill('ee-mach', 'ee-alternator', 'Alternator frequency and speed', { calc: true, hint: formula('f = P ' + TIMES + ' N ' + DIV + ' 120, with P the number of poles and N in rpm.  Turned round: N = 120 ' + TIMES + ' f ' + DIV + ' P.  A synchroscope turns once for each cycle of difference: T = 1 ' + DIV + ' (f_in ' + MINUS + ' f_bus)') }, function (L, R) {
+    var P = R.pick([2, 4, 6, 8, 10, 12, 16, 20]), fb = R.pick([50, 60]), Nsync = 120 * fb / P, N;
+    var fLines = function (P, N) { return ['Use the rule f = P ' + TIMES + ' N ' + DIV + ' 120.', 'Multiply: ' + P + ' ' + TIMES + ' ' + N + ' = ' + (P * N) + '.', 'Divide by 120: ' + (P * N) + ' ' + DIV + ' 120 = ' + trim(P * N / 120, 3) + ' Hz.']; };
+    if (L === 1) {
+      N = Math.round(Nsync * (1 + R.int(-4, 4) / 100));
+      var f1 = P * N / 120;
+      return number(an(P + '-pole') + ' alternator is driven at ' + N + ' rpm. Find the frequency it gives.' + (places(f1, 3) > 2 ? dpNote(2) : ''), f1, { dp: places(f1, 3) > 2 ? 2 : null, unit: 'Hz', v: 'f', g: { P: P, N: N } },
+        fLines(P, N).map(function (x, i) { return i === 2 && places(f1, 3) > 2 ? x.replace(/= [\d.]+ Hz\./, '= ' + num(f1, 2) + ' Hz.') : x; }));
+    }
+    if (L === 2) {
+      if (R.bool()) return number('A diesel engine drives ' + an(P + '-pole', true) + ' alternator. At what speed must it run to give ' + fb + ' Hz?' + (places(Nsync, 3) > 1 ? dpNote(1) : ''), Nsync, { dp: places(Nsync, 3) > 1 ? 1 : null, unit: 'rpm', v: 'N', g: { P: P, f: fb } },
+        ['Turn the rule round: N = 120 ' + TIMES + ' f ' + DIV + ' P.', 'Multiply: 120 ' + TIMES + ' ' + fb + ' = ' + (120 * fb) + '.', 'Divide by the poles: ' + (120 * fb) + ' ' + DIV + ' ' + P + ' = ' + num(Nsync, places(Nsync, 3) > 1 ? 1 : null) + ' rpm.']);
+      P = R.pick([2, 4, 6, 8, 10, 12, 16, 20]); Nsync = 120 * fb / P;
+      return number('An alternator gives ' + fb + ' Hz when driven at ' + trim(Nsync, 3) + ' rpm. How many poles has it?', P, { unit: 'poles', v: 'P', g: { f: fb, N: Nsync } },
+        ['Turn the rule round: P = 120 ' + TIMES + ' f ' + DIV + ' N.', 'Multiply: 120 ' + TIMES + ' ' + fb + ' = ' + (120 * fb) + '.', 'Divide: ' + (120 * fb) + ' ' + DIV + ' ' + trim(Nsync, 3) + ' = ' + P + ' poles.']);
+    }
+    P = R.pick([2, 4, 6, 8]); Nsync = 120 * fb / P;
+    var d; do { d = R.int(-30, 30); } while (Math.abs(d) < 3);
+    N = Nsync + d * (P <= 4 ? 1 : 0.5); N = Math.round(N);
+    var fi = P * N / 120, df = Math.abs(fi - fb);
+    if (df < 1e-9) { N += 2; fi = P * N / 120; df = Math.abs(fi - fb); }
+    var said = 'An incoming ' + P + '-pole alternator runs at ' + N + ' rpm while it is being synchronised to a ' + fb + ' Hz busbar.';
+    var common = fLines(P, N).map(function (x, i) { return i === 2 ? x.replace(/= [\d.]+ Hz\./, '= ' + trim(fi, 4) + ' Hz.') : x; })
+      .concat(['Find the difference from the busbar: ' + (fi > fb ? trim(fi, 4) + ' ' + MINUS + ' ' + fb : fb + ' ' + MINUS + ' ' + trim(fi, 4)) + ' = ' + trim(df, 4) + ' Hz.']);
+    if (R.bool()) return number(said + ' By how many hertz does its frequency differ from the busbar\'s?' + dpNote(3), df, { dp: 3, unit: 'Hz', v: 'df', g: { P: P, N: N, f: fb } },
+      common.slice(0, 3).concat([common[3].replace(/= [\d.]+ Hz\.$/, '= ' + num(df, 3) + ' Hz.'), fi > fb ? 'It runs fast, so the synchroscope turns clockwise.' : 'It runs slow, so the synchroscope turns anticlockwise.']));
+    return number(said + ' How many seconds does the synchroscope take to turn once?' + dpNote(2), 1 / df, { dp: 2, unit: 's', v: 'beat', g: { P: P, N: N, f: fb } },
+      common.concat(['The synchroscope turns once for each cycle of difference. Cover T in the triangle. 1 sits over f, so divide: T = 1 ' + DIV + ' ' + trim(df, 4) + ' = ' + num(1 / df, 2) + ' s.']));
+  });
+
+  // Module 11: power electronics.
+  skill('ee-pe', 'ee-zener', 'Zener regulator: the series resistor', { calc: true, hint: formula('The resistor drops V_in ' + MINUS + ' V_z, so R = (V_in ' + MINUS + ' V_z) ' + DIV + ' I by the VIR triangle.  The resistor\'s current I = I_z + I_load.  The Zener\'s power P = V_z ' + TIMES + ' I_z, by the triangle') }, function (L, R) {
+    var Vin = R.pick([9, 12, 15, 18, 24, 30]), Vz;
+    do { Vz = R.pick([3.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1, 10, 12, 15]); } while (Vz > Vin - 2.5);
+    var Vr = Vin - Vz, dropLine = 'The resistor drops the difference: ' + num(Vin) + ' ' + MINUS + ' ' + num(Vz) + ' = ' + trim(Vr, 3) + ' V.';
+    var said = 'A ' + num(Vz) + ' V Zener diode and a series resistor run from ' + an(Vin + ' V', true) + ' supply.';
+    var I, IL, Iz, Rr;
+    var iLine = function (I) { return 'Cover I in the triangle. V sits over R, so divide: I = ' + trim(Vr, 3) + ' ' + DIV + ' ' + Rr + ' = ' + sig(I, 6) + ' A.'; };
+    if (L === 1) {
+      I = R.pick([5, 10, 15, 20, 25, 30, 40, 50]);
+      if (R.bool()) return number(said + ' With no load, the resistor must pass ' + I + ' mA. Find its resistance.' + dpNote(1), Vr / (I / 1000), { dp: 1, unit: OHM, v: 'R', g: { Vin: Vin, Vz: Vz, I: I } },
+        [dropLine, up(I, 'mA', 'A'), 'Cover R in the triangle. V sits over I, so divide: R = ' + trim(Vr, 3) + ' ' + DIV + ' ' + num(I / 1000) + ' = ' + num(Vr / (I / 1000), 1) + ' ' + OHM + '.']);
+      Rr = R.pick([100, 120, 150, 180, 220, 270, 330, 390, 470, 560, 680]);
+      return number(said + ' The resistor is ' + Rr + ' ' + OHM + ' and there is no load. Find the current through the Zener, in mA.' + dpNote(1), Vr / Rr * 1000, { dp: 1, unit: 'mA', v: 'I', g: { Vin: Vin, Vz: Vz, R: Rr } },
+        [dropLine, iLine(Vr / Rr), 'With no load, all of it goes through the Zener.', down(Vr / Rr, 'A', 'mA', 1)]);
+    }
+    IL = R.pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 80]); Iz = R.pick([5, 8, 10, 12, 15, 20]);
+    if (L === 2) {
+      I = IL + Iz;
+      if (R.bool()) return number(said + ' The load takes ' + IL + ' mA, and the Zener should keep ' + Iz + ' mA for itself. Find the series resistance.' + dpNote(1), Vr / (I / 1000), { dp: 1, unit: OHM, v: 'R2', g: { Vin: Vin, Vz: Vz, IL: IL, Iz: Iz } },
+        ['The resistor carries both: I = ' + Iz + ' + ' + IL + ' = ' + I + ' mA.', dropLine, up(I, 'mA', 'A'), 'Cover R in the triangle. V sits over I, so divide: R = ' + trim(Vr, 3) + ' ' + DIV + ' ' + num(I / 1000) + ' = ' + num(Vr / (I / 1000), 1) + ' ' + OHM + '.']);
+      do { Rr = R.pick([47, 56, 68, 82, 100, 120, 150, 180, 220, 270, 330]); I = Vr / Rr * 1000; } while (I < 12);
+      IL = Math.round(I * R.int(2, 8) / 10);
+      return number(said + ' The resistor is ' + Rr + ' ' + OHM + ' and the load takes ' + IL + ' mA. Find the Zener\'s current, in mA.' + dpNote(1), I - IL, { dp: 1, unit: 'mA', v: 'Iz', g: { Vin: Vin, Vz: Vz, R: Rr, IL: IL } },
+        [dropLine, iLine(I / 1000), down(I / 1000, 'A', 'mA'), 'The load takes its share, and the Zener the rest: I_z = ' + sig(I, 6) + ' ' + MINUS + ' ' + IL + ' = ' + num(I - IL, 1) + ' mA.']);
+    }
+    do { Rr = R.pick([47, 56, 68, 82, 100, 120, 150, 180, 220]); I = Vr / Rr * 1000; } while (I < 12);
+    IL = Math.round(I * R.int(2, 8) / 10);
+    var IzA = (I - IL) / 1000;
+    if (R.bool()) return number(said + ' The resistor is ' + Rr + ' ' + OHM + ' and the load takes ' + IL + ' mA. Find the power in the Zener, in mW.' + dpNote(1), Vz * IzA * 1000, { dp: 1, unit: 'mW', v: 'Pz', g: { Vin: Vin, Vz: Vz, R: Rr, IL: IL } },
+      [dropLine, iLine(I / 1000), down(I / 1000, 'A', 'mA'), 'The Zener takes what the load leaves: I_z = ' + sig(I, 6) + ' ' + MINUS + ' ' + IL + ' = ' + sig(I - IL, 6) + ' mA.',
+        'Cover P in the triangle. V and I sit side by side, so multiply: P = ' + num(Vz) + ' ' + TIMES + ' ' + sig(I - IL, 6) + ' = ' + num(Vz * (I - IL), 1) + ' mW.']);
+    return number(said + ' The resistor is ' + Rr + ' ' + OHM + '. The load is unplugged. Find the power in the Zener now, in mW.' + dpNote(1), Vz * I, { dp: 1, unit: 'mW', v: 'Poff', g: { Vin: Vin, Vz: Vz, R: Rr } },
+      [dropLine, iLine(I / 1000), down(I / 1000, 'A', 'mA'), 'With the load unplugged, the Zener takes all of it. This is its worst case.',
+        'Cover P in the triangle. V and I sit side by side, so multiply: P = ' + num(Vz) + ' ' + TIMES + ' ' + sig(I, 6) + ' = ' + num(Vz * I, 1) + ' mW.']);
+  });
+  skill('ee-pe', 'ee-switch-loss', 'Switch losses: hard on, hard off', { calc: true, hint: formula('Loss in a switch = the volts across it ' + TIMES + ' the amps through it, by the triangle: P = V ' + TIMES + ' I.  Hard off: no current, so no loss.  A linear regulator drops V_in ' + MINUS + ' V_out at the full load current') }, function (L, R) {
+    var DEV = [['A MOSFET', [0.05, 0.1, 0.15, 0.2, 0.3]], ['An IGBT', [1.5, 1.8, 2, 2.2, 2.5]], ['A saturated transistor', [0.1, 0.2, 0.3]], ['A thyristor', [1, 1.2, 1.5, 1.8]]];
+    var d = R.pick(DEV), Vs = R.pick(d[1]), I = R.int(2, 60), P = Vs * I;
+    var pLine = function (V, I, P, dp) { return 'Cover P in the triangle. V and I sit side by side, so multiply: P = ' + num(V) + ' ' + TIMES + ' ' + trim(I, 4) + ' = ' + (dp == null ? trim(P, 4) : num(P, dp)) + ' W.'; };
+    if (L === 1) return number(d[0] + ' switched hard on has ' + num(Vs) + ' V across it while it carries ' + I + ' A. Find the power it loses as heat.' + dpNote(2), P, { dp: 2, unit: 'W', v: 'on', g: { V: Vs, I: I } },
+      [pLine(Vs, I, P, 2), 'Hard on, the volts across it are tiny, so the loss is small for the power it switches.']);
+    if (L === 2) {
+      if (R.bool()) {
+        var mO = R.pick([5, 8, 10, 15, 20, 25, 40, 50, 80, 100]), Ro = mO / 1000, Vd = I * Ro;
+        return number('A MOSFET switched hard on has an on-resistance of ' + mO + ' m' + OHM + '. It carries ' + I + ' A. Find the power it loses.' + dpNote(2), Vd * I, { dp: 2, unit: 'W', v: 'Ron', g: { R: mO, I: I } },
+          [up(mO, 'm' + OHM, OHM), 'Cover V in the triangle. I and R sit side by side, so multiply: V = ' + I + ' ' + TIMES + ' ' + num(Ro) + ' = ' + trim(Vd, 4) + ' V across it.', pLine(Vd, I, Vd * I, 2)]);
+      }
+      var D = R.int(1, 9) * 10;
+      return number(d[0] + ' is on for ' + D + '% of each cycle, with ' + num(Vs) + ' V across it at ' + I + ' A, and hard off the rest of the time. Ignoring the moments of switching, find its average loss.' + dpNote(2), P * D / 100,
+        { dp: 2, unit: 'W', v: 'avg', g: { V: Vs, I: I, D: D } },
+        ['When on: ' + pLine(Vs, I, P).charAt(0).toLowerCase() + pLine(Vs, I, P).slice(1), 'When hard off there is no current, so no loss: 0 W.', 'It is on ' + D + '% of the time: ' + num(D / 100) + ' ' + TIMES + ' ' + trim(P, 4) + ' = ' + num(P * D / 100, 2) + ' W.']);
+    }
+    var Vin = R.pick([12, 24, 30, 48]), Vo, Io = R.int(1, 10) / 2;
+    do { Vo = R.pick([3.3, 5, 9, 12, 15, 24]); } while (Vo >= Vin - 2);
+    var lin = (Vin - Vo) * Io, said = 'A ' + Vin + ' V DC supply feeds a ' + num(Vo) + ' V, ' + num(Io) + ' A load through a linear regulator.';
+    var linLines = ['A linear regulator drops the difference across itself: ' + Vin + ' ' + MINUS + ' ' + num(Vo) + ' = ' + trim(Vin - Vo, 3) + ' V.', 'It carries the whole load current, ' + num(Io) + ' A. ' + pLine(Vin - Vo, Io, lin)];
+    var w = R.pick(['linear', 'eff', 'saved']);
+    if (w === 'linear') return number(said + ' Find the power the regulator wastes as heat.' + dpNote(2), lin, { dp: 2, unit: 'W', v: 'linear', g: { Vin: Vin, Vo: Vo, Io: Io } }, linLines);
+    if (w === 'eff') return number(said + ' Find its efficiency, ignoring its own small supply current.' + dpNote(1), Vo / Vin * 100, { dp: 1, unit: '%', v: 'eff', g: { Vin: Vin, Vo: Vo } },
+      ['The same current flows in and out, so the efficiency is just the voltage ratio: V_out ' + DIV + ' V_in.', 'Divide: ' + num(Vo) + ' ' + DIV + ' ' + Vin + ' = ' + trim(Vo / Vin, 4) + '.', 'As a percentage: ' + trim(Vo / Vin, 4) + ' ' + TIMES + ' 100 = ' + num(Vo / Vin * 100, 1) + '%.']);
+    var Vsw = R.pick([0.05, 0.1, 0.15, 0.2]), Dd = Vo / Vin, sw = Vsw * Io * Dd;
+    return number(said + ' A buck converter replaces it. Its switch has ' + num(Vsw) + ' V across it at ' + num(Io) + ' A when on, is on for ' + num(Dd * 100, 1).replace(/\.0$/, '') + '% of the time, and is hard off the rest. Ignoring its other losses, how many watts does the change save?' + dpNote(2), lin - Vsw * Io * round(Dd, 3),
+      { dp: 2, unit: 'W', v: 'saved', g: { Vin: Vin, Vo: Vo, Io: Io, Vsw: Vsw, D: round(Dd, 3) } },
+      linLines.concat(['The switch when on: ' + pLine(Vsw, Io, Vsw * Io).charAt(0).toLowerCase() + pLine(Vsw, Io, Vsw * Io).slice(1), 'It is on ' + num(round(Dd, 3) * 100, 1).replace(/\.0$/, '') + '% of the time: ' + num(round(Dd, 3)) + ' ' + TIMES + ' ' + trim(Vsw * Io, 4) + ' = ' + trim(Vsw * Io * round(Dd, 3), 4) + ' W.',
+        'Take one from the other: ' + trim(lin, 4) + ' ' + MINUS + ' ' + trim(Vsw * Io * round(Dd, 3), 4) + ' = ' + num(lin - Vsw * Io * round(Dd, 3), 2) + ' W.']));
+  });
+  skill('ee-pe', 'ee-rectifier', 'Rectifiers and ripple', { calc: true, hint: formula('Average DC: full-wave V_dc = 0.9 ' + TIMES + ' V_rms (0.637 ' + TIMES + ' the peak); half-wave V_dc = 0.45 ' + TIMES + ' V_rms; three-phase bridge V_dc = 1.35 ' + TIMES + ' V_L.  Ripple ' + DELTA + 'V ' + '≈ I ' + DIV + ' (f ' + TIMES + ' C), with f the ripple frequency: the supply frequency for half-wave, twice it for full-wave') }, function (L, R) {
+    var V = R.pick([6, 9, 12, 15, 18, 24, 30, 48, 110, 230]), f = R.pick([50, 60]);
+    var nod = ', ignoring the diode drops';
+    if (L === 1) {
+      var w1 = R.pick(['fw', 'hw', 'pk']);
+      if (w1 === 'fw') return number('A full-wave bridge rectifier is fed with ' + V + ' V RMS. Find its average DC output voltage' + nod + '.' + dpNote(2), 0.9 * V, { dp: 2, unit: 'V', v: 'fw', g: { V: V } },
+        ['Use the rule V_dc = 0.9 ' + TIMES + ' V_rms for full-wave: 0.9 ' + TIMES + ' ' + V + ' = ' + num(0.9 * V, 2) + ' V.']);
+      if (w1 === 'hw') return number('A single diode makes a half-wave rectifier from ' + V + ' V RMS. Find its average DC output voltage' + nod + '.' + dpNote(2), 0.45 * V, { dp: 2, unit: 'V', v: 'hw', g: { V: V } },
+        ['Use the rule V_dc = 0.45 ' + TIMES + ' V_rms for half-wave: 0.45 ' + TIMES + ' ' + V + ' = ' + num(0.45 * V, 2) + ' V.', 'Half-wave keeps only every other half-cycle, so it gives half of full-wave\'s 0.9.']);
+      var pk = R.int(5, 70) * 5;
+      return number('A full-wave rectified wave peaks at ' + pk + ' V. Find its average value' + nod + '.' + dpNote(2), 0.637 * pk, { dp: 2, unit: 'V', v: 'pk', g: { pk: pk } },
+        ['Use the rule V_dc = 0.637 ' + TIMES + ' V_peak for full-wave: 0.637 ' + TIMES + ' ' + pk + ' = ' + num(0.637 * pk, 2) + ' V.']);
+    }
+    if (L === 2) {
+      var w2 = R.pick(['3ph', 'rf', 'peak']);
+      if (w2 === '3ph') {
+        var VL = R.pick([380, 400, 415, 440, 460, 690]);
+        return number('A drive\'s three-phase bridge rectifier is fed at ' + VL + ' V line to line. Find the average voltage of its DC link' + nod + '.' + dpNote(1), 1.35 * VL, { dp: 1, unit: 'V', v: '3ph', g: { VL: VL } },
+          ['Use the rule V_dc = 1.35 ' + TIMES + ' V_L for a three-phase bridge: 1.35 ' + TIMES + ' ' + VL + ' = ' + num(1.35 * VL, 1) + ' V.']);
+      }
+      if (w2 === 'rf') {
+        var kind = R.pick([['a half-wave rectifier', 1, 'one bump each cycle'], ['a full-wave bridge', 2, 'two bumps each cycle, one for each half'], ['a three-phase bridge', 6, 'six bumps each cycle, two for each phase']]);
+        return number('What is the ripple frequency of ' + kind[0] + ' on a ' + f + ' Hz supply?', kind[1] * f, { unit: 'Hz', v: 'rf', g: { f: f, k: kind[1] } },
+          [kind[0].charAt(0).toUpperCase() + kind[0].slice(1) + ' gives ' + kind[2] + '.', 'Multiply: ' + kind[1] + ' ' + TIMES + ' ' + f + ' = ' + kind[1] * f + ' Hz.']);
+      }
+      return number('A bridge rectifier and a smoothing capacitor are fed with ' + V + ' V RMS. With no load, the capacitor charges to the peak. Find that voltage' + nod + '.' + dpNote(2), V * Math.SQRT2, { dp: 2, unit: 'V', v: 'peak', g: { V: V } },
+        ['The peak is ' + ROOT + '2 times the RMS: V_peak = ' + V + ' ' + TIMES + ' ' + num(Math.SQRT2, 4) + ' = ' + num(V * Math.SQRT2, 2) + ' V.', 'That is more than the 0.9 ' + TIMES + ' ' + V + ' = ' + trim(0.9 * V, 2) + ' V average with no capacitor.']);
+    }
+    var full = R.bool(), fr = (full ? 2 : 1) * f, C = R.pick([470, 1000, 2200, 3300, 4700, 6800, 10000]), I = R.int(1, 20) / 4;
+    var kindS = full ? 'A full-wave bridge' : 'A half-wave rectifier', frLine = full ? 'Full-wave gives two bumps each cycle, so the ripple frequency is 2 ' + TIMES + ' ' + f + ' = ' + fr + ' Hz.' : 'Half-wave gives one bump each cycle, so the ripple frequency is ' + f + ' Hz.';
+    var cF = 'Turn ' + MU + 'F into F. Divide by 1 000 000: ' + grouped(num(C)) + ' ' + DIV + ' 1 000 000 = ' + num(C / 1e6) + ' F.';
+    if (R.bool()) {
+      var dV = I / (fr * C / 1e6);
+      return number(kindS + ' on a ' + f + ' Hz supply feeds ' + num(I) + ' A into a ' + grouped(num(C)) + ' ' + MU + 'F smoothing capacitor. Find the ripple voltage.' + dpNote(2), dV, { dp: 2, unit: 'V', v: 'dV', g: { f: f, full: full, C: C, I: I } },
+        [frLine, cF, 'Use the rule ' + DELTA + 'V = I ' + DIV + ' (f ' + TIMES + ' C).', 'Multiply the bottom: ' + fr + ' ' + TIMES + ' ' + num(C / 1e6) + ' = ' + trim(fr * C / 1e6, 6) + '.', 'Divide: ' + DELTA + 'V = ' + num(I) + ' ' + DIV + ' ' + trim(fr * C / 1e6, 6) + ' = ' + num(dV, 2) + ' V.']);
+    }
+    var want = R.pick([0.5, 1, 1.5, 2, 2.5, 3]), Cn = I / (fr * want) * 1e6;
+    return number(kindS + ' on a ' + f + ' Hz supply feeds ' + num(I) + ' A. What smoothing capacitance, in ' + MU + 'F, keeps the ripple to ' + num(want) + ' V?' + dpNote(1), Cn, { dp: 1, unit: MU + 'F', v: 'C', g: { f: f, full: full, dV: want, I: I } },
+      [frLine, 'Turn the rule round: C = I ' + DIV + ' (f ' + TIMES + ' ' + DELTA + 'V).', 'Multiply the bottom: ' + fr + ' ' + TIMES + ' ' + num(want) + ' = ' + trim(fr * want, 3) + '.', 'Divide: C = ' + num(I) + ' ' + DIV + ' ' + trim(fr * want, 3) + ' = ' + sig(I / (fr * want), 6) + ' F.',
+        'Turn F into ' + MU + 'F. Multiply by 1 000 000: ' + num(Cn, 1) + ' ' + MU + 'F.']);
+  });
+  skill('ee-pe', 'ee-dcdc', 'Buck and boost converters', { calc: true, hint: formula('D is the duty cycle: the fraction of each period the switch is on.  Buck: V_out = D ' + TIMES + ' V_in, by the triangle.  Boost: V_out = V_in ' + DIV + ' (1 ' + MINUS + ' D).  D = t_on ' + DIV + ' T, with T = 1 ' + DIV + ' f') }, function (L, R) {
+    var Vin = R.pick([12, 24, 36, 48, 110]), D = R.int(1, 18) * 5, d = D / 100;
+    var dLine = 'Write the duty cycle as a decimal: ' + D + ' ' + DIV + ' 100 = ' + num(d) + '.';
+    if (L === 1) {
+      if (R.bool()) return number('A buck converter runs from ' + Vin + ' V with a duty cycle of ' + D + '%. Find its output voltage.', d * Vin, { dp: 3, unit: 'V', v: 'buck', g: { Vin: Vin, D: D } },
+        [dLine, 'Cover V_out in the triangle. D and V_in sit side by side, so multiply: V_out = ' + num(d) + ' ' + TIMES + ' ' + Vin + ' = ' + trim(d * Vin, 3) + ' V.']);
+      var Vo; do { Vo = R.pick([3.3, 5, 9, 12, 15, 18, 24]); } while (Vo >= Vin);
+      return number('A buck converter must turn ' + Vin + ' V into ' + num(Vo) + ' V. What duty cycle does it need, as a percentage?' + dpNote(1), Vo / Vin * 100, { dp: 1, unit: '%', v: 'Dbuck', g: { Vin: Vin, Vo: Vo } },
+        ['Cover D in the triangle. V_out sits over V_in, so divide: D = ' + num(Vo) + ' ' + DIV + ' ' + Vin + ' = ' + trim(Vo / Vin, 4) + '.', 'As a percentage: ' + trim(Vo / Vin, 4) + ' ' + TIMES + ' 100 = ' + num(Vo / Vin * 100, 1) + '%.']);
+    }
+    var Vb = R.pick([5, 12, 24, 48]);
+    if (L === 2) {
+      D = R.int(2, 15) * 5; d = D / 100;
+      dLine = 'Write the duty cycle as a decimal: ' + D + ' ' + DIV + ' 100 = ' + num(d) + '.';
+      if (R.bool()) return number('A boost converter runs from ' + Vb + ' V with a duty cycle of ' + D + '%. Find its output voltage.' + dpNote(2), Vb / (1 - d), { dp: 2, unit: 'V', v: 'boost', g: { Vin: Vb, D: D } },
+        [dLine, 'Use the rule V_out = V_in ' + DIV + ' (1 ' + MINUS + ' D).', 'Take D from 1: 1 ' + MINUS + ' ' + num(d) + ' = ' + num(1 - d) + '.', 'Divide: V_out = ' + Vb + ' ' + DIV + ' ' + num(1 - d) + ' = ' + num(Vb / (1 - d), 2) + ' V.']);
+      var Vh; do { Vh = R.pick([12, 15, 24, 36, 48, 60, 100, 400]); } while (Vh <= Vb * 1.2 || Vh > Vb * 10);
+      return number('A boost converter must lift ' + Vb + ' V to ' + Vh + ' V. What duty cycle does it need, as a percentage?' + dpNote(1), (1 - Vb / Vh) * 100, { dp: 1, unit: '%', v: 'Dboost', g: { Vin: Vb, Vo: Vh } },
+        ['Turn the rule round: D = 1 ' + MINUS + ' V_in ' + DIV + ' V_out.', 'Divide: ' + Vb + ' ' + DIV + ' ' + Vh + ' = ' + trim(Vb / Vh, 4) + '.', 'Take it from 1: D = 1 ' + MINUS + ' ' + trim(Vb / Vh, 4) + ' = ' + trim(1 - Vb / Vh, 4) + '.',
+          'As a percentage: ' + trim(1 - Vb / Vh, 4) + ' ' + TIMES + ' 100 = ' + num((1 - Vb / Vh) * 100, 1) + '%.']);
+    }
+    var fk = R.pick([10, 20, 25, 40, 50, 100]), T = 1000 / fk;
+    var tLine = 'Cover T in the triangle. 1 sits over f, so divide: T = 1 ' + DIV + ' ' + grouped(num(fk * 1000)) + ' = ' + num(T / 1e6) + ' s, which is ' + trim(T, 3) + ' ' + MU + 's.';
+    if (R.bool()) {
+      var Vo3; do { Vo3 = R.pick([3.3, 5, 9, 12, 15, 24]); } while (Vo3 >= Vin);
+      var ton = Vo3 / Vin * T;
+      return number('A buck converter switching at ' + fk + ' kHz turns ' + Vin + ' V into ' + num(Vo3) + ' V. For how many ' + MU + 's is its switch on in each cycle?' + dpNote(2), ton, { dp: 2, unit: MU + 's', v: 'ton', g: { Vin: Vin, Vo: Vo3, f: fk } },
+        ['Cover D in the triangle. V_out sits over V_in, so divide: D = ' + num(Vo3) + ' ' + DIV + ' ' + Vin + ' = ' + trim(Vo3 / Vin, 4) + '.', 'Turn kHz into Hz. Going down a rung, multiply by 1000: ' + fk + ' ' + TIMES + ' 1000 = ' + grouped(num(fk * 1000)) + ' Hz.', tLine,
+          'The switch is on for D of each period: t_on = ' + trim(Vo3 / Vin, 4) + ' ' + TIMES + ' ' + trim(T, 3) + ' = ' + num(ton, 2) + ' ' + MU + 's.']);
+    }
+    var tn, d3;
+    do { tn = R.int(1, 19) * T / 20; d3 = tn / T; } while (d3 < 0.1 || d3 > 0.8);
+    tn = round(tn, 3); d3 = tn / T;
+    return number('A boost converter runs from ' + Vb + ' V, switching at ' + fk + ' kHz. Its switch is on for ' + num(tn) + ' ' + MU + 's in each cycle. Find its output voltage.' + dpNote(2), Vb / (1 - d3), { dp: 2, unit: 'V', v: 'boostT', g: { Vin: Vb, f: fk, ton: tn } },
+      ['Turn kHz into Hz. Going down a rung, multiply by 1000: ' + fk + ' ' + TIMES + ' 1000 = ' + grouped(num(fk * 1000)) + ' Hz.', tLine, 'Use the rule D = t_on ' + DIV + ' T: D = ' + num(tn) + ' ' + DIV + ' ' + trim(T, 3) + ' = ' + trim(d3, 4) + '.',
+        'Use the rule V_out = V_in ' + DIV + ' (1 ' + MINUS + ' D): ' + Vb + ' ' + DIV + ' (1 ' + MINUS + ' ' + trim(d3, 4) + ') = ' + Vb + ' ' + DIV + ' ' + trim(1 - d3, 4) + ' = ' + num(Vb / (1 - d3), 2) + ' V.']);
+  });
+
+  // Module 12: digital systems.
+  var PLACES8 = [128, 64, 32, 16, 8, 4, 2, 1];
+  // The place values that hold a 1 in v (w bits), biggest first.
+  function onesOf(v, w) { var out = []; for (var b = w - 1; b >= 0; b--) if (v & (1 << b)) out.push(1 << b); return out; }
+  function placeLine(w) { var p = []; for (var b = w - 1; b >= 0; b--) p.push(1 << b); return 'Write the place values over the bits, from the right: ' + p.join(', ') + '.'; }
+  function addOnes(v, w) { var o = onesOf(v, w); return o.length ? (o.length > 1 ? 'Add the place values that hold a 1: ' + o.join(' + ') + ' = ' + v + '.' : 'Only the ' + o[0] + ' holds a 1, so the value is ' + v + '.') : 'No bit holds a 1, so the value is 0.'; }
+  // Decimal to binary by taking away the place values that fit, biggest first.
+  function toBinLines(v, w) {
+    var p = []; for (var b = w - 1; b >= 0; b--) p.push(1 << b);
+    var out = ['The place values are ' + p.join(', ') + '. Take away the biggest that fits, again and again.'], left = v;
+    onesOf(v, w).forEach(function (p) { out.push(p + ' fits in ' + left + ', so write a 1 under ' + p + ': ' + left + ' ' + MINUS + ' ' + p + ' = ' + (left - p) + '.'); left -= p; });
+    out.push('Write 0 under every other place value: ' + v + ' = ' + bits(v, w) + '.');
+    return out;
+  }
+  var HEXD = '0123456789ABCDEF';
+  function nibLine(n) { var o = onesOf(n, 4); return bits(n, 4) + ' = ' + (o.length > 1 ? o.join(' + ') + ' = ' + n : n) + (n >= 10 ? ', which is ' + HEXD[n] + '.' : '.'); }
+  function hexDigit(d) { return d < 10 ? String(d) : HEXD[d] + ' (' + d + ')'; }
+  skill('ee-dig', 'ee-binary', 'Binary, hex and BCD', { calc: false, hint: rule('Binary place values, from the right: 1, 2, 4, 8, 16, 32, 64, 128. Each hex digit stands for 4 bits: 0 to 9, then A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. BCD writes each decimal digit as its own 4 bits.') }, function (L, R) {
+    var v;
+    if (L === 1) {
+      v = R.int(5, 255);
+      if (R.bool()) return number('What decimal number is the binary ' + bits(v, 8) + '?', v, { v: 'b2d', g: { v: v } }, [placeLine(8), addOnes(v, 8)]);
+      return code('Write ' + v + ' in binary, as 8 bits.', v, 2, 8, toBinLines(v, 8), { v: 'd2b', g: { v: v } });
+    }
+    if (L === 2) {
+      v = R.int(17, 255);
+      var hi = v >> 4, lo = v & 15, w = R.pick(['h2d', 'd2h', 'b2h']);
+      if (w === 'h2d') return number('What decimal number is the hex ' + hex(v) + '?', v, { v: 'h2d', g: { v: v } },
+        ['The left digit counts sixteens and the right digit counts ones.', hex(v) + ': ' + hexDigit(hi) + ' sixteens and ' + hexDigit(lo) + ' ones.', 'Work it out: ' + hi + ' ' + TIMES + ' 16 + ' + lo + ' = ' + (hi * 16) + ' + ' + lo + ' = ' + v + '.']);
+      if (w === 'd2h') return code('Write ' + v + ' in hex.', v, 16, 0, ['Divide by 16: ' + v + ' ' + DIV + ' 16 = ' + hi + ', remainder ' + lo + '.', 'The ' + hi + ' sixteens give the left digit, ' + HEXD[hi] + '. The remainder ' + lo + ' gives the right digit, ' + HEXD[lo] + '.', 'So ' + v + ' in hex is ' + hex(v) + '.'], { v: 'd2h', g: { v: v } });
+      return code('Write the binary ' + bits(v, 8) + ' in hex.', v, 16, 0, ['Split it into groups of 4 bits from the right: ' + bits(hi, 4) + ' and ' + bits(lo, 4) + '.',
+        'Left group: ' + nibLine(hi), 'Right group: ' + nibLine(lo), 'So the hex is ' + hex(v) + '.'], { v: 'b2h', g: { v: v } });
+    }
+    var w3 = R.pick(['d2bcd', 'bcd2d', 'h2d3']);
+    if (w3 === 'h2d3') {
+      v = R.int(256, 4095);
+      var d2 = v >> 8, d1 = (v >> 4) & 15, d0 = v & 15;
+      return number('What decimal number is the hex ' + hex(v) + '?', v, { v: 'h2d', g: { v: v } },
+        ['The place values in hex, from the right, are 1, 16 and 16 ' + TIMES + ' 16 = 256.', hex(v) + ': ' + hexDigit(d2) + ' lots of 256, ' + hexDigit(d1) + ' sixteens and ' + hexDigit(d0) + ' ones.',
+          'Work it out: ' + d2 + ' ' + TIMES + ' 256 + ' + d1 + ' ' + TIMES + ' 16 + ' + d0 + ' = ' + (d2 * 256) + ' + ' + (d1 * 16) + ' + ' + d0 + ' = ' + v + '.']);
+    }
+    v = R.int(10, 999);
+    var digits = String(v).split('').map(Number), bcd = digits.reduce(function (a, d) { return a * 16 + d; }, 0), width = digits.length * 4;
+    if (w3 === 'd2bcd') return code('Write ' + v + ' in BCD.', bcd, 2, width, ['BCD writes each decimal digit as its own 4 bits.'].concat(digits.map(function (d) { return d + ' = ' + bits(d, 4) + '.'; }), ['Put the groups side by side: ' + bits(bcd, width) + '.']), { v: 'd2bcd', g: { v: v } });
+    return number('A digital meter\'s display is fed the BCD ' + bits(bcd, width) + '. What decimal number does it show?', v, { v: 'bcd2d', g: { bcd: bcd, w: width } },
+      ['Split it into groups of 4 bits from the left: ' + digits.map(function (d) { return bits(d, 4); }).join(', ') + '.'].concat(digits.map(function (d) { return bits(d, 4) + ' = ' + d + '.'; }),
+        ['Each group is one decimal digit, so read them in order: ' + v + '.']));
+  });
+  skill('ee-dig', 'ee-twos', 'Two\'s complement in 8 bits', { calc: false, keys: [MINUS], hint: rule('In 8 bits the left bit is worth ' + MINUS + '128 and the others are worth 64, 32, 16, 8, 4, 2, 1 as usual. To write ' + MINUS + 'n: write n in 8 bits, flip every bit, then add 1.') }, function (L, R) {
+    function valueLines(p) {
+      var neg = p & 128, rest = p & 127, o = onesOf(rest, 7), s = neg ? rest - 128 : rest;
+      var lines = ['In 8 bits the left bit is worth ' + MINUS + '128. The others are worth 64, 32, 16, 8, 4, 2, 1.'];
+      if (neg) lines.push('The left bit is 1, so start at ' + MINUS + '128.', o.length ? 'Add the place values of the other 1s: ' + o.join(' + ') + ' = ' + rest + '.' : 'No other bit holds a 1.', 'Put them together: ' + MINUS + '128 + ' + rest + ' = ' + num(s) + '.');
+      else lines.push('The left bit is 0, so the number is positive.', o.length > 1 ? 'Add the place values that hold a 1: ' + o.join(' + ') + ' = ' + rest + '.' : 'Only the ' + o[0] + ' holds a 1, so the value is ' + rest + '.');
+      return { s: s, lines: lines };
+    }
+    function negLines(n) {
+      var p = (256 - n) & 255, flip = (~n) & 255;
+      return ['Write ' + n + ' in 8 bits: ' + bits(n, 8) + '.', 'Flip every bit, 0 to 1 and 1 to 0: ' + bits(flip, 8) + '.', 'Add 1: ' + bits(flip, 8) + ' + 1 = ' + bits(p, 8) + '.'];
+    }
+    var p, n, o;
+    if (L === 1) {
+      p = R.bool() || R.bool() ? R.int(128, 255) : R.int(3, 127);
+      o = valueLines(p);
+      return number('What decimal number is the 8-bit two\'s complement pattern ' + bits(p, 8) + '?', o.s, { v: 'val', g: { p: p } }, o.lines);
+    }
+    if (L === 2) {
+      n = R.int(1, 128); p = (256 - n) & 255;
+      return code('Write ' + MINUS + n + ' as an 8-bit two\'s complement pattern.', p, 2, 8, negLines(n).concat(['Check: the left bit is worth ' + MINUS + '128, and ' + MINUS + '128 + ' + (p & 127) + ' = ' + MINUS + n + '.']), { v: 'neg', g: { n: n } });
+    }
+    var a = R.int(5, 100), b = R.int(5, 100), r = a - b, pa = a, pb = (256 - b) & 255, raw = pa + pb, pr = raw & 255;
+    var addLines = ['Write ' + a + ' in 8 bits: ' + bits(a, 8) + '.'].concat(negLines(b).map(function (x, i) { return i === 0 ? 'Write ' + MINUS + b + ' by two\'s complement. First, ' + b + ' in 8 bits: ' + bits(b, 8) + '.' : x; }),
+      ['Add the two patterns: ' + bits(pa, 8) + ' + ' + bits(pb, 8) + ' = ' + (raw > 255 ? '1 ' + bits(pr, 8) : bits(pr, 8)) + '.'],
+      raw > 255 ? ['Drop the carry out of the left bit: ' + bits(pr, 8) + '.'] : ['There is no carry out to drop.']);
+    if (R.bool()) return code('Work out ' + a + ' ' + MINUS + ' ' + b + ' the way a processor does: add ' + a + ' to ' + MINUS + b + ' in 8-bit two\'s complement. Give the 8-bit result.', pr, 2, 8,
+      addLines.concat(['Check: ' + a + ' ' + MINUS + ' ' + b + ' = ' + num(r) + ', and ' + bits(pr, 8) + ' reads as ' + num(r) + '.']), { v: 'sub', g: { a: a, b: b } });
+    return number('Add ' + bits(pa, 8) + ' and ' + bits(pb, 8) + ' in 8-bit two\'s complement, dropping any carry out. What decimal number is the result?', r, { v: 'sum', g: { a: pa, b: pb } },
+      ['Add the two patterns: ' + bits(pa, 8) + ' + ' + bits(pb, 8) + ' = ' + (raw > 255 ? '1 ' + bits(pr, 8) : bits(pr, 8)) + '.'].concat(raw > 255 ? ['Drop the carry out of the left bit: ' + bits(pr, 8) + '.'] : [], valueLines(pr).lines));
+  });
+  // Binary addition, column by column from the right: the lines, the sum and the carry out.
+  function addCols(a, b, w, cin) {
+    var c = cin || 0, out = [], s = 0;
+    if (cin) out.push('Start with the carry in of 1 in the right column.');
+    for (var i = 0; i < w; i++) {
+      var x = (a >> i) & 1, y = (b >> i) & 1, t = x + y + c, name = 'Column ' + (i + 1) + (i === 0 ? ', on the right' : '');
+      out.push(name + ': ' + x + ' + ' + y + (c ? ' + 1 carried' : '') + ' = ' + t + (t >= 2 ? ', so write ' + (t & 1) + ' and carry 1.' : ', so write ' + t + '.'));
+      s |= (t & 1) << i; c = t >> 1;
+    }
+    return { s: s, c: c, lines: out };
+  }
+  skill('ee-dig', 'ee-adder', 'Binary addition and the carry out', { calc: false, hint: rule('Add column by column from the right: 0 + 0 = 0; 1 + 0 = 1; 1 + 1 = 2, so write 0 and carry 1; 1 + 1 + 1 = 3, so write 1 and carry 1. A carry out of the left column is the carry out.') }, function (L, R) {
+    var a, b, o;
+    if (L === 1) {
+      do { a = R.int(1, 14); b = R.int(1, 14); } while (a + b > 15);
+      o = addCols(a, b, 4);
+      return code('Add the 4-bit numbers ' + bits(a, 4) + ' and ' + bits(b, 4) + '. Give the 4-bit sum.', o.s, 2, 4, o.lines.concat(['So the sum is ' + bits(o.s, 4) + '.', 'Check in decimal: ' + a + ' + ' + b + ' = ' + (a + b) + '.']), { v: 'sum4', g: { a: a, b: b } });
+    }
+    if (L === 2) {
+      a = R.int(20, 250); b = R.int(20, 250); o = addCols(a, b, 8);
+      if (R.bool()) return code('Add ' + bits(a, 8) + ' and ' + bits(b, 8) + '. Give the 8-bit sum, leaving out any carry out of the left column.', o.s, 2, 8,
+        o.lines.concat(['So the 8-bit sum is ' + bits(o.s, 8) + (o.c ? ', with a carry out of 1.' : '.')]), { v: 'sum8', g: { a: a, b: b } });
+      return number('Add ' + bits(a, 8) + ' and ' + bits(b, 8) + ' in an 8-bit adder. What is the carry out of the left column, 0 or 1?', o.c, { v: 'cout8', g: { a: a, b: b } },
+        o.lines.concat(['The carry out of column 8 is ' + o.c + '.', 'Check in decimal: ' + a + ' + ' + b + ' = ' + (a + b) + (a + b > 255 ? ', more than 255, so it needs the carry.' : ', which fits in 8 bits, 255 at most.')]));
+    }
+    a = R.int(1, 15); b = R.int(1, 15); o = addCols(a, b, 4, 1);
+    var said = 'A 4-bit adder, four full adders in a chain, adds ' + bits(a, 4) + ' and ' + bits(b, 4) + ' with a carry in of 1.', w = R.pick(['s', 'c', 'd']);
+    if (w === 's') return code(said + ' Give its 4-bit sum.', o.s, 2, 4, o.lines.concat(['So the 4-bit sum is ' + bits(o.s, 4) + (o.c ? ', with a carry out of 1.' : '.')]), { v: 'sum3', g: { a: a, b: b } });
+    if (w === 'c') return number(said + ' What is its carry out, 0 or 1?', o.c, { v: 'cout3', g: { a: a, b: b } }, o.lines.concat(['The carry out of column 4 is ' + o.c + '.']));
+    return number(said + ' The carry out and the 4 sum bits together make a 5-bit number. What is it in decimal?', a + b + 1, { v: 'dec3', g: { a: a, b: b } },
+      o.lines.concat(['Put the carry out in front of the sum: ' + o.c + ' ' + bits(o.s, 4) + '.', 'Its place values from the right are 1, 2, 4, 8 and 16: ' + (onesOf(o.c * 16 + o.s, 5).join(' + ') || '0') + ' = ' + (a + b + 1) + '.']));
+  });
+  skill('ee-dig', 'ee-counter', 'Counters and flip-flops', { calc: true, hint: rule('A mod-N counter counts 0 to N ' + MINUS + ' 1, then starts again at 0: after k pulses it shows the remainder of k ' + DIV + ' N. One flip-flop holds 2 states, so n flip-flops hold 2^{n}: N states need the smallest n with 2^{n} at least N. Each flip-flop in a ripple counter halves the frequency: f_out = f_in ' + DIV + ' 2^{n}.') }, function (L, R) {
+    var MODS = [3, 5, 6, 8, 10, 12, 16, 24, 60], N = R.pick(MODS), k, s;
+    function modLines(start, k, N) {
+      var t = start + k, q = Math.floor(t / N), r = t % N, lines = ['A mod-' + N + ' counter counts 0 to ' + (N - 1) + ', then starts again at 0.'];
+      if (start) lines.push('Add the pulses to where it started: ' + start + ' + ' + k + ' = ' + t + '.');
+      lines.push(q ? 'Take out the whole cycles of ' + N + ': ' + t + ' = ' + q + ' ' + TIMES + ' ' + N + ' + ' + r + '.' : t + ' is less than ' + N + ', so there is no whole cycle to take out.');
+      lines.push('So it shows ' + r + '.');
+      return { r: r, lines: lines };
+    }
+    if (L === 1) {
+      k = R.int(N + 1, 99);
+      var o1 = modLines(0, k, N);
+      return number('A mod-' + N + ' counter starts at 0. What does it show after ' + k + ' clock pulses?', o1.r, { v: 'mod', g: { N: N, k: k, s: 0 } }, o1.lines);
+    }
+    function pow2(n) { return Math.pow(2, n); }
+    if (L === 2) {
+      if (R.bool()) {
+        var M = R.int(3, 1000), n = Math.ceil(Math.log2(M) - 1e-12), list = [];
+        for (var j = 1; j <= n; j++) list.push(pow2(j));
+        return number('A counter must have ' + M + ' different states. How many flip-flops does it need, at least?', n, { v: 'ff', g: { M: M } },
+          ['Each flip-flop doubles the states: ' + list.join(', ') + '.', 'The first power of 2 that reaches ' + M + ' is 2^{' + n + '} = ' + pow2(n) + '.', 'So it needs ' + n + ' flip-flops.']);
+      }
+      var fin = R.pick([1000, 2000, 4800, 5000, 8000, 10000, 12000, 16000, 50000, 100000]), nf = R.int(2, 8), fo = fin / pow2(nf);
+      return number('A ripple counter of ' + nf + ' flip-flops is clocked at ' + num(fin) + ' Hz. Find the frequency at its last output.' + dpNote(3), fo, { dp: 3, unit: 'Hz', v: 'div', g: { f: fin, n: nf } },
+        ['Each flip-flop halves the frequency, so ' + nf + ' of them divide by 2^{' + nf + '} = ' + pow2(nf) + '.', 'Divide: ' + num(fin) + ' ' + DIV + ' ' + pow2(nf) + ' = ' + num(fo, 3) + ' Hz.']);
+    }
+    var w = R.pick(['need', 'start', 'bcd']);
+    if (w === 'need') {
+      var target = R.pick([1, 2, 4, 8, 16, 50, 60, 100, 128]), nn = R.int(4, 15), f0 = target * pow2(nn);
+      while (f0 >= 1e7) { nn--; f0 = target * pow2(nn); }
+      return number('A ripple counter divides ' + an(num(f0) + ' Hz', true) + ' clock down to ' + target + ' Hz. How many flip-flops does it have?', nn, { v: 'need', g: { f: f0, target: target } },
+        ['Find how many times it divides: ' + num(f0) + ' ' + DIV + ' ' + target + ' = ' + num(pow2(nn)) + '.', 'Each flip-flop halves the frequency, so find the power of 2 that makes ' + num(pow2(nn)) + ': 2^{' + nn + '} = ' + num(pow2(nn)) + '.', 'So it has ' + nn + ' flip-flops.']);
+    }
+    if (w === 'start') {
+      s = R.int(1, N - 1); k = R.int(N, 120);
+      var o3 = modLines(s, k, N);
+      return number('A mod-' + N + ' counter shows ' + s + '. What does it show after ' + k + ' more clock pulses?', o3.r, { v: 'mod', g: { N: N, k: k, s: s } }, o3.lines);
+    }
+    k = R.int(11, 150);
+    var o4 = modLines(0, k, 10);
+    return code('A mod-10 counter starts at 0 and drives a display in BCD. After ' + k + ' clock pulses, what are its 4 outputs?', o4.r, 2, 4, o4.lines.concat(['In 4 bits: ' + o4.r + ' = ' + bits(o4.r, 4) + '.']), { v: 'bcd', g: { k: k } });
+  });
+
   // ---------- the menu ----------
   var GROUPS = [['fractions', 'Fractions'], ['negative-numbers', 'Negative numbers'], ['percentages', 'Percentages'], ['powers-and-roots', 'Powers and roots'],
     ['algebra', 'Algebra'], ['equations', 'Equations and graphs'], ['trigonometry', 'Trigonometry'], ['circuits', 'Circuits'], ['ac', 'AC and three-phase'],
     ['me-maths', 'ME180 maths'], ['me-mech', 'Mechanical principles'], ['me-elec', 'Electrical and electronic principles'], ['ee-dc', 'DC theory'],
     ['ee-net', 'DC networks'], ['ee-em', 'Electromagnetism'], ['ee-ac', 'AC fundamentals'], ['ee-1ph', 'Single-phase AC'], ['ee-thm', 'Circuit theorems'],
-    ['ee-3ph', 'Three-phase'], ['ee-mat', 'Materials and cables']];
+    ['ee-3ph', 'Three-phase'], ['ee-mat', 'Materials and cables'], ['ee-tx', 'Transformers'], ['ee-mach', 'Machines and drives'], ['ee-pe', 'Power electronics'],
+    ['ee-dig', 'Digital systems']];
   var SKILL = {};
   SK.forEach(function (s) { SKILL[s.id] = s; });
   function pub(s) { return { id: s.id, name: s.name, group: s.group, calc: s.calc, keys: s.keys.slice(), hint: s.hint ? { label: s.hint.label, text: s.hint.text } : null }; }
@@ -4463,6 +5242,10 @@
     ['ee-m6', 'Module 6: Circuit theorems', ['ee-twoloop', 'ee-mesh', 'ee-nodal', 'ee-superpos', 'ee-thevenin', 'ee-ydelta', 'ee-jz', 'ee-damping']],
     ['ee-m7', 'Module 7: Three-phase', ['ee-3ph-gen', 'ac-3ph-line', 'ac-3ph-power', 'ee-neutral', 'ee-wattmeter']],
     ['ee-m8', 'Module 8: Materials and cables', ['ee-resistivity', 'ee-tempco', 'ee-dielectric', 'ee-hysteresis', 'ee-derate', 'ee-ageing']],
+    ['ee-m9', 'Module 9: Transformers', ['ee-reluctance', 'ee-tx-emf', 'tx-ratio', 'ee-tx-reflect', 'ee-tx-eff', 'ee-vector', 'ee-ct']],
+    ['ee-m10', 'Module 10: Machines and drives', ['ee-sync-speed', 'ee-slip', 'ee-starting', 'ee-vf', 'ee-dc-motor', 'ee-alternator']],
+    ['ee-m11', 'Module 11: Power electronics', ['ee-zener', 'ee-switch-loss', 'ee-rectifier', 'ee-dcdc']],
+    ['ee-m12', 'Module 12: Digital systems', ['ee-binary', 'ee-twos', 'ee-adder', 'ee-counter']],
   ];
   var sets = [
     { id: 'all', title: 'All topics', groups: groups },
@@ -4537,6 +5320,17 @@
         if (f === 'common') return { state: 'form', say: 'Right so far. A bracket still has a common factor to take out.' };
         if (f === 'linear') return { state: 'form', say: 'Right so far. Now split the bracket into two.' };
       }
+      return { state: 'right' };
+    }
+    // A binary or hex pattern: read as text in its base, spaces and a 0b or 0x in front allowed. Not a
+    // pattern at all, or the right value short of the bits asked for, is said and not counted as a go.
+    if (p.kind === 'code') {
+      var t = String(text == null ? '' : text).replace(/[\s_]/g, '');
+      if (!t) return { state: 'empty' };
+      t = p.base === 2 ? t.replace(/^0b/i, '') : t.replace(/^0x/i, '').replace(/h$/i, '');
+      if (!(p.base === 2 ? /^[01]+$/ : /^[0-9a-f]+$/i).test(t)) return { state: 'form', say: p.base === 2 ? 'Type it in binary, with 1s and 0s only, like 1011 0110.' : 'Type it in hex, with 0 to 9 and A to F only, like 3F.' };
+      if (parseInt(t, p.base) !== p.value) return { state: 'wrong' };
+      if (p.width && t.length !== p.width) return { state: 'form', say: 'That is the right value. Now write it as ' + p.width + ' bits, with 0s in front to fill.' };
       return { state: 'right' };
     }
     if (p.kind === 'fraction') {

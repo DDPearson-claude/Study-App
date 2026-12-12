@@ -30,9 +30,10 @@ const typed = (p) => (p.kind === 'fraction' ? p.answer.replace('−', '-') : p.k
 // An expression as the problems write it, typed the way he would: x^2, a plain minus, no spaces.
 const asTyped = (t) => t.replace(/\^\{(\d)\}/g, '^$1').replace(/−/g, '-').replace(/\s+/g, '');
 
-test('the menu: twenty groups, every skill named once, with a rule or formula to show', () => {
-  assert.equal(D.groups.length, 20);
-  assert.deepEqual([...D.groups.slice(9).map((g) => g.id)], ['me-maths', 'me-mech', 'me-elec', 'ee-dc', 'ee-net', 'ee-em', 'ee-ac', 'ee-1ph', 'ee-thm', 'ee-3ph', 'ee-mat']);
+test('the menu: twenty-four groups, every skill named once, with a rule or formula to show', () => {
+  assert.equal(D.groups.length, 24);
+  assert.deepEqual([...D.groups.slice(9).map((g) => g.id)], ['me-maths', 'me-mech', 'me-elec', 'ee-dc', 'ee-net', 'ee-em', 'ee-ac', 'ee-1ph', 'ee-thm', 'ee-3ph', 'ee-mat',
+    'ee-tx', 'ee-mach', 'ee-pe', 'ee-dig']);
   for (const g of D.groups) assert.ok(g.skills.length > 0, g.id);
   assert.ok(skills.length >= 40, 'about forty skills in the first batch');
   assert.equal(new Set(skills.map((s) => s.id)).size, skills.length);
@@ -79,6 +80,20 @@ test('every skill, every level: a question, working, and an answer its own check
       assert.equal(D.grade(asTyped(p.g.expr), p).state, 'form', at + ' typed back');
       assert.ok(p.steps[p.steps.length - 1].endsWith(' = ' + p.answer + '.'), at + ' working reaches ' + p.answer);
       for (const k of p.keys || []) assert.ok(['x', 'h', '²', '³', '−'].includes(k), at + ' key ' + k);
+    } else if (p.kind === 'code') {
+      // A binary or hex pattern: the answer as written (in fours) reads back right, another value is
+      // wrong, a digit outside the base is said, and a binary answer short of its bits is said too.
+      assert.ok([2, 16].includes(p.base) && Number.isInteger(p.value) && p.value >= 0, at);
+      assert.equal(parseInt(p.key, p.base), p.value, at);
+      assert.equal(D.grade(p.answer, p).state, 'right', at + ' as written');
+      assert.equal(D.grade((p.value + 1).toString(p.base), p).state, 'wrong', at);
+      assert.equal(D.grade(p.base === 2 ? '102' : '3G', p).state, 'form', at + ' not a pattern');
+      if (p.width) {
+        assert.equal(p.key.length, p.width, at);
+        assert.equal(D.grade('0' + p.key, p).state, 'form', at + ' a bit too many');
+        if (p.key[0] === '0' && p.key.length > 1) assert.equal(D.grade(p.key.slice(1), p).state, 'form', at + ' a bit short');
+      }
+      assert.ok(p.steps.join(' ').includes(p.answer), at + ' working reaches ' + p.answer);
     } else {
       assert.ok(Number.isInteger(p.frac.n) && Number.isInteger(p.frac.d) && p.frac.d > 0, at);
       assert.equal(D.grade(p.frac.n * 3 + '/' + p.frac.d * 3, p).state, 'lowest', at);
@@ -99,6 +114,12 @@ test('levels differ, and a skill does not repeat itself', () => {
 
 // The answers worked out again from the givens, by this file's own sums.
 const near = (p, want, at) => assert.ok(Math.abs(p.value - want) <= 0.5 * Math.pow(10, -p.dp) + 1e-7, `${at}: ${p.value} against ${want}`);
+// A binary or hex pattern: its value, and its bits when the question asks for a number of them.
+const codeIs = (p, want, w, at) => {
+  assert.equal(p.kind, 'code', at);
+  assert.equal(parseInt(p.key, p.base), want, `${at}: ${p.answer} against ${want}`);
+  if (w) assert.equal(p.key.length, w, `${at}: ${p.answer} in ${w} bits`);
+};
 const fracIs = (p, n, d, at) => assert.ok(p.frac.n * d === n * p.frac.d, `${at}: ${p.answer} against ${n}/${d}`);
 const R3 = Math.sqrt(3), TAU = 2 * Math.PI;
 // A list of fractions [n, d] added up; a rule's terms [coefficient, power of x] at a number.
@@ -315,7 +336,92 @@ const again = {
     near(p, { Iz: g.It * k, It: g.Ib / k, margin: g.It * k - g.Ib }[p.v], at);
   },
   'ee-ageing': (p, g, at) => near(p, { life: g.life * Math.pow(0.5, g.dT / 10), cool: g.life * Math.pow(2, g.dT / 10), rise: 10 * Math.log2(g.life / g.target), temp: g.rating + 10 * Math.log2(g.life / g.target) }[p.v], at),
-  'tx-ratio': (p, g, at) => near(p, { Vs: g.Vp * g.Ns / g.Np, Ns: g.Np * g.Vs / g.Vp, Is: g.Ip * g.Vp / g.Vs, Ip: g.S * 1000 / g.Vp, 'Is-kVA': g.S * 1000 / g.Vs }[p.v], at),
+  'tx-ratio': (p, g, at) => near(p, { Vs: g.Vp * g.Ns / g.Np, Ns: g.Np * g.Vs / g.Vp, Is: g.Ip * g.Vp / g.Vs, Ip: g.S * 1000 / g.Vp, 'Is-kVA': g.S * 1000 / g.Vs,
+    'Ip-3ph': g.S * 1000 / (R3 * g.Vp), 'Is-3ph': g.S * 1000 / (R3 * g.Vs) }[p.v], at),
+  // The electrical curriculum, Modules 9 to 12: by other routes where there is one (the two reluctances
+  // each worked out for the air gap's ratio, power in = power out for a primary current, the slip speed
+  // P × (N_s − N) ÷ 120 for the rotor frequency, I²R for an on-resistance, the complex phasors for a
+  // circulating voltage, the patterns read back with parseInt for the digital skills).
+  'ee-reluctance': (p, g, at) => {
+    const mu0 = 4 * Math.PI * 1e-7, S = (l, mur, A) => l / (mu0 * mur * A);
+    if (p.v === 'phi') return near(p, g.F / g.S * 1000, at);
+    if (p.v === 'F') return near(p, g.phi / 1000 * g.S, at);
+    if (p.v === 'S') return near(p, g.F / (g.phi / 1000), at);
+    if (p.v === 'ratio') return near(p, S(g.gap / 1000, 1, 1) / S(g.l / 100, g.mur, 1), at);
+    const Si = S(g.l / 100, g.mur, g.A / 1e4), St = Si + (g.gap ? S(g.gap / 1000, 1, g.A / 1e4) : 0);
+    near(p, { ring: Si / 1000, phi2: g.N * g.I / Si * 1000, total: St / 1000, flux: g.N * g.I / St * 1000 }[p.v], at);
+  },
+  'ee-tx-emf': (p, g, at) => near(p, { E: 4.44 * g.f * g.N * g.phi / 1000, N: g.E / (4.44 * g.f * g.phi / 1000), phi: g.E / (4.44 * g.f * g.N) * 1000,
+    B: g.E / (4.44 * g.f * g.N) / (g.A / 1e4), freq: g.phi * g.f1 / g.f2 }[p.v], at),
+  'ee-tx-reflect': (p, g, at) => near(p, { Zp: g.Z * (g.N1 / g.N2) ** 2, Zv: g.Z * (g.V1 / g.V2) ** 2, Ip: g.V2 ** 2 / g.R / g.V1, match: Math.sqrt(g.Zp / g.Zs), N2: g.N1 * Math.sqrt(g.Zs / g.Zp) }[p.v], at),
+  'ee-tx-eff': (p, g, at) => {
+    const xm = Math.sqrt(g.Pi / g.Pc), out = (x) => x * g.S * g.pf * 1000;
+    near(p, { cu: g.x ** 2 * g.Pc, loss: g.Pi + g.x ** 2 * g.Pc, eta: out(g.x) / (out(g.x) + g.Pi + g.x ** 2 * g.Pc) * 100, xmax: xm * 100, kva: xm * g.S,
+      peak: out(xm) / (out(xm) + g.Pi + xm ** 2 * g.Pc) * 100 }[p.v], at);
+  },
+  'ee-vector': (p, g, at) => {
+    const ph = (h, V = 1) => [V * Math.cos(-h * Math.PI / 6), V * Math.sin(-h * Math.PI / 6)], ang = (h) => Math.atan2(ph(h)[1], ph(h)[0]) * 180 / Math.PI;
+    if (p.v === 'angle') return near(p, (360 - ang(g.h)) % 360, at);
+    if (p.v === 'hour') return near(p, g.lag / 30, at);
+    if (p.v === 'signed') return near(p, ang(g.h), at);
+    if (p.v === 'ms') return near(p, Math.abs(ang(g.h)) / 360 * 1000 / g.f, at);
+    const a = ph(g.h1, g.V || 1), b = ph(g.h2, g.V || 1);
+    if (p.v === 'pair') return near(p, Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1]))) * 180 / Math.PI, at);
+    near(p, Math.hypot(a[0] - b[0], a[1] - b[1]), at);
+  },
+  'ee-ct': (p, g, at) => near(p, { Is: g.Ip * g.sec / g.pri, Ip: g.Is * g.pri / g.sec, VA: g.sec ** 2 * g.Z, Zmax: g.VA / g.sec ** 2, leads: (g.VA - g.rel) / g.sec ** 2, part: (g.Ip * g.sec / g.pri) ** 2 * g.Z }[p.v], at),
+  'ee-sync-speed': (p, g, at) => {
+    // From a nameplate: the most poles whose synchronous speed is still above the full-load speed.
+    let P = 2; while (120 * g.f / (P + 2) > g.N) P += 2;
+    near(p, { Ns: 120 * g.f / g.P, P: 120 * g.f / g.Ns, plateP: P, plateNs: 120 * g.f / P, rad: 2 * Math.PI * (120 * g.f / P) / 60, move: 120 * g.f2 / P }[p.v], at);
+  },
+  'ee-slip': (p, g, at) => {
+    const Ns = g.Ns || 120 * g.f / g.P;
+    near(p, { s: (Ns - g.N) / Ns * 100, s2: (Ns - g.N) / Ns * 100, fr: g.P * (Ns - g.N) / 120, N: Ns * (1 - g.sp / 100), Nfr: Ns - 120 * g.fr / g.P }[p.v], at);
+  },
+  'ee-starting': (p, g, at) => {
+    const I = g.P ? g.P * 1000 / (R3 * g.V * g.pf) : 0;
+    near(p, { Isd: g.k * g.FLC / 3, Tsd: g.T / 3, Isd3: g.k * I / 3, cut: g.k * I * 2 / 3, margin: g.Td / 3 - g.Tl }[p.v], at);
+  },
+  'ee-vf': (p, g, at) => near(p, { V: g.V / g.f * g.f2, f: g.V2 * g.f / g.V, Ns: 120 * g.f2 / g.P, VNs: g.V * (g.Ns * g.P / 120) / g.f, weak: g.f / g.f2 * 100, NsV: 120 * (g.V2 * g.f / g.V) / g.P }[p.v], at),
+  'ee-dc-motor': (p, g, at) => near(p, { E: g.V - g.Ia * g.Ra, Ia: (g.V - g.E) / g.Ra, N2: g.N1 * (g.V - g.I2 * g.Ra) / (g.V - g.I1 * g.Ra), start: g.V / g.Ra, Rs: g.V / (g.k * g.FL) - g.Ra }[p.v], at),
+  'ee-alternator': (p, g, at) => near(p, { f: g.P * g.N / 120, N: 120 * g.f / g.P, P: 120 * g.f / g.N, df: Math.abs(g.P * g.N / 120 - g.f), beat: 1 / Math.abs(g.P * g.N / 120 - g.f) }[p.v], at),
+  'ee-zener': (p, g, at) => {
+    const Vr = g.Vin - g.Vz, I = g.R ? Vr / g.R : 0;
+    near(p, { R: Vr / (g.I / 1000), I: I * 1000, R2: Vr / ((g.IL + g.Iz) / 1000), Iz: I * 1000 - g.IL, Pz: g.Vz * (I - g.IL / 1000) * 1000, Poff: g.Vz * I * 1000 }[p.v], at);
+  },
+  'ee-switch-loss': (p, g, at) => near(p, { on: g.V * g.I, Ron: g.I ** 2 * g.R / 1000, avg: g.V * g.I * g.D / 100, linear: (g.Vin - g.Vo) * g.Io, eff: g.Vo / g.Vin * 100, saved: (g.Vin - g.Vo) * g.Io - g.Vsw * g.Io * g.D }[p.v], at),
+  'ee-rectifier': (p, g, at) => {
+    const fr = (g.full ? 2 : 1) * g.f;
+    near(p, { fw: 0.9 * g.V, hw: 0.45 * g.V, pk: 0.637 * g.pk, '3ph': 1.35 * g.VL, rf: g.k * g.f, peak: g.V * Math.SQRT2, dV: g.I / (fr * g.C * 1e-6), C: g.I / (fr * g.dV) * 1e6 }[p.v], at);
+  },
+  'ee-dcdc': (p, g, at) => near(p, { buck: g.D / 100 * g.Vin, Dbuck: g.Vo / g.Vin * 100, boost: g.Vin / (1 - g.D / 100), Dboost: (1 - g.Vin / g.Vo) * 100, ton: g.Vo / g.Vin * 1000 / g.f, boostT: g.Vin / (1 - g.ton * g.f / 1000) }[p.v], at),
+  'ee-binary': (p, g, at) => {
+    if (p.v === 'd2b') return codeIs(p, g.v, 8, at);
+    if (p.v === 'd2h' || p.v === 'b2h') return codeIs(p, g.v, 0, at);
+    if (p.v === 'd2bcd') { const s = String(g.v).split('').map((d) => Number(d).toString(2).padStart(4, '0')).join(''); return codeIs(p, parseInt(s, 2), s.length, at); }
+    if (p.v === 'bcd2d') return near(p, Number(g.bcd.toString(2).padStart(g.w, '0').match(/.{4}/g).map((x) => parseInt(x, 2)).join('')), at);
+    near(p, g.v, at);
+  },
+  'ee-twos': (p, g, at) => {
+    const signed = (x) => (x & 128 ? (x & 255) - 256 : x & 255);
+    if (p.v === 'val') return near(p, signed(g.p), at);
+    if (p.v === 'neg') return codeIs(p, (256 - g.n) % 256, 8, at);
+    if (p.v === 'sub') return codeIs(p, (g.a - g.b + 256) % 256, 8, at);
+    near(p, signed(g.a + g.b), at);
+  },
+  'ee-adder': (p, g, at) => {
+    const t = g.a + g.b;
+    if (p.v === 'sum4') return codeIs(p, t, 4, at);
+    if (p.v === 'sum8') return codeIs(p, t % 256, 8, at);
+    if (p.v === 'sum3') return codeIs(p, (t + 1) % 16, 4, at);
+    near(p, { cout8: t > 255 ? 1 : 0, cout3: t + 1 > 15 ? 1 : 0, dec3: t + 1 }[p.v], at);
+  },
+  'ee-counter': (p, g, at) => {
+    if (p.v === 'bcd') return codeIs(p, g.k % 10, 4, at);
+    let n = 0; while (2 ** n < g.M) n++;
+    near(p, { mod: (g.s + g.k) % g.N, ff: n, div: g.f / 2 ** g.n, need: Math.log2(g.f / g.target) }[p.v], at);
+  },
 };
 // The ME180 skills (Ready for ME180): worked out again in tests/drill-me180/, by other routes where there is one.
 for (const list of [againMaths, againMech, againElec]) for (const [id, fn] of Object.entries(list)) again[id] = (p, g, at) => near(p, fn(p, g), at);
@@ -523,7 +629,7 @@ test('Ready for ME180: twelve lessons in order, each with skills that exist, eve
 test('Electrical engineering: Module 1 practises its own skills; a conversion is answered in the unit it asks for', () => {
   const ee = D.sets.find((x) => x.id === 'ee');
   assert.equal(ee.title, 'Electrical engineering');
-  assert.deepEqual([...ee.groups.map((g) => g.id)], ['ee-m1', 'ee-m2', 'ee-m3', 'ee-m4', 'ee-m5', 'ee-m6', 'ee-m7', 'ee-m8']);
+  assert.deepEqual([...ee.groups.map((g) => g.id)], ['ee-m1', 'ee-m2', 'ee-m3', 'ee-m4', 'ee-m5', 'ee-m6', 'ee-m7', 'ee-m8', 'ee-m9', 'ee-m10', 'ee-m11', 'ee-m12']);
   for (const s of ee.groups[0].skills) assert.ok(D.skill(s.id), s.id);
   for (const id of ['ee-charge', 'ee-volt', 'ee-prefix', 'ee-ohm', 'ee-cond', 'ee-power', 'ee-kwh', 'ee-eff']) assert.ok(ee.groups[0].skills.some((s) => s.id === id), id);
   // 4.7 kΩ in Ω: 4700 is right; "4.7 kΩ" typed back is the question's figure, not a conversion.
@@ -648,4 +754,73 @@ test('Electrical engineering, Modules 5 to 8: each module its skills in order, w
     const q = D.make('ee-3ph-gen', 2, D.rng(seed)), g = q.g, v = [0, 1, 2].map((k) => g.pk * Math.sin((g.th - 120 * k) * Math.PI / 180));
     assert.ok(Math.abs(v[0] + v[1] + v[2]) < 1e-9, q.q);
   }
+});
+
+test('Electrical engineering, Modules 9 to 12: each module its skills in order, worked the How to explain way', () => {
+  const ee = D.sets.find((x) => x.id === 'ee');
+  const mods = Object.fromEntries(ee.groups.map((g) => [g.id, [g.title, [...g.skills.map((s) => s.id)]]]));
+  assert.deepEqual(mods['ee-m9'], ['Module 9: Transformers', ['ee-reluctance', 'ee-tx-emf', 'tx-ratio', 'ee-tx-reflect', 'ee-tx-eff', 'ee-vector', 'ee-ct']]);
+  assert.deepEqual(mods['ee-m10'], ['Module 10: Machines and drives', ['ee-sync-speed', 'ee-slip', 'ee-starting', 'ee-vf', 'ee-dc-motor', 'ee-alternator']]);
+  assert.deepEqual(mods['ee-m11'], ['Module 11: Power electronics', ['ee-zener', 'ee-switch-loss', 'ee-rectifier', 'ee-dcdc']]);
+  assert.deepEqual(mods['ee-m12'], ['Module 12: Digital systems', ['ee-binary', 'ee-twos', 'ee-adder', 'ee-counter']]);
+  const ids = ee.groups.flatMap((g) => g.skills.map((s) => s.id));
+  assert.equal(new Set(ids).size, ids.length, 'a skill in one module only');
+  // The new skills, each in its topic on All topics.
+  const fresh = { 'ee-tx': ['ee-reluctance', 'ee-tx-emf', 'ee-tx-reflect', 'ee-tx-eff', 'ee-vector', 'ee-ct'], 'ee-mach': mods['ee-m10'][1], 'ee-pe': mods['ee-m11'][1], 'ee-dig': mods['ee-m12'][1] };
+  const titles = { 'ee-tx': 'Transformers', 'ee-mach': 'Machines and drives', 'ee-pe': 'Power electronics', 'ee-dig': 'Digital systems' };
+  for (const [gid, list] of Object.entries(fresh)) {
+    const g = D.groups.find((x) => x.id === gid);
+    assert.equal(g.title, titles[gid]);
+    assert.deepEqual([...g.skills.map((s) => s.id)], list);
+  }
+  // Ohm's law by the triangle, never "both sides"; a triangle only on three single values, never on a
+  // product, a power, a root or a constant; never P = VI or a single-phase current on a 400, 440 or 115 V
+  // supply; µ0 given wherever a reluctance is worked from sizes; nothing about any boat or the sea.
+  const ohm = /(^|[\s:(])(I|R|r) = V ÷|(^|[\s:])V = I ×|(^|[\s:])I(_\w+)? = [\d.]+ ÷ [\d.]+ = /;
+  const big = /\b(380|400|415|440|460|690|115|3300|6600|11 ?000) V\b/;
+  for (const id of [...Object.values(fresh).flat(), 'tx-ratio']) for (let L = 1; L <= 3; L++) for (let seed = 1; seed <= 120; seed++) {
+    const p = D.make(id, L, D.rng(seed * 4099 + L)), at = `${id} L${L} seed ${seed}: ${p.q}`, all = [p.q, ...p.steps].join(' | ');
+    for (const x of p.steps) {
+      assert.doesNotMatch(x, /both sides/, at);
+      if (ohm.test(x)) assert.match(x, /triangle/, at + ' | ' + x);
+      if (/Cover \S+ in the (\w+ )?triangle/.test(x)) assert.doesNotMatch(x.split(':')[0], /½|²|√|π|4\.44|120 ×/, at + ' | ' + x);
+    }
+    if (big.test(p.q)) {
+      assert.doesNotMatch(all, /P = V ?I\b|P = V ×|I = [PS] ÷ V\b|I = [PS] ÷ \(V |V_p I_p/, at);
+      assert.doesNotMatch(p.q, /single-phase/, at);
+    }
+    assert.doesNotMatch(all, /\b(boat|ship|ships|submarine|navy)\b|at sea/i, at);
+    if (id === 'ee-reluctance' && /iron/.test(p.q) && p.v !== 'ratio') assert.match(p.q, /µ0 = 4π × 10\^\{−7\} H\/m/, at + ': µ0 is given');
+  }
+  const find = (id, L, ok) => { for (let seed = 1; seed < 2000; seed++) { const q = D.make(id, L, D.rng(seed)); if (ok(q)) return q; } return null; };
+  // A 440 V to 115 V transformer turns up only as a plain step-down: ratios and impedance, no current or power on either supply.
+  const step = find('ee-tx-reflect', 2, (q) => q.g.V1 === 440);
+  assert.ok(step && step.v === 'Zv', step && step.q);
+  const tx3 = find('tx-ratio', 3, (q) => q.g.Vp === 440);
+  assert.ok(tx3 && /three-phase/.test(tx3.q) && tx3.steps.some((x) => /√3/.test(x)), tx3 && tx3.q);
+  // Star-delta: a third of DOL's current and torque.
+  const sd = find('ee-starting', 1, (q) => q.v === 'Isd');
+  assert.ok(Math.abs(sd.value - sd.g.k * sd.g.FLC / 3) < 0.05, sd.q);
+  // The clock: Dyn11 is 330°, so its LV leads by 30°; Dyn1's LV lags by 30°.
+  const d11 = find('ee-vector', 1, (q) => q.v === 'angle' && q.g.h === 11), s11 = find('ee-vector', 2, (q) => q.v === 'signed' && q.g.h === 11), s1 = find('ee-vector', 2, (q) => q.v === 'signed' && q.g.h === 1);
+  assert.equal(d11.value, 330, d11.q); assert.equal(s11.value, 30, s11.q); assert.equal(s1.value, -30, s1.q);
+  assert.equal(D.grade('-30', s1).state, 'right', s1.q);
+  // Two's complement: −5 is 1111 1011.
+  const m5 = find('ee-twos', 2, (q) => q.g.n === 5);
+  assert.equal(m5.answer, '1111 1011', m5.q);
+  // Patterns typed the ways he might: in fours or not, with 0b, 0x or h, in either case.
+  for (const t of ['1111 1011', '11111011', '0b11111011', '1111_1011']) assert.equal(D.grade(t, m5).state, 'right', t);
+  assert.equal(D.grade('1111 1010', m5).state, 'wrong');
+  assert.match(D.grade('251', m5).say, /binary/, 'a decimal number is said, not marked wrong');
+  const pos = find('ee-binary', 1, (q) => q.v === 'd2b' && q.value < 64);
+  assert.match(D.grade(pos.key.replace(/^0+/, ''), pos).say, /8 bits/, 'the right value short of 8 bits is said: ' + pos.q);
+  const hx = find('ee-binary', 2, (q) => q.v === 'd2h' && /[A-F]/.test(q.answer));
+  for (const t of [hx.answer, hx.answer.toLowerCase(), '0x' + hx.answer, hx.answer + 'h', '0' + hx.answer]) assert.equal(D.grade(t, hx).state, 'right', t);
+  assert.match(D.grade('3G', hx).say, /hex/);
+  assert.equal(D.grade('', hx).state, 'empty');
+  // A carry out is asked as 0 or 1, and the 8-bit sum leaves it out.
+  const c8 = find('ee-adder', 2, (q) => q.v === 'cout8' && q.value === 1);
+  assert.ok(c8.g.a + c8.g.b > 255, c8.q);
+  const s8 = find('ee-adder', 2, (q) => q.v === 'sum8' && q.g.a + q.g.b > 255);
+  assert.equal(parseInt(s8.key, 2), s8.g.a + s8.g.b - 256, s8.q);
 });
