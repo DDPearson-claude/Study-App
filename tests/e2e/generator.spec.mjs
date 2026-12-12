@@ -118,8 +118,8 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
     h: Math.min(...[...document.querySelectorAll('.dr-tl, .dr-tog')].map((e) => Math.round(e.getBoundingClientRect().height))),
   }));
   eq(menu.topics, ['Fractions', 'Negative numbers', 'Percentages', 'Powers and roots', 'Algebra', 'Equations and graphs', 'Trigonometry', 'Circuits', 'AC and three-phase',
-    'ME180 maths', 'Mechanical principles', 'Electrical and electronic principles', 'DC theory'], 'the topics, grouped as the courses are');
-  eq(menu.ticked, [true, false, false, false, false, false, false, false, false, false, false, false, false], 'the first topic ticked to start');
+    'ME180 maths', 'Mechanical principles', 'Electrical and electronic principles', 'DC theory', 'DC networks', 'Electromagnetism', 'AC fundamentals'], 'the topics, grouped as the courses are');
+  eq(menu.ticked, [true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], 'the first topic ticked to start');
   eq(await page.evaluate(() => [...document.querySelectorAll('.dr-sets .chip')].map((c) => [c.textContent, c.getAttribute('aria-pressed')])), [['All topics', 'true'], ['Ready for calculus', 'false'], ['Ready for ME180', 'false'], ['Electrical engineering', 'false']], 'All topics open to start');
   eq(menu.counts, ['All 7 skills', '5 skills'], 'each topic says how many skills it holds');
   eq([menu.open, menu.all], [0, 'Tick all'], 'the skills folded away');
@@ -146,7 +146,7 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
   eq(await page.locator('.dr-topic[data-group="percentages"] .dr-skill input:checked').count(), 0, 'and cleared whole');
   // Tick all, then Clear all, then Generate with nothing ticked.
   await tap(app, '.dr-all');
-  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [13, 'Clear all'], 'Tick all ticks every topic');
+  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [16, 'Clear all'], 'Tick all ticks every topic');
   await tap(app, '.dr-all');
   eq(await page.locator('.dr-box:checked').count(), 0, 'Clear all clears them');
   await tap(app, '.dr-go');
@@ -503,6 +503,34 @@ await test('Ready for ME180: a link opens the set, twelve lessons all ticked, an
   await page.goto(app.url('#/generator'));
   await page.locator('.dr-topic[data-group="m7"]').waitFor({ timeout: 20000 });
   eq(await page.locator('.dr-tl .dr-box:checked').evaluateAll((x) => x.map((b) => b.dataset.group)), ['m7'], 'Ready for ME180 as he left it');
+  eq(asked, 0, 'the model is never called');
+});
+
+await test('Electrical engineering: a topic per module, Modules 2 to 4 among them, each module\'s problems fit a phone', async () => {
+  const app = await open({ hash: '#/generator?set=ee' });
+  const page = app.page;
+  await page.locator('.dr-topic[data-group="ee-m4"]').waitFor({ timeout: 20000 });
+  const menu = await page.evaluate(() => ({
+    sets: [...document.querySelectorAll('.dr-sets .chip')].map((c) => c.getAttribute('aria-pressed')),
+    topics: [...document.querySelectorAll('.dr-tt')].map((t) => t.textContent),
+    counts: [...document.querySelectorAll('.dr-n')].map((n) => n.textContent),
+    ticked: [...document.querySelectorAll('.dr-tl .dr-box')].every((b) => b.checked),
+  }));
+  eq(menu.sets, ['false', 'false', 'false', 'true'], 'the link opens Electrical engineering');
+  eq(menu.topics, ['Module 1: DC theory', 'Module 2: DC networks', 'Module 3: Electromagnetism', 'Module 4: AC fundamentals'], 'a topic per module, in order');
+  eq(menu.counts, ['All 9 skills', 'All 7 skills', 'All 8 skills', 'All 6 skills'], 'each module says how many skills it holds');
+  eq(menu.ticked, true, 'every module ticked to start');
+  await noSideways(app, 'ee menu');
+  await shot(app, 'ee-menu-360-light');
+  // Module 3 at Medium: every problem is one of its skills, and fits a phone.
+  await choose(app, ['ee-m3'], 'Medium');
+  const m3 = ['Flux density', 'Magnetomotive force and field strength', 'Relative permeability', 'Force on a conductor', 'Induced EMF',
+    'Energy stored in a coil or a capacitor', 'Capacitors in parallel and series', 'Time constants'];
+  const names = [await skillName(app)];
+  for (let i = 0; i < 6; i++) { await giveUp(app); names.push(await skillName(app)); }
+  for (const n of names) assert(m3.includes(n), 'a Module 3 skill: ' + n);
+  await noSideways(app, 'ee problem');
+  await shot(app, 'ee-m3-360-light');
   eq(asked, 0, 'the model is never called');
 });
 

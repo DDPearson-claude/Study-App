@@ -1078,7 +1078,7 @@
     var total = rs.reduce(function (s, x) { return s + x; }, 0), names = andList(rs.map(function (x) { return x + ' ' + OHM; })), sum = rs.join(' + ') + ' = ' + total + ' ' + OHM;
     if (L === 1) return number('Resistors of ' + names + ' are connected in series. Find the total resistance.', total, { unit: OHM, v: 'total', g: { rs: rs } }, ['In series the resistances add: ' + sum + '.']);
     if (L === 2) return number('Resistors of ' + names + ' are connected in series across ' + V + ' V. Find the current.' + dpNote(2), V / total, { dp: 2, unit: 'A', v: 'I', g: { rs: rs, V: V } },
-      ['In series the resistances add: ' + sum + '.', 'I = V ' + DIV + ' R = ' + V + ' ' + DIV + ' ' + total + ' = ' + num(V / total, 2) + ' A.']);
+      ['In series the resistances add: ' + sum + '.', 'Cover I in the triangle. V sits over R, so divide: I = V ' + DIV + ' R = ' + V + ' ' + DIV + ' ' + total + ' = ' + num(V / total, 2) + ' A.']);
     return number('Resistors of ' + names + ' are connected in series across ' + V + ' V. Find the voltage across the ' + rs[0] + ' ' + OHM + ' resistor.' + dpNote(2), V * rs[0] / total, { dp: 2, unit: 'V', v: 'share', g: { rs: rs, V: V } },
       ['In series the resistances add: ' + sum + '.', 'Each resistor takes its share of the voltage: ' + rs[0] + ' ' + DIV + ' ' + total + ' of ' + V + ' V.', V + ' ' + TIMES + ' ' + rs[0] + ' ' + DIV + ' ' + total + ' = ' + num(V * rs[0] / total, 2) + ' V.']);
   });
@@ -2361,21 +2361,21 @@
     var pair = 'The pair first, product over sum: R_p = ' + num(r2) + ' ' + TIMES + ' ' + num(r3) + ' ' + DIV + ' (' + num(r2) + ' + ' + num(r3) + ') = ' + num(rp, L === 1 ? null : 4) + k + '.';
     var tot = 'Then add the series parts: R_T = ' + num(r1) + ' + ' + num(rp, L === 1 ? null : 4) + ' + ' + num(r4) + ' = ' + num(RT, L === 1 ? null : 4) + k + '.';
     if (L === 1) return number(net + ' Find the total resistance in k' + OHM + '.', RT, { unit: 'k' + OHM, v: 'RT', g: g }, [pair, tot]);
-    var cur = 'I = V ' + DIV + ' R_T = ' + V + ' ' + DIV + ' ' + num(RT, 4) + ' = ' + num(I, L === 2 ? 2 : 4) + ' mA. Volts over kilohms give milliamps.';
+    var cur = 'Cover I in the triangle. V sits over R, so divide: I = V ' + DIV + ' R_T = ' + V + ' ' + DIV + ' ' + num(RT, 4) + ' = ' + num(I, L === 2 ? 2 : 4) + ' mA. Volts over kilohms give milliamps.';
     var fed = 'A ' + V + ' V supply feeds a network. ' + net;
     if (L === 2) return number(fed + ' Find the supply current in mA.' + dpNote(2), I, { dp: 2, unit: 'mA', v: 'I', g: g }, [pair, tot, cur]);
     var want = R.pick(['Vp', 'Ib', 'V1']);
-    var vpLine = 'The pair\'s voltage: V_p = I ' + TIMES + ' R_p = ' + num(I, 4) + ' ' + TIMES + ' ' + num(rp, 4) + ' = ' + num(Vp, want === 'Vp' ? 2 : 4) + ' V. It is only part of the supply\'s ' + V + ' V.';
+    var vpLine = 'The pair\'s voltage. Cover V in the triangle. I and R sit side by side, so multiply: V_p = I ' + TIMES + ' R_p = ' + num(I, 4) + ' ' + TIMES + ' ' + num(rp, 4) + ' = ' + num(Vp, want === 'Vp' ? 2 : 4) + ' V. It is only part of the supply\'s ' + V + ' V.';
     if (want === 'Vp') return number(fed + ' Find the voltage across the parallel pair.' + dpNote(2), Vp, { dp: 2, unit: 'V', v: 'Vp', g: g }, [pair, tot, cur, vpLine]);
     if (want === 'V1') {
       var V1 = I * r1;
       return number(fed + ' Find the voltage across R_1.' + dpNote(2), V1, { dp: 2, unit: 'V', v: 'V1', g: g },
-        [pair, tot, cur, 'All the supply current passes through R_1: V_1 = I ' + TIMES + ' R_1 = ' + num(I, 4) + ' ' + TIMES + ' ' + num(r1) + ' = ' + num(V1, 2) + ' V.']);
+        [pair, tot, cur, 'All the supply current passes through R_1. Cover V in the triangle. I and R sit side by side, so multiply: V_1 = I ' + TIMES + ' R_1 = ' + num(I, 4) + ' ' + TIMES + ' ' + num(r1) + ' = ' + num(V1, 2) + ' V.']);
     }
     var b = R.bool() ? 2 : 3, rb = b === 2 ? r2 : r3, Ib = Vp / rb;
     g.b = b;
     return number(fed + ' Find the current in R_' + b + ' in mA.' + dpNote(2), Ib, { dp: 2, unit: 'mA', v: 'Ib', g: g },
-      [pair, tot, cur, vpLine, 'Both branches have that voltage: I_' + b + ' = V_p ' + DIV + ' R_' + b + ' = ' + num(Vp, 4) + ' ' + DIV + ' ' + num(rb) + ' = ' + num(Ib, 2) + ' mA.']);
+      [pair, tot, cur, vpLine, 'Both branches have that voltage. Cover I in the triangle. V sits over R, so divide: I_' + b + ' = V_p ' + DIV + ' R_' + b + ' = ' + num(Vp, 4) + ' ' + DIV + ' ' + num(rb) + ' = ' + num(Ib, 2) + ' mA.']);
   });
   skill('me-elec', 'me-int-r', 'Internal resistance', { calc: true, hint: formula('I = E ' + DIV + ' (R + r).  V = E ' + MINUS + ' Ir.  P = I²R') }, function (L, R) {
     var E = R.pick([6, 12, 24, 48]), r = R.pick([0.05, 0.1, 0.2, 0.25, 0.4, 0.5, 0.8, 1, 1.5, 2]), load = R.int(3, 60), I, V, P;
@@ -2388,7 +2388,7 @@
         do { I = R.int(1, 40) / 2; } while (I * r > 0.4 * E);
         V = E - I * r;
         return number(bat + '. It supplies ' + num(I) + ' A. Find its terminal voltage.', V, { unit: 'V', v: 'V', g: { E: E, r: r, I: I } },
-          ['Some of the EMF is lost inside: Ir = ' + num(I) + ' ' + TIMES + ' ' + num(r) + ' = ' + num(I * r) + ' V.', 'V = E ' + MINUS + ' Ir = ' + E + ' ' + MINUS + ' ' + num(I * r) + ' = ' + num(V) + ' V.']);
+          ['Some of the EMF is lost inside. Cover V in the triangle. I and R sit side by side, so multiply: Ir = ' + num(I) + ' ' + TIMES + ' ' + num(r) + ' = ' + num(I * r) + ' V.', 'V = E ' + MINUS + ' Ir = ' + E + ' ' + MINUS + ' ' + num(I * r) + ' = ' + num(V) + ' V.']);
       }
       return number(bat + ' and drives ' + an(load, true) + ' ' + OHM + ' load. Find the current.' + dpNote(2), I, { dp: 2, unit: 'A', v: 'I', g: g },
         [loop, 'I = E ' + DIV + ' (R + r) = ' + E + ' ' + DIV + ' ' + num(load + r) + ' = ' + num(I, 2) + ' A.']);
@@ -2414,8 +2414,8 @@
     var Vs = round(E * load / (load + r), 2), Il = Vs / load, rr = (E - Vs) / Il;
     return number('A battery reads ' + E + ' V with nothing connected. With ' + an(load, true) + ' ' + OHM + ' load connected, its terminal voltage falls to ' + num(Vs) + ' V. Find its internal resistance.' + dpNote(2), rr,
       { dp: 2, unit: OHM, v: 'r', g: { E: E, V: Vs, R: load } },
-      ['With nothing connected no current flows, so the reading is the EMF: E = ' + E + ' V.', 'On load: I = V ' + DIV + ' R = ' + num(Vs) + ' ' + DIV + ' ' + load + ' = ' + num(Il, 4) + ' A.',
-        'The volts lost inside: E ' + MINUS + ' V = ' + E + ' ' + MINUS + ' ' + num(Vs) + ' = ' + num(E - Vs) + ' V.', 'r = ' + num(E - Vs) + ' ' + DIV + ' ' + num(Il, 4) + ' = ' + num(rr, 2) + ' ' + OHM + '.']);
+      ['With nothing connected no current flows, so the reading is the EMF: E = ' + E + ' V.', 'On load, cover I in the triangle. V sits over R, so divide: I = V ' + DIV + ' R = ' + num(Vs) + ' ' + DIV + ' ' + load + ' = ' + num(Il, 4) + ' A.',
+        'The volts lost inside: E ' + MINUS + ' V = ' + E + ' ' + MINUS + ' ' + num(Vs) + ' = ' + num(E - Vs) + ' V.', 'Cover R in the triangle. V sits over I, so divide: r = ' + num(E - Vs) + ' ' + DIV + ' ' + num(Il, 4) + ' = ' + num(rr, 2) + ' ' + OHM + '.']);
   });
   skill('me-elec', 'me-two-src', 'Two sources sharing a load', { calc: true, keys: [MINUS], hint: formula('E_1 = I_1 r_1 + (I_1 + I_2)R.  E_2 = I_2 r_2 + (I_1 + I_2)R.  Take one from the other, get I_1 on its own, put it into the other, then put I_2 back.  A negative current flows the other way') }, function (L, R) {
     var I1, I2, IL;
@@ -2997,10 +2997,597 @@
       ['Power in is more than power out, so divide by the efficiency.', 'Turn the percentage into a decimal: ' + eta + ' ' + DIV + ' 100 = ' + num(eta / 100) + '.', 'Power in = ' + num(Pout) + ' ' + DIV + ' ' + num(eta / 100) + ' = ' + num(Pin, 2) + ' kW.']);
   });
 
+  // ---------- the electrical curriculum, Modules 2 to 4: DC networks, electromagnetism, AC ----------
+  // Worked as Module 1 is: one action a line, the numbers written in again. A triangle only where
+  // each corner holds one value (V = IR, Φ = BA, MMF = NI, τ = RC, τ = L ÷ R, f = 1 ÷ T); a rule in
+  // one line where a corner would hold a product or a power (H = NI ÷ l, e = N × ΔΦ ÷ Δt, e = Blv,
+  // ½LI², ½CV², φ = 360° × Δt ÷ T). The simplest route each time: the divider rules rather than the
+  // current first, and units that read straight off (mWb ÷ ms gives volts, kΩ × µF gives ms, mH × A²
+  // gives mJ). Supplies are DC or single-phase only (12, 24, 48, 110, 230 V), as in Module 1.
+  var DELTA = 'Δ', FLUX = 'Φ';
+  function sumOf(list) { return list.reduce(function (s, x) { return s + x; }, 0); }
+  function plus(list) { return list.map(function (x) { return num(x); }).join(' + '); }
+  // "R_1 = 10 Ω, R_2 = 22 Ω and R_3 = 47 Ω"
+  function named(rs, unit) { return andList(rs.map(function (r, i) { return 'R_' + (i + 1) + ' = ' + num(r) + unit; })); }
+
+  // Module 2: DC networks.
+  skill('ee-net', 'ee-divider', 'Voltage and current dividers', { calc: true, hint: formula('Voltage divider: V_1 = V ' + TIMES + ' R_1 ' + DIV + ' R_T.  Current divider for two branches: I_1 = I ' + TIMES + ' R_2 ' + DIV + ' (R_1 + R_2)') }, function (L, R) {
+    var E12 = [1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2, 10];
+    // The voltage across some of the series resistors (idx), by the divider rule.
+    function vdiv(V, rs, idx, unit, dp, lead) {
+      var RT = sumOf(rs), part = sumOf(idx.map(function (i) { return rs[i]; })), Vx = V * part / RT;
+      var who = idx.length === 1 ? 'R_' + (idx[0] + 1) : 'R_' + (idx[0] + 1) + ' and R_' + (idx[1] + 1) + ' together';
+      var lines = ['In series the resistances add: R_T = ' + plus(rs) + ' = ' + num(RT) + unit + '.'];
+      if (idx.length > 1) lines.push('Treat the two as one: ' + plus(idx.map(function (i) { return rs[i]; })) + ' = ' + num(part) + unit + '.');
+      if (idx.length === 1) {
+        var s = idx[0] + 1;
+        lines.push('Use the voltage divider rule: V_' + s + ' = V ' + TIMES + ' R_' + s + ' ' + DIV + ' R_T.');
+        lines.push('Put in the numbers: V_' + s + ' = ' + V + ' ' + TIMES + ' ' + num(part) + ' ' + DIV + ' ' + num(RT) + '.');
+        lines.push('V_' + s + ' = ' + num(Vx, dp) + ' V.');
+      } else {
+        lines.push('Use the voltage divider rule, with the pair as one resistor: their share is ' + V + ' ' + TIMES + ' ' + num(part) + ' ' + DIV + ' ' + num(RT) + '.');
+        lines.push('The voltage across ' + who + ' is ' + num(Vx, dp) + ' V.');
+      }
+      return number(lead + ' Find the voltage across ' + who + '.' + (dp == null ? '' : dpNote(dp)), Vx, { dp: dp, unit: 'V', v: 'V', g: { V: V, rs: rs, idx: idx } }, lines);
+    }
+    // The current in branch i of two, by the current divider rule (the other branch on top).
+    function idiv(I, rs, i, unit, cu, dp, lead, pre) {
+      var o = 1 - i, Ii = I * rs[o] / (rs[0] + rs[1]);
+      var lines = (pre || []).concat([
+        'Use the current divider rule: I_' + (i + 1) + ' = I ' + TIMES + ' R_' + (o + 1) + ' ' + DIV + ' (R_1 + R_2). The other branch goes on top.',
+        'Add the two branches: R_1 + R_2 = ' + num(rs[0]) + ' + ' + num(rs[1]) + ' = ' + num(rs[0] + rs[1]) + unit + '.',
+        'Put in the numbers: I_' + (i + 1) + ' = ' + num(I) + ' ' + TIMES + ' ' + num(rs[o]) + ' ' + DIV + ' ' + num(rs[0] + rs[1]) + '.',
+        'I_' + (i + 1) + ' = ' + num(Ii, dp) + ' ' + cu + '.']);
+      return number(lead + ' Find the current in R_' + (i + 1) + '.' + (dp == null ? '' : dpNote(dp)), Ii, { dp: dp, unit: cu, v: 'I', g: { I: I, rs: rs.map(function (r) { return r; }), i: i } }, lines);
+    }
+    var V, rs, n, a, b, k, I;
+    if (L === 1) {
+      k = R.pick([1, 2, 5, 10, 100]);
+      if (R.bool()) {
+        V = R.pick([12, 24, 48]);
+        n = R.pick([2, 3, 4, 6, 12].concat(V > 12 ? [8] : []));
+        a = R.int(1, n - 1); rs = [a * k, (n - a) * k];
+        return vdiv(V, rs, [R.int(0, 1)], ' ' + OHM, null, named(rs, ' ' + OHM) + ' are in series across a ' + V + ' V supply.');
+      }
+      do { a = R.int(1, 6); b = R.int(1, 6); } while (a === b);
+      I = (a + b) * R.pick([0.5, 1, 2]); rs = [a * k, b * k];
+      return idiv(I, rs, R.int(0, 1), ' ' + OHM, 'A', null, named(rs, ' ' + OHM) + ' are in parallel. Together they carry ' + num(I) + ' A.');
+    }
+    if (L === 2) {
+      if (R.bool()) {
+        V = R.pick([12, 24, 48, 110, 230]);
+        rs = [R.int(10, 99), R.int(10, 99), R.int(10, 99)];
+        return vdiv(V, rs, [R.int(0, 2)], ' ' + OHM, 2, named(rs, ' ' + OHM) + ' are in series across a ' + V + ' V supply.');
+      }
+      if (R.bool()) {
+        I = R.int(2, 40) / 2; rs = [R.int(2, 60), R.int(2, 60)];
+        while (rs[1] === rs[0]) rs[1] = R.int(2, 60);
+        return idiv(I, rs, R.int(0, 1), ' ' + OHM, 'A', 2, named(rs, ' ' + OHM) + ' are in parallel. Together they carry ' + num(I) + ' A.');
+      }
+      I = R.int(2, 40) * 5; rs = [R.pick(E12), R.pick(E12)];
+      while (rs[1] === rs[0]) rs[1] = R.pick(E12);
+      return idiv(I, rs, R.int(0, 1), ' k' + OHM, 'mA', 2, named(rs, ' k' + OHM) + ' are in parallel. Together they carry ' + I + ' mA.');
+    }
+    var w = R.pick(['find', 'pair', 'mixed']);
+    if (w === 'find') {
+      V = R.pick([12, 24, 48]); var R1 = R.pick([1, 2.2, 4.7, 10, 22, 47]), V2 = R.int(1, V - 1), V1 = V - V2, R2 = R1 * V2 / V1;
+      return number('A sensor circuit has R_1 = ' + num(R1) + ' k' + OHM + ' in series with R_2 across a ' + V + ' V supply. What value of R_2 gives ' + V2 + ' V across R_2?' + dpNote(2), R2, { dp: 2, unit: 'k' + OHM, v: 'R', g: { V: V, R1: R1, V2: V2 } },
+        ['Find the volts left for R_1: V_1 = ' + V + ' ' + MINUS + ' ' + V2 + ' = ' + V1 + ' V.',
+          'In series the volts share in the same ratio as the resistors: R_2 ' + DIV + ' R_1 = V_2 ' + DIV + ' V_1.',
+          'So R_2 = R_1 ' + TIMES + ' V_2 ' + DIV + ' V_1 = ' + num(R1) + ' ' + TIMES + ' ' + V2 + ' ' + DIV + ' ' + V1 + '.',
+          'R_2 = ' + num(R2, 2) + ' k' + OHM + '.']);
+    }
+    if (w === 'pair') {
+      V = R.pick([12, 24, 48, 110, 230]); rs = [R.pick(E12) * 10, R.pick(E12) * 10, R.pick(E12) * 10];
+      var j = R.int(0, 2), pairIdx = [0, 1, 2].filter(function (x) { return x !== j; });
+      return vdiv(V, rs, pairIdx, ' ' + OHM, 2, named(rs, ' ' + OHM) + ' are in series across a ' + V + ' V supply.');
+    }
+    // Branches in Ω and kΩ: both in ohms first.
+    var ro = R.pick([100, 150, 220, 330, 470, 680]), rk = R.pick([1, 1.5, 2.2, 3.3, 4.7]);
+    I = R.int(4, 60) * 5;
+    var first = R.bool();
+    rs = first ? [ro, rk * 1000] : [rk * 1000, ro];
+    var said = first ? 'R_1 = ' + ro + ' ' + OHM + ' and R_2 = ' + num(rk) + ' k' + OHM : 'R_1 = ' + num(rk) + ' k' + OHM + ' and R_2 = ' + ro + ' ' + OHM;
+    return idiv(I, rs, R.int(0, 1), ' ' + OHM, 'mA', 2, said + ' are in parallel. Together they carry ' + I + ' mA.',
+      ['Put both in ohms. Going down a rung, multiply by 1000: ' + num(rk) + ' k' + OHM + ' = ' + num(rk * 1000) + ' ' + OHM + '.']);
+  });
+  skill('ee-net', 'ee-kirchhoff', 'Kirchhoff\'s two laws', { calc: true, hint: rule('Current law: the currents into a junction add up to the currents out of it. Voltage law: round a loop, the drops add up to the supply.') }, function (L, R) {
+    // A junction with one current unknown: it is I, on the side `side` ('in' or 'out').
+    function junction(ins, outs, side, cu, pre) {
+      var known = side === 'in' ? ins : outs, other = side === 'in' ? outs : ins;
+      var sIn = side === 'in' ? 'in' : 'out', sOther = side === 'in' ? 'out' : 'in';
+      var tO = round(sumOf(other), 3), tK = round(sumOf(known), 3), x = round(tO - tK, 3);
+      var desc = function (list, unknown, dir) {
+        var items = list.map(function (c) { return num(c) + ' ' + cu; }).concat(unknown ? ['I'] : []);
+        return (items.length === 1 ? (unknown ? 'A current I flows ' : 'A current of ' + items[0] + ' flows ') : 'Currents of ' + andList(items) + ' flow ') + dir;
+      };
+      var q = desc(ins, side === 'in', 'into a junction') + '. ' + desc(outs, side === 'out', 'out of it') + '. Find I' + (cu === 'mA' ? ', in mA.' : '.');
+      var lines = (pre || []).concat(['What flows in flows out: the currents in add up to the currents out.']);
+      lines.push(other.length === 1 ? 'The current ' + sOther + ' is ' + num(tO) + ' ' + cu + '.' : 'Add the currents ' + sOther + ': ' + plus(other) + ' = ' + num(tO) + ' ' + cu + '.');
+      if (known.length === 0) lines.push('Only I flows ' + sIn + ', so I = ' + num(x) + ' ' + cu + '.');
+      else {
+        lines.push(known.length === 1 ? 'The known current ' + sIn + ' is ' + num(tK) + ' ' + cu + '.' : 'Add the known currents ' + sIn + ': ' + plus(known) + ' = ' + num(tK) + ' ' + cu + '.');
+        lines.push('I makes up the difference: I = ' + num(tO) + ' ' + MINUS + ' ' + num(tK) + ' = ' + num(x) + ' ' + cu + '.');
+      }
+      return { q: q, lines: lines, x: x };
+    }
+    // Currents for a junction: the unknown side gets 0 to 2 known currents, less than the other side's total.
+    function currents(step, lo, hi) {
+      var side = R.bool() ? 'in' : 'out', nO, nK, other, known;
+      do {
+        nO = R.int(1, 3); nK = R.int(nO === 1 ? 1 : 0, 2);
+        other = []; known = [];
+        for (var i = 0; i < nO; i++) other.push(R.int(lo, hi) * step);
+        for (var j = 0; j < nK; j++) known.push(R.int(lo, hi) * step);
+      } while (round(sumOf(other) - sumOf(known), 3) <= 0);
+      other = other.map(function (c) { return round(c, 3); }); known = known.map(function (c) { return round(c, 3); });
+      return side === 'in' ? { ins: known, outs: other, side: side } : { ins: other, outs: known, side: side };
+    }
+    // A loop: the supply less the drops it knows (some as I × R).
+    function loop(V, drops, I, rs, lead, dp) {
+      var lines = [], all = [];
+      rs.forEach(function (r) {
+        var d = round(I * r, 4);
+        lines.push('Cover V in the triangle. I and R sit side by side, so multiply: the drop across the ' + num(r) + ' ' + OHM + ' resistor is ' + num(I) + ' ' + TIMES + ' ' + num(r) + ' = ' + num(d) + ' V.');
+        all.push(d);
+      });
+      all = all.concat(drops);
+      var t = round(sumOf(all), 4), x = V - t;
+      lines.push('Round the loop the drops add up to the supply.');
+      lines.push(all.length === 1 ? 'The drop you know is ' + num(t) + ' V.' : 'Add the drops you know: ' + plus(all) + ' = ' + num(t) + ' V.');
+      lines.push('Take them from the supply: ' + V + ' ' + MINUS + ' ' + num(t) + ' = ' + num(x, dp) + ' V.');
+      return number(lead, x, { dp: dp, unit: 'V', v: 'KVL', g: { V: V, drops: drops, I: I, rs: rs } }, lines);
+    }
+    var c, j, V, drops, n, I;
+    if (L === 1) {
+      if (R.bool()) {
+        c = currents(1, 1, 15); j = junction(c.ins, c.outs, c.side, 'A');
+        return number(j.q, j.x, { unit: 'A', v: 'KCL', g: { ins: c.ins, outs: c.outs } }, j.lines);
+      }
+      V = R.pick([12, 24, 48, 110, 230]); n = R.int(2, 3);
+      do { drops = []; for (var i = 0; i < n - 1; i++) drops.push(R.int(1, Math.floor(V * 0.6))); } while (sumOf(drops) >= V);
+      return loop(V, drops, 0, [], 'A ' + V + ' V supply feeds ' + (n === 2 ? 'two loads' : 'three loads') + ' in series. ' + (n === 2 ? 'One of them drops ' + drops[0] + ' V' : 'Two of them drop ' + drops[0] + ' V and ' + drops[1] + ' V') + '. What voltage is across the other one?', null);
+    }
+    if (L === 2) {
+      if (R.bool()) {
+        c = currents(0.1, 5, 60); j = junction(c.ins, c.outs, c.side, 'A');
+        return number(j.q, j.x, { unit: 'A', v: 'KCL', g: { ins: c.ins, outs: c.outs } }, j.lines);
+      }
+      var r1, d2;
+      do { V = R.pick([12, 24, 48]); I = R.int(1, 8) / 4; r1 = R.int(2, 30); d2 = R.int(1, V - 1); } while (I * r1 + d2 >= V - 0.5);
+      return loop(V, [d2], I, [r1], 'A ' + V + ' V supply drives ' + num(I) + ' A through three resistors in series. R_1 is ' + r1 + ' ' + OHM + ' and R_2 drops ' + d2 + ' V. What voltage is across R_3?', 2);
+    }
+    var w = R.pick(['cable', 'mA', 'contact']);
+    if (w === 'cable') {
+      var kit = R.pick([[230, 'heater', [10, 13, 16, 20]], [230, 'cooker', [20, 25, 32]], [110, 'site tool', [8, 12, 16]], [24, 'DC motor', [5, 8, 10, 15]]]);
+      V = kit[0]; var Ic = R.pick(kit[2]), rc = R.pick([0.05, 0.08, 0.1, 0.12, 0.15, 0.2, 0.25]);
+      var dc = round(Ic * rc, 4), tot = round(2 * dc, 4), Vl = V - tot;
+      return number('A ' + V + ' V supply feeds a ' + kit[1] + ' through a cable. The ' + kit[1] + ' draws ' + Ic + ' A. Each of the two cores, out and back, has ' + num(rc) + ' ' + OHM + '. What voltage reaches the ' + kit[1] + '?' + dpNote(2), Vl,
+        { dp: 2, unit: 'V', v: 'KVL', g: { V: V, drops: [], I: Ic, rs: [rc, rc] } },
+        ['Cover V in the triangle. I and R sit side by side, so multiply: each core drops ' + Ic + ' ' + TIMES + ' ' + num(rc) + ' = ' + num(dc) + ' V.',
+          'The current goes out on one core and back on the other, so there are two drops: 2 ' + TIMES + ' ' + num(dc) + ' = ' + num(tot) + ' V.',
+          'Round the loop the drops add up to the supply, so the ' + kit[1] + ' gets the rest: ' + V + ' ' + MINUS + ' ' + num(tot) + ' = ' + num(Vl, 2) + ' V.']);
+    }
+    if (w === 'mA') {
+      var inA, outs;
+      do {
+        inA = R.int(10, 60) / 10; outs = [R.int(1, 20) * 50 / 1000, R.int(2, 30) / 10];
+      } while (round(inA - sumOf(outs), 3) <= 0.05);
+      var mA = function (x) { return round(x * 1000, 3); };
+      var inm = mA(inA), om = outs.map(mA), xm = round(inm - sumOf(om), 3);
+      return number('A ' + R.pick([12, 24, 48]) + ' V DC panel takes ' + num(inA) + ' A. Three circuits leave it: ' + num(om[0]) + ' mA, ' + num(outs[1]) + ' A and one more. Find the current in the last circuit, in mA.', xm,
+        { unit: 'mA', v: 'KCL', g: { ins: [inA], outs: outs, k: 1000 } },
+        ['Put every current in mA. Going down a rung, multiply by 1000: ' + num(inA) + ' A = ' + num(inm) + ' mA and ' + num(outs[1]) + ' A = ' + num(om[1]) + ' mA.',
+          'What flows in flows out: the currents in add up to the currents out.',
+          'Add the known currents out: ' + plus(om) + ' = ' + num(sumOf(om)) + ' mA.',
+          'The last circuit makes up the difference: ' + num(inm) + ' ' + MINUS + ' ' + num(sumOf(om)) + ' = ' + num(xm) + ' mA.']);
+    }
+    V = R.pick([12, 24, 48]);
+    var Vc = round(V * R.int(80, 97) / 100, 1), Ik = R.pick([0.1, 0.15, 0.2, 0.25, 0.4, 0.5]), dk = round(V - Vc, 1), Rk = dk / Ik;
+    return number('A ' + V + ' V DC supply feeds a relay coil through a switch contact. With the switch closed, the coil has ' + num(Vc) + ' V across it and draws ' + num(Ik) + ' A. Find the resistance of the contact.' + dpNote(2), Rk,
+      { dp: 2, unit: OHM, v: 'Rc', g: { V: V, Vc: Vc, I: Ik } },
+      ['Round the loop the drops add up to the supply, so the contact drops the rest: ' + V + ' ' + MINUS + ' ' + num(Vc) + ' = ' + num(dk) + ' V.',
+        'A good closed contact drops almost nothing, so this one is worn or dirty.',
+        'Cover R in the triangle. V sits over I, so divide: R = ' + num(dk) + ' ' + DIV + ' ' + num(Ik) + '.',
+        'R = ' + num(Rk, 2) + ' ' + OHM + '.']);
+  });
+  skill('ee-net', 'ee-fault', 'Meter readings with a fault', { calc: true, hint: rule('An open circuit: no current flows, the good resistors drop 0 V and the gap takes the whole supply. A short: 0 V across it, and the rest share the supply. A joint\'s volt drop is V = IR.') }, function (L, R) {
+    function series(n, V) {
+      var lo = V <= 48 ? 2 : 20, hi = V <= 48 ? 60 : 200, rs = [];
+      for (var i = 0; i < n; i++) rs.push(R.int(lo, hi));
+      return rs;
+    }
+    var V, rs, n, at, across, meter, fault, lead, g;
+    var openLine = 'An open circuit breaks the loop, so no current flows.';
+    if (L <= 2) {
+      V = R.pick([12, 24, 48, 110, 230]);
+      if (L === 1) {
+        n = R.int(2, 3); rs = series(n, V); at = R.int(0, n - 1);
+        var c1 = R.pick(n === 2 ? ['open-at', 'open-other', 'open-A', 'short-at', 'short-other'] : ['open-at', 'open-other', 'open-A', 'short-at']);
+        fault = c1.split('-')[0]; meter = c1 === 'open-A' ? 'A' : 'V';
+        across = c1 === 'open-other' || c1 === 'short-other' ? (at + R.int(1, n - 1)) % n : at;
+      } else {
+        n = R.int(3, 4); rs = series(n, V); at = R.int(0, n - 1); fault = 'short';
+        meter = R.bool() ? 'A' : 'V'; across = (at + R.int(1, n - 1)) % n;
+      }
+      g = { V: V, rs: rs, fault: fault, at: at, meter: meter, across: across };
+      lead = named(rs, ' ' + OHM) + ' are in series across a ' + V + ' V supply. R_' + (at + 1) + ' has gone ' + (fault === 'open' ? 'open circuit' : 'short circuit') + '. ';
+      var what = meter === 'A' ? 'What does an ammeter in series with them read?' : 'What does a voltmeter across R_' + (across + 1) + ' read?';
+      var q = lead + what, lines;
+      if (fault === 'open') {
+        if (meter === 'A') return number(q, 0, { unit: 'A', v: 'meter', g: g }, [openLine, 'The ammeter reads 0 A.']);
+        if (across === at) return number(q, V, { unit: 'V', v: 'meter', g: g },
+          [openLine, 'With no current, each good resistor drops nothing: 0 A times any resistance is 0 V.', 'Round the loop the drops still add up to the supply, so the gap takes all of it.', 'The voltmeter across R_' + (at + 1) + ' reads ' + V + ' V.']);
+        return number(q, 0, { unit: 'V', v: 'meter', g: g },
+          [openLine, 'Cover V in the triangle. I and R sit side by side, so multiply: V = 0 ' + TIMES + ' ' + rs[across] + ' = 0 V.', 'The voltmeter across R_' + (across + 1) + ' reads 0 V.']);
+      }
+      if (across === at && meter === 'V') return number(q, 0, { unit: 'V', v: 'meter', g: g },
+        ['A short circuit has almost no resistance, so it drops almost nothing: any current times 0 ' + OHM + ' is 0 V.', 'The voltmeter across R_' + (at + 1) + ' reads 0 V.']);
+      var live = rs.filter(function (r, i) { return i !== at; }), RT = sumOf(live), shortLine = 'The short takes R_' + (at + 1) + ' out of the circuit.';
+      if (live.length === 1) return number(q, V, { unit: 'V', v: 'meter', g: g },
+        [shortLine, 'R_' + (across + 1) + ' is the only resistance left, so it takes the whole supply.', 'The voltmeter across R_' + (across + 1) + ' reads ' + V + ' V.']);
+      lines = [shortLine, 'Add what is left: R_T = ' + plus(live) + ' = ' + RT + ' ' + OHM + '.'];
+      if (meter === 'A') return number(q + dpNote(2), V / RT, { dp: 2, unit: 'A', v: 'meter', g: g },
+        lines.concat(['Cover I in the triangle. V sits over R, so divide: I = ' + V + ' ' + DIV + ' ' + RT + '.', 'The ammeter reads ' + num(V / RT, 2) + ' A.']));
+      return number(q + dpNote(2), V * rs[across] / RT, { dp: 2, unit: 'V', v: 'meter', g: g },
+        lines.concat(['Use the voltage divider rule: V = ' + V + ' ' + TIMES + ' ' + rs[across] + ' ' + DIV + ' ' + RT + '.', 'The voltmeter across R_' + (across + 1) + ' reads ' + num(V * rs[across] / RT, 2) + ' V.']));
+    }
+    // Hard: a high-resistance joint.
+    var w = R.pick(['drop', 'heat', 'R', 'load']), I, Rj, kit;
+    if (w === 'drop' || w === 'heat') {
+      kit = R.pick([[230, 'circuit', [10, 13, 16, 20, 25, 32]], [110, 'site circuit', [8, 10, 12, 16]], [24, 'DC circuit', [4, 5, 8, 10, 15]]]);
+      I = R.pick(kit[2]); Rj = R.pick([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5]);
+      var said = 'A ' + kit[0] + ' V ' + kit[1] + ' carries ' + I + ' A. A terminal has worked loose and now has a resistance of ' + num(Rj) + ' ' + OHM + '.';
+      if (w === 'drop') return number(said + ' What voltage drops across the joint?', I * Rj, { dp: places(I * Rj, 3), unit: 'V', v: 'drop', g: { I: I, Rj: Rj } },
+        ['Cover V in the triangle. I and R sit side by side, so multiply: V = I ' + TIMES + ' R.', 'V = ' + I + ' ' + TIMES + ' ' + num(Rj) + ' = ' + num(I * Rj) + ' V.']);
+      return number(said + ' How much power heats the joint?', I * I * Rj, { dp: places(I * I * Rj, 2), unit: 'W', v: 'heat', g: { I: I, Rj: Rj } },
+        ['Use the rule P = I²R: square the current, then multiply by the resistance.', 'Square the current: ' + I + '² = ' + (I * I) + '.', 'Multiply by the resistance: ' + (I * I) + ' ' + TIMES + ' ' + num(Rj) + ' = ' + num(I * I * Rj) + ' W.']);
+    }
+    if (w === 'R') {
+      I = R.int(4, 32); var Vd = R.int(2, 30) / 10, Rr = Vd / I;
+      return number('A voltmeter across a joint reads ' + num(Vd) + ' V while ' + I + ' A flows through it. Find the joint\'s resistance, in m' + OHM + '.' + dpNote(1), Rr * 1000, { dp: 1, unit: 'm' + OHM, v: 'R', g: { Vd: Vd, I: I } },
+        ['Cover R in the triangle. V sits over I, so divide: R = ' + num(Vd) + ' ' + DIV + ' ' + I + ' = ' + num(Rr, 6) + ' ' + OHM + '.',
+          'Turn ' + OHM + ' into m' + OHM + '. Going down a rung, multiply by 1000: ' + num(Rr, 6) + ' ' + TIMES + ' 1000 = ' + num(Rr * 1000, 1) + ' m' + OHM + '.']);
+    }
+    V = R.pick([12, 24, 48]); var RL = R.pick([2, 3, 4, 5, 6, 8, 10, 12, 15]); Rj = R.pick([0.5, 1, 1.5, 2, 2.5, 3]);
+    var load = R.pick(['solenoid valve', 'relay coil', 'lamp', 'heater']), RTj = RL + Rj, VL = V * RL / RTj;
+    return number('A ' + V + ' V DC supply feeds ' + an(RL) + ' ' + OHM + ' ' + load + '. A corroded joint in the feed has ' + num(Rj) + ' ' + OHM + '. What voltage reaches the ' + load + '?' + dpNote(2), VL,
+      { dp: 2, unit: 'V', v: 'load', g: { V: V, RL: RL, Rj: Rj } },
+      ['The joint is in series with the ' + load + ': R_T = ' + RL + ' + ' + num(Rj) + ' = ' + num(RTj) + ' ' + OHM + '.',
+        'Use the voltage divider rule: V = ' + V + ' ' + TIMES + ' ' + RL + ' ' + DIV + ' ' + num(RTj) + '.',
+        'The ' + load + ' gets ' + num(VL, 2) + ' V.']);
+  });
+
+  // Module 3: electromagnetism and passive components.
+  skill('ee-em', 'ee-mmf', 'Magnetomotive force and field strength', { calc: true, hint: formula('MMF = NI, in ampere-turns (the triangle: MMF on top, N and I side by side).  H = NI ' + DIV + ' l, with l in metres') }, function (L, R) {
+    var N, I, F, l, H, coverF = 'Cover MMF in the triangle. N and I sit side by side, so multiply: MMF = N ' + TIMES + ' I.';
+    var hRule = 'Use the rule H = NI ' + DIV + ' l: multiply the turns by the current, then divide by the length in metres.';
+    if (L === 1) {
+      N = R.pick([50, 100, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1200]); I = R.int(1, 12) / 2; F = N * I;
+      var w1 = R.pick(['F', 'I', 'N']);
+      if (w1 === 'F') return number('A coil of ' + N + ' turns carries ' + num(I) + ' A. Find its magnetomotive force.', F, { unit: 'At', v: 'F', g: { N: N, I: I } },
+        [coverF, 'MMF = ' + N + ' ' + TIMES + ' ' + num(I) + '.', 'MMF = ' + num(F) + ' At.']);
+      if (w1 === 'I') return number('A coil of ' + N + ' turns must give a magnetomotive force of ' + num(F) + ' At. What current must it carry?', I, { unit: 'A', v: 'I', g: { F: F, N: N } },
+        ['Cover I in the triangle. MMF sits over N, so divide: I = MMF ' + DIV + ' N.', 'I = ' + num(F) + ' ' + DIV + ' ' + N + '.', 'I = ' + num(I) + ' A.']);
+      return number('A coil carrying ' + num(I) + ' A gives a magnetomotive force of ' + num(F) + ' At. How many turns has it?', N, { unit: 'turns', v: 'N', g: { F: F, I: I } },
+        ['Cover N in the triangle. MMF sits over I, so divide: N = MMF ' + DIV + ' I.', 'N = ' + num(F) + ' ' + DIV + ' ' + num(I) + '.', 'N = ' + N + ' turns.']);
+    }
+    if (L === 2) {
+      var w2 = R.pick(['H-cm', 'H-mm', 'F-mA']);
+      if (w2 === 'F-mA') {
+        N = R.int(4, 60) * 50; var ma = R.pick([10, 20, 25, 40, 50, 60, 75, 80, 100, 120, 150, 200]); F = N * ma / 1000;
+        return number('A relay coil of ' + N + ' turns carries ' + ma + ' mA. Find its magnetomotive force.', F, { unit: 'At', v: 'F', g: { N: N, I: ma / 1000 } },
+          ['Turn mA into A. Going up a rung, divide by 1000: ' + ma + ' ' + DIV + ' 1000 = ' + num(ma / 1000) + ' A.', coverF, 'MMF = ' + N + ' ' + TIMES + ' ' + num(ma / 1000) + ' = ' + num(F) + ' At.']);
+      }
+      var cm = w2 === 'H-cm', len, lm;
+      do { N = R.int(2, 40) * 25; I = R.int(1, 20) / 4; len = cm ? R.int(5, 60) : R.int(5, 50) * 10; lm = cm ? len / 100 : len / 1000; H = N * I / lm; } while (H < 100 || H > 20000);
+      return number('A coil of ' + N + ' turns carries ' + num(I) + ' A. Its magnetic path is ' + len + (cm ? ' cm' : ' mm') + ' long. Find the field strength H.' + dpNote(1), H, { dp: 1, unit: 'A/m', v: 'H', g: { N: N, I: I, l: lm } },
+        ['Turn ' + (cm ? 'cm' : 'mm') + ' into m: ' + len + ' ' + DIV + ' ' + (cm ? '100' : '1000') + ' = ' + num(lm) + ' m.', hRule, 'Multiply the turns by the current: ' + N + ' ' + TIMES + ' ' + num(I) + ' = ' + num(N * I) + ' At.',
+          'Divide by the length: ' + num(N * I) + ' ' + DIV + ' ' + num(lm) + ' = ' + num(H, 1) + ' A/m.']);
+    }
+    var w3 = R.pick(['I-H', 'N-H']), lc;
+    // H, the current and the turns all come out as whole or tidy numbers: N, I and l picked, H worked from them.
+    do {
+      N = R.int(4, 80) * 25; I = R.pick([0.1, 0.2, 0.25, 0.4, 0.5, 0.75, 1, 1.5, 2, 2.5, 4, 5]); lc = R.pick([5, 8, 10, 12, 15, 20, 25, 30, 40, 50]);
+      l = lc / 100; H = round(N * I / l, 6);
+    } while (Math.abs(H - Math.round(H)) > 1e-9 || H < 200 || H > 20000);
+    F = round(H * l, 6);
+    var need = 'H is the MMF for each metre of path, so the path needs MMF = H ' + TIMES + ' l = ' + H + ' ' + TIMES + ' ' + num(l) + ' = ' + num(F) + ' At.';
+    var cmLine = 'Turn cm into m: ' + lc + ' ' + DIV + ' 100 = ' + num(l) + ' m.';
+    if (w3 === 'I-H') return number('A coil of ' + N + ' turns must set up a field strength of ' + H + ' A/m along a path ' + lc + ' cm long. What current must it carry?', I, { unit: 'A', v: 'I-H', g: { H: H, l: l, N: N } },
+      [cmLine, need, 'Cover I in the MMF triangle. MMF sits over N, so divide: I = ' + num(F) + ' ' + DIV + ' ' + N + ' = ' + num(I) + ' A.']);
+    return number('A coil carrying ' + num(I) + ' A must set up a field strength of ' + H + ' A/m along a path ' + lc + ' cm long. How many turns does it need?', N, { unit: 'turns', v: 'N-H', g: { H: H, l: l, I: I } },
+      [cmLine, need, 'Cover N in the MMF triangle. MMF sits over I, so divide: N = ' + num(F) + ' ' + DIV + ' ' + num(I) + ' = ' + N + ' turns.']);
+  });
+  skill('ee-em', 'ee-induced', 'Induced EMF', { calc: true, hint: formula('Average EMF: e = N ' + TIMES + ' ' + DELTA + FLUX + ' ' + DIV + ' ' + DELTA + 't, with ' + FLUX + ' in Wb and t in s (mWb ' + DIV + ' ms gives volts too).  A moving conductor: e = Blv') }, function (L, R) {
+    var N, dP, dt, B, l, v, e;
+    var nRule = 'Use the rule e = N ' + TIMES + ' ' + DELTA + FLUX + ' ' + DIV + ' ' + DELTA + 't: the turns times the change in flux, divided by the time it takes.';
+    var bRule = 'Use the rule e = Blv: the flux density times the length in the field times the speed.';
+    if (L === 1) {
+      if (R.bool()) {
+        N = R.pick([50, 100, 200, 250, 400, 500, 1000]); dP = R.pick([0.01, 0.02, 0.03, 0.04, 0.05, 0.1, 0.2]); dt = R.pick([0.1, 0.2, 0.25, 0.5, 1, 2]); e = N * dP / dt;
+        return number('The flux through a coil of ' + N + ' turns changes by ' + num(dP) + ' Wb in ' + num(dt) + ' s. Find the average EMF induced.', e, { unit: 'V', v: 'e', g: { N: N, dPhi: dP, dt: dt } },
+          [nRule, 'Multiply the turns by the change in flux: ' + N + ' ' + TIMES + ' ' + num(dP) + ' = ' + num(N * dP) + '.', 'Divide by the time: ' + num(N * dP) + ' ' + DIV + ' ' + num(dt) + ' = ' + num(e) + ' V.']);
+      }
+      B = R.int(2, 12) / 10; l = R.pick([0.1, 0.2, 0.25, 0.5, 1]); v = R.pick([2, 4, 5, 10, 20]); e = B * l * v;
+      return number('A conductor ' + num(l) + ' m long moves at ' + v + ' m/s at right angles through a field of ' + num(B) + ' T. Find the EMF induced in it.', e, { unit: 'V', v: 'Blv', g: { B: B, l: l, v: v } },
+        [bRule, 'e = ' + num(B) + ' ' + TIMES + ' ' + num(l) + ' ' + TIMES + ' ' + v + ' = ' + num(e) + ' V.']);
+    }
+    if (L === 2) {
+      if (R.bool()) {
+        N = R.int(2, 40) * 25; var p1 = R.int(0, 12), p2;
+        do { p2 = R.int(0, 12); } while (p2 === p1);
+        var ms = R.pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100]), d = Math.abs(p2 - p1); e = N * d / ms;
+        var change = p2 === 0 ? 'collapses from ' + p1 + ' mWb to zero' : p1 === 0 ? 'builds up from zero to ' + p2 + ' mWb' : (p2 > p1 ? 'rises' : 'falls') + ' from ' + p1 + ' mWb to ' + p2 + ' mWb';
+        return number('The flux through a coil of ' + N + ' turns ' + change + ' in ' + ms + ' ms. Find the size of the average EMF induced.' + dpNote(2), e, { dp: 2, unit: 'V', v: 'e', g: { N: N, dPhi: d / 1000, dt: ms / 1000 } },
+          ['Find the change in flux: ' + DELTA + FLUX + ' = ' + Math.max(p1, p2) + ' ' + MINUS + ' ' + Math.min(p1, p2) + ' = ' + d + ' mWb.', nRule + ' Keep mWb and ms: mWb ' + DIV + ' ms gives volts.',
+            'Multiply the turns by the change in flux: ' + N + ' ' + TIMES + ' ' + d + ' = ' + (N * d) + '.', 'Divide by the time: ' + (N * d) + ' ' + DIV + ' ' + ms + ' = ' + num(e, 2) + ' V.']);
+      }
+      B = R.int(2, 20) / 20; var mm = R.int(5, 60) * 10; v = R.int(2, 30); l = mm / 1000; e = B * l * v;
+      return number('A conductor moves at ' + v + ' m/s at right angles through a field of ' + num(B) + ' T. ' + mm + ' mm of it lies in the field. Find the EMF induced.' + dpNote(3), e, { dp: 3, unit: 'V', v: 'Blv', g: { B: B, l: l, v: v } },
+        ['Turn mm into m. Going up a rung, divide by 1000: ' + mm + ' ' + DIV + ' 1000 = ' + num(l) + ' m.', bRule, 'e = ' + num(B) + ' ' + TIMES + ' ' + num(l) + ' ' + TIMES + ' ' + v + ' = ' + num(e, 3) + ' V.']);
+    }
+    var w = R.pick(['BA', 'dt', 'v']);
+    if (w === 'BA') {
+      N = R.int(2, 40) * 25; var cm2 = R.pick([4, 5, 8, 10, 12, 15, 16, 20, 25, 30, 40, 50]), A = cm2 / 10000, B1 = R.int(2, 16) / 10; var tms = R.pick([5, 10, 20, 25, 40, 50, 100]);
+      var dPhi = B1 * A, mWb = dPhi * 1000; e = N * mWb / tms;
+      return number('A coil of ' + N + ' turns, each of ' + cm2 + ' cm², sits in a field of ' + num(B1) + ' T. The field falls to zero in ' + tms + ' ms. Find the size of the average EMF induced.' + dpNote(2), e, { dp: 2, unit: 'V', v: 'BA', g: { N: N, B1: B1, B2: 0, A: A, dt: tms / 1000 } },
+        ['Turn cm² into m². cm² ' + DIV + ' 10 000 gives m²: ' + cm2 + ' ' + DIV + ' 10 000 = ' + num(A) + ' m².',
+          'Cover ' + FLUX + ' in the triangle. B and A sit side by side, so multiply: ' + DELTA + FLUX + ' = ' + num(B1) + ' ' + TIMES + ' ' + num(A) + ' = ' + num(dPhi) + ' Wb, which is ' + num(mWb) + ' mWb.',
+          nRule + ' Keep mWb and ms: mWb ' + DIV + ' ms gives volts.', 'Multiply the turns by the change in flux: ' + N + ' ' + TIMES + ' ' + num(mWb) + ' = ' + num(N * mWb) + '.',
+          'Divide by the time: ' + num(N * mWb) + ' ' + DIV + ' ' + tms + ' = ' + num(e, 2) + ' V.']);
+    }
+    if (w === 'dt') {
+      N = R.int(2, 40) * 25; var f = R.int(1, 20) / 2; e = R.pick([12, 24, 48, 50, 60, 100, 110, 150, 200, 230, 300]); dt = N * f / e;
+      return number('The flux through a coil of ' + N + ' turns is ' + num(f) + ' mWb. How quickly must it collapse to zero to induce an average of ' + e + ' V? Give the time in ms.' + dpNote(2), dt, { dp: 2, unit: 'ms', v: 'dt', g: { N: N, dPhi: f / 1000, e: e } },
+        ['Turn the rule round: ' + DELTA + 't = N ' + TIMES + ' ' + DELTA + FLUX + ' ' + DIV + ' e.', 'Multiply the turns by the change in flux: ' + N + ' ' + TIMES + ' ' + num(f) + ' = ' + num(N * f) + '.',
+          'Divide by the EMF: ' + num(N * f) + ' ' + DIV + ' ' + e + ' = ' + num(dt, 2) + ' ms. mWb ' + DIV + ' V gives ms.']);
+    }
+    B = R.int(2, 20) / 20; l = R.pick([0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5]); e = R.int(1, 40) / 10; v = e / (B * l);
+    return number('A conductor ' + num(l) + ' m long moves at right angles through a field of ' + num(B) + ' T. How fast must it move to induce ' + num(e) + ' V?' + dpNote(2), v, { dp: 2, unit: 'm/s', v: 'v', g: { e: e, B: B, l: l } },
+      ['Turn the rule round: v = e ' + DIV + ' (B ' + TIMES + ' l).', 'Multiply B by l: ' + num(B) + ' ' + TIMES + ' ' + num(l) + ' = ' + num(B * l) + '.', 'Divide: ' + num(e) + ' ' + DIV + ' ' + num(B * l) + ' = ' + num(v, 2) + ' m/s.']);
+  });
+  skill('ee-em', 'ee-stored', 'Energy stored in a coil or a capacitor', { calc: true, hint: formula('A coil: E = ½LI².  A capacitor: E = ½CV².  mH ' + TIMES + ' A² gives mJ; ' + MU + 'F ' + TIMES + ' V² gives ' + MU + 'J') }, function (L, R) {
+    var Lh, I, C, V, E;
+    var lRule = 'Use the rule E = ½LI²: square the current, multiply by the inductance, then halve it.';
+    var cRule = 'Use the rule E = ½CV²: square the voltage, multiply by the capacitance, then halve it.';
+    if (L === 1) {
+      if (R.bool()) {
+        Lh = R.pick([0.1, 0.2, 0.4, 0.5, 1, 2, 5]); I = R.int(1, 10); E = 0.5 * Lh * I * I;
+        return number('A ' + num(Lh) + ' H coil carries ' + I + ' A. How much energy is stored in its magnetic field?', E, { unit: 'J', v: 'EL', g: { L: Lh, I: I } },
+          [lRule, 'Square the current: ' + I + '² = ' + (I * I) + '.', 'Multiply by the inductance: ' + (I * I) + ' ' + TIMES + ' ' + num(Lh) + ' = ' + num(I * I * Lh) + '.', 'Halve it: ' + num(I * I * Lh) + ' ' + DIV + ' 2 = ' + num(E) + ' J.']);
+      }
+      C = R.pick([10, 22, 47, 100, 220, 470]); V = R.pick([5, 6, 9, 10, 12, 24]); E = C * V * V / 2;
+      return number('A ' + C + ' ' + MU + 'F capacitor is charged to ' + V + ' V. How much energy does it hold, in ' + MU + 'J?', E, { unit: MU + 'J', v: 'EC', g: { C: C * 1e-6, V: V } },
+        [cRule, 'Square the voltage: ' + V + '² = ' + (V * V) + '.', 'Multiply by the capacitance in ' + MU + 'F: ' + (V * V) + ' ' + TIMES + ' ' + C + ' = ' + (V * V * C) + '. ' + MU + 'F times volts squared gives ' + MU + 'J.', 'Halve it: ' + (V * V * C) + ' ' + DIV + ' 2 = ' + num(E) + ' ' + MU + 'J.']);
+    }
+    if (L === 2) {
+      if (R.bool()) {
+        var mH = R.pick([10, 20, 47, 50, 100, 150, 220, 470]); I = R.int(1, 20) / 2; E = 0.5 * mH * I * I;
+        return number('A ' + mH + ' mH inductor carries ' + num(I) + ' A. How much energy is stored in it, in mJ?' + dpNote(2), E, { dp: 2, unit: 'mJ', v: 'EL', g: { L: mH / 1000, I: I } },
+          [lRule + ' Keep L in mH: mH times amps squared gives mJ.', 'Square the current: ' + num(I) + '² = ' + num(I * I) + '.', 'Multiply by the inductance: ' + num(I * I) + ' ' + TIMES + ' ' + mH + ' = ' + num(I * I * mH) + '.', 'Halve it: ' + num(I * I * mH) + ' ' + DIV + ' 2 = ' + num(E, 2) + ' mJ.']);
+      }
+      C = R.pick([100, 220, 330, 470, 680, 1000, 2200]); V = R.pick([48, 110, 230]); var Cf = C / 1e6; E = 0.5 * Cf * V * V;
+      return number('A ' + C + ' ' + MU + 'F capacitor is charged to ' + V + ' V. How much energy does it hold, in joules?' + dpNote(2), E, { dp: 2, unit: 'J', v: 'EC', g: { C: Cf, V: V } },
+        ['Turn ' + MU + 'F into F. F is two rungs up the ladder, so divide by 1 000 000: ' + C + ' ' + DIV + ' 1 000 000 = ' + num(Cf) + ' F.', cRule, 'Square the voltage: ' + V + '² = ' + (V * V) + '.',
+          'Multiply by the capacitance: ' + (V * V) + ' ' + TIMES + ' ' + num(Cf) + ' = ' + num(V * V * Cf) + '.', 'Halve it: ' + num(V * V * Cf) + ' ' + DIV + ' 2 = ' + num(E, 2) + ' J.']);
+    }
+    var w = R.pick(['IL', 'VC', 'kick']);
+    if (w === 'IL') {
+      var mh = R.pick([20, 50, 100, 150, 200, 250, 400, 500]), mJ = R.int(2, 80) * 5, x = 2 * mJ / mh; I = Math.sqrt(x);
+      return number('A ' + mh + ' mH coil stores ' + mJ + ' mJ. What current flows in it?' + dpNote(2), I, { dp: 2, unit: 'A', v: 'IL', g: { E: mJ / 1000, L: mh / 1000 } },
+        ['Turn the rule round: I = ' + ROOT + '(2E ' + DIV + ' L).', 'Double the energy: 2 ' + TIMES + ' ' + mJ + ' = ' + (2 * mJ) + '.', 'Divide by the inductance: ' + (2 * mJ) + ' ' + DIV + ' ' + mh + ' = ' + num(x, 6) + '. mJ ' + DIV + ' mH gives amps squared.',
+          'Take the square root: ' + ROOT + num(x, 6) + ' = ' + num(I, 2) + ' A.']);
+    }
+    if (w === 'VC') {
+      C = R.pick([100, 220, 470, 1000, 2200, 4700]); var Ej = R.int(1, 40) / 2, Cf3 = C / 1e6, y = 2 * Ej / Cf3; V = Math.sqrt(y);
+      return number('A ' + C + ' ' + MU + 'F capacitor holds ' + num(Ej) + ' J. What voltage is it charged to?' + dpNote(1), V, { dp: 1, unit: 'V', v: 'VC', g: { E: Ej, C: Cf3 } },
+        ['Turn ' + MU + 'F into F. F is two rungs up the ladder, so divide by 1 000 000: ' + C + ' ' + DIV + ' 1 000 000 = ' + num(Cf3) + ' F.', 'Turn the rule round: V = ' + ROOT + '(2E ' + DIV + ' C).',
+          'Double the energy: 2 ' + TIMES + ' ' + num(Ej) + ' = ' + num(2 * Ej) + '.', 'Divide by the capacitance: ' + num(2 * Ej) + ' ' + DIV + ' ' + num(Cf3) + ' = ' + num(y, 4) + '.', 'Take the square root: ' + ROOT + num(y, 4) + ' = ' + num(V, 1) + ' V.']);
+    }
+    Lh = R.pick([0.2, 0.4, 0.5, 0.8, 1, 1.2, 1.5, 2]); var mA = R.pick([50, 80, 100, 120, 150, 200, 250, 300]), Ia = mA / 1000; E = 0.5 * Lh * Ia * Ia * 1000;
+    return number('A relay coil of ' + num(Lh) + ' H carries ' + mA + ' mA when it is switched off. How much energy must the diode across it take, in mJ?' + dpNote(2), E, { dp: 2, unit: 'mJ', v: 'EL', g: { L: Lh, I: Ia } },
+      ['Turn mA into A. Going up a rung, divide by 1000: ' + mA + ' ' + DIV + ' 1000 = ' + num(Ia) + ' A.', lRule, 'Square the current: ' + num(Ia) + '² = ' + num(Ia * Ia) + '.',
+        'Multiply by the inductance and halve it: ' + num(Ia * Ia) + ' ' + TIMES + ' ' + num(Lh) + ' ' + DIV + ' 2 = ' + num(E / 1000, 6) + ' J.', 'Turn J into mJ. Going down a rung, multiply by 1000: ' + num(E, 2) + ' mJ.']);
+  });
+  skill('ee-em', 'ee-tau', 'Time constants', { calc: true, hint: formula('τ = RC (the triangle: τ on top, R and C side by side; k' + OHM + ' ' + TIMES + ' ' + MU + 'F gives ms).  τ = L ' + DIV + ' R.  After one τ: 63.2% of the way.  After 5τ: fully charged') }, function (L, R) {
+    var E6 = [1, 2.2, 4.7, 10, 22, 47, 100], Rk, C, tau, Lh, r, V;
+    var coverRC = 'Cover τ in the triangle. R and C sit side by side, so multiply: τ = R ' + TIMES + ' C.';
+    var coverLR = 'Cover τ in the triangle. L sits over R, so divide: τ = L ' + DIV + ' R.';
+    if (L === 1) {
+      var w1 = R.pick(['RC', 'LR', '5tau']);
+      if (w1 === 'RC') {
+        Rk = R.pick(E6); C = R.pick(E6); tau = Rk * C;
+        return number('A ' + num(Rk) + ' k' + OHM + ' resistor charges a ' + num(C) + ' ' + MU + 'F capacitor. Find the time constant, in ms.', tau, { unit: 'ms', v: 'RC', g: { R: Rk, C: C } },
+          [coverRC, 'k' + OHM + ' times ' + MU + 'F gives ms: τ = ' + num(Rk) + ' ' + TIMES + ' ' + num(C) + '.', 'τ = ' + num(tau) + ' ms.']);
+      }
+      if (w1 === 'LR') {
+        Lh = R.pick([0.1, 0.2, 0.5, 1, 2, 5]); r = R.pick([2, 4, 5, 10, 20, 25, 50, 100]); tau = Lh / r;
+        return number('A coil has an inductance of ' + num(Lh) + ' H and a resistance of ' + r + ' ' + OHM + '. Find its time constant, in ms.', tau * 1000, { unit: 'ms', v: 'LR', g: { L: Lh, R: r } },
+          [coverLR, 'τ = ' + num(Lh) + ' ' + DIV + ' ' + r + ' = ' + num(tau) + ' s.', 'Turn s into ms. Going down a rung, multiply by 1000: ' + num(tau) + ' ' + TIMES + ' 1000 = ' + num(tau * 1000) + ' ms.']);
+      }
+      tau = R.pick([2, 5, 8, 10, 15, 20, 25, 40, 50, 60, 100, 150, 200, 470]);
+      return number('A circuit has a time constant of ' + tau + ' ms. About how long does the capacitor take to charge fully, in ms?', 5 * tau, { unit: 'ms', v: '5tau', g: { tau: tau / 1000 } },
+        ['A capacitor is about fully charged after 5 time constants.', '5 ' + TIMES + ' ' + tau + ' = ' + (5 * tau) + ' ms.']);
+    }
+    if (L === 2) {
+      var w2 = R.pick(['5RC', 'V63', 'LRm']);
+      if (w2 === '5RC') {
+        Rk = R.pick([10, 22, 33, 47, 68, 100, 220, 470]); C = R.pick([10, 22, 47, 100, 220, 470, 1000]); tau = Rk * C;
+        return number('A ' + Rk + ' k' + OHM + ' resistor charges a ' + C + ' ' + MU + 'F capacitor. About how long does it take to charge fully, in seconds?' + dpNote(2), 5 * tau / 1000, { dp: 2, unit: 's', v: '5RC', g: { R: Rk, C: C } },
+          [coverRC, 'k' + OHM + ' times ' + MU + 'F gives ms: τ = ' + Rk + ' ' + TIMES + ' ' + C + ' = ' + num(tau) + ' ms.', 'It is about fully charged after 5 time constants: 5 ' + TIMES + ' ' + num(tau) + ' = ' + num(5 * tau) + ' ms.',
+            'Turn ms into s. Going up a rung, divide by 1000: ' + num(5 * tau) + ' ' + DIV + ' 1000 = ' + num(5 * tau / 1000, 2) + ' s.']);
+      }
+      if (w2 === 'V63') {
+        Rk = R.pick([10, 22, 47, 100, 220]); C = R.pick([10, 22, 47, 100, 220, 470]); V = R.pick([12, 24, 48]); tau = Rk * C;
+        return number('A ' + C + ' ' + MU + 'F capacitor charges from empty through ' + Rk + ' k' + OHM + ' from a ' + V + ' V supply. What is its voltage after ' + num(tau / 1000) + ' s?' + dpNote(2), 0.632 * V, { dp: 2, unit: 'V', v: 'V63', g: { V: V, R: Rk, C: C, t: tau / 1000 } },
+          [coverRC, 'k' + OHM + ' times ' + MU + 'F gives ms: τ = ' + Rk + ' ' + TIMES + ' ' + C + ' = ' + num(tau) + ' ms, which is ' + num(tau / 1000) + ' s.', 'So ' + num(tau / 1000) + ' s is exactly one time constant.',
+            'After one τ it has charged 63.2% of the way: 0.632 ' + TIMES + ' ' + V + ' = ' + num(0.632 * V, 2) + ' V.']);
+      }
+      var mH = R.pick([10, 20, 50, 60, 100, 150, 200, 250, 500]); r = R.pick([2, 4, 5, 8, 10, 20, 25, 40, 50]); tau = mH / r;
+      return number('A ' + mH + ' mH coil has a resistance of ' + r + ' ' + OHM + '. Find its time constant, in ms.' + dpNote(2), tau, { dp: 2, unit: 'ms', v: 'LR', g: { L: mH / 1000, R: r } },
+        [coverLR, 'mH ' + DIV + ' ' + OHM + ' gives ms: τ = ' + mH + ' ' + DIV + ' ' + r + '.', 'τ = ' + num(tau, 2) + ' ms.']);
+    }
+    var w3 = R.pick(['R-for', 'C-for', 'V37', 'I63']);
+    if (w3 === 'R-for') {
+      var ts = R.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 10]); C = R.pick([10, 22, 47, 100, 220, 470, 1000]); var tms = ts * 1000, Rr = tms / C;
+      return number('A time delay needs a time constant of ' + num(ts) + ' s using a ' + C + ' ' + MU + 'F capacitor. What resistance does it need, in k' + OHM + '?' + dpNote(2), Rr, { dp: 2, unit: 'k' + OHM, v: 'R-for', g: { tau: ts, C: C } },
+        ['Turn s into ms. Going down a rung, multiply by 1000: ' + num(ts) + ' ' + TIMES + ' 1000 = ' + num(tms) + ' ms.', 'Cover R in the triangle. τ sits over C, so divide: R = τ ' + DIV + ' C.',
+          'ms ' + DIV + ' ' + MU + 'F gives k' + OHM + ': R = ' + num(tms) + ' ' + DIV + ' ' + C + ' = ' + num(Rr, 2) + ' k' + OHM + '.']);
+    }
+    if (w3 === 'C-for') {
+      var t5 = R.pick([1, 2, 3, 4, 5, 6, 8, 10]); Rk = R.pick([4.7, 10, 22, 33, 47, 68, 100]); var tf = t5 / 5 * 1000, Cu = tf / Rk;
+      return number('A capacitor should be about fully charged ' + t5 + ' s after it is switched on, through ' + num(Rk) + ' k' + OHM + '. What capacitance does it need, in ' + MU + 'F?' + dpNote(2), Cu, { dp: 2, unit: MU + 'F', v: 'C-for', g: { t5: t5, R: Rk } },
+        ['Fully charged is about 5 time constants, so τ = ' + t5 + ' ' + DIV + ' 5 = ' + num(t5 / 5) + ' s, which is ' + num(tf) + ' ms.', 'Cover C in the triangle. τ sits over R, so divide: C = τ ' + DIV + ' R.',
+          'ms ' + DIV + ' k' + OHM + ' gives ' + MU + 'F: C = ' + num(tf) + ' ' + DIV + ' ' + num(Rk) + ' = ' + num(Cu, 2) + ' ' + MU + 'F.']);
+    }
+    if (w3 === 'V37') {
+      V = R.pick([12, 24, 48, 100, 200, 325]); Rk = R.pick([10, 22, 47, 100, 220, 470]); C = R.pick([10, 47, 100, 220, 470]); tau = Rk * C;
+      return number('A ' + C + ' ' + MU + 'F capacitor charged to ' + V + ' V discharges through ' + Rk + ' k' + OHM + '. What voltage is left after ' + num(tau / 1000) + ' s?' + dpNote(2), 0.368 * V, { dp: 2, unit: 'V', v: 'V37', g: { V: V, R: Rk, C: C, t: tau / 1000 } },
+        [coverRC, 'k' + OHM + ' times ' + MU + 'F gives ms: τ = ' + Rk + ' ' + TIMES + ' ' + C + ' = ' + num(tau) + ' ms, which is ' + num(tau / 1000) + ' s.', 'So ' + num(tau / 1000) + ' s is exactly one time constant.', 'After one τ it has lost 63.2% of its voltage, so 100 ' + MINUS + ' 63.2 = 36.8% is left.',
+          '0.368 ' + TIMES + ' ' + V + ' = ' + num(0.368 * V, 2) + ' V.']);
+    }
+    Lh = R.pick([0.1, 0.2, 0.5, 1, 2]); r = R.pick([5, 10, 12, 20, 24, 40, 48]); V = R.pick([12, 24, 48]);
+    var If = V / r, t1 = Lh / r * 1000;
+    return number('A ' + num(Lh) + ' H coil with a resistance of ' + r + ' ' + OHM + ' is switched onto ' + V + ' V. What current flows ' + num(t1) + ' ms later?' + dpNote(2), 0.632 * If, { dp: 2, unit: 'A', v: 'I63', g: { V: V, R: r, L: Lh, t: t1 / 1000 } },
+      [coverLR, 'τ = ' + num(Lh) + ' ' + DIV + ' ' + r + ' = ' + num(t1 / 1000) + ' s, which is ' + num(t1) + ' ms.', 'So ' + num(t1) + ' ms is exactly one time constant.', 'The final current: cover I in the VIR triangle. V sits over R, so divide: I = ' + V + ' ' + DIV + ' ' + r + ' = ' + num(If, 4) + ' A.',
+        'After one τ it has risen 63.2% of the way: 0.632 ' + TIMES + ' ' + num(If, 4) + ' = ' + num(0.632 * If, 2) + ' A.']);
+  });
+
+  // Module 4: introduction to AC.
+  skill('ee-ac', 'ee-freq', 'Frequency, period and ω', { calc: true, hint: formula('f = 1 ' + DIV + ' T and T = 1 ' + DIV + ' f (the triangle: 1 on top, f and T side by side).  ω = 2' + PI + 'f, in rad/s') }, function (L, R) {
+    var EXACT = [20, 25, 40, 50, 80, 100, 125, 200, 250, 400, 500, 1000], f, T, w;
+    var coverF = 'Cover f in the triangle. 1 sits over T, so divide: f = 1 ' + DIV + ' T.', coverT = 'Cover T in the triangle. 1 sits over f, so divide: T = 1 ' + DIV + ' f.';
+    var wRule = 'Use the rule ω = 2' + PI + 'f: multiply the frequency by 2' + PI + '.';
+    if (L === 1) {
+      f = R.pick(EXACT); T = 1000 / f;
+      if (R.bool()) return number(R.pick(['A waveform repeats every ', 'One cycle of a wave takes ']) + num(T) + ' ms. Find its frequency.', f, { unit: 'Hz', v: 'f', g: { T: T } },
+        ['Turn ms into s. Going up a rung, divide by 1000: ' + num(T) + ' ' + DIV + ' 1000 = ' + num(T / 1000) + ' s.', coverF, 'f = 1 ' + DIV + ' ' + num(T / 1000) + ' = ' + f + ' Hz.']);
+      return number(R.pick(['A supply runs at ', 'A signal has a frequency of ']) + f + ' Hz. Find its period, in ms.', T, { unit: 'ms', v: 'T', g: { f: f } },
+        [coverT, 'T = 1 ' + DIV + ' ' + f + ' = ' + num(T / 1000) + ' s.', 'Turn s into ms. Going down a rung, multiply by 1000: ' + num(T / 1000) + ' ' + TIMES + ' 1000 = ' + num(T) + ' ms.']);
+    }
+    if (L === 2) {
+      var w2 = R.pick(['T', 'w', 'fw']);
+      if (w2 === 'T') {
+        f = R.pick([60, 15, 30, 45, 70, 75, 90, 120, 150, 300, 600, 1500]); T = 1000 / f;
+        return number('A supply runs at ' + f + ' Hz. Find its period, in ms.' + dpNote(2), T, { dp: 2, unit: 'ms', v: 'T', g: { f: f } },
+          [coverT, 'T = 1 ' + DIV + ' ' + f + ' = ' + num(T / 1000, 6) + ' s.', 'Turn s into ms. Going down a rung, multiply by 1000: ' + num(T / 1000, 6) + ' ' + TIMES + ' 1000 = ' + num(T, 2) + ' ms.']);
+      }
+      if (w2 === 'w') {
+        f = R.pick([25, 50, 60, 100, 120, 200, 400, 500, 1000]); w = 2 * Math.PI * f;
+        return number('A sine wave has a frequency of ' + f + ' Hz. Find its angular velocity ω.' + dpNote(1), w, { dp: 1, unit: 'rad/s', v: 'w', g: { f: f } },
+          [wRule, 'ω = 2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + f + ' = ' + num(w, 1) + ' rad/s.']);
+      }
+      w = R.int(30, 600) * 5; f = w / (2 * Math.PI);
+      return number('A sine wave turns at ω = ' + w + ' rad/s. Find its frequency.' + dpNote(1), f, { dp: 1, unit: 'Hz', v: 'fw', g: { w: w } },
+        ['Turn the rule round: f = ω ' + DIV + ' 2' + PI + '.', 'f = ' + w + ' ' + DIV + ' (2 ' + TIMES + ' ' + PI + ') = ' + num(f, 1) + ' Hz.']);
+    }
+    var w3 = R.pick(['scope', 'wT', 'Tw']);
+    if (w3 === 'scope') {
+      var c, d, tdiv;
+      do { c = R.int(1, 4); d = R.pick([2, 2.5, 3, 4, 5, 6, 8, 10]); tdiv = R.pick([0.5, 1, 2, 5, 10]); } while (c * d > 10);
+      var span = c * d, total = span * tdiv; T = total / c; f = 1000 / T;
+      return number('On a scope set to ' + num(tdiv) + ' ms per division, ' + (c === 1 ? 'one cycle spans ' : c + ' whole cycles span ') + num(span) + ' divisions. Find the frequency.' + dpNote(1), f, { dp: 1, unit: 'Hz', v: 'scope', g: { cycles: c, divs: span, tdiv: tdiv } },
+        ['Time across the divisions: ' + num(span) + ' ' + TIMES + ' ' + num(tdiv) + ' = ' + num(total) + ' ms.'].concat(c > 1 ? ['One cycle takes ' + num(total) + ' ' + DIV + ' ' + c + ' = ' + num(T) + ' ms.'] : []).concat([
+          'Turn ms into s. Going up a rung, divide by 1000: ' + num(T) + ' ' + DIV + ' 1000 = ' + num(T / 1000) + ' s.', coverF, 'f = 1 ' + DIV + ' ' + num(T / 1000) + ' = ' + num(f, 1) + ' Hz.']));
+    }
+    if (w3 === 'wT') {
+      T = R.pick([1, 2, 2.5, 4, 5, 8, 10, 12.5, 16, 20, 25, 40, 50]); f = 1000 / T; w = 2 * Math.PI * f;
+      return number('One cycle of a sine wave takes ' + num(T) + ' ms. Find its angular velocity ω.' + dpNote(1), w, { dp: 1, unit: 'rad/s', v: 'wT', g: { T: T } },
+        ['Turn ms into s: ' + num(T) + ' ' + DIV + ' 1000 = ' + num(T / 1000) + ' s.', coverF, 'f = 1 ' + DIV + ' ' + num(T / 1000) + ' = ' + num(f) + ' Hz.', wRule, 'ω = 2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + num(f) + ' = ' + num(w, 1) + ' rad/s.']);
+    }
+    w = R.pick([100, 250, 314, 377, 500, 628, 754, 1000, 1257, 2000, 2513, 3000, 5000]); T = 2 * Math.PI / w * 1000;
+    return number('A sine wave turns at ω = ' + w + ' rad/s. Find its period, in ms.' + dpNote(2), T, { dp: 2, unit: 'ms', v: 'Tw', g: { w: w } },
+      ['One cycle is 2' + PI + ' radians, so T = 2' + PI + ' ' + DIV + ' ω.', 'T = 2 ' + TIMES + ' ' + PI + ' ' + DIV + ' ' + w + ' = ' + num(T / 1000, 6) + ' s.', 'Turn s into ms. Going down a rung, multiply by 1000: ' + num(T, 2) + ' ms.']);
+  });
+  skill('ee-ac', 'ee-factors', 'Peak, average, RMS and the wave factors', { calc: true, hint: formula('RMS = 0.707 ' + TIMES + ' peak.  Peak = 1.414 ' + TIMES + ' RMS.  Peak to peak = 2 ' + TIMES + ' peak.  Average over a half cycle = 0.637 ' + TIMES + ' peak.  Form factor = RMS ' + DIV + ' average = 1.11.  Crest factor = peak ' + DIV + ' RMS = 1.414') }, function (L, R) {
+    var SUPPLY = [12, 24, 48, 110, 230], rms, pk, x;
+    var pkRule = 'Use the rule peak = 1.414 ' + TIMES + ' RMS.', rmsRule = 'Use the rule RMS = 0.707 ' + TIMES + ' peak.', avgRule = 'Use the rule average = 0.637 ' + TIMES + ' peak. It is the average over one half cycle.';
+    function rmsGiven() { return R.bool() ? R.pick(SUPPLY) : R.int(5, 250); }
+    function said(r) { return SUPPLY.indexOf(r) >= 0 && R.bool() ? 'A ' + r + ' V AC supply is a sine wave, and ' + r + ' V is its RMS value.' : 'A meter reads a sine wave as ' + r + ' V RMS.'; }
+    if (L === 1) {
+      var w1 = R.pick(['peak', 'rms', 'p2p']);
+      if (w1 === 'peak') {
+        rms = rmsGiven(); x = 1.414 * rms;
+        return number(said(rms) + ' Find its peak voltage.' + dpNote(1), x, { dp: 1, unit: 'V', v: 'peak', g: { rms: rms } }, [pkRule, 'Peak = 1.414 ' + TIMES + ' ' + rms + ' = ' + num(x, 1) + ' V.']);
+      }
+      pk = R.int(5, 400);
+      if (w1 === 'rms') { x = 0.707 * pk; return number('A scope shows a sine wave with a peak of ' + pk + ' V. Find its RMS value.' + dpNote(1), x, { dp: 1, unit: 'V', v: 'rms', g: { pk: pk } }, [rmsRule, 'RMS = 0.707 ' + TIMES + ' ' + pk + ' = ' + num(x, 1) + ' V.']); }
+      return number('A scope shows a sine wave with a peak of ' + pk + ' V. Find its peak-to-peak voltage.', 2 * pk, { unit: 'V', v: 'p2p', g: { pk: pk } },
+        ['Peak to peak runs from the top of the wave to the bottom: twice the peak.', '2 ' + TIMES + ' ' + pk + ' = ' + (2 * pk) + ' V.']);
+    }
+    if (L === 2) {
+      var w2 = R.pick(['avg', 'p2pR', 'avgR']);
+      if (w2 === 'avg') {
+        pk = R.int(5, 400); x = 0.637 * pk;
+        return number('A sine wave has a peak of ' + pk + ' V. Find its average value over a half cycle.' + dpNote(1), x, { dp: 1, unit: 'V', v: 'avg', g: { pk: pk } }, [avgRule, 'Average = 0.637 ' + TIMES + ' ' + pk + ' = ' + num(x, 1) + ' V.']);
+      }
+      rms = rmsGiven(); pk = 1.414 * rms;
+      if (w2 === 'p2pR') return number(said(rms) + ' Find its peak-to-peak voltage.' + dpNote(1), 2 * pk, { dp: 1, unit: 'V', v: 'p2pR', g: { rms: rms } },
+        [pkRule, 'Peak = 1.414 ' + TIMES + ' ' + rms + ' = ' + num(pk) + ' V.', 'Peak to peak is twice the peak: 2 ' + TIMES + ' ' + num(pk) + ' = ' + num(2 * pk, 1) + ' V.']);
+      return number(said(rms) + ' Find its average value over a half cycle.' + dpNote(1), 0.637 * pk, { dp: 1, unit: 'V', v: 'avgR', g: { rms: rms } },
+        [pkRule, 'Peak = 1.414 ' + TIMES + ' ' + rms + ' = ' + num(pk) + ' V.', avgRule, 'Average = 0.637 ' + TIMES + ' ' + num(pk) + ' = ' + num(0.637 * pk, 1) + ' V.']);
+    }
+    var w3 = R.pick(['rmsP2P', 'ff', 'cf', 'meter']);
+    if (w3 === 'rmsP2P') {
+      var pp = R.int(10, 800); pk = pp / 2; x = 0.707 * pk;
+      return number('A scope shows a sine wave ' + pp + ' V from peak to peak. Find its RMS value.' + dpNote(1), x, { dp: 1, unit: 'V', v: 'rmsP2P', g: { p2p: pp } },
+        ['Halve it for the peak: ' + pp + ' ' + DIV + ' 2 = ' + num(pk) + ' V.', rmsRule, 'RMS = 0.707 ' + TIMES + ' ' + num(pk) + ' = ' + num(x, 1) + ' V.']);
+    }
+    pk = R.int(10, 400); rms = 0.707 * pk; var avg = 0.637 * pk;
+    if (w3 === 'ff') return number('A sine wave has a peak of ' + pk + ' V, an RMS value of ' + num(rms) + ' V and a half-cycle average of ' + num(avg) + ' V. Find its form factor.' + dpNote(2), rms / avg, { dp: 2, v: 'ff', g: { pk: pk } },
+      ['Form factor = RMS ' + DIV + ' average.', num(rms) + ' ' + DIV + ' ' + num(avg) + ' = ' + num(rms / avg, 2) + '. Every sine wave gives the same.']);
+    if (w3 === 'cf') return number('A sine wave has a peak of ' + pk + ' V and an RMS value of ' + num(rms) + ' V. Find its crest factor.' + dpNote(2), pk / rms, { dp: 2, v: 'cf', g: { pk: pk } },
+      ['Crest factor = peak ' + DIV + ' RMS.', pk + ' ' + DIV + ' ' + num(rms) + ' = ' + num(pk / rms, 2) + '. Every sine wave gives the same.']);
+    var av = R.int(5, 210);
+    return number('A meter measures the half-cycle average of a sine wave as ' + av + ' V. Use the form factor, 1.11, to find its RMS value.' + dpNote(1), 1.11 * av, { dp: 1, unit: 'V', v: 'meter', g: { avg: av } },
+      ['Form factor = RMS ' + DIV + ' average, so RMS = 1.11 ' + TIMES + ' average.', 'RMS = 1.11 ' + TIMES + ' ' + av + ' = ' + num(1.11 * av, 1) + ' V.']);
+  });
+  skill('ee-ac', 'ee-phase', 'Phase difference', { calc: true, keys: [MINUS], hint: formula(PHI + ' = 360' + DEG + ' ' + TIMES + ' ' + DELTA + 't ' + DIV + ' T.  The wave that reaches its peak first leads') }, function (L, R) {
+    var rule0 = 'Use the rule ' + PHI + ' = 360' + DEG + ' ' + TIMES + ' ' + DELTA + 't ' + DIV + ' T: the shift is that share of a whole cycle.';
+    var T, dt, f, phi;
+    var names = R.pick([['A', 'B'], ['the current', 'the voltage'], ['v_1', 'v_2'], ['the red trace', 'the blue trace']]);
+    if (L === 1) {
+      T = R.pick([4, 8, 10, 20, 40]); dt = R.int(1, T / 2); phi = 360 * dt / T;
+      return number('Two sine waves of the same frequency have a period of ' + T + ' ms, and ' + names[0] + ' reaches its peak ' + dt + ' ms before ' + names[1] + '. Find the phase difference in degrees.', phi, { unit: DEG, v: 'phi', g: { dt: dt, T: T } },
+        [rule0, DELTA + 't ' + DIV + ' T = ' + dt + ' ' + DIV + ' ' + T + ' = ' + num(dt / T) + ' of a cycle.', PHI + ' = 360 ' + TIMES + ' ' + num(dt / T) + ' = ' + num(phi) + DEG + '.',
+          phi === 180 ? 'Half a cycle apart: the two are in antiphase, ' + num(phi) + DEG + '.' : 'The first to peak leads, so ' + names[0] + ' leads by ' + num(phi) + DEG + '.']);
+    }
+    if (L === 2) {
+      f = R.pick([50, 60, 100, 400]); var lim = 500 / f, dtm;
+      do { dtm = R.int(1, 40) / (f === 400 ? 20 : f === 100 ? 4 : 2); } while (dtm >= lim);
+      phi = 360 * dtm / 1000 * f;
+      return number('Two ' + f + ' Hz waves are shifted in time: ' + names[0] + ' reaches its peak ' + num(dtm) + ' ms before ' + names[1] + '. Find the phase difference in degrees.' + dpNote(1), phi, { dp: 1, unit: DEG, v: 'phi-f', g: { dt: dtm, f: f } },
+        ['Turn ms into s. Going up a rung, divide by 1000: ' + num(dtm) + ' ' + DIV + ' 1000 = ' + num(dtm / 1000) + ' s.', 'Dividing by T is the same as multiplying by f, so ' + PHI + ' = 360' + DEG + ' ' + TIMES + ' ' + DELTA + 't ' + TIMES + ' f.',
+          PHI + ' = 360 ' + TIMES + ' ' + num(dtm / 1000) + ' ' + TIMES + ' ' + f + ' = ' + num(phi, 1) + DEG + '.', 'The first to peak leads, so ' + names[0] + ' leads by ' + num(phi, 1) + DEG + '.']);
+    }
+    var w = R.pick(['signed', 'dt', 'div']);
+    if (w === 'signed') {
+      f = R.pick([50, 60]); T = 1000 / f; var t1, t2;
+      do { t1 = R.int(0, 16) / 2; t2 = R.int(0, 16) / 2; } while (t1 === t2 || Math.abs(t2 - t1) >= T / 2);
+      var sh = Math.abs(t2 - t1), deg = 360 * sh / T, signed = t2 > t1 ? -deg : deg;
+      return number('Two ' + f + ' Hz voltages: v_1 reaches its peak at t = ' + num(t1) + ' ms and v_2 at t = ' + num(t2) + ' ms. Give the phase of v_2 relative to v_1 in degrees, negative if it lags.' + dpNote(1), signed, { dp: 1, unit: DEG, v: 'signed', g: { t1: t1, t2: t2, f: f } },
+        ['Find the shift: ' + num(Math.max(t1, t2)) + ' ' + MINUS + ' ' + num(Math.min(t1, t2)) + ' = ' + num(sh) + ' ms.', 'Cover T in the triangle. 1 sits over f, so divide: T = 1 ' + DIV + ' ' + f + ' = ' + num(T / 1000, 6) + ' s, which is ' + trim(T, 3) + ' ms.',
+          rule0, PHI + ' = 360 ' + TIMES + ' ' + num(sh) + ' ' + DIV + ' ' + trim(T, 3) + ' = ' + num(deg, 1) + DEG + '.',
+          t2 > t1 ? 'v_2 peaks later, so it lags: ' + num(-deg, 1) + DEG + '.' : 'v_2 peaks first, so it leads: ' + num(deg, 1) + DEG + '.']);
+    }
+    if (w === 'dt') {
+      f = R.pick([50, 60, 400]); T = 1000 / f; phi = R.pick([10, 15, 20, 30, 36, 40, 45, 60, 72, 75, 90, 120, 135, 150]); dt = phi / 360 * T;
+      return number('Two ' + f + ' Hz waves are ' + phi + DEG + ' apart. How far apart in time are their peaks, in ms?' + dpNote(2), dt, { dp: 2, unit: 'ms', v: 'dt', g: { phi: phi, f: f } },
+        ['Cover T in the triangle. 1 sits over f, so divide: T = 1 ' + DIV + ' ' + f + ' = ' + num(T / 1000, 6) + ' s, which is ' + trim(T, 3) + ' ms.', 'Turn the rule round: ' + DELTA + 't = ' + PHI + ' ' + DIV + ' 360' + DEG + ' ' + TIMES + ' T.',
+          DELTA + 't = ' + phi + ' ' + DIV + ' 360 ' + TIMES + ' ' + trim(T, 3) + ' = ' + num(dt, 2) + ' ms.']);
+    }
+    var cyc = R.pick([4, 5, 6, 8, 10]), d = R.int(1, cyc - 1) / 2;
+    phi = 360 * d / cyc;
+    return number('On a scope, one cycle spans ' + cyc + ' divisions. The red trace reaches its peak ' + num(d) + ' ' + plural(d, 'division', 'divisions') + ' before the blue trace. Find the phase difference in degrees.' + dpNote(1), phi, { dp: 1, unit: DEG, v: 'div', g: { d: d, cyc: cyc } },
+      ['Count both in divisions: the time per division cancels out.', rule0, PHI + ' = 360 ' + TIMES + ' ' + num(d) + ' ' + DIV + ' ' + cyc + ' = ' + num(phi, 1) + DEG + '.', 'The red trace peaks first, so it leads by ' + num(phi, 1) + DEG + '.']);
+  });
+
   // ---------- the menu ----------
   var GROUPS = [['fractions', 'Fractions'], ['negative-numbers', 'Negative numbers'], ['percentages', 'Percentages'], ['powers-and-roots', 'Powers and roots'],
     ['algebra', 'Algebra'], ['equations', 'Equations and graphs'], ['trigonometry', 'Trigonometry'], ['circuits', 'Circuits'], ['ac', 'AC and three-phase'],
-    ['me-maths', 'ME180 maths'], ['me-mech', 'Mechanical principles'], ['me-elec', 'Electrical and electronic principles'], ['ee-dc', 'DC theory']];
+    ['me-maths', 'ME180 maths'], ['me-mech', 'Mechanical principles'], ['me-elec', 'Electrical and electronic principles'], ['ee-dc', 'DC theory'],
+    ['ee-net', 'DC networks'], ['ee-em', 'Electromagnetism'], ['ee-ac', 'AC fundamentals']];
   var SKILL = {};
   SK.forEach(function (s) { SKILL[s.id] = s; });
   function pub(s) { return { id: s.id, name: s.name, group: s.group, calc: s.calc, keys: s.keys.slice(), hint: s.hint ? { label: s.hint.label, text: s.hint.text } : null }; }
@@ -3035,6 +3622,9 @@
   // skills its lessons' Practice tabs ask (a lesson's practiceSkills).
   var EE = [
     ['ee-m1', 'Module 1: DC theory', ['ee-charge', 'ee-volt', 'ee-prefix', 'pow-sci', 'ee-ohm', 'ee-cond', 'ee-power', 'ee-kwh', 'ee-eff']],
+    ['ee-m2', 'Module 2: DC networks', ['el-series', 'el-parallel', 'ee-divider', 'me-sp-net', 'ee-kirchhoff', 'me-int-r', 'ee-fault']],
+    ['ee-m3', 'Module 3: Electromagnetism', ['me-flux', 'ee-mmf', 'me-perm', 'me-force', 'ee-induced', 'ee-stored', 'me-cap-comb', 'ee-tau']],
+    ['ee-m4', 'Module 4: AC fundamentals', ['trig-wave', 'ee-freq', 'me-sine-eq', 'ac-rms', 'ee-factors', 'ee-phase']],
   ];
   var sets = [
     { id: 'all', title: 'All topics', groups: groups },
