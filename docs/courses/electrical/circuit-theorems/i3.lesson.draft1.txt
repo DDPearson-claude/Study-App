@@ -1,0 +1,440 @@
+{
+  "iid": "i3",
+  "title": "Nodal analysis",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is node A's voltage settling where the currents in and out balance, and the battery's current turning round, when you change the load.",
+    "title": "Balancing the currents at a node",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "Two drawings, one on each kind of step.\n\nThe first is the charger, the battery and the load: three branches between a top rail and a bottom rail. On the left, a dashed box holds the charger: a 28 V EMF in series with 0.5 Ω, its own and its leads' resistance. In the middle is the load, 5 Ω at the start. On the right, a dashed box holds the battery: a 24 V EMF in series with 1 Ω. The bottom rail carries an earth symbol and the label 0 V: it is the reference node. The top rail is node A, with a tag that shows its node voltage. Each wire can be coloured by its voltage, one colour for each level. Arrows on the branches are as long as the current they carry, labelled in amps. An arrow into the battery's + terminal means it is charging.\n\nOn the balance steps, a ring is drawn round node A. Each current crossing it is written beside its branch as G times a voltage difference, such as 2 × (28 − V_A). On the shortcut step, a line under the drawing shows the balance written straight down, (2 + 1 + G) × V_A = 80, with G the load's conductance. On some steps a slider sets the load, from 1 Ω to 12 Ω in 0.5 Ω steps.\n\nThe rule, step by step. The charger holds the top of its 0.5 Ω at 28 V, so 2 × (28 − V_A) flows in through it. The battery holds the top of its 1 Ω at 24 V, so 1 × (24 − V_A) flows in through it. The load takes G × V_A down to 0 V. The canvas finds the one V_A where in equals out: V_A = 80 ÷ (3 + G). With 5 Ω, G is 0.2 S and V_A = 80 ÷ 3.2 = 25 V. Then the charger gives 6 A, the load takes 5 A, and 1 A flows into the battery. Turn the load down to 3 Ω and V_A falls to 24 V: the battery's arrow vanishes, as no current flows in it. Below 3 Ω, V_A drops under 24 V and the battery's arrow turns round: it now helps feed the load. At 1 Ω, V_A is 20 V, the battery gives 4 A and the charger 16 A. At 12 Ω, V_A is near 25.9 V and about 1.9 A flows into the battery.\n\nThe second drawing is a bridge, a general example. A 24 V supply feeds the top node. Four 2 Ω resistors run from it, two down to node A and node B, and two from A and B to the 0 V rail. A 4 V source joins A to B, its + side at B, with no resistor of its own. A dashed ring round A, B and the source marks the supernode. Each current crossing the ring is written as 0.5 × a voltage difference. The source's own current stays inside the ring, so it never appears in the balance. The balance gives V_A + V_B = 24, and the source gives V_B = V_A + 4. So the tags read V_A = 10 V and V_B = 14 V. Without the source, both would sit at 12 V: the source lifts B by 2 V and drops A by 2 V. Then 7 A flows down to A, 5 A from A to 0 V, and the other 2 A flows through the source from A to B.",
+    "ignores": "The charger and the battery are drawn as ideal sources behind a fixed resistance. A real battery's voltage changes with its state of charge, and a real charger limits its current, so neither is a fixed voltage behind a resistor. The resistances are example values, far bigger than real leads, picked to keep the sums easy. The wires have no resistance. The arrows show conventional current, from + round to −. The bridge's 4 V source is ideal: it holds 4 V whatever current flows through it.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Charger EMF, in volts",
+        "value": 28,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger and lead resistance, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger branch conductance, in siemens",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery EMF, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Battery and lead resistance, in ohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Battery branch conductance, in siemens",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Load, opening setting, in ohms",
+        "value": 5,
+        "kind": "control"
+      },
+      {
+        "label": "Load conductance at 5 Ω, in siemens",
+        "value": 0.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Load slider, lowest, in ohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load slider, highest, in ohms",
+        "value": 12,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load slider step, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Reference node voltage, in volts",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Conductances joined to node A at 5 Ω, in siemens",
+        "value": 3.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger term, 2 × 28, in amps",
+        "value": 56,
+        "kind": "computed"
+      },
+      {
+        "label": "Sources term, 2 × 28 + 1 × 24, in amps",
+        "value": 80,
+        "kind": "computed"
+      },
+      {
+        "label": "Node A voltage with the 5 Ω load, in volts",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger current with the 5 Ω load, in amps",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery current with the 5 Ω load, in amps (into the battery)",
+        "value": -1,
+        "kind": "computed"
+      },
+      {
+        "label": "Load current with the 5 Ω load, in amps",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Drop across the charger resistance at 5 Ω load, in volts",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Load that leaves the battery idle, in ohms",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Node A voltage with the battery idle, in volts",
+        "value": 24,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger current with the battery idle, in amps",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Load of 1 Ω, conductance in siemens",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Conductances joined to node A at 1 Ω, in siemens",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Node A voltage with the 1 Ω load, in volts",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery current with the 1 Ω load, in amps",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger current with the 1 Ω load, in amps",
+        "value": 16,
+        "kind": "computed"
+      },
+      {
+        "label": "Node A voltage with the 12 Ω load, in volts (near)",
+        "value": 25.9,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery charging current with the 12 Ω load, in amps (about)",
+        "value": 1.9,
+        "kind": "computed"
+      },
+      {
+        "label": "Bridge supply, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Bridge resistors, each, in ohms",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Bridge resistor conductance, in siemens",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Bridge source between A and B, in volts",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Bridge: V_A + V_B from the ring balance, in volts",
+        "value": 24,
+        "kind": "computed"
+      },
+      {
+        "label": "Bridge node A voltage, in volts",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Bridge node B voltage, in volts",
+        "value": 14,
+        "kind": "computed"
+      },
+      {
+        "label": "Bridge node voltages without the source, in volts",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Bridge: shift of each node from 12 V, in volts",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Bridge current from the supply to A, in amps",
+        "value": 7,
+        "kind": "computed"
+      },
+      {
+        "label": "Bridge current from A to 0 V, in amps",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Bridge current through the source, A to B, in amps",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: supply, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: cable, supply to A, in ohms",
+        "value": 0.2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: cable, A to B, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: cable, B to supply, in ohms",
+        "value": 0.4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: load at A, in ohms",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: load at B, in ohms",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: cable conductances, in siemens",
+        "value": "5, 2 and 2.5",
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: load conductances, in siemens",
+        "value": "0.2 and 0.5",
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: conductances joined to A, in siemens",
+        "value": 7.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: conductances joined to B, in siemens",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: source terms 5 × 24 and 2.5 × 24, in amps",
+        "value": "120 and 60",
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: node B voltage, in volts",
+        "value": 21,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: node A voltage, in volts",
+        "value": 22.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: current in at each end, in amps",
+        "value": 7.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: current from A to B, in amps",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: load currents at A and B, in amps",
+        "value": "4.5 and 10.5",
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: drop to the load at B, in volts",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice rule of thumb: 0.2 Ω as a conductance, in siemens",
+        "value": 5,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Nodal analysis finds the voltage at each node, measured from one point you call 0 V. Once you know those voltages, every current follows from Ohm's law. So the unknowns are voltages. You need one equation for each node, except the 0 V one.\n\n**1. Pick a 0 V point and read each node from it**\nClip your black lead to one point in the network. Touch the red lead on each node in turn. What would each reading be? Nodal analysis works out those readings on paper.\nThe point you clip to is the [[reference node]]. It is 0 V because you say so. It is usually earth, though any node will do.[^2] Pick the node joined to the most sources.[^3] Then each source fixes the voltage at its other end.\nEach other node's reading is its [[node voltage]].\nOn the network, the bottom rail is 0 V. The charger holds its end of the 0.5 Ω at 28 V. The battery holds its end of the 1 Ω at 24 V. Only the top rail, node A, is unknown. One unknown needs one equation. Mesh analysis, a loop current for each window, needs two here. So: few nodes, use nodal; few loops, use mesh.[^17]\n\n**2. A current is a voltage difference over a resistance**\nHow much current flows through a resistor between two nodes? Use the VIR triangle. Cover I, and V sits over R. Here V is the drop across the resistor. That drop is the difference between the voltages at its two ends.[^4]\nThe rule to remember: I = (V_1 − V_2) ÷ R. Read it as: the voltage at one end, minus the voltage at the other, divided by the resistance. The current flows from the higher end to the lower end.\nThe shortcut is conductance, G = 1 ÷ R: the resistance turned upside down.[^6] Then I = G × (V_1 − V_2). You multiply instead of divide.[^7]\nFor the charger's 0.5 Ω, G = 2 S. So its current is 2 × (28 − V_A).\nOnly differences count. So the node you call 0 V changes no current.\n\n**3. The rule: balance the currents at every node except 0 V**\nWhat must be true at node A? The current in equals the current out, as at any node.[^14] Write each current as G times a voltage difference. Then the only unknown left is the node voltage.[^1]\nThe rule to remember: write one current balance for every node except the reference node.[^5] The reference node's balance adds nothing new. It holds the same information as the others.[^30] You need no loop equations at all.\nPredict before you solve. V_A must be below 28 V, or the charger could not push current in. If V_A is above 24 V, current flows into the battery and charges it.\n\n**4. Worked example: the charger, the battery and the load**\nTake the 28 V charger behind 0.5 Ω, the 24 V battery behind 1 Ω and the 5 Ω load. Find V_A.\n1. Turn each resistance into a conductance: 2 S, 1 S and 0.2 S.\n2. Balance node A, in equals out: 2 × (28 − V_A) + 1 × (24 − V_A) = 0.2 × V_A.\n3. Open the brackets: 56 − 2V_A + 24 − V_A = 0.2V_A.\n4. Add like terms, treating V_A like an x: 80 − 3V_A = 0.2V_A.\n5. Move the V_A terms to one side: 80 = 3.2V_A.\n6. Divide by 3.2: V_A = 25 V.\n7. Back out the currents: charger 2 × (28 − 25) = 6 A; battery 1 × (24 − 25) = −1 A; load 0.2 × 25 = 5 A.\nThe minus means 1 A flows into the battery, so it is charging. Check node A: 6 A in, and 1 A + 5 A out.\nNow you: what load leaves the battery with no current? Set V_A = 24 V and work back. You should get 3 Ω.\n\n**5. The shortcut: write the balance straight down**\nLook at step 5 again. The 3.2 is 2 + 1 + 0.2, every conductance joined to node A.[^8] The 80 is 2 × 28 + 1 × 24, each source's voltage times its conductance.\nThe rule to remember: (the conductances joined to the node) × V = each neighbour's voltage × its conductance, added up. A neighbour at 0 V adds nothing.\nTry it with a 1 Ω load, which is 1 S.\n1. Write it down: (2 + 1 + 1) × V_A = 2 × 28 + 1 × 24.\n2. Add up each side: 4 × V_A = 80.\n3. Divide by 4: V_A = 20 V.\nNow the battery gives 1 × (24 − 20) = 4 A. It helps the charger feed the heavier load.\n\n**6. A source between two nodes: the supernode**\nWhat if an ideal source joins two nodes, with no resistor of its own? Its current depends on the rest of the network.[^10] So you cannot write it as G times a difference.[^9]\nRing both nodes and the source, and treat the ring as one node: a [[supernode]].[^11] Balance the currents crossing the ring. Then add the source's equation, which links the two node voltages.[^13]\nSay 24 V feeds a bridge of four 2 Ω resistors, a general example. A 4 V source joins A to B, with B on its + side.\n1. Balance the ring: 0.5 × (24 − V_A) + 0.5 × (24 − V_B) = 0.5 × V_A + 0.5 × V_B.\n2. Open the brackets and gather: 24 = V_A + V_B.\n3. Add the source's equation: V_B = V_A + 4.\n4. Substitute: 24 = 2V_A + 4, so V_A = 10 V and V_B = 14 V.\n\n**Call one node 0 V, write each current as G times a voltage difference, and balance the currents at every other node.[^1]**"
+  },
+  "analogy": {
+    "text": "Think of fault finding on a DC panel with your black lead clipped to the 0 V rail. You do not measure across each part. You read each terminal to 0 V. Then the voltage across any part is the difference between the readings at its two ends. Nodal analysis does the same survey on paper. The unknowns are the readings you would take.",
+    "breaks": "On the panel, the meter gives you each reading. On paper you have to find them, from the balance of currents at each node. A real meter also draws a tiny current, so it changes what it measures very slightly. The node voltages on paper are what a perfect meter would read."
+  },
+  "practice": {
+    "text": "- Checking node voltages with a meter means testing live. Follow your live-testing procedure, with fused, shrouded probes.\n- Mark every node. Choose the reference node: the one joined to the most sources, often the 0 V rail or earth.\n- Write the node voltages the sources fix. A source with one end at 0 V fixes the node at its other end.\n- Count the unknown node voltages left. If there are fewer of them than windows, nodal is the quicker method.\n- Turn every resistance into a conductance, G = 1 ÷ R.\n- At each unknown node, write: (the conductances joined to it) × its voltage = each neighbour's voltage × its conductance, added up.\n- Ring any ideal source between two unknown nodes as a supernode. Add its own equation.\n- Solve one equation straight away. Solve two by substitution, or with your calculator's equation mode.\n- Back out every current with I = G × (V_1 − V_2). Check that each node balances.\n\n**Rules of thumb:** A node joined only through resistors sits between the highest and lowest voltages it is joined to. If yours does not, look for a wrong sign. A small resistance is a big conductance: 0.2 Ω is 5 S, so the sums stay in whole numbers. A minus on a current just means it flows the other way.\n\n**Worked example:** say a 24 V DC supply feeds a cable from both ends, like a ring, with two loads on it. The cable from the supply to node A is 0.2 Ω. From A to node B it is 0.5 Ω. From B back to the supply it is 0.4 Ω. The load at A is 5 Ω, and the load at B is 2 Ω. These values keep the sums easy. Their voltage drops are bigger than a real design would aim for.\n1. Turn each resistance into a conductance: 5 S, 2 S and 2.5 S along the cable, then 0.2 S and 0.5 S for the loads.\n2. Write node A: (5 + 2 + 0.2) × V_A = 5 × 24 + 2 × V_B, so 7.2V_A = 120 + 2V_B.\n3. Write node B: (2 + 2.5 + 0.5) × V_B = 2.5 × 24 + 2 × V_A, so 5V_B = 60 + 2V_A.\n4. Rearrange node B for V_A: V_A = 2.5V_B − 30.\n5. Substitute into node A: 7.2 × (2.5V_B − 30) = 120 + 2V_B, so 18V_B − 216 = 120 + 2V_B.\n6. Solve: 16V_B = 336, so V_B = 21 V. Then V_A = 2.5 × 21 − 30 = 22.5 V.\n7. Back out the cable currents: 5 × (24 − 22.5) = 7.5 A in at the left end, 2.5 × (24 − 21) = 7.5 A in at the right end, 2 × (22.5 − 21) = 3 A from A to B.\n8. Check each node. The load at A takes 0.2 × 22.5 = 4.5 A, and 7.5 A in = 4.5 A + 3 A out. The load at B takes 0.5 × 21 = 10.5 A, and 3 A + 7.5 A in = 10.5 A out.\nSo the 2 Ω load sees 21 V, a drop of 3 V from the supply.\n\n**Common mistakes**\n- Using a node voltage as a resistor's drop. V_A ÷ R is the current only when the resistor's other end is at 0 V.\n- Counting one current as \"in\" at both of its nodes. It leaves one node and enters the other.\n- Writing an ideal source's current as G times a difference. It has no resistance of its own, so ring it as a supernode.\n- Writing a balance for the reference node too. It repeats what the others say.\n- Treating a negative current as a mistake. It just flows the other way."
+  },
+  "practiceSkills": [
+    "ee-nodal"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "3.2: Nodal Analysis - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.02%3A_Nodal_Analysis",
+      "quote": "Nodal analysis relies on the application of Kirchhoff's current law to create a series of node equations that can be solved for node voltages."
+    },
+    {
+      "n": 2,
+      "title": "3.2: Nodal Analysis - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.02%3A_Nodal_Analysis",
+      "quote": "One node is chosen as the reference. This is the point to which all other node voltages will be measured against. Typically, the reference node is ground, although it does not have to be."
+    },
+    {
+      "n": 3,
+      "title": "6.200 Lecture Notes: Circuit Analysis with the Node Method",
+      "url": "https://circuits.mit.edu/_static/S23/handouts/lec04a/lecture_04a.pdf",
+      "quote": "we want to select whichever single node connects to the most voltage sources to be our ground node."
+    },
+    {
+      "n": 4,
+      "title": "3.2: Nodal Analysis - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.02%3A_Nodal_Analysis",
+      "quote": "Next, we describe these currents in terms of the node voltages and associated components via Ohm's law."
+    },
+    {
+      "n": 5,
+      "title": "3.2: Nodal Analysis - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.02%3A_Nodal_Analysis",
+      "quote": "We now write a current summation equation for each summing node, except for the reference node."
+    },
+    {
+      "n": 6,
+      "title": "3.2: Nodal Analysis - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.02%3A_Nodal_Analysis",
+      "quote": "It will be convenient if we find the conductance equivalents of the resistors before continuing. Taking the reciprocals we find:"
+    },
+    {
+      "n": 7,
+      "title": "3.2: Nodal Analysis - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.02%3A_Nodal_Analysis",
+      "quote": "with a little algebra this can be reduced to a series of products of conductances and voltages"
+    },
+    {
+      "n": 8,
+      "title": "3.2: Nodal Analysis - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.02%3A_Nodal_Analysis",
+      "quote": "The conductance term for that node will be the sum of all of the conductances connected to that node."
+    },
+    {
+      "n": 9,
+      "title": "3.2: Nodal Analysis - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.02%3A_Nodal_Analysis",
+      "quote": "Without that resistance, it becomes impossible to create an expression for the current passing through the source using the general method, and impossible to convert the voltage source into a current source in order to use the inspection method."
+    },
+    {
+      "n": 10,
+      "title": "Module 2: Analysis of DC circuits",
+      "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+      "quote": "Voltage sources have a well defined voltage drop but the current flowing through them depends on the configuration of the circuit."
+    },
+    {
+      "n": 11,
+      "title": "3.2: Nodal Analysis - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.02%3A_Nodal_Analysis",
+      "quote": "A supernode is, in effect, the combination of two nodes."
+    },
+    {
+      "n": 13,
+      "title": "Module 2: Analysis of DC circuits",
+      "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+      "quote": "The system must be completed with an additional equation that relates the node voltages with the voltage of the ideal voltage source."
+    },
+    {
+      "n": 14,
+      "title": "10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
+      "quote": "Current is the flow of charge, and charge is conserved; thus, whatever charge flows into the junction must flow out."
+    },
+    {
+      "n": 17,
+      "title": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "url": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "quote": "A circuit with fewer nodes than meshes is better analyzed using nodal analysis, while a circuit with fewer meshes than nodes is better analyzed using mesh analysis."
+    },
+    {
+      "n": 30,
+      "title": "10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
+      "quote": "Do not include nodes that are not linearly independent, meaning nodes that contain the same information."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

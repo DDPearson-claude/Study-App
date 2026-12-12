@@ -1,0 +1,575 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:21:45.815Z",
+ "startedAt": "2026-12-12T23:21:45.815Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i7",
+  "title": "The same methods on AC",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the load current shrinking and swinging round towards Vth's angle when you raise the load resistance on one Thevenin equivalent.",
+   "title": "An AC Thevenin equivalent, step by step",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Next.\n\nThe network sits on the left. A 24 V, 50 Hz supply feeds a 30 Ω resistor along the top. A capacitor marked −j40 Ω runs down to the return. Terminals A and B sit across the capacitor, where a load can go. On the right is a phasor diagram, with the supply drawn at 0°, pointing right. Under both, the working appears one line at a time. Voltages are drawn navy and currents teal. Each kind of arrow has its own scale, so only arrows of one kind compare by length.\n\nThe first step lets you switch between the network and the finished Thevenin equivalent. The Put it together step lets you tap through every stage: Network, Impedance, Open, Zth, Short and Equivalent.\n\nThe impedance steps draw the resistor as an arrow 30 long, pointing right. The capacitor is an arrow 40 long, pointing down. Tip to tail they make a right-angled triangle. Its slope is 50 long, at 53.13° below the flat. So 30 − j40 Ω and 50∠−53.13° Ω are the same arrow.\n\nThe Open steps have A and B open. The first shows the current arrow alone. One current flows: 0.48∠53.13° A, the supply's 24∠0° V divided by 50∠−53.13° Ω. The resistor's 14.4 V points along the current. The capacitor's 19.2 V points 90° behind the current, because a capacitor's voltage lags its current. Tip to tail, the two arrows close on the 24 V supply. The capacitor's arrow is Vth: 19.2 V, 36.87° behind the supply.\n\nZth is found by product over sum. The Zth stage swaps the supply for a link, so the 30 Ω resistor and the capacitor both join A to B. Its working reads Zth = (30∠0° × 40∠−90°) ÷ (30 − j40) = 1200∠−90° ÷ 50∠−53.13° = 24∠−36.87° Ω. The Short step checks it. A link joins A and B, so the capacitor is bypassed. Then 0.8 A flows through the 30 Ω resistor alone, in step with the supply: the Norton current. The working for Zth = Vth ÷ IN appears one line at a time. It ends at the same 24∠−36.87° Ω, which is 19.2 − j14.4 Ω.\n\nThe last steps swap the network for its Thevenin equivalent: 19.2∠−36.87° V behind 19.2 − j14.4 Ω. A load sits across A and B. The Load resistance slider runs from 0 to 100 Ω, opening on 22.8 Ω. At each setting the working adds the load to the equivalent, turns the total into polar form and divides. The current arrow shows the result: I = Vth ÷ (Zth + load). At 22.8 Ω the load current is 0.432 A, 17.95° behind the supply. At 0 Ω it is 0.8 A, in step with the supply. That is the short-circuit current again. At 100 Ω it is 0.16 A, near 30° behind. With a big load resistance, the equivalent's 14.4 Ω of reactance makes little difference. So as the load resistance grows, the current shrinks and swings round towards Vth's angle. One question swaps the load for a coil of 28.8 + j14.4 Ω. The j parts cancel, leaving 48 Ω, so the current is 0.4∠−36.87° A.\n\nWhile a question is open, the asked value shows a ? or waits, and so does any working that would give it away.",
+   "ignores": "Every part is ideal. The resistor has no reactance. The capacitor has no resistance and no leakage. The supply has no impedance of its own, and it is a pure sine at exactly 50 Hz. The arrows are drawn standing still. Real phasors turn together at the supply frequency, and the diagram freezes them at one instant. They show the steady state only, not the first moments after switch-on. An ordinary meter reads only sizes, not angles.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Supply voltage, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Supply frequency, in Hz",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Series resistor, in ohms",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Capacitor's reactance, in ohms",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Quarter turn between a capacitor's voltage and current, in degrees",
+     "value": 90,
+     "kind": "constant"
+    },
+    {
+     "label": "30 squared plus 40 squared",
+     "value": 2500,
+     "kind": "computed"
+    },
+    {
+     "label": "Size of 30 − j40, in ohms",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Angle of 30 − j40 below the flat, in degrees",
+     "value": 53.13,
+     "kind": "computed"
+    },
+    {
+     "label": "Plain-number sum of 30 and 40, in ohms",
+     "value": 70,
+     "kind": "computed"
+    },
+    {
+     "label": "Open-circuit current, in amps",
+     "value": 0.48,
+     "kind": "computed"
+    },
+    {
+     "label": "Open-circuit current's angle, ahead of the supply, in degrees",
+     "value": 53.13,
+     "kind": "computed"
+    },
+    {
+     "label": "Resistor's voltage, open circuit, in volts",
+     "value": 14.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Thevenin voltage, in volts",
+     "value": 19.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Thevenin voltage's angle behind the supply, in degrees",
+     "value": 36.87,
+     "kind": "computed"
+    },
+    {
+     "label": "Wrong plain-number current, 24 ÷ 70, in amps",
+     "value": 0.34,
+     "kind": "computed"
+    },
+    {
+     "label": "Short-circuit (Norton) current, in amps",
+     "value": 0.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Thevenin impedance size, in ohms",
+     "value": 24,
+     "kind": "computed"
+    },
+    {
+     "label": "Thevenin impedance, across part, in ohms",
+     "value": 19.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Thevenin impedance, upright part (downwards), in ohms",
+     "value": 14.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Load resistance, opening setting, in ohms",
+     "value": 22.8,
+     "kind": "control"
+    },
+    {
+     "label": "Load resistance slider, lowest, in ohms",
+     "value": 0,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load resistance slider, highest, in ohms",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Thevenin equivalent plus 22.8 Ω load, across part, in ohms",
+     "value": 42,
+     "kind": "computed"
+    },
+    {
+     "label": "Thevenin equivalent plus 22.8 Ω load, size, in ohms",
+     "value": 44.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Thevenin equivalent plus 22.8 Ω load, angle below the flat, in degrees",
+     "value": 18.92,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current at 22.8 Ω, in amps",
+     "value": 0.432,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current at 22.8 Ω, rounded, in amps",
+     "value": 0.43,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current at 22.8 Ω, angle behind the supply, in degrees",
+     "value": 17.95,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current at 0 Ω, in amps",
+     "value": 0.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current at 100 Ω, in amps",
+     "value": 0.16,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current at 100 Ω, angle behind the supply, near, in degrees",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: coil load, resistance part, in ohms",
+     "value": 10.8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: coil load, reactance part, in ohms",
+     "value": 14.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: total impedance, in ohms",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: load current, in amps",
+     "value": 0.64,
+     "kind": "computed"
+    },
+    {
+     "label": "Analogy: move across, in metres",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Analogy: move down, in metres",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Analogy: distance from the datum, in metres",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Analogy: the two lengths added, in metres",
+     "value": 70,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: series resistor, in ohms",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: coil's reactance, in ohms",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: series impedance size, in ohms",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: series impedance angle, in degrees",
+     "value": 53.13,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: open-circuit current, in amps",
+     "value": 2.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: Thevenin voltage, in volts",
+     "value": 14.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: short-circuit current, in amps",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: Thevenin impedance size, in ohms",
+     "value": 4.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: Thevenin impedance angle, in degrees",
+     "value": 36.87,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: Thevenin impedance, resistance part, in ohms",
+     "value": 3.84,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: Thevenin impedance, reactance part, in ohms",
+     "value": 2.88,
+     "kind": "computed"
+    },
+    {
+     "label": "Product over sum: the sizes multiplied, 30 times 40",
+     "value": 1200,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: coil load, resistance part, in ohms",
+     "value": 28.8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: coil load, reactance part, in ohms",
+     "value": 14.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: total impedance with that coil, in ohms",
+     "value": 48,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: load current with that coil, in amps",
+     "value": 0.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Last question: another supply frequency, in Hz",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: product over sum, the sizes multiplied, 6 times 8",
+     "value": 48,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "Mesh, nodal, superposition and Thevenin all work on AC too.[^1] You write each part as an impedance, and each voltage and current as a phasor.[^2] The new skill is the arithmetic. Every number now has an angle as well as a size.\n\n**1. Why the DC methods still work**\nDo Kirchhoff's laws hold when the current keeps reversing? Yes, at every instant. Current in equals current out. The voltages round a loop add to zero.\nTake a circuit of resistors, coils and capacitors, with all its sources at one frequency. Once switch-on is over, every voltage and current is a sine wave. They all share that frequency. Two sine waves of the same frequency add to make another one. Its phasor is the two arrows added tip to tail. So Kirchhoff's laws hold for the phasors.\nThat means mesh and nodal work as before, with impedances in place of resistances.[^3] The rule for choosing is the same. Few nodes: nodal. Few loops: mesh. One load that changes: Thevenin. Several sources: superposition.\nOne catch. Reactance changes with frequency, so every impedance does too.[^4] An AC answer holds at one frequency only.[^5]\n\n**2. Two ways to write one arrow**\nHow do you write an arrow as a number? There are two ways.\n[[Rectangular form]] says how far across and how far up or down. A 30 Ω resistor in series with 40 Ω of capacitor reactance is 30 − j40 Ω. Read it as \"30 ohms across, 40 ohms down\". The j marks the upright part, and minus means down. A number with a j part is a [[complex number]].\n[[Polar form]] says how long the arrow is, and at what angle. The same arrow is 50∠−53.13° Ω. Read the ∠ as \"at an angle of\": 50 ohms, 53.13° below the flat.\nConvert on the impedance triangle:\n1. Size by Pythagoras: √(30² + 40²) = √2500 = 50 Ω.\n2. Angle by TOA: tan⁻¹(40 ÷ 30) = 53.13°, downwards, so −53.13°.\n3. Back by CAH and SOH: 50 × cos 53.13° = 30 and 50 × sin 53.13° = 40.\n\n**3. Add in rectangular, multiply and divide in polar**\nWhich form suits which sum? To add, use rectangular. Add the across parts together, then the upright parts. That is how series R and X add: 30 + (−j40) = 30 − j40 Ω.\nTo multiply, use polar: multiply the sizes and add the angles. To divide, divide the sizes and take away the angles.\nOhm's law shows why. In I = V ÷ Z, the sizes divide, as on the VIR triangle. Z's angle is how far the current lags the voltage, so you take it off the voltage's angle. A coil's angle is positive, so its current lags. A capacitor's is negative, so its current leads.\nThe rule to remember: add in rectangular, multiply and divide in polar.\nIf your calculator has a complex mode, it does each sum in one go. Do one by hand first.\n\n**4. Sketch the phasors, then find Vth**\nA 24 V, 50 Hz supply feeds the 30 Ω resistor and the capacitor in series. A and B sit across the capacitor. These are example values, picked to keep the sums tidy.\nVth, the Thevenin voltage, is the voltage across A and B with nothing connected.[^6] Sketch it first. The resistor's voltage is in step with the current. CIVIL: in a C, I leads V, so the capacitor's voltage is 90° behind the current. At right angles, the two add up to the 24 V supply. So expect under 24 V across the capacitor, lagging the supply.\n1. Divide for the current: I = 24∠0° ÷ 50∠−53.13° = (24 ÷ 50)∠(0° − (−53.13°)) = 0.48∠53.13° A. It leads, as CIVIL says.\n2. Multiply by the capacitor: Vth = 0.48∠53.13° × 40∠−90° = (0.48 × 40)∠(53.13° − 90°) = 19.2∠−36.87° V.\nSo Vth is 19.2 V, 36.87° behind the supply. Watch out for adding 30 and 40 as plain numbers. That gives 70 Ω, and a wrong current of 0.34 A.\n\n**5. Find Zth by product over sum**\nWhat impedance would a load see between A and B? That is Zth, read \"Z Thevenin\", the Thevenin impedance. To find it, kill the source: swap the supply for a plain link.[^7] Then the 30 Ω resistor and the capacitor sit side by side between A and B. For two side by side, use product over sum.\n1. Write product over sum: Zth = (30∠0° × 40∠−90°) ÷ (30 − j40).\n2. Multiply the top in polar: Zth = 1200∠−90° ÷ (30 − j40).\n3. Write the bottom in polar. You already know it: Zth = 1200∠−90° ÷ 50∠−53.13°.\n4. Divide the sizes, take away the angles: Zth = (1200 ÷ 50)∠(−90° − (−53.13°)) = 24∠−36.87° Ω.\n5. Go back to rectangular by CAH and SOH: 24 × cos 36.87° = 19.2 and 24 × sin 36.87° = 14.4, so Zth = 19.2 − j14.4 Ω.\nYou need rectangular form to add a load next.\nCheck it with the short-circuit current. Short A to B. The short bypasses the capacitor, so only the 30 Ω resistor holds the current back. That current is the Norton current, IN.[^8] Here IN = 24 ÷ 30 = 0.8∠0° A. Cover R on the VIR triangle, with Z in R's place: Zth = Vth ÷ IN. So Zth = 19.2∠−36.87° ÷ 0.8∠0° = 24∠−36.87° Ω, the same answer.\n\n**6. Connect a load, then change it**\nThe network is now one Thevenin equivalent: 19.2∠−36.87° V behind 19.2 − j14.4 Ω. Each load is one addition and one division. Say the load is a 22.8 Ω resistor.\n1. Add in rectangular: Z = 19.2 − j14.4 + 22.8 = 42 − j14.4 Ω.\n2. Turn it to polar: √(42² + 14.4²) = 44.4 Ω, and tan⁻¹(14.4 ÷ 42) = 18.92°, so Z = 44.4∠−18.92° Ω.\n3. Divide: I = 19.2∠−36.87° ÷ 44.4∠−18.92° = (19.2 ÷ 44.4)∠(−36.87° − (−18.92°)) = 0.432∠−17.95° A.\nSo 0.43 A flows in the load, 17.95° behind the supply.\nRaise the load resistance and the current shrinks. It also swings round towards Vth's angle. With a big load resistance, the equivalent's 14.4 Ω of reactance makes little difference. So the current comes close to lining up with Vth.\nNow you: try a coil of 10.8 + j14.4 Ω. Check: the j parts cancel, leaving 30 Ω, so I = 0.64∠−36.87° A.\n\n**With impedances and phasors, the DC methods work on AC:[^1] add in rectangular, multiply and divide in polar.**"
+  },
+  "analogy": {
+   "text": "Think of marking a point on a site plan from a datum. You can give it as so far across and so far down. Or you can give it as a distance and an angle. Two moves add by adding their across parts and their down parts, not their lengths. Go 30 m across, then 40 m down, and you end up 50 m from the datum, not 70 m. To stretch a move and turn it, the distance and the angle are easier. You multiply the distance and add to the angle.",
+   "breaks": "A move on a plan stays put. A phasor turns round at the supply frequency, and the diagram freezes all of them at one instant. You also never multiply or divide one move by another. Impedances, voltages and currents are multiplied and divided all the time."
+  },
+  "practice": {
+   "text": "- Write down the supply frequency. Work out every reactance at that frequency.\n- Turn every part into an impedance. A resistor stays R. A coil is +jXL. A capacitor is −jXC.\n- Take one source as the reference, at 0°.\n- Sketch the phasors. The sketch shows roughly how big the answer is, and which way it points.\n- Choose the method by the same rule as on DC. Few nodes: nodal. Few loops: mesh. One load that changes: Thevenin. Several sources: superposition.\n- Do the sums. Add in rectangular, multiply and divide in polar.\n- Check the answer against your sketch.\n\n**Rules of thumb:** add in rectangular, multiply and divide in polar. Set the calculator to degrees. Meter readings are sizes, so they only add as plain numbers when they are in step. A DC source and an AC source in one circuit is a job for superposition.[^9] Find each one's share alone. Then add them: a steady level with the wave riding on it.\n\n**Worked example:** a 24 V, 50 Hz supply feeds a coil and a 6 Ω resistor in series. The coil has 8 Ω of reactance, and its own resistance is left out. A and B sit across the resistor. These are example values. Find the Thevenin equivalent.\n1. Sketch it. CIVIL: in an L, V leads I, so the coil's voltage is 90° ahead of the current. That leaves the resistor's voltage lagging the supply.\n2. Write the series impedance: Z = 6 + j8 = 10∠53.13° Ω.\n3. Divide for the current: I = 24∠0° ÷ 10∠53.13° = 2.4∠−53.13° A.\n4. Multiply by the resistor: Vth = 2.4∠−53.13° × 6∠0° = 14.4∠−53.13° V.\n5. Swap the supply for a link. The coil and the 6 Ω resistor now sit side by side across A and B. Use product over sum: Zth = (6∠0° × 8∠90°) ÷ (6 + j8).\n6. Multiply the top, and use the bottom from step 2: Zth = 48∠90° ÷ 10∠53.13°.\n7. Divide the sizes, take away the angles: Zth = (48 ÷ 10)∠(90° − 53.13°) = 4.8∠36.87° Ω.\n8. Go back to rectangular: 4.8 × cos 36.87° = 3.84, and 4.8 × sin 36.87° = 2.88, so Zth = 3.84 + j2.88 Ω.\nCheck it: short A to B, which leaves only the coil. IN = 24∠0° ÷ 8∠90° = 3∠−90° A. Then Vth ÷ IN = 14.4∠−53.13° ÷ 3∠−90° = 4.8∠36.87° Ω, the same.\nSo the network is 14.4∠−53.13° V behind 3.84 + j2.88 Ω.\n\n**Common mistakes**\n- Adding sizes. A 30 Ω resistor and 40 Ω of reactance in series make 50 Ω, not 70 Ω.\n- Giving a capacitor +j. A coil is +j, and a capacitor is −j.\n- Taking the angles away the wrong way round. When dividing, take the bottom's angle from the top's.\n- Trusting tan⁻¹ alone. It gives the angle of the slope. Your sketch says whether it points up or down.\n- Leaving the calculator in radians.\n- Using an equivalent at another frequency. Change the frequency and every reactance changes, so work it out again.[^4]"
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-jz"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Module 3: Analysis of AC circuits",
+    "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module3_notes.pdf",
+    "quote": "The representation of circuits in the frequency domain makes possible the application of all the circuit-solving methods that were studied for the analysis of DC circuits to the analysis of AC circuits."
+   },
+   {
+    "n": 2,
+    "title": "ECE220 Lesson 11",
+    "url": "https://engineering.louisville.edu/raise/EE220/L11.html",
+    "quote": "The mesh current and node voltage methods can be used for AC circuits by using the same methods as with DC circuits, with the addition of impedance concepts and phasor voltages and currents."
+   },
+   {
+    "n": 3,
+    "title": "Module 3: Analysis of AC circuits",
+    "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module3_notes.pdf",
+    "quote": "Mesh current analysis and node voltage analysis methods can be applied to the analysis of AC circuits in the frequency domain."
+   },
+   {
+    "n": 4,
+    "title": "5.4: Thévenin's and Norton's Theorems - Engineering LibreTexts",
+    "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.4%3A_Thevenin's_and_Norton's_Theorems",
+    "quote": "If the system frequency is changed, the reactance and impedance values will change"
+   },
+   {
+    "n": 5,
+    "title": "5.4: Thévenin's and Norton's Theorems - Engineering LibreTexts",
+    "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.4%3A_Thevenin's_and_Norton's_Theorems",
+    "quote": "It is important to note that a Thévenin equivalent is valid only at a particular frequency."
+   },
+   {
+    "n": 6,
+    "title": "ECE220 Lesson 6",
+    "url": "https://engineering.louisville.edu/raise/EE220/L6.html",
+    "quote": "Find the open circuit voltage between the two points of interest. This will be the Thevenin voltage."
+   },
+   {
+    "n": 7,
+    "title": "ECE220 Lesson 6",
+    "url": "https://engineering.louisville.edu/raise/EE220/L6.html",
+    "quote": "Short circuit all voltage sources, open circuit all current sources, and find the resistance seen looking into the two points. This is the Thevenin resistance."
+   },
+   {
+    "n": 8,
+    "title": "5.4: Thévenin's and Norton's Theorems - Engineering LibreTexts",
+    "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.4%3A_Thevenin's_and_Norton's_Theorems",
+    "quote": "instead of finding the open circuit output voltage, the short circuit output current is found. This is the Norton current."
+   },
+   {
+    "n": 9,
+    "title": "analysis-2.dvi",
+    "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf",
+    "quote": "If sources are fundamentally different (e.g., dc and ac sources as we see later)."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: acnet -->\n<style>\n/* The AC network's drawing roles: every colour is a kit role, so dark mode follows. Volts navy, amps teal,\n   impedances ink; amber is the asked tag only. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tc { font-size: 16px; font-weight: 700; fill: var(--k-accent); }\n#scene .wk { font-size: 16px; font-weight: 600; fill: var(--k-accent2); }\n#scene .q { font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .link { fill: none; stroke: var(--k-ink); stroke-width: 4.5; stroke-linecap: round; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .sine { fill: none; stroke: var(--k-ink); stroke-width: 2.2; stroke-linecap: round; }\n#scene .plateC { fill: var(--k-ink); }\n#scene .coil { fill: none; stroke: var(--k-ink); stroke-width: 2.6; }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .node { fill: var(--k-ink); }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n#scene .arc { fill: none; stroke: var(--k-muted); stroke-width: 1.8; }\n#scene .zarr { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }\n#scene .zhead { fill: var(--k-ink); }\n#scene .varr { stroke: var(--k-accent2); stroke-width: 3.2; stroke-linecap: round; }\n#scene .vhead { fill: var(--k-accent2); }\n#scene .sarr { stroke: var(--k-muted); stroke-width: 3; stroke-linecap: round; }\n#scene .shead { fill: var(--k-muted); }\n#scene .iarr { stroke: var(--k-accent); stroke-width: 3; stroke-linecap: round; }\n#scene .ihead { fill: var(--k-accent); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The AC network: Module 6's canvas for lesson i7 (the same methods on AC) =====\n   On the left, a network on AC: a supply (a circle with a sine in it) feeding a resistor along the top wire and a\n   capacitor (or a coil) down to the return; terminals A and B sit across the capacitor. On the right, a phasor\n   diagram, drawn first: the impedance triangle (R across, the reactance up or down, the slope its size and angle), the\n   open-circuit voltages tip to tail (the resistor's in step with the current, the capacitor's 90° behind it, closing on\n   the supply), the short-circuit current, then the Thevenin equivalent with a load and its current arrow. Under both,\n   the working in rectangular and polar form, one line at a time: add in rectangular, multiply and divide in polar.\n   Every number is worked from the LESSON values and the load slider by those rules; angles in degrees, j not i.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file):\n     E     the supply in V (default 24), at f Hz (default 50: it is only named; the reactance is given)\n     R     the series resistor in Ω (default 30)\n     X     the reactance across A and B in Ω: negative for a capacitor, −jX (default −40), positive for a coil\n     RL    {min, max, step, value}: the load slider in Ω (default 0 to 100 Ω in 0.2 Ω steps, opening on 22.8 Ω)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     stage     'network' (default: the network and the supply's phasor alone) |\n               'Z' (the impedance triangle: R across, X down, the slope 50∠−53.13° Ω, its angle marked) |\n               'V' (A and B open: the current arrow, the resistor's voltage along it, the capacitor's 90° behind it,\n               tip to tail closing on the supply; the capacitor's arrow labelled Vth) |\n               'zth' (the supply swapped for a plain wire labelled \"link\", so the resistor and the capacitor both run\n               from A round to B; the impedance triangle as on 'Z', its slope the sum; the working for Zth by product\n               over sum: Zth = (30∠0° × 40∠−90°) ÷ (30 − j40), = 1200∠−90° ÷ 50∠−53.13°, = 24∠−36.87° Ω) |\n               'short' (A and B joined by a link: the Norton current, in step with the supply, beside Vth; the working\n               for Zth = Vth ÷ IN) |\n               'equiv' (the Thevenin equivalent, Vth behind Zth, with a load across A and B: Vth and the load's current)\n     RL        the load slider on entering the step (left out: kept)\n     loadX     the load's reactance in Ω on this step (default 0, a plain resistor; positive draws a coil under it,\n               negative a capacitor): the \"now you\" coil, 10.8 + j14.4 Ω, is RL 10.8 with loadX 14.4\n     currentOnly  true, on stage 'V': the supply's arrow and the current's arrow alone (the resistor's and the\n               capacitor's arrows wait), for the step that works I = E ÷ Z before asking the resistor's voltage; use it\n               with work: 1, so only the line I = 24∠0° ÷ 50∠−53.13° = 0.48∠53.13° A shows\n     controls  'RL' (the load slider; equiv stage only) and/or 'stage' (a choice that steps the picture through the\n               stages: Network, Impedance, Open, Zth, Short, Equivalent; stages: the ones offered, default all six).\n               Default none. The card's opening step needs one of them in view (the self-test wants a control on the\n               opening screen). A slider asked about hides until answered.\n     work      how many of the stage's working lines show (default all), each arriving about 0.6 s after the last as\n               the step opens. 'Z': size by Pythagoras, angle by TOA, the two forms; 'V': I = E ÷ Z, Vth = I × the\n               capacitor; 'zth': the rule on the example, the top multiplied, the sizes divided; 'short': IN,\n               Zth = Vth ÷ IN, its polar form, its rectangular form; 'equiv': add the load in rectangular, turn it to\n               polar, divide.\n     ask       what the open question asks; its place shows \"?\" and no working line gives it away:\n               'Zmag' (the slope's size) | 'Zang' (its angle) | 'Iopen' (the open-circuit current) | 'VR' (the\n               resistor's voltage; the capacitor's arrow is then labelled VC alone, with no value and no \"Vth =\") |\n               'Vth' (the capacitor's arrow and its working) | 'IN' (the short-circuit current) |\n               'Zth' (its working, and the 'zth' stage's lines) | 'Ztot' (the load added, in either form) |\n               'I' (the load current: its arrow and working wait, and an \"I = ?\" tag sits under the network) |\n               'equiv' (the equivalent itself: \"Vth = ?\" and \"Zth = ?\" together, the current arrow and working wait) |\n               'RL' (that slider hides)\n   The arrows are drawn standing still at one instant; volts navy, amps teal, impedances ink. Each arrow's length is to\n   its own scale (volts, amps or ohms), so only arrows of one kind compare by length.\n*/\nconst CANVAS = (function () {\n  var cfg, card, svg, last = null, anim = null, crop = null;\n  var C = {};\n  var WK = { t: 0, n: 0, step: -1 };   // the working lines' clock on this step\n  var lastStage = null;\n  var GAP = 0.6;                        // seconds between working lines\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function quiet() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('k-testing'); }\n  var STAGES = ['network', 'Z', 'V', 'zth', 'short', 'equiv'];\n  // The stage drawn is the 'stage' control's (set from the step's state on entering), so Dan can step through it.\n  function stageOf() { var v = last && last.p ? last.p.stage : S().stage; return STAGES.indexOf(v) >= 0 ? v : 'network'; }\n\n  // ---- complex numbers, angles in degrees ----\n  var D = Math.PI / 180;\n  function cx(re, im) { return { re: re, im: im }; }\n  function pol(m, deg) { return cx(m * Math.cos(deg * D), m * Math.sin(deg * D)); }\n  function cadd(a, b) { return cx(a.re + b.re, a.im + b.im); }\n  function cmul(a, b) { return cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re); }\n  function cdiv(a, b) { var d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); }\n  function mag(a) { return Math.hypot(a.re, a.im); }\n  function ang(a) { var g = Math.atan2(a.im, a.re) / D; return Math.abs(g) < 1e-9 ? 0 : g; }\n  // As the lesson writes them: sizes to three figures (0.432, 44.4, 24), angles to two decimals (−53.13°).\n  function n3(v) { if (Math.abs(v) < 1e-9) return '0'; return String(+(+v).toPrecision(3)).replace('-', '−'); }\n  function dg(v) { var r = Math.round(v * 100) / 100; if (Math.abs(r) < 0.005) return '0°'; var s = String(Math.abs(r)); return (r < 0 ? '−' : '') + s + '°'; }\n  function P(a, unit) { return n3(mag(a)) + '∠' + dg(ang(a)) + (unit ? ' ' + unit : ''); }\n  function Rect(a, unit) {\n    var im = Math.abs(a.im) < 1e-9 ? 0 : a.im, re = Math.abs(a.re) < 1e-9 ? 0 : a.re, u = unit ? ' ' + unit : '';\n    if (!re && im) return (im < 0 ? '−j' : 'j') + n3(Math.abs(im)) + u;\n    return n3(re) + (im ? (im < 0 ? ' − j' : ' + j') + n3(Math.abs(im)) : '') + u;\n  }\n\n  // ---- the model ----\n  function solve(p, s) {\n    var E = cx(cfg.E, 0), Zr = cx(cfg.R, 0), Zx = cx(0, cfg.X), Z = cadd(Zr, Zx);\n    var I0 = cdiv(E, Z), VR = cmul(I0, Zr), Vth = cmul(I0, Zx), IN = cdiv(E, Zr), Zth = cdiv(Vth, IN);\n    var ZL = cx(+p.RL, +(s.loadX || 0)), Zt = cadd(Zth, ZL), I = cdiv(Vth, Zt);\n    return { E: E, Z: Z, I0: I0, VR: VR, Vth: Vth, IN: IN, Zth: Zth, ZL: ZL, Zt: Zt, I: I };\n  }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  var SUB = /([A-Za-z])_([A-Za-z0-9]+)/;\n  function txt(parent, x, y, cls, anchor, s) {\n    var t = add(parent, 'text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' });\n    var rest = String(s), m, down = false;\n    while ((m = SUB.exec(rest))) {\n      var a = K.svg('tspan', down ? { dy: -4 } : {}); a.textContent = rest.slice(0, m.index) + m[1]; t.appendChild(a);\n      var b = K.svg('tspan', { dy: 4 }); b.textContent = m[2]; t.appendChild(b);\n      down = true; rest = rest.slice(m.index + m[0].length);\n    }\n    if (rest || !t.childNodes.length) { var c = K.svg('tspan', down ? { dy: -4 } : {}); c.textContent = rest; t.appendChild(c); }\n    return t;\n  }\n  function askTag(g, x, y, w, s, h) {\n    h = h || 30;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    txt(g, x, y + 8, 'q', 'middle', s);\n  }\n  // An arrow from (x0, y0) to (x1, y1) with a head at the tip.\n  function vec(g, x0, y0, x1, y1, cls, hcls) {\n    var L = Math.hypot(x1 - x0, y1 - y0);\n    if (L < 2) return;\n    var ux = (x1 - x0) / L, uy = (y1 - y0) / L, hl = Math.min(13, L * 0.5), bx = x1 - ux * hl, by = y1 - uy * hl;\n    add(g, 'line', { class: cls, x1: r1(x0), y1: r1(y0), x2: r1(bx), y2: r1(by) });\n    add(g, 'path', { class: hcls, d: 'M' + r1(x1) + ' ' + r1(y1) + 'L' + r1(bx - uy * 6.5) + ' ' + r1(by + ux * 6.5) + 'L' + r1(bx + uy * 6.5) + ' ' + r1(by - ux * 6.5) + 'Z' });\n  }\n  function acSource(g, x, y) {\n    add(g, 'circle', { class: 'src', cx: x, cy: y, r: 18 });\n    add(g, 'path', { class: 'sine', d: 'M' + (x - 11) + ' ' + y + 'q5.5 -11 11 0t11 0' });\n  }\n  function capV(g, x, y) {   // a capacitor across a vertical wire\n    add(g, 'rect', { class: 'plateC', x: x - 18, y: y - 8, width: 36, height: 4 });\n    add(g, 'rect', { class: 'plateC', x: x - 18, y: y + 4, width: 36, height: 4 });\n  }\n  function coilV(g, x, y0) {  // a coil down a vertical wire, four bumps, 52 long\n    var d = 'M' + x + ' ' + y0; for (var k = 0; k < 4; k++) d += 'a13 13 0 0 1 0 13';\n    add(g, 'path', { class: 'coil', d: d });\n  }\n\n  // ---- the network on the left ----\n  var TY = 70, BY = 230, XS = 40, XT = 200;\n  function drawNetwork(L, s, o, ask, st) {\n    var w = L.wires, pt = L.parts, lab = L.labels, equiv = st === 'equiv', XR = equiv ? 0 : 0;\n    if (st === 'zth') {\n      // The supply killed: a plain wire in its place, so the resistor and the capacitor both join A to B.\n      add(w, 'path', { class: 'link', d: 'M' + XS + ' 132V168' });\n      txt(lab, XS - 10, 155, 'tm', 'end', 'link');   // left of the wire, clear of the capacitor's label\n    } else acSource(pt, XS, 150);\n    add(w, 'path', { class: 'wire', d: 'M' + XS + ' 132V' + TY + 'H' + (equiv ? 74 : 84) + 'M' + XS + ' 168V' + BY + 'H' + XT });\n    if (equiv && ask === 'equiv') askTag(lab, XS + 38, BY + 30, 104, 'Vth = ?', 28);\n    else if (st !== 'zth') txt(lab, XS - 18, BY + 26, 'tb', 'start', equiv ? (ask === 'Vth' ? 'Vth = ?' : 'Vth ' + P(o.Vth, 'V')) : n3(cfg.E) + ' V, ' + n3(cfg.f) + ' Hz');\n    if (!equiv) {\n      add(pt, 'rect', { class: 'res', x: 84, y: TY - 10, width: 52, height: 20 });\n      txt(lab, 110, TY - 18, 't', 'middle', n3(cfg.R) + ' Ω');\n      add(w, 'path', { class: 'wire', d: 'M136 ' + TY + 'H' + XT + 'M168 ' + TY + 'V' + (cfg.X < 0 ? 142 : 124) + 'M168 ' + (cfg.X < 0 ? 158 : 176) + 'V' + BY });\n      if (cfg.X < 0) capV(pt, 168, 150); else coilV(pt, 168, 124);\n      txt(lab, 148, 156, 't', 'end', Rect(cx(0, cfg.X), 'Ω'));\n      add(pt, 'circle', { class: 'node', cx: 168, cy: TY, r: 4 });\n      add(pt, 'circle', { class: 'node', cx: 168, cy: BY, r: 4 });\n    } else {\n      // The Thevenin equivalent: Zth as a box on the top wire.\n      add(pt, 'rect', { class: 'res', x: 74, y: TY - 12, width: 92, height: 24, rx: 3 });\n      if (ask === 'Zth' || ask === 'equiv') askTag(lab, 120, TY - 30, 92, 'Zth = ?', 28);\n      else txt(lab, 120, TY - 22, 't', 'middle', Rect(o.Zth, 'Ω'));\n      txt(lab, 120, TY + 5, 'ta', 'middle', 'Zth');\n      add(w, 'path', { class: 'wire', d: 'M166 ' + TY + 'H' + XT });\n    }\n    // The terminals, and what joins them.\n    [TY, BY].forEach(function (y) { add(pt, 'circle', { class: 'term', cx: XT, cy: y, r: 5 }); });\n    add(lab, 'text', { class: 'tb', x: XT, y: TY - 12, 'text-anchor': 'middle' }, 'A');\n    add(lab, 'text', { class: 'tb', x: XT, y: BY + 26, 'text-anchor': 'middle' }, 'B');\n    if (st === 'short') {\n      add(w, 'path', { class: 'link', d: 'M' + XT + ' ' + (TY + 5) + 'V' + (BY - 5) });\n      txt(lab, XT + 12, 155, 'tm', 'start', 'link');\n    }\n    if (equiv) {\n      var XL = 244, lx = +s.loadX || 0;\n      add(w, 'path', { class: 'wire', d: 'M' + (XT + 5) + ' ' + TY + 'H' + XL + 'V' + (lx ? 92 : 124) + 'M' + XL + ' ' + (lx ? 136 : 176) + 'V' + (lx ? 156 : BY) + 'H' + (XT + 5) });\n      add(pt, 'rect', { class: 'res', x: XL - 10, y: lx ? 92 : 124, width: 20, height: 44 });\n      if (lx > 0) { coilV(pt, XL, 156); add(w, 'path', { class: 'wire', d: 'M' + XL + ' 208V' + BY }); }\n      else if (lx < 0) { add(w, 'path', { class: 'wire', d: 'M' + XL + ' 156V' + 174 + 'M' + XL + ' 190V' + BY }); capV(pt, XL, 182); }\n      txt(lab, XL - 16, lx ? 120 : 154, 't', 'end', ask === 'RL' ? '?' : n3(+last.p.RL) + ' Ω');\n      if (lx) txt(lab, XL - 18, 188, 't', 'end', Rect(cx(0, lx), 'Ω'));\n      txt(lab, XL, TY - 12, 'ta', 'middle', 'load');\n      // The load current asked: its tag sits where the hidden working would start, under the network.\n      if (ask === 'I') askTag(lab, 120, BY + 62, 72, 'I = ?', 28);\n    }\n  }\n\n  // ---- the phasor diagram on the right ----\n  function drawPhasors(L, s, o, ask, st) {\n    var g = L.marks, lab = L.labels;\n    if (st === 'Z' || st === 'zth') {\n      // The impedance triangle: R across, X up (coil) or down (capacitor), the slope the whole impedance.\n      var k = 4.5, ox = 322, oy = 72, xr = ox + cfg.R * k, yx = oy - cfg.X * k;\n      vec(g, ox, oy, xr, oy, 'zarr', 'zhead');\n      vec(g, xr, oy, xr, yx, 'zarr', 'zhead');\n      vec(g, ox, oy, xr, yx, 'varr', 'vhead');\n      txt(lab, (ox + xr) / 2, oy - 12, 't', 'middle', n3(cfg.R) + ' Ω');\n      txt(lab, xr + 10, (oy + yx) / 2 + 6, 't', 'start', Rect(cx(0, cfg.X), 'Ω'));\n      var a = ang(o.Z), mx = (ox + xr) / 2 - 12, my = (oy + yx) / 2 + 10;\n      if (ask === 'Zmag') askTag(lab, mx - 44, my, 52, '?', 28);\n      else txt(lab, mx - 8, my + 6, 'tn', 'end', ask === 'Zang' ? n3(mag(o.Z)) + ' Ω' : P(o.Z, 'Ω'));\n      // The angle, an arc at the origin, its label inside the wedge.\n      var R = 34, a0 = 0, a1 = -a, sweep = a < 0 ? 1 : 0, ex = ox + R * Math.cos(a1 * D), ey = oy + R * Math.sin(a1 * D);\n      add(g, 'path', { class: 'arc', d: 'M' + (ox + R) + ' ' + oy + 'A' + R + ' ' + R + ' 0 0 ' + sweep + ' ' + r1(ex) + ' ' + r1(ey) });\n      var mid = a1 / 2, lx = ox + 54 * Math.cos(mid * D), ly = oy + 54 * Math.sin(mid * D);\n      if (ask === 'Zang') askTag(lab, lx + 14, ly, 44, '?', 26);\n      else txt(lab, lx, ly + 6, 'tm', 'start', dg(Math.abs(a)));\n      return 'The impedance triangle: ' + n3(cfg.R) + ' Ω across, ' + n3(Math.abs(cfg.X)) + ' Ω ' + (cfg.X < 0 ? 'down' : 'up') + (ask === 'Zmag' || ask === 'Zang' ? ', and the slope.' : ', and the slope ' + P(o.Z, 'Ω') + '.');\n    }\n    var sv = 9, si = 180, ox2 = 318, oy2 = st === 'V' ? 226 : 110;\n    var at = function (z, k) { return [ox2 + z.re * k, oy2 - z.im * k]; };\n    // The 0° line: the supply's direction, the reference.\n    add(g, 'line', { class: 'guide', x1: ox2, y1: oy2, x2: 548, y2: oy2 });\n    if (st === 'network') {\n      var e = at(o.E, sv); vec(g, ox2, oy2, e[0], e[1], 'varr', 'vhead');\n      txt(lab, e[0], oy2 + 26, 'tn', 'end', 'supply ' + n3(cfg.E) + ' V at 0°');\n      return 'The supply\\'s phasor, ' + n3(cfg.E) + ' V, pointing right at 0°.';\n    }\n    if (st === 'V') {\n      // Tip to tail: the resistor's voltage along the current, the capacitor's 90° behind, closing on the supply.\n      var t1 = at(o.VR, sv), t2 = [t1[0] + o.Vth.re * sv, t1[1] - o.Vth.im * sv], e2 = at(o.E, sv);\n      vec(g, ox2, oy2, e2[0], e2[1], 'sarr', 'shead');\n      txt(lab, (ox2 + e2[0]) / 2, oy2 + 24, 'tm', 'middle', 'supply ' + n3(cfg.E) + ' V');\n      if (s.currentOnly) {\n        // Only the current so far: I = E ÷ Z, ahead of the supply (the voltages' arrows wait for the next steps).\n        var uc = at(o.I0, si);\n        vec(g, ox2, oy2, uc[0], uc[1], 'iarr', 'ihead');\n        txt(lab, uc[0] + 8, uc[1] + 6, 'tc', 'start', 'I ' + P(o.I0, 'A'));\n        return 'With A and B open: the supply\\'s phasor and the current, ' + P(o.I0, 'A') + ', ahead of it.';\n      }\n      vec(g, ox2, oy2, t1[0], t1[1], 'varr', 'vhead');\n      if (ask === 'VR') askTag(lab, (ox2 + t1[0]) / 2 - 30, (oy2 + t1[1]) / 2 - 6, 48, '?', 28);\n      else txt(lab, (ox2 + t1[0]) / 2 - 12, (oy2 + t1[1]) / 2, 'tn', 'end', 'V_R ' + n3(mag(o.VR)) + ' V');\n      if (ask !== 'Vth') {\n        vec(g, t1[0], t1[1], t2[0], t2[1], 'varr', 'vhead');\n        if (ask === 'VR') txt(lab, 552, t1[1] + 4, 'tn', 'end', 'V_C');\n        else {\n          txt(lab, 552, t1[1] - 6, 'tn', 'end', 'Vth = V_C');\n          txt(lab, 552, t1[1] + 14, 'tn', 'end', P(o.Vth, 'V'));\n        }\n      } else askTag(lab, (t1[0] + t2[0]) / 2 + 36, (t1[1] + t2[1]) / 2, 52, '?', 28);\n      // The current, along the resistor's voltage (beside it, so both show), in its own scale.\n      if (ask !== 'Iopen') {\n        var u = [o.I0.re / mag(o.I0), -o.I0.im / mag(o.I0)], off = [-u[1] * 11, u[0] * 11], ti = at(o.I0, si);\n        vec(g, ox2 + off[0], oy2 + off[1], ti[0] + off[0], ti[1] + off[1], 'iarr', 'ihead');\n        txt(lab, ti[0] + off[0] + 8, ti[1] + off[1] + 18, 'tc', 'start', 'I');\n      }\n      return 'Phasors with A and B open: the resistor\\'s voltage along the current and the capacitor\\'s voltage 90° behind it, tip to tail, closing on the supply.';\n    }\n    if (st === 'short') {\n      var v = at(o.Vth, sv), n = at(o.IN, si);\n      if (ask !== 'Vth') { vec(g, ox2, oy2, v[0], v[1], 'varr', 'vhead'); txt(lab, v[0] + 8, v[1] + 20, 'tn', 'start', 'Vth'); }\n      if (ask !== 'IN') { vec(g, ox2, oy2 - 2, n[0], n[1] - 2, 'iarr', 'ihead'); txt(lab, n[0] - 4, n[1] - 14, 'tc', 'end', 'IN, in step'); }\n      return 'Phasors with A and B shorted: the Norton current, in step with the supply, and Vth behind it.';\n    }\n    // equiv: Vth and the load's current.\n    var v2 = at(o.Vth, sv), ii = at(o.I, si);\n    vec(g, ox2, oy2, v2[0], v2[1], 'varr', 'vhead');\n    txt(lab, v2[0] + 8, v2[1] + 6, 'tn', 'start', 'Vth');\n    var noI = ask === 'I' || ask === 'Ztot' || ask === 'equiv';\n    if (!noI) { vec(g, ox2, oy2, ii[0], ii[1], 'iarr', 'ihead'); txt(lab, ii[0] + 4, ii[1] + 24, 'tc', 'start', 'I'); }\n    txt(lab, 548, oy2 - 10, 'tm', 'end', '0°, the supply');\n    return 'The Thevenin equivalent with a load of ' + n3(+last.p.RL) + ' Ω: Vth and ' + (noI ? 'the load current (the question).' : 'the load current, ' + P(o.I, 'A') + '.');\n  }\n\n  // ---- the working under both ----\n  // Each line: [text, the asks that keep it off]. While a question is open, no working line that leads to its\n  // answer shows (a line such as \"Zth = Vth ÷ IN = 19.2∠−36.87° ÷ 0.8∠0°\" would give it away).\n  function lines(s, o, ask, st) {\n    var E = cx(cfg.E, 0), Zx = cx(0, cfg.X), Zr = cx(cfg.R, 0);\n    if (st === 'Z') {\n      var a = ang(o.Z);\n      return [\n        ['√(' + n3(cfg.R) + '² + ' + n3(Math.abs(cfg.X)) + '²) = √' + n3(cfg.R * cfg.R + cfg.X * cfg.X) + ' = ' + n3(mag(o.Z)) + ' Ω', ['Zmag']],\n        ['tan⁻¹(' + n3(Math.abs(cfg.X)) + ' ÷ ' + n3(cfg.R) + ') = ' + dg(Math.abs(a)) + ', ' + (a < 0 ? 'down' : 'up') + ': ' + dg(a), ['Zang']],\n        [Rect(o.Z, 'Ω') + ' = ' + P(o.Z, 'Ω'), ['Zmag', 'Zang']],\n      ];\n    }\n    if (st === 'V') return [\n      ['I = ' + P(E) + ' ÷ ' + P(o.Z) + ' = ' + P(o.I0, 'A'), ['Iopen']],\n      ['Vth = ' + P(o.I0) + ' × ' + P(Zx) + ' = ' + P(o.Vth, 'V'), ['Iopen', 'Vth', 'VR']],\n    ];\n    if (st === 'zth') {\n      var top = cmul(Zr, Zx);\n      return [\n        ['Zth = (' + P(Zr) + ' × ' + P(Zx) + ') ÷ (' + Rect(o.Z) + ')', ['Zth']],\n        ['Zth = ' + P(top) + ' ÷ ' + P(o.Z), ['Zth']],\n        ['Zth = ' + P(cdiv(top, o.Z), 'Ω'), ['Zth']],\n      ];\n    }\n    if (st === 'short') return [\n      ['IN = ' + P(E) + ' ÷ ' + P(Zr) + ' = ' + P(o.IN, 'A'), ['IN']],\n      ['Zth = Vth ÷ IN = ' + P(o.Vth) + ' ÷ ' + P(o.IN), ['IN', 'Zth', 'Vth']],\n      ['Zth = ' + P(o.Zth, 'Ω'), ['IN', 'Zth', 'Vth']],\n      ['Zth = ' + Rect(o.Zth, 'Ω'), ['IN', 'Zth', 'Vth']],\n    ];\n    if (st === 'equiv') return [\n      ['Z = ' + Rect(o.Zth) + ' + ' + Rect(o.ZL) + ' = ' + Rect(o.Zt, 'Ω'), ['Ztot', 'I', 'Zth', 'equiv']],\n      ['Z = ' + P(o.Zt, 'Ω'), ['Ztot', 'I', 'Zth', 'equiv']],\n      ['I = ' + P(o.Vth) + ' ÷ ' + P(o.Zt) + ' = ' + P(o.I, 'A'), ['Ztot', 'I', 'Zth', 'equiv']],\n    ];\n    return [];\n  }\n\n  function draw() {\n    if (!svg || !last) return;\n    var s = S(), ask = askOf(), o = solve(last.p, s), st = stageOf();\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var root = add(svg, 'g', {});\n    var L = { wires: add(root, 'g', {}), parts: add(root, 'g', {}), marks: add(root, 'g', {}), labels: add(root, 'g', {}) };\n    drawNetwork(L, s, o, ask, st);\n    var words = drawPhasors(L, s, o, ask, st);\n    var ls = lines(s, o, ask, st), cap = s.work != null ? Math.max(0, Math.min(ls.length, +s.work)) : ls.length;\n    var shown = card.asking() || quiet() ? cap : Math.min(cap, WK.n);\n    var y = 290;\n    for (var i = 0; i < cap; i++) {\n      if (ask && ls[i][1].indexOf(ask) >= 0) continue;\n      // A line not yet arrived keeps its place (so nothing jumps); it fades in as the clock reaches it.\n      var t = txt(L.labels, 18, y, 'wk', 'start', ls[i][0]);\n      if (i >= shown) t.style.opacity = 0;\n      else if (!card.asking() && !quiet()) K.fade(t, K.arrive(WK.t, i * GAP, 0.5));\n      y += 28;\n    }\n    svg.setAttribute('aria-label', 'An AC network: ' + n3(cfg.E) + ' V feeding ' + n3(cfg.R) + ' Ω and ' + Rect(cx(0, cfg.X), 'Ω') + '. ' + words);\n    fitView(root);\n  }\n  function fitView(root) {\n    var b = null;\n    try { b = root.getBBox(); } catch (e) { b = null; }\n    if (!b || b.height < 20) { svg.setAttribute('viewBox', '0 0 560 420'); return; }\n    var y0 = Math.floor(b.y - 10), y1 = Math.ceil(b.y + b.height + 10);\n    if (crop) { y0 = Math.min(y0, crop[0]); y1 = Math.max(y1, crop[1]); }\n    crop = [y0, y1];\n    svg.setAttribute('viewBox', '0 ' + y0 + ' 560 ' + (y1 - y0));\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = { E: lesson.E || 24, f: lesson.f || 50, R: lesson.R || 30, X: lesson.X || -40, RL: deep({ min: 0, max: 100, step: 0.2, value: 22.8 }, lesson.RL) };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 420', width: '100%', role: 'img', 'aria-label': 'An AC network and its phasors' });\n    card.fig.appendChild(svg);\n    C.RL = K.control({ id: 'RL', label: 'Load resistance', min: cfg.RL.min, max: cfg.RL.max, step: cfg.RL.step, value: cfg.RL.value, unit: 'Ω', into: card.controls });\n    C.stage = K.choice({ id: 'stage', label: 'Show', options: [{ value: 'network', label: 'Network' }, { value: 'Z', label: 'Impedance' }, { value: 'V', label: 'Open' }, { value: 'zth', label: 'Zth' }, { value: 'short', label: 'Short' }, { value: 'equiv', label: 'Equivalent' }], value: 'network', into: card.controls });\n    K.model(function (p) {\n      var o = solve(p, S());\n      return { Imag: mag(o.I), Iang: ang(o.I), Ztmag: mag(o.Zt) };\n    });\n    anim = K.anim({\n      button: false, into: card.controls,\n      step: function (dt) {\n        if (!last) return false;\n        var n = lines(S(), solve(last.p, S()), askOf(), stageOf()).length;\n        WK.t += dt;\n        WK.n = Math.min(n, Math.floor(WK.t / GAP) + 1);\n        draw();\n        return WK.t < (n - 1) * GAP + 0.6;\n      },\n    });\n    K.update(function (p) {\n      last = { p: p };\n      var s = S(), ask = askOf(), want = s.controls || [];\n      C.RL.el.style.display = want.indexOf('RL') >= 0 && stageOf() === 'equiv' && ask !== 'RL' ? '' : 'none';\n      C.stage.el.style.display = want.indexOf('stage') >= 0 ? '' : 'none';\n      var offer = s.stages || STAGES;\n      C.stage.el.querySelectorAll('button').forEach(function (b, k) { b.style.display = offer.indexOf(STAGES[k]) >= 0 ? '' : 'none'; });\n      if (lastStage != null && p.stage !== lastStage) { WK.t = 0; WK.n = 1; crop = null; if (!quiet() && !card.asking()) { anim.reset(); anim.play(); } }\n      lastStage = p.stage;\n      card.readouts.style.display = 'none';\n      draw();\n    });\n\n    // Known answers, worked by hand.\n    var at = function (RL, lx) { var keep = cfg; cfg = { E: 24, f: 50, R: 30, X: -40, RL: keep.RL }; var o = solve({ RL: RL }, { loadX: lx || 0 }); cfg = keep; return o; };\n    K.check('30 − j40 Ω is 50∠−53.13° Ω (√2500 = 50, tan⁻¹(40 ÷ 30) = 53.13°); the plain sum, 70 Ω, is not its size', function () {\n      var o = at(22.8);\n      return K.near(mag(o.Z), 50, 1e-9) && K.near(ang(o.Z), -53.1301, 1e-4) && !K.near(mag(o.Z), 70, 1);\n    });\n    K.check('Open: I = 24∠0° ÷ 50∠−53.13° = 0.48∠53.13° A; the resistor drops 14.4 V along it, the capacitor 19.2∠−36.87° V, 90° behind it; tip to tail they make the 24 V supply', function () {\n      var o = at(22.8), sum = cadd(o.VR, o.Vth);\n      return K.near(mag(o.I0), 0.48, 1e-9) && K.near(ang(o.I0), 53.1301, 1e-4) && K.near(mag(o.VR), 14.4, 1e-9) && K.near(mag(o.Vth), 19.2, 1e-9) && K.near(ang(o.Vth), -36.8699, 1e-4) &&\n        K.near(ang(o.I0) - ang(o.Vth), 90, 1e-9) && K.near(sum.re, 24, 1e-9) && Math.abs(sum.im) < 1e-9;\n    });\n    K.check('Short: IN = 24 ÷ 30 = 0.8∠0° A and Zth = Vth ÷ IN = 24∠−36.87° Ω = 19.2 − j14.4 Ω, the same as 30 Ω and −j40 Ω side by side, product over sum', function () {\n      var o = at(22.8), ps = cdiv(cmul(cx(30, 0), cx(0, -40)), cx(30, -40));\n      return K.near(mag(o.IN), 0.8, 1e-9) && Math.abs(ang(o.IN)) < 1e-9 && K.near(mag(o.Zth), 24, 1e-9) && K.near(o.Zth.re, 19.2, 1e-9) && K.near(o.Zth.im, -14.4, 1e-9) && K.near(ps.re, 19.2, 1e-9) && K.near(ps.im, -14.4, 1e-9);\n    });\n    K.check('Zth by product over sum: (30∠0° × 40∠−90°) ÷ (30 − j40) = 1200∠−90° ÷ 50∠−53.13° = 24∠−36.87° Ω, the same as Vth ÷ IN', function () {\n      var o = at(22.8), top = cmul(cx(30, 0), cx(0, -40)), q = cdiv(top, o.Z);\n      return K.near(mag(top), 1200, 1e-9) && K.near(ang(top), -90, 1e-9) && K.near(mag(o.Z), 50, 1e-9) && K.near(ang(o.Z), -53.1301, 1e-4) &&\n        K.near(mag(q), 24, 1e-9) && K.near(ang(q), -36.8699, 1e-4) && K.near(q.re, o.Zth.re, 1e-9) && K.near(q.im, o.Zth.im, 1e-9);\n    });\n    K.check('A 22.8 Ω load: Z = 42 − j14.4 = 44.4∠−18.92° Ω, I = 0.432∠−17.95° A; at 0 Ω it is 0.8∠0° A (IN again); at 100 Ω 0.16 A, near 30° behind; a coil of 10.8 + j14.4 Ω gives 0.64∠−36.87° A', function () {\n      var a = at(22.8), z = at(0), h = at(100), cl = at(10.8, 14.4);\n      return K.near(a.Zt.re, 42, 1e-9) && K.near(a.Zt.im, -14.4, 1e-9) && K.near(mag(a.Zt), 44.4, 0.01) && K.near(ang(a.Zt), -18.92, 0.005) && K.near(mag(a.I), 0.432, 0.0005) && K.near(ang(a.I), -17.95, 0.005) &&\n        K.near(mag(z.I), 0.8, 1e-9) && Math.abs(ang(z.I)) < 1e-9 && K.near(mag(h.I), 0.16, 0.0005) && K.near(ang(h.I), -30, 0.1) && K.near(mag(cl.I), 0.64, 1e-9) && K.near(ang(cl.I), -36.8699, 1e-4);\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.RL) return;\n    if (state.RL != null) C.RL.set(state.RL, true);\n    C.stage.set(STAGES.indexOf(state.stage) >= 0 ? state.stage : 'network', true);\n    lastStage = C.stage.get();\n    crop = null;\n    WK.t = 0; WK.n = 1;\n    if (!(card && card.asking()) && !quiet()) Promise.resolve().then(function () { if (anim) { anim.reset(); WK.t = 0; WK.n = 1; anim.play(); } });\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: acnet\n// Lesson i7, the same methods on AC. The lesson's own network (the canvas defaults): a 24 V, 50 Hz supply feeding\n// 30 Ω along the top and a capacitor of −j40 Ω down to the return, A and B across the capacitor; the load slider\n// runs 0 to 100 Ω, opening on 22.8 Ω. Zth is found by product over sum first, on the 'zth' stage (the supply drawn as\n// a link), with Vth ÷ IN on the short stage as the check (NOTES-FOR-CARDS). The questions ask what the panel beside them does not work out: the impedance's size\n// (section 1), the resistor's voltage (section 3), a coil load of 28.8 + j14.4 Ω and the 60 Hz question (section 6).\nconst STEPS = [\n  { name: 'The DC methods still work', mode: 'explore', section: 1,\n    text: 'Do Kirchhoff\\'s laws still hold when the current keeps reversing? Yes, at every instant. So mesh, nodal, superposition and Thevenin all work on AC. The new part is the sums: every number has an angle as well as a size.\\n\\nTap Equivalent to see where this lesson ends up. Then drag the load and watch the current arrow.',\n    read: 'Do Kirchhoff\\'s laws still hold when the current keeps reversing? Yes, at every instant. So mesh, nodal, superposition and Thevenin all work on AC. The new part is the sums: every number has an angle as well as a size.\\n\\nThis is where the lesson ends up. The network becomes one source behind one impedance, with a load across A and B.',\n    state: { stage: 'network', controls: ['stage', 'RL'], stages: ['network', 'equiv'], work: 0 },\n    still: { stage: 'equiv' },\n    foot: 'The 24 V, 50 Hz supply, 30 Ω and capacitor are example values, picked to keep the sums tidy.' },\n\n  { name: 'How long is the arrow?', mode: 'quiz', section: 1,\n    task: 'Phasors add tip to tail, and series impedances do too. The resistor\\'s arrow is 30 Ω across. The capacitor\\'s is 40 Ω straight down. How long is the whole arrow, the impedance\\'s size?',\n    answer: { value: 50, unit: 'Ω', decimals: 0, slips: [\n      { value: 70, why: 'That adds the sizes as plain numbers. The two arrows are at right angles, so they add tip to tail. The whole arrow is the slope of a right-angled triangle.' },\n      { value: 10, why: 'That takes 30 from 40. The arrows are at right angles, not in one line. So use Pythagoras: √(30² + 40²).' },\n      { value: 2500, why: 'That is 30² + 40², before the square root. Take the root to get back to ohms.' },\n    ] },\n    hint: 'The two arrows are at right angles. Use Pythagoras: √(30² + 40²).',\n    why: '1. The arrows are at right angles, so use Pythagoras: Z = √(30² + 40²).\\n2. Square them: Z = √(900 + 1600).\\n3. Add: Z = √2500.\\n4. Take the root: Z = **50 Ω**. It is a 3-4-5 triangle, ten times over.',\n    state: { stage: 'Z', ask: 'Zmag', work: 0 },\n    foot: 'A capacitor\\'s reactance is drawn pointing down. A coil\\'s points up.' },\n\n  { name: 'Two ways to write one arrow', mode: 'explore', section: 2,\n    text: 'How do you write an arrow as a number? There are two ways.\\n\\n[[Rectangular form]] says how far across and how far down: 30 − j40 Ω. Read it as \"30 ohms across, 40 ohms down\". The j marks the upright part, and minus means down.\\n\\n[[Polar form]] gives the length and the angle: 50∠−53.13° Ω. Read the ∠ as \"at an angle of\". Pythagoras gives the size, and TOA the angle.',\n    state: { stage: 'Z' },\n    foot: 'Set the calculator to degrees before you use tan⁻¹.' },\n\n  { name: 'Which form for which sum', mode: 'explore', section: 3,\n    text: 'Which form suits which sum? The rule to remember: **add in rectangular, multiply and divide in polar**. To multiply, multiply the sizes and add the angles. To divide, divide the sizes and take away the angles.\\n\\n1. Cover I on the VIR triangle, with Z in R\\'s place: I = 24∠0° ÷ 50∠−53.13°.\\n2. Divide the sizes, take away the angles: I = (24 ÷ 50)∠(0° − (−53.13°)).\\n3. So the current is I = **0.48∠53.13° A**. It leads, as CIVIL says.',\n    state: { stage: 'V', currentOnly: true, work: 1 },\n    foot: 'A coil\\'s impedance angle is positive, so its current lags. A capacitor\\'s is negative, so its current leads.' },\n\n  { name: 'Now you: multiply', mode: 'quiz', section: 3,\n    task: 'A and B are open, so this current, 0.48∠53.13° A, flows through the 30 Ω resistor. What is the size of the resistor\\'s voltage?',\n    answer: { value: 14.4, unit: 'V', decimals: 1, slips: [\n      { value: 62.5, why: 'That divides 30 by 0.48. Cover V on the VIR triangle: I and R sit side by side, so multiply.' },\n      { value: 0.016, why: 'That divides 0.48 by 30. Cover V on the VIR triangle: I and R sit side by side, so multiply them.' },\n      { value: 24, why: 'That is the whole supply. The resistor gets only its share: the current times its own 30 Ω.' },\n      { value: 19.2, why: 'That is the capacitor\\'s voltage, the other arrow. The resistor\\'s voltage is the current times the resistor\\'s 30 Ω.' },\n    ] },\n    hint: 'Cover V on the VIR triangle: V = I × R. Multiply the sizes.',\n    why: '1. Cover V on the VIR triangle: V = I × R.\\n2. Put in the phasors: V = 0.48∠53.13° × 30∠0°.\\n3. Multiply the sizes, add the angles: V = (0.48 × 30)∠(53.13° + 0°).\\n4. So the resistor\\'s voltage is **14.4∠53.13° V**, in step with the current.',\n    state: { stage: 'V', ask: 'VR', work: 1 },\n    foot: 'A resistor has no reactance, so its angle is 0°.' },\n\n  { name: 'Sketch it, then find Vth', mode: 'explore', section: 4,\n    text: 'What voltage sits across A and B with nothing connected? That is Vth, the Thevenin voltage. Sketch it first. CIVIL: in a C, I leads V. So the capacitor\\'s voltage is 90° behind the current. Expect under 24 V, behind the supply.\\n1. Divide for the current: I = 0.48∠53.13° A.\\n2. Multiply by the capacitor: Vth = 0.48∠53.13° × 40∠−90°.\\n3. Multiply the sizes, add the angles: Vth = (0.48 × 40)∠(53.13° − 90°).\\n4. So Vth = **19.2∠−36.87° V**, behind the supply.',\n    state: { stage: 'V' },\n    foot: 'Meters read 14.4 V and 19.2 V here. They are out of step, so they do not add to 24 V.' },\n\n  { name: 'Zth by product over sum', mode: 'explore', section: 5,\n    text: 'What impedance would a load see between A and B? That is Zth, read \"Z Thevenin\". To find it, swap the supply for a plain link. Then the 30 Ω and the capacitor sit side by side, so use product over sum.\\n1. Write the rule: Zth = (30∠0° × 40∠−90°) ÷ (30 − j40).\\n2. Multiply the top in polar: Zth = 1200∠−90° ÷ (30 − j40).\\n3. The bottom is the slope you found: Zth = 1200∠−90° ÷ 50∠−53.13°.\\n4. Divide the sizes, take away the angles: Zth = **24∠−36.87° Ω**.',\n    state: { stage: 'zth' },\n    foot: 'Swapping a voltage source for a link is called killing it. A current source becomes an open gap.' },\n\n  { name: 'Check it: short A to B', mode: 'explore', section: 5,\n    text: 'Check it another way. Short A to B with a link. That bypasses the capacitor, so only the 30 Ω holds the current back.\\n1. Short-circuit current: IN = 24 ÷ 30 = 0.8∠0° A. This is the Norton current.\\n2. Cover R on the VIR triangle, with Z in R\\'s place: Zth = Vth ÷ IN.\\n3. Zth = 19.2∠−36.87° ÷ 0.8∠0° = **24∠−36.87° Ω**. The same.\\n\\nIn rectangular, ready to add a load, it is **19.2 − j14.4 Ω**.',\n    state: { stage: 'short' },\n    foot: 'Back to rectangular by CAH and SOH: 24 × cos 36.87° = 19.2 and 24 × sin 36.87° = 14.4.' },\n\n  { name: 'Connect a load', mode: 'explore', section: 6,\n    text: 'Now the network is one source behind one impedance: Vth behind Zth. Each load takes one addition and one division. Say the load is 22.8 Ω.\\n1. Add in rectangular: Z = 19.2 − j14.4 + 22.8 = 42 − j14.4 Ω.\\n2. Turn it to polar: Z = 44.4∠−18.92° Ω.\\n3. Divide: I = 19.2∠−36.87° ÷ 44.4∠−18.92° = **0.432∠−17.95° A**.\\n\\nDrag the load resistance up. The current shrinks, and its arrow swings round towards Vth. More load resistance makes Zth\\'s 14.4 Ω of reactance matter less.',\n    read: 'Now the network is one source behind one impedance: Vth behind Zth. Each load takes one addition and one division. Say the load is 22.8 Ω.\\n1. Add in rectangular: Z = 19.2 − j14.4 + 22.8 = 42 − j14.4 Ω.\\n2. Turn it to polar: Z = 44.4∠−18.92° Ω.\\n3. Divide: I = 19.2∠−36.87° ÷ 44.4∠−18.92° = **0.432∠−17.95° A**.\\n\\nMore load resistance makes the current shrink and swing round towards Vth. Zth\\'s 14.4 Ω of reactance then matters less.',\n    state: { stage: 'equiv', RL: 22.8, controls: ['RL'] },\n    still: { RL: 22.8 },\n    foot: 'At 0 Ω the load is a short, and the current is IN again: 0.8 A.' },\n\n  { name: 'Now you: a coil load', mode: 'quiz', section: 6,\n    task: 'Swap the load for a coil of 28.8 + j14.4 Ω. What size of current flows now?',\n    answer: { value: 0.4, unit: 'A', decimals: 2, slips: [\n      { value: 0.5, why: 'That divides the supply\\'s 24 V by 48 Ω. The load sees the equivalent\\'s own voltage, Vth, which is 19.2 V.' },\n      { value: 0.38, why: 'That leaves out the coil\\'s j14.4. Add both parts of the load: its +j14.4 cancels Zth\\'s −j14.4.' },\n      { value: 0.34, why: 'That adds the sizes, 24 Ω and 32.2 Ω, as plain numbers. Impedances add in rectangular: across parts, then upright parts.' },\n    ] },\n    hint: 'Add in rectangular first: 19.2 − j14.4 + 28.8 + j14.4. Then divide Vth by it.',\n    why: '1. Add in rectangular: Z = 19.2 − j14.4 + 28.8 + j14.4.\\n2. The j parts cancel: Z = 48∠0° Ω.\\n3. Divide: I = 19.2∠−36.87° ÷ 48∠0°.\\n4. Divide the sizes, take away the angles: I = **0.4∠−36.87° A**, in step with Vth.',\n    state: { stage: 'equiv', RL: 28.8, loadX: 14.4, ask: 'I' },\n    foot: 'The coil\\'s 28.8 Ω and 14.4 Ω are example values.' },\n\n  { name: 'Put it together', mode: 'synthesise', section: 6,\n    text: 'Put it together. Tap through the stages in order. Impedance: the parts as one arrow. Open: find Vth. Zth: product over sum. Short: check it. Equivalent: add a load and drag it.\\n\\nEvery arrow comes from two moves: add in rectangular, multiply and divide in polar.',\n    read: 'Put it together. The parts become one arrow. Open A and B for Vth. Take the supply out for Zth, and short A and B to check it. Then add a load to the equivalent.\\n\\nEvery arrow comes from two moves: add in rectangular, multiply and divide in polar.',\n    state: { stage: 'network', RL: 22.8, controls: ['stage', 'RL'] },\n    still: { stage: 'equiv' },\n    foot: 'Real phasors turn at the supply frequency. The diagram freezes them at one instant.' },\n\n  { name: 'On 60 Hz?', mode: 'quiz', section: 6,\n    task: 'Say the same parts run on 60 Hz, as on many ships. Does this Thevenin equivalent still hold?',\n    options: [\n      { label: 'No: the capacitor\\'s reactance changes', right: true, why: 'Right. Reactance changes with frequency, so the −j40 Ω changes. Vth and Zth both change with it.' },\n      { label: 'Yes: the resistor\\'s 30 Ω has not changed', why: 'The resistor is the same, but the capacitor is not. Its reactance depends on the frequency. So the slope, Vth and Zth all change.' },\n      { label: 'Yes, but scale the current by 60 ÷ 50', why: 'Nothing scales that simply. The capacitor\\'s reactance changes, and that changes the size and the angle of every arrow. Work it out again.' },\n      { label: 'Partly: Vth changes, but Zth stays put', why: 'Zth is built from the capacitor too: the 30 Ω and the capacitor side by side. When its reactance changes, Zth changes as well.' },\n    ],\n    why: 'An AC answer holds at one frequency only. A new frequency changes every reactance, so Vth and Zth change too.',\n    state: { stage: 'equiv', RL: 22.8, ask: 'equiv' },\n    foot: 'The UK grid runs at 50 Hz. Many ships run at 60 Hz.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "An AC Thevenin equivalent, step by step",
+  "brief": "The one thing you should see is the load current shrinking and swinging round towards Vth's angle when you raise the load resistance on one Thevenin equivalent.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "30 − j40 Ω is 50∠−53.13° Ω (√2500 = 50, tan⁻¹(40 ÷ 30) = 53.13°); the plain sum, 70 Ω, is not its size",
+     "ok": true
+    },
+    {
+     "label": "Open: I = 24∠0° ÷ 50∠−53.13° = 0.48∠53.13° A; the resistor drops 14.4 V along it, the capacitor 19.2∠−36.87° V, 90° behind it; tip to tail they make the 24 V supply",
+     "ok": true
+    },
+    {
+     "label": "Short: IN = 24 ÷ 30 = 0.8∠0° A and Zth = Vth ÷ IN = 24∠−36.87° Ω = 19.2 − j14.4 Ω, the same as 30 Ω and −j40 Ω side by side, product over sum",
+     "ok": true
+    },
+    {
+     "label": "Zth by product over sum: (30∠0° × 40∠−90°) ÷ (30 − j40) = 1200∠−90° ÷ 50∠−53.13° = 24∠−36.87° Ω, the same as Vth ÷ IN",
+     "ok": true
+    },
+    {
+     "label": "A 22.8 Ω load: Z = 42 − j14.4 = 44.4∠−18.92° Ω, I = 0.432∠−17.95° A; at 0 Ω it is 0.8∠0° A (IN again); at 100 Ω 0.16 A, near 30° behind; a coil of 10.8 + j14.4 Ω gives 0.64∠−36.87° A",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "RL",
+    "stage"
+   ],
+   "readouts": [],
+   "outputs": [
+    "Imag",
+    "Iang",
+    "Ztmag"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "The DC methods still work",
+      "How long is the arrow?",
+      "Two ways to write one arrow",
+      "Which form for which sum",
+      "Now you: multiply",
+      "Sketch it, then find Vth",
+      "Zth by product over sum",
+      "Check it: short A to B",
+      "Connect a load",
+      "Now you: a coil load",
+      "Put it together",
+      "On 60 Hz?"
+     ],
+     "value": 0
+    },
+    {
+     "id": "RL",
+     "kind": "control",
+     "label": "Load resistance",
+     "min": 0,
+     "max": 100,
+     "step": 0.2,
+     "log": false,
+     "value": 22.8,
+     "shown": false
+    },
+    {
+     "id": "stage",
+     "kind": "choice",
+     "label": "Show",
+     "options": [
+      "network",
+      "Z",
+      "V",
+      "zth",
+      "short",
+      "equiv"
+     ],
+     "labels": [
+      "Network",
+      "Impedance",
+      "Open",
+      "Zth",
+      "Short",
+      "Equivalent"
+     ],
+     "value": "network",
+     "index": 0,
+     "shown": true
+    }
+   ],
+   "actions": [
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc2",
+     "answer": 50,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc5",
+     "answer": 14.4,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc10",
+     "answer": 0.4,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 5
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:21:45.815Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Three overstatements: every voltage is a sine at the supply frequency only when all sources run at one frequency (the practice itself mixes DC and AC); at 100 Ω the current is 30° behind, near but not lined up with Vth at 36.87°; product over sum is no longer than Vth ÷ IN here."
+   }
+  ],
+  "notes": [
+   {
+    "path": "practice.text",
+    "problem": "Easiest method: product over sum gives Zth in one line from the Z already found (6 × 8∠90° ÷ 10∠53.13° = 4.8∠36.87° Ω; in the explanation 1200∠−90° ÷ 50∠−53.13° = 24∠−36.87° Ω), at least as short as Vth ÷ IN. Left as is because the frozen interactive teaches Vth ÷ IN."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

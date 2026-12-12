@@ -1,0 +1,872 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:22:55.235Z",
+ "startedAt": "2026-12-12T23:22:55.235Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i6",
+  "title": "Measuring three-phase power",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is one wattmeter's reading fall through zero when you lower the power factor.",
+   "title": "Two wattmeters and the power factor",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in eleven steps on one picture, with Back and Next.\n\nOn the left are the load and the wattmeters, each meter's reading in kW beside it. The supply is 400 V between lines and 230 V from each line to the neutral. On the four-wire steps the load is three heaters in a row, joined at a bar, the star point, with the neutral from it. Each heater is set by the current it draws at 230 V. On the first step the three loads take the power factor slider's value. Three wattmeters sit there, W1, W2 and W3: one current coil in each line, each voltage coil to the neutral. On the three-wire steps the load is a box drawing 20 A in each line, an example, lagging like a motor. Two wattmeters sit there: current coils in L1 and L2, both voltage coils to L3. A readout under the picture adds the meters, taking away a negative reading.\n\nOn the right is a phasor diagram. It shows either the three phase voltages and currents, each current lagging its voltage by φ, or what each of the two meters sees. W1 sees the line voltage V13 and the current I1; W2 sees V23 and I2; the angle between each pair is marked. On two steps it shows the three line currents laid head to tail instead. On the four-wire board they leave a gap, the neutral current. On three wires they always close, so their sum is zero, even with unequal loads.\n\nEach meter reads its voltage × its current × the cosine of the angle between them. The working lines under the picture show this for each meter. A power factor slider runs from 0.3 to 1. At unity the two meters each see 30° and read 400 V × 20 A × cos 30° = 6.93 kW. Lower the power factor and W1's angle becomes 30° − φ, W2's 30° + φ. W2 falls, reads zero at 0.5, and goes negative below 0.5. The two always add up to √3 × 400 V × 20 A × the power factor. On one step you pick L1, L2 or L3 and slide that load from 0 to 80 A, to unbalance the three-wire load.",
+   "ignores": "The two-wattmeter load is drawn balanced on most steps, so the 30° ± φ angles hold exactly. On the unbalanced step the two readings still add up to the total power, but their angles follow no simple rule. The heaters run at unity power factor. The meters are drawn as perfect. A real wattmeter's own coils take a little power, and its scale has limits. The load is drawn lagging, like a motor, and the phase sequence is fixed at L1, L2, L3. With a leading load, or the sequence reversed, the other meter is the one that falls. The supply is taken as 400 V between lines and 230 V a phase, both nominal. The currents are drawn as pure sine waves. With distorted currents, the two readings still add up to the power. But the power factor rule no longer fits.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Supply between lines, in volts",
+     "value": 400,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Line voltage to neutral, UK, in volts",
+     "value": 230,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Load current in each line, in A",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Angle between line voltage and line current at unity power factor, in degrees",
+     "value": 30,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Each meter's reading at unity power factor, in kW",
+     "value": 6.93,
+     "kind": "computed"
+    },
+    {
+     "label": "Lag angle at which one meter reads zero, in degrees",
+     "value": 60,
+     "kind": "computed"
+    },
+    {
+     "label": "That meter's angle then, in degrees",
+     "value": 90,
+     "kind": "computed"
+    },
+    {
+     "label": "Cosine of 90°",
+     "value": 0,
+     "kind": "constant"
+    },
+    {
+     "label": "Cosine of 60°",
+     "value": 0.5,
+     "kind": "constant"
+    },
+    {
+     "label": "Power factor at which one meter reads zero",
+     "value": 0.5,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Heater board: L1 current, in A",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Heater board: L2 current, in A",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Heater board: L3 current, in A",
+     "value": 80,
+     "kind": "assumed"
+    },
+    {
+     "label": "Heater board: meter 1 reading, in kW",
+     "value": 9.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Heater board: meter 2 reading, in kW",
+     "value": 13.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Heater board: meter 3 reading, in kW",
+     "value": 18.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Heater board: total power, in kW",
+     "value": 41.4,
+     "kind": "computed"
+    },
+    {
+     "label": "One meter times this, on a balanced load",
+     "value": 3,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Heater board: one meter times three, in kW",
+     "value": 27.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: motor supply, in volts",
+     "value": 400,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: motor current, in A",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: motor power factor",
+     "value": 0.8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: meter 1 reading, in kW",
+     "value": 7.94,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: meter 2 reading, in kW",
+     "value": 3.14,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: total power, in kW",
+     "value": 11.08,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: total power, rounded, in kW",
+     "value": 11.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Square root of three",
+     "value": 1.732,
+     "kind": "constant",
+     "source": 5
+    },
+    {
+     "label": "Now you: meter 1 reading, in kW",
+     "value": 3.22,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: meter 2 reading, in kW",
+     "value": -0.45,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: total power, in kW",
+     "value": 2.77,
+     "kind": "computed"
+    },
+    {
+     "label": "Ship three-wire system voltage, in volts",
+     "value": 440,
+     "kind": "constant",
+     "source": 6
+    },
+    {
+     "label": "Practice: motor current, in A",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: motor power factor",
+     "value": 0.8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: meter 1 reading, in kW",
+     "value": 13.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: meter 2 reading, in kW",
+     "value": 5.19,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: total power, in kW",
+     "value": 18.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Power factor slider, lowest",
+     "value": 0.3,
+     "kind": "control"
+    },
+    {
+     "label": "Power factor slider, highest",
+     "value": 1,
+     "kind": "control"
+    },
+    {
+     "label": "Load slider, lowest, in A",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Load slider, highest, in A",
+     "value": 80,
+     "kind": "control"
+    },
+    {
+     "label": "Load slider step, in A",
+     "value": 5,
+     "kind": "control"
+    },
+    {
+     "label": "First step: each heater's current at 230 V, in A",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "First step: lag angle at power factor 0.8, in degrees",
+     "value": 36.9,
+     "kind": "computed"
+    },
+    {
+     "label": "First step: each meter's reading, in kW",
+     "value": 3.68,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you, heater board: L1 current, in A",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you, heater board: L2 current, in A",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you, heater board: L3 current, in A",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you, heater board: meter 1 reading, in kW",
+     "value": 4.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you, heater board: meter 2 reading, in kW",
+     "value": 6.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you, heater board: meter 3 reading, in kW",
+     "value": 11.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you, heater board: total power, in kW",
+     "value": 23,
+     "kind": "computed"
+    },
+    {
+     "label": "Wrong answer, meter 1 times three, in kW",
+     "value": 13.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Wrong answer, meter 3 times three, in kW",
+     "value": 34.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Wrong answer, line rule with 230 V and 100 A, in kW",
+     "value": 39.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Heater board: neutral current, in A",
+     "value": 34.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Two meters at unity power factor, added, in kW",
+     "value": 13.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Three wires, heater board loads: meter 1 reading, in kW",
+     "value": 16.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Three wires, heater board loads: meter 2 reading, in kW",
+     "value": 23.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Three wires, heater board loads: the meters added, in kW",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Three wires: the line currents added, in A",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Reading the pair: power factor",
+     "value": 0.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Reading the pair: meter 1 reading, in kW",
+     "value": 6.44,
+     "kind": "computed"
+    },
+    {
+     "label": "Reading the pair: meter 2 reading, in kW",
+     "value": -0.895,
+     "kind": "computed"
+    },
+    {
+     "label": "Reading the pair: meter 1 angle, in degrees",
+     "value": 36.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Reading the pair: meter 2 angle, in degrees",
+     "value": 96.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: meter 1 angle, in degrees",
+     "value": 6.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: meter 2 angle, in degrees",
+     "value": 66.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Last question: power factor behind the readings",
+     "value": 0.35,
+     "kind": "assumed"
+    },
+    {
+     "label": "Last question: meter 1 reading, in kW",
+     "value": 6.17,
+     "kind": "computed"
+    },
+    {
+     "label": "Last question: meter 2 reading, in kW",
+     "value": -1.32,
+     "kind": "computed"
+    },
+    {
+     "label": "Last question: total power, in kW",
+     "value": 4.85,
+     "kind": "computed"
+    },
+    {
+     "label": "Last question wrong answer, sizes added, in kW",
+     "value": 7.49,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A wattmeter reads the power that one voltage and one current make. How many you need depends on how many wires the supply has. On three wires, two meters read the whole power. Their two readings also tell you about the power factor.\n\n**1. What a wattmeter reads**\nWhat does a wattmeter actually measure? It has two coils. The [[current coil]] goes in series with a line, so the line current flows through it. The [[voltage coil]] connects across two points, so it sees the voltage between them.\nIt works like the power rule you know. It multiplies the voltage by the current, then by the cosine of the angle between them. If it sees one load's own voltage and current, that cosine is the power factor. So the meter reads the power that its own voltage and current make.\nWhere you connect the two coils decides what power it reads. Get them right, and the readings add up to the total power.\n\n**2. Four wires: three wattmeters, or one if balanced**\nHow do you measure a four-wire star with unequal loads? Use one wattmeter per phase. Each current coil goes in its own line. Each voltage coil goes from that line to the neutral. So each meter reads one phase's power.\nThe rule: P = W_1 + W_2 + W_3.[^7] P is the total power, and W_1 is meter 1's reading.\nRemember the heater board with 40 A, 60 A and 80 A at 230 V? Heaters run at unity power factor, so each meter reads 230 V × its current. L1 gives 230 V × 40 A = 9.2 kW. L2 and L3 give 13.8 kW and 18.4 kW. So P = 41.4 kW, the board's total power.\nOn a balanced load, all three meters read the same. Then one meter will do: P = 3 × W_1.[^4] But a small unbalance gives a big error.[^8] On the heater board, a meter on L1 gives 3 × 9.2 kW = 27.6 kW. That is a third below the real 41.4 kW.\n\n**3. Three wires: two wattmeters**\nWhat if there is no neutral, as on a three-wire system? Then two wattmeters are enough. Put their current coils in two lines, say L1 and L2. Take both voltage coils to the third line, L3.[^9]\nThe rule: P = W_1 + W_2. The total power is just the two readings added.[^10] It works on a balanced or unbalanced load, in star or in delta.[^11] This is the [[two-wattmeter method]], and it is the one used most.[^12]\nA rule to remember: use one meter fewer than the number of wires.[^13] Three wires need two meters. On four wires with current in the neutral, you need three.[^14]\n\n**4. Why two meters are enough**\nWhy can two meters do the work of three? Look again at the three-meter method. Each meter multiplies its line current by the voltage from its line to the neutral. The neutral is the shared point for all three voltage coils.\nNow move that shared point somewhere else. The same extra voltage gets added to every meter's voltage. So each reading changes by that extra voltage times its own current. Added up, the total changes by that voltage times the three line currents added together. On three wires, the line currents add to zero, just as with the open neutral.[^15] So the total does not change.\nSo the shared point can go anywhere. Put it on L3 itself. L3's meter then sees no voltage and reads zero. Leave it out, and the other two read the whole power. You need this only for the why, not to use the method.\n\n**5. What the two readings tell you**\nOn a balanced load, do the two meters read the same? Only at unity power factor.[^16] Each meter sees a line voltage and a line current. Even at unity power factor, these sit 30° apart.[^2] One meter's voltage is 30° ahead of its current, the other's 30° behind. So both read the same.\nNow let the current lag by an angle φ, said \"phi\". One meter's angle becomes 30° − φ. The other's becomes 30° + φ, so its reading falls.\nAt φ = 60°, that angle reaches 90°. The cosine of 90° is zero, so the meter reads zero. The cosine of 60° is 0.5, so this happens at a power factor of 0.5.[^3] Below 0.5, the angle passes 90° and the reading goes negative. Take its size away from the other reading.[^17]\nThe rule to remember, on a balanced load: equal readings mean unity power factor. One reading at zero means a power factor of 0.5. One negative reading means below 0.5.\n\n**6. Worked example: a motor on two wattmeters**\nSay a balanced 400 V motor draws 20 A at a power factor of 0.8. Two wattmeters read W_1 = 7.94 kW and W_2 = 3.14 kW. What power does the motor take?\n1. Write the rule: P = W_1 + W_2.\n2. Put in the readings: P = 7.94 kW + 3.14 kW.\n3. Add them: P = 11.08 kW, about 11.1 kW.\n4. Check with the three-phase power rule: P = √3 × VL × IL × cos φ.[^18] VL is the line voltage and IL the line current.\n5. Put in the motor's values: P = 1.732 × 400 V × 20 A × 0.8 = 11.1 kW. The two match.\nThe readings differ, so the power factor is below 1. Neither is zero or negative, so it is above 0.5.\nNow you: a balanced load gives W_1 = 3.22 kW and W_2 = −0.45 kW. So P = 3.22 kW − 0.45 kW = 2.77 kW. The negative reading means the power factor is below 0.5.\n\nSo a motor on three wires needs just two wattmeters to read all its power.\n\n**On three wires, two wattmeters read the total power, balanced or not. On a balanced load they read equal at unity power factor, and one reads zero at 0.5.[^3]**"
+  },
+  "analogy": {
+   "text": "Think of taking levels on site. You can measure every height from any datum you choose. Pick one of the points itself as the datum. Its own height is then zero, so it needs no reading. The two-wattmeter method does the same with voltage. It measures every voltage from line L3. So L3's meter would read zero, and you can leave it out.",
+   "breaks": "Heights work from any datum, with no conditions. The power total only stays the same when the three line currents add to zero. On three wires they must. On an unbalanced four-wire star, the neutral carries the leftover current. Then moving the datum changes the total, so you need three meters measured from the neutral."
+  },
+  "practice": {
+   "text": "**Safety first:** connect the meters with the supply isolated and proved dead. Check that each meter's current and voltage ratings suit the circuit.\n\n- Count the wires. Three wires need two wattmeters. Four wires with an unbalanced load need three.[^19]\n- For two wattmeters, put the current coils in L1 and L2. Take both voltage coils to L3.\n- For three wattmeters, put one current coil in each line. Take each voltage coil to the neutral.\n- Add the readings. If one reads negative, take its size away instead.[^20] A pointer meter that swings below zero is reading negative. Isolate, then swap its voltage coil leads to read it.\n- Use one wattmeter, times three, only on a load you know is balanced.\n\n**Rules of thumb:** use one meter fewer than the number of wires. On a balanced load, equal readings mean unity power factor. One reading at zero means a power factor of 0.5. One negative reading means below 0.5. Many ships use a three-wire 440 V system.[^6] There, two wattmeters read the power of any load.\n\n**Worked example:** a balanced motor on a 440 V three-wire supply draws 30 A at 0.8 power factor. Two wattmeters read 13.1 kW and 5.19 kW.\n1. Write the rule: P = W_1 + W_2.\n2. Put in the readings: P = 13.1 kW + 5.19 kW.\n3. Add them: P = 18.3 kW, the motor's power.\n4. Check with the three-phase power rule: P = 1.732 × 440 V × 30 A × 0.8.[^18]\n5. Work it out: P = 18.3 kW. The two match.\nThe readings differ and neither is negative. So the power factor is between 0.5 and 1.\n\n**Common mistakes**\n- Adding a negative reading as if it were positive. Take its size away.[^17]\n- Using one wattmeter times three on an unbalanced load. A small unbalance gives a big error.[^8]\n- Using two wattmeters on four wires with current in the neutral. You need three.[^14]\n- Taking the voltage coils to the neutral in the two-wattmeter method. Both go to the third line.[^9]\n- Reading unequal meters as a fault. On a balanced load they read equal only at unity power factor.[^16]"
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-wattmeter"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "UK Three-Phase Voltage: 400V or 415V? Explained · Energy Academy",
+    "url": "https://energyacademyuk.org/courses/electrical-science/three-phase-basics",
+    "quote": "In the UK, a three-phase supply is nominally 400 V measured between any two lines and 230 V from a line to neutral"
+   },
+   {
+    "n": 2,
+    "title": "Practical Works in General Electricity",
+    "url": "https://repository.enp.edu.dz/server/api/core/bitstreams/5eec50da-8229-47c9-bb96-fad915283d9c/content",
+    "quote": "It is not the angle between U and I, which differ by a further 30°. This is the commonest error in three-phase calculations."
+   },
+   {
+    "n": 3,
+    "title": "THREE-PHASE POWER MEASUREMENT",
+    "url": "https://akbis.gantep.edu.tr/yonetim/upload/files/51709-1519.pdf",
+    "quote": "For a power factor of 0.5, one of the two wattmeters will read zero."
+   },
+   {
+    "n": 4,
+    "title": "Choosing the Best Three-phase Power Measurement Method - Technical Articles",
+    "url": "https://eepower.com/technical-articles/choosing-the-best-three-phase-power-measurement-method",
+    "quote": "All three meters in Figure 1 would read the same when the load is balanced. So, only one wattmeter is needed, and the total power is three times the meter reading."
+   },
+   {
+    "n": 5,
+    "title": "Three-Phase Systems - Engineer Underground",
+    "url": "https://engineerunderground.com/resources/electronics/electrical-power/three-phase-systems",
+    "quote": "With kW and volts: I (A) = 1,000 × P (kW) ÷ (1.732 × V × cos φ)"
+   },
+   {
+    "n": 6,
+    "title": "Marine Electrical Knowledge",
+    "url": "https://dl.icdst.org/pdfs/files/0309b023f2fa7a4ab585cf0a8e52e732.pdf",
+    "quote": "Most ships have a 3-phase A.C., 3-wire, 440V insulated-neutral system."
+   },
+   {
+    "n": 7,
+    "title": "Choosing the Best Three-phase Power Measurement Method - Technical Articles",
+    "url": "https://eepower.com/technical-articles/choosing-the-best-three-phase-power-measurement-method",
+    "quote": "Figure 1 shows three wattmeters employed to measure the power in a Y-connected four-wire system with an unbalanced load."
+   },
+   {
+    "n": 8,
+    "title": "UNIT – II THREE PHASE BALANCED AND UNBALANCED CIRCUITS",
+    "url": "https://lbrce.ac.in/eee/eee_materials/Theory%20Subjects/NETWORK%20THEORY/NT-II%20UNIT-II%20NOTES.pdf",
+    "quote": "One-wattmeter method has a demerit that even a slight degree of unbalance in the load produces a large error in the measurement."
+   },
+   {
+    "n": 9,
+    "title": "Three-Phase Power Measurement Methods | Electrical A2Z",
+    "url": "https://electricala2z.com/electrical-power/three-phase-power-measurement-methods",
+    "quote": "The two meters have their current windings in any two lines and both voltage windings are connected to the third line."
+   },
+   {
+    "n": 10,
+    "title": "Practical Works in General Electricity",
+    "url": "https://repository.enp.edu.dz/server/api/core/bitstreams/5eec50da-8229-47c9-bb96-fad915283d9c/content",
+    "quote": "Two wattmeters are enough to measure the total active power of any three-wire three-phase load, balanced or not."
+   },
+   {
+    "n": 11,
+    "title": "Choosing the Best Three-phase Power Measurement Method - Technical Articles",
+    "url": "https://eepower.com/technical-articles/choosing-the-best-three-phase-power-measurement-method",
+    "quote": "It is seen that the two-wattmeter method measures the power delivered to a three-phase load, whether the load is Y- or Δ-connected, balanced or unbalanced."
+   },
+   {
+    "n": 12,
+    "title": "Choosing the Best Three-phase Power Measurement Method - Technical Articles",
+    "url": "https://eepower.com/technical-articles/choosing-the-best-three-phase-power-measurement-method",
+    "quote": "The two-wattmeter method is the most commonly used."
+   },
+   {
+    "n": 13,
+    "title": "Power measurement: wattmeter, two-wattmeter method and distorted waveforms",
+    "url": "https://electronics-engineering.com/en/power-measurement-wattmeter-two-wattmeter-method",
+    "quote": "With the neutral (four wires) three wattmeters are needed; without neutral (three wires) two are enough"
+   },
+   {
+    "n": 14,
+    "title": "Electric Circuits (9th Edition)",
+    "url": "https://scholar.cu.edu.eg/?q=tamermabdo%2Ffiles%2F3-phase_circuits.pdf",
+    "quote": "For a four-conductor circuit, we need three wattmeters if the three-phase circuit is unbalanced, but only two wattmeters if it is balanced, because in the latter case there is no current in the neutral line."
+   },
+   {
+    "n": 15,
+    "title": "UNIT – II THREE PHASE BALANCED AND UNBALANCED CIRCUITS",
+    "url": "https://lbrce.ac.in/eee/eee_materials/Theory%20Subjects/NETWORK%20THEORY/NT-II%20UNIT-II%20NOTES.pdf",
+    "quote": "If the system is a three-wire system, the currents flowing towards the load in the three lines must add to zero at any given instant."
+   },
+   {
+    "n": 16,
+    "title": "Three-Phase Power Measurement Methods | Electrical A2Z",
+    "url": "https://electricala2z.com/electrical-power/three-phase-power-measurement-methods",
+    "quote": "For a balanced load with unity power factor, both meter readings will be equal. For all other conditions, the meters will show different readings."
+   },
+   {
+    "n": 17,
+    "title": "Measuring Power and Energy: Wattmeters and Energy Meters",
+    "url": "http://examhike.com/electrical-engineering/power-and-energy-measurement",
+    "quote": "At power factor 0.5 one wattmeter reads zero; below 0.5 it reads negative and is subtracted."
+   },
+   {
+    "n": 18,
+    "title": "Three-phase electric power | IEEE Technology Navigator",
+    "url": "https://technav.ieee.org/topic/three-phase-electric-power",
+    "quote": "Total three-phase power equals three times the per-phase power, or equivalently, the product of the line-to-line voltage, line current, and the square root of three, multiplied by the power factor of the load."
+   },
+   {
+    "n": 19,
+    "title": "Measuring Power and Energy: Wattmeters and Energy Meters",
+    "url": "http://examhike.com/electrical-engineering/power-and-energy-measurement",
+    "quote": "A three-phase three-wire system therefore needs only two wattmeters, whether the load is balanced or not, and star or delta. A four-wire system needs three."
+   },
+   {
+    "n": 20,
+    "title": "Practical Works in General Electricity",
+    "url": "https://repository.enp.edu.dz/server/api/core/bitstreams/5eec50da-8229-47c9-bb96-fad915283d9c/content",
+    "quote": "P₂ is positive when cosφ > 0.5, zero when cosφ = 0.5 exactly, and negative when cosφ < 0.5, in which case the reading must be subtracted, not added."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: threephase -->\n<style>\n/* The three-phase canvas's drawing roles: every colour is a kit role, so dark mode follows. The three\n   phases are told apart by cat1, cat2 and cat3 (blue, orange, magenta: L1, L2, L3, always labelled, as in\n   the other three-phase pictures); a result (a line voltage, a line or neutral current, the total power)\n   is navy; red only for an overvoltage after an open neutral; amber only for the asked tag. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .halo { paint-order: stroke; stroke: var(--k-bg); stroke-width: 5px; stroke-linejoin: round; }   /* a label over a line: the ladder and argand canvases' halo */\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .wk { font-size: 16px; font-weight: 600; fill: var(--k-ink); }\n#scene .let { font-size: 17px; font-weight: 700; fill: var(--k-accent2); }\n#scene .letw { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .rd { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .qs { font-size: 17px; font-weight: 800; fill: var(--k-ink); }\n#scene .mot { font-size: 24px; font-weight: 800; fill: var(--k-ink); }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n/* The load diagram. */\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .lead { fill: none; stroke: var(--k-accent2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .res.hot { stroke: var(--k-warn); stroke-width: 3; }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .node { fill: var(--k-ink); }\n#scene .meter { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2.4; }\n#scene .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .plate { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: butt; }\n#scene .gang { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 3; }\n#scene .box { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n/* The phasors: one class pair per phase (line and head), and the result in navy. */\n#scene .a1 { stroke: var(--k-cat1); stroke-width: 4; stroke-linecap: round; }\n#scene .a2 { stroke: var(--k-cat2); stroke-width: 4; stroke-linecap: round; }\n#scene .a3 { stroke: var(--k-cat3); stroke-width: 4; stroke-linecap: round; }\n#scene .h1 { fill: var(--k-cat1); }\n#scene .h2 { fill: var(--k-cat2); }\n#scene .h3 { fill: var(--k-cat3); }\n#scene .i1 { stroke: var(--k-cat1); stroke-width: 2.6; stroke-linecap: round; }\n#scene .i2 { stroke: var(--k-cat2); stroke-width: 2.6; stroke-linecap: round; }\n#scene .i3 { stroke: var(--k-cat3); stroke-width: 2.6; stroke-linecap: round; }\n#scene .d1 { stroke: var(--k-cat1); stroke-width: 3.4; stroke-dasharray: 7 5; stroke-linecap: butt; }\n#scene .d2 { stroke: var(--k-cat2); stroke-width: 3.4; stroke-dasharray: 7 5; stroke-linecap: butt; }\n#scene .d3 { stroke: var(--k-cat3); stroke-width: 3.4; stroke-dasharray: 7 5; stroke-linecap: butt; }\n#scene .aN { stroke: var(--k-accent2); stroke-width: 4.4; stroke-linecap: round; }\n#scene .hN { fill: var(--k-accent2); }\n#scene .aNd { stroke: var(--k-accent2); stroke-width: 3; stroke-dasharray: 7 5; stroke-linecap: butt; }\n#scene .sup { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 5 4; }\n#scene .tri3 { fill: none; stroke: var(--k-strong); stroke-width: 1.4; stroke-dasharray: 3 4; }\n#scene .circ { fill: none; stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .ref { stroke: var(--k-muted); stroke-width: 1.3; stroke-dasharray: 3 3; }\n#scene .hub { fill: var(--k-ink); }\n#scene .np { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 3; }\n#scene .arc { fill: none; stroke: var(--k-ink); stroke-width: 1.8; }\n#scene .half { stroke: var(--k-ink); stroke-width: 1.6; stroke-dasharray: 4 4; }\n#scene .rt { fill: none; stroke: var(--k-ink); stroke-width: 1.4; }\n#scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; }\n#scene .grip { fill: var(--k-bg); fill-opacity: 0; stroke: none; cursor: grab; touch-action: none; }\n#scene .grip:active { cursor: grabbing; }\n#scene .grip:focus { outline: none; }\n#scene .grip:focus-visible { stroke: var(--k-accent); stroke-width: 3; }\n/* The waves and the power against time. */\n#scene .axis { stroke: var(--k-muted); stroke-width: 1.4; }\n#scene .zero { stroke: var(--k-strong); stroke-width: 1.2; }\n#scene .w1 { fill: none; stroke: var(--k-cat1); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .w2 { fill: none; stroke: var(--k-cat2); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .w3 { fill: none; stroke: var(--k-cat3); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .wN { fill: none; stroke: var(--k-accent2); stroke-width: 3.6; stroke-linejoin: round; }\n#scene .proj1 { stroke: var(--k-cat1); stroke-width: 1.3; stroke-dasharray: 4 4; }\n#scene .proj2 { stroke: var(--k-cat2); stroke-width: 1.3; stroke-dasharray: 4 4; }\n#scene .proj3 { stroke: var(--k-cat3); stroke-width: 1.3; stroke-dasharray: 4 4; }\n#scene .pen1 { fill: var(--k-cat1); stroke: var(--k-bg); stroke-width: 2; }\n#scene .pen2 { fill: var(--k-cat2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .pen3 { fill: var(--k-cat3); stroke: var(--k-bg); stroke-width: 2; }\n#scene .penN { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .seg1 { fill: var(--k-cat1); stroke: var(--k-bg); stroke-width: 1; }\n#scene .seg2 { fill: var(--k-cat2); stroke: var(--k-bg); stroke-width: 1; }\n#scene .seg3 { fill: var(--k-cat3); stroke: var(--k-bg); stroke-width: 1; }\n#scene .barbox { fill: none; stroke: var(--k-strong); stroke-width: 1.4; }\n/* The power triangle. */\n#scene .side { stroke: var(--k-accent2); stroke-width: 3.2; stroke-linecap: round; }\n#scene .sided { stroke: var(--k-accent2); stroke-width: 2.6; stroke-dasharray: 7 5; }\n#scene .bankA { stroke: var(--k-accent); stroke-width: 3; stroke-linecap: round; }\n#scene .bankH { fill: var(--k-accent); }\n#scene .step3 { fill: none; stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 3; }\n/* The rule's memory triangle (Module 1's, as Module 4 sized it for words). */\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .tlet { font-size: 26px; font-weight: 800; fill: var(--k-ink); }\n#scene .cover { fill: var(--k-accent2); }\n#scene .trule { font-size: 21px; font-weight: 700; fill: var(--k-accent2); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== Three-phase: Module 7's core canvas (Three-phase AC systems), lessons i1 to i6 =====\n   One canvas, two views. The three phases are always told apart by colour and name (L1, L2, L3); a result\n   (a line voltage, a line or neutral current, the total power) is navy; red is used only for an overvoltage\n   after an open neutral.\n\n   'turn' (lesson i1): the phasor star on the left, three equal arrows L1, L2 and L3 120° apart, turning\n   anticlockwise together (one turn, one cycle; Module 4's phasor, three times). Each tip's height is carried\n   across by a dashed line to a pen on its wave on the right, so the three waves run a third of a cycle apart.\n   The arrows and waves are line currents (each heater's current is in step with its voltage, so one arrow\n   shows both); the heaters are identical, Ipk peak and Rt each (example values). Optional: the neutral's\n   trace (the three currents added at each instant: flat at zero when they match), the arrows laid head to\n   tail (they close into a triangle), the peaks marked in order (the phase sequence, reversed by swapping two\n   lines), and two bands under it: the power of each heater, p = i²R, as humps that touch zero, adding to a\n   flat total (with a bar of the three at this instant, stacked), or the load itself: three heaters from the\n   lines to one star point and a neutral, each line's current at this instant as an arrow (size and way).\n\n   'pair' (lessons i2 to i6): frozen, nothing turns. On the left the load diagram: the supply's terminals\n   L1, L2, L3 (and N), the lines, and the load: a star (a Y of three loads meeting at the star point, the\n   neutral from there), a delta (three loads end to end in a triangle, a line to each corner, no neutral),\n   a comb (a star drawn as three loads in a row joined by a bar, the star point, for wattmeters), a box (any\n   load, for wattmeters) or a motor (IEC: a circle with M 3~), with meters and a capacitor bank. Each meter\n   shows its reading beside it. Or, in its place, the rule's memory triangle (CAH or TOA). On the right the\n   phasor diagram, a power triangle, or both. Under them, working lines.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file; a slider's range is fixed when made):\n     VP                          the supply's phase voltage in V (default 230)\n     VL                          the nominal line voltage in V (default none: √3 × VP, worked, 398.4 V from 230 V).\n                                 Lessons i3 to i6 set 400: line values then use 400 V and phase values 230 V, both\n                                 nominal, as the lessons do. While the VP slider is away from VP, √3 × VP is used.\n     VPslider: {min, max, step, value}   the phase voltage slider (default 100 to 260 V in 5 V steps, opening on VP)\n     loads: [I1, I2, I3]         what each star load draws at VP, in A (default [10, 10, 10]: example values). A\n                                 load's resistance is VP ÷ its current; 0 A means that load is off (no current).\n     load: {min, max, step}      each load slider's range in A (default 0 to 100 in 5 A steps). On a step showing the\n                                 'load' control the current arrows are sized to fit its top: keep it to what the lesson needs.\n     R                           every load's resistance in Ω, or [R1, R2, R3] (default none: from the loads).\n                                 In a delta, R1 is the load across L1 and L2, R2 across L2 and L3, R3 across L3 and L1.\n     pf: {min, max, step, value} the power factor slider (default 0.2 to 1 in 0.01 steps, opening on 1). Every load\n                                 takes this power factor, lagging (a heater: 1). On a step showing it, the current arrows\n                                 fit the current at its bottom, and the power triangle the kVAr at max(min, 0.6): keep\n                                 the range to what the lesson needs (a motor lesson: from about 0.6).\n     P                           the motor's power in kW (default 15); its current is P ÷ (√3 × VL × cos φ)\n     bank                        the capacitor bank in kVAr (default: what takes the motor from the pf slider's opening\n                                 value to the target, to 0.1 kVAr: 15 × (tan φ1 − tan φ2) = 4.4 kVAr from 0.85 to 0.95)\n     target                      the power factor the bank is sized for (default 0.95); the 'Qc' working uses it\n     Ipk, Rt                     'turn': each line's peak current in A (default 10) and each heater's resistance in\n                                 Ω (default 10): power peaks at Ipk² × Rt = 1000 W, the three total 1500 W\n     f                           the frequency in Hz (default 50; 60 on many ships): the time axis in ms\n     Imax                        the current the longest current arrow is drawn for, on every step (default: worked out\n                                 per step from its loads, R, connection and power factor, over the slider ranges in\n                                 view, so no arrow leaves its panel). Voltage and current arrows have their own scales.\n     turn                        seconds one turn takes on screen (default 4: 200 times slower at 50 Hz)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     view        'pair' (default) | 'turn'\n     controls    what Dan may use (default ['play'] in 'turn', none in 'pair'): any of\n                   'play' (Spin / Pause), 'ang' (a slider for the angle turned), 'drag' (drag L1's tip round)  [turn]\n                   'VP' (the phase voltage slider), 'load' (a choice of L1, L2 or L3 and one slider for that\n                   phase's load, in A at VP), 'neutral' (a switch: neutral connected), 'conn' (Star or Delta),\n                   'pf' (the power factor slider), 'bank' (the capacitor bank switch), 'swap' (swap L2 and L3),\n                   'watt' (One, Two or Three wattmeters). A slider the open question asks about is hidden. A control\n                   not in view holds the value the step gave it (or kept): only the controls in view move the canvas.\n     readouts    the card's readouts: any of 'VL', 'VP', 'IL', 'IP', 'IN', 'P' (kW), 'S' (kVA), 'Q' (kVAr),\n                 'pf' (the supply's power factor, after any bank), 'Wt' (the wattmeters added: W1 + W2 or\n                 W1 + W2 + W3, a negative reading taken away), 'i' (L1, L2, L3 and neutral currents at this\n                 instant, signed: four readouts), 'p' (the total power at this instant).\n                 ONE HOME PER QUANTITY PER LESSON: a quantity that any step lists here is never printed on the canvas\n                 in that lesson (its meter shows no reading, a result arrow or a triangle side shows just its name or\n                 unit, the load band no values, and a working line that prints it is left out). A quantity no step\n                 lists here has its home on the canvas. So pick, per lesson, a readout or the canvas for each.\n     ask         what the open question asks; its home shows \"?\" and nothing that gives it away shows:\n                   'VL' 'VP' 'IL' 'IP' 'IN' (a meter's display, the result arrow's label, the halves) |\n                   'P' 'S' 'Q' 'Qc' (the power triangle's side or the bank) | 'pf' (its slider) |\n                   'W1' 'W2' 'W3' 'Wt' (a wattmeter's display; its angle on the meters diagram) | 'angle' (the\n                   meters' angles) | 'VA' (the load voltages after an open neutral: the load arrows, the star\n                   point and every value) | 'iN' (the neutral trace and its pen, its arrow on the load band) |\n                   'i2' 'i3' (that line's arrow, name, wave, pen and value) | 'p' (the total power line, bar and label) |\n                   'seq' (the peaks' names and the order). The working lines hide while a question is open,\n                   and an open neutral's red marks too.\n                 Readouts show \"?\" by themselves.\n   'turn' keys:\n     deg         the angle turned, ωt, in degrees (default 0: L1 pointing right, its current 0; 90: L1 peaks)\n     spin        true: the arrows turn as the step opens\n     only        'L1' | 'L2' | 'L3': only that phase is loaded (the others carry nothing and are not drawn)\n     ntrace      true: the neutral's trace on the waves, navy (the three currents added at each instant)\n     tail        true: the arrows laid head to tail (they slide there as the step opens), the neutral the arrow\n                 from the first tail to the last head (none when they close)\n     seq         true: each wave's peak marked with its name, and \"order L1, L2, L3\" over the waves\n     swap        true: L2 and L3 swapped (the order becomes L1, L3, L2)\n     power       true: the power band under the waves\n     load        true: the load band (under the power band, if both: too tall for one step, pick one)\n     neutral     'none' on the load band: no neutral wire (a three-wire supply)\n   'pair' keys:\n     left        'circuit' (default) | 'rule' (the memory triangle in its place) | 'none'\n     right       'phasor' (default) | 'ptri' (the power triangle) | 'both' (a smaller phasor over a smaller\n                 power triangle) | 'rule' (the memory triangle 'rule' in the phasor panel's place, with the\n                 circuit still on the left; only while no question is open: while one is, the phasor diagram\n                 is drawn instead, so on a quiz step the triangle shows once he has answered) | 'none'\n     connect     'star' (default) | 'delta' | 'comb' | 'box' | 'motor'. Star and delta use the same three corners,\n                 so the 'conn' switch redraws the same loads either way. Wattmeters need comb, box or motor.\n     neutral     'closed' (default) | 'open' (the switch on the neutral, open: the star point floats) |\n                 'none' (a three-wire star; a box has none unless this says 'closed')\n     loads       [I1, I2, I3] in A at VP on entering the step (left out: kept as they were)\n     R           the loads' resistance in Ω for this step (a number or three), over LESSON.R\n     VP          the phase voltage on entering the step (left out: kept)\n     pf          the power factor on entering the step (left out: kept)\n     bank        true: the capacitor bank switched in (drawn on a motor whenever 'bank' is in controls or this is set)\n     ph          'L1' | 'L2' | 'L3': which load the load slider sets on entering the step\n     meters      any of 'IL' (an ammeter on L1), 'I3' (one on each line), 'IN' (on the neutral), 'VL' (a voltmeter\n                 between L1 and L2), 'VP' (a voltmeter across L2's load: star or delta)\n     watt        1 | 2 | 3: wattmeters W1 (in L1), W2 (in L2), W3 (in L3). Two: both voltage coils to L3; one or\n                 three: each voltage coil to the neutral. Each shows its reading in kW beside it.\n     phasor      what the phasor diagram shows:\n                   'V'      the three phase voltages V1, V2, V3, 120° apart (in a delta: the loads' voltages)\n                   'I'      the three currents (star: I1, I2, I3; delta: the load currents I12, I23, I31)\n                   'VI'     both, each current lagging its voltage by φ, the arc φ on L1 ('angle': its value)\n                   'sub'    the subtraction, drawn turned so its first arrow (V1 or I12) points straight up and sized\n                            to fill the panel, built up by 'build': 0 the star; 1 + the second arrow turned round\n                            (it swings round as the step opens); 2 + it slides head to tail onto the first arrow's\n                            tip, and the arrow closing the triangle appears ('angles': true marks 120° at the\n                            joint and 30° at each end of the base); 3 + the triangle halved: the half line from\n                            the joint, the right angle, the 30°s and each half's value (left out when the 'half'\n                            working shows it)\n                            'of': 'V' (star: V1 − V2 = VL, 30° ahead of V1) | 'I' (delta: I12 − I31 = IL, the line\n                            current at corner L1). With 'I' in a star, or 'V' in a delta, it is just 'I' or 'V'.\n                            Turned so its first arrow is upright, 'I' is not at the angle the 'I' and 'V' modes use.\n                   'sum'    the three line currents from the centre and the neutral current, navy, their sum;\n                            'chain': true lays them head to tail (they slide there as the step opens), the neutral\n                            the arrow closing the gap, labelled beside its middle, away from the chain (none, and\n                            \"IN = 0 A\", when they close; no label at all when they close and an IN meter or\n                            readout holds the value). While 'IN' is asked the closing arrow is not drawn: the gap\n                            and the \"IN = ?\" tag at the last head are the question.\n                   'float'  the supply's star point N and its three 230 V arrows (dashed) to the lines, and the\n                            load's star point (a ring): each load's voltage is the arrow from the ring to its line,\n                            its value at the line's end (\"off\" for a load set to 0 A), red past VP + 10% (253 V, the\n                            most the supply may be). Over the top line, under the two lower ones.\n                   'meters' for two wattmeters: what each sees, the line voltage V13 or V23, the line current I1\n                            or I2, and the angle between them (30° − φ and 30° + φ on a balanced load). Names and\n                            angle values have a background halo; each value is pushed out until it clears every\n                            arrow, arc and name (an arrow through its first figure would read as a minus sign).\n                 'values': true adds V1's value to its label. 'lineAngle': true ('VI', star) adds the line voltage\n                 V12 and the angle φ + 30° between it and I1 (the angle never to use).\n     ptri        with right 'ptri' or 'both': 'whole' (default: kW flat, kVAr upright, kVA the slope, φ at the\n                 corner; with the bank on, its kVAr down from the top and the new slope, dashed; when the new\n                 slope lies within 24 px of the flat side, or below it (leading), its label goes under the flat\n                 side and the kW label drops 18 px) | 'phases' (the\n                 same, with the three phases' small triangles stacked along the slope: each a third). A heater has\n                 no kVAr: its triangle lies flat, \"12 kVA, no kVAr\" over \"12 kW\".\n     rule        with left or right 'rule': 'CAH' (A on top, C and H side by side: A = C × H) | 'TOA' (O = T × A) |\n                 'VIR' (V on top, I and R side by side; cover I: I = V ÷ R, \"one over: divide\"; its key names\n                 the letters only, no values)\n     cover       the letter under the card; the rule left reads out under it\n     work        a list of working lines under the picture: 'half' (half of VL = cos 30° × VP, then VL = 2 × half;\n                 for a delta's currents, IL), 'VL' (VL = √3 × VP), 'IL' (IL = P ÷ (√3 × VL × cos φ), worked),\n                 'S' (S = P ÷ cos φ), 'Q' (kVAr = tan φ × kW), 'Qc' (Qc = P × (tan φ1 − tan φ2), from the slider's\n                 power factor to the target), 'P3' (P = 3 × VP × IP × cos φ), 'PL' (P = √3 × VL × IL × cos φ), 'W'\n                 (each wattmeter's reading: volts × amps × cos of its angle). With the bank on, 'IL' and 'S' use the\n                 supply's power factor after it.\n*/\nconst CANVAS = (function () {\n  // ---- constants: every number on the canvas is a control, one of these, or worked by a rule shown ----\n  var RAD = Math.PI / 180, SQ3 = Math.sqrt(3);\n  var NAMES = ['L1', 'L2', 'L3'];\n  var SX = 124, SY = 128, R0 = 86, WX0 = 250, WX1 = 548;     // 'turn': the star's centre and radius, the time axis\n  var TX = 36, YN = 262, ROWS = [60, 120, 180];               // 'pair': the supply's terminals, the rows of L1, L2, L3 and N\n  var TIP = [[265.6, 225], [205, 120], [144.4, 225]];         // the star's (and the delta's) corners, for L1, L2, L3\n  var SP = [205, 190];                                        // the star point\n  var RX0 = 284, RX1 = 560;                                   // the right-hand panel\n  var BASE = [90, -30, 210];                                  // where V1, V2 and V3 point when frozen (degrees, anticlockwise from right)\n  var TWEEN = 1.6;                                            // seconds an arrow takes to turn round or slide head to tail\n  var OVER = 1.1;                                             // the supply's upper limit: +10% (ENA statutory information)\n\n  var cfg, card, svg, art, gripA, anim, spinBtn;\n  var C = {}, RO = {};\n  var last = null;\n  var ang = 0, seenAng = null, setAng = { snap: null, exact: 0 }, wasAsking = false, spinning = false;\n  var tw = 1;   // how far the step's construction has moved, 0 to 1 (an arrow turning round, or sliding head to tail)\n  // A control not in view holds the value the step gave it: only the controls Dan can see move the model.\n  var held = {}, GOV = { VP: 'VP', L1: 'load', L2: 'load', L3: 'load', pf: 'pf', conn: 'conn', neutral: 'neutral', bank: 'bank', swap: 'swap', watt: 'watt' };\n  function eff(p, s) {\n    var w = want(s), q = Object.assign({}, p);\n    Object.keys(GOV).forEach(function (k) { if (!has(w, GOV[k]) && held[k] !== undefined) q[k] = held[k]; });\n    return q;\n  }\n  // One home per quantity per lesson: one that any step lists in its readouts is never printed on the canvas.\n  var ro = {};\n  function inRO(q) { return !!ro[q]; }\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function has(list, x) { return Array.isArray(list) && list.indexOf(x) >= 0; }\n\n  // ---- numbers as the canvas writes them ----\n  function num(v) {   // three figures at most, no trailing zeros, a true minus\n    if (!isFinite(v)) return '—';\n    if (Math.abs(v) < 1e-9) return '0';\n    var s = String(+(+v).toPrecision(3));\n    if (/e/.test(s)) s = String(Math.round(v));\n    return s.replace('-', '−');\n  }\n  function dp1(v) { var r = Math.round(v * 10) / 10; return (Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(1)).replace('-', '−'); }\n  function volts(v) { return (Math.abs(v) >= 100 ? dp1(v) : num(v)) + ' V'; }   // 398.4 V, 230 V, 66.7 V\n  function volts3(v) { return num(v) + ' V'; }                                    // 333 V (an open neutral's shares)\n  function amps(v) { return num(v) + ' A'; }\n  function kw(w, unit) { return num(w / 1000) + ' ' + (unit || 'kW'); }\n  function watts(w) { return num(w) + ' W'; }\n  function degs(d) { return num(d) + '°'; }\n  function pf2(v) { return (Math.round(v * 100) / 100).toFixed(2); }\n  function thou(w) { return String(Math.round(w)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' '); }   // 15 000\n\n  // ---- complex numbers, [re, im]: phasors in volts or amps ----\n  function pol(m, d) { return [m * Math.cos(d * RAD), m * Math.sin(d * RAD)]; }\n  function cad(a, b) { return [a[0] + b[0], a[1] + b[1]]; }\n  function csb(a, b) { return [a[0] - b[0], a[1] - b[1]]; }\n  function cml(a, b) { return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]; }\n  function cdv(a, b) { var d = b[0] * b[0] + b[1] * b[1]; return d ? [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d] : [0, 0]; }\n  function cab(a) { return Math.hypot(a[0], a[1]); }\n  function cdeg(a) { return Math.atan2(a[1], a[0]) / RAD; }\n  function csc(a, k) { return [a[0] * k, a[1] * k]; }\n  function cj(a) { return [a[0], -a[1]]; }\n  function csum(list) { return list.reduce(cad, [0, 0]); }\n\n  // ---- the model ----\n  function onlyOf(s) { return s && s.only ? NAMES.indexOf(s.only) : -1; }\n  function wattOf(p, s) { return has(want(s), 'watt') ? +p.watt || 0 : +(s.watt || 0); }\n  // The circuit as it stands: the supply, the loads, every current, the power and the meters.\n  function circuit(p, s, cf) {\n    cf = cf || cfg; s = s || {};\n    var conn = /^(motor|box|comb)$/.test(s.connect) ? s.connect : (p.conn === 'delta' ? 'delta' : 'star');\n    var Vp = +p.VP;\n    var Vl = cf.VL != null && Math.abs(Vp - cf.VP) < 1e-9 ? cf.VL : SQ3 * Vp;\n    var nst = conn === 'delta' || conn === 'motor' || s.neutral === 'none' || (conn === 'box' && s.neutral == null) ? 'none' : (p.neutral ? 'closed' : 'open');\n    var th = p.swap ? [90, 210, -30] : BASE.slice();\n    var u = th.map(function (d) { return pol(1, d); });\n    var Vph = u.map(function (x) { return csc(x, Vp); });\n    var pf = Math.min(1, Math.max(0, +p.pf)), phi = Math.acos(pf) / RAD;\n    var Iset = [+p.L1, +p.L2, +p.L3];\n    var Rsrc = s.R != null ? s.R : (s.loads != null ? null : cf.R);\n    var R = [0, 1, 2].map(function (k) {\n      if (Rsrc != null) return +(Array.isArray(Rsrc) ? Rsrc[k] : Rsrc);\n      return Iset[k] > 0 ? cf.VP / Iset[k] : Infinity;\n    });\n    var Y = R.map(function (r) { return isFinite(r) && r > 0 ? cdv([1, 0], pol(r, phi)) : [0, 0]; });\n    var c = { conn: conn, nst: nst, Vp: Vp, Vl: Vl, th: th, u: u, Vph: Vph, pf: pf, phi: phi, R: R, Iset: Iset, VN: [0, 0], IN: [0, 0], watt: wattOf(p, s), bankOn: !!p.bank, fromR: Rsrc != null };\n    if (conn === 'delta') {\n      c.Ve = [csb(u[0], u[1]), csb(u[1], u[2]), csb(u[2], u[0])].map(function (x) { return csc(x, Vl / SQ3); });\n      c.Ie = c.Ve.map(function (v, k) { return cml(v, Y[k]); });\n      c.I = [csb(c.Ie[0], c.Ie[2]), csb(c.Ie[1], c.Ie[0]), csb(c.Ie[2], c.Ie[1])];   // each line: the load leaving its corner less the load arriving\n      c.Vload = c.Ve;\n    } else if (conn === 'motor') {\n      var Pw = cf.P * 1000, Qm = Pw * Math.tan(phi * RAD), Qc = c.bankOn ? cf.bank * 1000 : 0, Qn = Qm - Qc;\n      var Sv = Math.hypot(Pw, Qn);\n      c.Pm = Pw; c.Qm = Qm; c.Qc = Qc; c.phis = Math.atan2(Qn, Pw) / RAD; c.Im = Pw / (SQ3 * Vl * pf);\n      c.I = th.map(function (d) { return pol(Sv / (SQ3 * Vl), d - c.phis); });\n      c.Ie = c.I; c.Vload = Vph;\n    } else {\n      if (nst === 'closed') {\n        c.Vload = Vph;\n        c.I = Vph.map(function (v, k) { return cml(v, Y[k]); });\n        c.IN = csum(c.I);\n      } else {   // no neutral: the star point floats to where the three currents add to zero\n        var sy = csum(Y), sv = csum(Vph.map(function (v, k) { return cml(v, Y[k]); }));\n        c.VN = cab(sy) > 1e-12 ? cdv(sv, sy) : [0, 0];\n        c.Vload = Vph.map(function (v) { return csb(v, c.VN); });\n        c.I = c.Vload.map(function (v, k) { return cml(v, Y[k]); });\n      }\n      c.Ie = c.I;\n    }\n    if (conn === 'motor') { c.P = c.Pm; c.Q = c.Qm - c.Qc; }\n    else { var Sc = csum(c.Vload.map(function (v, k) { return cml(v, cj(c.Ie[k])); })); c.P = Sc[0]; c.Q = Sc[1]; }\n    c.S = Math.hypot(c.P, c.Q); c.pfs = c.S > 1e-9 ? c.P / c.S : 1;\n    // The wattmeters: each reads its own voltage × its current × the cosine of the angle between them.\n    c.V13 = csc(csb(u[0], u[2]), Vl / SQ3); c.V23 = csc(csb(u[1], u[2]), Vl / SQ3);\n    if (c.watt === 2) c.W = [cml(c.V13, cj(c.I[0]))[0], cml(c.V23, cj(c.I[1]))[0], 0];\n    else c.W = [0, 1, 2].map(function (k) { return k < c.watt ? cml(Vph[k], cj(c.I[k]))[0] : 0; });\n    c.Wt = c.W[0] + c.W[1] + c.W[2];\n    return c;\n  }\n  // A load's voltage, as shown: in a star with no neutral it is the arrow from the floating star point to its\n  // line. Worked on a supply with exactly VL between lines; within 0.4% of the phase voltage it reads VP.\n  function loadV(c, k) {\n    if (c.conn === 'delta') return c.Vl;\n    var r = cab(c.Vload[k]) / c.Vp;\n    return Math.abs(r - 1) < 0.004 ? c.Vp : r * c.Vl / SQ3;\n  }\n  // 'turn': the line currents and the heaters' power at the angle turned a.\n  function inst(a, swap, only, cf) {\n    cf = cf || cfg;\n    var off = swap ? [0, -240, -120] : [0, -120, -240];\n    var i = off.map(function (o, k) { return only >= 0 && k !== only ? 0 : cf.Ipk * Math.sin((a + o) * RAD); });\n    var pw = i.map(function (x) { return x * x * cf.Rt; });\n    return { i: i, iN: i[0] + i[1] + i[2], p: pw, pt: pw[0] + pw[1] + pw[2], off: off };\n  }\n  function solve(p, s) {\n    var c = circuit(p, s), t = inst(+p.ang, !!p.swap, onlyOf(s));\n    return { oVL: c.Vl, oVP: c.conn === 'delta' ? c.Vl : c.Vp, oIL: cab(c.I[0]), oIP: cab(c.Ie[0]), oIN: cab(c.IN),\n      oP: c.P / 1000, oS: c.S / 1000, oQ: c.Q / 1000, opf: c.pfs, oWt: c.Wt / 1000,\n      oi1: t.i[0], oi2: t.i[1], oi3: t.i[2], oiN: t.iN, op: t.pt };\n  }\n\n  // ---- what the step shows ----\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function view(s) { return s.view === 'turn' ? 'turn' : 'pair'; }\n  function want(s) { return s.controls || (view(s) === 'turn' ? ['play'] : []); }\n  function works(s) { return Array.isArray(s.work) ? s.work : s.work ? [String(s.work)] : []; }\n  function metersOf(s) { return Array.isArray(s.meters) ? s.meters : []; }\n  function modeOf(s, c) {\n    var m = s.phasor || 'V';\n    if (m === 'sub' && ((s.of === 'I') !== (c.conn === 'delta'))) m = s.of === 'I' ? 'I' : 'V';\n    return m;\n  }\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function poly(pts) { return 'M' + pts.map(function (q) { return r1(q[0]) + ' ' + r1(q[1]); }).join('L'); }\n  function lerp(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }\n  function tagW(text) { return Math.round(String(text).length * 9.2 + 18); }\n  function askTag(g, x, y, w, text, anchor) {   // a \"?\" on an amber tag, centred on x (or ending at x, or starting at x)\n    var x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2;\n    add(g, 'rect', { class: 'askbox', x: r1(x0), y: r1(y - 14), width: w, height: 28, rx: 7 });\n    add(g, 'text', { class: 'qs', x: r1(x0 + w / 2), y: r1(y + 6), 'text-anchor': 'middle' }, text);\n  }\n  function arrow(g, cls, hcls, p, q, head) {\n    var dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), h = head || 12;\n    if (L < h + 2) return false;\n    var ux = dx / L, uy = dy / L, bx = q[0] - ux * h, by = q[1] - uy * h, w = h * 0.5;\n    add(g, 'line', { class: cls, x1: r1(p[0]), y1: r1(p[1]), x2: r1(bx + ux), y2: r1(by + uy) });\n    add(g, 'path', { class: hcls, d: 'M' + r1(q[0]) + ' ' + r1(q[1]) + 'L' + r1(bx - uy * w) + ' ' + r1(by + ux * w) + 'L' + r1(bx + uy * w) + ' ' + r1(by - ux * w) + 'Z' });\n    return true;\n  }\n  // A label just beyond the point `at`, outward along the screen direction `dir`.\n  function lab(g, at, dir, text, cls, gap, mid) {\n    gap = gap == null ? 12 : gap;\n    var L = Math.hypot(dir[0], dir[1]) || 1, dx = dir[0] / L, dy = dir[1] / L;\n    var anchor = mid ? 'middle' : dx > 0.38 ? 'start' : dx < -0.38 ? 'end' : 'middle';\n    var x = at[0] + dx * gap, y = at[1] + dy * gap + 6;\n    if (anchor === 'middle') y = at[1] + (dy > 0 ? gap + 14 : -gap + 2);\n    add(g, 'text', { class: cls || 'tb', x: r1(x), y: r1(y), 'text-anchor': anchor }, text);\n    return { x: x, y: y, anchor: anchor, w: String(text).length * 8.6 };\n  }\n  function labAsk(g, at, dir, text, gap, mid) {   // the same place, as an amber \"?\" tag\n    gap = gap == null ? 12 : gap;\n    var L = Math.hypot(dir[0], dir[1]) || 1, dx = dir[0] / L, dy = dir[1] / L, w = tagW(text);\n    var anchor = mid ? 'middle' : dx > 0.38 ? 'start' : dx < -0.38 ? 'end' : 'middle';\n    var x = at[0] + dx * gap, y = at[1] + dy * gap;\n    if (anchor === 'middle') y = at[1] + (dy > 0 ? gap + 10 : -gap - 6);\n    askTag(g, x, y, w, text, anchor === 'middle' ? null : anchor);\n  }\n  // The unit normal of the segment p→q (screen) on the side away from the point opp.\n  function outN(p, q, opp) {\n    var dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, n = [-dy / L, dx / L];\n    var mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;\n    if (n[0] * (opp[0] - mx) + n[1] * (opp[1] - my) > 0) n = [-n[0], -n[1]];\n    return n;\n  }\n  function scr(O, z, k) { return [O[0] + z[0] * k, O[1] - z[1] * k]; }   // a phasor (volts or amps × k) on screen\n  function dirOf(z) { return [z[0], -z[1]]; }                            // its direction on screen\n  // An arc at O from screen angle a0 to a1 (degrees, anticlockwise from right), the shorter way round.\n  function arcPath(O, r, a0, a1) {\n    var d = ((a1 - a0) % 360 + 540) % 360 - 180, p = [O[0] + r * Math.cos(a0 * RAD), O[1] - r * Math.sin(a0 * RAD)], q = [O[0] + r * Math.cos((a0 + d) * RAD), O[1] - r * Math.sin((a0 + d) * RAD)];\n    return { d: 'M' + r1(p[0]) + ' ' + r1(p[1]) + 'A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 0 : 1) + ' ' + r1(q[0]) + ' ' + r1(q[1]), mid: a0 + d / 2, span: Math.abs(d) };\n  }\n  // An angle's arc, and its label: in the wedge, beyond the arc (or at radius `at`); or, `out`, just outside\n  // the wedge past its a0 side, clear of that arrow.\n  function angLabel(g, O, r, a0, a1, text, cls, at, out) {\n    var A = arcPath(O, r, a0, a1);\n    if (A.span < 3) return;\n    add(g, 'path', { class: 'arc', d: A.d });\n    var hw = (text == null ? 0 : String(text).length * 4.4) + 7, half = Math.min(A.span, 150) * RAD / 2;\n    var rr = at || Math.min(Math.max(r + 16, hw / Math.tan(half)), r + 52), dirA = A.mid;\n    if (out) {\n      var away = A.mid > a0 ? -1 : 1, d0 = ((A.mid - a0) % 360 + 540) % 360 - 180;\n      away = d0 > 0 ? -1 : 1;\n      rr = r + 20;\n      dirA = a0 + away * Math.asin(Math.min(0.9, (hw * 0.95 + 5) / rr)) / RAD;\n    }\n    var at = [O[0] + rr * Math.cos(dirA * RAD), O[1] - rr * Math.sin(dirA * RAD) + 6];\n    if (text != null) add(g, 'text', { class: cls || 'tb', x: r1(at[0]), y: r1(at[1]), 'text-anchor': 'middle' }, text);\n    return at;\n  }\n  function display(g, x, y, text, asked) {   // a meter's reading, centred on (x, y)\n    if (asked) { askTag(g, x, y, 44, '?'); return; }\n    var w = Math.max(54, Math.round(String(text).length * 9.6 + 14));\n    add(g, 'rect', { class: 'disp', x: r1(x - w / 2), y: r1(y - 13), width: w, height: 26, rx: 5 });\n    add(g, 'text', { class: 'rd', x: r1(x), y: r1(y + 6), 'text-anchor': 'middle' }, text);\n  }\n  function meter(g, x, y, letter, r) {\n    add(g, 'circle', { class: 'meter', cx: r1(x), cy: r1(y), r: r || 13 });\n    add(g, 'text', { class: letter.length > 1 ? 'letw' : 'let', x: r1(x), y: r1(y + 6), 'text-anchor': 'middle' }, letter);\n  }\n  function resistor(g, cx, cy, deg, len, hot) {   // IEC: a rectangle, turned to lie along its wire\n    var co = Math.cos(deg * RAD), si = Math.sin(deg * RAD), h = 7.5, l = len / 2;\n    var pts = [[-l, -h], [l, -h], [l, h], [-l, h]].map(function (q) { return [cx + q[0] * co - q[1] * si, cy + q[0] * si + q[1] * co]; });\n    add(g, 'path', { class: 'res' + (hot ? ' hot' : ''), d: poly(pts) + 'Z' });\n  }\n  // Labels the dashed lines from the tips must not cross: each is noted as a box, and such a line is\n  // drawn in pieces around the boxes at its height (Module 4's way).\n  var boxes = [];\n  function note(x, y, text, anchor, w) {\n    w = w || String(text).length * 8.8 + 4;\n    var x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;\n    boxes.push({ x0: x0 - 4, x1: x0 + w + 4, y0: y - 16, y1: y + 5 });\n  }\n  function hline(g, cls, xa, xb, y) {\n    var segs = [[Math.min(xa, xb), Math.max(xa, xb)]];\n    boxes.forEach(function (b) {\n      if (y < b.y0 || y > b.y1) return;\n      var out = [];\n      segs.forEach(function (sg) {\n        if (b.x1 <= sg[0] || b.x0 >= sg[1]) { out.push(sg); return; }\n        if (b.x0 > sg[0]) out.push([sg[0], b.x0]);\n        if (b.x1 < sg[1]) out.push([b.x1, sg[1]]);\n      });\n      segs = out;\n    });\n    segs.forEach(function (sg) { if (sg[1] - sg[0] > 3) add(g, 'line', { class: cls, x1: r1(sg[0]), y1: r1(y), x2: r1(sg[1]), y2: r1(y) }); });\n  }\n\n  // ---- the rule's triangle (CLAUDE.md: a corner holds one quantity or one plain constant) ----\n  // Module 1's drawTriangle, its corners given as a list and sized for words (as Module 4 has it).\n  function drawTriangle(g, L3, cover, cx, ty) {\n    var top = L3[0], lf = L3[1], rt = L3[2], cov = cover != null && L3.indexOf(String(cover)) >= 0 ? String(cover) : '';\n    var w = 190, h = 136, mid = ty + h * 0.52, bot = ty + h;\n    add(g, 'path', { class: 'tri', d: 'M' + cx + ' ' + ty + 'L' + (cx + w / 2) + ' ' + bot + 'L' + (cx - w / 2) + ' ' + bot + 'Z' });\n    add(g, 'line', { class: 'tri', x1: r1(cx - w * 0.27), y1: r1(mid), x2: r1(cx + w * 0.27), y2: r1(mid) });\n    add(g, 'line', { class: 'tri', x1: cx, y1: r1(mid), x2: cx, y2: bot });\n    var spots = {}; spots[top] = [cx, mid - 12]; spots[lf] = [cx - w * 0.24, bot - 16]; spots[rt] = [cx + w * 0.24, bot - 16];\n    [top, lf, rt].forEach(function (k) {\n      var at = spots[k];\n      if (k === cov) add(g, 'rect', { class: 'cover', x: r1(at[0] - 18), y: r1(at[1] - 21), width: 36, height: 28, rx: 6 });\n      else add(g, 'text', { class: 'tlet', x: r1(at[0]), y: r1(at[1]), 'text-anchor': 'middle' }, k);\n    });\n    var rule = !cov || cov === top ? top + ' = ' + lf + ' × ' + rt : cov === lf ? lf + ' = ' + top + ' ÷ ' + rt : rt + ' = ' + top + ' ÷ ' + lf;\n    add(g, 'text', { class: 'ta', x: cx, y: ty - 12, 'text-anchor': 'middle' }, cov ? 'cover ' + cov : 'the triangle');\n    add(g, 'text', { class: 'trule', x: cx, y: bot + 30, 'text-anchor': 'middle' }, rule);\n    if (cov) add(g, 'text', { class: 'tm', x: cx, y: bot + 54, 'text-anchor': 'middle' }, cov === top ? 'side by side: multiply' : 'one over: divide');\n    return bot + 60;\n  }\n\n  // ================= the 'turn' view =================\n  function drawTurn(L, s, p, ask) {\n    var a = ((ang % 360) + 360) % 360, only = onlyOf(s), t = inst(a, !!p.swap, only);\n    var on = [0, 1, 2].map(function (k) { return only < 0 || k === only; });\n    var pk = cfg.Ipk, kk = R0 / pk, yv = function (i) { return SY - kk * i; };\n    var xu = function (d) { return WX0 + d / 360 * (WX1 - WX0); };\n    var e = K.ease(Math.min(1, Math.max(0, tw)));\n    // The star: its circle (the peak), the 0° line, the arrows (or laid head to tail).\n    add(L.back, 'circle', { class: 'circ', cx: SX, cy: SY, r: R0 });\n    add(L.back, 'line', { class: 'ref', x1: SX, y1: SY, x2: SX + R0 + 8, y2: SY });\n    var tip = t.off.map(function (o) { return [SX + R0 * Math.cos((a + o) * RAD), SY - R0 * Math.sin((a + o) * RAD)]; });\n    var vec = tip.map(function (q) { return [q[0] - SX, q[1] - SY]; });\n    var start = [[SX, SY], [SX, SY], [SX, SY]];\n    if (s.tail) {\n      var k1 = on[0] ? vec[0] : [0, 0], k2 = cad(k1, on[1] ? vec[1] : [0, 0]);\n      start = [[SX, SY], lerp([SX, SY], [SX + k1[0], SY + k1[1]], e), lerp([SX, SY], [SX + k2[0], SY + k2[1]], e)];\n    }\n    var ends = [0, 1, 2].map(function (k) { return [start[k][0] + vec[k][0], start[k][1] + vec[k][1]]; });\n    // While 'i2' or 'i3' is asked, that phase is left out of the picture: its arrow, name, wave, pen and value\n    // (its arrow's height and its wave would show the answer).\n    var hide = { i2: 1, i3: 2 }[ask];\n    [2, 1, 0].forEach(function (k) { if (on[k] && hide !== k) arrow(L.front, 'a' + (k + 1), 'h' + (k + 1), start[k], ends[k]); });\n    add(L.front, 'circle', { class: 'hub', cx: SX, cy: SY, r: 3.5 });\n    // Each arrow's name: beyond its tip, or (laid head to tail) beside it, away from the triangle.\n    var cen = [SX, SY];\n    if (s.tail && e >= 1) { var pts = [[SX, SY]].concat(ends.filter(function (q, k) { return on[k]; })); cen = [pts.reduce(function (z, q) { return z + q[0]; }, 0) / pts.length, pts.reduce(function (z, q) { return z + q[1]; }, 0) / pts.length]; }\n    [0, 1, 2].forEach(function (k) {\n      if (!on[k] || hide === k) return;\n      var r = s.tail && e >= 1 ? lab(L.labels, lerp(start[k], ends[k], 0.5), outN(start[k], ends[k], cen), NAMES[k], 'tb', 10) : lab(L.labels, ends[k], vec[k], NAMES[k], 'tb', k === 0 && has(want(s), 'drag') && !ask ? 17 : 12);\n      note(r.anchor === 'end' ? r.x : r.anchor === 'middle' ? r.x : r.x, r.y, NAMES[k], r.anchor, 20);\n    });\n    var drag = has(want(s), 'drag') && !ask && !s.tail;\n    if (drag && on[0]) add(L.front, 'circle', { class: 'ring', cx: r1(ends[0][0]), cy: r1(ends[0][1]), r: 13 });\n\n    // The time axis and the waves.\n    add(L.mid, 'line', { class: 'axis', x1: WX0, y1: SY - R0 - 4, x2: WX0, y2: SY + R0 + 4 });\n    add(L.mid, 'line', { class: 'zero', x1: WX0, y1: SY, x2: WX1, y2: SY });\n    for (var q = 1; q <= 4; q++) add(L.mid, 'line', { class: 'axis', x1: r1(xu(90 * q)), y1: SY - (q % 2 ? 3 : 5), x2: r1(xu(90 * q)), y2: SY + (q % 2 ? 3 : 5) });\n    var half = 1000 / (2 * cfg.f), tickY = SY + R0 + 26;\n    add(L.labels, 'text', { class: 'tm', x: WX0, y: tickY, 'text-anchor': 'middle' }, '0');\n    add(L.labels, 'text', { class: 'tm', x: r1(xu(180)), y: tickY, 'text-anchor': 'middle' }, num(half));\n    add(L.labels, 'text', { class: 'tm', x: WX1, y: tickY, 'text-anchor': 'end' }, num(2 * half) + ' ms');\n    add(L.labels, 'text', { class: 'ta', x: WX0, y: 22 }, 'current (A)');\n    add(L.labels, 'text', { class: 'tm', x: WX0 - 8, y: r1(yv(pk) + 5), 'text-anchor': 'end' }, num(pk));\n    add(L.labels, 'text', { class: 'tm', x: WX0 - 8, y: r1(yv(-pk) + 5), 'text-anchor': 'end' }, num(-pk));\n    [yv(pk), yv(-pk)].forEach(function (ty) { note(WX0 - 4, ty + 5, '−10', 'end', 34); });\n    add(L.mid, 'line', { class: 'axis', x1: WX0 - 5, y1: r1(yv(pk)), x2: WX0, y2: r1(yv(pk)) });\n    add(L.mid, 'line', { class: 'axis', x1: WX0 - 5, y1: r1(yv(-pk)), x2: WX0, y2: r1(yv(-pk)) });\n    var wave = function (fn) { var pts = []; for (var j = 0; j <= 96; j++) { var d = 360 * j / 96; pts.push([xu(d), yv(fn(d))]); } return poly(pts); };\n    [0, 1, 2].forEach(function (k) { if (on[k] && hide !== k) add(L.mid, 'path', { class: 'w' + (k + 1), d: wave(function (d) { return pk * Math.sin((d + t.off[k]) * RAD); }) }); });\n    var hideN = ask === 'iN';\n    if (s.ntrace && !hideN) {\n      add(L.mid, 'path', { class: 'wN', d: wave(function (d) { var z = 0; for (var k = 0; k < 3; k++) if (on[k]) z += pk * Math.sin((d + t.off[k]) * RAD); return z; }) });\n      var yEnd = yv(on.reduce(function (z, o, k) { return z + (o ? pk * Math.sin((360 + t.off[k]) * RAD) : 0); }, 0));\n      add(L.labels, 'text', { class: 'tn', x: WX1 - 4, y: r1(yEnd - 8), 'text-anchor': 'end' }, 'N');\n    }\n    // The pens at this instant, and each tip's height carried across to its pen.\n    var penX = xu(a);\n    [0, 1, 2].forEach(function (k) {\n      if (!on[k] || hide === k) return;\n      add(L.front, 'circle', { class: 'pen' + (k + 1), cx: r1(penX), cy: r1(yv(t.i[k])), r: 5 });\n    });\n    if (s.ntrace && !hideN) add(L.front, 'circle', { class: 'penN', cx: r1(penX), cy: r1(yv(t.iN)), r: 4.5 });\n    // The order of the peaks (the phase sequence).\n    var order = [0, 1, 2].filter(function (k) { return on[k]; }).sort(function (i, j) { return ((90 - t.off[i]) % 360) - ((90 - t.off[j]) % 360); });\n    if (s.seq) {\n      if (ask === 'seq') askTag(L.labels, WX1, 16, tagW('order ?'), 'order ?', 'end');\n      else {\n        add(L.labels, 'text', { class: 'tb', x: WX1, y: 22, 'text-anchor': 'end' }, 'order ' + order.map(function (k) { return NAMES[k]; }).join(', '));\n        order.forEach(function (k) {\n          var d = ((90 - t.off[k]) % 360 + 360) % 360, x = xu(d);\n          add(L.front, 'circle', { class: 'pen' + (k + 1), cx: r1(x), cy: r1(yv(pk)), r: 5 });\n          add(L.labels, 'text', { class: 'tb', x: r1(x), y: r1(yv(pk) + 26), 'text-anchor': 'middle' }, NAMES[k]);\n          note(x, yv(pk) + 26, NAMES[k], 'middle', 20);\n        });\n      }\n    } else if (only >= 0) add(L.labels, 'text', { class: 'tm', x: WX1, y: 22, 'text-anchor': 'end' }, NAMES.filter(function (n, k) { return !on[k]; }).join(' and ') + ' carry no load');\n    if (!s.tail) [0, 1, 2].forEach(function (k) { if (on[k] && hide !== k) hline(L.mid, 'proj' + (k + 1), ends[k][0], penX, ends[k][1]); });\n    var bottom = tickY + 6;\n    if (has(want(s), 'play') || s.spin) { add(L.labels, 'text', { class: 'tm', x: WX1, y: tickY + 22, 'text-anchor': 'end' }, 'shown ' + num(cfg.turn * cfg.f) + ' times slower'); bottom = tickY + 28; }\n\n    // The power band: each heater's p = i²R, and their total.\n    if (s.power) bottom = drawPowerBand(L, s, t, on, a, ask, bottom + 16, xu);\n    if (s.load) bottom = drawLoadBand(L, s, t, on, ask, bottom + 22);\n\n    // The grip on L1's tip.\n    gripA.setAttribute('cx', r1(ends[0][0])); gripA.setAttribute('cy', r1(ends[0][1]));\n    gripA.style.display = drag && on[0] ? '' : 'none';\n    gripA.setAttribute('tabindex', drag && on[0] ? '0' : '-1');\n    gripA.setAttribute('aria-valuenow', String(Math.round(a)));\n\n    var words = 'Three arrows, L1, L2 and L3, 120 degrees apart, turning together about the centre of a circle, now ' + Math.round(a) + ' degrees round. Each tip\\'s height is carried across to its current wave against time; the waves are a third of a cycle apart.';\n    if (only >= 0) words = 'Only ' + NAMES[only] + ' is loaded: one arrow, turning, and its current wave.';\n    if (s.tail) words += ' The arrows are laid head to tail' + (only < 0 ? ' and close into a triangle.' : '.');\n    if (hide != null) words += ' ' + NAMES[hide] + '\\'s arrow and wave are hidden: its current is the question.';\n    if (s.ntrace) words += hideN ? ' The neutral current is the question.' : ' The neutral\\'s current, the three added at each instant, is drawn too.';\n    if (s.seq) words += ask === 'seq' ? ' The order of the peaks is the question.' : ' The peaks come in the order ' + order.map(function (k) { return NAMES[k]; }).join(', ') + '.';\n    if (s.power) words += ' Under it, each heater\\'s power pulses between zero and its peak; ' + (ask === 'p' ? 'the total is the question.' : 'the total is drawn as one line.');\n    if (s.load) words += ' Under it, the load: three heaters from the lines to one star point, each line\\'s current at this instant shown as an arrow.';\n    svg.setAttribute('aria-label', words);\n    return bottom;\n  }\n  function drawPowerBand(L, s, t, on, a, ask, top, xu) {\n    var pk = cfg.Ipk * cfg.Ipk * cfg.Rt, ymax = 1.2 * 1.5 * pk, yb = top + 132, ky = 110 / ymax;\n    var yp = function (w) { return yb - ky * w; }, three = on[0] && on[1] && on[2];\n    add(L.labels, 'text', { class: 'ta', x: WX0, y: top + 12 }, 'power (W)');\n    add(L.mid, 'line', { class: 'axis', x1: WX0, y1: top + 20, x2: WX0, y2: yb + 4 });\n    add(L.mid, 'line', { class: 'zero', x1: WX0, y1: yb, x2: WX1, y2: yb });\n    var ticks = [0, pk].concat(three && ask !== 'p' && !inRO('p') ? [1.5 * pk] : []);\n    ticks.forEach(function (w) {\n      add(L.mid, 'line', { class: 'axis', x1: WX0 - 5, y1: r1(yp(w)), x2: WX0, y2: r1(yp(w)) });\n      add(L.labels, 'text', { class: 'tm', x: WX0 - 8, y: r1(yp(w) + 5), 'text-anchor': 'end' }, num(w));\n    });\n    var curve = function (fn) { var pts = []; for (var j = 0; j <= 96; j++) { var d = 360 * j / 96; pts.push([xu(d), yp(fn(d))]); } return poly(pts); };\n    var pOf = function (k, d) { var i = cfg.Ipk * Math.sin((d + t.off[k]) * RAD); return on[k] ? i * i * cfg.Rt : 0; };\n    [0, 1, 2].forEach(function (k) { if (on[k]) add(L.mid, 'path', { class: 'w' + (k + 1), d: curve(function (d) { return pOf(k, d); }) }); });\n    var hideP = ask === 'p', penX = xu(a);\n    if (!hideP) add(L.mid, 'path', { class: 'wN', d: curve(function (d) { return pOf(0, d) + pOf(1, d) + pOf(2, d); }) });\n    [0, 1, 2].forEach(function (k) { if (on[k]) add(L.front, 'circle', { class: 'pen' + (k + 1), cx: r1(penX), cy: r1(yp(t.p[k])), r: 4.5 }); });\n    if (!hideP) add(L.front, 'circle', { class: 'penN', cx: r1(penX), cy: r1(yp(t.pt)), r: 4.5 });\n    // Its key, over the band at the right: the total (with its value when it holds steady).\n    var steady = three && !inRO('p'), keyText = steady ? 'total ' + watts(1.5 * pk) : 'total';\n    if (hideP) askTag(L.labels, WX1, top + 6, tagW('total ?'), 'total ?', 'end');\n    else {\n      var kw0 = keyText.length * 8.6;\n      add(L.labels, 'line', { class: 'wN', x1: r1(WX1 - kw0 - 30), y1: top + 6, x2: r1(WX1 - kw0 - 8), y2: top + 6 });\n      add(L.labels, 'text', { class: 'tn', x: WX1, y: top + 12, 'text-anchor': 'end' }, keyText);\n    }\n    // The three at this instant, stacked into one bar on the same scale.\n    var bx = 64, bw = 40, y = yb;\n    add(L.back, 'rect', { class: 'barbox', x: bx, y: r1(yp(1.5 * pk)) - 0.5, width: bw, height: r1(yb - yp(1.5 * pk)) + 0.5 });\n    if (!hideP) [0, 1, 2].forEach(function (k) {\n      var hgt = ky * t.p[k];\n      if (hgt > 0.4) add(L.mid, 'rect', { class: 'seg' + (k + 1), x: bx, y: r1(y - hgt), width: bw, height: r1(hgt) });\n      y -= hgt;\n    });\n    add(L.labels, 'text', { class: 'tm', x: bx + bw / 2, y: yb + 22, 'text-anchor': 'middle' }, 'now');\n    return yb + 28;\n  }\n  function drawLoadBand(L, s, t, on, ask, y0) {\n    var hasN = s.neutral !== 'none', ys = [y0, y0 + 32, y0 + 64], yN = y0 + 96, ax = 170, AL = 64;\n    ys.forEach(function (y, k) {\n      add(L.mid, 'path', { class: 'wire', d: 'M40 ' + y + 'H400' });\n      add(L.front, 'circle', { class: 'term', cx: TX, cy: y, r: 4 });\n      add(L.labels, 'text', { class: 'tb', x: 6, y: y + 6 }, NAMES[k]);\n      resistor(L.front, 322, y, 0, 44);\n    });\n    add(L.mid, 'path', { class: 'wire', d: 'M400 ' + y0 + 'V' + (hasN ? yN : ys[2]) });\n    ys.forEach(function (y) { add(L.front, 'circle', { class: 'node', cx: 400, cy: y, r: 3.4 }); });\n    add(L.labels, 'text', { class: 'tm', x: 322, y: y0 - 14, 'text-anchor': 'middle' }, 'each ' + num(cfg.Rt) + ' Ω');\n    add(L.labels, 'text', { class: 'tm', x: 410, y: y0 + 38 }, 'star point');\n    if (hasN) {\n      add(L.mid, 'path', { class: 'wire', d: 'M400 ' + yN + 'H40' });\n      add(L.front, 'circle', { class: 'term', cx: TX, cy: yN, r: 4 });\n      add(L.labels, 'text', { class: 'tb', x: 6, y: yN + 6 }, 'N');\n    }\n    // The currents at this instant: an arrow on each wire (towards the load when the reading is +), its size.\n    var flows = [0, 1, 2].map(function (k) { return { y: ys[k], v: t.i[k], cls: k + 1, asked: { i2: 1, i3: 2 }[ask] === k, name: NAMES[k] }; });\n    if (hasN) flows.push({ y: yN, v: -t.iN, cls: 'N', asked: ask === 'iN', name: 'N' });   // the neutral carries the sum back\n    flows.forEach(function (f) {\n      if (f.asked) { askTag(L.labels, ax, f.y - 16, 44, '?'); return; }\n      var len = AL * Math.min(1, Math.abs(f.v) / cfg.Ipk), dir = f.v >= 0 ? 1 : -1;\n      if (len > 14) arrow(L.front, f.cls === 'N' ? 'aN' : 'a' + f.cls, f.cls === 'N' ? 'hN' : 'h' + f.cls, [ax - dir * len / 2, f.y], [ax + dir * len / 2, f.y], 11);\n      if (!inRO('i')) add(L.labels, 'text', { class: f.cls === 'N' ? 'tn' : 'tb', x: ax, y: f.y - 9, 'text-anchor': 'middle' }, amps(Math.abs(f.v) < 0.005 ? 0 : Math.abs(f.v)));\n    });\n    return (hasN ? yN : ys[2]) + 14;\n  }\n\n  // ================= the 'pair' view =================\n  function drawPair(L, s, c, ask) {\n    var left = s.left || 'circuit', right = s.right || 'phasor', lb = 0, rb = 0;\n    if (left === 'rule') lb = drawRule(L, s, c);\n    else if (left !== 'none') lb = drawCircuit(L, s, c, ask);\n    if (right === 'both') { drawPhasor(L, s, c, ask, { x0: RX0, x1: RX1, y0: 4, y1: 160, compact: true }); rb = drawPtri(L, s, c, ask, { x0: RX0, x1: RX1, y0: 164, y1: 352 }); }\n    else if (right === 'ptri') rb = drawPtri(L, s, c, ask, { x0: RX0, x1: RX1, y0: 6, y1: 292 });\n    else if (right === 'rule' && !ask) { rb = drawRule(L, s, c, 422); L.words.push('The ' + (s.rule || 'CAH') + ' triangle, ' + (s.cover || 'nothing') + ' covered.'); }\n    else if (right !== 'none') rb = drawPhasor(L, s, c, ask, { x0: RX0, x1: RX1, y0: 6, y1: 292 });\n    var bottom = Math.max(lb, rb);\n    if (works(s).length && !ask) bottom = drawWork(L, s, c, bottom);\n    return bottom;\n  }\n\n  // ---- the load diagram ----\n  function drawCircuit(L, s, c, ask) {\n    var conn = c.conn, hasN = c.nst !== 'none', mt = metersOf(s), watt = c.watt, g = L.mid, f = L.front, lb = L.labels;\n    var rows = ROWS.slice(), names = NAMES.slice();\n    if (hasN) { rows.push(YN); names.push('N'); }\n    rows.forEach(function (y, k) {\n      add(f, 'circle', { class: 'term', cx: TX, cy: y, r: 4 });\n      add(lb, 'text', { class: 'tb', x: 6, y: y + 6 }, names[k]);\n    });\n    var bottom = 236;\n    var hot = [0, 1, 2].map(function (k) { return c.nst === 'open' && !/^VA/.test(ask) && (c.fromR ? isFinite(c.R[k]) : c.Iset[k] > 0) && loadV(c, k) > OVER * c.Vp + 0.5; });\n    var setText = function (k) {   // what a load is set to: its resistance, or what it draws at VP\n      if (c.fromR) return num(c.R[k]) + ' Ω';\n      return c.Iset[k] > 0 ? amps(c.Iset[k]) : 'off';\n    };\n    var equal = c.R[0] === c.R[1] && c.R[1] === c.R[2];\n    if (conn === 'star' || conn === 'delta') {\n      add(g, 'path', { class: 'wire', d: 'M40 60H265.6V225M40 120H205M40 180H144.4V225' });\n      if (conn === 'star') {\n        TIP.forEach(function (tp, k) {\n          add(g, 'path', { class: 'wire', d: 'M' + SP[0] + ' ' + SP[1] + 'L' + tp[0] + ' ' + tp[1] });\n          var m = lerp(SP, tp, 0.5), d = Math.atan2(tp[1] - SP[1], tp[0] - SP[0]) / RAD;\n          resistor(f, m[0], m[1], d, 34, hot[k]);\n        });\n        add(f, 'circle', { class: 'node', cx: SP[0], cy: SP[1], r: 3.6 });\n        if (hasN) {\n          var sw = c.nst === 'open' || has(want(s), 'neutral');\n          if (sw) {\n            add(g, 'path', { class: 'wire', d: 'M205 190V262H146M116 262H40' });\n            var open = c.nst === 'open';\n            add(f, 'line', { class: 'wire', x1: 116, y1: 262, x2: open ? 140 : 146, y2: open ? 246 : 262 });\n            add(f, 'circle', { class: 'term', cx: 116, cy: 262, r: 3.5 });\n            add(f, 'circle', { class: 'term', cx: 146, cy: 262, r: 3.5 });\n            add(lb, 'text', { class: open ? 'tb' : 'tm', x: 131, y: 286, 'text-anchor': 'middle' }, open ? 'neutral open' : 'neutral switch');\n            bottom = 294;\n          } else { add(g, 'path', { class: 'wire', d: 'M205 190V262H40' }); bottom = 272; }\n        } else bottom = 252;\n        // What each load is set to, beside it.\n        var at = [[240, 250, 'middle'], [216, 160, 'start'], [170, 250, 'middle']];\n        at.forEach(function (q, k) { add(lb, 'text', { class: hot[k] ? 'tw' : 'tm', x: q[0], y: q[1], 'text-anchor': q[2] }, setText(k)); });\n        if (!hasN) bottom = 258;\n      } else {\n        [[0, 1], [1, 2], [2, 0]].forEach(function (e, k) {\n          var a = TIP[e[0]], b = TIP[e[1]];\n          add(g, 'path', { class: 'wire', d: 'M' + a[0] + ' ' + a[1] + 'L' + b[0] + ' ' + b[1] });\n          var m = lerp(a, b, 0.5), d = Math.atan2(b[1] - a[1], b[0] - a[0]) / RAD;\n          resistor(f, m[0], m[1], d, 40, false);\n        });\n        TIP.forEach(function (tp) { add(f, 'circle', { class: 'node', cx: tp[0], cy: tp[1], r: 3.6 }); });\n        add(lb, 'text', { class: 'tm', x: 205, y: 254, 'text-anchor': 'middle' }, equal ? 'each ' + setText(0) : setText(0) + ', ' + setText(1) + ', ' + setText(2));\n        bottom = 262;\n      }\n    } else if (conn === 'comb') {\n      ROWS.forEach(function (y, k) {\n        add(g, 'path', { class: 'wire', d: 'M40 ' + y + 'H252' });\n        resistor(f, 222, y, 0, 38, hot[k]);\n        add(lb, 'text', { class: hot[k] ? 'tw' : 'tm', x: 222, y: y - 14, 'text-anchor': 'middle' }, setText(k));\n        add(f, 'circle', { class: 'node', cx: 252, cy: y, r: 3.4 });\n      });\n      add(g, 'path', { class: 'wire', d: 'M252 60V' + (hasN ? YN : 180) + (hasN ? 'H40' : '') });\n      add(lb, 'text', { class: 'tm', x: 246, y: 234, 'text-anchor': 'end' }, 'star point');\n      bottom = hasN ? 272 : 196;\n    } else if (conn === 'box') {\n      ROWS.forEach(function (y) { add(g, 'path', { class: 'wire', d: 'M40 ' + y + 'H222' }); });\n      if (hasN) add(g, 'path', { class: 'wire', d: 'M40 ' + YN + 'H222' });\n      add(f, 'rect', { class: 'box', x: 222, y: 40, width: 38, height: (hasN ? YN + 16 : 200) - 40, rx: 4 });\n      add(lb, 'text', { class: 'tb', x: 241, y: hasN ? 166 : 126, 'text-anchor': 'middle' }, 'load');\n      bottom = hasN ? 286 : 212;\n    } else {   // a motor, IEC: a circle with M and 3~; the lines meet it on its left\n      add(g, 'path', { class: 'wire', d: 'M40 60H185.1V93.1M40 120H174M40 180H185.1V146.9' });\n      add(f, 'circle', { class: 'meter', cx: 212, cy: 120, r: 38 });\n      add(lb, 'text', { class: 'mot', x: 212, y: 124, 'text-anchor': 'middle' }, 'M');\n      add(lb, 'text', { class: 'tb', x: 212, y: 146, 'text-anchor': 'middle' }, '3~');\n      add(lb, 'text', { class: 'tm', x: 232, y: 182, 'text-anchor': 'middle' }, 'motor');\n      bottom = 192;\n      if (s.bank != null || has(want(s), 'bank')) bottom = drawBank(L, s, c, ask);\n    }\n\n    // The meters, each with its reading beside it.\n    var asked = function (q) { return !!q && ask === q; };\n    var ammeter = function (k, y, val, q) { meter(f, 84, y, 'A'); if (!inRO(q === 'IN' ? 'IN' : 'IL')) display(lb, 84, y - 30, amps(val), asked(q)); };\n    if (!watt) {\n      if (has(mt, 'I3')) [0, 1, 2].forEach(function (k) { ammeter(k, ROWS[k], cab(c.I[k]), k === 0 ? 'IL' : ''); });\n      else if (has(mt, 'IL')) ammeter(0, ROWS[0], cab(c.I[0]), 'IL');\n      if (has(mt, 'IN') && hasN) ammeter(3, YN, cab(c.IN), 'IN');\n    }\n    if (has(mt, 'VL')) {\n      add(g, 'path', { class: 'lead', d: 'M150 60V77M150 103V120' });\n      add(f, 'circle', { class: 'node', cx: 150, cy: 60, r: 3.4 }); add(f, 'circle', { class: 'node', cx: 150, cy: 120, r: 3.4 });\n      meter(f, 150, 90, 'V');\n      if (!inRO('VL')) display(lb, conn === 'motor' || conn === 'box' || conn === 'comb' ? 100 : 206, 90, volts(c.Vl), asked('VL'));\n    }\n    if (has(mt, 'VP') && (conn === 'star' || conn === 'delta')) {\n      if (conn === 'star') {\n        add(g, 'path', { class: 'lead', d: 'M168 120V142M168 168V190H205' });\n        add(f, 'circle', { class: 'node', cx: 168, cy: 120, r: 3.4 });\n        meter(f, 168, 155, 'V');\n        if (!inRO('VP')) display(lb, 114, 155, volts(loadV(c, 1)), asked('VP'));\n      } else {\n        add(g, 'path', { class: 'lead', d: 'M144.4 120V137M144.4 163V180' });\n        add(f, 'circle', { class: 'node', cx: 144.4, cy: 120, r: 3.4 }); add(f, 'circle', { class: 'node', cx: 144.4, cy: 180, r: 3.4 });\n        meter(f, 144.4, 150, 'V');\n        if (!inRO('VP')) display(lb, 96, 150, volts(c.Vl), asked('VP'));\n      }\n    }\n    if (watt) {\n      var WX = [66, 110, 154], WD = [[66, 28], [124, 88], [154, 148]], to = watt === 2 ? 180 : YN;\n      for (var k = 0; k < watt; k++) {\n        var y = ROWS[k];\n        add(g, 'path', { class: 'lead', d: 'M' + WX[k] + ' ' + (y + 16) + 'V' + to });\n        add(f, 'circle', { class: 'node', cx: WX[k], cy: to, r: 3.4 });\n        meter(f, WX[k], y, 'W' + (k + 1), 16);\n        display(lb, WD[k][0], WD[k][1], kw(c.W[k]), asked('W' + (k + 1)) || asked('Wt'));\n      }\n    }\n    return bottom;\n  }\n  // The capacitor bank on the motor's lines: three capacitors in star behind a three-pole switch.\n  function drawBank(L, s, c, ask) {\n    var g = L.mid, f = L.front, lb = L.labels, xs = [100, 120, 140], on = c.bankOn;\n    xs.forEach(function (x, k) {\n      var y = ROWS[k];\n      add(g, 'path', { class: 'wire', d: 'M' + x + ' ' + y + 'V200M' + x + ' 218V228M' + x + ' 236V252' });\n      add(f, 'circle', { class: 'node', cx: x, cy: y, r: 3.4 });\n      add(f, 'line', { class: 'wire', x1: x, y1: 218, x2: on ? x : x + 11, y2: on ? 200 : 203 });\n      add(f, 'circle', { class: 'term', cx: x, cy: 200, r: 2.6 });\n      add(f, 'circle', { class: 'term', cx: x, cy: 218, r: 2.6 });\n      add(f, 'line', { class: 'plate', x1: x - 8, y1: 228, x2: x + 8, y2: 228 });\n      add(f, 'line', { class: 'plate', x1: x - 8, y1: 236, x2: x + 8, y2: 236 });\n    });\n    add(f, 'line', { class: 'gang', x1: on ? 100 : 105, y1: on ? 209 : 211, x2: on ? 140 : 145, y2: on ? 209 : 211 });\n    add(g, 'path', { class: 'wire', d: 'M100 252H140' });\n    add(lb, 'text', { class: 'tb', x: 154, y: 228 }, on ? 'bank on' : 'bank off');\n    if (ask === 'Qc') askTag(lb, 154, 246, tagW('? kVAr'), '? kVAr', 'start');\n    else add(lb, 'text', { class: 'tm', x: 154, y: 252 }, dp1(cfg.bank) + ' kVAr');\n    return 262;\n  }\n\n  // ---- the rule's memory triangle, in the load diagram's place (cx 136) or the phasor panel's (cx 422) ----\n  function drawRule(L, s, c, cx) {\n    cx = cx || 136;\n    var r = s.rule === 'TOA' ? ['O', 'T', 'A'] : s.rule === 'VIR' ? ['V', 'I', 'R'] : ['A', 'C', 'H'];\n    var bot = drawTriangle(L.labels, r, s.cover, cx, 46);\n    // The key names each letter only (no values), so nothing a readout holds is printed here.\n    var key = s.rule === 'TOA' ? ['T  tan φ', 'O  kVAr', 'A  kW'] :\n      s.rule === 'VIR' ? ['V  volts across one load', 'I  current through it', 'R  its resistance'] :\n      (s.of === 'I' ? ['C  cos 30°', 'A  half of IL', 'H  IP'] : ['C  cos 30°', 'A  half of VL', 'H  VP']);\n    key.forEach(function (t, j) { add(L.labels, 'text', { class: 't', x: cx - 66, y: bot + 20 + 24 * j }, t); });\n    return bot + 20 + 24 * (key.length - 1) + 10;\n  }\n\n  // ---- the phasor diagram ----\n  function scaleV() { return cfg.Vref; }\n  function drawPhasor(L, s, c, ask, box) {\n    var m = modeOf(s, c), cx = (box.x0 + box.x1) / 2, cy = box.compact ? box.y0 + 0.56 * (box.y1 - box.y0) : (box.y0 + box.y1) / 2, O = [cx, cy];\n    var LV = box.compact ? 64 : 92, kV = LV / scaleV(), kI = (box.compact ? 64 : 92) / imaxStep(s);\n    if (m === 'sub') return drawSub(L, s, c, ask, box);\n    if (m === 'sum') return drawSum(L, s, c, ask, O, kI, box);\n    if (m === 'float') return drawFloat(L, s, c, ask, box);\n    if (m === 'meters' && c.watt === 2) return drawMeters(L, s, c, ask, box);\n    var delta = c.conn === 'delta', showV = m === 'V' || m === 'VI' || m === 'meters', showI = m === 'I' || m === 'VI' || m === 'meters';\n    if (s.lineAngle && !delta) O = [cx + 22, cy + 30];\n    var V = delta ? c.Ve : c.Vph, I = c.Ie, vk = delta ? kV / SQ3 : kV;\n    var vn = delta ? ['V12', 'V23', 'V31'] : ['V1', 'V2', 'V3'], inn = delta ? ['I12', 'I23', 'I31'] : ['I1', 'I2', 'I3'];\n    var g = L.front;\n    if (s.lineAngle && !delta) {   // the line voltage V12 and the angle between it and I1: φ + 30°\n      var V12 = csb(c.Vph[0], c.Vph[1]), p12 = scr(O, V12, kV);\n      arrow(g, 'aN', 'hN', O, p12, 13);\n      lab(L.labels, p12, dirOf(V12), 'V12', 'tn');\n    }\n    [2, 1, 0].forEach(function (k) {\n      if (showV) { var pv = scr(O, V[k], vk); arrow(g, 'a' + (k + 1), 'h' + (k + 1), O, pv); }\n      if (showI && cab(I[k]) > 1e-6) { var pi = scr(O, I[k], kI); arrow(g, 'i' + (k + 1), 'h' + (k + 1), O, pi, 11); }\n    });\n    [0, 1, 2].forEach(function (k) {\n      if (showV) {\n        var pv = scr(O, V[k], vk), t = vn[k] + (k === 0 && s.values && !inRO('VP') ? ' ' + volts(cab(V[0])) : '');\n        if (k === 0 && s.values && ask === 'VP') labAsk(L.labels, pv, dirOf(V[k]), vn[k] + ' ?');\n        else lab(L.labels, pv, dirOf(V[k]), t);\n      }\n      if (showI && cab(I[k]) > 1e-6) {\n        var pi = scr(O, I[k], kI), dI = dirOf(I[k]);\n        if (showV && Math.abs(c.phi) < 14) {   // along its voltage: the current's name beside its tip, on the lagging side\n          var nn = [dI[1], -dI[0]], Lq = Math.hypot(dI[0], dI[1]) || 1;\n          lab(L.labels, [pi[0] - dI[0] / Lq * 8, pi[1] - dI[1] / Lq * 8], nn, inn[k], 'tb', 10);\n        } else lab(L.labels, pi, dI, inn[k]);\n      }\n    });\n    add(g, 'circle', { class: 'hub', cx: r1(O[0]), cy: r1(O[1]), r: 3.5 });\n    // The angles: φ (and φ + 30°) in their wedges; with 'angle', their values in the panel's top corner.\n    var cornerY = box.y0 + 14, corner = function (text) { add(L.labels, 'text', { class: 'tb', x: box.x1 - 4, y: cornerY, 'text-anchor': 'end' }, text); cornerY += 22; };\n    if (showV && showI && c.phi > 1) {\n      var il = cab(I[0]) * kI;\n      if (il < 44) angLabel(L.labels, O, Math.max(10, 0.5 * il), cdeg(V[0]), cdeg(I[0]), 'φ', 'tb', null, true);\n      else angLabel(L.labels, O, s.lineAngle && !delta ? 26 : 30, cdeg(V[0]), cdeg(I[0]), 'φ');\n      if (s.angle) { if (ask === 'angle') { askTag(L.labels, box.x1 - 4, cornerY - 6, tagW('φ = ?'), 'φ = ?', 'end'); cornerY += 30; } else corner('φ = ' + degs(c.phi)); }\n    }\n    if (s.lineAngle && !delta) {\n      angLabel(L.labels, O, 56, cdeg(csb(c.Vph[0], c.Vph[1])), cdeg(I[0]), 'φ + 30°', 'tn', null, true);\n      if (s.angle && ask !== 'angle') corner('φ + 30° = ' + degs(c.phi + 30));\n    }\n    var words = 'A phasor diagram: ' + (showV ? (delta ? 'the three loads\\' voltages' : 'the three phase voltages') + ' 120 degrees apart' : '') + (showV && showI ? ', and ' : '') +\n      (showI ? (delta ? 'the three load currents' : 'the three currents') + (showV && c.phi > 1 ? ', each lagging its voltage by ' + (ask === 'angle' ? 'an angle that is the question' : Math.round(c.phi) + ' degrees') : '') : '') + '.';\n    L.words.push(words);\n    return box.y1;\n  }\n\n  // The subtraction: A − B, by turning B round and adding it head to tail (V1 − V2 = VL; I12 − I31 = IL). It is\n  // drawn turned so the first arrow points straight up (a phasor diagram may start anywhere), and sized to fill\n  // the panel at the largest value it can take.\n  function drawSub(L, s, c, ask, box) {\n    var isI = s.of === 'I';\n    var A0 = isI ? c.Ie[0] : c.Vph[0], B0 = isI ? c.Ie[2] : c.Vph[1], T0 = isI ? c.Ie[1] : c.Vph[2];\n    var rot = 90 - cdeg(A0), rz = function (z) { return pol(cab(z), cdeg(z) + rot); };\n    var A = rz(A0), B = rz(B0), T = rz(T0);\n    var nA = isI ? 'I12' : 'V1', nB = isI ? 'I31' : 'V2', nT = isI ? 'I23' : 'V3', nC = isI ? 'IL' : 'VL';\n    var cA = 1, cB = isI ? 3 : 2, cT = isI ? 2 : 3, unit = isI ? amps : volts;\n    var nb = csc(B, -1), Cz = csb(A, B), b = s.build | 0, e = K.ease(Math.min(1, Math.max(0, tw)));\n    // Its size: the arrows and their names, at the largest value the step can take, fitted to the panel.\n    var ref = isI || !has(want(s), 'VP') ? 1 : scaleV() / c.Vp, valued0 = !inRO(nC) && !printedElsewhere(nC, s);\n    var named = [[T, nT], [B, nB], [A, nA], [nb, '−' + nB], [Cz, nC + (valued0 ? ' = ' + unit(cab(Cz) * ref) : ' = ?')]].map(function (q) { return [csc(q[0], ref), q[1]]; });\n    var W = box.x1 - box.x0 - 8, H = box.y1 - box.y0 - 6, k = 1, ext = null;\n    var extent = function (kk) {\n      var x0 = 0, x1 = 0, y0 = 0, y1 = 0;\n      named.forEach(function (q) {\n        var x = q[0][0] * kk, y = -q[0][1] * kk, L2 = Math.hypot(x, y) || 1, dx = x / L2, dy = y / L2, w = q[1].length * 8.8;\n        var mid = q[0] === named[4][0], side = !mid && Math.abs(dx) > 0.38;\n        var lx = side ? (dx > 0 ? [x + dx * 12, x + dx * 12 + w] : [x + dx * 12 - w, x + dx * 12]) : [x - w / 2, x + w / 2];\n        var ly = side ? [y + dy * 12 - 8, y + dy * 12 + 10] : dy > 0 ? [y + 12, y + 30] : [y - 26, y - 8];\n        x0 = Math.min(x0, x, lx[0]); x1 = Math.max(x1, x, lx[1]); y0 = Math.min(y0, y, ly[0]); y1 = Math.max(y1, y, ly[1]);\n      });\n      return { x0: x0, x1: x1, y0: y0, y1: y1 };\n    };\n    var span = Math.max(cab(Cz) * ref, 1e-9);\n    k = Math.min(W, H) / span;\n    for (var it = 0; it < 8; it++) { ext = extent(k); k *= Math.min(1, Math.min(W / (ext.x1 - ext.x0), H / (ext.y1 - ext.y0))) * (it < 7 ? 1 : 1); }\n    ext = extent(k);\n    var O = [r1((box.x0 + box.x1) / 2 - (ext.x0 + ext.x1) / 2), r1((box.y0 + box.y1) / 2 - (ext.y0 + ext.y1) / 2)];\n    var pA = scr(O, A, k), pB = scr(O, B, k), pT = scr(O, T, k), pC = scr(O, Cz, k), g = L.front, lb = L.labels;\n    var askC = ask === nC, valued = valued0;\n    // The star: the arrow left alone, the second and the first.\n    arrow(g, 'a' + cT, 'h' + cT, O, pT); lab(lb, pT, dirOf(T), nT);\n    arrow(g, 'a' + cB, 'h' + cB, O, pB); lab(lb, pB, dirOf(B), nB);\n    arrow(g, 'a' + cA, 'h' + cA, O, pA);\n    if (b >= 2) lab(lb, lerp(O, pA, 0.5), outN(O, pA, pC), nA, 'tb', 10);\n    else lab(lb, pA, dirOf(A), nA);\n    // Turned round (it swings through 180° as the step opens), then slid head to tail onto the first arrow's tip.\n    if (b >= 1) {\n      var turnT = b === 1 ? e : 1, slideT = b === 2 ? e : b > 2 ? 1 : 0;\n      var aNow = cdeg(B) + 180 * turnT, st = lerp(O, pA, slideT), Lb = cab(B) * k;\n      var en = [st[0] + Lb * Math.cos(aNow * RAD), st[1] - Lb * Math.sin(aNow * RAD)];\n      arrow(g, 'd' + cB, 'h' + cB, st, en);\n      if (turnT >= 1 && (b === 1 || slideT >= 1)) {\n        if (b === 1) lab(lb, en, dirOf(nb), '−' + nB);\n        else lab(lb, lerp(st, en, 0.5), outN(st, en, O), '−' + nB, 'tb', 10);\n      }\n    }\n    // The arrow closing the triangle: the difference.\n    var showC = b > 2 || (b === 2 && e > 0.6);\n    if (showC) {\n      var gC = add(g, 'g', { opacity: b > 2 ? 1 : r1((e - 0.6) / 0.4 * 100) / 100 });\n      arrow(gC, 'aN', 'hN', O, pC, 13);\n      if (askC) labAsk(lb, pC, dirOf(Cz), nC + ' = ?', 12, true);\n      else lab(lb, pC, dirOf(Cz), nC + (valued ? ' = ' + unit(cab(Cz)) : ''), 'tn', 12, true);\n    }\n    add(g, 'circle', { class: 'hub', cx: O[0], cy: O[1], r: 3.5 });\n    // The angles of the whole triangle (build 2 with 'angles'): 120° at the joint, 30° at each end of the base.\n    // Halved (build 3): the half line from the joint, the right angle, the 30°s again, and each half.\n    var sa = function (p, q) { return Math.atan2(-(q[1] - p[1]), q[0] - p[0]) / RAD; };\n    if ((b === 2 && s.angles && e >= 1) || b >= 3) {\n      // The triangle is too thin to hold them inside: each 30° goes just outside its arc, past the base.\n      angLabel(lb, O, 30, sa(O, pC), sa(O, pA), '30°', 'tb', null, true);\n      angLabel(lb, pC, 30, sa(pC, O), sa(pC, pA), '30°', 'tb', null, true);\n    }\n    if (b === 2 && s.angles && e >= 1) {   // the joint's 120°: in its corner (no arc: the corner is too small to hold both)\n      var bz = [lerp(O, pC, 0.5)[0] - pA[0], lerp(O, pC, 0.5)[1] - pA[1]], bzl = Math.hypot(bz[0], bz[1]) || 1;\n      add(lb, 'text', { class: 'tb', x: r1(pA[0] + bz[0] / bzl * 24), y: r1(pA[1] + bz[1] / bzl * 24 + 6), 'text-anchor': 'middle' }, '120°');\n    }\n    if (b >= 3) {\n      var M = lerp(O, pC, 0.5);\n      add(L.mid, 'line', { class: 'half', x1: r1(pA[0]), y1: r1(pA[1]), x2: r1(M[0]), y2: r1(M[1]) });\n      var ub = [(pC[0] - O[0]) / cab(csb(pC, O)), (pC[1] - O[1]) / cab(csb(pC, O))], ua = [(pA[0] - M[0]), (pA[1] - M[1])], la = Math.hypot(ua[0], ua[1]) || 1;\n      ua = [ua[0] / la, ua[1] / la];\n      add(L.mid, 'path', { class: 'rt', d: poly([[M[0] + ub[0] * 9, M[1] + ub[1] * 9], [M[0] + ub[0] * 9 + ua[0] * 9, M[1] + ub[1] * 9 + ua[1] * 9], [M[0] + ua[0] * 9, M[1] + ua[1] * 9]]) });\n      if (!askC && valued && !(has(works(s), 'half') && !ask)) {\n        var hv = unit(cab(Cz) / 2), n2 = outN(O, pC, pA);\n        lab(lb, lerp(O, pC, 0.25), n2, hv, 't', 8);\n        lab(lb, lerp(O, pC, 0.75), n2, hv, 't', 8);\n      }\n    }\n    L.words.push('Subtracting ' + nB + ' from ' + nA + ': ' + (b < 1 ? 'the arrows of the star.' : b < 2 ? nB + ' turned round, pointing the other way.' :\n      nB + ' turned round and joined head to tail to ' + nA + '; the arrow closing the triangle is ' + nC + (askC ? ', its size the question.' : valued ? ', ' + unit(cab(Cz)) + '.' : '.') + (b >= 3 ? ' Halved down the middle, it makes two right-angled triangles with 30 degrees at each end of the base.' : b === 2 && s.angles ? ' It has 120 degrees at the joint and 30 at each end of the base.' : '')));\n    return box.y1;\n  }\n  function printedElsewhere(q, s) { return has(metersOf(s), q === 'IL' ? 'IL' : q) || (q === 'IL' && has(metersOf(s), 'I3')); }\n\n  // The neutral current: the three line currents added head to tail.\n  function drawSum(L, s, c, ask, O, k, box) {\n    var I = c.I, g = L.front, lb = L.labels, chain = !!s.chain, e = K.ease(Math.min(1, Math.max(0, tw))), t = chain ? e : 0;\n    var p1 = scr(O, I[0], k), p12 = scr(O, cad(I[0], I[1]), k);\n    var start = [O, lerp(O, p1, t), lerp(O, p12, t)];\n    var ends = [0, 1, 2].map(function (j) { return [start[j][0] + I[j][0] * k, start[j][1] - I[j][1] * k]; });\n    [2, 1, 0].forEach(function (j) { if (cab(I[j]) > 0.05) arrow(g, 'a' + (j + 1), 'h' + (j + 1), start[j], ends[j]); });\n    add(g, 'circle', { class: 'hub', cx: r1(O[0]), cy: r1(O[1]), r: 3.5 });\n    var sumz = csum(I), pS = scr(O, sumz, k), closed = c.nst === 'closed';\n    var cen = O;\n    if (chain && t >= 1) { var pl = [O, ends[0], ends[1], ends[2]]; cen = [pl.reduce(function (z, q) { return z + q[0]; }, 0) / 4, pl.reduce(function (z, q) { return z + q[1]; }, 0) / 4]; }\n    var name = closed ? 'IN' : 'sum', big = cab(sumz) * k > 16;\n    var side = chain && t >= 1, along = -1;\n    // Laid head to tail, does the closing arrow lie along a phase arrow's line (one load above two equal ones)?\n    if (side && big && ask !== 'IN') {\n      var dS = [pS[0] - O[0], pS[1] - O[1]], lS = Math.hypot(dS[0], dS[1]);\n      [0, 1, 2].forEach(function (j) {\n        var d = [ends[j][0] - start[j][0], ends[j][1] - start[j][1]], lj = Math.hypot(d[0], d[1]);\n        if (cab(I[j]) <= 0.05 || lj < 1) return;\n        var sin = Math.abs(d[0] * dS[1] - d[1] * dS[0]) / (lj * lS), off = Math.abs(d[0] * (O[1] - start[j][1]) - d[1] * (O[0] - start[j][0])) / lj;\n        if (sin < Math.sin(2 * RAD) && off < 4) along = j;\n      });\n    }\n    [0, 1, 2].forEach(function (j) {\n      if (cab(I[j]) <= 0.05) return;\n      // That phase's name goes on the inside, so the neutral's label can take the outside.\n      if (side) { var nj = outN(start[j], ends[j], cen); lab(lb, lerp(start[j], ends[j], 0.5), j === along ? [-nj[0], -nj[1]] : nj, 'I' + (j + 1), 'tb', 9); }\n      else if (!chain) lab(lb, ends[j], dirOf(I[j]), 'I' + (j + 1));\n    });\n    var showN = !chain || t > 0.6, op = chain && t < 1 ? r1((t - 0.6) / 0.4 * 100) / 100 : 1;\n    if (showN) {\n      var gN = add(g, 'g', { opacity: op });\n      // Laid head to tail, the closing arrow is labelled beside its middle, away from the chain (as the phase\n      // labels are), so its value never prints over I3's name or head. If it lies along a phase arrow's line,\n      // it is drawn 6 px to one side so both show.\n      var a0 = O, a1 = pS;\n      if (along >= 0) { var nn = outN(O, pS, cen); a0 = [O[0] + nn[0] * 6, O[1] + nn[1] * 6]; a1 = [pS[0] + nn[0] * 6, pS[1] + nn[1] * 6]; }\n      // While the neutral current is asked, its arrow is not drawn: the gap and the \"?\" are the question.\n      if (big && ask !== 'IN') arrow(gN, 'aN', 'hN', a0, a1, 13);\n      var at = big ? (side ? lerp(a0, a1, 0.5) : pS) : [O[0], O[1] + 2], dir = big ? (side ? outN(O, pS, cen) : dirOf(sumz)) : [0, 1];\n      var shown = !inRO('IN') && !(closed && has(metersOf(s), 'IN'));\n      if (ask === 'IN') labAsk(lb, big && side ? pS : at, big && side ? dirOf(sumz) : dir, name + ' = ?', big ? 12 : 30);\n      else if (big || shown) lab(lb, at, dir, shown ? name + ' = ' + amps(cab(sumz) < 0.005 ? 0 : cab(sumz)) : name, 'tn', big ? (side ? 10 : 12) : 30);\n    }\n    L.words.push('The three line currents ' + (chain ? 'laid head to tail' : 'drawn from one point') + (ask !== 'IN' && cab(sumz) < 0.01 ? '; they add to zero.' : '; the arrow from the first tail to the last head is ' + (closed ? 'the neutral current' : 'their sum') + (ask === 'IN' ? ', its size the question.' : inRO('IN') ? '.' : ', ' + amps(cab(sumz)) + '.')));\n    return box.y1;\n  }\n\n  // An open neutral: the load's star point floats; each load's voltage is the arrow from it to its line.\n  function drawFloat(L, s, c, ask, box) {\n    var g = L.front, lb = L.labels, k = (box.compact ? 64 : 108) / cfg.VP, O = [(box.x0 + box.x1) / 2, box.compact ? box.y0 + 92 : box.y0 + 136];\n    var tips = c.Vph.map(function (z) { return scr(O, z, k); }), np = scr(O, c.VN, k);\n    add(L.back, 'path', { class: 'tri3', d: poly(tips) + 'Z' });\n    tips.forEach(function (q) { add(L.mid, 'line', { class: 'sup', x1: r1(O[0]), y1: r1(O[1]), x2: r1(q[0]), y2: r1(q[1]) }); });\n    add(g, 'circle', { class: 'hub', cx: r1(O[0]), cy: r1(O[1]), r: 3.5 });\n    var hide = /^VA/.test(ask), moved = Math.hypot(np[0] - O[0], np[1] - O[1]) > 16;\n    var live = [0, 1, 2].map(function (j) { return c.fromR ? isFinite(c.R[j]) : c.Iset[j] > 0; });\n    if (!hide) {\n      [2, 1, 0].forEach(function (j) { if (live[j]) arrow(g, 'a' + (j + 1), 'h' + (j + 1), np, tips[j]); });\n      add(g, 'circle', { class: 'np', cx: r1(np[0]), cy: r1(np[1]), r: 6 });\n      if (moved) {   // the gaps between the supply's arrows point at 30°, 150° and 270°: the one furthest from the ring\n        var away = [30, 150, 270].map(function (d) { var q = [O[0] + 22 * Math.cos(d * RAD), O[1] - 22 * Math.sin(d * RAD)]; return { q: q, far: Math.hypot(q[0] - np[0], q[1] - np[1]) }; }).sort(function (x, y) { return y.far - x.far; })[0];\n        add(lb, 'text', { class: 'tb', x: r1(away.q[0]), y: r1(away.q[1] + 6), 'text-anchor': 'middle' }, 'N');\n      }\n    }\n    // Each load's voltage at its line's end: over the top one, under the two below.\n    tips.forEach(function (q, j) {\n      var v = loadV(c, j), up = q[1] < O[1], at = [q[0], q[1] + (up ? -10 : 26)];\n      var text = NAMES[j] + (live[j] ? ' ' + volts3(v) : ' off');\n      if (hide) askTag(lb, at[0], at[1] - 6, tagW(NAMES[j] + ' ?'), NAMES[j] + ' ?');\n      else add(lb, 'text', { class: live[j] && v > OVER * c.Vp + 0.5 ? 'tw' : 'tb', x: r1(at[0]), y: r1(at[1]), 'text-anchor': 'middle' }, text);\n    });\n    // The key, under the diagram.\n    var ky = box.y1 - 4;\n    add(lb, 'line', { class: 'sup', x1: box.x0 + 6, y1: ky - 5, x2: box.x0 + 26, y2: ky - 5 });\n    add(lb, 'text', { class: 'tm', x: box.x0 + 32, y: ky }, 'supply');\n    add(lb, 'circle', { class: 'np', cx: box.x0 + 112, cy: ky - 5, r: 5 });\n    add(lb, 'text', { class: 'tm', x: box.x0 + 124, y: ky }, 'load star point');\n    var over = [0, 1, 2].filter(function (j) { return live[j] && loadV(c, j) > OVER * c.Vp + 0.5; });\n    L.words.push(c.nst === 'closed' ? 'The neutral holds the load\\'s star point at the supply\\'s: each load gets ' + volts3(c.Vp) + '.' :\n      hide ? 'The neutral is open and the load\\'s star point has moved; the load voltages are the question.' :\n      'The neutral is open: the load\\'s star point has moved, so the loads get ' + [0, 1, 2].map(function (j) { return NAMES[j] + (live[j] ? ' ' + volts3(loadV(c, j)) : ' nothing, it is off'); }).join(', ') + (over.length ? '; ' + over.map(function (j) { return NAMES[j]; }).join(' and ') + ' too high.' : '.'));\n    return box.y1;\n  }\n\n  // Two wattmeters: what each sees, its line voltage, its line current and the angle between them.\n  // Each angle's value has a halo and is pushed out along its direction until it clears every arrow and name\n  // on the diagram (an arrow through a value's first figure would read as a minus sign).\n  function drawMeters(L, s, c, ask, box) {\n    var g = L.front, lb = L.labels;\n    var subs = [{ O: [box.x0 + 64, box.y0 + 110], V: c.V13, I: c.I[0], nv: 'V13', ni: 'I1', cls: 1, name: 'W1' },\n      { O: [box.x0 + 64, box.y0 + 172], V: c.V23, I: c.I[1], nv: 'V23', ni: 'I2', cls: 2, name: 'W2' }];\n    var segs = [], taken = [];\n    var boxOf = function (r, text) { var w = String(text).length * 8.6, x0 = r.anchor === 'end' ? r.x - w : r.anchor === 'middle' ? r.x - w / 2 : r.x; return { x0: x0, x1: x0 + w, y0: r.y - 13, y1: r.y + 3 }; };\n    // Is a box clear of every arrow and arc (by 6 px across, 4 px up and down) and of every name placed?\n    var hits = function (b, px, py) {\n      var inB = function (p) { return p[0] > b.x0 - px && p[0] < b.x1 + px && p[1] > b.y0 - py && p[1] < b.y1 + py; };\n      if (segs.some(function (sg) { for (var t = 0; t <= 1; t += 0.02) if (inB(lerp(sg[0], sg[1], t))) return true; return false; })) return true;\n      return taken.some(function (o) { return o.x0 < b.x1 + px && o.x1 > b.x0 - px && o.y0 < b.y1 + py && o.y1 > b.y0 - py; });\n    };\n    var clear = function (x, y, hw, tag) { return !hits(tag ? { x0: x - hw, x1: x + hw, y0: y - 20, y1: y + 8 } : { x0: x - hw, x1: x + hw, y0: y - 13, y1: y + 3 }, tag ? 3 : 6, tag ? 2 : 4); };\n    subs.forEach(function (q) {\n      q.aV = cdeg(q.V); q.aI = cdeg(q.I);\n      var pv = [q.O[0] + 100 * Math.cos(q.aV * RAD), q.O[1] - 100 * Math.sin(q.aV * RAD)], pi = [q.O[0] + 70 * Math.cos(q.aI * RAD), q.O[1] - 70 * Math.sin(q.aI * RAD)];\n      q.pv = pv; q.pi = pi;\n      arrow(g, 'aN', 'hN', q.O, pv, 12); segs.push([q.O, pv]);\n      if (cab(q.I) > 1e-6) { arrow(g, 'i' + q.cls, 'h' + q.cls, q.O, pi, 11); segs.push([q.O, pi]); }\n      add(g, 'circle', { class: 'hub', cx: r1(q.O[0]), cy: r1(q.O[1]), r: 3.2 });\n      // The angle's arc (radius 30) is an obstacle too: its end beside a value's first figure reads as a minus.\n      var d = ((q.aI - q.aV) % 360 + 540) % 360 - 180;\n      for (var j = 0; j < 12; j++) segs.push([[q.O[0] + 30 * Math.cos((q.aV + d * j / 12) * RAD), q.O[1] - 30 * Math.sin((q.aV + d * j / 12) * RAD)], [q.O[0] + 30 * Math.cos((q.aV + d * (j + 1) / 12) * RAD), q.O[1] - 30 * Math.sin((q.aV + d * (j + 1) / 12) * RAD)]]);\n      add(lb, 'text', { class: 'ta', x: q.O[0] - 18, y: q.O[1] + 6, 'text-anchor': 'end' }, q.name);\n      taken.push({ x0: q.O[0] - 44, x1: q.O[0] - 16, y0: q.O[1] - 8, y1: q.O[1] + 8 });\n    });\n    // The names: beyond each tip; a current's name that would sit on its voltage's arrow (a narrow angle) goes\n    // beside the current's arrow instead, on the side away from the voltage.\n    subs.forEach(function (q) {\n      taken.push(boxOf(lab(lb, q.pv, [Math.cos(q.aV * RAD), -Math.sin(q.aV * RAD)], q.nv, 'tn halo'), q.nv));\n    });\n    subs.forEach(function (q) {\n      var dI = [Math.cos(q.aI * RAD), -Math.sin(q.aI * RAD)], L0 = Math.hypot(dI[0], dI[1]);\n      var guess = function (at, dir, gap) {   // where lab() would put it, as a box\n        var dx = dir[0] / L0, dy = dir[1] / L0, anchor = dx > 0.38 ? 'start' : dx < -0.38 ? 'end' : 'middle';\n        var x = at[0] + dx * gap, y = anchor === 'middle' ? at[1] + (dy > 0 ? gap + 14 : -gap + 2) : at[1] + dy * gap + 6;\n        return boxOf({ x: x, y: y, anchor: anchor }, q.ni);\n      };\n      var at = q.pi, dir = dI, gap = 12;\n      if (hits(guess(at, dir, gap), 2, 2)) { at = lerp(q.O, q.pi, 0.8); dir = outN(q.O, q.pi, q.pv); gap = 10; }\n      taken.push(boxOf(lab(lb, at, dir, q.ni, 'tb halo', gap), q.ni));\n    });\n    var place = function (q, cands, text, tag) {   // each [direction, r0] in turn: out from r0 until clear (to r0 + 50)\n      var hw = tag ? 22 : String(text).length * 4.6, best = null;\n      cands.some(function (cd) {\n        for (var rr = cd[1]; rr <= cd[1] + 50; rr += 2) {\n          var x = q.O[0] + rr * Math.cos(cd[0] * RAD), y = q.O[1] - rr * Math.sin(cd[0] * RAD) + 6;\n          if (!best) best = [x, y];\n          if (clear(x, y, hw, tag)) { best = [x, y]; return true; }\n        }\n        return false;\n      });\n      taken.push({ x0: best[0] - hw, x1: best[0] + hw, y0: best[1] - (tag ? 20 : 13), y1: best[1] + (tag ? 8 : 3) });\n      return best;\n    };\n    subs.forEach(function (q) {\n      var aV = q.aV, aI = q.aI, d = ((aI - aV) % 360 + 540) % 360 - 180, between = Math.abs(d), text = degs(Math.round(between * 10) / 10);\n      // A wide angle: its value in the wedge, on the line halfway between the arrows. A narrow one: just\n      // outside the wedge, past the current's side. An asked angle's \"?\" tag goes the same way.\n      var sd = d >= 0 ? 1 : -1, out = [[aI + sd * 28, 52], [aV - sd * 28, 52]], cands = between >= 28 ? [[aV + d / 2, 46]].concat(out) : out;\n      if (ask === 'angle' || ask === q.name || ask === 'Wt') { var tq = place(q, cands, '?', true); askTag(lb, tq[0], tq[1] - 6, 44, '?'); return; }\n      if (between >= 3) add(lb, 'path', { class: 'arc', d: arcPath(q.O, 30, aV, aI).d });\n      var at = place(q, cands, text);\n      add(lb, 'text', { class: 'tb halo', x: r1(at[0]), y: r1(at[1]), 'text-anchor': 'middle' }, text);\n    });\n    L.words.push('What each wattmeter sees: W1 the line voltage from L1 to L3 and the current in L1, W2 the voltage from L2 to L3 and the current in L2, and the angle between each pair.');\n    return box.y1;\n  }\n\n  // ---- the power triangle for the whole load ----\n  function drawPtri(L, s, c, ask, box) {\n    var g = L.front, lb = L.labels, motor = c.conn === 'motor';\n    var Pw = motor ? c.Pm : c.P, Qm = motor ? c.Qm : c.Q, Qc = motor ? c.Qc : 0, bank = motor && c.bankOn;\n    var Qmax = Math.max(Pw * Math.tan(Math.acos(Math.max(0.6, cfg.pf.min))), Math.abs(Qm), 1);\n    var w = box.x1 - box.x0, h = box.y1 - box.y0;\n    var kP = Math.min((w - 132) / Math.max(Pw, 1), (h - 52) / Qmax);\n    var O = [box.x0 + 22, box.y1 - 30], A = [O[0] + Pw * kP, O[1]], T = [A[0], O[1] - Qm * kP];\n    if (Pw <= 0) return box.y1;\n    // The three phases' triangles, stacked along the slope: each one a third.\n    if (s.ptri === 'phases') {\n      for (var j = 0; j < 3; j++) {\n        var a0 = lerp(O, T, j / 3), a1 = lerp(O, T, (j + 1) / 3);\n        add(L.mid, 'path', { class: 'step3', d: 'M' + r1(a0[0]) + ' ' + r1(a0[1]) + 'H' + r1(a1[0]) + 'V' + r1(a1[1]) });\n      }\n      var q0 = lerp(O, T, 1 / 3);\n      add(lb, 'text', { class: 'tm', x: r1(q0[0] + 8), y: r1(O[1] - 8) }, 'one phase');\n    }\n    add(g, 'line', { class: 'side', x1: r1(O[0]), y1: r1(O[1]), x2: r1(A[0]), y2: r1(A[1]) });\n    if (Math.abs(Qm * kP) > 1) add(g, 'line', { class: 'side', x1: r1(A[0]), y1: r1(A[1]), x2: r1(T[0]), y2: r1(T[1]) });\n    var flat = Math.abs(Qm * kP) < 4;   // a heater: no kVAr, so the slope lies on the flat side (kVA = kW)\n    if (!flat) add(g, 'line', { class: 'side', x1: r1(O[0]), y1: r1(O[1]), x2: r1(T[0]), y2: r1(T[1]) });\n    // Labels: the kW under its side, the kVAr beside the upright, the kVA over the slope.\n    var tx = function (q, v, unit) { return inRO(q) ? unit : kw(v, unit); };\n    // With the bank in and the corrected upright short (under 24 px), the new slope lies close to the flat side:\n    // its label goes under the flat side, so the kW label drops 18 px (and, when leading, moves left) to keep clear.\n    var lead = bank && Qc > Qm, small = bank && ask !== 'Qc' && (lead || Math.abs(Qm - Qc) * kP < 24);\n    var kx = small && lead ? lerp(O, A, 0.4)[0] : (O[0] + A[0]) / 2;\n    if (ask === 'P') askTag(lb, (O[0] + A[0]) / 2, O[1] + 18, tagW('? kW'), '? kW');\n    else add(lb, 'text', { class: 'tn', x: r1(kx), y: r1(O[1] + (small ? 42 : 24)), 'text-anchor': 'middle' }, tx('P', Pw, 'kW'));\n    var qText = tx('Q', Qm, 'kVAr'), qy = (A[1] + T[1]) / 2 + 6;\n    if (ask === 'Q') askTag(lb, A[0] + 8, (A[1] + T[1]) / 2, tagW('? kVAr'), '? kVAr', 'start');\n    else if (Math.abs(Qm * kP) > 1) {\n      if (bank) qy = Math.max(A[1] - 6, (T[1] + Qc * kP + A[1]) / 2 + 6);   // under the bank's share, beside the upright\n      add(lb, 'text', { class: 'tn', x: r1(A[0] + (bank ? 24 : 8)), y: r1(qy) }, qText);\n    }\n    var sn = outN(O, T, A), sm = lerp(O, T, bank ? 0.78 : 0.5), Sw = Math.hypot(Pw, Qm);\n    if (ask === 'S' && !bank) labAsk(lb, flat ? [sm[0], sm[1] - 6] : sm, flat ? [0, -1] : sn, '? kVA', 10);\n    else if (flat) add(lb, 'text', { class: 'tn', x: r1(sm[0]), y: r1(sm[1] - 12), 'text-anchor': 'middle' }, tx('S', Sw, 'kVA') + ', no kVAr');\n    else lab(lb, sm, sn, tx('S', Sw, 'kVA'), 'tn', 8);\n    if (ask !== 'angle' && Qm * kP > 8 && s.ptri !== 'phases') {\n      if (bank) angLabel(lb, O, 24, Math.atan2(Qm, Pw) / RAD, 0, 'φ', 'tb', null, true);\n      else angLabel(lb, O, 34, 0, Math.atan2(Qm, Pw) / RAD, 'φ');\n    }\n    // The bank: its kVAr down from the top, and the new slope.\n    if (bank) {\n      var T2 = [A[0], T[1] + Qc * kP], hideQc = ask === 'Qc';\n      if (!hideQc) {\n        arrow(g, 'bankA', 'bankH', [A[0] + 14, T[1]], [A[0] + 14, T2[1]], 11);\n        add(lb, 'text', { class: 'ta', x: r1(A[0] + 24), y: r1(flat ? (T[1] + T2[1]) / 2 + 6 : Math.min((T[1] + T2[1]) / 2 + 6, qy - 22)) }, '−' + dp1(Qc / 1000) + ' kVAr');\n        add(g, 'line', { class: 'sided', x1: r1(O[0]), y1: r1(O[1]), x2: r1(T2[0]), y2: r1(T2[1]) });\n        var S2 = Math.hypot(Pw, Qm - Qc), m2 = lerp(O, T2, small && lead ? 0.9 : 0.72), n3 = outN(O, T2, T);\n        if (small && !lead) { m2 = [m2[0], O[1]]; n3 = [0, 1]; }   // nearly flat: under the flat side, over the lowered kW\n        if (ask === 'S') labAsk(lb, m2, n3, '? kVA', 8);\n        else lab(lb, !small && Math.abs(n3[0]) < 0.38 ? [m2[0], Math.min(m2[1], O[1] - 26)] : m2, n3, tx('S', S2, 'kVA'), 'tn', 8);   // clear of the flat side\n        if (T2[1] > O[1] + 2) add(lb, 'text', { class: 'tb', x: r1(A[0] + 22), y: r1(Math.max(T2[1] + 18, O[1] + 40)) }, 'leading');\n      }\n    }\n    L.words.push('The power triangle for the whole load: ' + (ask === 'P' ? 'its kW the question' : inRO('P') ? 'the kW' : kw(Pw)) + ' along the flat side, ' + (ask === 'Q' ? 'its kVAr the question' : inRO('Q') ? 'the kVAr' : kw(Qm, 'kVAr')) + ' up the upright, the kVA the slope' + (bank ? '; the bank takes ' + (ask === 'Qc' ? 'a share that is the question' : dp1(Qc / 1000) + ' kVAr') + ' off the upright, so the slope is shorter.' : '.'));\n    return box.y1;\n  }\n\n  // ---- the working lines, under the picture ----\n  function drawWork(L, s, c, top) {\n    var lines = [], w = works(s), pfx = c.conn === 'motor' ? c.pfs : c.pf, Vp = c.Vp, Vl = c.Vl;\n    var push = function (tags) { var t = Array.prototype.slice.call(arguments, 1); if (!tags.some(inRO)) lines.push.apply(lines, t); };\n    w.forEach(function (name) {\n      if (name === 'half') {\n        if (s.of === 'I') { var ip = cab(c.Ie[0]); push(['IP', 'IL'], 'half of IL = cos 30° × ' + amps(ip) + ' = ' + amps(ip * SQ3 / 2), 'IL = 2 × ' + amps(ip * SQ3 / 2) + ' = ' + amps(ip * SQ3)); }\n        else push(['VP', 'VL'], 'half of VL = cos 30° × ' + volts(Vp) + ' = ' + volts(Vp * SQ3 / 2), 'VL = 2 × ' + volts(Vp * SQ3 / 2) + ' = ' + volts(Vp * SQ3));\n      }\n      if (name === 'VL') push(['VP', 'VL'], 'VL = √3 × VP = 1.732 × ' + volts(Vp) + ' = ' + volts(Vp * SQ3));\n      if (name === 'IL') { var P = c.P; push(['P', 'VL', 'pf', 'IL'], 'IL = P ÷ (√3 × VL × cos φ)', 'IL = ' + thou(P) + ' ÷ (1.732 × ' + num(Vl) + ' × ' + pf2(pfx) + ') = ' + amps(cab(c.I[0]))); }\n      if (name === 'S') push(['P', 'pf', 'S'], 'S = P ÷ cos φ = ' + num(c.P / 1000) + ' ÷ ' + pf2(pfx) + ' = ' + kw(c.S, 'kVA'));\n      if (name === 'Q') { var tq = Math.tan(Math.acos(c.pf)); push(['P', 'Q'], 'kVAr = tan φ × kW = ' + num(tq) + ' × ' + num(c.P / 1000) + ' = ' + kw((c.conn === 'motor' ? c.Qm : c.Q), 'kVAr')); }\n      if (name === 'Qc') {\n        var t1 = Math.tan(Math.acos(c.pf)), t2 = Math.tan(Math.acos(cfg.target));\n        push(['P'], 'Qc = P × (tan φ1 − tan φ2)', 'Qc = ' + num(c.P / 1000) + ' × (' + num(t1) + ' − ' + num(t2) + ') = ' + dp1(c.P / 1000 * (t1 - t2)) + ' kVAr');\n      }\n      if (name === 'P3') push(['VP', 'IP', 'P'], 'P = 3 × VP × IP × cos φ = 3 × ' + volts(c.conn === 'delta' ? Vl : Vp) + ' × ' + amps(cab(c.Ie[0])) + ' × ' + num(c.pf) + ' = ' + kw(c.P));\n      if (name === 'PL') push(['VL', 'IL', 'P'], 'P = √3 × VL × IL × cos φ = 1.732 × ' + volts(Vl) + ' × ' + amps(cab(c.I[0])) + ' × ' + num(c.pf) + ' = ' + kw(c.P));\n      if (name === 'W') {\n        if (c.watt === 2) [[c.V13, c.I[0]], [c.V23, c.I[1]]].forEach(function (q, j) {\n          var an = Math.abs(((cdeg(q[1]) - cdeg(q[0])) % 360 + 540) % 360 - 180);\n          push(['VL', 'IL'], 'W' + (j + 1) + ' = ' + volts(Vl) + ' × ' + amps(cab(q[1])) + ' × cos ' + degs(Math.round(an * 10) / 10) + ' = ' + kw(c.W[j]));\n        });\n        else for (var j = 0; j < c.watt; j++) push(['VP'], 'W' + (j + 1) + ' = ' + volts(Vp) + ' × ' + amps(cab(c.I[j])) + ' × cos ' + degs(Math.round(c.phi * 10) / 10) + ' = ' + kw(c.W[j]));\n      }\n    });\n    lines.forEach(function (t, j) { add(L.labels, 'text', { class: 'wk', x: 10, y: r1(top + 26 + 25 * j) }, t); });\n    if (lines.length) L.words.push('Worked: ' + lines.join('; ') + '.');\n    return top + 26 + 25 * (lines.length - 1) + 12;\n  }\n\n  // ---- the picture ----\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, s = S(), ask = askOf();\n    boxes = [];\n    while (art.firstChild) art.removeChild(art.firstChild);\n    var L = { back: add(art, 'g', {}), mid: add(art, 'g', {}), front: add(art, 'g', {}), labels: add(art, 'g', {}), words: [] };\n    var bottom;\n    if (view(s) === 'turn') bottom = drawTurn(L, s, p, ask);\n    else {\n      gripA.style.display = 'none';\n      var c = circuit(p, s);\n      bottom = drawPair(L, s, c, ask);\n      var cw = '';\n      if ((s.left || 'circuit') === 'circuit') {\n        cw = { star: 'A star: three loads, each from its line to the star point' + (c.nst === 'closed' ? ', the neutral from there back to the supply.' : c.nst === 'open' ? ', the neutral switched open.' : ', no neutral.'),\n          delta: 'A delta: three loads end to end in a triangle, a line to each corner, no neutral.', comb: 'A star of three loads in a row, joined at a bar, the star point' + (c.nst === 'none' ? '.' : ', the neutral from it.'),\n          box: 'A load on the lines' + (c.nst === 'none' ? ', three wires.' : ', and a neutral.'), motor: 'A three-phase motor on the three lines' + (s.bank != null || has(want(s), 'bank') ? ', a capacitor bank beside it, ' + (c.bankOn ? 'switched in.' : 'switched out.') : '.') }[c.conn];\n        var mt = metersOf(s);\n        var rd = function (q, text) { return ask === q ? ' reads the question.' : inRO(q) ? '.' : ' reads ' + text + '.'; };\n        if (has(mt, 'VL')) cw += ' A voltmeter between L1 and L2' + rd('VL', volts(c.Vl));\n        if (has(mt, 'VP')) cw += ' A voltmeter across a load' + rd('VP', volts(c.conn === 'delta' ? c.Vl : loadV(c, 1)));\n        if (has(mt, 'IL') || has(mt, 'I3')) cw += ' An ammeter in L1' + rd('IL', amps(cab(c.I[0])));\n        if (has(mt, 'IN')) cw += ' An ammeter in the neutral' + rd('IN', amps(cab(c.IN)));\n        if (c.watt) cw += ' ' + c.watt + ' wattmeter' + (c.watt > 1 ? 's' : '') + ' read ' + [0, 1, 2].slice(0, c.watt).map(function (j) { return /^W/.test(ask) ? 'a reading that is the question' : kw(c.W[j]); }).join(' and ') + '.';\n      } else if (s.left === 'rule') cw = 'The ' + (s.rule || 'CAH') + ' triangle' + (s.cover ? ', ' + s.cover + ' covered.' : '.');\n      svg.setAttribute('aria-label', (cw + ' ' + L.words.join(' ')).trim());\n    }\n    svg.setAttribute('viewBox', '0 0 560 ' + Math.ceil(bottom + 6));\n  }\n\n  // ---- what the card shows around the canvas ----\n  var RD = { VL: ['oVL'], VP: ['oVP'], IL: ['oIL'], IP: ['oIP'], IN: ['oIN'], P: ['oP'], S: ['oS'], Q: ['oQ'], pf: ['opf'], Wt: ['oWt'], i: ['oi1', 'oi2', 'oi3', 'oiN'], p: ['op'] };\n  function spinLabel(on) { if (spinBtn) spinBtn.setLabel(on ? 'Pause' : 'Spin'); }\n  function vis(el, on) { if (el) el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), w = want(s), turn = view(s) === 'turn';\n    vis(spinBtn.el, turn && has(w, 'play'));\n    vis(C.ang.el, turn && has(w, 'ang'));\n    vis(C.VP.el, !turn && has(w, 'VP') && ask !== 'VP');\n    var ld = !turn && has(w, 'load');\n    vis(C.ph.el, ld);\n    NAMES.forEach(function (n) { vis(C[n].el, ld && C.ph.get() === n); });\n    vis(C.neutral.el, !turn && has(w, 'neutral'));\n    vis(C.conn.el, !turn && has(w, 'conn'));\n    vis(C.pf.el, !turn && has(w, 'pf') && ask !== 'pf');\n    vis(C.bank.el, !turn && has(w, 'bank'));\n    vis(C.swap.el, turn && has(w, 'swap'));\n    vis(C.watt.el, !turn && has(w, 'watt'));\n    var asked = Array.isArray(s.readouts) ? s.readouts : [];\n    Object.keys(RD).forEach(function (q) {\n      RD[q].forEach(function (id) { if (RO[id]) RO[id].el.style.display = has(asked, q) ? '' : 'none'; });\n    });\n  }\n\n  // The pointer's angle round the star's centre (degrees, 0 to 360).\n  function angFrom(x, y) { var d = Math.atan2(-(y - SY), x - SX) / RAD; return ((d % 360) + 360) % 360; }\n  // The longest current an arrow is drawn for, worked out from what the lesson's steps use (their loads, R,\n  // connections, and the power factor slider's range).\n  function imaxOf() {\n    if (cfg.Imaxset) return cfg.Imaxset;\n    var steps = [], best = 0;\n    try { steps = typeof STEPS !== 'undefined' && Array.isArray(STEPS) ? STEPS : []; } catch (e) { steps = []; }\n    var hi = cfg.load.max, sets = [cfg.loads].concat(cfg.useLoad ? [[hi, hi, hi], [hi, 0, 0]] : []), Rs = cfg.R != null ? [cfg.R] : [], motor = false;\n    steps.forEach(function (st) {\n      var x = (st && st.state) || {};\n      if (Array.isArray(x.loads)) sets.push(x.loads.map(Number));\n      if (x.R != null) Rs.push(x.R);\n      if (x.connect === 'motor') motor = true;\n    });\n    var base = { VP: cfg.VP, L1: 0, L2: 0, L3: 0, neutral: true, conn: 'star', pf: 1, bank: false, swap: false, watt: '0', ang: 0 };\n    var take = function (c) { c.I.concat(c.Ie).concat([c.IN]).forEach(function (z) { best = Math.max(best, cab(z)); }); };\n    [cfg.pf.min, cfg.pf.value, 1].forEach(function (pf) {\n      sets.forEach(function (ld) { take(circuit(Object.assign({}, base, { pf: pf, L1: ld[0], L2: ld[1], L3: ld[2] }), { loads: ld })); });\n      Rs.forEach(function (R) { ['star', 'delta'].forEach(function (conn) { take(circuit(Object.assign({}, base, { pf: pf, conn: conn }), { R: R })); }); });\n      if (motor) take(circuit(Object.assign({}, base, { pf: pf }), { connect: 'motor' }));\n    });\n    return best > 0 ? best : 10;\n  }\n\n  // The longest current this step can show: its own loads, R and connection, at the power factors its slider can\n  // reach (or the one it holds), and the load slider's top when that is in view. Worked once per step.\n  var imaxMemo = {};\n  function imaxStep(s) {\n    if (cfg.Imaxset) return cfg.Imaxset;\n    var key = card ? card.index() : 0;\n    if (imaxMemo[key]) return imaxMemo[key];\n    var w = want(s), hi = cfg.load.max, best = 0, p0 = Object.assign({}, last ? last.p : {});\n    var pfs = has(w, 'pf') ? [cfg.pf.min, cfg.pf.max, +p0.pf] : [+p0.pf];\n    var sets = [[+p0.L1, +p0.L2, +p0.L3]].concat(has(w, 'load') ? [[hi, hi, hi], [hi, 0, 0], [hi, hi, 0]] : []);\n    var conns = has(w, 'conn') ? ['star', 'delta'] : [p0.conn];\n    pfs.forEach(function (pf) { sets.forEach(function (ld) { conns.forEach(function (cn) {\n      [true, false].forEach(function (nt) {\n        var c = circuit(Object.assign({}, p0, { pf: pf, L1: ld[0], L2: ld[1], L3: ld[2], conn: cn, neutral: nt, bank: false }), s);\n        c.I.concat(c.Ie).concat([c.IN]).forEach(function (z) { best = Math.max(best, cab(z)); });\n      });\n    }); }); });\n    return (imaxMemo[key] = best > 1e-6 ? best : cfg.Imax);\n  }\n\n  function mount(cd, lesson) {\n    card = cd;\n    lesson = lesson || {};\n    cfg = { VP: lesson.VP || 230, VL: lesson.VL != null ? +lesson.VL : null, f: lesson.f || 50, turn: lesson.turn || 4, P: lesson.P || 15, bank: lesson.bank != null ? +lesson.bank : null,\n      Ipk: lesson.Ipk || 10, Rt: lesson.Rt || 10, R: lesson.R != null ? lesson.R : null, loads: (lesson.loads || [10, 10, 10]).map(Number), Imaxset: lesson.Imax || 0,\n      target: lesson.target || 0.95, useLoad: !!lesson.load };\n    cfg.VPs = deep({ min: 100, max: 260, step: 5, value: cfg.VP }, lesson.VPslider);\n    cfg.load = deep({ min: 0, max: 100, step: 5 }, lesson.load);\n    cfg.pf = deep({ min: 0.2, max: 1, step: 0.01, value: 1 }, lesson.pf);\n    cfg.Vref = Math.max(cfg.VP, cfg.VPs.max);\n    if (cfg.bank == null) {   // the bank that takes the motor from its opening power factor to the target, to 0.1 kVAr\n      var tb = function (x) { return Math.tan(Math.acos(x)); };\n      cfg.bank = cfg.pf.value < cfg.target ? Math.round(cfg.P * (tb(cfg.pf.value) - tb(cfg.target)) * 10) / 10 : 4.4;\n    }\n    cfg.Imax = imaxOf();\n\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 300', width: '100%', role: 'img', 'aria-label': 'Three-phase phasors and a load' });\n    card.fig.appendChild(svg);\n    art = add(svg, 'g', {});\n    var ui = add(svg, 'g', {});\n    gripA = add(ui, 'circle', { class: 'grip', cx: SX + R0, cy: SY, r: 15, role: 'slider', tabindex: '-1', 'aria-label': 'The angle the arrows have turned', 'aria-valuemin': '0', 'aria-valuemax': '360' });\n    var into = card.controls;\n    C.ang = K.control({ id: 'ang', label: 'Turned, ωt', min: 0, max: 360, step: 1, value: 0, fmt: function (v) { return degs(v); }, into: into });\n    C.VP = K.control({ id: 'VP', label: 'Phase voltage VP', min: cfg.VPs.min, max: cfg.VPs.max, step: cfg.VPs.step, value: cfg.VPs.value, fmt: function (v) { return num(v) + ' V'; }, into: into });\n    C.ph = K.choice({ id: 'ph', label: 'Change the load on', options: NAMES.slice(), value: 'L1', into: into });\n    NAMES.forEach(function (n, k) {\n      C[n] = K.control({ id: n, label: 'Load on ' + n + ', at ' + num(cfg.VP) + ' V', min: cfg.load.min, max: cfg.load.max, step: cfg.load.step, value: cfg.loads[k], fmt: function (v) { return v > 0 ? amps(v) : 'off'; }, into: into });\n    });\n    C.neutral = K.toggle({ id: 'neutral', label: 'Neutral connected', value: true, into: into });\n    C.conn = K.choice({ id: 'conn', label: 'Connection', options: [{ value: 'star', label: 'Star' }, { value: 'delta', label: 'Delta' }], value: 'star', into: into });\n    C.pf = K.control({ id: 'pf', label: 'Power factor, cos φ', min: cfg.pf.min, max: cfg.pf.max, step: cfg.pf.step, value: cfg.pf.value, fmt: pf2, into: into });\n    C.bank = K.toggle({ id: 'bank', label: 'Capacitor bank on', value: false, into: into });\n    C.swap = K.toggle({ id: 'swap', label: 'Swap L2 and L3', value: false, into: into });\n    C.watt = K.choice({ id: 'watt', label: 'Wattmeters', options: [{ value: '1', label: 'One' }, { value: '2', label: 'Two' }, { value: '3', label: 'Three' }], value: '2', into: into });\n    // The readouts the lesson's steps ask for (each is then that quantity's only home in the lesson).\n    ro = {};\n    try { (typeof STEPS !== 'undefined' && Array.isArray(STEPS) ? STEPS : []).forEach(function (st) { ((st && st.state && st.state.readouts) || []).forEach(function (q) { if (RD[q]) ro[q] = true; }); }); } catch (e) { ro = {}; }\n    var wt = '';\n    [['oVL', 'Line voltage VL', volts, 'VL'], ['oVP', 'Phase voltage VP', volts, 'VP'], ['oIL', 'Line current IL', amps, 'IL'], ['oIP', 'Phase current IP', amps, 'IP'], ['oIN', 'Neutral current IN', amps, 'IN'],\n      ['oP', 'Power P', function (v) { return num(v) + ' kW'; }, 'P'], ['oS', 'Apparent power S', function (v) { return num(v) + ' kVA'; }, 'S'], ['oQ', 'Reactive power Q', function (v) { return num(v) + ' kVAr'; }, 'Q'],\n      ['opf', 'Power factor', pf2, 'pf'], ['oWt', 'The meters added', function (v) { return num(v) + ' kW'; }, 'Wt'],\n      ['oi1', 'L1 current now', amps, 'i'], ['oi2', 'L2 current now', amps, 'i'], ['oi3', 'L3 current now', amps, 'i'], ['oiN', 'Neutral now', amps, 'i'], ['op', 'Total power now', watts, 'p']].forEach(function (x) {\n      if (!ro[x[3]]) return;\n      RO[x[0]] = K.readout({ id: x[0], label: x[1], fmt: function (v) { return x[2](Math.abs(v) < 1e-9 ? 0 : v); }, into: card.readouts });\n    });\n    K.model(function (p) { var s = S(); return solve(eff(p, s), s); });\n    K.update(function (p, o) {\n      p = eff(p, S());\n      var asking = !!askOf();\n      if (seenAng === null || +p.ang !== seenAng) {   // the angle moved: Dan's slider or drag (it holds there), or a step's\n        if (+p.ang === setAng.snap) ang = setAng.exact;\n        else { if (seenAng !== null && spinning) { spinning = false; spinLabel(false); } ang = +p.ang; }\n        seenAng = +p.ang;\n      }\n      if (asking) { spinning = false; tw = 1; }\n      else if (wasAsking && S().spin) { spinning = true; anim.play(); }\n      spinLabel(spinning);\n      wasAsking = asking;\n      last = { p: p, o: o };\n      arrange();\n      draw();\n    });\n    anim = K.anim({\n      button: false,\n      step: function (dt) {\n        if (!last) return false;\n        var asking = card.asking(), more = false;\n        if (tw < 1) { tw = asking ? 1 : Math.min(1, tw + dt / TWEEN); more = tw < 1; }\n        if (spinning && !asking && view(S()) === 'turn') {\n          ang = (ang + 360 * dt / cfg.turn) % 360;\n          C.ang.set(ang, true); seenAng = C.ang.get(); setAng = { snap: seenAng, exact: ang };\n          var t = inst(ang, !!last.p.swap, onlyOf(S()));\n          if (RO.oi1) { RO.oi1.set(t.i[0]); RO.oi2.set(t.i[1]); RO.oi3.set(t.i[2]); RO.oiN.set(t.iN); }\n          if (RO.op) RO.op.set(t.pt);\n          more = true;\n        } else if (spinning) { spinning = false; spinLabel(false); }\n        draw();\n        return more ? undefined : false;\n      },\n    });\n    spinBtn = K.button({ label: 'Spin', secondary: true, into: into, press: function () {\n      if (!last || card.asking()) return;\n      spinning = !spinning;\n      if (spinning) anim.play();\n      spinLabel(spinning);\n    } });\n    K.drag(gripA, { control: 'ang', toValue: function (x, y) {\n      if (!last || card.asking() || !has(want(S()), 'drag')) return C.ang.get();\n      return angFrom(x, y);\n    } });\n    gripA.addEventListener('keydown', function (ev) {\n      var by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[ev.key];\n      if (by == null || !last || card.asking() || !has(want(S()), 'drag')) return;\n      ev.preventDefault();\n      C.ang.set(((Math.round(ang) + 15 * by) % 360 + 360) % 360);\n    });\n\n    // Known answers, worked by hand on a 230 V / 400 V supply (independent of the lesson's own settings).\n    var CF = { VP: 230, VL: 400, f: 50, P: 15, bank: 4.4, Ipk: 10, Rt: 10, R: null };\n    var CFw = Object.assign({}, CF, { VL: null });\n    var P0 = { VP: 230, L1: 10, L2: 10, L3: 10, neutral: true, conn: 'star', pf: 1, bank: false, swap: false, watt: '0', ang: 0 };\n    var at = function (over, st, cf) { return circuit(Object.assign({}, P0, over || {}), st || {}, cf || CF); };\n    K.check('Two 230 V phase voltages 120° apart subtract to 2 × cos 30° × 230 = 398.4 V, 30° ahead of V1: the line voltage is √3 × VP', function () {\n      var c = at({}, {}, CFw), d = csb(c.Vph[0], c.Vph[1]);\n      return K.near(cab(d), 398.37, 0.01) && K.near(cab(d), 2 * Math.cos(30 * RAD) * 230, 1e-9) && K.near(cdeg(d) - cdeg(c.Vph[0]), 30, 1e-9) && K.near(c.Vl, SQ3 * 230, 1e-9) && volts(c.Vl) === '398.4 V' && volts(c.Vl / 2) === '199.2 V';\n    });\n    K.check('Three 40 Ω elements in delta on 400 V carry 10 A each and 17.3 A in each line (√3 × 10), 12 kW; in star they get 230 V and carry 5.75 A, line and phase, about 4 kW: a third', function () {\n      var d = at({ conn: 'delta' }, { R: 40 }), y = at({}, { R: 40 });\n      return K.near(cab(d.Ie[0]), 10, 1e-9) && K.near(cab(d.I[0]), 17.3205, 1e-3) && num(cab(d.I[1])) === '17.3' && K.near(d.P, 12000, 1e-6) &&\n        K.near(cab(y.I[0]), 5.75, 1e-9) && K.near(cab(y.Ie[0]), cab(y.I[0]), 1e-12) && kw(y.P) === '3.97 kW' && K.near(d.P / y.P, 3, 0.03);\n    });\n    K.check('Balanced line currents add to zero at every instant: as L1 peaks at 10 A, L2 and L3 read −5 A each; as L1 crosses zero going up, −8.66 A and +8.66 A; three 10 Ω heaters always total 1500 W, while one alone falls to 0 W twice a cycle', function () {\n      var zero = K.linspace(0, 360, 73).every(function (a) { var t = inst(a, false, -1, CF); return Math.abs(t.iN) < 1e-9 && K.near(t.pt, 1500, 1e-6); });\n      var pk = inst(90, false, -1, CF), z = inst(0, false, -1, CF), one = inst(0, false, 0, CF), one2 = inst(180, false, 0, CF);\n      return zero && K.near(pk.i[0], 10, 1e-9) && K.near(pk.i[1], -5, 1e-9) && K.near(pk.i[2], -5, 1e-9) && K.near(z.i[1], -8.660, 1e-3) && K.near(z.i[2], 8.660, 1e-3) &&\n        K.near(pk.p[0], 1000, 1e-9) && K.near(pk.p[1], 250, 1e-9) && K.near(z.p[1], 750, 1e-9) && one.pt < 1e-9 && one2.pt < 1e-9 && K.near(inst(90, false, 0, CF).iN, 10, 1e-9);\n    });\n    K.check('The neutral carries the phasor sum: heaters drawing 40, 60 and 80 A put 34.6 A in it (not 80 − 40 = 40 A); 30, 30 and 50 A give 20 A; 32, 24 and 20 A give 10.6 A; equal loads give 0', function () {\n      var n = function (a, b, c3) { return cab(at({ L1: a, L2: b, L3: c3 }).IN); };\n      return K.near(n(40, 60, 80), Math.sqrt(1200), 1e-9) && num(n(40, 60, 80)) === '34.6' && K.near(n(30, 30, 50), 20, 1e-9) && num(n(32, 24, 20)) === '10.6' && n(25, 25, 25) < 1e-9;\n    });\n    K.check('An open neutral: L1 heaters drawing 10 A at 230 V and L2 heaters drawing 50 A, L3 off, are in series across 400 V and share it 5 : 1, so 333 V and 66.7 V; with equal loads each still gets 230 V; a light load beside a heavy one rises past 253 V', function () {\n      var c = at({ L1: 10, L2: 50, L3: 0, neutral: false }), e2 = at({ L1: 20, L2: 20, L3: 20, neutral: false }), m = at({ L1: 5, L2: 40, L3: 40, neutral: false });\n      return K.near(loadV(c, 0), 1000 / 3, 1e-6) && K.near(loadV(c, 1), 200 / 3, 1e-6) && volts3(loadV(c, 0)) === '333 V' && volts3(loadV(c, 1)) === '66.7 V' &&\n        loadV(e2, 0) === 230 && loadV(e2, 2) === 230 && loadV(m, 0) > OVER * 230 && loadV(m, 1) < 230 && cab(csum(c.I)) < 1e-9;\n    });\n    K.check('A 15 kW motor on 400 V at a power factor of 0.85 draws 25.5 A (15 000 ÷ 589), 17.6 kVA and 9.3 kVAr; a 4.4 kVAr bank lifts the power factor to 0.95: 15.8 kVA and 22.8 A, the 15 kW unchanged', function () {\n      var m = at({ pf: 0.85 }, { connect: 'motor' }), b = at({ pf: 0.85, bank: true }, { connect: 'motor' });\n      return num(cab(m.I[0])) === '25.5' && kw(m.S, 'kVA') === '17.6 kVA' && kw(m.Q, 'kVAr') === '9.3 kVAr' && K.near(SQ3 * 400 * 0.85, 588.9, 0.1) &&\n        pf2(b.pfs) === '0.95' && kw(b.S, 'kVA') === '15.8 kVA' && num(cab(b.I[0])) === '22.8' && K.near(b.P, 15000, 1e-9) && dp1(15 * (Math.tan(Math.acos(0.85)) - Math.tan(Math.acos(0.95)))) === '4.4';\n    });\n    K.check('Two wattmeters on a balanced 400 V, 20 A load: at unity each reads 400 × 20 × cos 30° = 6.93 kW; at 0.8, 7.94 and 3.14 kW; at 0.5 one reads 0; below 0.5 it reads negative; added, always √3 × 400 × 20 × cos φ', function () {\n      var w = function (pf) { return at({ L1: 20, L2: 20, L3: 20, pf: pf }, { connect: 'box', watt: 2 }); };\n      var u = w(1), e8 = w(0.8), h = w(0.5), lo = w(0.4);\n      var sums = [1, 0.9, 0.8, 0.6, 0.5, 0.4, 0.3].every(function (pf) { var c = w(pf); return K.near(c.Wt, SQ3 * 400 * 20 * pf, 1e-6); });\n      return kw(u.W[0]) === '6.93 kW' && kw(u.W[1]) === '6.93 kW' && kw(e8.W[0]) === '7.94 kW' && kw(e8.W[1]) === '3.14 kW' && Math.abs(h.W[1]) < 1e-6 && lo.W[1] < 0 && lo.W[0] > 0 && sums;\n    });\n    K.check('Three wattmeters on a 230 V four-wire board of heaters drawing 40, 60 and 80 A read 9.2, 13.8 and 18.4 kW: 41.4 kW in all; one meter on L1 times three gives only 27.6 kW', function () {\n      var c = at({ L1: 40, L2: 60, L3: 80 }, { connect: 'comb', watt: 3 });\n      return K.near(c.W[0], 9200, 1e-6) && K.near(c.W[1], 13800, 1e-6) && K.near(c.W[2], 18400, 1e-6) && K.near(c.Wt, 41400, 1e-6) && K.near(3 * c.W[0], 27600, 1e-6) && K.near(c.Wt, c.P, 1e-6);\n    });\n    K.check('Swapping L2 and L3 reverses the order the peaks come in: L1, L2, L3 becomes L1, L3, L2. The rule triangles read out: cover A in CAH and A = C × H; cover O in TOA and O = T × A; cover I in VIR and I = V ÷ R, one over: divide', function () {\n      var peaks = function (sw) { var off = inst(0, sw, -1, CF).off; return [0, 1, 2].sort(function (i, j) { return ((90 - off[i]) % 360 + 360) % 360 - ((90 - off[j]) % 360 + 360) % 360; }).map(function (k) { return NAMES[k]; }).join(' '); };\n      var g = K.svg('g'), rule = function (L3, cv) { while (g.firstChild) g.removeChild(g.firstChild); drawTriangle(g, L3, cv, 0, 40); return g.querySelector('.trule').textContent; };\n      return peaks(false) === 'L1 L2 L3' && peaks(true) === 'L1 L3 L2' && rule(['A', 'C', 'H'], 'A') === 'A = C × H' && rule(['O', 'T', 'A'], 'O') === 'O = T × A' && rule(['A', 'C', 'H'], 'H') === 'H = A ÷ C' &&\n        rule(['V', 'I', 'R'], 'I') === 'I = V ÷ R' && g.querySelector('.tm').textContent === 'one over: divide';\n    });\n  }\n\n  function needsTween(st) { return (st.view !== 'turn' && ((st.phasor === 'sub' && (st.build | 0) >= 1 && (st.build | 0) <= 2) || (st.phasor === 'sum' && st.chain))) || (st.view === 'turn' && st.tail); }\n  function show(state) {\n    state = state || {};\n    if (!C.ang) return;\n    if (state.VP != null) C.VP.set(state.VP, true);\n    if (state.loads != null) NAMES.forEach(function (n, k) { C[n].set(+state.loads[k], true); });\n    if (state.pf != null) C.pf.set(state.pf, true);\n    C.neutral.set(state.neutral !== 'open', true);\n    C.conn.set(state.connect === 'delta' ? 'delta' : 'star', true);\n    C.bank.set(!!state.bank, true);\n    C.swap.set(!!state.swap, true);\n    if (state.watt) C.watt.set(String(state.watt), true);\n    if (state.ph) C.ph.set(state.ph, true);\n    var a = state.deg != null ? +state.deg : 0;\n    C.ang.set(a, true);\n    ang = a; seenAng = C.ang.get(); setAng = { snap: seenAng, exact: a };\n    held = { VP: C.VP.get(), L1: C.L1.get(), L2: C.L2.get(), L3: C.L3.get(), pf: C.pf.get(), conn: C.conn.get(), neutral: C.neutral.get(), bank: C.bank.get(), swap: C.swap.get(), watt: C.watt.get() };\n    wasAsking = !!(card && card.asking());\n    tw = needsTween(state) && !wasAsking ? 0 : 1;\n    spinning = !!state.spin && !wasAsking;\n    anim.pause();\n    if (spinning || tw < 1) anim.play();\n    spinLabel(spinning);\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: threephase\n// Lesson i6: Measuring three-phase power. A 230 V / 400 V supply (VL: 400). The two-wattmeter load is a\n// balanced box drawing 20 A a line, lagging like a motor; its power factor slider runs from 0.3 to 1, so W2\n// can fall through zero at 0.5 and go negative below it. The four-wire three-wattmeter board is drawn as a\n// comb. One home per quantity: Wt (the meters added) is a readout; each meter's own reading is on the canvas.\n// The phase sequence is fixed (L1, L2, L3), so the lesson's point that it decides which meter falls is not shown.\nconst LESSON = { VP: 230, VL: 400, pf: { min: 0.3, max: 1, step: 0.01, value: 1 }, load: { min: 0, max: 80, step: 5 }, loads: [20, 20, 20] };\nconst STEPS = [\n  { name: 'What a wattmeter reads', mode: 'explore', section: 1,\n    text: 'What does a wattmeter actually measure? It has two coils. The [[current coil]] sits in series with a line, so the line current flows through it. The [[voltage coil]] connects across two points.\\n\\nIt multiplies the voltage by the current, then by the cosine of the angle between them. Here each meter sees its own phase\\'s voltage and current. So that cosine is the power factor.\\n\\nSlide the power factor and watch the readings.',\n    read: 'What does a wattmeter actually measure? It has two coils. The [[current coil]] sits in series with a line, so the line current flows through it. The [[voltage coil]] connects across two points.\\n\\nIt multiplies the voltage by the current, then by the cosine of the angle between them. Here each meter sees its own phase\\'s voltage and current. So that cosine is the power factor.',\n    state: { connect: 'comb', neutral: 'closed', loads: [20, 20, 20], pf: 0.8, watt: 3, phasor: 'VI', angle: true, controls: ['pf'], work: ['W'] },\n    foot: 'Example: a balanced four-wire load drawing 20 A a phase at 230 V.' },\n\n  { name: 'Four wires: three wattmeters', mode: 'explore', section: 2,\n    text: 'How do you measure a four-wire star with unequal loads? Use one wattmeter per phase. Each current coil goes in its own line. Each voltage coil goes from that line to the neutral.\\n\\nThe rule: `P = W1 + W2 + W3`. On the heater board: 9.2 + 13.8 + 18.4 = **41.4 kW**. One meter times three works only on a balanced load.',\n    state: { connect: 'comb', neutral: 'closed', loads: [40, 60, 80], pf: 1, watt: 3, phasor: 'VI', readouts: ['Wt'], work: ['W'] },\n    foot: 'The heater board: 40, 60 and 80 A at 230 V, at unity power factor.' },\n\n  { name: 'Now you: a heater board', mode: 'quiz', section: 2,\n    task: 'Now you. A heater board draws 20 A, 30 A and 50 A at 230 V. What do its three wattmeters add up to, in kW?',\n    state: { connect: 'comb', neutral: 'closed', loads: [20, 30, 50], pf: 1, watt: 3, phasor: 'VI', readouts: ['Wt'], ask: 'Wt' },\n    answer: { value: 23, unit: 'kW', decimals: 0, slips: [\n      { value: 13.8, why: 'That is the meter on L1, times three. That only works on a balanced load. Here the phases differ, so add all three.' },\n      { value: 34.5, why: 'That is the meter on L3, times three. The board is unbalanced, so one meter cannot stand for all three.' },\n      { value: 39.8, why: 'That uses the line rule, √3 × 230 × 100. Each meter reads one phase: 230 V times its own current. Just add the three.' },\n    ] },\n    hint: 'Each meter reads 230 V × its current × 1. Add the three.',\n    why: '1. Write the rule: P = W1 + W2 + W3.\\n2. Heaters run at unity power factor, so each meter reads 230 V × its current: P = 4.6 + 6.9 + 11.5.\\n3. Add them: **P = 23 kW**.',\n    foot: 'Example values. Heaters run at unity power factor.' },\n\n  { name: 'Three wires: two wattmeters', mode: 'explore', section: 3,\n    text: 'What if there is no neutral, as on a three-wire system? Then two wattmeters are enough. Put their current coils in two lines, L1 and L2. Take both voltage coils to the third line, L3.\\n\\nThe rule: `P = W1 + W2`, balanced or not, star or delta. This is the [[two-wattmeter method]]. Use one meter fewer than the number of wires.',\n    state: { connect: 'box', watt: 2, loads: [20, 20, 20], pf: 1, phasor: 'VI', readouts: ['Wt'] },\n    foot: 'Example: a balanced 400 V load drawing 20 A in each line.' },\n\n  { name: 'Why two meters are enough', mode: 'explore', section: 4,\n    text: 'Why can two meters do the work of three? With three meters, every voltage coil goes to one shared point, the neutral. Move that point, and every meter\\'s voltage changes by the same amount. Each reading changes by that amount times its own current.\\n\\nOn three wires, the three currents add to zero, even on unequal loads. So the changes cancel, and the total stays the same. Put the shared point on L3: its meter reads zero, so leave it out.',\n    state: { connect: 'box', watt: 2, loads: [40, 60, 80], pf: 1, phasor: 'sum', chain: true, readouts: ['Wt'], controls: ['load'], ph: 'L1' },\n    foot: 'You need this only for the why, not to use the method.' },\n\n  { name: 'How many meters?', mode: 'quiz', section: 4,\n    task: 'Many ships run a three-wire 440 V supply. This board is four-wire, with current in its neutral. How many wattmeters does each need?',\n    state: { connect: 'comb', neutral: 'closed', loads: [40, 60, 80], pf: 1, phasor: 'sum', chain: true, ask: 'Wt' },\n    options: [\n      { label: 'Two, then three', right: true, why: 'Right. Three wires need two meters. Four wires with current in the neutral need three.' },\n      { label: 'Three, then three', why: 'Three wires need only two. With no neutral, the line currents add to zero. So two meters read the whole power.' },\n      { label: 'Two, then two', why: 'Two meters work on four wires only when the neutral carries nothing. Here it carries 34.6 A. So the line currents do not add to zero, and you need three.' },\n      { label: 'Three, then four', why: 'That is one meter per wire. Use one meter fewer than the number of wires: two for three wires, three for four.' },\n    ],\n    why: 'One meter fewer than the wires: **two** for the ship\\'s three wires, **three** for the board\\'s four.',\n    foot: 'The board is the 40, 60 and 80 A heater board: 34.6 A in its neutral.' },\n\n  { name: 'What the two readings tell you', mode: 'explore', section: 5,\n    text: 'On a balanced load, do the two meters read the same? Only at unity power factor. Each sees a line voltage and a line current 30° apart. One meter\\'s voltage is 30° ahead of its current, the other\\'s 30° behind.\\n\\nNow let the current lag by φ. One meter\\'s angle becomes 30° − φ, the other\\'s 30° + φ. Lower the power factor and watch W2 fall.',\n    read: 'On a balanced load, do the two meters read the same? Only at unity power factor. Each sees a line voltage and a line current 30° apart. One meter\\'s voltage is 30° ahead of its current, the other\\'s 30° behind.\\n\\nNow let the current lag by φ. One meter\\'s angle becomes 30° − φ, the other\\'s 30° + φ. As the power factor falls, W2 falls.',\n    state: { connect: 'box', watt: 2, loads: [20, 20, 20], pf: 1, phasor: 'meters', controls: ['pf'], readouts: ['Wt'], work: ['W'] },\n    still: { pf: 0.5 },\n    foot: 'A balanced 400 V load drawing 20 A in each line, lagging like a motor.' },\n\n  { name: 'Reading the pair', mode: 'quiz', section: 5,\n    task: 'On this balanced load, W1 reads 6.44 kW and W2 reads −0.895 kW. What does that tell you?',\n    state: { connect: 'box', watt: 2, loads: [20, 20, 20], pf: 0.4, phasor: 'meters', ask: 'angle' },\n    options: [\n      { label: 'The power factor is below 0.5', right: true, why: 'Right. W2 reads zero at 0.5. Below 0.5 its angle passes 90°, so it reads negative.' },\n      { label: 'The power factor is between 0.5 and 1', why: 'Between 0.5 and 1, both meters read above zero. One reads less than the other, but neither goes negative.' },\n      { label: 'W2 is wired the wrong way round', why: 'A negative reading is normal here. Below a power factor of 0.5, W2\\'s angle passes 90°. Its cosine is then negative.' },\n      { label: 'The load must be unbalanced', why: 'The readings differ on a balanced load too. They match only at unity power factor. As the power factor falls, they spread apart.' },\n    ],\n    why: 'At 0.5, W2\\'s angle is 30° + 60° = 90°, so it reads zero. Below 0.5 it reads negative. So **the power factor is below 0.5**: here, 0.4.',\n    foot: 'A balanced 400 V load drawing 20 A in each line.' },\n\n  { name: 'Worked: a motor on two wattmeters', mode: 'explore', section: 6,\n    text: 'Say a balanced 400 V motor draws 20 A at a power factor of 0.8. The meters read 7.94 kW and 3.14 kW. What power does it take?\\n1. Write the rule: P = W1 + W2.\\n2. Put in the readings: P = 7.94 kW + 3.14 kW.\\n3. Add them: **P = 11.08 kW**, about 11.1 kW.\\n4. Check with the power rule: P = 1.732 × 400 × 20 × 0.8 = 11.1 kW.',\n    state: { connect: 'box', watt: 2, loads: [20, 20, 20], pf: 0.8, phasor: 'VI', angle: true, readouts: ['Wt'], work: ['W'] },\n    foot: 'Both readings are above zero, so the power factor is between 0.5 and 1.' },\n\n  { name: 'Put it together', mode: 'synthesise', section: 6,\n    text: 'Put it together. The phasors show φ, the load\\'s own angle. The working shows W1 at 30° − φ and W2 at 30° + φ. Slide the power factor: their sum is always the whole power.\\n\\nOn a balanced load the pair also tells you the power factor. Equal readings mean unity. One at zero means 0.5. One negative means below 0.5.',\n    read: 'Put it together. The phasors show φ, the load\\'s own angle. The working shows W1 at 30° − φ and W2 at 30° + φ. Their sum is always the whole power.\\n\\nOn a balanced load the pair also tells you the power factor. Equal readings mean unity. One at zero means 0.5. One negative means below 0.5.',\n    state: { connect: 'box', watt: 2, loads: [20, 20, 20], pf: 1, phasor: 'VI', angle: true, controls: ['pf'], readouts: ['Wt'], work: ['W'] },\n    still: { pf: 0.5 },\n    foot: 'Many ships run a three-wire 440 V system. There, two wattmeters read the power of any load.' },\n\n  { name: 'Now you: a negative reading', mode: 'quiz', section: 6,\n    task: 'Now you. On a balanced load, W1 reads 6.17 kW and W2 reads −1.32 kW. What power does the load take?',\n    state: { connect: 'box', watt: 2, loads: [20, 20, 20], pf: 0.35, phasor: 'meters', readouts: ['Wt'], ask: 'angle' },\n    answer: { value: 4.85, unit: 'kW', decimals: 2, slips: [\n      { value: 7.49, why: 'That adds the size of the negative reading. A negative reading is taken away. So P = 6.17 − 1.32.' },\n      { value: 6.17, why: 'That leaves W2 out. Both meters count, even when one reads below zero. Take its size away from W1.' },\n    ] },\n    hint: 'P = W1 + W2, and W2 is negative.',\n    why: '1. Write the rule: P = W1 + W2.\\n2. Put in the readings: P = 6.17 kW + (−1.32 kW).\\n3. Take its size away: **P = 4.85 kW**. The negative reading means the power factor is below 0.5.',\n    foot: 'Example readings on a 400 V load drawing 20 A in each line.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Two wattmeters and the power factor",
+  "brief": "The one thing you should see is one wattmeter's reading fall through zero when you lower the power factor.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Two 230 V phase voltages 120° apart subtract to 2 × cos 30° × 230 = 398.4 V, 30° ahead of V1: the line voltage is √3 × VP",
+     "ok": true
+    },
+    {
+     "label": "Three 40 Ω elements in delta on 400 V carry 10 A each and 17.3 A in each line (√3 × 10), 12 kW; in star they get 230 V and carry 5.75 A, line and phase, about 4 kW: a third",
+     "ok": true
+    },
+    {
+     "label": "Balanced line currents add to zero at every instant: as L1 peaks at 10 A, L2 and L3 read −5 A each; as L1 crosses zero going up, −8.66 A and +8.66 A; three 10 Ω heaters always total 1500 W, while one alone falls to 0 W twice a cycle",
+     "ok": true
+    },
+    {
+     "label": "The neutral carries the phasor sum: heaters drawing 40, 60 and 80 A put 34.6 A in it (not 80 − 40 = 40 A); 30, 30 and 50 A give 20 A; 32, 24 and 20 A give 10.6 A; equal loads give 0",
+     "ok": true
+    },
+    {
+     "label": "An open neutral: L1 heaters drawing 10 A at 230 V and L2 heaters drawing 50 A, L3 off, are in series across 400 V and share it 5 : 1, so 333 V and 66.7 V; with equal loads each still gets 230 V; a light load beside a heavy one rises past 253 V",
+     "ok": true
+    },
+    {
+     "label": "A 15 kW motor on 400 V at a power factor of 0.85 draws 25.5 A (15 000 ÷ 589), 17.6 kVA and 9.3 kVAr; a 4.4 kVAr bank lifts the power factor to 0.95: 15.8 kVA and 22.8 A, the 15 kW unchanged",
+     "ok": true
+    },
+    {
+     "label": "Two wattmeters on a balanced 400 V, 20 A load: at unity each reads 400 × 20 × cos 30° = 6.93 kW; at 0.8, 7.94 and 3.14 kW; at 0.5 one reads 0; below 0.5 it reads negative; added, always √3 × 400 × 20 × cos φ",
+     "ok": true
+    },
+    {
+     "label": "Three wattmeters on a 230 V four-wire board of heaters drawing 40, 60 and 80 A read 9.2, 13.8 and 18.4 kW: 41.4 kW in all; one meter on L1 times three gives only 27.6 kW",
+     "ok": true
+    },
+    {
+     "label": "Swapping L2 and L3 reverses the order the peaks come in: L1, L2, L3 becomes L1, L3, L2. The rule triangles read out: cover A in CAH and A = C × H; cover O in TOA and O = T × A; cover I in VIR and I = V ÷ R, one over: divide",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "ang",
+    "VP",
+    "ph",
+    "L1",
+    "L2",
+    "L3",
+    "neutral",
+    "conn",
+    "pf",
+    "bank",
+    "swap",
+    "watt"
+   ],
+   "readouts": [
+    "oWt"
+   ],
+   "outputs": [
+    "oVL",
+    "oVP",
+    "oIL",
+    "oIP",
+    "oIN",
+    "oP",
+    "oS",
+    "oQ",
+    "opf",
+    "oWt",
+    "oi1",
+    "oi2",
+    "oi3",
+    "oiN",
+    "op"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "steps": [
+      "What a wattmeter reads",
+      "Four wires: three wattmeters",
+      "Now you: a heater board",
+      "Three wires: two wattmeters",
+      "Why two meters are enough",
+      "How many meters?",
+      "What the two readings tell you",
+      "Reading the pair",
+      "Worked: a motor on two wattmeters",
+      "Put it together",
+      "Now you: a negative reading"
+     ],
+     "value": 0
+    },
+    {
+     "id": "ang",
+     "kind": "control",
+     "label": "Turned, ωt",
+     "min": 0,
+     "max": 360,
+     "step": 1,
+     "log": false,
+     "value": 0,
+     "shown": false
+    },
+    {
+     "id": "VP",
+     "kind": "control",
+     "label": "Phase voltage VP",
+     "min": 100,
+     "max": 260,
+     "step": 5,
+     "log": false,
+     "value": 230,
+     "shown": false
+    },
+    {
+     "id": "ph",
+     "kind": "choice",
+     "label": "Change the load on",
+     "options": [
+      "L1",
+      "L2",
+      "L3"
+     ],
+     "labels": [
+      "L1",
+      "L2",
+      "L3"
+     ],
+     "value": "L1",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "L1",
+     "kind": "control",
+     "label": "Load on L1, at 230 V",
+     "min": 0,
+     "max": 80,
+     "step": 5,
+     "log": false,
+     "value": 20,
+     "shown": false
+    },
+    {
+     "id": "L2",
+     "kind": "control",
+     "label": "Load on L2, at 230 V",
+     "min": 0,
+     "max": 80,
+     "step": 5,
+     "log": false,
+     "value": 20,
+     "shown": false
+    },
+    {
+     "id": "L3",
+     "kind": "control",
+     "label": "Load on L3, at 230 V",
+     "min": 0,
+     "max": 80,
+     "step": 5,
+     "log": false,
+     "value": 20,
+     "shown": false
+    },
+    {
+     "id": "neutral",
+     "kind": "toggle",
+     "label": "Neutral connected",
+     "options": [
+      false,
+      true
+     ],
+     "value": true,
+     "shown": false
+    },
+    {
+     "id": "conn",
+     "kind": "choice",
+     "label": "Connection",
+     "options": [
+      "star",
+      "delta"
+     ],
+     "labels": [
+      "Star",
+      "Delta"
+     ],
+     "value": "star",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "pf",
+     "kind": "control",
+     "label": "Power factor, cos φ",
+     "min": 0.3,
+     "max": 1,
+     "step": 0.01,
+     "log": false,
+     "value": 0.8,
+     "shown": true
+    },
+    {
+     "id": "bank",
+     "kind": "toggle",
+     "label": "Capacitor bank on",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "swap",
+     "kind": "toggle",
+     "label": "Swap L2 and L3",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "watt",
+     "kind": "choice",
+     "label": "Wattmeters",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ],
+     "labels": [
+      "One",
+      "Two",
+      "Three"
+     ],
+     "value": "3",
+     "index": 2,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Spin",
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc3",
+     "answer": 23,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc11",
+     "answer": 4.85,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 3
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:22:55.235Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "\"That cosine is the power factor\" is false for the two-wattmeter method, where section 5 gives the angle as 30° ± φ; \"subtract it\" read literally on a −0.45 kW reading adds 0.45 kW; the power-factor rule and the now-you hold only on a balanced load."
+   },
+   {
+    "path": "practice.text",
+    "problem": "\"If one reads negative, subtract it\" is ambiguous on a meter showing a minus sign, and nothing says that reversing a pointer meter's leads to read a negative reading must be done isolated."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

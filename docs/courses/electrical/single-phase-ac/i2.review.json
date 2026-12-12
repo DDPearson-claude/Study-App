@@ -1,0 +1,70 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 5,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 6 (STEPS[5], 'Now you: XC on 60 Hz'), answer.slips",
+   "problem": "The 0.000265 slip (C put in as 10) never shows its own why. The kit matches a slip within the answer's tolerance, which is plus or minus 0.5 for a whole-ohm answer, and takes the first slip that fits. So 0.000265 lands on the 0.00377 slip. Tested in the card: typing 0.000265 shows 'That is only the bottom of the rule, 377 × 0.00001. XC is 1 divided by it.' That misnames his mistake. (The same kit behaviour hits electromagnetism i4 step 6 and i5 step 9. A kit fix, matching the nearest slip, is suggested separately. The card fix below works with or without it.)",
+   "fix": "Replace the last two slips with these two. { value: 0.00377, why: 'That is far too small for a capacitor\\'s ohms. XC is 1 divided by the bottom, 377 × C. And C goes in as farads: 10 µF is 0.00001 F.' } and { value: 26.5, why: 'That puts in 0.0001 F, which is 100 µF. 10 µF is 0.00001 F. So the bottom is ten times smaller, and XC is ten times bigger.' } (1 ÷ (377 × 0.0001) = 26.5 Ω, clear of the other slips.)"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 9 (STEPS[8], 'Where the lines cross'), text; explain part 6",
+   "problem": "A link in the why is missing. The step says a coil has no reactance at 0 Hz and a capacitor stops the current. Then it says 'As the frequency rises, XL climbs and XC falls. So the lines must cross.' It never says what those two facts mean for the lines: XL starts at zero and XC starts far above it. Without that, 'one rises, one falls' does not prove they cross. Explain part 6 skips the same link. 'That crossing comes back with resonance' also reads oddly.",
+   "fix": "Card text: 'What happens at the very lowest frequency? At 0 Hz, which is DC, a coil has no reactance. A capacitor charges once, then stops the current. So at the bottom, XL is zero and XC is sky-high.\\n\\nAs the frequency rises, XL climbs and XC falls. So the lines must cross. Here they cross near 71 Hz, where each is about 224 Ω. This crossing comes back in the lesson on resonance.' (Tried in a scratch copy: 512 px.) Explain part 6: after 'So no steady current flows through it at all.' add 'So at the bottom, XL is zero and XC is sky-high.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1], 'Predict: twice the frequency'), why and the whys of options 'It doubles' and 'It rises a little'",
+   "problem": "'XL grows in step with the frequency' means 'in proportion'. Elsewhere in this module 'in step' means 'in phase': i5 step 5's foot says 'the current is in step with the supply'. The same words carry two meanings in one module.",
+   "fix": "why: 'XL keeps pace with the frequency. So **XL doubles**: 126 Ω at 40 Hz becomes 251 Ω at 80 Hz.' 'It doubles': 'Right. A coil\\'s reactance keeps pace with the frequency. Twice the frequency gives twice the ohms.' 'It rises a little': 'It rises by more than a little. XL keeps pace with the frequency. Twice the frequency gives exactly twice the ohms.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2], 'A coil: faster means more ohms'), text",
+   "problem": "'In a shorter cycle, the current has to change faster' leaves out why it must. It only has to if it still reaches the same peak. Explain part 2 keeps that link ('Say the current kept the same peak').",
+   "fix": "Replace the sentence with 'To reach the same peak in a shorter cycle, the current must change faster.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0], 'Ohms that change with frequency'), text and read",
+   "problem": "'The coil's XL climbs and the capacitor's XC falls' uses XL and XC as labels before saying they are the coil's and the capacitor's reactance.",
+   "fix": "text: '...\\n\\nSlide the frequency. The coil\\'s reactance, XL, climbs. The capacitor\\'s, XC, falls.' read: '...\\n\\nRaise the frequency, and the coil\\'s reactance, XL, climbs. The capacitor\\'s, XC, falls.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4], 'Worked: both at 50 Hz'), text",
+   "problem": "'1. Put in 0.00001 F' changes 10 µF into farads off the page. Only the foot says 10 µF is 0.00001 F. Explain part 4 says it in the step.",
+   "fix": "'1. Put in 10 µF as 0.00001 F: XC = 1 ÷ (314 × 0.00001).'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9], 'Put it together'), text and read",
+   "problem": "'Above 71 Hz, it is the other way round' gives the answer to the very next question, 'Which draws more at 90 Hz?', one screen ahead.",
+   "fix": "Delete 'Above 71 Hz, it is the other way round.' from both text and read. The rest stays."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 2",
+   "problem": "'On the graph, XL is a straight line rising from zero.' The graph starts at 20 Hz, where XL is already 63 Ω, so he never sees the line start at zero.",
+   "fix": "'On the graph, XL is a straight line. Carry it back, and it reaches zero at 0 Hz.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice (worked example, steps 2 and 4)",
+   "problem": "The current is worked as a bare division. Everywhere else this lesson works it on the VIR triangle with X in R's place.",
+   "fix": "'2. Cover I on the triangle: I = 230 ÷ 62.8 = 3.66 A.' and '4. Cover I: I = 230 ÷ 75.4 = 3.05 A.'"
+  }
+ ],
+ "summary": "A clear, well-paced lesson. Reactance is defined as an everyday question (divide the volts by the amps, as for a resistor). The coil and capacitor causes are each one plain chain. The rules XL = 2πfL and XC = 1 ÷ (2πfC) are stated in one line, read out in words and never put in a triangle. The current is always worked on the VIX triangle, drawn and covered (steps 7, 8 and 11). The worked steps rewrite the expression each time, and the 314/377 shortcut is the simplest method. Numbers check: XL 126 Ω to 251 Ω from 40 Hz to 80 Hz; XC 265 Ω and 0.87 A at 60 Hz; the crossing at 71.18 Hz shows 224 Ω in both readouts; 90 Hz gives 1.3 A against 0.81 A. 60 Hz is always 'many ships'. Every step is under 650 px (tallest 625 px after Why?). The steps follow parts 1 to 6 in order, and no question is worked in the part beside it. The canvas reads cleanly at 20 Hz and 100 Hz in light and dark. It shows frequency driving reactance and current; the deeper cause, the rate of change, is told rather than drawn, hence 4. No sweep.js defect shows on this card: the XL ? and XC ? markers at 80 Hz and 60 Hz sit inside the drawing. Blocking: step 6's 0.000265 slip shows the wrong why (a kit slip-matching collision, confirmed by typing it), and step 9 skips the link that XC starts far above XL. Polish: 'in step' used for 'in proportion', a missing 'same peak' link, labels before names, a hidden µF change, step 10 answering step 11 early, the line 'rising from zero', and Practice dividing without the triangle."
+}

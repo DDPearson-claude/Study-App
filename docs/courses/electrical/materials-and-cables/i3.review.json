@@ -1,0 +1,46 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4,
+  "plainWords": 4
+ },
+ "findings": [
+  {
+   "severity": "polish",
+   "where": "card step 3",
+   "problem": "'Push the voltage past 40 kV and watch the ring' is only true at 1 mm, but this step also shows the Thickness slider. If Dan has moved it, 40 kV is no longer 40 kV/mm and the ring does not do what the words promise. The card also says an insulator starts to conduct without saying why. Panel part 1 gives the reason, but the card does not.",
+   "fix": "text: 'What makes insulation give way? Raise the field high enough, and even an insulator starts to conduct. One way to picture it: the field pulls so hard that some electrons break free. This is [[breakdown]].\\n\\nThe highest field it can take is its [[dielectric strength]]. For XLPE that is 20 to 40 kV/mm, at best. Inside that band it may give way. At 1 mm, push the voltage past 40 kV and watch the ring.' In read, add the same 'One way to picture it' sentence after 'starts to conduct.'. Keep the non-breaking spaces before °C. Re-measure the height (it is 564 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9",
+   "problem": "'Run it at its class temperature non-stop. After 20,000 hours it still holds half its new breakdown voltage.' Here 'it' could mean the motor or the insulation. 'Half its new breakdown voltage' can read as a new, changed voltage. You have to read it twice.",
+   "fix": "Replace those two sentences with: 'Run the insulation at its class temperature, non-stop. After 20,000 hours, its breakdown voltage is still half what it was when new.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11",
+   "problem": "'For mineral insulated cable, check the sheath instead.' does not say what to check about the sheath.",
+   "fix": "'For mineral insulated cable, check how hot the sheath may run instead.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (canvas/cable.js, heat view)",
+   "problem": "While the question is open, the thermometer column still stands at 140 °C. It sits between the class B and class F marks, so the picture answers the question at a glance. The ask 'over' hides the red labels but not the column.",
+   "fix": "In thermo(), leave the column empty while asking: tube(g, X, y(hi) - 8, 236, 252, ask === 'over' ? null : y(K.clamp(T, lo, hi))). The 'conductor 140 °C' label still gives the value. Only i3 uses the heat view."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 5 and explain part 6",
+   "problem": "The panel writes temperature gaps as K ('25 K spare', '15 K over', '5 K spare') and never explains K. It also says 'class B's temperature rise' without explaining it. The card says 'degrees' for the same figures.",
+   "fix": "Part 5: 'A common choice is a class F motor run only as hot as class B allows.[^20] That leaves 25 degrees spare: 155 °C − 130 °C = 25 degrees.' Part 6: '...so PVC would be 15 degrees over. XLPE and EPR allow 90 °C, so they have 5 degrees spare.'"
+  }
+ ],
+ "summary": "A clear, well-built lesson. Field = voltage ÷ thickness is a plain rule. It is shown at once on 10 kV across 1 mm and worked as numbered steps. XLPE's 20 to 40 kV/mm is sourced (IEEE, panel [^1]) and always called a best case. The verdicts are honest: below 20 kV/mm it holds, inside the band it 'may break down' in red, and above 40 kV/mm it breaks down with a spark. Each quiz why matches these verdicts. Every number checks out: 24 ÷ 1.5 = 16, 30 ÷ 1.2 = 25, 1.5 mm gives 30 to 60 kV, 40 ÷ 0.8 = 50, and 230 × √2 ≈ 325 V, so 20 000 ÷ 325 ≈ 62, about 60 times. Classes B 130, F 155 and H 180 °C are sourced (ZVEI). The 140 °C winding is over class B only. Mineral insulation stays in the words only, as asked. The heat view gives it no mark, and the footnote says why. Every wrong option names its own mistake. No question is worked in the panel part beside it. The interactive fields match the card. The tallest step is 627 px. Every sentence is 20 words or fewer, and all °C carry the non-breaking space. Sources: the XLPE-band and thermal-class K.checks lost their {source}. That self-test is never shown to Dan, and every figure he sees still has its footnote in the panel. Only polish remains: one step's words assume 1 mm, three sentences need plainer wording, the heat view's column answers the step 10 question, and the panel uses K for temperature gaps. No blocking findings."
+}

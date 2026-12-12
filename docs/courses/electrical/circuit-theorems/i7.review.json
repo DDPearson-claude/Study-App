@@ -1,0 +1,88 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "practice",
+   "problem": "The worked example still finds Zth by Vth ÷ IN (steps 5 and 6). The lesson now leads with product over sum, and Dan loves that shortcut. Here it is at least as short: Zth = 6∠0° × 8∠90° ÷ 10∠53.13° = 4.8∠36.87° Ω. It also reuses the 10∠53.13° from step 2. So the Practice tab teaches the opposite order to the explanation and the card beside it (CLAUDE.md 'Always the easiest, simplest method'; NOTES-FOR-CARDS).",
+   "fix": "Replace worked-example steps 5 to 7 and keep the closing line: '5. Swap the supply for a link. The coil and the 6 Ω resistor now sit side by side across A and B. Use product over sum: Zth = (6∠0° × 8∠90°) ÷ (6 + j8).\\n6. Multiply the top, and use the bottom from step 2: Zth = 48∠90° ÷ 10∠53.13°.\\n7. Divide the sizes, take away the angles: Zth = (48 ÷ 10)∠(90° − 53.13°) = 4.8∠36.87° Ω.\\n8. Go back to rectangular: 4.8 × cos 36.87° = 3.84, and 4.8 × sin 36.87° = 2.88, so Zth = 3.84 + j2.88 Ω.\\nCheck it: short A to B, which leaves only the coil. IN = 24∠0° ÷ 8∠90° = 3∠−90° A. Then Vth ÷ IN = 14.4∠−53.13° ÷ 3∠−90° = 4.8∠36.87° Ω, the same.\\nSo the network is 14.4∠−53.13° V behind 3.84 + j2.88 Ω.' Add to interactive.numbers: {\"label\": \"Practice: product over sum, the sizes multiplied, 6 times 8\", \"value\": 48, \"kind\": \"computed\"}."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 7 (STEPS[6], 'Zth by product over sum'), canvas",
+   "problem": "The step uses stage 'Z', so the picture shows the supply still connected and the series impedance triangle with its Pythagoras working. The words say 'swap the supply for a plain link. Then the 30 Ω and the capacitor sit side by side'. Nothing on the picture shows that, and none of the product-over-sum working appears. This is the method the lesson now leads with, and the redraw (supply gone, R and C both joining A to B) is the one thing a picture makes obvious. Dan reads 'swap the supply' and sees the supply still there. interactive.whatAmILookingAt describes this picture as if it were drawn.",
+   "fix": "In canvas/acnet.js add a stage 'zth' between 'V' and 'short': in drawNetwork, draw the supply as a plain wire from (XS, 132) to (XS, 168) in place of acSource, labelled 'link' (class 'tm', as on the short stage), with the 30 Ω and the capacitor unchanged so both visibly run from A round to B; in drawPhasors draw the impedance triangle as on 'Z' (its slope is the sum); in lines() return, each kept off by ask 'Zth': ['Zth = (30∠0° × 40∠−90°) ÷ (30 − j40)'], ['Zth = 1200∠−90° ÷ 50∠−53.13°'], ['Zth = 24∠−36.87° Ω'] (worked from cfg, as the other lines are). Add 'zth' to STAGES and to the Show choice as {value: 'zth', label: 'Zth'}. Then set STEPS[6].state = { stage: 'zth' }, and in STEPS[10].text change 'Open: find Vth. Short: check Zth.' to 'Open: find Vth. Zth: product over sum. Short: check it.' (read: 'Open A and B for Vth. Take the supply out for Zth, and short A and B to check it.'). Add a known-answer K.check for 1200∠−90° ÷ 50∠−53.13° = 24∠−36.87°. i7 has used its three attempts: treat this as a brief fix under RUNBOOK section 5 before the canvas is rebuilt."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6], 'Zth by product over sum'), text",
+   "problem": "Steps 1 and 2 work the top and the bottom as separate sums, and 'Zth =' first appears at step 3. CLAUDE.md asks for the whole expression written again after every step, starting from the rule on the example's own terms.",
+   "fix": "text: 'What impedance would a load see between A and B? That is Zth, read \"Z Thevenin\". To find it, swap the supply for a plain link. Then the 30 Ω and the capacitor sit side by side, so use product over sum.\\n1. Write the rule: Zth = (30∠0° × 40∠−90°) ÷ (30 − j40).\\n2. Multiply the top in polar: Zth = 1200∠−90° ÷ (30 − j40).\\n3. The bottom is the slope you found: Zth = 1200∠−90° ÷ 50∠−53.13°.\\n4. Divide the sizes, take away the angles: Zth = **24∠−36.87° Ω**.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 5",
+   "problem": "The reordered part reads plainly and keeps Vth ÷ IN as the check, which is right. Two small faults. The working does not write Zth = ... until step 3 (as on the card). And after the reorder the footnotes run [^8] then [^7].",
+   "fix": "Replace steps 1 to 3 with: '1. Write product over sum: Zth = (30∠0° × 40∠−90°) ÷ (30 − j40).\\n2. Multiply the top in polar: Zth = 1200∠−90° ÷ (30 − j40).\\n3. Write the bottom in polar. You already know it: Zth = 1200∠−90° ÷ 50∠−53.13°.\\n4. Divide the sizes, take away the angles: Zth = (1200 ÷ 50)∠(−90° − (−53.13°)) = 24∠−36.87° Ω.' Renumber the old step 4 as 5. Swap footnote numbers 7 and 8 (and their sources' n) so they read in order."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9], 'Now you: a coil load'), canvas",
+   "problem": "With ask 'I' the current arrow and its working are hidden, but no ? appears. The phasor diagram shows Vth alone, which reads as 'no current' rather than 'this is the question'. Every other question on this card marks its answer with a ? (the slope, the resistor's voltage, 'Zth = ?'). A ? on the phasor would hint at the angle (the answer is in step with Vth), so it belongs on the network.",
+   "fix": "In canvas/acnet.js drawNetwork, equiv branch: when ask === 'I', draw askTag(lab, 120, BY + 58, 72, 'I = ?', 28) in the working area under the network, where the hidden 'I = ...' line would sit (adjust y to clear the 'Vth 19.2∠−36.87° V' label). Nothing on the phasor side."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8], 'Connect a load'), text and read",
+   "problem": "'Drag the load. The current shrinks and swings round towards Vth's angle.' says what happens but not why, and 'the load' is a resistance, not a power. The panel has the why (Zth's 14.4 Ω of reactance matters less against a big resistance).",
+   "fix": "Last paragraph of text: 'Drag the load resistance up. The current shrinks, and its arrow swings round towards Vth. More load resistance makes Zth's 14.4 Ω of reactance matter less.' Last paragraph of read: 'More load resistance makes the current shrink and swing round towards Vth. Zth's 14.4 Ω of reactance then matters less.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5], 'Sketch it, then find Vth'), text and foot",
+   "problem": "'Sketch it first' has no payoff: the card never says what the sketch predicts. The foot 'Meters here read 14.4 V and 19.2 V on 24 V. Sizes only add as plain numbers when in step.' is clipped; I had to read it twice.",
+   "fix": "text, after 'So the capacitor's voltage is 90° behind the current.': add 'Expect under 24 V, behind the supply.' foot: 'A meter reads 14.4 V on the resistor and 19.2 V on the capacitor. Added as plain numbers they make 33.6 V, not 24 V, because they are out of step.' (or, kept to one line: 'Meters read 14.4 V and 19.2 V here. They are out of step, so they do not add to 24 V.')"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (STEPS[3], 'Add in rectangular, divide in polar'), name, text, foot and canvas",
+   "problem": "The name drops 'multiply' from the rule the step teaches. Step 1 works Ohm's law without the VIR triangle, which steps 5 and 8 use (CLAUDE.md: Ohm's law is always the VIR triangle). The foot's 'A coil's angle' means the impedance angle. The picture shows only the network and the supply's arrow, so the result (a current 0.48 A, 53.13° ahead of the supply) is never drawn.",
+   "fix": "name: 'Which form for which sum'. text step 1: '1. Cover I on the VIR triangle, with Z in R's place: I = 24∠0° ÷ 50∠−53.13°.' foot: 'A coil's impedance angle is positive, so its current lags. A capacitor's is negative, so its current leads.' Canvas (optional, with the 'zth' stage work): a 'V' stage option that draws the current arrow and the line 'I = 24∠0° ÷ 50∠−53.13° = 0.48∠53.13° A' but holds back the resistor's and capacitor's arrows (the next question asks the resistor's voltage), used on this step."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4], 'Now you: multiply'), canvas",
+   "problem": "While the resistor's voltage is asked, the capacitor's arrow is labelled 'Vth = VC 19.2∠−36.87° V'. Vth is only introduced and worked on the next step, so the picture uses the word and its value a screen early.",
+   "fix": "In canvas/acnet.js, stage 'V': while ask === 'VR', label the capacitor's arrow 'VC' with no value (and no 'Vth ='); the full label returns once answered."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11], 'On 60 Hz?'), canvas",
+   "problem": "The ? sits on Zth alone ('Zth = ?') while Vth keeps its value. That steers him away from 'Partly: Vth changes, but Zth stays put' and towards the right answer before he thinks it through.",
+   "fix": "Add an ask value 'equiv' to canvas/acnet.js that shows 'Vth = ?' and 'Zth = ?' together (and holds back the current arrow), and set STEPS[11].state.ask = 'equiv'."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 1 and part 4",
+   "problem": "Part 1: 'Take a linear circuit whose sources all run at one frequency.' uses 'linear' unexplained. Part 4 ends on a loose sentence: 'Adding 30 and 40 as plain numbers gives 70 Ω, and a wrong current of 0.34 A.'",
+   "fix": "Part 1: 'Take a circuit of resistors, coils and capacitors, with all its sources at one frequency.' Part 4: 'Watch out for adding 30 and 40 as plain numbers. That gives 70 Ω, and a wrong current of 0.34 A.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "'The last step lets you tap through every stage' is stale: that is the Put it together step, eleventh of twelve; the last step is the 60 Hz question. The product-over-sum paragraph describes a picture the canvas does not yet draw (see the blocking canvas finding).",
+   "fix": "'The Put it together step lets you tap through every stage: Network, Impedance, Open, Zth, Short and Equivalent.' Once the 'zth' stage exists, make the product-over-sum paragraph say what it shows: 'The Zth stage swaps the supply for a link, so the 30 Ω resistor and the capacitor both join A to B. Its working reads Zth = (30∠0° × 40∠−90°) ÷ (30 − j40) = 1200∠−90° ÷ 50∠−53.13° = 24∠−36.87° Ω.'"
+  }
+ ],
+ "summary": "A strong lesson. The idea lands: Kirchhoff holds at every instant, so every DC method works with impedances and phasors, and the one new skill is 'add in rectangular, multiply and divide in polar'. Every number checks: 50∠−53.13° Ω (not 70), I = 0.48∠53.13° A, 14.4 V on the resistor, Vth = 19.2∠−36.87° V, Zth = 1200∠−90° ÷ 50∠−53.13° = 24∠−36.87° = 19.2 − j14.4 Ω, IN = 0.8 A, 22.8 Ω giving 0.432∠−17.95° A, the coil 28.8 + j14.4 Ω giving 48 Ω and 0.4∠−36.87° A, and every slip value (62.5, 0.016, 0.38, 0.34). The card leads with product over sum and keeps Vth ÷ IN as a short check, and explanation part 5 reads plainly in that order. The 60 Hz question is honest and every wrong option names its own misconception. Cards measure 325 to 625 px, all under 650. Two blocking points: the Practice tab's worked example still leads with Vth ÷ IN, against the lesson and the simplest-method rule; and the product-over-sum step's picture still shows the supply connected and none of its working, so the redraw that makes 'side by side' obvious is never seen. Polish: the expression rewritten after every step, a ? for the coil question, the why for the load slider, a clipped footnote, and stale whatAmILookingAt lines."
+}

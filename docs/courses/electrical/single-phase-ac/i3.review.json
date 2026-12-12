@@ -1,0 +1,94 @@
+{
+ "scores": {
+  "plain_words": 4,
+  "idea_lands": 4,
+  "why_complete": 4,
+  "canvas_shows_cause": 4,
+  "trade_comparison_honest": 5,
+  "nothing_invented": 5,
+  "reads_as_pleasure": 4,
+  "broken_down": 4,
+  "blueprint": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 3 (Raise the reactance)",
+   "problem": "The picture gives the answer. While the question is open the phasor diagram is already drawn at 80 Ω. VR's flat arrow is far shorter than on step 2, with VL 215 V and V 230 V labelled. He can see VR fell without thinking.",
+   "fix": "Hold the old picture while he predicts. Add a series state key to canvas/triangle.js, `from`: while card.asking(), draw the arrows, labels and readouts at X = from, with VR's label '?'; a right answer or Why? redraws at the step's X. State: { X: 80, from: 40, part: 'L', ask: 'VR', controls: [], readouts: ['I'], triangle: false }. Keep the words."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 11 (Last one: read the j)",
+   "problem": "The question does not test reading the j. The task says 'a heater and a capacitor', so CIVIL alone gives 'lags'. The picture also draws XC in magenta pointing down, both triangles below the line. The steep triangle rules out 26.6° by eye.",
+   "fix": "Task: 'A heater and one other part in series have Z = 30 − j60 Ω. What does the supply voltage do?' Keep the three options. While the question is open, the picture must not show which way the upright points or name the part: add a series ask 'way' to the canvas, drawn like pfc's 'lead' (leave out the upright arrows, both slopes and the φ arcs; label the upright '60 Ω' in ink, not 'XC' in magenta; a 'which way ?' tag beside it). After the answer draw the full capacitor picture as now. State: { X: 60, part: 'C', ask: 'way', controls: [], readouts: ['phi'], rule: 'TOA', cover: 'T' }. Right option's why: 'Right. −j puts the 60 Ω on the upright, pointing down. That is a capacitor, so V lags. And tan φ = 60 ÷ 30 = 2, so φ = 63.4°.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card steps 1 and 4 (the slider), and the canvas",
+   "problem": "The impedance triangle, labelled 'Z 50 Ω', shows from step 1, four steps before impedance is taught. Slide X to the end, 80 Ω, and it prints 'Z 85.4 Ω': the answer to step 6.",
+   "fix": "Add triangle: false to the state of steps 1 and 4. They are about the voltages. The impedance triangle then first appears on step 5, where Z is taught."
+  },
+  {
+   "severity": "blocking",
+   "where": "canvas (series), seen on steps 1, 4 and 9",
+   "problem": "Labels overlap at low reactance. At X = 5 Ω 'VL 37.8 V' runs into 'Z 30.4 Ω'; at 10 Ω 'VL 72.7 V' runs into 'Z 31.6 Ω'; at 15 Ω they touch. At 10 Ω the φ label sits on the small triangle's slope. Step 9 tells him to slide from 0, so he will see it.",
+   "fix": "In drawSeries, place the triangle's Z label before the phasor's VX label (or count it as taken). Give VX a fallback spot above its tip, [tip[0], tip[1] − 12, 'middle'], and one left of the upright. When φ is under about 20°, put φ's label outside the arc or leave it out. Check X = 0 to 20 Ω in 5 Ω steps on one sheet."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (One current, two timings)",
+   "problem": "'In series, the same current flows through both parts. So its arrow, I, lies flat.' Why does shared mean flat? A link is missing.",
+   "fix": "'In series, the same current flows through both parts. So it is the one to measure from. Draw its arrow, I, flat.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3, option 'It rises above 138 V'",
+   "problem": "'It shares out between the two parts' suggests plain sharing, the very idea step 1 just showed is wrong.",
+   "fix": "'That treats more reactance as more voltage everywhere. The coil's voltage does rise. But less current flows, and the heater's voltage is that current times 30 Ω. So VR falls, to about 81 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3, why",
+   "problem": "V = I × R is worked in words without its triangle. A rule band would push the step past 650 px, so name it instead.",
+   "fix": "'More reactance means more total opposition. So less current flows: 2.69 A, down from 4.6 A. Cover V on the VIR triangle: VR = I × R. So VR = 2.69 × 30, which **falls to about 81 V**.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (Add them tip to tail)",
+   "problem": "The rule is stated but not shown on the example at once.",
+   "fix": "After the rule's reading add: 'Here √(138² + 184²) = √52,900 = **230 V**, the supply.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (The impedance triangle)",
+   "problem": "'Divide each side of the voltage triangle by the current': the current is not given on the card, and then it is worked out from Z, which reads as circular. The Z rule is not read out in words.",
+   "fix": "Text: 'What is the circuit's total opposition? Say a clamp reads 4.6 A. Divide each side of the voltage triangle by it. Volts ÷ amps gives ohms: R = 30 Ω flat, X = 40 Ω up. The slope is Z, the [[impedance]].\\n\\nThe rule: `Z = √(R² + X²)`. Read it as: Z is the root of R squared plus X squared. Here √(30² + 40²) = **50 Ω**. Cover I on the triangle: I = 230 ÷ 50 = 4.6 A, the clamp's reading.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (Swap in a capacitor)",
+   "problem": "j is explained before the last question asks it, but in one line with no example. Dan must work out that the number after j is the reactance's size.",
+   "fix": "After '−j down for a capacitor.' add: 'So this circuit is 30 − j40 Ω: 30 Ω flat, and 40 Ω pointing down.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 6",
+   "problem": "'Its slope is 6.262 Ω at 37°, written 6.262 Ω ∠ 37°.' The ∠ sign is never explained, and part 5 gave 6.26 Ω.",
+   "fix": "'Its slope is 6.26 Ω at 37°. You may see that written 6.26 Ω ∠ 37°. Read ∠ as \"at an angle of\".'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "'At 50 Hz, XL = 314 × L': the 314 comes from nowhere.",
+   "fix": "'XL = 2πfL. At 50 Hz, 2π × 50 = 314, so XL = 314 × L. So its inductance is 444 ÷ 314 = 1.41 H.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practiceSkills (me-rc-ac)",
+   "problem": "The me-rc-ac drill asks how far the output across C lags the input, worked as tan = R ÷ XC. That is the 'upside down' form the card's step 8 slip calls a mistake. It is a different angle, but Dan will read it as a contradiction.",
+   "fix": "Drop 'me-rc-ac' from practiceSkills and keep 'ac-z'. Or add to practice.text: 'Some problems ask how far the capacitor's voltage lags the supply. That is a different angle, so its tan is R ÷ XC.'"
+  }
+ ],
+ "summary": "A clear lesson: meter readings that do not add, the arrows tip to tail, the impedance triangle, TOA for the angle, then the capacitor and j. The VIZ and TOA triangles are right; Z = √(R² + X²) stays a rule; the impedance triangle comes before j. j is explained (step 10) before the last question asks it. But two of the four questions are given away: step 3's picture already shows VR shrunk, and step 11's words say 'capacitor' while the picture draws it pointing down. The impedance triangle shows Z from step 1 (and Z 85.4 Ω at the slider's end, step 6's answer), and the VL and Z labels overlap at 5 and 10 Ω, which step 9 sends him through. Facts, numbers, slips and heights (all under 640 px) check out; 50 Hz and 230 V only."
+}

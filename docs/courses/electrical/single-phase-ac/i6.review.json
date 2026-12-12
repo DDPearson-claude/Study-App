@@ -1,0 +1,88 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 3,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 6 (STEPS[5], 'The power triangle')",
+   "problem": "The why behind the right angle skips a link. 'The part of the current that carries Q is a quarter cycle behind. Arrows a quarter cycle apart are at right angles. So Q stands at right angles to P.' It never says the other part of the current keeps in step with the voltage and carries P. Without that, 'at right angles to P' does not follow: a quarter cycle behind what? The idea that the current has two parts is only in step 3's Why, which he may never open. Explain part 4 has the full chain; the card dropped half of it. The rule S² = P² + Q² is also not read out in words.",
+   "fix": "text: 'How do P, Q and S fit together? Split the current into two parts. One keeps in step with the voltage and carries P. The other is a quarter cycle behind and carries Q. Arrows a quarter cycle apart are at right angles. So Q stands at right angles to P.\\n\\nP lies along the base, Q stands upright, and S is the slope. Remember: kW and kVAr are the sides, kVA is the slope. Pythagoras gives `S² = P² + Q²`: S squared is P squared plus Q squared.'\nTested on a scratch build: 521 px at 1440, unchanged."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 12 (STEPS[11], 'Same amps, less work')",
+   "problem": "A right method is marked wrong. The power triangle on screen prints S 3.45 kVA and Q 2.99 kVAr, and Pythagoras was taught five steps earlier. P = √(3.45² − 2.99²) = √2.9624 = 1.721 kW, so he types 1721 W (or 1.72 kW). With decimals 0 the card accepts only 1724.5 to 1725.5 W, and no slip catches 1721. So the card says 'Not that one' with no reason. Note: K.lessonCard does not pass `tolerance` to K.answer (app/kit/kit.js, the K.answer call in lessonCard passes only decimals and accept), so a tolerance key would do nothing.",
+   "fix": "answer: { value: 1725, unit: 'W', decimals: 0, accept: [1720, 1721], slips: [ ...unchanged ] }. 1721 is Pythagoras on the printed 2.99 kVAr; 1720 is the same written as 1.72 kW. Keep the hint and why: P = PF × S with cos 60° = 0.5 is still the simplest method and the one taught."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4], 'Volts times amps')",
+   "problem": "The power triangle appears a step before it is taught. Steps 3 and 4 set below: 'none', but step 5 leaves the default, so a triangle with φ, 'P 1.84 kW' and 'Q 3.19 kVAr' shows before step 6 explains P, Q and S as sides. The 3190 slip only exists because Q is printed there. Pythagoras on the rounded labels also gives 3683 VA, which would be marked wrong. The Why's last line, 'That is twice the 1840 W the motor uses.', also hands over the step 10 answer (PF = 1840 ÷ 3680 = 0.5) for the same motor.",
+   "fix": "state: { part: 'load', phi: 60, below: 'none', rule: 'SVI', ask: 'S', controls: [] }. Delete the slip { value: 3190, ... }. why: '1. Cover S: S = V × I.\\n2. Put in the numbers: S = 230 × 16.\\n3. Multiply: S = **3680 VA**, which is 3.68 kVA.' (drop the last line). Tested on a scratch build: the SVI triangle sits centred under the waves; 401/495 px."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9], 'Now you: 16 A')",
+   "problem": "Checked as asked. The numbers are honest: 16 A and 1.84 kW are named as example figures in the foot. S = 230 × 16 = 3680 VA comes from the shown rule S = V × I, and PF = 1840 ÷ 3680 = 0.5 from PF = P ÷ S. Panel part 6, beside it, works the 10 A motor and prints the 4 A motor's answers (920 VA, 0.6, 736 VAr), not these, so the panel gives nothing away. Two faults remain. 'Another motor' has exactly the figures of the motor in steps 3 and 5 (16 A, 1840 W, φ 60°), so Dan will wonder whether it is the same one. And line 3 of the Why, 'PF = **0.5**, lagging.', has no action name.",
+   "fix": "task: 'Now you: back to the 16 A motor on 230 V. Its wattmeter reads 1.84 kW. What is its power factor?' why line 3: '3. Divide: PF = **0.5**, lagging.' (Step 5's 'twice the 1840 W' line goes, in the finding above, so this stays a real 'now you'.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8], 'A motor, worked')",
+   "problem": "Step 3 of the worked example does three actions in one line, √(2.3² − 1.84²) = √1.9044 = 1.38. Dan's rule is one action a step with the expression written again. Panel part 6 beside it does it in four lines.",
+   "fix": "Replace line 3 with four lines: '3. Put the kVA and kW into Pythagoras: Q = √(2.3² − 1.84²).\\n4. Square each one: Q = √(5.29 − 3.3856).\\n5. Subtract: Q = √1.9044.\\n6. Take the square root: Q = **1.38 kVAr**.' Tested on a scratch build: 561 px."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2], 'A motor's current')",
+   "problem": "The task asks 'What current does the motor draw?', but the options only compare it with 8 A. The Why's '**16 A**' arrives as a bare figure, with no rule shown yet. It is the readout; the factor of two is explained only at steps 10 and 11.",
+   "fix": "task: 'A 1840 W heater on 230 V draws 8 A. A motor also uses 1840 W, but its current lags by 60°. How does its current compare with the heater\\'s 8 A?' why, last sentence: 'The cable carries both, so the readout shows **16 A**: twice the heater\\'s 8 A.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1], 'A coil's power')",
+   "problem": "Step 1 taught 'its average, the dashed line'. For the coil the average is zero, so the canvas draws no dashed line. The key row still promises one, and the words do not say where it went.",
+   "fix": "Replace 'It gives back all it took, so it uses no real power.' with 'It gives back all it took. So its average sits on zero, and it uses no real power.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 foot (STEPS[7], 'Power factor')",
+   "problem": "'Think of a pint with a head: power factor is the beer, the kW, over the whole glass, the kVA.' This stacks two asides into one 20-word sentence, and it has to be read twice.",
+   "fix": "foot: 'Think of a pint with a head. The beer is the kW, and the whole glass is the kVA. Power factor is beer over glass.' (Where it breaks stays in the panel's analogy.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 canvas (canvas/phase.js)",
+   "problem": "The words now split the current into a part in step and a part a quarter cycle behind, but the picture shows only V, I and the triangle. So the cause of the right angle is told, not shown.",
+   "fix": "Optional canvas key split (part 'load', not while asking). Draw two dashed teal arrows from the hub: one of length aI × cos φ along V's direction (angle th), labelled 'works', and one of length aI × sin φ at th − 90°, labelled 'back and forth'. Add dotted lines from each tip to I's tip to close the rectangle. Use split: true on STEPS[5]. It stays inside the circle, so the height does not change."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 5",
+   "problem": "The panel calls it 'the CAH triangle: P on top, cos φ and S side by side'. The card draws and names the PF triangle, with P on top and PF and S side by side. That is two names and two corner labels for one triangle.",
+   "fix": "Replace 'Use the CAH triangle: P on top, cos φ and S side by side. Cover P and you get P = S × cos φ, which is P = V × I × cos φ.' with 'Use the PF triangle: P on top, PF and S side by side. Cover P: P = PF × S. As S = V × I, that is P = V × I × cos φ.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 3",
+   "problem": "'So is the choke in an older fluorescent fitting.' The load is the fitting, not the choke on its own.",
+   "fix": "'So is an older fluorescent fitting, with its choke.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice (the ac-pf drill, app/src/js/56-drill.js)",
+   "problem": "The drill says 'true power' where the lesson, the card and the panel say 'real power'. Its last level also says 'A single-phase motor gives a load of ... W', which reads oddly. No other lesson uses ac-pf.",
+   "fix": "In skill 'ac-pf' only (lines 1174 to 1195; other skills keep their words): every 'true power' becomes 'real power', and 'True power' becomes 'Real power' (the questions and the worked lines). 'A single-phase motor gives a load of ' becomes 'A single-phase motor takes '."
+  }
+ ],
+ "summary": "A strong lesson. The φ slider holds the watts at 1840 W while the current and S grow, so Dan watches the cause: the dashed average stays put while the cable's current climbs. The p = v × i shading is explained the first time it appears here (step 1: 'Multiply its voltage by its current at each instant'), and the coil's equal areas above and below show 'no real power' directly. Triangles are right: SVI (S on top) on steps 4 and 5, and PF (P on top, PF and S side by side) on steps 8, 9, 10 and 12. P = V × I × cos φ is only ever a one-line rule, never a triangle. Pythagoras has no triangle, as it should. All sums are on 230 V; no 115 V, 440 V or 60 Hz. The builder's departures check out. Every number is a control, from a shown rule or named as an example: 8 A, 16 A (the readout), 3680 VA, 3.45 kVA, 2.07 kW, 2.76 kVAr, 0.8, 1.38 kVAr, 0.5 and 1725 W (cos 60° × 3450). No step asks what the panel beside it answers. Two blocking faults. (1) Step 6 explains the right angle from 'the part that carries Q is a quarter cycle behind' but never says the other part keeps in step and carries P. (2) Step 12 marks 1721 W wrong: that is Pythagoras on the Q printed beside the question. Fix it with accept, not tolerance, because lessonCard ignores tolerance. Polish: hide the power triangle on step 5 until step 6 teaches it, and drop the 'twice the 1840 W' line that pre-answers step 10. Also: one action per line in step 9's Pythagoras, honest wording for step 10's motor, the beer foot, the PF triangle's name in panel part 5, and 'true power' in the drill. The step 5, 6 and 9 fixes were tried on a scratch build: 495, 521 and 561 px at 1440. The tallest step is still 622 px (step 11). The interactive fields match the card (12 steps, the 15 A second motor, the card's now-you numbers)."
+}

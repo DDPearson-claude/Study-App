@@ -1,0 +1,58 @@
+{
+ "scores": {
+  "plain_words": 4,
+  "idea_lands": 4,
+  "why_complete": 3,
+  "canvas_shows_cause": 5,
+  "trade_comparison_honest": 5,
+  "nothing_invented": 5,
+  "reads_as_pleasure": 4,
+  "broken_down": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 7 (STEPS[6], 'The 30° triangle'), text",
+   "problem": "The angle chain skips two links. 'Turning it swung it 180°, so the 120° gap became 60°' never shows 180° − 120°. 'That leaves 120° inside the joint' says 'leaves' without saying what from: a straight line, 180°, minus 60°. This chain is the whole reason for √3, and explain part 4 has both links. A tired reader is left to take the 120° label on trust.",
+   "fix": "text: 'How long is that arrow? Here the turned V2 sits on V1\\'s tip. Turning it swung it 180°, so the 120° gap became 180° − 120° = 60°. A straight line is 180°, so 180° − 60° = 120° is left inside the joint.\\n\\nThe two 230 V sides are equal, so the other two angles match. They share the 60° left over: 30° each.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 3 (STEPS[2], 'The line current'), section",
+   "problem": "The answer is in the panel beside the question. The step is section 2, and explanation part 2 says 'in star, IL = IP ... So if one load draws 10 A, a clamp meter on its line reads 10 A.' The question asks what the L1 ammeter reads when each load draws 15 A. It is a predict, asked before step 4 teaches the rule, so he can copy it from the right-hand column.",
+   "fix": "Change the step's `section: 2` to `section: 1`. Part 1 (phase and line values) stays beside the question, and part 2 opens at step 4, 'Line current equals phase current', after he has answered. The parts still run in order."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4], 'The voltage between two lines'), section",
+   "problem": "Explanation part 3, beside this predict, opens with 'The tempting answer is 230 + 230 = 460 V. That is wrong.' That rules out the one trap the question sets. With 230 V and 0 V unlikely, 398.4 V is all that is left. Dan knows 400 V from his trade anyway, so this is polish, but the predict loses its point.",
+   "fix": "Change `section: 3` to `section: 2`. Part 3 then opens at step 6, 'Turn V2 round', after he has answered. Order: 1, 1, 1, 2, 2, 3, 4, 4, 4, 5, 6, 6 with the blocking fix above."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11], 'Heaters in star'), why and hint",
+   "problem": "On the VIR triangle (asked of this review): the canvas cannot draw one, so the Why? says 'Cover I in the VIR triangle' in words only. Here, in a why box, that is acceptable. Dan knows the triangle, the step's teaching point is IL = IP in star, and the circuit with its ammeter is the right picture after the answer. But CLAUDE.md wants the triangle read out ('one over the other means divide'), and the why does not do that. The hint uses a bare 'I = V ÷ R'.",
+   "fix": "why line 2: '2. Cover I in the VIR triangle. V sits over R, so divide: IP = 231 ÷ 46 = 5.0 A.' hint: 'First find each element\\'s voltage: VP = VL ÷ 1.732. Then cover I in the VIR triangle: V over R.' If the canvas gains the VIR option asked for in i3's review (right: 'rule', rule: 'VIR', drawn only once the question is answered), this step may use it after Why?. That is optional."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0], 'The star'), state and text",
+   "problem": "The phase-voltage slider teaches nothing about the star connection: it only stretches three arrows. Step 10 is where the slider earns its place. CLAUDE.md: a visual earns its place by teaching.",
+   "fix": "state: drop `controls: ['VP']`. text: use the read's second paragraph: 'Drawn out, the loads make a Y: a [[star connection]]. On the right, the three phase voltages are equal arrows, 120° apart.' Then 'On one step a Phase voltage slider' in interactive.whatAmILookingAt is true. If step 1 keeps the slider, change that sentence to 'On two steps a Phase voltage slider'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9], 'Root three'), text and read",
+   "problem": "'Look back: VL = 2 × cos 30° × VP.' does not say what to look back at.",
+   "fix": "Replace 'Look back: VL = 2 × cos 30° × VP.' with 'The last steps worked VL = 2 × cos 30° × VP.' in text and read."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10], 'Two voltages from one supply'); canvas/threephase.js drawSum",
+   "problem": "On the head-to-tail current triangle a lone 'IN' sits under the closed triangle, with no arrow and no value. The canvas drops 'IN = 0 A' because the neutral's ammeter holds the value, but the name is left behind and looks like a stray label.",
+   "fix": "In drawSum, when the chain is closed (`!big`), the question is not 'IN' and the value is not shown (`!shown`), draw no label at all: `if (ask === 'IN') labAsk(...); else if (big || shown) lab(...);`. The closed triangle and the 0 A on the neutral's ammeter say it."
+  }
+ ],
+ "summary": "A strong lesson. The star is defined, IL = IP is reasoned from 'nothing branches off', and the line voltage is built by turning V2 round and adding head to tail. The 30° triangle is halved, and CAH is drawn with A covered. Each half is 199.2 V, and doubled it is 398.4 V, named as the nominal 400 V on steps 8 and 11. VL = √3 × VP is a rule in one line, never a triangle. 'Star: the volts get √3; delta: the amps do' is there. The walkers analogy and its breaks are true. Leaving LESSON.VL unset is right for this lesson: it works 398.4 V from 230 V and says 400 V is the nominal figure, so the meter and the words agree. 440 V appears only as 'many ships' in the panel. There is no 115 V and no 60 Hz. All cards fit: the tallest is 639 px with Why? open. Two things block. Step 7's angle chain skips 180° − 120° and the straight line, 180° − 60°. Step 3's predict is answered in part 2 beside it, so re-tag it section 1. The 79-word CAH worked example is acceptable: numbered, rewritten, matched by the canvas working lines, and 494 px. The VIR triangle in words only on the last Why? is acceptable if it is read out, which is polish. One note outside these files: the shared ac-3ph-line drill (app/src/js/56-drill.js, level 2) can pick 115 V as a star line voltage in the Practice tab. If 'never 115 V' covers Practice too, drop 115 from that list."
+}

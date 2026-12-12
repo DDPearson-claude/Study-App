@@ -1,0 +1,58 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 2",
+   "problem": "A link in the chain is missing. Step 1 taught P = 3 × VP × IP × cos φ. Step 2 then says 'On the job you measure line values instead. So use P = √3 × VL × IL × cos φ'. Nothing on the card says why the 3 became √3, so the 'So' has nothing behind it. The 17.3 A in the check also appears from nowhere. Panel part 2 has the link (VP = VL ÷ √3, and 3 ÷ √3 = √3), but the card skips it. The step is 379 px tall, so there is room.",
+   "fix": "text: 'Remember the delta heater: 400 V and 10 A on each element, 12 kW in all. Each line carries √3 × 10 = 17.3 A.\\n\\nOn the job you measure line values. In star, VP = VL ÷ √3 and IP = IL. Put those into the 3 × rule, and 3 ÷ √3 is just √3. So `P = √3 × VL × IL × cos φ`. Read it as root three, times the line voltage, times the line current, times the power factor. Delta gives the same rule.\\n\\nCheck it on the heater: 1.732 × 400 × 17.3 × 1 is about **12 kW**.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 5",
+   "problem": "The answer sits in the panel beside the question. 'Which angle?' is tagged section 3. Explanation part 3 says, word for word: 'φ is one load's own angle. It is not the angle between a line voltage and a line current. That angle is out by a further 30°.' The card has never mentioned the line-angle trap before this screen, so the question is really a prediction, and the panel gives it away.",
+   "fix": "Change the step's `section: 3` to `section: 4`. Part 4, the motor's current, does not discuss the angle, and the order stays 3, 4, 4, 4. Its Why? still gives the summary."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9",
+   "problem": "Worked step 1, 'Find the angles: Qc = 15 × (tan 31.8° − tan 18.2°)', never says how the angles come from the power factors. Panel part 6 says 'with cos⁻¹ on your calculator'. A tired reader would wonder where 31.8° came from.",
+   "fix": "Replace '1. Find the angles: Qc = 15 × (tan 31.8° − tan 18.2°).' with '1. Find the angles with cos⁻¹: cos⁻¹ 0.85 = 31.8° and cos⁻¹ 0.95 = 18.2°. So Qc = 15 × (tan 31.8° − tan 18.2°).' The step is 519 px, so there is room."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10",
+   "problem": "'For the same kW, the current falls as the power factor rises. So the bank takes 25.5 A down to 25.5 × 0.85 ÷ 0.95 = 22.8 A.' The sum uses a proportional rule that the card never states. The practice text does state it.",
+   "fix": "Replace the second paragraph (in text and read) with: 'With the kW fixed, new current = old current × old power factor ÷ new power factor. So the bank takes 25.5 A down to 25.5 × 0.85 ÷ 0.95 = **22.8 A**.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8",
+   "problem": "'A capacitor's current leads its voltage, as CIVIL says. So its kVAr cancels part of the motor's lagging kVAr.' One half of the cause is left as an adjective. The card should say the motor's current lags, which is the other half of CIVIL.",
+   "fix": "In text and read, replace 'A capacitor\\'s current leads its voltage, as CIVIL says. So its kVAr cancels part of the motor\\'s lagging kVAr.' with 'A motor\\'s current lags its voltage. A capacitor\\'s current leads, as CIVIL says. So the bank\\'s kVAr cancels part of the motor\\'s kVAr.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 6",
+   "problem": "Checked as asked: on the card, the delta bank needing a third of the capacitance is only step 9's footnote. That is fine. No question tests it, and the footnote states a cited fact (ABB). In the panel, though, part 6 puts a five-sentence derivation of it inside the worked example, after the result. The sum never uses it, and the panel does not say so (CLAUDE.md: say what is needed and what is not).",
+   "fix": "Start that paragraph with: 'You need this only when you choose the capacitors.' Leave the rest of the paragraph and the card's footnote as they are."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (canvas/threephase.js, drawPtri)",
+   "problem": "From my own sweep of this step with the bank in: at a power factor of 0.95 the triangle is nearly flat, and the dashed slope's 'kVA' prints over '15 kW' ('15 kkVA'). At 1.00 (over-corrected, 'leading'), 'kVA, no kVAr', '15 kW' and the dashed 'kVA' crowd one line. Dan reaches both with the slider and the bank switch on this step.",
+   "fix": "In drawPtri, when the bank is on and the corrected upright (|Qm − Qc| × kP) is under about 24 px, print the dashed slope's 'kVA' label above the solid slope's far end instead of under the base. Lower the base's kW label by 18 px so the two never share a line. Re-check pf 0.95 and 1.00 with the bank on, light and dark."
+  }
+ ],
+ "summary": "A clear, well-numbered lesson. Every typed answer checks against the shown rules: 15 000 ÷ (1.732 × 400 × 0.75) = 28.9 A, and its slips 21.7, 16.2, 50.2 and 16.7 A are each named. 15 ÷ 0.95 = 15.8 kVA after the bank, with slips 17.6, 14.3 and 4.9. 20.8 kW, 25.5 A, 17.6 kVA, Qc = 15 × 0.291 = 4.4 kVAr and 22.8 A all check. The canvas agrees: with the bank in at 0.85 the ammeter reads 22.8 A, and over-corrected at 1.00 it reads 22.6 A, marked leading. P = √3 × VL × IL × cos φ, S = P ÷ cos φ and Qc = P × (tan φ1 − tan φ2) are all stated as rules, with no triangle. TOA is drawn with O covered: O = T × A, kVAr = tan φ × kW. The power triangle has kW flat, kVAr upright and kVA as the slope. The delta bank is a footnote only, and that is fine. 440 V appears only as 'the kind many ships use'. There is no 'at sea' and no 115 V. Heights: highest 647 px (step 3 after Why). Two blocking points. Step 2 skips why 3 becomes √3. Step 5's answer is printed in the panel beside it, so move it to section 4. Sheet: shots/i4-review.png."
+}

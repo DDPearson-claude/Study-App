@@ -1,0 +1,162 @@
+{
+  "lesson": "i3",
+  "rounds": [
+    {
+      "draft": 1,
+      "checkedAgainst": [
+        "the seven faults (RUNBOOK section 3)",
+        "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+        "brief.md lesson 3: reference node at 0 V (earth); KCL at each other node with currents as (difference in voltage) / R; conductance G = 1 / R as the shortcut; a supernode round a voltage source",
+        "WRITE.md: plain words first rule (one idea a sentence, none over 20 words, every number says what it is); format steps; 3 to 6 numbered parts, about 120 words a part; practiceSkills ee-nodal; outputs []; one step control",
+        "CLAUDE.md How to explain, the easiest method, the shortcuts (VIR triangle, G = 1 / R, method-choice rule, substitution or the calculator's equation mode named once)",
+        "prior lessons: none finalised in $D when this lesson started; i1's draft network (28 V charger behind 0.5 ohm, 24 V battery behind 1 ohm, 5 ohm load, battery charging at 1 A) reused so nodal checks i1's answer with one equation; Module 1 i2 conductance G = 1 / R in siemens; Module 2 i4 Kirchhoff's current law",
+        "validator: ok, no problems, no warnings"
+      ],
+      "faults": [
+        {
+          "fault": "false absolute",
+          "where": "explain opening",
+          "finding": "'every current follows from Ohm's law' is untrue of a source's current, which part 6 says depends on the rest of the network. 'One equation for each node, except the 0 V one' is untrue where a source fixes a node or a supernode merges two.",
+          "fix": "'every current through a resistor follows from Ohm's law' and 'one equation for each unknown node voltage'."
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 4, Now you",
+          "finding": "'Set V_A = 24 V and work back' gives no reason why an idle battery means V_A = 24 V.",
+          "fix": "'No current means no drop across its 1 ohm, so V_A = 24 V.'"
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 6",
+          "finding": "The ring is drawn but the reason it helps is missing: the source's unknown current never crosses the ring, so the balance never needs it. 'Its current depends on the rest of the network. So you cannot write it as G times a difference' also leaves out the link: no resistance, so no G.",
+          "fix": "'The source fixes the voltage between them. Its current depends on the rest of the network. With no resistance there is no G to multiply by.' and 'The source's current never crosses the ring, so you never need it.'"
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 3, Predict",
+          "finding": "'If V_A is above 24 V, current flows into the battery' skips why: current flows from the higher end of the 1 ohm to the lower.",
+          "fix": "Add 'Current flows from higher to lower, so ...'."
+        },
+        {
+          "fault": "plain words: sentence over 20 words",
+          "where": "explain parts 5 and the takeaway; whatAmILookingAt (9 sentences); ignores (1); practice (worked example lead and steps 7 and 8)",
+          "finding": "Several sentences run 21 to 29 words, against WRITE.md's limit of 20.",
+          "fix": "Split each into two; the rule in part 5 written as a formula and then read out in two short sentences; the takeaway cut to 17 words."
+        },
+        {
+          "fault": "plain words: bare numbers",
+          "where": "explain part 4 steps 1 and the check",
+          "finding": "'2 S, 1 S and 0.2 S' and '6 A in, and 1 A + 5 A out' do not say which part each belongs to.",
+          "fix": "'the charger's 2 S, the battery's 1 S, the load's 0.2 S'; 'the charger's 6 A in equals 1 A into the battery plus 5 A into the load'."
+        },
+        {
+          "fault": "plain words: jargon and loose verbs",
+          "where": "explain parts 4 and 6",
+          "finding": "'Back out the currents' and 'Open the brackets' are workshop slang a tired reader trips on; 'Ring both nodes' uses ring as a verb.",
+          "fix": "'Work out each current', 'Multiply out the brackets', 'Draw one ring round both nodes and the source'."
+        },
+        {
+          "fault": "easiest method",
+          "where": "explain parts 4 and 5",
+          "finding": "The full balance in part 4 is the why, but nothing tells him to use the quick form from then on, so the long algebra reads as the method.",
+          "fix": "Part 5 says 'Next time, skip steps 2 to 5' and the practice checklist uses the quick form."
+        },
+        {
+          "fault": "length",
+          "where": "explain parts 1, 2, 4 and 6",
+          "finding": "Each runs well past about 120 words; part 6's supernode example needs two extra steps to clear the 0.5 factor from every term.",
+          "fix": "Trim repeats; make the bridge's resistors 1 ohm (1 S) on a 12 V supply with a 2 V source, so each current is just a voltage difference and the steps stay short. V_A = 5 V, V_B = 7 V."
+        },
+        {
+          "fault": "brief shows the effect without the cause",
+          "where": "interactive.brief",
+          "finding": "'when you change the load' does not say which way, and 'settling' hides what moves it.",
+          "fix": "Name the cause (lowering the load's resistance) and the visible effect (V_A falls; below 3 ohm the battery's arrow turns round)."
+        }
+      ]
+    },
+    {
+      "draft": "2 to 4",
+      "checkedAgainst": [
+        "the same list as round 1",
+        "WRITE.md plain-words rule: every sentence read as a tired electrician would",
+        "validator: ok on drafts 2, 3 and 4"
+      ],
+      "faults": [
+        {
+          "fault": "length",
+          "where": "explain parts 1 and 6 (draft 2)",
+          "finding": "Part 1 ran about 150 words of prose and part 6 about 160.",
+          "fix": "Draft 3 and 4: one fewer sentence on the reference node, the mesh gloss cut to \"Mesh analysis needs two, one for each window\", and part 6 cut to the rule, the ring and five short steps."
+        },
+        {
+          "fault": "plain words",
+          "where": "interactive.brief (draft 2)",
+          "finding": "The brief ran 34 words.",
+          "fix": "\"The one thing you should see is node A's voltage fall and the battery's current turn round as you lower the load's resistance.\" (23 words, cause and effect both named)."
+        },
+        {
+          "fault": "plain words",
+          "where": "explain part 3 and the analogy",
+          "finding": "\"It holds the same information as the others\" is abstract; \"the same survey on paper\" uses a word he would read twice.",
+          "fix": "\"The reference node's balance only repeats what the others already say.\" and \"does the same thing on paper\"."
+        }
+      ]
+    },
+    {
+      "draft": 4,
+      "checkedAgainst": [
+        "a read-through of every sentence as a tired electrician (WRITE.md plain-words rule)",
+        "validator: ok"
+      ],
+      "faults": [
+        {
+          "fault": "skipped step",
+          "where": "explain part 1",
+          "finding": "The 0.5 ohm and 1 ohm are used before anything says what they are.",
+          "fix": "The opening names the network: a 28 V charger and a 24 V battery feed a 5 ohm load, with 0.5 ohm and 1 ohm their own and their leads' resistance."
+        },
+        {
+          "fault": "plain words: bare numbers",
+          "where": "explain part 4, the check",
+          "finding": "\"the 1 A and 5 A out\" does not say where each goes.",
+          "fix": "\"the charger's 6 A in equals 1 A into the battery plus 5 A into the load\"."
+        },
+        {
+          "fault": "plain words",
+          "where": "explain part 5, the rule read out",
+          "finding": "\"add the conductances at the node, times its voltage\" reads twice; \"its conductance\" is unclear.",
+          "fix": "\"add up the conductances at the node and multiply by its voltage. That equals each neighbour's voltage times the conductance joining it, added up.\""
+        },
+        {
+          "fault": "skipped step",
+          "where": "explain part 6, step 1",
+          "finding": "The ring balance does not say which currents are in and which are out, or why each is just a voltage difference.",
+          "fix": "\"Each 1 ohm is 1 S, so each current is just its voltage difference.\" and \"in from the 12 V supply = out to 0 V\"."
+        },
+        {
+          "fault": "intuition before algebra",
+          "where": "explain part 6",
+          "finding": "The bridge answer has no sense check.",
+          "fix": "\"Without the source, both would sit at 6 V. So the source lifts B by 1 V and drops A by 1 V.\""
+        }
+      ],
+      "result": "draft 5 passes the validator with no problems or warnings; copied to i3.lesson.json"
+    },
+    {
+      "draft": 5,
+      "checkedAgainst": [
+        "i1.lesson.final.json, finalised while i3 was being written: the same network, top rail at 25 V, battery charging at 1 A"
+      ],
+      "faults": [
+        {
+          "fault": "missed tie to the earlier lesson",
+          "where": "explain parts 1 and 4",
+          "finding": "i3 solves i1 network with one equation but never says so, so the check between methods is lost.",
+          "fix": "Part 1: \"Plain Kirchhoff needed three.\" Part 4: \"These are the currents plain Kirchhoff found. Two methods that agree check each other.[^28]\""
+        }
+      ],
+      "result": "draft 6 passes the validator; copied to i3.lesson.json and finalised"
+    }
+  ]
+}

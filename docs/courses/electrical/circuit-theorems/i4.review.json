@@ -1,0 +1,70 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 3,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 10 (STEPS[9], 'Powers do not add') and card step 12 (STEPS[11]) slip 81.6",
+   "problem": "Falsely absolute, and wider than the verified lesson. The card answers 'Can you add the shares' powers too? No.' The fact-check narrowed explain part 5 to 'Not with DC shares like these', because part 6 and the AC lessons send him to superposition for a DC source plus an AC one, whose average powers do add. 'Squares do not add' is also a riddle a tired reader stops on; the numbers already show it.",
+   "fix": "STEPS[9] name: 'DC shares\\' powers do not add'. text (and the same as read): 'Can you add the shares\\' powers too? Not with DC shares like these. Power goes with the current squared.\\n1. The charger\\'s share alone: 3.5 × 3.5 × 5 = 61.25 W.\\n2. The battery\\'s share alone: 1.5 × 1.5 × 5 = 11.25 W.\\n3. Added, that is only 72.5 W.\\nThe real load power is 5 × 5 × 5 = **125 W**. So add the currents first, then find the power.' STEPS[11] slip 81.6 why: 'That adds the shares\\' powers. With DC shares that falls short, because power goes with the current squared. Add the currents first: 3.75 + 1.5 = 5.25 A.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 2 (STEPS[1], 'Predict: the charger at 30 V')",
+   "problem": "The picture gives away a later answer. At 30 V the bar under the drawing shows 'charger's share 3.75 A' while he answers, and the load current 5.25 A after. Step 7 (STEPS[6]) then asks for exactly that, the charger's share at 30 V, 3.75 A. Only the battery's share is hidden on this step.",
+   "fix": "Run the predict at another setting that no question uses. STEPS[1] state: { E1: 26, on: 'both', panel: 'bar', ask: 'share2' } (bar: 3.25 A, ?, ?). name: 'Predict: the charger at 26 V'. task: 'Now the charger is turned down to 26 V. What happens to the battery\\'s share: the load current it makes on its own?' Option whys: 'It gets smaller': 'That treats the battery as weaker when the charger drops. But the battery\\'s share is worked with the charger switched off. Nothing in that sum has changed.' 'It gets bigger': 'That treats the battery as making up for the weaker charger. The current through the battery does change. But its share is what it makes alone, with the charger off, so it stays put.' Keep the right option and 'It drops to zero'. why: 'The battery\\'s share is worked with the charger off, so the charger is not in that sum. So **it stays the same, 1.5 A**. Only the charger\\'s share changes.' In interactive.whatAmILookingAt, 'The card\\'s own questions use the charger at 30 V.' becomes 'The card\\'s first question turns the charger down to 26 V. Its other questions use 30 V.'; add to interactive.numbers {label: 'Charger EMF on the predict question, in volts', value: 26, kind: 'control'} and {label: 'Charger\\'s share of the load at 26 V, in amps', value: 3.25, kind: 'computed'}."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (STEPS[3], 'A wire or a gap')",
+   "problem": "A link in the why is missing on the card: 'A voltage source at 0 V is just a plain wire.' Why a wire? Explain part 2 gives it (it holds 0 V whatever current flows), and step 5's option why uses it, but this screen jumps over it.",
+   "fix": "text, second paragraph: 'Kill both. A voltage source at 0 V keeps 0 V across it, whatever current flows. That is just a plain wire. A current source at 0 A lets nothing through: a gap.' read, second paragraph: 'Killed, a voltage source at 0 V keeps 0 V across it, whatever current flows. That is just a plain wire. A current source at 0 A lets nothing through: a gap.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4], 'Kill the battery') and explain part 2",
+   "problem": "The panel beside the question (section 2) ends 'Only the EMF is switched off. The battery's 1 Ω is still there for current to flow through.', which is the right option almost word for word. Also the ? sits on the charger's share in the bar, while the words ask what is left in the battery's branch, so picture and words point at different things.",
+   "fix": "explain part 2: replace 'Only the EMF is switched off. The battery's 1 Ω is still there for current to flow through.' with 'Only the EMF is switched off. Any resistance the source has stays in place.' STEPS[4] task: 'To find the charger\\'s share, the ? in the bar, you kill the battery. What is left in the battery\\'s branch?'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2], 'The rule: add the shares')",
+   "problem": "'Linear' is used in the rule two sentences before it is explained ('Linear just means double the volts, double the amps').",
+   "fix": "text: 'That is [[superposition]]. It works in a linear circuit: double the volts, double the amps, as in a resistor. The rule: each current is the sum of what each source makes alone. At 28 V, 3.5 A from the charger plus 1.5 A from the battery makes **5 A**.\\n\\nTurn the charger. Only its share grows.' read: the same, ending 'As the charger goes up, only its share grows.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5], 'Each source alone')",
+   "problem": "'A killed source's G still counts on the left.' comes before any equation, so 'the left' of what? A reader goes back over it. Line 1 is named 'Kill the battery' but its action is balancing the rail. The battery-alone working is crammed into one line with no balance written. The words say V and '2 × 28' while the line under the drawing says '(2 + 1 + 0.2) × V_A = 56'. The load's share, G × V, is Ohm's law worked with no VIR triangle, though i3 draws it for I = G × V.",
+   "fix": "text: 'With one source left, the quick way from nodal analysis takes one line. The killed battery\\'s 1 S stays in the bracket. Its EMF adds nothing on the right.\\n1. Balance the top rail: (2 + 1 + 0.2) × V_A = 2 × 28.\\n2. Divide: V_A = 56 ÷ 3.2 = 17.5 V.\\n3. Cover I for the load: 0.2 × 17.5 = **3.5 A**.\\nThe battery alone: (2 + 1 + 0.2) × V_A = 1 × 24, so V_A = 7.5 V and **1.5 A**.' Add triangle: 'VIR', cover: 'I' to its state; measure (now 542 px) and if it passes 650 px drop quick: true, since the words carry the line."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7], 'Shares with directions')",
+   "problem": "17.5 A and 16.5 A arrive with no rule on the card. 17.5 A is the same figure as the 17.5 V rail share one screen before, which reads like a slip unless the 1 Ω is named. The panel beside it shows 1 × 17.5 and 1 × (24 − 7.5); the card should too.",
+   "fix": "numbered lines in text and read: '1. The charger alone puts 17.5 V across the battery\\'s 1 Ω: 17.5 A down into it.\\n2. The battery alone leaves 24 − 7.5 = 16.5 V across its 1 Ω: 16.5 A up out of it.\\n3. Add with signs: 17.5 − 16.5 = **1 A** in.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10], 'When to choose it') and its plot",
+   "problem": "'The charger's share grows 0.125 A a volt' is a bare figure with no rule on the card. The plot's axis reads 'charger emf (V)': EMF is an abbreviation and is capitals everywhere else.",
+   "fix": "text: replace 'The charger\\'s share grows 0.125 A a volt, so the total is a straight line.' with 'The charger\\'s share grows in proportion: 3.5 A ÷ 28 V = 0.125 A for each volt. So the total is a straight line.' In canvas/reducer.js's shares plot, label the axis 'charger EMF (V)' (from LESSON.E1.label)."
+  },
+  {
+   "severity": "polish",
+   "where": "explain parts 3 and 6",
+   "problem": "Part 3: 'Its G still counts on the left, but it adds nothing on the right.' comes before the balance is written, so 'left' and 'right' mean nothing yet. Part 6: 'The method rule says: several sources, superposition shows each one's share.' is a muddled half-sentence; the rule from i1 is 'each source's share wanted: superposition'.",
+   "fix": "Part 3: 'Its G still goes in the bracket on the left. Its EMF adds nothing on the right.' Part 6: replace 'The method rule says: several sources, superposition shows each one\\'s share. Use it when that share is what you want.' with 'Remember the rule for choosing a method? Each source\\'s share wanted: superposition. So use it when one source\\'s share is what you want.'"
+  }
+ ],
+ "summary": "Steps are 1-based as Dan sees them, with the STEPS index in brackets. A strong lesson: the kill choice under the drawing closes a killed source into a plain wire labelled 'killed' and keeps its resistor; arrows turn round below about 26.4 V; the bar and the plot show only the charger's share moving. All the 30 V figures check: 60 ÷ 3.2 = 18.75 V, 3.75 A, 18.75 − 16.5 = 2.25 A into the battery, 5.25 × 5.25 × 5 = 137.8 W against 81.6 W for the shares' powers, and every slip is the figure it names. Two blocking faults: step 10's flat 'No' to adding powers is wider than the fact-checked lesson (DC shares only), and the predict step's bar shows the 3.75 A that step 7 asks for. Colour: the bar and plot use the kit's category blue and orange only to tell the charger's share from the battery's, with every row labelled; that is colour for meaning, and amber is not used. Heights 402 to 639 px with Why? open; no layout faults."
+}

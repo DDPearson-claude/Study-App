@@ -1,0 +1,314 @@
+{
+  "iid": "i1",
+  "title": "Three phases from one machine",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the three currents always adding to zero, and their three pulsing powers adding to one flat line, as you turn the arrows through a whole cycle.",
+    "title": "Three coils, one turning magnet",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "The phasor star: three equal arrows, L1, L2 and L3, 120° apart, turning anticlockwise together once each cycle, as the generator's magnet does. Beside it, the three waves the arrows trace, each a third of a cycle behind the last. Below, the load: three equal 10 Ω heaters, one on each line, their returns joined into one shared wire. Each current peaks at 10 A, an example value. A heater's current is in step with its voltage, so one arrow serves for both.\n\nThe shared wire carries the three currents added at each instant. Its trace and its arrow stay at zero, because three equal arrows 120° apart, added head to tail, close into a triangle. At the moment L1 peaks, the readings are 10 A, −5 A and −5 A.\n\nOn the power steps, each heater's power, p = i²R, is a hump that touches zero twice each cycle. The three together make one flat line at 1500 W. With one phase on its own, the power dips to zero twice a cycle.\n\nOn the sequence step, swapping two lines sends the peaks round in the reverse order.",
+    "ignores": "The arrows turn far slower than real, so you can follow them. The coils sit a third of a turn apart as in the simplest generator, with one pair of poles; a machine with more poles spaces them by 120 electrical degrees, a smaller angle round the stator. The heaters are exactly matched and the waves are pure sines, so the shared wire carries exactly nothing. Real loads are never matched exactly, so a real shared return carries a little. Loads that draw distorted currents, such as electronic drivers, also send some current into it that adds instead of cancelling.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Coil spacing round the stator, in degrees",
+        "value": 120,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Phase spacing in time, in degrees",
+        "value": 120,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Possible phase sequences",
+        "value": 2,
+        "kind": "constant",
+        "source": 8
+      },
+      {
+        "label": "Wires for three separate single-phase supplies",
+        "value": 6,
+        "kind": "constant",
+        "source": 19
+      },
+      {
+        "label": "Example current peak in each line, in amps",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "L2 arrow below flat as L1 peaks, in degrees",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "sin(−30°)",
+        "value": -0.5,
+        "kind": "constant"
+      },
+      {
+        "label": "L2 current as L1 peaks, in amps",
+        "value": -5,
+        "kind": "computed"
+      },
+      {
+        "label": "L3 current as L1 peaks, in amps",
+        "value": -5,
+        "kind": "computed"
+      },
+      {
+        "label": "Sum of the three currents, in amps",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "L2 current as L1 crosses zero, in amps",
+        "value": -8.66,
+        "kind": "computed"
+      },
+      {
+        "label": "L3 current as L1 crosses zero, in amps",
+        "value": 8.66,
+        "kind": "computed"
+      },
+      {
+        "label": "Main supply on many ships, in volts",
+        "value": 440,
+        "kind": "constant",
+        "source": 32
+      },
+      {
+        "label": "Copper against three single-phase circuits, share",
+        "value": 0.5,
+        "kind": "constant",
+        "source": 19
+      },
+      {
+        "label": "Copper against one two-wire circuit, in %",
+        "value": 75,
+        "kind": "constant",
+        "source": 21
+      },
+      {
+        "label": "Single-phase power pulses each cycle",
+        "value": 2,
+        "kind": "constant",
+        "source": 26
+      },
+      {
+        "label": "Example heater resistance, in ohms",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "10 A squared, in amps squared",
+        "value": 100,
+        "kind": "computed"
+      },
+      {
+        "label": "5 A squared, in amps squared",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "L1 heater power as L1 peaks, in watts",
+        "value": 1000,
+        "kind": "computed"
+      },
+      {
+        "label": "L2 or L3 heater power as L1 peaks, in watts",
+        "value": 250,
+        "kind": "computed"
+      },
+      {
+        "label": "Total heater power, in watts",
+        "value": 1500,
+        "kind": "computed"
+      },
+      {
+        "label": "L1 heater power as L1 crosses zero, in watts",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "L2 or L3 heater power as L1 crosses zero, in watts",
+        "value": 750,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: balanced RMS current in each line, in amps",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: those added as plain numbers, in amps",
+        "value": 30,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Three-phase is one generator with three coils, giving three sine waves of the same size, each a third of a cycle behind the last. Load the three equally and their currents add to zero at every instant, so they need no return wire, and their total power holds steady.\n\n**1. Three coils round one turning magnet**\nWhat happens if you set three coils round one turning magnet? You know one coil gives a sine wave as the flux through it rises and falls. A three-phase generator has three identical coils, set 120° apart round its stator.[^1] Here the magnet turns and the coils stay still. That changes nothing: the flux through each coil still rises and falls.\nThe magnet's pole sweeps past each coil a third of a turn after the last. So each coil's wave is the same size and frequency, a third of a cycle, 120°, behind the last.[^5] The 120° in time comes straight from the 120° round the stator.[^4]\nEach coil, with its wave and its line, is a [[phase]]. Here the word means one of the three supplies, not an angle. Call them L1, L2 and L3. On the phasor star they are three equal arrows 120° apart, turning together.\n\n**2. The order of the peaks, and why a motor cares**\nIn what order do the peaks arrive? L1 peaks, then L2 a third of a cycle later, then L3, then L1 again. That order is the [[phase sequence]]. There are only two: L1, L2, L3, or the reverse, one for each way the magnet can turn.[^8]\nA three-phase motor turns the way the sequence goes.[^9] One way to picture it: the peaks travel round the motor's windings in that order, and the rotor follows them.\nSo the rule to remember: swap any two lines and the motor reverses.[^10] Swap L2 and L3, and the motor sees L1, L3, L2, the reverse order. Move all three round one place instead, to L2, L3, L1, and nothing changes. It is the same order, read from a different start.\n\n**3. Matched loads: the currents add to zero**\nThree separate supplies would need six wires, a line and a return for each. So join the three returns into one shared wire. What does it carry? The three currents added together, instant by instant.\nGive each phase the same load. That is a [[balanced]] load. Its three currents are then the same size and a third of a cycle apart, just like the voltages. Add three equal arrows 120° apart head to tail and they close into a triangle, ending where they started. So their sum is zero, and it stays zero as the arrows turn.\nThe rule to remember: balanced currents add to zero at every instant, so the shared return carries nothing.[^13]\n\n**4. Worked example: the moment L1 peaks**\nCheck it with numbers. Say each current peaks at 10 A. Read each one as its arrow's height: the length times the sine of its angle. Write i1, i2 and i3 for the currents in L1, L2 and L3 at that instant.\n1. Write the sum: i1 + i2 + i3.\n2. Put in L1, its arrow straight up: 10 + i2 + i3.\n3. Read L2, its arrow 30° below flat: 10 × sin(−30°) = −5, so 10 − 5 + i3.\n4. Read L3, 30° below flat on the other side: 10 − 5 − 5.\n5. Add: 0 A.\nThe 10 A going out on L1 comes back as 5 A on each of the other two lines. So the lines carry each other's return, and a balanced load needs no separate return wire.[^6]\nNow you: the moment L1 crosses zero going up. Answer: L2 reads −8.66 A and L3 +8.66 A, so the sum is 0 again.\n\n**5. Less copper: a thin neutral, or none**\nWhat does a return that carries nothing save? A wire with no current in it need not be big.[^16] Where a neutral is run, it may be much smaller than the lines, if the wiring rules allow.[^17] Or it can go altogether: many ships run their main supply on three wires, at 440 V.[^32]\nHow much copper you save depends on what you compare. Against three separate single-phase circuits, three wires do the work of six, so half the copper.[^19] Against one two-wire single-phase circuit of the same power, voltage between wires and losses, three-phase needs 75% of the copper.[^21] Either way, three-phase moves more watts for each kilogram of conductor.[^18]\n\n**6. Power that never dips**\nWhy does a three-phase motor run more smoothly than a single-phase one? A single-phase load's power pulses twice each cycle.[^26] At unity power factor it falls to zero each time.[^27] Three phases pulse a third of a cycle apart, so as one dips, the others fill in. Check it at part 4's moment, with each load a 10 Ω heater. A heater's power is p = i²R, the current squared times the resistance.\n1. Write the total: i1²R + i2²R + i3²R.\n2. Put in the currents and 10 Ω: 10² × 10 + (−5)² × 10 + (−5)² × 10.\n3. Square, which loses the minus signs: 100 × 10 + 25 × 10 + 25 × 10.\n4. Multiply and add: 1000 + 250 + 250 = 1500 W.\nAs L1 crosses zero it is 0 + 750 + 750 = 1500 W again. The total stays flat.[^22] So power reaches a three-phase motor steadily, not in pulses.[^25]\n\nThis is the ideal case of exactly matched loads. Real loads are never matched exactly, so a real shared return usually carries a little.\n\nSo the big motor's current does come back, with no wire of its own to come back on: at every instant, the three lines carry each other's return.\n\n**Three coils 120° apart give three equal waves a third of a cycle apart, and with balanced loads their currents add to zero at every instant while their total power stays steady.[^13]**"
+  },
+  "analogy": {
+    "text": "Think of an engine. With one cylinder the shaft gets one hard push each cycle and coasts between pushes, so it lurches. With several cylinders firing in turn, evenly spaced round the cycle, the pushes are shared out and the shaft turns far more smoothly. Three phases are like three cylinders a third of a cycle apart: each one's power dips, but the total holds steady.",
+    "breaks": "An engine's total push still ripples a little, while balanced three-phase power is exactly flat. And an engine has nothing like the currents, which in three-phase also cancel, so the return wire can go."
+  },
+  "practice": {
+    "text": "**Safe way first:** isolate the supply, lock it off and prove it dead before you touch a motor's leads.\n- A new motor runs the wrong way: swap any two of its three lines, at the motor or its starter.[^12]\n- Swap exactly two. Moving all three round one place keeps the same sequence.\n- Check the direction with a brief run, uncoupled where you can, since a machine run backwards can do real harm.[^11]\n- Share single-phase loads across L1, L2 and L3 as evenly as you can, since a balanced load sends nothing down the neutral.[^14]\n\n**Rules of thumb:** swap two lines and the rotation reverses. Balanced loads send nothing down a shared return. Three-phase power is steady, while single-phase power pulses twice each cycle.\n\n**Worked example:** a newly fitted three-phase pump runs backwards on its first test.\n1. Isolate, lock off and prove dead at the motor's terminal box.\n2. Swap the L2 and L3 leads. The motor now sees L1, L3, L2.\n3. Restore the supply and run it briefly.\n4. It now turns the other way, the right way.\nOne swap of two leads reversed it. A second swap of any two would reverse it again.\n\n**Common mistakes**\n- Moving all three leads round one place to reverse a motor. L2, L3, L1 is the same sequence, so it runs the same way.\n- Adding three RMS currents as plain numbers to find the return. Three balanced 10 A currents do not make 30 A in it. Add them at the same instant, or as arrows, and they make 0.\n- Expecting a shared return to carry nothing whatever the loads. That holds only while they are balanced.\n- Quoting half the copper without its comparison. Against one two-wire single-phase circuit of the same power, it is 75%.\n- Reading phase as an angle here. In three-phase, a phase is one of the three supplies."
+  },
+  "practiceSkills": [
+    "ee-3ph-gen"
+  ],
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "sources": [
+    {
+      "n": 1,
+      "title": "86360-00_Three-Phase AC Power Circuits_Student Manual.pdf",
+      "url": "https://www.engr.siu.edu/staff2/spezia/Web332b/Labs/experiment1OL.pdf",
+      "quote": "A rotating magnetic field produced by a rotating magnet turns inside three identical coils of wire (windings) physically placed at a 120° angle from each other, thus producing three separate ac voltages (one per winding)."
+    },
+    {
+      "n": 4,
+      "title": "Phase Rotation | Polyphase AC Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-10/phase-rotation",
+      "quote": "The phase angle shift of 120° is a function of the actual rotational angle shift of the three pairs of windings."
+    },
+    {
+      "n": 5,
+      "title": "Three-phase electric power | IEEE Technology Navigator",
+      "url": "https://technav.ieee.org/topic/three-phase-electric-power",
+      "quote": "In a balanced three-phase system, each phase conductor carries a sinusoidal voltage of the same amplitude and frequency, shifted by one-third of a full cycle (120 electrical degrees) relative to the other two."
+    },
+    {
+      "n": 6,
+      "title": "Three-phase electric power | IEEE Technology Navigator",
+      "url": "https://technav.ieee.org/topic/three-phase-electric-power",
+      "quote": "Because the three voltages are symmetrical, their instantaneous sum at any moment is zero, which eliminates the need for a dedicated return conductor when the loads are balanced."
+    },
+    {
+      "n": 8,
+      "title": "Phase Rotation | Polyphase AC Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-10/phase-rotation",
+      "quote": "For a three-phase system, there are only two possible phase sequences: 1-2-3 and 3-2-1, corresponding to the two possible directions of alternator rotation."
+    },
+    {
+      "n": 9,
+      "title": "86360-00_Three-Phase AC Power Circuits_Student Manual.pdf",
+      "url": "https://www.engr.siu.edu/staff2/spezia/Web332b/Labs/experiment1OL.pdf",
+      "quote": "The phase sequence of a three-phase ac power source is important because it determines the direction of rotation of any three-phase motor connected to the power source."
+    },
+    {
+      "n": 10,
+      "title": "Phase Rotation | Polyphase AC Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-10/phase-rotation",
+      "quote": "Phase rotation can be reversed by swapping any two of the three “hot” leads supplying three-phase power to a three-phase load."
+    },
+    {
+      "n": 11,
+      "title": "86360-00_Three-Phase AC Power Circuits_Student Manual.pdf",
+      "url": "https://www.engr.siu.edu/staff2/spezia/Web332b/Labs/experiment1OL.pdf",
+      "quote": "If the phases are connected out of sequence, the motor will turn in the opposite direction, and the consequences could be serious."
+    },
+    {
+      "n": 12,
+      "title": "Three-Phase Systems - Engineer Underground",
+      "url": "https://engineerunderground.com/resources/electronics/electrical-power/three-phase-systems",
+      "quote": "Swapping any two lines reverses the direction of rotation: the first thing to check when a new motor runs the wrong way."
+    },
+    {
+      "n": 13,
+      "title": "Basic three-phase power measurements explained – IAEI Magazine",
+      "url": "https://iaeimagazine.org/2017/march2017/basic-three-phase-power-measurements-explained",
+      "quote": "With the load balanced, and the three currents phase-shifted by 120° from each other, the sum of the current at any instant is zero, and there is no current in the return line."
+    },
+    {
+      "n": 14,
+      "title": "Three-phase Power Systems | Polyphase AC Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-10/three-phase-power-systems",
+      "quote": "So long as the loads remain balanced (equal resistance, equal currents), the neutral wire will not have to carry any current at all."
+    },
+    {
+      "n": 16,
+      "title": "6.061 Class Notes, Chapter 3: Polyphase Networks",
+      "url": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/c6393a58319200a5344752de0cf47ec4_MIT6_061S11_ch3.pdf",
+      "quote": "This shows the most important advantage of three-phase systems over two-phase systems: a wire with no current in it does not have to be very large."
+    },
+    {
+      "n": 17,
+      "title": "Basic three-phase power measurements explained – IAEI Magazine",
+      "url": "https://iaeimagazine.org/2017/march2017/basic-three-phase-power-measurements-explained",
+      "quote": "The neutral conductor may be considerably smaller than the three main conductors if allowed by local codes and standards."
+    },
+    {
+      "n": 18,
+      "title": "INC 122 : Three-Phase Circuits",
+      "url": "https://inc.kmutt.ac.th/~sudchai.boo/Teaching/inc122/lecture6_3pcircuit.pdf",
+      "quote": "This type of circuit delivers more watts per kilogram of conductor than an equivalent single-phase circuit. (4 vs 6 wires)"
+    },
+    {
+      "n": 19,
+      "title": "Basic three-phase power measurements explained – IAEI Magazine",
+      "url": "https://iaeimagazine.org/2017/march2017/basic-three-phase-power-measurements-explained",
+      "quote": "In a three-phase 120° system, only 3 wires are required to transmit the power that would otherwise require 6 wires. One-half of the copper is required, and the wire transmission losses will be halved."
+    },
+    {
+      "n": 21,
+      "title": "Unit 10 THREE-PHASE SYSTEMS",
+      "url": "https://kh.aquaenergyexpo.com/wp-content/uploads/2023/02/Three-Phase-Power-Systems.pdf",
+      "quote": "A balanced three-phase (with equal voltage between line wires) three-wire circuit uses only 75% of the copper required for a single-phase, two-wire circuit of the same kva, capacity, voltage rating, length of circuit, and efficiency of transmission."
+    },
+    {
+      "n": 22,
+      "title": "INC 122 : Three-Phase Circuits",
+      "url": "https://inc.kmutt.ac.th/~sudchai.boo/Teaching/inc122/lecture6_3pcircuit.pdf",
+      "quote": "The total instantaneous power is constant, rather than pulsating as in a single-phase circuit."
+    },
+    {
+      "n": 25,
+      "title": "Lesson 13B. Three-Phase Power",
+      "url": "https://engineering.louisville.edu/raise/ECE252/L13B.htm",
+      "quote": "In a single-phase motor, p(t) is a sinusoid, but in a three-phase motor, p(t) is a constant."
+    },
+    {
+      "n": 26,
+      "title": "Three-Phase Power Systems – Electrical_Docs",
+      "url": "https://bthek1.github.io/Electrical_Docs/three_phase_power_systems.html",
+      "quote": "A single-phase load draws power in pulses at twice the line frequency."
+    },
+    {
+      "n": 27,
+      "title": "Unit 10 THREE-PHASE SYSTEMS",
+      "url": "https://kh.aquaenergyexpo.com/wp-content/uploads/2023/02/Three-Phase-Power-Systems.pdf",
+      "quote": "At unity power factor, the power is zero twice each cycle."
+    },
+    {
+      "n": 32,
+      "title": "Marine Electrical Knowledge",
+      "url": "https://dl.icdst.org/pdfs/files/0309b023f2fa7a4ab585cf0a8e52e732.pdf",
+      "quote": "Most ships have a 3-phase A.C., 3-wire, 440V insulated-neutral system."
+    }
+  ]
+}

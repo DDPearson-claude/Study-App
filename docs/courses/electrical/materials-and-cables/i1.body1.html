@@ -1,0 +1,398 @@
+<!-- kind: card; canvas: bands -->
+<style>
+/* The bands' drawing roles: every colour is a kit role, so dark mode follows. Electrons are navy (the main
+   thing), the valence band a navy area, the overlap a darker navy area, the trend arrows navy. */
+#scene text { font-family: var(--k-font); }
+#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }
+#scene .tk { font-size: 16px; fill: var(--k-muted); }
+#scene .tm { font-size: 16px; fill: var(--k-muted); }
+#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }
+#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }
+#scene .tg { font-size: 16px; font-weight: 700; fill: var(--k-ink); }
+#scene .qs { font-size: 17px; font-weight: 800; fill: var(--k-ink); }
+#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }
+#scene .vband { fill: var(--k-fill1); }
+#scene .cband { fill: var(--k-panel); }
+#scene .overlap { fill: var(--k-accent2); fill-opacity: .22; }
+#scene .bedge { fill: none; stroke: var(--k-strong); stroke-width: 1.6; }
+#scene .el { fill: var(--k-accent2); }
+#scene .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.6; }
+#scene .strip { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.5; }
+#scene .plate { stroke: var(--k-ink); stroke-width: 4; stroke-linecap: butt; }
+#scene .atom { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.6; }
+#scene .tarr { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }
+#scene .tarrh { fill: var(--k-accent2); }
+#scene .eaxis { stroke: var(--k-accent); stroke-width: 1.8; }
+#scene .eaxish { fill: var(--k-accent); }
+</style>
+<div id="card"></div>
+<script>
+/* ===== The bands: Module 8's canvas for lesson i1 (Electrical materials and cables) =====
+   Up to three materials side by side (default copper, silicon and diamond). Each column has its energy bands on
+   top and a strip of the material itself below. Energy rises up the page: the lower box is the valence band,
+   full of electrons (dots); the upper box is the conduction band, where an electron is free to roam. The gap
+   between them is drawn to one scale for every column, 12 units per eV, so diamond's 6 eV gap stands five times
+   as tall as silicon's 1.2 eV (its size at 0 K). Copper's two boxes overlap, so it has no gap, and its dots fill
+   the joined box part way. The strip is a row of atoms (circles) with its free electrons among them: copper's
+   holds one free electron per atom; silicon's a few, more as it warms, each one an electron that has jumped the
+   gap (a new one rises from the valence box into the conduction box as it appears); diamond's electrons stay
+   held beside their atoms. The Push switch puts a voltage across every strip (a − plate at the left end, a +
+   plate at the right): free electrons drift slowly towards the + end; held ones only lean. As the temperature
+   rises every strip's atoms shake harder: copper's electrons are knocked off course more often (their zigzag
+   grows) and drift slower; silicon gains free electrons, and each one joins the drift. Under copper and under
+   silicon an arrow can show which way its resistance moves as it warms (copper's up, silicon's down).
+   The dots are a sketch: how many jump shows the direction only, never a real count. No holes are drawn.
+
+   LESSON (optional `const LESSON = {...}` in the lesson's card file; a kit slider's range is fixed when made):
+     temp: {min, max, step, value}   the temperature slider in °C (default 0 to 150 in 5 °C steps, opening on 20)
+
+   STEP STATE KEYS (each step's `state`; a key left out takes its default):
+     temp       the temperature in °C on entering the step (left out: kept as it was)
+     push       true: the Push switch is on as the step opens (default false: off)
+     cols       the columns, left to right: up to three of 'copper', 'silicon', 'germanium', 'diamond'
+                (default ['copper', 'silicon', 'diamond']). Germanium's gap is 0.78 eV at 0 K, drawn to the same
+                scale, and it gains free electrons a little faster than silicon as it warms.
+     kinds      false: no kind under each name (default true: "conductor", "semiconductor", "insulator")
+     trend      true: under each column but diamond, an arrow and "resistance rises" (copper) or "resistance
+                falls" (silicon, germanium): which way its resistance moves as it warms
+     controls   what Dan may use: any of 'temp', 'push' (default ['temp', 'push'])
+     ask        what the open question asks, shown as "?" until it is answered:
+                'kind'  (the kind under the name of `col`) |
+                'gap'   (the gap label of `col`) |
+                'trend' (the arrow of `col`; the temperature slider hides too, since moving it would show it)
+     col        the column the question is about, e.g. 'germanium' (default: every column it applies to)
+   There are no readouts: the temperature lives on its slider (written top right when the slider is out of view),
+   and nothing on the canvas is a measured count.
+*/
+const CANVAS = (function () {
+  // ---- constants: every number on the canvas is a control or one of these ----
+  var GAP = { copper: 0, silicon: 1.2, germanium: 0.78, diamond: 6 };   // eV at 0 K (Wiley sample chapter); copper's bands overlap
+  var KIND = { copper: 'conductor', silicon: 'semiconductor', germanium: 'semiconductor', diamond: 'insulator' };
+  var EV = 12;                    // drawing units per eV, one scale for every column
+  var BW = 112, CH = 34, VH = 48; // a band box's width; the conduction box's and the valence box's heights
+  var CT = 78;                    // the top of the tallest column's conduction box (diamond's)
+  var VT = CT + CH + GAP.diamond * EV;   // the top of every valence box (176)
+  var OV = 14;                    // copper: how far its conduction box reaches down into its valence box
+  var SY = 292, SW = 70;          // the strips' centre line, and half a strip's width
+  var ATOMS = 6, AS = 22;         // atoms in each strip, and the space between them
+  var V0 = 14;                    // drawing units a second a free electron drifts with the push on (drawing pace only)
+
+  var cfg, card, svg, cT, cPush, anim;
+  var last = null, clock = 0, seen = {}, fresh = true;
+
+  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }
+  function num(v) { return String(+(+v).toPrecision(3)).replace('-', '−'); }
+
+  // ---- the model: how many free electrons each strip holds, and how fast they drift ----
+  function heat(T) { return K.clamp((+T - cfg.temp.min) / (cfg.temp.max - cfg.temp.min), 0, 1); }
+  function freeOf(m, T) {
+    if (m === 'copper') return ATOMS;     // about one free electron per atom, warm or cold
+    if (m === 'diamond') return 0;        // its electrons stay held: 6 eV is far too wide for heat to cross
+    var u = Math.max(+T, 0) / 150;        // a sketch: more jump the warmer it gets (the count is not to scale)
+    return m === 'germanium' ? Math.round(3 + 7 * u * u) : Math.round(2 + 6 * u * u);
+  }
+  // The drift speed with the push on. Copper's falls as it warms (more bumps, so more resistance); a
+  // semiconductor's free electrons keep about the same pace, and there are more of them.
+  function speedOf(m, T) { return m === 'copper' ? V0 / (1 + 0.0039 * (+T - 20)) : m === 'diamond' ? 0 : V0 * 0.85; }
+  function solve(p) {
+    var T = +p.temp;
+    return { cu: freeOf('copper', T), si: freeOf('silicon', T), ge: freeOf('germanium', T), di: freeOf('diamond', T),
+      vcu: speedOf('copper', T), vsi: speedOf('silicon', T) };
+  }
+  function gapH(m) { return GAP[m] * EV; }
+
+  // ---- what the step shows ----
+  function S() { return card ? card.state() || {} : {}; }
+  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }
+  function colsOf(s) {
+    var c = Array.isArray(s.cols) ? s.cols.filter(function (m) { return GAP[m] != null; }).slice(0, 3) : [];
+    return c.length ? c : ['copper', 'silicon', 'diamond'];
+  }
+  function xsOf(n) { return n === 1 ? [260] : n === 2 ? [150, 380] : [76, 252, 440]; }
+  function asks(s, ask, what, m) { return ask === what && (!s.col || s.col === m); }
+
+  // ---- drawing helpers ----
+  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function askTag(g, x, y, w, text) {   // a "?" on an amber tag, centred on (x, y): what the open question asks
+    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - 14), width: w, height: 28, rx: 7 });
+    add(g, 'text', { class: 'qs', x: r1(x), y: r1(y + 6), 'text-anchor': 'middle' }, text);
+  }
+  function dot(g, x, y, r) { add(g, 'circle', { class: 'el', cx: r1(x), cy: r1(y), r: r || 4.2 }); }
+  function tri(u) { return 4 * Math.abs(u - Math.floor(u + 0.5)) - 1; }   // a zigzag between −1 and 1
+  function ease(t) { return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); }
+
+  // ---- one column: the bands, the strip, the trend ----
+  function column(G, s, ask, m, cx, labelHere, T, push, playing) {
+    var x0 = cx - BW / 2, x1 = cx + BW / 2, h = heat(T);
+    add(G.labels, 'text', { class: 'tb', x: cx, y: 20, 'text-anchor': 'middle' }, m);
+    if (s.kinds !== false) {
+      if (asks(s, ask, 'kind', m)) askTag(G.labels, cx, 42, 64, '?');
+      else add(G.labels, 'text', { class: 'tk', x: cx, y: 40, 'text-anchor': 'middle' }, KIND[m]);
+    }
+    // The bands.
+    if (m === 'copper') {
+      var ct = VT + OV - 50;   // its conduction box, 50 tall, reaching 14 down into the valence box
+      add(G.back, 'rect', { class: 'vband', x: x0, y: VT, width: BW, height: VH });
+      add(G.back, 'rect', { class: 'cband', x: x0, y: ct, width: BW, height: 50 });
+      add(G.back, 'rect', { class: 'overlap', x: x0, y: VT, width: BW, height: OV });
+      add(G.mid, 'rect', { class: 'bedge', x: x0, y: VT, width: BW, height: VH });
+      add(G.mid, 'rect', { class: 'bedge', x: x0, y: ct, width: BW, height: 50 });
+      for (var row = 0; row < 6; row++) for (var k = 0; k < 9; k++) dot(G.mid, x0 + 10 + k * 11.5, VT + VH - 7 - row * 10, 3.6);
+      if (asks(s, ask, 'gap', m)) askTag(G.labels, x1 + 30, VT + 6, 44, '?');
+      else add(G.labels, 'text', { class: 'tg', x: x1 + 7, y: VT + 11 }, 'no gap');
+    } else {
+      var g = gapH(m), ctop = VT - g - CH, cyc = ctop + CH / 2, n = freeOf(m, T);
+      add(G.back, 'rect', { class: 'vband', x: x0, y: VT, width: BW, height: VH });
+      add(G.back, 'rect', { class: 'cband', x: x0, y: ctop, width: BW, height: CH });
+      add(G.mid, 'rect', { class: 'bedge', x: x0, y: VT, width: BW, height: VH });
+      add(G.mid, 'rect', { class: 'bedge', x: x0, y: ctop, width: BW, height: CH });
+      for (var r2 = 0; r2 < 3; r2++) for (var k2 = 0; k2 < 9; k2++) dot(G.mid, x0 + 10 + k2 * 11.5, VT + 10 + r2 * 14, 3.6);
+      // Electrons that have jumped the gap: a new one rises from the valence box as it appears.
+      var sn = seen[m] || (seen[m] = { n: 0, born: [] });
+      if (fresh) { sn.n = n; sn.born = []; for (var b = 0; b < n; b++) sn.born.push(-9); }
+      if (n > sn.n) for (var nb = sn.n; nb < n; nb++) sn.born[nb] = clock;
+      sn.born.length = n; sn.n = n;
+      var span = Math.min(BW - 20, Math.max(n - 1, 1) * 11.5);
+      for (var j = 0; j < n; j++) {
+        var xj = n === 1 ? cx : cx - span / 2 + span * j / (n - 1);
+        var f = playing ? ease((clock - sn.born[j]) / 0.7) : 1;
+        dot(G.front, xj, K.lerp(VT + 10, cyc, f), 3.6);
+      }
+      // The gap's label: inside the gap when it has room, else beside it with a bracket.
+      var gm = VT - g / 2;
+      if (asks(s, ask, 'gap', m)) askTag(G.labels, g >= 30 ? cx : x1 + 30, gm, 44, '?');
+      else if (g >= 30) {
+        add(G.labels, 'path', { class: 'brk', d: 'M' + (x0 + 20) + ' ' + r1(VT - g + 3) + 'H' + (x0 + 14) + 'V' + (VT - 3) + 'H' + (x0 + 20) });
+        add(G.labels, 'text', { class: 'tg', x: cx + 6, y: r1(gm + 5), 'text-anchor': 'middle' }, 'gap ' + num(GAP[m]) + ' eV');
+      } else {
+        add(G.labels, 'path', { class: 'brk', d: 'M' + (x1 + 2) + ' ' + r1(VT - g) + 'H' + (x1 + 6) + 'V' + VT + 'H' + (x1 + 2) });
+        add(G.labels, 'text', { class: 'tg', x: x1 + 10, y: r1(gm + 5) }, num(GAP[m]) + ' eV');
+      }
+      if (labelHere) {
+        add(G.labels, 'text', { class: 'tm', x: cx, y: ctop - 8, 'text-anchor': 'middle' }, 'conduction band');
+        add(G.labels, 'text', { class: 'tm', x: cx, y: VT + VH + 18, 'text-anchor': 'middle' }, 'valence band');
+      }
+    }
+
+    // The strip: a row of atoms, the free electrons among them.
+    var sx0 = cx - SW, sx1 = cx + SW, jig = 0.7 + 2.3 * h;   // the atoms shake harder as it warms
+    add(G.back, 'rect', { class: 'strip', x: sx0, y: SY - 22, width: 2 * SW, height: 44, rx: 6 });
+    if (push) {
+      add(G.mid, 'line', { class: 'plate', x1: sx0, y1: SY - 24, x2: sx0, y2: SY + 24 });
+      add(G.mid, 'line', { class: 'plate', x1: sx1, y1: SY - 24, x2: sx1, y2: SY + 24 });
+      add(G.labels, 'text', { class: 'tb', x: sx0, y: SY - 30, 'text-anchor': 'middle' }, '−');
+      add(G.labels, 'text', { class: 'tb', x: sx1, y: SY - 30, 'text-anchor': 'middle' }, '+');
+    }
+    var atoms = [];
+    for (var a = 0; a < ATOMS; a++) {
+      var ax = cx - AS * (ATOMS - 1) / 2 + AS * a + jig * Math.sin(clock * 13 + a * 2.1 + cx), ay = SY + jig * Math.cos(clock * 11 + a * 1.3 + cx);
+      atoms.push([ax, ay]);
+      add(G.mid, 'circle', { class: 'atom', cx: r1(ax), cy: r1(ay), r: 8 });
+    }
+    if (m === 'diamond') {   // held: each electron beside its atom; the push only makes it lean
+      atoms.forEach(function (q) { dot(G.front, q[0] + 4 + (push ? 3 : 0), q[1] - 12); });
+    } else {
+      var nf = freeOf(m, T), W = 2 * SW - 12, drift = push ? speedOf(m, T) * clock : 0;
+      var zig = m === 'copper' ? 2 + 7 * h : 2 + 3 * h, rate = m === 'copper' ? 0.5 + 1.8 * h : 0.6;
+      for (var e = 0; e < nf; e++) {
+        var u = ((e + 0.5) / nf * W + drift + 6 * Math.sin(clock * 0.9 + e * 1.7)) % W;
+        if (u < 0) u += W;
+        var ex = sx0 + 6 + u, ey = SY + (e % 2 ? 9 : -9) + zig * tri(clock * rate + e * 0.37);
+        dot(G.front, ex, ey);
+      }
+    }
+
+    // Which way its resistance moves as it warms.
+    if (s.trend && m !== 'diamond') {
+      var up = m === 'copper', ay2 = 346;
+      if (asks(s, ask, 'trend', m)) askTag(G.labels, cx, ay2 - 4, 64, '?');
+      else {
+        var tx = cx - 56;
+        add(G.labels, 'line', { class: 'tarr', x1: tx, y1: up ? ay2 + 12 : ay2 - 14, x2: tx, y2: up ? ay2 - 6 : ay2 + 4 });
+        add(G.labels, 'path', { class: 'tarrh', d: up ? 'M' + (tx - 7) + ' ' + (ay2 - 4) + 'L' + tx + ' ' + (ay2 - 16) + 'L' + (tx + 7) + ' ' + (ay2 - 4) + 'Z'
+          : 'M' + (tx - 7) + ' ' + (ay2 + 2) + 'L' + tx + ' ' + (ay2 + 14) + 'L' + (tx + 7) + ' ' + (ay2 + 2) + 'Z' });
+        add(G.labels, 'text', { class: 'tn', x: tx + 14, y: ay2 + 4 }, up ? 'resistance rises' : 'resistance falls');
+      }
+    }
+  }
+
+  function draw() {
+    if (!svg || !last) return;
+    var s = S(), p = last.p, ask = askOf(), cols = colsOf(s), xs = xsOf(cols.length), T = +p.temp, push = !!p.push;
+    var playing = !!(anim && anim.playing());
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var G = { back: add(svg, 'g', {}), mid: add(svg, 'g', {}), front: add(svg, 'g', {}), labels: add(svg, 'g', {}) };
+    // Energy rises up the page.
+    add(G.labels, 'line', { class: 'eaxis', x1: 8, y1: VT + VH, x2: 8, y2: CT + 4 });
+    add(G.labels, 'path', { class: 'eaxish', d: 'M2 ' + (CT + 8) + 'L8 ' + (CT - 4) + 'L14 ' + (CT + 8) + 'Z' });
+    add(G.labels, 'text', { class: 'ta', x: 2, y: CT - 12 }, 'energy');
+    // The band names go on the column with the widest gap.
+    var widest = cols.reduce(function (b, m) { return GAP[m] > GAP[b] ? m : b; }, cols[0]);
+    cols.forEach(function (m, i) { column(G, s, ask, m, xs[i], m === widest && GAP[m] > 0, T, push, playing); });
+    if (!(cT && cT.el.style.display !== 'none')) add(G.labels, 'text', { class: 'tb', x: 556, y: 20, 'text-anchor': 'end' }, num(T) + ' °C');   // the temperature, when its slider is out of view
+    fresh = false;
+    svg.setAttribute('viewBox', '0 0 560 ' + (s.trend ? 364 : 324));
+
+    // What it says to a screen reader.
+    var words = cols.map(function (m) {
+      var w = m + ', ' + (s.kinds === false || asks(s, ask, 'kind', m) ? '' : 'a ' + KIND[m] + ', ');
+      if (m === 'copper') w += 'its bands overlapping with no gap, and one free electron per atom in its strip';
+      else if (m === 'diamond') w += 'a gap of ' + (asks(s, ask, 'gap', m) ? 'a size that is the question' : num(GAP[m]) + ' eV') + ', its electrons held beside their atoms';
+      else w += 'a gap of ' + (asks(s, ask, 'gap', m) ? 'a size that is the question' : num(GAP[m]) + ' eV') + ', with ' + freeOf(m, T) + ' electrons that have jumped it free in its strip';
+      if (s.trend && m !== 'diamond') w += asks(s, ask, 'trend', m) ? ', which way its resistance goes is the question' : ', its resistance ' + (m === 'copper' ? 'rising' : 'falling') + ' as it warms';
+      return w;
+    }).join('; ');
+    svg.setAttribute('aria-label', 'Energy bands at ' + num(T) + ' °C, energy rising up the page: ' + words + '.' + (push ? ' A push across each strip: free electrons drift towards the + end.' : ''));
+  }
+
+  // ---- what the card shows around the canvas ----
+  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }
+  function arrange() {
+    var s = S(), ask = askOf(), want = s.controls || ['temp', 'push'];
+    vis(cT, want.indexOf('temp') >= 0 && ask !== 'trend');
+    vis(cPush, want.indexOf('push') >= 0);
+    card.controls.style.display = [cT, cPush].some(function (c) { return c.el.style.display !== 'none'; }) ? '' : 'none';
+    card.readouts.style.display = 'none';
+  }
+
+  function mount(c, lesson) {
+    card = c;
+    lesson = lesson || {};
+    cfg = { temp: deep({ min: 0, max: 150, step: 5, value: 20 }, lesson.temp) };
+    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 324', width: '100%', role: 'img', 'aria-label': 'Energy bands for copper, silicon and diamond' });
+    card.fig.appendChild(svg);
+    cT = K.control({ id: 'temp', label: 'Temperature', min: cfg.temp.min, max: cfg.temp.max, step: cfg.temp.step, value: cfg.temp.value, unit: '°C', snap: [20], into: card.controls });
+    cPush = K.toggle({ id: 'push', label: 'Push a voltage across each strip', value: false, into: card.controls });
+    K.model(solve);
+    K.update(function (p, o) { last = { p: p, o: o }; arrange(); draw(); });
+    anim = K.anim({ button: false, autoplay: true, step: function (dt) { clock += dt; draw(); } });
+
+    // Known answers, worked by hand.
+    K.check('Silicon\'s gap is 1.2 eV and germanium\'s 0.78 eV at 0 K, so both are semiconductors', function () {
+      return GAP.silicon === 1.2 && GAP.germanium === 0.78 && KIND.silicon === 'semiconductor' && KIND.germanium === 'semiconductor';
+    }, { source: 'https://application.wiley-vch.de/books/sample/3527342141_c01.pdf' });
+    K.check('Drawn to one scale: diamond\'s 6 eV gap stands 6 ÷ 1.2 = 5 times as tall as silicon\'s; germanium\'s is shorter than silicon\'s; copper\'s bands overlap, with no gap', function () {
+      return K.near(gapH('diamond') / gapH('silicon'), 5, 1e-12) && gapH('germanium') < gapH('silicon') && gapH('copper') === 0 && OV > 0 && K.near(VT - gapH('diamond') - CH, CT, 1e-12);
+    });
+    K.check('Warming adds free electrons to silicon and germanium only: copper keeps one per atom at 0 and 150 °C, diamond has none even at 150 °C, and germanium has more than silicon at every temperature', function () {
+      var c = K.at({ temp: 0 }), w = K.at({ temp: 150 }), r = K.at({ temp: 20 });
+      return w.si > r.si && r.si >= c.si && w.ge > r.ge && c.cu === w.cu && w.cu === ATOMS && w.di === 0 && c.di === 0 &&
+        [0, 20, 50, 100, 150].every(function (t) { return freeOf('germanium', t) > freeOf('silicon', t); });
+    });
+    K.check('Warm copper resists more: its electrons drift slower for the same push. Warm silicon resists less: free electrons times their speed rises', function () {
+      var c = K.at({ temp: 20 }), w = K.at({ temp: 150 });
+      return w.vcu < c.vcu && w.si * w.vsi > c.si * c.vsi && K.near(c.vcu, V0, 1e-12);
+    });
+    K.check('Diamond, with a 6 eV gap, is an insulator', function () { return GAP.diamond === 6 && KIND.diamond === 'insulator'; },
+      { source: 'https://application.wiley-vch.de/books/sample/3527342141_c01.pdf' });
+  }
+
+  function show(state) {
+    state = state || {};
+    if (!cT) return;
+    if (state.temp != null) cT.set(state.temp, true);
+    cPush.set(!!state.push, true);
+    fresh = true;
+  }
+
+  return { mount: mount, show: show };
+})();
+
+// canvas: bands
+// Lesson i1, Conductors, insulators and semiconductors: copper and diamond first, then silicon (and germanium at the
+// end), their energy bands drawn to one scale (gaps at 0 K: silicon 1.2 eV, germanium 0.78 eV, diamond 6 eV; copper's
+// bands overlap), each with a strip of atoms below and a push across it. Temperature 0 to 150 °C, opening on 20 °C.
+// Silicon's gap label stays out of sight until the typed question asks it (step 5), so nothing earlier gives it away.
+const LESSON = { temp: { min: 0, max: 150, step: 5, value: 20 } };
+const STEPS = [
+  { name: 'Free or held', mode: 'explore', section: 1,
+    text: 'Why does a cable\'s copper core carry current, while its PVC carries almost none? Both are packed with electrons. What matters is whether those electrons are free to move.\n\nTurn the push on, for copper and for diamond. Copper\'s free electrons drift towards the + end. Diamond\'s electrons only lean, held beside their atoms.',
+    read: 'Why does a cable\'s copper core carry current, while its PVC carries almost none? Both are packed with electrons. What matters is whether those electrons are free to move.\n\nWith a push across each strip, copper\'s free electrons drift towards the + end. Diamond\'s electrons only lean, held beside their atoms.',
+    still: { push: true },
+    state: { cols: ['copper', 'diamond'], kinds: false, temp: 20, push: false, controls: ['push'] },
+    foot: 'In a metal, about one electron per atom is free. The dots are a sketch, not a real count.' },
+
+  { name: 'What kind is diamond?', mode: 'quiz', section: 1,
+    task: 'With the push on, diamond\'s electrons only lean. None of them drift along. What kind of material is diamond?',
+    state: { cols: ['copper', 'diamond'], temp: 20, push: true, ask: 'kind', col: 'diamond', controls: [] },
+    options: [
+      { label: 'An insulator', right: true, why: 'Right. Its electrons are held to their atoms, so almost no current flows.' },
+      { label: 'A conductor', why: 'A conductor has free electrons that drift when pushed, like copper\'s. Diamond\'s electrons stay beside their atoms. So almost no current flows.' },
+      { label: 'A semiconductor', why: 'A semiconductor sits in between. A few of its electrons are free, and more as it warms. Diamond\'s strip has none free at all.' }],
+    why: 'A voltage pushes on diamond\'s electrons, but they are held tight. They cannot move along, so almost no current flows. That makes diamond an **insulator**.',
+    foot: 'The push is a voltage across each strip, from the − end to the + end.' },
+
+  { name: 'Two shelves of energy', mode: 'explore', section: 2,
+    text: 'What frees a held electron? Energy. Picture two shelves of energy, called bands. Energy rises up the page.\n\nThe lower shelf is the [[valence band]], where the outer electrons sit. An electron on the upper shelf, the [[conduction band]], is free to roam. The space between is the [[band gap]]. An electron jumps all of it, or stays put.',
+    state: { cols: ['diamond'], kinds: false, temp: 20, push: false, controls: [] },
+    foot: 'A gap is measured in electron-volts, eV: the energy one electron gains moving through 1 volt.' },
+
+  { name: 'No gap, or a wide one', mode: 'explore', section: 3,
+    text: 'Where do copper and diamond sit? Copper\'s two bands overlap, so it has no gap. Its outer electrons are already free.\n\nDiamond\'s lower band is completely full, so no electron can move within it. To carry current, one would have to jump the gap. Diamond\'s gap is wide, about 6 eV. So its electrons stay held.',
+    state: { cols: ['copper', 'diamond'], kinds: true, temp: 20, push: true, controls: ['push'] },
+    foot: 'In a cable, the copper\'s electrons are free and the insulation\'s electrons are held.' },
+
+  { name: 'Silicon\'s gap, to scale', mode: 'quiz', section: 3,
+    task: 'Silicon joins them. Every gap here is drawn to one scale. Silicon\'s gap stands one fifth as tall as diamond\'s 6 eV gap. How wide is silicon\'s gap?',
+    read: 'Silicon joins copper and diamond. Every gap is drawn to one scale. Silicon\'s gap stands one fifth as tall as diamond\'s 6 eV gap. How wide is silicon\'s gap?',
+    state: { cols: ['copper', 'silicon', 'diamond'], kinds: false, temp: 20, push: false, ask: 'gap', col: 'silicon', controls: [] },
+    answer: { value: 1.2, unit: 'eV', decimals: 1, slips: [
+      { value: 30, why: 'That multiplies by 5. Silicon\'s gap is drawn shorter, so it is smaller than diamond\'s. Divide instead: 6 ÷ 5.' },
+      { value: 5, why: 'That is how many times taller diamond\'s gap is. The question asks for silicon\'s gap in eV: 6 ÷ 5.' }] },
+    hint: 'A shorter gap is a smaller gap. Share diamond\'s 6 eV into 5: 6 ÷ 5.',
+    why: '1. Silicon\'s gap is one fifth of diamond\'s.\n2. Divide: 6 ÷ 5.\n3. Silicon\'s gap is **1.2 eV**, at 0 K.',
+    foot: 'Silicon\'s gap is drawn at its size at 0 K, absolute zero, the coldest possible.' },
+
+  { name: 'A small gap heat can cross', mode: 'explore', section: 4,
+    text: 'What about silicon? It is a [[semiconductor]], in between a conductor and an insulator. A semiconductor\'s gap is small, about 1 eV as a rule of thumb. Silicon\'s is 1.2 eV at 0 K.\n\nAt room temperature, heat lifts a few electrons across. Each one is then free to carry current. Warm it up, and more dots jump.',
+    read: 'What about silicon? It is a semiconductor, in between a conductor and an insulator. A semiconductor\'s gap is small, about 1 eV as a rule of thumb. Silicon\'s is 1.2 eV at 0 K.\n\nAt room temperature, heat lifts a few electrons across. Each one is then free to carry current. The warmer it gets, the more dots jump.',
+    still: { temp: 120 },
+    state: { cols: ['copper', 'silicon', 'diamond'], kinds: true, temp: 20, push: true, controls: ['temp'] },
+    foot: 'Light can give the kick too. That is how a solar cell makes current.' },
+
+  { name: 'Warm the silicon', mode: 'quiz', section: 4,
+    task: 'Warm the silicon, and more electrons jump its gap. Which way does its resistance go?',
+    read: 'Silicon warms, and more electrons jump its gap. Which way does its resistance go?',
+    state: { cols: ['silicon'], kinds: true, trend: true, temp: 100, push: true, ask: 'trend', col: 'silicon', controls: [] },
+    options: [
+      { label: 'It falls', right: true, why: 'Right. Each electron that jumps is free to carry current. More free electrons, less resistance.' },
+      { label: 'It rises', why: 'That is what a metal does: same free electrons, more bumps. Silicon gains free electrons as it warms. More of them carry current, so its resistance falls.' },
+      { label: 'It stays the same', why: 'Heat changes how many electrons silicon has free. More free electrons carry more current for the same push. So its resistance cannot stay the same.' }],
+    why: 'Each electron that jumps the gap is free to carry current. Warmer silicon has more of them. So its resistance **falls**.',
+    foot: 'Each dot in the upper band is an electron that has jumped the gap.' },
+
+  { name: 'Heat: one rises, one falls', mode: 'explore', section: 5,
+    text: 'Why do they go opposite ways? A warm metal keeps the same free electrons. But its atoms shake harder, so its electrons bump into them more. Copper\'s resistance rises.\n\nSilicon\'s atoms shake too. But heat frees more electrons, and that matters more. Its resistance falls.\n\nThe rule: warm a metal and its resistance generally rises. Warm a semiconductor and it generally falls.',
+    still: { temp: 120 },
+    state: { cols: ['copper', 'silicon'], kinds: true, trend: true, temp: 20, push: true, controls: ['temp'] },
+    foot: 'A copper winding reads more ohms straight after a long run than cold next morning.' },
+
+  { name: 'Sort three materials', mode: 'explore', section: 6,
+    text: 'Copper, silicon and diamond: what is each, and what does heat do?\n1. Check for overlap. Copper\'s bands overlap, so it is a conductor.\n2. Compare the gaps. Silicon\'s 1.2 eV is close to 1 eV, so it is a semiconductor.\n3. Divide the gaps: 6 ÷ 1.2 = 5. Diamond\'s is five times wider, so it is an insulator.\n4. Predict the heat. Copper\'s resistance rises. Silicon\'s falls.',
+    state: { cols: ['copper', 'silicon', 'diamond'], kinds: true, trend: true, temp: 20, push: true, controls: ['temp'] },
+    foot: 'The gaps are drawn at their size at 0 K, to one scale.' },
+
+  { name: 'Germanium joins in', mode: 'synthesise', section: 6,
+    text: 'Here is germanium. Its gap is 0.78 eV at 0 K, smaller than silicon\'s. So it is a semiconductor too, and its resistance falls as it warms.\n\nWarm all three with the push on. Copper\'s electrons get knocked about more. Germanium gains free electrons. Diamond\'s stay held.',
+    read: 'Here is germanium. Its gap is 0.78 eV at 0 K, smaller than silicon\'s. So it is a semiconductor too, and its resistance falls as it warms.\n\nWarmed with the push on, copper\'s electrons get knocked about more. Germanium gains free electrons. Diamond\'s stay held.',
+    still: { temp: 150 },
+    state: { cols: ['copper', 'germanium', 'diamond'], kinds: true, trend: true, temp: 20, push: true, controls: ['temp', 'push'] },
+    foot: 'Heat damages a cable\'s insulation first, so the insulation decides how hot it may run.' },
+
+  { name: 'Same voltage, warmer', mode: 'quiz', section: 6,
+    task: 'Copper and silicon sit on the same steady voltage. Both warm up to 100 °C. What happens to each current?',
+    state: { cols: ['copper', 'silicon'], kinds: true, trend: true, temp: 100, push: true, ask: 'trend', controls: [] },
+    options: [
+      { label: 'Copper\'s dips, and silicon\'s rises', right: true, why: 'Right. Copper\'s resistance rises, so less current flows. Silicon\'s falls, so more flows.' },
+      { label: 'Copper\'s rises, and silicon\'s dips', why: 'That swaps them. Warm copper bumps more, so its current dips. Warm silicon frees more electrons, so its current rises.' },
+      { label: 'Both rise, copper\'s and silicon\'s', why: 'Copper\'s electrons were free already. Heat only adds bumps, so its current dips a little. Only silicon gains free electrons.' },
+      { label: 'Both dip, copper\'s and silicon\'s', why: 'That treats silicon like copper. Heat frees more of silicon\'s electrons. Its resistance falls, so its current rises.' }],
+    why: 'Copper\'s resistance rises, so its current dips. Silicon\'s resistance falls, so its current **rises**.',
+    foot: 'Pure silicon follows this. Diodes and transistors have other elements added, so not always.' },
+];
+
+const card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });
+CANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});
+K.ready();
+</script>

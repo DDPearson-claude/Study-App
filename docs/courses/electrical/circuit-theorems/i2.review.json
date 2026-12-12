@@ -1,0 +1,52 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 3,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 1 (STEPS[0]); explain intro; practice, first bullets",
+   "problem": "Simplest method (Dan, 8 Dec) and 'count first', which i1 has just taught. Both networks here have 2 nodes. Nodal needs 1 equation; mesh needs 2. The lesson teaches mesh where it is the longer way and never says so. Dan has just learned 'few nodes: nodal' and will ask why he is writing two equations. CLAUDE.md: when a harder method is the subject, say plainly that the simple one exists. The intro says only 'Two windows need two equations. Plain Kirchhoff took three.'",
+   "fix": "(1) STEPS[0].text and .read: after 'Each is a [[mesh current]].' add 'Two windows need two equations, where plain Kirchhoff took three.' STEPS[0].foot: 'Drawn small to learn on: with 2 nodes, nodal would need 1 equation. Mesh wins with fewer meshes than nodes.' (2) Explain intro: after 'Plain Kirchhoff took three.' add 'This network has only two nodes, so nodal analysis would need just one. Mesh analysis is the pick when a network has fewer meshes than nodes.[^15]' Add source 15, the quote already in research.json n=7: title 'http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf', url 'http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf', quote 'A circuit with fewer nodes than meshes is better analyzed using nodal analysis, while a circuit with fewer meshes than nodes is better analyzed using mesh analysis.' (3) Practice: new first bullet '- Count first. Use mesh when the network has fewer meshes than nodes.[^15]' Re-measure STEPS[0] (now 428 px)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 3 (STEPS[2], 'The shared branch')",
+   "problem": "The card never says what an outside branch carries. Yet step 8 reads IB = −1 A as '1 A flows up out of supply B's + terminal', and the last question's why turns on 'the load is on the outside of mesh B, so it carries IB'. The panel has the rule (part 1), the card does not. Also 'a shared branch carries your mesh current minus your neighbour's' has no 'you' yet: Dan has not walked a mesh. A tired reader asks: whose is mine?",
+   "fix": "text: 'What flows in the branch two windows share? Both mesh currents pass through it, running opposite ways. So one counts plus and the other minus. A branch on the outside is in one window only. It carries just that window's current.\\n\\nThe rule: a shared branch carries one mesh current minus the other. Down the load, that is IA − IB = 4 − (−1) = **5 A**.\\n\\nTurn supply B. The load always carries IA − IB.' read: the same, with the last paragraph 'At every setting of supply B, the load carries IA − IB.' Re-measure (now 428 px)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 11 (STEPS[10], 'A current source: the supermesh')",
+   "problem": "The drawing changes: supply B is gone, the load moves to the right, and the middle becomes a 4 A source. The words say only 'the shared branch holds a current source'. The shared branch was the load, so where is the load now? Then '28 = 2IA + 4IB' comes with no reason for the 4IB (the load, outside, carries IB). 'A loop through it brings in an unknown' does not say an unknown what. '4. Solve' skips 6IA = 12, and the step never says what the load carries, which the next question asks.",
+   "fix": "text: 'Now change the network. The middle branch becomes a 4 A current source: a supply that holds its current fixed. Its voltage is whatever the circuit needs. Supply B goes, and the load moves to the right.\\n\\nA loop through the source would bring in that unknown voltage. So walk round the outside of both meshes, skipping the source: a [[supermesh]].\\n1. The 2 Ω carries IA, and the load carries IB: 28 = 2IA + 4IB.\\n2. Up the middle flows IB − IA. The source sets it to 4 A: IB = IA + 4.\\n3. Substitute: 28 = 2IA + 4(IA + 4) = 6IA + 16.\\n4. Solve: 6IA = 12, so **IA = 2 A**. The load carries IB = 6 A.' Re-measure (now 540 px). If it passes 650 px, drop 'Its voltage is whatever the circuit needs.' and start the second paragraph 'A loop through the source would bring in its unknown voltage.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7], 'Read the answers and check')",
+   "problem": "V = E − Ir is a new formula, given without its symbols read out (r is the supply's own resistance).",
+   "fix": "After 'V = E − Ir.' add 'Read it: terminal volts = EMF − current × its own resistance.' Re-measure (now 468 px)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5], 'Solve the pair')",
+   "problem": "Steps 4 and 5 each do two things: 'Multiply out: 28 = 12IB + 36 − 4IB = 8IB + 36' multiplies and gathers; 'Take 36 from both sides: −8 = 8IB, so IB = −1 A' subtracts and divides. The explain does them one action a step.",
+   "fix": "Replace lines 4 to 6 with: '4. Multiply out: 28 = 12IB + 36 − 4IB.\\n5. Gather the IB terms: 28 = 8IB + 36.\\n6. Take 36 from both sides: −8 = 8IB.\\n7. Divide by 8: **IB = −1 A**.\\n8. Work back: IA = 2 × (−1) + 6 = **4 A**.' Re-measure (now 536 px)."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 3, 4, 6, 7 and 12 (STEPS[2] text, STEPS[3] text, STEPS[5] text, STEPS[6] why, STEPS[11] why)",
+   "problem": "In the sheet, expressions break mid-way: 'IA −' / 'IB', '28 = 2IA + 4IA −' / '4IB', '8IB +' / '36', 'IA = 2IB +' / '8', '6IA +' / '4', 'IB =' / '5 A'.",
+   "fix": "Write the spaces round − + = inside each short side as no-break spaces (U+00A0), e.g. 'IA − IB', '4IA − 4IB', '8IB + 36', 'IB = 5 A'. Keep ordinary spaces after '=' in long chains. Check the sheet."
+  }
+ ],
+ "summary": "Mesh analysis is well paced: a current round each window (clockwise arrows, checked), the shared load as IA − IB with a predict question first, the loop rule worked round mesh A as numbered steps, mesh B as a question, the pair solved by substitution (not elimination), then sign reading, a V = E − Ir check and a watts ledger that changes column near 18.7 V. The canvas shows the cause: the IA − IB label tracks the slider. Every typed answer checks: 4.75 A at 20 V; at 32 V, IB = −2.5 A, IA = 3 A, load 5.5 A; the 1 A source gives IA = 4 A and the load IB = 5 A. Each slip is a real mistake, and no 'now you' uses numbers the panel beside it works. Cards stay 351 to 645 px at 1440 (step 9 answered is 645, at the limit: leave it alone). Three blocking points. (1) Both networks have 2 nodes, so nodal needs 1 equation; the lesson must say plainly that mesh is the longer way here and when it wins. (2) The card never says an outside branch carries just its window's current, which steps 8 and 12 rely on, and 'your mesh current minus your neighbour's' comes before he walks a mesh. (3) The supermesh step changes the network without a word and never explains the 4IB. Subscripts: IA, IB plain in the card against true subscripts in the drawing and panel is the best the kit allows; it is consistent and reads fine. No triangles on mesh equations; VIR only for V = IR. No safety issue: nothing live is done."
+}

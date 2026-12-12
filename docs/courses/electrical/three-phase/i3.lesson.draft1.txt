@@ -1,0 +1,271 @@
+{
+  "iid": "i3",
+  "title": "Delta connection",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the line current come out 1.73 times one load's current, not twice it and not zero, when you subtract the two load currents that meet at a corner of the delta.",
+    "title": "Building a delta's line current",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left, three equal loads are joined end to end in a triangle: the delta. A line, L1, L2 or L3, feeds each corner, and there is no neutral. A switch redraws the same three loads in star, each from a line to a star point, with a neutral.\n\nOn the right is the phasor diagram: three arrows 120° apart, one for each load's current. At a corner two load currents meet. One arrow is turned round and joined head to tail to the other, and the arrow that closes the triangle is the line current. The triangle has two equal sides and 30° at each end of its base, so the line current is 2 × cos 30° = 1.732 times one load current.\n\nThe supply is 400 V between lines, and each load is a 40 Ω heater element. In delta each element gets 400 V and carries 400 ÷ 40 = 10 A, so each line carries 1.732 × 10 = 17.3 A. Readouts give the line and phase voltages and currents. Switched to star, each element gets 230 V and carries 5.75 A, and so does each line.",
+    "ignores": "The arrows are frozen at one moment. Real ones turn once every cycle, and the triangle turns with them without changing shape. The three loads are equal, a balanced load: with unequal loads the line currents differ and the √3 rule no longer fits. The elements are pure resistance, so each current is in step with its own voltage. A motor's currents lag their voltages, but the √3 between line and load current still holds when its three windings are equal. The supply sits at exactly 400 V and the wires have no resistance. A real element's resistance also rises a little as it warms up.",
+    "numbers": [
+      {
+        "label": "Step (the stepper), opening setting",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Angle between the load current arrows, in degrees",
+        "value": 120,
+        "kind": "constant",
+        "source": 4
+      },
+      {
+        "label": "Angle at each end of the triangle's base, in degrees",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "Line current over load current, 2 × cos 30°",
+        "value": 1.732,
+        "kind": "constant",
+        "source": 45
+      },
+      {
+        "label": "Supply between lines, in volts",
+        "value": 400,
+        "kind": "constant",
+        "source": 49
+      },
+      {
+        "label": "Heater element resistance, in ohms",
+        "value": 40,
+        "kind": "assumed"
+      },
+      {
+        "label": "Current in each element in delta, in amps",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Line current in delta, in amps",
+        "value": 17.3,
+        "kind": "computed"
+      },
+      {
+        "label": "Phase voltage in star, in volts",
+        "value": 230,
+        "kind": "constant",
+        "source": 49
+      },
+      {
+        "label": "Element and line current in star, in amps",
+        "value": 5.75,
+        "kind": "computed"
+      },
+      {
+        "label": "Ship three-wire supply, in volts",
+        "value": 440,
+        "kind": "constant",
+        "source": 53
+      },
+      {
+        "label": "Predict example: each load current, in amps",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Predict example: plain-number sum, in amps",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Angle between the arrows once one is turned round, in degrees",
+        "value": 60,
+        "kind": "computed"
+      },
+      {
+        "label": "cos 30°",
+        "value": 0.866,
+        "kind": "constant"
+      },
+      {
+        "label": "Now you: element resistance, in ohms",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: current in each element, in amps",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: line current, in amps",
+        "value": 13.9,
+        "kind": "computed"
+      },
+      {
+        "label": "Power of one element in delta, in kW",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Power of all three in delta, in kW",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Power of one element in star, about, in kW",
+        "value": 1.3,
+        "kind": "computed"
+      },
+      {
+        "label": "Power of all three in star, about, in kW",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Delta power over star power, same loads",
+        "value": 3,
+        "kind": "constant",
+        "source": 8
+      },
+      {
+        "label": "Star line current as a share of delta's",
+        "value": 0.333,
+        "kind": "constant",
+        "source": 10
+      },
+      {
+        "label": "Practice: clamp reading on each line, in amps",
+        "value": 26,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: current in each winding, in amps",
+        "value": 15,
+        "kind": "computed"
+      },
+      {
+        "label": "Equivalent star load as a share of the delta load",
+        "value": 0.333,
+        "kind": "constant",
+        "source": 12
+      },
+      {
+        "label": "Power of a 230 V element on 400 V, times its rating, about",
+        "value": 3,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "In a delta connection the three loads are joined end to end in a ring, and each one sits across two lines. So each load gets the full line voltage, and each line carries √3 times one load's current.\n\n**1. Joining the loads in a ring**\nWhat if you join the three loads end to end, instead of to a star point? They close into a triangle, with one line fed to each corner. Drawn out, it looks like the Greek letter Δ, so this is a [[delta connection]].\nEach load now sits between two lines.[^1] A delta has just three terminals, one at each corner.[^6] There is no star point, so there is no neutral.[^7] A delta load runs on a [[three-wire system]], the three lines alone, such as the 440 V three-wire system many ships use.[^53]\nThe names from star still hold. Phase values belong to one load: the voltage across it and the current through it. Line values are what you measure on the lines.\n\n**2. The voltage: each load gets the full line voltage**\nWhat voltage does each load get? Just look at where its two ends connect: on two lines. So the voltage across it is the voltage between those lines.[^1]\nThe rule to remember: in delta, VL = VP. Read it as “the line voltage equals the phase voltage”. VP is the voltage across one load.\nOn a UK supply that is 400 V between lines,[^49] so each load gets 400 V. In star, the same load got only the 230 V phase voltage.[^49]\nSo in delta the √3 is not on the voltage. It moves to the current.\n\n**3. The current: two load currents meet at each corner**\nWhat does each line carry? Each line feeds a corner where two loads meet. So the line current is those two load currents joined as arrows.[^2] Measured the same way round the ring, one flows out of the corner and the other flows in. So one arrow is turned round before they join: the line current is one load current minus the other.\nTake three equal loads, a balanced delta. Predict first: two 10 A load currents meet at a corner. As plain numbers, 10 − 10 is nothing and 10 + 10 is 20 A. Neither is right. The two currents are 120° out of step, a third of a cycle apart.[^4] So they never fully cancel and never fully add. The answer lies in between.\n\n**4. Why the line gets √3 times the current**\nHow much is in between? Subtract the arrows, just as for star's line voltage. Turn one arrow round and add it head to tail. Now the two equal arrows sit 60° apart. With the line current as the base, they make a triangle with 30° at each end.\nHalve it into two right-angled triangles. By CAH, each half of the base is cos 30° × IP. So the base is 2 × cos 30° × IP = 2 × 0.866 × IP = 1.732 × IP, the same 1.732 as star's line voltage.[^45] And 1.732 is √3.\nThe rule to remember: in a balanced delta, IL = √3 × IP.[^3] Read it as “the line current is root three times the phase current”. The shortcut: star, the volts get √3; delta, the amps do.[^11]\n\n**5. Worked example: three heater elements in delta**\nSay a workshop heater has three 40 Ω elements linked in delta on a 400 V supply. What current does each line carry?\n1. Find the load's voltage. In delta it is the line voltage: VP = VL = 400 V.\n2. Find the load's current with the VIR triangle. Cover I, and V sits over R: IP = V ÷ R = 400 ÷ 40 = 10 A.\n3. Give the amps the √3: IL = √3 × IP = 1.732 × 10 = 17.3 A.\nSo each element carries 10 A and each line carries 17.3 A. A clamp meter on a line reads the 17.3 A.\nNow you: three 50 Ω elements in delta on 400 V. IP = 400 ÷ 50 = 8 A, so IL = 1.732 × 8 = 13.9 A.\n\n**6. The same loads in star and in delta**\nRewire those three elements from delta to star. Each drops from the 400 V line voltage to the 230 V phase voltage, √3 times less.\nIts current falls √3 times too, because the same resistance gets less push: 230 ÷ 40 = 5.75 A. Power is volts times amps, so each element's power falls √3 × √3 = 3 times.\nDelta: 400 V × 10 A = 4 kW an element, 12 kW in all. Star: 230 V × 5.75 A, about 1.3 kW an element and about 4 kW in all. The same loads take a third of the power in star,[^8] and a third of the line current.[^10]\nSo check a load's rated voltage before you link it in delta.\n\n**In a balanced delta each load gets the full line voltage, and each line carries √3 times one load's current, because two load currents 120° apart meet at every corner.[^3]**"
+  },
+  "analogy": {
+    "text": "Picture two tugs towing a ship, each rope pulling equally hard, with the ropes 60° apart. The ship feels about 1.73 times one tug's pull, not twice it, because each rope also pulls a little sideways against the other. A delta's line current is the same sum: two equal load currents that, once one is turned round, sit 60° apart. So the line carries √3 times one of them.",
+    "breaks": "The ropes pull in fixed directions in space. The load currents alternate, and their 60° is a gap in timing, not a direction. And the line current is a difference, not a sum: one load current is turned round first, which is why currents 120° apart act like ropes 60° apart."
+  },
+  "practice": {
+    "text": "**Safety first:** isolate and prove dead before you change any star or delta links. Before you link a load in delta, check its rating plate, because each part of it will get the full line voltage.\n\n- Find how the load is connected, from its terminal links or the drawing.\n- Write down the line voltage. In delta each load gets the same: VP = VL.\n- Find one load's current: IP = V ÷ R for a heater element, or V ÷ Z for a winding.\n- Multiply by √3 for the line current: IL = 1.732 × IP.\n- Going the other way, from a clamp reading on a line, divide by √3 to get each load's current.\n\n**Rules of thumb:** star, the volts get √3; delta, the amps do. The same balanced loads take three times the power in delta that they take in star.[^8] A balanced delta draws the same line current as a star of loads a third the size.[^12] Textbooks add that a star-delta starter uses this: the motor starts in star, drawing about a third of the current it would in delta, then switches to delta to run.\n\n**Worked example:** a delta-connected motor runs on a 440 V three-wire supply, the kind many ships use.[^53] A clamp meter reads 26 A on each line. What does each winding carry, and at what voltage?\n1. Find the winding's voltage: VP = VL = 440 V.\n2. Turn the current rule round, line to phase: IP = IL ÷ √3.\n3. Put in the clamp reading: IP = 26 ÷ 1.732 = 15.0 A.\nSo each winding carries 15.0 A at 440 V, while each line carries 26 A.\n\n**Common mistakes**\n- Putting the √3 on the voltage. In delta the load and the line share one voltage. The √3 goes on the current.\n- Adding the two load currents as plain numbers. Two 10 A load currents give 17.3 A in the line, not 20 A and not nothing.\n- Dividing when you should multiply. In delta the line current is the bigger one.\n- Linking elements rated for 230 V in delta on a 400 V supply. Each gets 400 V and about three times its rated power.\n- Looking for a neutral on a delta load. It has three terminals and no star point.\n- Using the √3 on unequal loads. It holds when the three loads are equal."
+  },
+  "practiceSkills": [
+    "ac-3ph-line"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Three-phase Y and Delta Configurations | Polyphase AC Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-10/three-phase-y-delta-configurations",
+      "quote": "Because each pair of line conductors is connected directly across a single winding in a Δ circuit, the line voltage will be equal to the phase voltage."
+    },
+    {
+      "n": 2,
+      "title": "Three-phase Y and Delta Configurations | Polyphase AC Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-10/three-phase-y-delta-configurations",
+      "quote": "Conversely, because each line conductor attaches at a node between two windings, the line current will be the vector sum of the two joining phase currents."
+    },
+    {
+      "n": 3,
+      "title": "Three-phase Y and Delta Configurations | Polyphase AC Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-10/three-phase-y-delta-configurations",
+      "quote": "In balanced Δ circuits, the line voltage is equal to phase voltage, while the line current is equal to phase current times the square root of 3."
+    },
+    {
+      "n": 4,
+      "title": "Lesson 13B. Three-Phase Power",
+      "url": "https://engineering.louisville.edu/raise/ECE252/L13B.htm",
+      "quote": "This peculiar result occurs because the currents are 120° out of phase with each other."
+    },
+    {
+      "n": 6,
+      "title": "6.061 Class Notes, Chapter 3: Polyphase Networks",
+      "url": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/c6393a58319200a5344752de0cf47ec4_MIT6_061S11_ch3.pdf",
+      "quote": "It should be noted that the wye connection is at least potentially a four-terminal connection, while the delta connection is inherently three-terminal."
+    },
+    {
+      "n": 7,
+      "title": "Three-phase Y and Delta Configurations | Polyphase AC Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-10/three-phase-y-delta-configurations",
+      "quote": "One distinct advantage of a Δ-connected system is its lack of a neutral wire."
+    },
+    {
+      "n": 8,
+      "title": "Practical Works in General Electricity",
+      "url": "https://repository.enp.edu.dz/server/api/core/bitstreams/5eec50da-8229-47c9-bb96-fad915283d9c/content",
+      "quote": "Because the same element carries the phase voltage U in delta and only U/√3 in star, the same receiver absorbs three times more power in delta than in star at the same line voltage:"
+    },
+    {
+      "n": 10,
+      "title": "Three-Phase Balanced Load | Delta and Wye Connected Loads | Electrical Academia",
+      "url": "https://electricalacademia.com/electric-power/three-phase-balanced-load-delta-wye-connected-loads",
+      "quote": "For the same load, the current in the line and the power consumption are smaller (one third, to be more specific) if the load is connected in wye rather than delta."
+    },
+    {
+      "n": 11,
+      "title": "Three-phase Y and Delta Configurations | Polyphase AC Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-10/three-phase-y-delta-configurations",
+      "quote": "In balanced “Y” circuits, the line voltage is equal to phase voltage times the square root of 3, while the line current is equal to phase current."
+    },
+    {
+      "n": 12,
+      "title": "Electric Circuits (9th Edition)",
+      "url": "https://scholar.cu.edu.eg/?q=tamermabdo%2Ffiles%2F3-phase_circuits.pdf",
+      "quote": "When the load is balanced, the impedance of each leg of the wye is one third the impedance of each leg of the delta"
+    },
+    {
+      "n": 45,
+      "title": "Three-Phase Systems - Engineer Underground",
+      "url": "https://engineerunderground.com/resources/electronics/electrical-power/three-phase-systems",
+      "quote": "the voltage between two lines is the difference of two phase voltages, 2 × cos 30° = 1.732 times the phase value."
+    },
+    {
+      "n": 49,
+      "title": "UK Three-Phase Voltage: 400V or 415V? Explained · Energy Academy",
+      "url": "https://energyacademyuk.org/courses/electrical-science/three-phase-basics",
+      "quote": "In the UK, a three-phase supply is nominally 400 V measured between any two lines and 230 V from a line to neutral"
+    },
+    {
+      "n": 53,
+      "title": "Marine Electrical Knowledge",
+      "url": "https://dl.icdst.org/pdfs/files/0309b023f2fa7a4ab585cf0a8e52e732.pdf",
+      "quote": "Most ships have a 3-phase A.C., 3-wire, 440V insulated-neutral system."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

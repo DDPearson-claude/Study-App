@@ -1,0 +1,64 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 9 (STEPS[8], 'Now you: the battery's watts'); canvas/reducer.js ledger question",
+   "problem": "The question asks how many watts the battery takes in (54 W). But the highlighted ? box sits on the 'watts used' total, which is 225 W. The picture points Dan at the wrong figure, and a tired reader could type 225. The cause is the canvas: ask 'ledger' always puts its ? box on the used total (reducer.js line 784). Only i1 uses ask 'ledger', so a row-level ask breaks nothing else.",
+   "fix": "Let a ledger question name its row. In canvas/reducer.js: (1) lines 498 and 528: in both regexes change `ledger` to `ledger(:.+)?`. (2) In drawPanel's colDraw, replace `if (hide) add(g, 'text', { class: 'tb', x: x0 + 252, y: yy, 'text-anchor': 'end' }, '?');` with `if (hide && isUsed && ask === 'ledger:' + rw.name) askTag(g, x0 + 230, yy - 4, 44, '?', 26); else if (hide) add(g, 'text', { class: 'tb', x: x0 + 252, y: yy, 'text-anchor': 'end' }, '?');`. Line 784 stays, so a bare 'ledger' still asks the total, and with 'ledger:battery' the total falls through to its plain '?'. (3) Add to the header's ask list: \"'ledger:<row name>' (that row of the used column)\". (4) i1.card.js STEPS[8].state: `ask: 'ledger:battery'`. (5) i1.lesson.verified.json interactive.whatAmILookingAt, end of the watts sentence: add \"On the battery's watts question, the ? sits on the battery's row.\" Rebuild and check the sheet: the ? box is on the battery row of the used column, every other figure shows a plain ?."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 12 (STEPS[11], 'A second charger'), wrong option 'Five: both junctions and three loops'",
+   "problem": "Its why says the second junction equation 'adds nothing new, and the set will not solve'. That is false here. Five equations for four unknowns still solve; the repeat is just spare. ('Will not solve' is true only when a repeat takes the place of a needed equation, as the explain's Common mistakes says.) Dan would learn that an extra equation breaks the sum.",
+   "fix": "why: 'With two nodes, the second junction equation only repeats the first. So it adds nothing new. Four unknown currents need just four equations: one junction and three window loops.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5], 'Read the minus sign'); interactive.whatAmILookingAt",
+   "problem": "The tag on the drawing reads 'A 25.00 V', but the card never calls the top rail A, and an A beside a voltage reads like amps. The words say the top rail 'sits at 25 V' without saying the bottom rail is 0 V, skip the 25 − 24 subtraction ('Its 1 Ω gets 1 V'), and work 5 × 5 = 25 V (cover V) while the drawn triangle shows only cover I. whatAmILookingAt says the tag 'reads 25 V'.",
+   "fix": "text: 'What does I₂ = −1 A mean? I₂ is counted going up, out of the battery. The minus says it really flows the other way. So 1 A flows into the battery's + terminal: it is charging.\\n\\nWhy? Call the bottom rail 0 V. The load has 5 A × 5 Ω = 25 V across it. So the top rail, tagged A, sits at 25 V. That is 25 − 24 = 1 V above the battery. Cover I: 1 V ÷ 1 Ω = 1 A flows in.' whatAmILookingAt: change 'a tag on the top rail reads 25 V' to 'a tag beside the top rail reads A 25.00 V, A being the top rail's name'. Re-measure (now 444 px)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2], 'Three currents, three equations')",
+   "problem": "'Plain Kirchhoff' first appears on the card in the last question, which turns on it. The two loop equations are not read out in words, though the junction line is.",
+   "fix": "text: 'This is plain Kirchhoff: give each branch its own current. How many equations do you need? One for each unknown current. Three branches carry three currents, so you write three:\\n1. Junction: I₃ = I₁ + I₂. The load takes what both send.\\n2. Charger loop: 28 = 0.5I₁ + 5I₃. Its 28 V shares out between its 0.5 Ω and the load.\\n3. Battery loop: 24 = 1 × I₂ + 5I₃.\\nThe other junction and the outside loop only repeat these.' Re-measure (now 468 px)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10], 'Count first')",
+   "problem": "'Few nodes: nodal. Few meshes: mesh.' does not say few compared with what.",
+   "fix": "Replace the last two sentences with: 'Fewer nodes than meshes: nodal. Fewer meshes than nodes: mesh.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 4 and 5 (STEPS[3] text, STEPS[4] why)",
+   "problem": "In the sheet, equations break across lines mid-expression: 'I₂ = 24 −' / '5I₃', '16I₃' / '= 80', '(24' / '− 5I₃) = 84 − 15I₃'. Dan has to join them back up.",
+   "fix": "Inside each short side of those equations, write the spaces round − + = as no-break spaces (U+00A0): 'I₂ = 24 − 5I₃', '16I₃ = 80', '(24 − 5I₃)', '(56 − 10I₃)'. Keep ordinary spaces after '=' in a long chain so it can still wrap. Check the sheet."
+  },
+  {
+   "severity": "polish",
+   "where": "explain, closing paragraph",
+   "problem": "'So two sources and one load are no longer stuck.' is figurative; nothing was stuck.",
+   "fix": "'So you can now solve two sources feeding one load.' (keep the two sentences after it)."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.brief",
+   "problem": "It says the battery's current reverses 'when you turn the charger's voltage up'. The card opens at 28 V and has Dan turn it down; the turn happens near 26.4 V.",
+   "fix": "'The one thing you should see is the battery's current turn round as you turn the charger down past about 26.4 V.'"
+  }
+ ],
+ "summary": "A sound first lesson. The card starts from a real problem (two sources, one load), solves plain Kirchhoff by substitution into one unknown, with each step's expression rewritten and the VIR and PIV triangles drawn where used. It reads the minus sign as charging, checks with a watts ledger that changes column at about 26.4 V, then counts nodes and meshes. Every typed answer checks against the shown rule: at 30 V, 16I₃ = 84 gives 5.25 A; 26.25 − 24 = 2.25 A into the battery; 2.25 × 24 = 54 W. Each slip is a real mistake. No 'now you' uses numbers the panel beside it works. Cards stay 379 to 639 px at 1440. Two blocking points: the battery's-watts question's ? sits on the used total (225 W) rather than the battery's row (a canvas fix), and the 'Five' option's why falsely says a spare equation stops the set solving. Polish: name 'plain Kirchhoff' when the equations are written, read the loop lines out, make the minus-sign step say 'call the bottom rail 0 V', explain the A tag and show 25 − 24, keep formulas from breaking across lines. Subscripts: the card's I₁ I₂ I₃ match the drawing's true subscripts. No live-testing instruction on the card; the practice's live-working line is adequate."
+}

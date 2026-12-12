@@ -1,0 +1,70 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 7 (canvas/threephase.js, drawMeters)",
+   "problem": "This is the builder's canvas note, judged blocking because of what my own pf sweep of this step showed. This is the screen where Dan lowers the power factor to watch W2 fall. (1) From about 0.6 to 0.85, the I2 arrow runs through the start of W2's angle label, so '66.9°' and '75.6°' read as '−66.9°' and '−75.6°'. A false minus sign, on the screen that teaches when a reading goes negative, invites a misreading. (2) From about 0.55 to 0.99, W1's angle value ('4.2°', '6.9°', '15.6°', '26.6°') sits on the I1 arrow. From 0.9 to 0.99, the 'I1' name sits under the V13 arrow. These labels stay readable but cluttered. The meters diagram also shows on steps 8 and 11 (pf 0.4 and 0.35), where the labels are clear.",
+   "fix": "threephase.css: add `#scene .halo { paint-order: stroke; stroke: var(--k-bg); stroke-width: 5px; stroke-linejoin: round; }`, the halo the ladder and argand canvases use. drawMeters: (a) `angLabel(lb, q.O, 30, aV, aI, degs(Math.round(between * 10) / 10))` becomes `angLabel(lb, q.O, 30, aV, aI, degs(Math.round(between * 10) / 10), 'tb halo')`. (b) In the narrow-angle branch, give the value's text `class: 'tb halo'`, and push it clear of the current arrow: `ao = aI + dside * 28` at radius 52 in place of 16 and 44. (c) `lab(lb, pi, [Math.cos(aI * RAD), -Math.sin(aI * RAD)], q.ni)` becomes `lab(lb, pi, [Math.cos(aI * RAD), -Math.sin(aI * RAD)], q.ni, 'tb halo')`. Re-check pf 1, 0.9, 0.8, 0.7, 0.6, 0.55 and 0.5, light and dark."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 11",
+   "problem": "There is a ? on values the question gives. The task says 'W1 reads 6.17 kW and W2 reads −1.32 kW', but `ask: 'Wt'` hides every wattmeter's display. Dan sees '?' on W1 and on W2 as well as on 'The meters added'. That makes him unsure what is given and what is asked. Step 8 uses `ask: 'angle'` and shows the readings correctly.",
+   "fix": "Change step 11's `ask: 'Wt'` to `ask: 'angle'`. The meters then show 6.17 kW and −1.32 kW. The meters diagram's angles keep their ? tags. 'The meters added' readout still shows ?, as readouts do while any question is open."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 6, explain part 4",
+   "problem": "A link in the chain is missing, and the sentence is one a tired reader reads twice: 'Move that point, and every meter's voltage changes by the same amount. The total changes by that amount times the three currents added up.' The step from 'each voltage changes' to 'the total changes by that amount times the currents added up' is never shown. Each reading changes by the shift times its own current. Add the three changes, and you get the shift times the currents added up. Part 4 has the same gap: 'So the total changes by that extra voltage times the three line currents added up.'",
+   "fix": "Card text: 'Why can two meters do the work of three? With three meters, every voltage coil goes to one shared point, the neutral. Move that point, and every meter\\'s voltage changes by the same amount. Each reading changes by that amount times its own current.\\n\\nOn three wires, the three currents add to zero, even on unequal loads. So the changes cancel, and the total stays the same. Put the shared point on L3: its meter reads zero, so leave it out.' This is about the same length as now (602 px). Explain part 4: replace 'So the total changes by that extra voltage times the three line currents added up.' with 'So each reading changes by that extra voltage times its own current. Added up, the total changes by that voltage times the three line currents added together.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7",
+   "problem": "'Each sees a line voltage and a line current, 30° apart, one each way.' 'One each way' is a riddle. Part 5 says it plainly.",
+   "fix": "In text and read, replace 'Each sees a line voltage and a line current, 30° apart, one each way.' with 'Each sees a line voltage and a line current 30° apart. One meter\\'s voltage is 30° ahead of its current, the other\\'s 30° behind.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5",
+   "problem": "The panel answers 'How many meters?'. It is tagged section 3, and part 3 says 'Three wires need two meters. On four wires with current in the neutral, you need three', which is the right option word for word. The card step just before it also says 'Use one meter fewer than the number of wires.' So it works only as a say-it-back check.",
+   "fix": "Move the step to just after 'Why two meters are enough' and give it `section: 4`. The order becomes 3, 4, 4, 5. Part 4 beside it explains why the third meter drops out on three wires. It does not hand him 'three for four wires with neutral current'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5, option 'Two, then two'",
+   "problem": "Its why, 'Two meters miss the neutral's share on four wires', is vague. It does not name the reason the lesson teaches: the line currents no longer add to zero.",
+   "fix": "why: 'Two meters work on four wires only when the neutral carries nothing. Here it carries 34.6 A. So the line currents do not add to zero, and you need three.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 6",
+   "problem": "The closing line 'So the workshop motor on three wires needs just two wattmeters to read all its power.' brings in a 'workshop motor' that appears nowhere else.",
+   "fix": "Replace it with 'So a motor on three wires needs just two wattmeters to read all its power.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "It is a little stale. It says 'On one step it shows the three line currents laid head to tail'. Two steps do: step 5 shows the four-wire board's chain, which leaves a 34.6 A gap, and step 6 shows the three-wire chain, which closes. It also calls the four-wire loads 'three heaters', but on step 1 they take the power factor slider (0.8, φ = 36.9°).",
+   "fix": "Replace 'On one step it shows the three line currents laid head to tail instead. On three wires they always close, so their sum is zero, even with unequal loads.' with 'On two steps it shows the three line currents laid head to tail instead. On the four-wire board they leave a gap, the neutral current. On three wires they always close, so their sum is zero, even with unequal loads.' After 'Each heater is set by the current it draws at 230 V.' add 'On the first step the three loads take the power factor slider\\'s value.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice (problem generator ee-wattmeter, app/src/js/56-drill.js)",
+   "problem": "Two of the three Practice levels need tan φ = √3 × (W1 − W2) ÷ (W1 + W2): one finds the power factor, the other finds one reading. This lesson never teaches that rule, and research.json has no source for it. The hint and the worked lines are the first time Dan meets it.",
+   "fix": "Either keep ee-wattmeter's levels to what i6 teaches, or add the rule to i6 with a source. To keep it to i6: level 2, the total power with one negative reading; level 3, a balanced motor's two readings checked against P = √3 × VL × IL × cos φ, as in part 6. Otherwise add one short part to the explanation, 'The power factor from the two readings', with a source for the tan rule."
+  }
+ ],
+ "summary": "A well-built lesson. Every answer checks. The heater board gives 230 × (20 + 30 + 50) = 4.6 + 6.9 + 11.5 = 23 kW, with slips 13.8, 34.5 and 39.8 each named. The negative reading gives 6.17 − 1.32 = 4.85 kW: at pf 0.35, W1 = 8000 × cos 39.5° = 6.17 and W2 = 8000 × cos 99.5° = −1.32, and √3 × 400 × 20 × 0.35 = 4.85 kW. At pf 0.8, 7.94 + 3.14 = 11.08 kW. At unity, 6.93 kW each. The three-meter board reads 9.2 + 13.8 + 18.4 = 41.4 kW. 440 V is 'many ships' only. There is no 'at sea' and no 115 V. The builder's canvas notes, judged: (1) W1's label on the I1 arrow is blocking, together with W2's angle label, which the I2 arrow turns into a false minus sign at about 0.6 to 0.85. A halo and a bigger offset fix both. (2) The pf 0.5 'echo' (the meters added = W1 = 6.93 kW) is not a fault. W2 reads 0, so the total is W1, which is the lesson's point, and nothing needs to change. Step 8 ('Reading the pair') has its rule in panel part 5, but it is a fair say-it-back check right after Dan explores it on step 7. Heights: highest 641 px, step 5 after Why. Three blocking points: the angle labels, the ? on step 11's given readings, and the missing link in 'why two meters are enough'. Sheet: shots/i6-review.png."
+}

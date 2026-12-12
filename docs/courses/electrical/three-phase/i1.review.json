@@ -1,0 +1,58 @@
+{
+ "scores": {
+  "plain_words": 4,
+  "idea_lands": 4,
+  "why_complete": 3,
+  "canvas_shows_cause": 4,
+  "trade_comparison_honest": 5,
+  "nothing_invented": 5,
+  "reads_as_pleasure": 4,
+  "broken_down": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 7 (STEPS[6], 'The moment L1 peaks'), text",
+   "problem": "The worked example skips the link that makes it work. It says 'Read each current as its arrow's height', then jumps to '10 × sin(−30°) = −5 A'. The card never says that an arrow's height is its length times the sine of its angle (explain part 4 does). It also drops why L2 sits 30° below flat: it is 120° behind L1, which points straight up. A tired electrician has to stop and ask 'why sin, and why minus 30°?'. The sine of a negative angle is also harder than it needs to be: 'sin 30° = 0.5, downwards' says the same thing plainly. Line 4 wraps so that '5.' sits alone on its own line in the sheet.",
+   "fix": "text: 'Say each line peaks at 10 A. Check the moment L1 peaks. Each current is its arrow\\'s height: 10 A × the sine of its angle.\\n1. Write the sum: i1 + i2 + i3.\\n2. Put in L1, straight up: 10 + i2 + i3.\\n3. L2 is 120° behind L1, so 30° below flat. Its height is 10 × sin 30° = 5 A, downwards: 10 − 5 + i3.\\n4. L3 is the same: 10 − 5 − 5.\\n5. Add: **0 A** in the neutral.' Explain part 4 step 3 may keep its own wording. Re-measure the height (it is 515 px now; it must stay under about 650 px)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 8 (STEPS[7], 'Now you: L2\\'s current'); canvas/threephase.js drawTurn",
+   "problem": "The picture gives the answer away. At deg 30, L2's arrow points straight down, full length, to the circle's bottom, level with the −10 mark on the axis. L2's orange wave is at its trough right at the time of the other pens. With 'ask: i2' the canvas hides only L2's pen and its carry line, not its arrow or its wave. The step 1 text taught him to read a current as its arrow's height, so he can read −10 A off the picture without doing the sum. The Why? even says 'L2 is at the bottom of its wave.'",
+   "fix": "In canvas/threephase.js drawTurn, compute `var hide = { i2: 1, i3: 2 }[ask];` before the star is drawn, not after it. While it is set, leave that phase out of the picture: skip its arrow (`if (on[k] && hide !== k) arrow(...)`), its name label beside the tip (the label's place also shows the direction), and its wave (`if (on[k] && hide !== k) add(L.mid, 'path', { class: 'w' + (k + 1), ... })`). Its pen and carry line are already hidden. Leave the load band as it is: L1 5 A, L3 5 A, L2 '?' and N 0 A are what the sum needs. Once he answers, `ask` clears and L2's arrow and wave come back, straight down at −10 A, which is what the Why? points to. Add to the header's 'ask' note: \"'i2' 'i3' (that line's arrow, name, wave, pen and value)\"."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 10 (STEPS[9], 'Three heaters together'), section",
+   "problem": "The predict question is answered in the panel beside it. The step is section 6, and explanation part 6 says 'So when one phase's power dips, the other two make up the difference' and 'The total power stays flat.' He is asked what the total power does, so he can copy the answer from the right-hand column.",
+   "fix": "Change the step's `section: 6` to `section: 5`. The panel then still shows part 5 (copper) while he predicts. It moves to part 6 at step 11, 'Power that never dips', after he has answered. The parts still run in order: 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0], 'Three coils, three waves'), text and read",
+   "problem": "The words say 'Each arrow here stands for one coil', but the axis reads 'current (A)' and the foot says each wave is a heater's current. A coil makes a voltage. The link is missing: a heater's current keeps in step with its voltage, so one arrow shows both. Only the hidden interactive notes say this.",
+   "fix": "In text and read, replace 'Each arrow here stands for one coil: L1, L2 and L3.' with 'Each coil feeds a heater. Each arrow here is one heater\\'s current: L1, L2 and L3. A heater\\'s current keeps in step with its coil\\'s voltage.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5], 'Head to tail'), text and read",
+   "problem": "'Give each phase the same load ... The three currents are then equal, 120° apart.' skips the reason. Equal voltages 120° apart, pushing through equal loads, give equal currents 120° apart.",
+   "fix": "Replace 'The three currents are then equal, 120° apart.' with 'Equal voltages into equal heaters give equal currents, 120° apart.' in text and read."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8], 'A thin neutral, or none'), text",
+   "problem": "'What does a neutral that carries nothing save?' reads twice: 'save' can be taken as 'rescue', and the clause sits in the middle.",
+   "fix": "Replace the first sentence with 'If the neutral carries nothing, what can you save?'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 5 and 11 (STEPS[4], STEPS[10]), text and read",
+   "problem": "'The navy neutral trace' and 'The navy total' name a colour that looks black on screen (#17324D). The trace is labelled N on the waves, and the total has its key, so the colour word is a needless thing to decode. Step 11 also opens on 'Here it all is.', which says nothing.",
+   "fix": "Step 5: 'The navy neutral trace stays flat at 0 A.' becomes 'The neutral\\'s trace, N, stays flat at 0 A.' (text and read). Step 11: 'Here it all is. The three humps rise and fall in turn. The navy total stays flat at 1500 W. The neutral trace stays at zero.' becomes 'Now watch all three heaters together. Their humps rise and fall in turn. The total stays flat at 1500 W. The neutral\\'s trace, N, stays at zero.'"
+  }
+ ],
+ "summary": "A clear first lesson. The turning star with its waves shows where three phases come from. The sequence swap and the pump quiz are honest. The head-to-tail triangle shows why the neutral carries nothing, and the power band shows the flat total against one heater pulsing to zero. The engine analogy and its breaks are true. Every number is an example value, worked or cited (440 V and three wires on many ships; half the copper against three separate circuits, with the comparison named). There is no 60 Hz, no 'at sea' and no 115 V. All twelve cards fit: the tallest is 624 px with Why? open. Three things block. (1) Step 7's worked example never says why the height is 10 × sin of the angle, or why L2 is 30° below flat. (2) Step 8's picture shows L2's arrow straight down at −10 A and its wave at the trough, which is the answer. The canvas must hide the asked phase's arrow and wave while asking. (3) Step 10's predict is answered in explain part 6 beside it, so re-tag it section 5. The 78-word worked example is acceptable: its steps are numbered and rewritten, and it measures 515 px. The rest is polish: tie the arrows to the heater's current, say why balanced currents are equal, and drop 'navy' and 'Here it all is'. The harness's 'end' shot of step 12 showing L1 at 0° is a hidden-control state, not a card fault."
+}

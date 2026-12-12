@@ -1,0 +1,264 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "The charger network: 28 V behind 0.5 Ω and 24 V behind 1 Ω on 5 Ω put the top rail at 80 ÷ 3.2 = 25 V; the load takes 5 A, the charger gives 6 A and 1 A flows into the battery; 168 W delivered = 18 + 1 + 125 + 24 W used; at 24 V the load takes 4.5 A, the charger 3 A and the battery gives 1.5 A",
+        "ok": true
+      },
+      {
+        "label": "Mesh: 28 V behind 2 Ω and 24 V behind 4 Ω sharing 4 Ω give I_A = 4 A and I_B = −1 A, so the load carries 4 − (−1) = 5 A; a 4 A source between the meshes with 4 Ω on the right gives I_A = 2 A and I_B = 6 A",
+        "ok": true
+      },
+      {
+        "label": "Superposition: the charger alone gives the load 0.2 × 56 ÷ 3.2 = 3.5 A and the battery alone 1.5 A, which add to the 5 A; in the battery's branch 17.5 A down and 16.5 A up leave 1 A in; the shares' powers, 61.25 W + 11.25 W, are not the real 125 W; the charger's share grows 0.125 A a volt",
+        "ok": true
+      },
+      {
+        "label": "Thevenin: 14 V and 12 V each behind 2 Ω give Vth = 13 V, Rth = 2 × 2 ÷ 4 = 1 Ω and IN = 13 A; a 12 Ω load draws 13 ÷ 13 = 1 A and 5.5 Ω draws 2 A, on the network and its equivalent alike; at RL = Rth the load takes 13² ÷ 4 = 42.25 W",
+        "ok": true
+      },
+      {
+        "label": "Star-delta: the delta 5, 10, 10 Ω becomes arms of 50 ÷ 25 = 2, 2 and 100 ÷ 25 = 4 Ω; the bridge is 2 + (12 ∥ 6) = 6 Ω, so 18 V drives 3 A, C sits at 10 V, D at 4 V and 0.6 A crosses the middle; at 20 Ω it balances (0 A) and draws 1.8 A; the supernode bridge puts A at 5 V and B at 7 V with 2 A through its source",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "E1",
+      "E2",
+      "RL",
+      "BR",
+      "on",
+      "which",
+      "stage"
+    ],
+    "readouts": [
+      "P",
+      "Pshare1",
+      "Pshare2",
+      "Pload",
+      "GL",
+      "Req"
+    ],
+    "outputs": [
+      "VA",
+      "IL",
+      "blown",
+      "I1",
+      "I2",
+      "I3",
+      "IA",
+      "IB",
+      "share1",
+      "share2",
+      "P",
+      "Pshare1",
+      "Pshare2",
+      "Pload",
+      "GL",
+      "Req"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Read each node from 0 V",
+          "Move the black lead",
+          "A difference over a resistance",
+          "Now you: the charger's current",
+          "Balance node A",
+          "Worked: find VA",
+          "Now you: a new setting",
+          "The quick way",
+          "Now you: the quick way",
+          "Turn the load",
+          "A source between two nodes",
+          "Now you: the supply's current"
+        ],
+        "value": 0
+      },
+      {
+        "id": "E1",
+        "kind": "control",
+        "label": "Charger EMF",
+        "min": 24,
+        "max": 30,
+        "step": 0.5,
+        "log": false,
+        "value": 28,
+        "shown": false
+      },
+      {
+        "id": "E2",
+        "kind": "control",
+        "label": "Supply B EMF",
+        "min": 16,
+        "max": 32,
+        "step": 1,
+        "log": false,
+        "value": 24,
+        "shown": false
+      },
+      {
+        "id": "RL",
+        "kind": "control",
+        "label": "Load RL",
+        "min": 1,
+        "max": 12,
+        "step": 0.5,
+        "log": false,
+        "value": 5,
+        "shown": true
+      },
+      {
+        "id": "BR",
+        "kind": "control",
+        "label": "Bottom-right resistor",
+        "min": 1,
+        "max": 40,
+        "step": 1,
+        "log": false,
+        "value": 2,
+        "shown": false
+      },
+      {
+        "id": "on",
+        "kind": "choice",
+        "label": "Sources",
+        "options": [
+          "both",
+          "only1",
+          "only2",
+          "none"
+        ],
+        "labels": [
+          "Both on",
+          "Supply only",
+          "Source only",
+          "Both killed"
+        ],
+        "value": "both",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "which",
+        "kind": "choice",
+        "label": "Show",
+        "options": [
+          "real",
+          "equiv"
+        ],
+        "labels": [
+          "The network",
+          "Its equivalent"
+        ],
+        "value": "real",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "stage",
+        "kind": "choice",
+        "label": "Stage",
+        "options": [
+          "bridge",
+          "delta",
+          "star",
+          "sides",
+          "parallel",
+          "one"
+        ],
+        "labels": [
+          "Bridge",
+          "Delta",
+          "Star",
+          "Sides",
+          "Parallel",
+          "One"
+        ],
+        "value": "bridge",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc4",
+        "answer": 16,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc7",
+        "answer": 22,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc9",
+        "answer": 21,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc12",
+        "answer": 15,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "E1 = 30",
+    "E2 = 28",
+    "RL = 9.25",
+    "BR = 30.25",
+    "on = \"only1\"",
+    "which = \"equiv\"",
+    "stage = \"delta\"",
+    "pressed \"Play\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/circuit-theorems/i3.a2-1280-light.png",
+    "/home/user/Study-App/build/electrical/circuit-theorems/i3.a2-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/circuit-theorems/i3.a2-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/circuit-theorems/i3.a2-1280-dark.png",
+    "/home/user/Study-App/build/electrical/circuit-theorems/i3.a2-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/circuit-theorems/i3.a2-1280-dark-end.png"
+  ]
+}

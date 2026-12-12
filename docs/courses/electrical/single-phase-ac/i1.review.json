@@ -1,0 +1,88 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 3,
+  "canvasShowsCause": 5,
+  "tradeHonest": 4,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 5 (STEPS[4], 'At the voltage's peak') and explain part 3",
+   "problem": "The question is answered before he answers, twice over. (1) The picture: the arrows freeze at the voltage's peak with trace 'pen', so the current's wave is drawn up to that instant. It sits at zero, rising steeply; the I arrow lies flat; the coil has no rings and the wire has no current arrow. ask 'lead' hides only the label and the wedge. (2) The panel: explain part 3, the part marked beside this step (section 3), says it in words: 'So at the supply's peak, the back-EMF is biggest, and the current changes fastest. A sine changes fastest as it crosses zero. So the current crosses zero as the voltage peaks.' Hiding the current on the canvas would not help, because the panel still answers it, and section 3 is the only coil part, so the step cannot be re-tagged. Step 4 has also just shown the full coil waves with the label 'I lags V by 90°'. The footnote also calls a contactor coil and a choke 'coils like this one', though they are real coils with resistance, not ideal ones.",
+   "fix": "Make STEPS[4] an explore step that carries the reasoning on the picture at that instant (it also closes the 'why lag, not lead' gap in the next finding). Replace the whole entry with:\n{ name: 'At the voltage\\'s peak', mode: 'explore', section: 3,\n  text: 'The back-EMF matches the supply, so it is biggest at the voltage\\'s peak. The biggest back-EMF means the fastest change. A sine changes fastest as it crosses zero. So the current crosses zero as the voltage peaks.\\n\\nWhile the voltage is plus, it keeps pushing the current up. So the current peaks a quarter cycle later. It [[lags]] the voltage by 90°.',\n  state: { part: 'L', deg: 90, trace: 'pen', controls: ['ang', 'play'] },\n  foot: 'A contactor coil and a choke are real coils. Their wire has resistance, so they lag by less than 90°.' }\nTested on a scratch build: 538 px at 1440; the slider starts at 90° with the waves drawn to 5 ms, and dragging on draws the current's peak at 10 ms. The lesson keeps four questions (steps 3, 8, 10 and 12). Re-run tools/course/guide.mjs afterwards, since a quiz step became an explore step."
+  },
+  {
+   "severity": "blocking",
+   "where": "explain part 3 (and the old card step 5 why)",
+   "problem": "The direction of the coil's lag is never worked out. 'The current crosses zero as the voltage peaks' fits a current 90° ahead just as well as one 90° behind. Both the panel and the card's old Why jump from there straight to 'it lags by 90°'. The missing link: a plus voltage on an ideal coil means its current is rising. So while the voltage is plus, the current keeps climbing, and it peaks only as the voltage falls back to zero, a quarter cycle after the voltage's peak. Without that link, Dan has to take 'lags' from CIVIL instead of seeing why.",
+   "fix": "Explain part 3: after 'So the current crosses zero as the voltage peaks.' insert 'While the voltage is plus, it keeps pushing the current up. So the current peaks a quarter cycle after the voltage.' The card carries the same two sentences in the new STEPS[4] text (finding above)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 6 (STEPS[5], 'Stored, then handed back')",
+   "problem": "The power shading first appears here, and it is new to the lesson's words. It is not explained. 'The shading is the power at each instant' never says how that power is found: the volts times the amps at that instant. So 'Below it, energy flows back' has no cause; Dan must take a minus power on trust. Lesson i6, step 1 explains it properly, but i1 comes first. The panel's part 4 says nothing about the shading or the dashed line either. Also in this text, 'A coil's field comes from its current, so the supply must push first' skips a link: the current cannot jump, which step 4 set up ('Its back-EMF tries to keep the current as it is'). The foot says 'the dashed line', but for the capacitor on screen it lies on the axis and is not drawn.",
+   "fix": "text: 'Why do a coil and a capacitor fall out of step? Both store energy and hand it back. A capacitor\\'s voltage comes from its charge, so current must flow first. A coil\\'s current cannot jump, so the supply\\'s voltage must push first.\\n\\nThe shading is the power at each instant: the volts times the amps. Same signs give plus, and energy flows in. Opposite signs give minus, and energy flows back. A resistor only takes energy.'\nfoot: 'The dashed line is the average power, the real power. For an ideal coil or capacitor it sits on zero.'\nExplain part 4: after 'Over a whole cycle, an ideal coil gives back as much as it takes.[^11]' add 'Multiply the volts by the amps at any instant to get the power then. When it is plus, energy flows in. When it is minus, energy flows back.' (Backed by research source 73: real power is the average of the instantaneous power.) Tested on a scratch build: 570 px, unchanged."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 10 (STEPS[9], 'Now you: V at 30°'); canvas/phase.js draw()",
+   "problem": "The picture draws the answer. While he is asked 'At what angle do you draw I?', the current's arrow is already drawn at −60°, its wave runs across the axis and its pen sits on it. ask 'lead' hides only the label and the wedge between the arrows. He can read 'about 60° below flat' off the circle without working 30° − 90°.",
+   "fix": "(a) canvas/phase.js (used only by i1 and i6): add a state key hideI. In draw(), change `full = s.trace !== 'pen';` to `full = s.trace !== 'pen', noI = !!(s.hideI && ask);` and put `if (!noI)` in front of four lines: `arrow(front, 'armI', 'armIh', [PCX, CY], tipI);`, `wave('wI', aI, lead * RAD);`, `add(front, 'circle', { class: 'penI', ... });` and `hline(mid, 'projI', tipI[0], penX, tipI[1]);`. Document it in the header's STEP STATE KEYS: `hideI      true: while the question is open, the current's arrow, wave, pen and dashed line are left out; they come back once he answers or presses Why?`. (b) STEPS[9].state: { part: 'L', deg: 30, ask: 'lead', hideI: true, controls: [] }. (c) interactive.whatAmILookingAt: after 'A slider turns the arrows by hand, and Spin sets them turning, 150 times slower than real.' add 'On one question the current's arrow and wave stay hidden until you answer.' Tested on a scratch build: before he answers only V's arrow and wave show beside the coil; after Why? I appears at −60°. Height 386/525 px, unchanged."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1], 'Charge flows in first')",
+   "problem": "Two small slips. 'The voltage climbs fastest as it crosses zero. So charge flows in fastest then' leaves out the link 'the faster the voltage climbs, the faster charge must flow'. And 'So the current peaks a quarter cycle first' has to be read twice: first before what?",
+   "fix": "text: 'How does a capacitor\\'s voltage go up? Charge has to flow onto its plates first. That flow is the current.\\n\\nThe faster the voltage climbs, the faster charge must flow. The voltage climbs fastest as it crosses zero. So the current is at its biggest then. At the voltage\\'s peak the plates are full, and the current stops. So the current peaks a quarter cycle before the voltage: it [[leads]] by 90°.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (STEPS[3], 'A coil pushes back')",
+   "problem": "'Nothing else in the loop takes any voltage. So its back-EMF matches the supply at every instant.' A tired reader has to stop and work out why 'nothing else takes any voltage' means the back-EMF equals the supply.",
+   "fix": "Replace the second paragraph with: 'An [[ideal coil]] has no resistance in its wire. So the coil is the only thing the supply pushes against. Its back-EMF matches the supply at every instant.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 why (STEPS[2], 'How far ahead?')",
+   "problem": "Δt appears in the last line without being read out in words.",
+   "fix": "Line 3 of why: '3. Take a quarter for the gap: Δt = 20 ÷ 4 = **5 ms**.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10], 'Put it together')",
+   "problem": "'A capacitor's comes a quarter cycle first. A coil's comes a quarter cycle last.' 'Comes first' and 'comes last' are vague: first or last compared with what?",
+   "fix": "text: 'A resistor\\'s current keeps in step with its voltage. A capacitor\\'s current peaks a quarter cycle before its voltage. A coil\\'s peaks a quarter cycle after. At 50 Hz, a quarter cycle is 5 ms.\\n\\nA coil and a capacitor store energy and hand it back. CIVIL tells you which way round.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 2",
+   "problem": "'So when the voltage rises, charge must flow in. ... A sine wave climbs fastest as it crosses zero. So charge flows in fastest then' skips the same link as card step 2: the faster the voltage rises, the faster the charge must flow.",
+   "fix": "After 'So when the voltage rises, charge must flow in.' insert 'The faster it rises, the faster the charge flows.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 1",
+   "problem": "Ohm's law is used without its triangle (CLAUDE.md: Ohm's law is always the VIR triangle). The card's step 1 draws it, but the panel beside it does not name it.",
+   "fix": "Replace 'Ohm's law works at every instant, so the current is always V ÷ R.' with 'Ohm's law works at every instant. Cover I on the VIR triangle: I = V ÷ R.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas/phase.js drawCircuit() and mark() (the capacitor's charge marks)",
+   "problem": "Two marks on each side of the lead sit 9 units apart and are 8 units wide, so they touch. The minus marks over the top plate join into one dash and look like a third plate. The plus marks read as '++' pairs.",
+   "fix": "In drawCircuit, use xs = [-23, -12, 12, 23]; in mark(), draw the bars 3 units each side of x (x - 3 to x + 3, and y - 3 to y + 3 for the upright), not 4. That leaves a 5-unit gap between marks, and they still sit within the plates (RX ± 26)."
+  },
+  {
+   "severity": "polish",
+   "where": "practice (the ee-civil drill, app/src/js/56-drill.js)",
+   "problem": "The drill says 'pure' coil or capacitor where the lesson and the card say 'ideal'. Dan meets two words for one idea. No other lesson uses ee-civil.",
+   "fix": "In skill 'ee-civil': 'Take it as pure.' becomes 'Take it as ideal.'; each 'A pure ' + what becomes 'An ideal ' + what (the quarter line, the level 2 question and the last question); the hint's 'In a pure coil or capacitor' becomes 'In an ideal coil or capacitor'."
+  }
+ ],
+ "summary": "A clear, well-paced lesson that mostly reads as Dan asked: short sentences, an everyday question on each step, CIVIL read in two halves, and a worked 'Drawing the arrows' step with the angle written again after every action. The canvas shows the causes: the plates fill with charge as the voltage rises, the coil's rings grow with its current, and the wire arrow shows the current at that instant. Every number is a control, a constant or computed from a shown rule (20 ms, 5 ms, 30° − 90° = −60°). 50 Hz and 230 V throughout; 60 Hz appears once, in practice, as 'many ships'. The VIR triangle is drawn where Ohm's law is used (step 1). CIVIL is the phase shortcut. No product sits in a triangle. The waves stay hidden on step 3 until he answers, as intended. Four blocking faults. (1) Step 5's question is answered by its own picture and by explain part 3 beside it; it becomes an explore step. (2) The coil's lag is never derived as a lag: 'crosses zero at the voltage's peak' fits 90° ahead as well as behind. The fix adds 'while the voltage is plus, it keeps pushing the current up'. (3) The power shading appears on step 6 without p = v × i, so 'below the axis, energy flows back' has no cause. (4) Step 10 draws I at −60° while asking for its angle; a small canvas key (hideI) hides it until he answers. Fixes 1, 3 and 4 were tried on a scratch build: the changed screens measure 525 to 570 px at 1440 (answered states included), and every step is already under 650 px. Polish: a few sentences to smooth (steps 2, 4, 11), step 5's foot calling real coils ideal (folded into fix 1), the capacitor's charge marks, and 'pure' versus 'ideal' in the drill. interactive fields match the card (12 steps, controls, numbers); only whatAmILookingAt gains one sentence if hideI is added."
+}

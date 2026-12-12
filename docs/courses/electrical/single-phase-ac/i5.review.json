@@ -1,0 +1,88 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 3 (STEPS[2], 'Predict: where XL meets XC'), state and foot; interactive.whatAmILookingAt",
+   "problem": "The picture gives the answer. With ask 'Z', the canvas hides only the Z dot and its readout. The Z curve is still drawn, bottoming out near 10 Ω on the 0 to 70 Ω axis: clearly above 0 and well below the 31.6 Ω crossing. The current graph's dot also sits at its 23 A peak. The foot even says 'you work from the graph'. So he can read off 'Just the resistor's 10 Ω' without thinking. This breaks the canvas's own rule that nothing that gives the answer away shows while a question is open.",
+   "fix": "Card-only fix, tried in a scratch copy (512 px, 601 px after Why?). state: { view: 'reactance', f: 50.33, phasor: false, readouts: ['XL', 'XC'] }. This draws only the XL and XC lines meeting at 31.6 Ω, with no Z curve and no current graph. foot: 'Only XL and XC are drawn here, so you work Z out yourself.' whatAmILookingAt: add 'One question shows only the XL and XC lines, so you work Z out yourself.' (Alternative: change sweep.js so that ask 'Z' in the series view leaves the Z curve and the current curve out until the question is answered. If the fixer keeps the series view here, that canvas fix becomes blocking.)"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 8 (STEPS[7], 'Q: more volts than the supply'), text",
+   "problem": "The step skips the link that makes 727 V possible on a 230 V supply. It says the coil has 727 V and the capacitor has 727 V pointing down. It never says that the two cancel and leave the resistor with the whole 230 V. A tired reader could think there is 1454 V in the loop. 'The Q factor is how many times the supply that is' has to be read twice. 'It is also XL ÷ R' comes with no reason. Explain part 5 has the reason: the I drops out.",
+   "fix": "text: 'At fr, the full 23 A flows through the coil, and its XL is 31.6 Ω. Cover V: `V = I × X`.\\n1. Put in the numbers: VL = 23 × 31.6.\\n2. Multiply: VL = **727 V**, over three times the supply.\\nThe capacitor has 727 V too, pointing down. The two cancel, so the resistor takes the whole 230 V.\\n\\nThe [[Q factor]] is the coil\\'s volts divided by the supply\\'s: 727 ÷ 230 = 3.16. 727 is 23 × 31.6, and 230 is 23 × 10. The 23 cancels, so Q is also XL ÷ R.' (A near-identical version measured 519 px.)"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 8 (STEPS[7]), foot (the safety line)",
+   "problem": "'Safety: at resonance each part has Q times the supply across it. Check its voltage rating.' 'Each part' includes the 10 Ω resistor, which has only the 230 V supply. So it is falsely absolute. It also needs 'series': parallel resonance raises currents, not voltages. And 'its' has no clear owner. The verified lesson says 'the coil and the capacitor each have Q times the supply voltage across them'. This is the card's one safety line, so it must be plain and exact. It stays the only red on the card besides the canvas's own over-supply warning, which is correct.",
+   "fix": "foot: 'Safety: at series resonance the coil and the capacitor each get Q times the supply, here 727 V. Both must be rated for it.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "explain part 2",
+   "problem": "The panel works the rule out by algebra: 'Set them equal: 2πfL = 1 ÷ (2πfC). Gather the f's on one side: f² = 1 ÷ (4π²LC). Take the square root.' CLAUDE.md asks for the rule stated directly, with no proofs by substitution. 'Gather the f's on one side' also skips the steps that get there, so a tired reader cannot follow it.",
+   "fix": "Delete 'The rules are XL = 2πfL and XC = 1 ÷ (2πfC). Set them equal: 2πfL = 1 ÷ (2πfC). Gather the f's on one side: f² = 1 ÷ (4π²LC). Take the square root.' Keep 'To find it, set the two reactance rules equal and solve for f.[^6]' and go straight to 'The rule to remember: fr = 1 ÷ (2π√(LC)).[^7]'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6], 'Now you: on 60 Hz'), answer.slips and why",
+   "problem": "Two slips only match when worked from rounded figures. Leaving out R from unrounded figures gives 230 ÷ 11.17 = 20.6 A. Adding R and X gives 230 ÷ 21.17 = 10.9 A. Tested: 20.6 gets the general hint, not the slip's why. Why step 4 also jumps from √(10² + 11.2²) to 15 Ω, so the squaring happens off the page.",
+   "fix": "Add slips { value: 20.6, why: 'That leaves out R. Z = √(R² + X²) = √(10² + 11.2²) = 15 Ω. Then I = 230 ÷ 15.' } and { value: 10.9, why: 'That adds R and X as plain numbers. They sit at right angles, so use Pythagoras: Z = √(10² + 11.2²) = 15 Ω.' }. why step 4: '4. Find Z: Z = √(10² + 11.2²) = √(100 + 125.4) = 15 Ω.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11], 'What if R were bigger?'), why and state",
+   "problem": "The Why works I = 230 ÷ 20 = 11.5 A with no triangle drawn and no 'Cover I'. Judged polish, not blocking. It is one division inside a Why. The same sum (230 ÷ 10) is worked with the VIZ triangle drawn on step 5. Nothing is rearranged by 'doing the same to both sides'. But the habit should hold everywhere. 'Q halves to 1.58' also gives no reason.",
+   "fix": "state: add rule: 'VIZ', cover: 'I'. why: 'R is not in the rule for fr, so the peak stays at 50.3 Hz. At fr, Z = R. Cover I: I = 230 ÷ 20 = 11.5 A. Q = XL ÷ R halves to 1.58, so the bandwidth doubles. So **the same fr, lower and wider**.' Measured in a scratch copy: 618 px, 637 px after Why?. Do not make it four numbered lines: that version measured 757 px."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10], 'Parallel: the opposite'), text",
+   "problem": "Two links are thin. It says 'They point opposite ways' with no reason; series step 1 has the same gap. Then 'So the impedance is at its highest, and the supply current at its lowest' puts the effect before its cause: the supply current is least, so Z = V ÷ I is greatest.",
+   "fix": "text: 'Now put the coil and the capacitor in parallel. They share the same voltage. At fr their reactances are equal, so their currents are equal too. By CIVIL, the capacitor\\'s current points up and the coil\\'s points down. So the supply only carries the difference.\\n\\nThe supply current is at its lowest, so the impedance is at its highest. Yet each part carries a large current, back and forth between them.' (A near-identical version measured 540 px.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0], 'Up and down'), text and read",
+   "problem": "'The coil's voltage points straight up. The capacitor's points straight down.' gives no reason. Explain part 1 gives it (CIVIL).",
+   "fix": "Replace with 'The coil\\'s voltage leads the current by 90°, so it points straight up. The capacitor\\'s lags by 90°, so it points straight down.' in both text and read. (Measured 540 px.)"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas/sweep.js, parallel view (card step 11)",
+   "problem": "Judged as they show on this card: the supply current's label 'I supply' has no value and sits below the V line, away from its own short arrow. From about 55 Hz to 65 Hz, which he can reach by sliding, it stacks right on top of 'IL 6.1 A'. So it can read as one label, 'I supply IL 6.1 A', while the readout says 2.57 A. No text overprints in the renders at 25, 45, 55, 60, 63 and 65 Hz. The left branch of the parallel Z curve, the one that shoots off the top near fr, has no label. The only 'Z' sits by the tiny right-hand branch. With the ohms graph at 70 Ω, the Z label stays clear of its curve at 63 to 65 Hz.",
+   "fix": "In the parallel phasors, print the supply current's value with its label ('I supply 2.57 A', and 'I supply 0 A' at fr), next to its own arrow and at least one line clear of IL's label. Label the left Z branch where it leaves the top of the ohms graph."
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "(a) The last common-mistakes bullet works card step 7's question exactly (15.3 A at 60 Hz), one tab away from the card. (b) 'So a 10 V supply puts 100 V across each part' and '200 V across each': 'each part' includes the resistor, which has only the supply's 10 V. (c) 'VL = 10 × 10 = 100 V' uses two different 10s, Q and V.",
+   "fix": "(a) 'Expecting a circuit that resonates near 50 Hz to do the same at 60 Hz, as on many ships. At 60 Hz, XL and XC no longer cancel. So Z grows, and the current falls well below its peak.' (b) '...puts 100 V across the coil, and 100 V across the capacitor.' and '...a 10 V peak source puts 200 V across the coil and the capacitor.' (c) '9. Find the coil's voltage: VL = Q × V = 10 × 10 V = 100 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 5",
+   "problem": "'That ratio is the [[Q factor]]' points back to a ratio the sentence before does not name. That sentence is about the resistor taking 230 V.",
+   "fix": "'The [[Q factor]] is the coil's voltage divided by the supply's: Q = 727 ÷ 230 = 3.16.[^14]'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "'One step draws the bandwidth' is stale: steps 10 and 12 both draw it.",
+   "fix": "'Two steps draw the bandwidth: a dashed line at 0.707 of the peak, labelled \"bandwidth 15.9 Hz\".' Also add the step 3 sentence from the first finding."
+  }
+ ],
+ "summary": "A strong resonance lesson. The canvas shows the cause directly: VL up and VC down cancel on the phasors, Z dips to R where the XL and XC lines meet, and the current peaks there. VL and VC turn red exactly when they pass the supply. fr = 1 ÷ (2π√(LC)) is a rule read out in words, never a triangle. The VIZ and VIX triangles are drawn and covered wherever Ohm's law is worked (steps 5, 7, 8 and 9). The worked fr is five numbered steps with the expression rewritten. The 60 Hz numbers check: XL 37.7 Ω, XC 26.5 Ω, X 11.2 Ω, Z 15 Ω, I 15.3 A (15.34 accepted); VL 577 V from rounded figures, and 578 V as drawn is accepted (576.8 and 578.2 both tested right). VC is 407 V and VR 153 V. 60 Hz is always 'many ships'. Every step fits (tallest 619 px). The steps follow parts 1 to 6 in order, no sentence runs over 20 words, and both analogies' 'breaks' are honest. Blocking: step 3's graph shows Z bottoming at about 10 Ω while it asks for Z (card-only fix: the reactance view). Step 8 never says VL and VC cancel to leave 230 V on R. The safety foot says 'each part', which wrongly includes the resistor. Explain part 2 works the rule out by algebra with skipped steps. Canvas defects as they show on this card: the VR and VC overprint (69 to 88 Hz) cannot be reached, because the slider stops at 65 Hz; at 25 Hz and 65 Hz the labels are close but clear. The IL and 'I supply' labels stack, without overprinting, at 55 to 65 Hz on step 11: polish. The parallel Z label is clear of its curve with the 70 Ω graph. The right-hand '?' never shows: the 60 Hz 'I ?' sits inside the drawing. The 'bw ?' marker is not used. None of these is blocking here. The only canvas fault that matters, ask 'Z' leaving the Z curve drawn, has a card-only workaround. The 60 Hz 'now you' practises current off resonance rather than a second fr sum. That is acceptable, since explain part 4 already works the 25 µF case."
+}

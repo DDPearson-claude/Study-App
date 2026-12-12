@@ -1,0 +1,88 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 3,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4,
+  "plainWords": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 2",
+   "problem": "Two wrong-option whys give the halving step as one figure. 'About nine tenths' says 'A rough rule says 10 degrees halves the life.' 'None: it fails at once' says '10 degrees over roughly halves it.' The step must always be a spread. The right option's why already says '8 to 10 degrees'.",
+   "fix": "'About nine tenths' why: 'That treats ageing as a straight line: a little more heat, a little less life. It speeds up far faster. A rough rule says each 8 to 10 degrees over halves the life.' 'None: it fails at once' why: 'Going over the limit does not make it fail straight away. It ages faster, so its life shrinks. 8 to 10 degrees over roughly halves it.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 3",
+   "problem": "'Its ageing speed roughly doubles for each 8 °C rise.' gives one figure. Two sentences later the rule says 8 to 10 °C. Dan meets two different steps in one breath and has to read it twice.",
+   "fix": "In text and read, replace 'Its ageing speed roughly doubles for each 8 °C rise.' with 'Each 8 to 10 °C rise roughly doubles its ageing speed.' Keep the rest, and keep the non-breaking spaces before °C."
+  },
+  {
+   "severity": "blocking",
+   "where": "explain part 2 and practice",
+   "problem": "The panel gives the same single figure. Part 2 says 'The ageing speed roughly doubles for each 8 °C rise.[^3]' The practice's rules of thumb say '8 degrees cooler roughly halves the ageing speed.[^3]'",
+   "fix": "Part 2: 'Each 8 to 10 °C rise roughly doubles the ageing speed.[^5] Twice the speed means half the life.' Practice: 'It works the other way too: each 8 to 10 degrees cooler roughly halves the ageing speed.[^3] So the life roughly doubles.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "explain part 6 and practice",
+   "problem": "The insulation-resistance correction is stated as a universal rule in the panel beside steps 8 to 10, though the card rightly calls it one maker's rule of thumb. Part 6 says 'As a rule of thumb, a reading halves for every 10 °C above its baseline temperature.' The practice bullet says 'Double it for each 10 °C it was taken above the baseline.' The worked example's step 1 says 'Correct to 20 °C: double the two readings taken at 30 °C.' The common mistakes say 'A reading halves for every 10 °C warmer.'",
+   "fix": "Part 6: 'One maker's rule of thumb: a reading halves for every 10 °C above its baseline temperature.[^8] It is not exact for every cable.' Practice bullet: 'Correct each reading to one baseline temperature before you compare. One maker's rule of thumb: double it for each 10 °C it was taken above the baseline.' Worked step 1: 'Correct to 20 °C with that rule of thumb: double the two readings taken at 30 °C. ...' Common mistakes: 'By one maker's rule of thumb, a reading halves for every 10 °C warmer.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (state)",
+   "problem": "The life bar here halves at exactly every 10 °C, the canvas's opening step. The Halving step choice is hidden on this step, and the canvas never writes the step on the picture. So the picture shows one figure while the words say 8 to 10.",
+   "fix": "state controls: ['Ta', 'halve'] (one slider and one choice fit). text: change the last sentence to 'Raise the air 10 °C at a time and watch the bar. Then try the 8 °C and 5 °C steps.' read: 'Each 10 °C warmer air takes it one more 10 °C step over.' Update whatAmILookingAt's 'A step shows one control at a time' to match. Re-measure the height (it is 498 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4",
+   "problem": "'That puts it 60 degrees above the air' states the picture's model as a fact. The panel's part 3 says 'On the picture'.",
+   "fix": "'Load it to 100 A anyway. On the picture, that puts it 60 degrees above the air: 50 + 60 = 110 °C.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8",
+   "problem": "'Baseline' is used without being explained. 'A warm day makes a healthy cable read low' gives no reason.",
+   "fix": "Second paragraph: 'A warm day makes a healthy cable read low. Warm insulation lets a little more current leak through. One maker's rule of thumb: a reading halves for every 10 °C above 20 °C. So 1000 MΩ at 30 °C is 2000 MΩ at 20 °C.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2",
+   "problem": "This question comes before the halving rule (step 3). Nothing on the card or in panel part 1 lets Dan work it out, so it is a guess marked like a test.",
+   "fix": "Start the task with 'Guess first.': 'Guess first. In 40 °C air, the same 100 A runs the conductor at 100 °C, 10 degrees over its limit. Roughly what share of its life is left?'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11",
+   "problem": "After the answer, the readout shows 0.13 but the why says 0.125. The why also skips writing the expression out, which step 5's why does. The arithmetic itself is right: 85 − 70 = 15 degrees, 15 ÷ 5 = 3 steps, and 0.5³ = 0.125, an eighth.",
+   "fix": "why: '1. How far over: 85 − 70 = 15 degrees.\\n2. Count the steps: 15 ÷ 5 = 3.\\n3. Halve for each: life = 1 × 0.5 × 0.5 × 0.5.\\n4. Multiply: life = 0.125, **an eighth**. The readout rounds it to 0.13.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 2, 5 and 11 (canvas/cable.js, life bar)",
+   "problem": "While the life is asked, the ? on the life bar sits exactly on the 'half' tick, at (LT + LB) ÷ 2. It reads as 'half'. On step 2 that is the answer. On steps 5 and 11 it is a wrong hint.",
+   "fix": "In swa(), while ask === 'L', leave out the 'half' and 'a quarter' ticks and labels (keep 'full'). Then the ? marks the whole bar, not a level."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7",
+   "problem": "Water trees are part of his subsea cable qualification (brief section 4), but the card never ties them to his work.",
+   "fix": "'They matter most in higher-voltage cables that sit in water, like the subsea cables you test.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers and interactive.whatAmILookingAt",
+   "problem": "'Steps in the lesson' is 10, but the card has 11 steps. whatAmILookingAt says a step 'writes the other values on the picture', but the halving step is never written on it. It also says 'The last steps show a chart', but the chart is steps 8 to 10 and the last step is the cable again.",
+   "fix": "Set 'Steps in the lesson' to 11. Change it to '...and writes the current, the way out and the air on the picture.' Change 'The last steps show a chart' to 'Steps 8 to 10 show a chart'."
+  }
+ ],
+ "summary": "Ageing is taught clearly. Heat drives slow chemistry, so each step over the limit halves the life. The life bar beside the thermometer shows it, and the insulation-resistance trend gives the early warning. The worked example ties back to i5's 50 °C plant room: 82 A rating, 100 A gives 110 °C, 20 ÷ 10 = 2 steps, so a quarter. All sums check out. The 5-degree step at 100 °C gives 0.25. The slips are right: 0.42 is the 8-degree figure. The corrected readings are 1900 and 1200 MΩ. The last step goes back to section 3, which is fine. Its arithmetic is right: PVC at 85 °C is 15 degrees over, three 5-degree steps, so an eighth (0.125). Only the readout's rounding to 0.13 needs a word. The card's IR steps (8, 9 and 10) each call the correction one maker's rule of thumb, as required. Blocking: the halving step appears as one figure on the card (step 2's two wrong-option whys say 10, and step 3 says 8 °C before the 8 to 10 rule) and in panel part 2 and the practice. And the panel's part 6 and the practice state the IR correction as a universal rule. The rest is polish. The tallest step is 627 px. Every card sentence is 20 words or fewer. All °C carry the non-breaking space. Sources: every figure on i6's canvas (90/70 °C, the 10/8/5 °C steps, the 10 °C IR rule) is in i6's own sources. One small note: the comment in cable.js says i6 does not list ZVEI, but it does (source 10). The links still had to go, because i5 shares the canvas and does not list ZVEI."
+}

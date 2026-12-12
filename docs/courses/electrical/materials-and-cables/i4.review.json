@@ -1,0 +1,82 @@
+{
+  "scores": {
+    "plain_words": 4,
+    "idea_lands": 5,
+    "why_complete": 4,
+    "canvas_shows_cause": 3,
+    "trade_comparison_honest": 5,
+    "nothing_invented": 5,
+    "reads_as_pleasure": 4,
+    "broken_down": 4,
+    "blueprint": 3
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card step 7 (Eddy currents, and thin sheets), text",
+      "problem": "The chain of cause skips a link. \"Each loop stays in one sheet, with less flux through it.\" does not say the loop is smaller, and that is why less flux passes through it. Explanation part 5 has the link (\"A smaller loop has less flux through it\"); the card drops it. \"eddy loss goes with the thickness squared. Half as thick: about a quarter.\" is clipped too.",
+      "fix": "Second paragraph: \"So cores are built from thin sheets, each insulated by an oxide layer. Each eddy loop must stay inside one sheet, so it is smaller. A smaller loop has less flux through it. So less voltage drives it, and less current flows.\\n\\nThe rule: eddy loss goes with the square of the sheet thickness. Halve the thickness, and the loss falls to about a quarter.\""
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 7 (canvas)",
+      "problem": "The card never shows a solid core. Step 7 opens on two sheets with no controls, and every later eddy step shows two or four sheets. The words compare against a solid core (\"less flux\", \"less current\"), but the picture never shows the one big loop that laminating breaks up. The canvas already draws it (sheets: 1). Giving the full Core switch is not the answer: it would show four sheets' \"about 1/16\" before step 8 asks for it.",
+      "fix": "Open step 7 on the solid core and let Dan split it: state { view: 'eddy', sheets: 1, most: 2, controls: ['sheets'], readouts: ['eddy'] }, still: { sheets: 2 }. Add a step key to canvas/bh.js, `most` (1, 2 or 4, default 4), that hides the Core switch's options above it, so step 7 offers only Solid and Two sheets. Add to the text, after the first paragraph: \"Switch from solid to two sheets.\" In interactive.whatAmILookingAt, \"The core is built from two thin sheets, then four.\" becomes \"The core starts solid, with one big eddy-current loop. Then it is built from two thin sheets, then four.\""
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 4 (Which loop for a transformer?) with explain part 2",
+      "problem": "The panel beside this question shows explanation part 2, and part 2 gives the answer word for word: \"Transformer cores are made from soft ones\" and \"On 50 Hz, a transformer core's magnetism reverses 100 times a second. So it must flip easily.\" The question exists to make Dan reason from the loop's shape to its use, and it is the blueprint's own example of a frozen-loops question. Judged: this one does read as a look-up.",
+      "fix": "In explain part 2, cut \"Permanent magnets are made from hard materials, with high remanence and high coercivity. Transformer cores are made from soft ones.[^7]\" and the paragraph \"Each suits its job. ... So it must resist being flipped.\" Put both in part 6, just before \"So a typical mains transformer core is soft steel ...\". Part 2 then ends at \"They say nothing about how the metal feels.\" Leave the card as it is."
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 6 (Heat in a core) with explain part 4",
+      "problem": "Part 4 is the lesson's one calculation, loss = loop area × volume × frequency, and the practice skill drills it. But it has no 'now you' on its screen or the next, against the laptop lesson format. The card worked 50 W, and the only 'now you' (60 Hz, 60 W) is in the panel, where it is answered. Adding a step would take the card to 13, over the 12 allowed.",
+      "fix": "Step 6 text, last paragraph: \"A joule each second is a watt. The load current does not change it.\\n\\nNow you: run the same core on 60 Hz, as on many ships. Work out the heat, then flip the switch to check.\" (About 95 words.) Explain part 4: make the panel's 'now you' a different sum, so it does not answer the card's: \"Now you: a bigger core, 0.03 m³ of the same steel, on 50 Hz. Each cycle loses 100 J/m³ × 0.03 m³ = 3 J. So the loss is 3 J × 50 each second = 150 W.\" In interactive.numbers, add 0.03 m³ (assumed, an example), 3 J and 150 W (computed). Relabel the 60 W entry \"Card now you: hysteresis loss at 60 Hz, in watts\"."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 5 (The area is heat)",
+      "problem": "Three small gaps. The step asks why a wide loop wastes energy, but never says a wider loop has more area, so more heat. \"That is the hysteresis loss\" names the area per cycle (J/m³). The very next rule uses \"loss\" for watts. And the rule is not read out in words.",
+      "fix": "Second paragraph: \"The shaded area is the energy lost as heat each cycle, for each cubic metre of core. A wider loop has more area, so it wastes more. This lost heat is the [[hysteresis loss]]. The rule for it in watts: `loss = loop area × volume × frequency`. Area times volume is the energy each cycle. Times the cycles each second, it is watts.\""
+    },
+    {
+      "severity": "polish",
+      "where": "card step 0 (Drive the core)",
+      "problem": "\"tiny regions inside stay lined up\" names regions the card has not described. A tired reader asks: regions of what?",
+      "fix": "\"B stays up, because tiny magnetic regions inside, each like a little magnet, stay lined up.\""
+    },
+    {
+      "severity": "polish",
+      "where": "card step 3 (Soft and hard)",
+      "problem": "The card says \"flips\" for soft material and \"switch it\" for hard. Two verbs for one action.",
+      "fix": "\"A hard material needs a very large reverse push to flip it.\""
+    },
+    {
+      "severity": "polish",
+      "where": "card step 2 (Name the mark), judged",
+      "problem": "The builder asked whether this reads as a look-up: the panel beside it (part 1) defines coercivity and H's unit. Judged acceptable. It is a deliberate check of the lesson's commonest mix-up (remanence against coercivity, tesla against A/m, listed in Common mistakes). The card itself defined both one and two steps earlier, so moving panel text would not change that. Every wrong option names its own confusion.",
+      "fix": "No change needed."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 8 (Now you: four sheets), canvas",
+      "problem": "In the four-sheet view, each eddy loop's middle arrowheads sit on top of the flux crosses. It is cluttered but readable.",
+      "fix": "In canvas/bh.js's eddy view, leave out the cross nearest each top and bottom arrowhead (or move the arrowheads a quarter of the way along), so no arrowhead sits on a cross."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 9 (Silicon steel), canvas",
+      "problem": "The canvas notes say silicon's loops are 'drawn weaker still'. Beside step 7's plain steel, the difference cannot be seen on the sheet, so the picture does not show that silicon cuts the eddy currents.",
+      "fix": "In canvas/bh.js, draw silicon steel's eddy loops at half the stroke width and a lighter tint (for example 55% opacity) than plain steel's, so the weaker current shows."
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 7 to 11 (readout label)",
+      "problem": "The readout label \"Eddy loss, solid core = 1\" is cryptic.",
+      "fix": "In canvas/bh.js: label \"Eddy loss, share of a solid core's\" (the values \"about 1/4\" and \"about 1/16\" stay)."
+    }
+  ],
+  "summary": "The loop half is strong. Drive the core to saturation, see the remanence stay, clear it with the coercivity, close the loop, then compare soft and hard. Then the area as heat, and a worked 50 W example. Each new term is an everyday question first; the VIR triangle is used, correctly, only where Ohm's law is worked (silicon steel, cover I, I = V ÷ R); loss = area × volume × frequency is a rule, never a triangle; the 64 W four-sheet example is named as one (64 ÷ 16 = 4 W, slips 16 and 32 check). 'Sweep a cycle' is the button's own name, and 'about 1/4' and 'about 1/16' match the words. Every card is under 650 px (tallest 625). Four blocking findings. Step 7's words skip the 'smaller loop' link. Step 7's canvas never shows the solid core that laminating breaks up. Step 4's answer is word for word in the explanation part beside it (judged a real look-up; step 2's term check is judged fine). And part 4's calculation has no 'now you' on the card: fixed inside 12 steps with a predict-then-flip on step 6, and a new panel example. The builder's canvas note, judged: the arrowheads sitting on the crosses are polish, not blocking."
+}

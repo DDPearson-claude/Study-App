@@ -1,0 +1,123 @@
+{
+  "lesson": "i4",
+  "rounds": [
+    {
+      "draft": 1,
+      "checkedAgainst": [
+        "the seven faults (RUNBOOK section 3)",
+        "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+        "brief.md lesson 4: one source at a time, then add; killing a source: an ideal voltage source becomes a short (0 V), an ideal current source an open (0 A), and why; linear parts only; never power directly",
+        "the blueprint's 'verify one circuit three ways': i1's network (28 V charger behind 0.5 ohm, 24 V battery behind 1 ohm, 5 ohm load) solved a third time, giving i1's and i3's 25 V, 5 A and 1 A into the battery",
+        "WRITE.md: plain words first rule; format steps; 3 to 6 parts, about 120 words a part; practiceSkills ee-superpos; outputs []; one step control",
+        "CLAUDE.md How to explain, the easiest method (each one-source circuit in one line by i3's quick way), product over sum and the VIR triangle in the practice example, the method-choice rule",
+        "--prior: i1.lesson.final.json (terms branch, mesh; plain Kirchhoff; watts check 125 W in the load; Now you at 24 V gives 4.5 A) and i3.lesson.final.json (reference node, node voltage, supernode; the quick way; the 12 V bridge with a 2 V source, 5 V and 7 V)",
+        "validator: ok, no problems, no warnings"
+      ],
+      "faults": [
+        {
+          "fault": "plain words: one word, two meanings",
+          "where": "explain part 4",
+          "finding": "'gap' is the open circuit of part 2, then 'the gap between two big shares' means a difference.",
+          "fix": "'Its small current is the difference between two big shares.'"
+        },
+        {
+          "fault": "false absolute",
+          "where": "explain part 5 heading, the takeaway, practice rule of thumb",
+          "finding": "'Never add powers' is too wide: average powers from a DC source and an AC source do add, and part 6 points to exactly that pairing. The sources say power cannot be found directly by superposition.",
+          "fix": "Heading 'Do not add the shares' powers'; takeaway '... add the shares, then find power from the totals'; rule of thumb 'Do not add the shares' powers: add the currents, then square the total.'"
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 1",
+          "finding": "The why shows one resistor's current adding, but never says why that makes every current in the network add.",
+          "fix": "'Every resistor in the network does this, so every current adds the same way.'"
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 2",
+          "finding": "'A real source's own resistance stays in place' gives no reason.",
+          "fix": "'Only the EMF is switched off. The battery's 1 ohm is still there for current to flow through.'"
+        },
+        {
+          "fault": "rule not shown on the example at once",
+          "where": "explain part 1",
+          "finding": "The rule is stated, but the example's numbers wait until part 3.",
+          "fix": "'For the load, that is 3.5 A from the charger plus 1.5 A from the battery: 5 A.'"
+        },
+        {
+          "fault": "missed tie to the earlier lesson",
+          "where": "explain part 3",
+          "finding": "i1 part 1 says series and parallel fail because two sources push at once; superposition removes exactly that, but the lesson does not say so.",
+          "fix": "'With one source left, series and parallel would work again. The quick way from nodal analysis is shorter still.'"
+        },
+        {
+          "fault": "expression not written again",
+          "where": "explain part 3 steps 2 and 4",
+          "finding": "'Divide 56 by 3.2' gives the answer without the expression.",
+          "fix": "'V = 56 ÷ 3.2 = 17.5 V, the charger's share of the top rail.'"
+        },
+        {
+          "fault": "plain words: sentence over 20 words",
+          "where": "whatAmILookingAt (4 sentences)",
+          "finding": "Four sentences of 21 to 23 words.",
+          "fix": "Split each."
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "practice worked example step 2",
+          "finding": "'A and B sit halfway down' with no reason.",
+          "fix": "'Each side is two equal 1 ohm resistors across 12 V, so A and B sit halfway down: 6 V each.'"
+        }
+      ]
+    },
+    {
+      "draft": 2,
+      "checkedAgainst": [
+        "the same list as round 1",
+        "validator: ok"
+      ],
+      "faults": [
+        {
+          "fault": "length",
+          "where": "explain part 1",
+          "finding": "With the example sentence and the network-wide why added, part 1 ran about 160 words.",
+          "fix": "Draft 3: the why cut to three sentences (\"Together, its current is (V_1 + V_2) ÷ R. That is just V_1 ÷ R plus V_2 ÷ R. It holds in every resistor, so every current adds.\")."
+        }
+      ]
+    },
+    {
+      "draft": 3,
+      "checkedAgainst": [
+        "a read-through of every sentence as a tired electrician (WRITE.md plain-words rule)",
+        "validator: ok"
+      ],
+      "faults": [
+        {
+          "fault": "plain words",
+          "where": "explain part 2",
+          "finding": "\"Set its strength to zero\" is vague for a voltage or a current source.",
+          "fix": "\"Set its voltage or current to zero\"."
+        },
+        {
+          "fault": "skipped step",
+          "where": "explain part 3",
+          "finding": "\"so it adds nothing on the right\" leaves out that its conductance still counts on the left, which is why the 3.2 is unchanged.",
+          "fix": "\"Its G still counts on the left, but it adds nothing on the right.\""
+        },
+        {
+          "fault": "plain words: bare numbers",
+          "where": "explain part 4, Now you",
+          "finding": "\"Its share of the load shrinks ... to 3 A\" does not say whose share.",
+          "fix": "\"The charger's share of the load shrinks in proportion, to 3 A.\""
+        },
+        {
+          "fault": "repetition",
+          "where": "explain part 6",
+          "finding": "\"Choose it when you want each source's share\" and \"Several sources: superposition shows each one's share\" say the same thing twice, and the second reads as a fragment.",
+          "fix": "\"The method rule says: several sources, superposition shows each one's share. Use it when that share is what you want.\""
+        }
+      ],
+      "result": "draft 4 passes the validator with no problems or warnings; copied to i4.lesson.json"
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "iid": "i1",
+  "title": "Choosing a method: count first, check after",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the battery's current turning round, from feeding the load to taking charge, when you turn the charger's voltage up, while the watts delivered always match the watts used.",
+    "title": "Charger, battery and one load",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "The network: three branches between a top rail and a bottom rail. On the left, a dashed box holds the charger: a 28 V EMF in series with 0.5 Ω, its own and its leads' resistance. In the middle is the 5 Ω load. On the right, a dashed box holds the battery: a 24 V EMF in series with 1 Ω. Arrows show the three branch currents, I_1 up through the charger, I_2 up through the battery and I_3 down through the load, each as long as its current and labelled in amps.\n\nOn the counting steps, the two nodes where branches meet are ringed, and each window, or mesh, is shaded in turn, then the loop round the outside. On the check steps, a ledger shows two columns of bars, watts delivered and watts used, one bar for each part. On some steps a slider sets the charger's EMF, from 24 V to 30 V in 0.5 V steps, opening on 28 V.\n\nThe rule, step by step. Round each loop the drops add up to its EMF. So the charger's 0.5 Ω drops 28 − 5I_3, and I_1 = (28 − 5I_3) ÷ 0.5. The battery's 1 Ω drops 24 − 5I_3, so I_2 = 24 − 5I_3. Put both into the junction law, I_3 = I_1 + I_2, and 16I_3 = 80. So I_3 = 5 A, I_1 = 6 A and I_2 = −1 A. The minus means 1 A flows into the battery's + terminal: it is charging, so its arrow turns round. The load has 5 × 5 = 25 V across it.\n\nTurn the charger down and it pushes less, so the rails' voltage falls. Once that falls below the battery's 24 V, the battery's current turns round and it helps feed the load. That happens near 26.4 V, between two slider steps. At 24 V the load takes 4.5 A, the charger gives 3 A and the battery gives 1.5 A. At every setting the ledger's two columns match: at 28 V, 168 W delivered and 168 W used.",
+    "ignores": "The charger is drawn as a fixed EMF behind a fixed resistance. A real charger controls its output with electronics, and a real battery's EMF rises as it charges. The resistances are picked to keep the sums round: a real battery of this size has far less than 1 Ω inside it. The wires between the parts are drawn with no resistance.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Charger EMF, opening setting, in volts",
+        "value": 28,
+        "kind": "control"
+      },
+      {
+        "label": "Charger EMF slider, lowest, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger EMF slider, highest, in volts",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger EMF slider step, in volts",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger and leads resistance, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Battery EMF, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Battery resistance, in ohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load resistance, in ohms",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Nodes where branches meet",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Branches",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Meshes (windows)",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Loops including the outside loop",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Equations by plain Kirchhoff",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Equations by mesh analysis",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Equations by nodal analysis",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger current written from the load: number term",
+        "value": 56,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger current written from the load: I_3 coefficient",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Number term after substitution",
+        "value": 80,
+        "kind": "computed"
+      },
+      {
+        "label": "I_3 coefficient after substitution",
+        "value": 15,
+        "kind": "computed"
+      },
+      {
+        "label": "I_3 terms brought together",
+        "value": 16,
+        "kind": "computed"
+      },
+      {
+        "label": "Load current at 28 V, in amps",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger current at 28 V, in amps",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery current at 28 V, in amps (minus: charging)",
+        "value": -1,
+        "kind": "computed"
+      },
+      {
+        "label": "Load voltage at 28 V, in volts",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger power delivered at 28 V, in watts",
+        "value": 168,
+        "kind": "computed"
+      },
+      {
+        "label": "Power in the 0.5 Ω, in watts",
+        "value": 18,
+        "kind": "computed"
+      },
+      {
+        "label": "Power in the 1 Ω, in watts",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Power in the load, in watts",
+        "value": 125,
+        "kind": "computed"
+      },
+      {
+        "label": "Power taken by the charging battery, in watts",
+        "value": 24,
+        "kind": "computed"
+      },
+      {
+        "label": "Wrong ledger: watts delivered with the battery counted as delivering",
+        "value": 192,
+        "kind": "computed"
+      },
+      {
+        "label": "Wrong ledger: watts used without the battery",
+        "value": 144,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger turned down to, in volts",
+        "value": 24,
+        "kind": "control"
+      },
+      {
+        "label": "Load current with the charger at 24 V, in amps",
+        "value": 4.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger current with the charger at 24 V, in amps",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery current with the charger at 24 V, in amps",
+        "value": 1.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger EMF where the battery current turns round, in volts",
+        "value": 26.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: nodes with two loads in parallel",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: meshes with two loads in parallel",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: equations by nodal analysis",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: power supply EMF, in volts",
+        "value": 26,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: battery EMF, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: resistance in each source branch, in ohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: load resistance, in ohms",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: number term after substitution",
+        "value": 50,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: load current, in amps",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: supply current, in amps",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: battery current, in amps",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: load voltage, in volts",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: supply power, in watts",
+        "value": 156,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: battery power, in watts",
+        "value": 96,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: total delivered and used, in watts",
+        "value": 252,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: power in the supply branch resistance, in watts",
+        "value": 36,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: power in the battery branch resistance, in watts",
+        "value": 16,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: power in the load, in watts",
+        "value": 200,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: nominal panel voltage, in volts",
+        "value": 24,
+        "kind": "assumed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Kirchhoff's two laws will solve any network, simple or tangled.[^19] The skill is using them with the fewest equations. Count the network's nodes and windows first, and you know which method that is before you write a line. Then check your answer with the watts.\n\n**1. Why series and parallel cannot solve this**\nSay a charger and a battery both feed one load. Can you find the load's current by series and parallel? No. Those tricks need one supply to share out, and here two sources push at once.\nTake a 28 V charger with 0.5 Ω in itself and its leads, a 24 V battery with 1 Ω, and a 5 Ω load. Each sits on its own path between a top rail and a bottom rail. A path from node to node, with everything on it in series, is a [[branch]]. One current flows all along it.\nEvery loop here holds two unknown currents. So no single loop gives an answer by one subtraction. You write the equations and solve them together.\n\n**2. Plain Kirchhoff: one current for each branch**\nHow many equations do you need? One for each unknown.[^3] So give each branch a current and an arrow: I_1 up through the charger, I_2 up through the battery, I_3 down through the load.\nThere are two nodes, but the bottom one's junction equation says the same as the top one's.[^17] There are three loops, but the one round the outside adds nothing the two windows have not said.[^16] That leaves three equations:\nJunction: I_3 = I_1 + I_2. Read it as: the load takes what both sources send.\nCharger loop: 28 = 0.5I_1 + 5I_3. The charger's 28 V is shared between its own 0.5 Ω and the load.\nBattery loop: 24 = 1 × I_2 + 5I_3.\nThree equations, three unknowns, so it can be solved.\n\n**3. Worked example: substitute and solve**\nWrite each source's current in terms of the load's, then put both into the junction equation.\n1. Find the charger's drop. As in any loop, it is the supply minus the other drop: 0.5I_1 = 28 − 5I_3.\n2. Cover I in the VIR triangle: I_1 = (28 − 5I_3) ÷ 0.5 = 56 − 10I_3.\n3. Do the same for the battery: I_2 = (24 − 5I_3) ÷ 1 = 24 − 5I_3.\n4. Substitute into the junction: I_3 = (56 − 10I_3) + (24 − 5I_3).\n5. Add up like terms: I_3 = 80 − 15I_3.\n6. Bring the I_3 terms together, as with any x: 16I_3 = 80.\n7. Divide: I_3 = 5 A.\n8. Work back: I_1 = 56 − 50 = 6 A, and I_2 = 24 − 25 = −1 A.\nThe minus says I_2 flows against its arrow, into the battery's + terminal. The battery is charging at 1 A while the load takes 5 A.\nNow you: turn the charger down to 24 V. You should find I_3 = 4.5 A, I_1 = 3 A and I_2 = 1.5 A. Now the battery helps feed the load.\n\n**4. The check: every watt delivered is used**\nHow do you know it is right? Follow the energy. Every watt the sources deliver has to go somewhere, so add up both sides.[^18]\nThe rule to remember: watts delivered = watts used. A source delivers P = EI when its current leaves its + terminal: the P = IV triangle, with the EMF as the volts. A battery taking current in at its + terminal uses P = EI. A resistor always uses P = I × I × R.\n1. Add what is delivered: the charger gives 28 × 6 = 168 W.\n2. Add what is used: 6 × 6 × 0.5 = 18 W, 1 × 1 × 1 = 1 W, 5 × 5 × 5 = 125 W, and the battery's 24 × 1 = 24 W.\n3. Compare: 18 + 1 + 125 + 24 = 168 W. It balances.\nCount the battery as delivering and the check fails: 192 W delivered against 144 W used. When the watts will not balance, look for a wrong sign.\nReal chargers and batteries are not fixed EMFs behind fixed resistances, so real readings drift from these round figures. The method and the check stay the same.\n\n**5. Count first, then choose the method**\nThat took three equations. Could fewer do? Count before you write anything. A window of the drawing, a loop with no other loop inside it, is a [[mesh]].\nMesh analysis writes one equation for each mesh: two here. Nodal analysis writes one for each node except the one you call 0 V: one here. Plain Kirchhoff needs one per branch: three.\nA network with fewer nodes than meshes suits nodal, and one with fewer meshes than nodes suits mesh.[^4] The rule to remember: few nodes, nodal; few loops, mesh; one load that changes, Thevenin; several sources, superposition shows each one's share.\nThevenin turns the rest of a network into one source and one resistance. Superposition takes the sources one at a time, and it generally takes more work.[^14] Mesh analysis needs a drawing with no wires crossing.[^8]\nNow you: the same charger and battery feed two loads in parallel. Count, then pick. You should find two nodes and three meshes, so nodal, with one equation.\n\nSo two sources and one load are no longer stuck: the equations find the load's current, and the watts tell you it is right.\n\n**Count the nodes and meshes first, and choose the method that needs the fewest equations.[^6]**"
+  },
+  "analogy": {
+    "text": "Think of finding a fault on a long cable. You have more than one test that can find it. You pick the one that suits the cable in front of you, such as a loop test when there is a sound core to loop back on. A second test on the same fault then tells you to trust the first. Circuit methods work the same way: they all reach the same currents, so you pick the one with the fewest sums, then check.",
+    "breaks": "Fault-location tests differ in accuracy, and some cannot see every kind of fault. On a network of resistors and steady sources, every method is exact and they always agree, so your choice changes only how much working you do."
+  },
+  "practice": {
+    "text": "- Checking with meters on a live battery system: follow your live-working procedure. A DC clamp meter reads a branch current without breaking into the circuit.\n- Mark every node where branches meet. Count the nodes, the meshes and the branches.\n- Pick the method with the fewest equations: few nodes, nodal; few meshes, mesh.\n- Give each unknown current an arrow. A wrong guess costs nothing: that current comes out negative.\n- Write each current in terms of one unknown, substitute, and solve.\n- Check the watts: delivered must equal used, with a charging battery on the used side.\n- Where you can, solve it a second way. Two methods that agree are a strong check.[^15]\n\n**Rules of thumb:** With only two nodes, nodal needs at most one equation, however many branches join them. A source whose current comes out negative is taking power in, like a battery on charge. If the watts do not balance, hunt for a sign before anything else.\n\n**Worked example:** a 24 V DC panel is fed by a power supply set to 26 V and by a 24 V backup battery, each through 1 Ω, say. Together they feed a 2 Ω load. What does each source give?\n1. Count: two nodes, two meshes, three branches. Nodal would need one equation; plain Kirchhoff needs three.\n2. Write each source's current from the load's: I_1 = (26 − 2I_3) ÷ 1 = 26 − 2I_3, and I_2 = 24 − 2I_3.\n3. Substitute into the junction: I_3 = 26 − 2I_3 + 24 − 2I_3 = 50 − 4I_3.\n4. Solve: 5I_3 = 50, so I_3 = 10 A.\n5. Work back: I_1 = 26 − 20 = 6 A, and I_2 = 24 − 20 = 4 A. Both are positive, so both sources feed this heavy load.\n6. Check: delivered, 26 × 6 + 24 × 4 = 156 + 96 = 252 W. Used, 6 × 6 × 1 = 36 W, 4 × 4 × 1 = 16 W and 10 × 10 × 2 = 200 W, which make 252 W. It balances.\n\n**Common mistakes**\n- Counting every source as delivering. A battery on charge takes power in, and the watts only balance with it on the used side.\n- Writing both junction equations. With two nodes the second repeats the first, and the set will not solve.\n- Using the loop round the outside as a third loop equation. It repeats the two meshes.\n- Turning a negative answer positive before working back. Keep the sign: it tells you the direction, and the other currents need it."
+  },
+  "practiceSkills": [
+    "ee-twoloop"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 3,
+      "title": "10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
+      "quote": "Each time a rule is applied, it produces an equation. If there are as many independent equations as unknowns, then the problem can be solved."
+    },
+    {
+      "n": 4,
+      "title": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "url": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "quote": "A circuit with fewer nodes than meshes is better analyzed using nodal analysis, while a circuit with fewer meshes than nodes is better analyzed using mesh analysis."
+    },
+    {
+      "n": 6,
+      "title": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "url": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "quote": "Choose the method that results in smaller number of variables or equations."
+    },
+    {
+      "n": 8,
+      "title": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "url": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "quote": "Mesh analysis is not quite as general as nodal analysis because it is only applicable to a circuit that is planar."
+    },
+    {
+      "n": 14,
+      "title": "analysis-2.dvi",
+      "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf",
+      "quote": "In general superposition requires more work than node-voltage or mesh-current methods."
+    },
+    {
+      "n": 15,
+      "title": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "url": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "quote": "You can also use one method to check your results of the other method."
+    },
+    {
+      "n": 16,
+      "title": "10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
+      "quote": "Any two loops in the system will contain all information needed to solve the circuit. Adding the third loop provides redundant information."
+    },
+    {
+      "n": 17,
+      "title": "10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
+      "quote": "Do not include nodes that are not linearly independent, meaning nodes that contain the same information."
+    },
+    {
+      "n": 18,
+      "title": "10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
+      "quote": "One way to check that the solutions are consistent is to check the power supplied by the voltage sources and the power dissipated by the resistors:"
+    },
+    {
+      "n": 19,
+      "title": "10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
+      "quote": "two circuit analysis rules can be used to analyze any circuit, simple or complex."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

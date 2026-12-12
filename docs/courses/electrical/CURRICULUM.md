@@ -80,3 +80,15 @@ Stage 2 started 12 Dec (Dan: "Green light, move onto stage 2"). That night Dan: 
 complete ill review in the morning", with plain, human language as the first rule (CLAUDE.md "Plain words, always"). So
 Stages 2, 3 and 4 are built and published one after another without waiting for his review between them; he reviews them
 all in the morning.
+
+Stage 2 published 12 Dec, late (app version 59, shelves/electrical version 25), under "Stage 2: Core circuits and
+electrical science" on the Electrical shelf:
+- Module 5, Single-phase AC circuits and phasors: 7 lessons, topic single-phase-ac-circuits-and-phasors-6pdyg.
+- Module 6, Circuit analysis and theorems: 8 lessons, topic circuit-analysis-and-theorems-6pbs5.
+- Module 7, Three-phase AC systems: 6 lessons, topic three-phase-ac-systems-jfpxk.
+- Module 8, Electrical materials and cables: 6 lessons, topic electrical-materials-and-cables-ufxmu.
+Same pipeline as Stage 1 (research, writing, fresh fact-check, canvases, cards, fresh review, fixes, independent
+confirm). Rules the checks held: 60 Hz is "many ships"; 115 V never a single-phase supply (440 V to 115 V only as a
+three-phase step-down, or one unit of a three-phase bank); no source narration ("Textbooks add that…" rewritten as
+plain statements); table figures named as examples. The kit gained: a typed answer names the nearest slip, and °C
+stays on the line with its number. The older electrical courses stay on the shelf below the stages for reuse.

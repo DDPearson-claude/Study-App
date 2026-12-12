@@ -1,0 +1,54 @@
+{
+  "lesson": "i2",
+  "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+    "brief.md lesson 2: each load between a line and the star point; IL = IP; VL = √3 × VP shown by subtracting two phasors (the 30° triangle); 230 V and 400 V; the neutral and when it carries no current; the shortcut 'star: the volts get √3; delta: the amps do'",
+    "the prompt's --prior (i1): phase, phase sequence and balanced used without defining them again; the neutral as the joined return; a different analogy from i1's engine",
+    "consistency with i3 (already finalised by another writer, read only): i3 says 'Subtract the arrows, as in star. Turning one arrow round swings it 180°...', 'the same 1.732 as star's line voltage', 'The names from star still hold. Phase values belong to one load... Line values are what you measure on the lines', VL and VP, the 230 V phase voltage in star; so i2 teaches subtraction as turn-round-then-head-to-tail, halves the triangle with CAH, and defines phase and line values and VL, VP, IL, IP",
+    "WRITE.md: format steps, 3 to 6 numbered parts, about 120 words a part, practiceSkills ac-3ph-line, the module canvas (not yet built: described from brief.md section 3); 'Plain words: the first rule' (Dan, 12 Dec)",
+    "CLAUDE.md How to explain, the easiest method, SOH CAH TOA as triangles, a plain rule (never a triangle) for VL = √3 × VP, Explain in your own words, the laptop lesson format"
+  ],
+  "rounds": [
+    {
+      "draft": 1,
+      "result": "validator ok, no problems or warnings",
+      "faults": [
+        {"fault": "skipped causal step", "where": "explain part 3", "finding": "'To subtract an arrow, turn it round' gives no reason; '120° becomes 60°' and 'an inside angle of 120°' are asserted.", "fix": "Minus V2 is just V2 turned round, in antiphase (Module 4's term); 180° − 120° = 60°; at the joint the turned arrow heads off 60° from the line of V1, so the inside angle is 180° − 60° = 120°."},
+        {"fault": "skipped causal step", "where": "explain part 4", "finding": "'Its angles add to 180°, so each of the other two is 30°' skips that the two sides are equal.", "fix": "The two 230 V sides are equal, so the other two angles are equal; they share the 60° left over, 30° each."},
+        {"fault": "footnote on the wrong words", "where": "explain parts 3 and 4", "finding": "[^3] (difference of phasors, not the sum of RMS values) sat on 'the arrow that closes the triangle'; [^4] (difference of two phasors 120° apart) sat on the definition; [^9] (nominal 400 V) carried 'rounded from 398 V', which its quote lacks.", "fix": "[^3] on 'You cannot add the two 230 V phase voltages as plain numbers'; [^4] on 'V1 minus V2, the difference of two arrows 120° apart'; 'That rounds to 400 V, the UK's nominal line voltage.[^9]'"},
+        {"fault": "symbol not read out", "where": "explain part 3", "finding": "V1 and V2 used without saying what they are.", "fix": "'Call L1's phase voltage V1, and L2's phase voltage V2.'"},
+        {"fault": "false absolute / claim that fails after i5", "where": "practice", "finding": "'In star, VL = √3 × VP' and 'In star the line voltage is the bigger of the two' drop the balanced condition, which i5's open neutral breaks.", "fix": "'In a balanced star' in both; the explanation's rule already says balanced."},
+        {"fault": "brief: ambiguous cause", "where": "interactive.brief", "finding": "'when you slide it' leaves 'it' unclear; '1.73' differs from 1.732 everywhere else.", "fix": "'The one thing you should see is the line voltage staying 1.732 times the phase voltage as you slide VP.' (20 words)"},
+        {"fault": "plain words: sentences over 20 words", "where": "takeaway, analogy", "finding": "Two sentences of 21 words.", "fix": "Takeaway cut to 17 words; the analogy's mapping split into three sentences."},
+        {"fault": "names for i3", "where": "explain part 1", "finding": "'The line values, VL and IL, are what you measure on the lines themselves' uses VL before the line voltage is explained.", "fix": "Part 1 says phase values belong to one load and line values are measured on the lines, then defines VP, IP and IL; VL is named in part 3 where it is explained."},
+        {"fault": "thin or decorative research", "where": "all footnotes", "finding": "Every other [^n] sits on words its quote supports: neutral from the star point [^13], line current is phase current [^1], 2 × cos 30° = 1.732 [^5], balanced star rule [^2], 30° shift [^7], 440 V on many ships [^43], 230 V phase to neutral [^42], 400 V from 230 V [^10], delta three-terminal [^14], balanced neutral carries nothing [^11].", "fix": "None."}
+      ]
+    },
+    {
+      "draft": 2,
+      "result": "validator ok; parts 3 and 4 grew to about 180 words",
+      "faults": [
+        {"fault": "length (laptop format)", "where": "explain parts 3 and 4", "finding": "The added links pushed both parts well past one screen.", "fix": "Draft 3: part 3 ends once the subtraction is set up; part 4 holds the angles and the CAH steps; '2 × cos 30° = 1.732 = √3' opens part 5 as the bridge to the rule."}
+      ]
+    },
+    {
+      "draft": 3,
+      "checkedAgainst": "a tired electrician's read of every sentence",
+      "faults": [
+        {"fault": "plain words: hard to read", "where": "part 3", "finding": "'Call the phase voltages of L1 and L2 V1 and V2' runs two names into two symbols.", "fix": "'Call L1's phase voltage V1, and L2's phase voltage V2.'"},
+        {"fault": "skipped link", "where": "part 4", "finding": "'Joined head to tail, the inside angle at the joint is 180° − 60° = 120°' needs a second read.", "fix": "'At the joint, the turned V2 heads off 60° from the line of V1. So the inside angle there is 180° − 60° = 120°.'"},
+        {"fault": "plain words: odd question", "where": "part 1", "finding": "'Where does each load in a three-phase supply get its voltage?' does not lead into the wiring.", "fix": "'How do you join three loads to a three-phase supply?'"}
+      ]
+    },
+    {
+      "draft": 4,
+      "faults": [
+        {"fault": "false absolute", "where": "practice", "finding": "'A line voltage is always less than twice the phase voltage': true, but the 'always' is not needed.", "fix": "Dropped 'always'."},
+        {"fault": "plain words: odd phrase", "where": "analogy.breaks", "finding": "'A walk stays put once it is done.'", "fix": "'The walks are fixed on the ground.'"}
+      ]
+    },
+    {"draft": 5, "result": "validator ok, no problems or warnings; no sentence over 20 words; kept as i2.lesson.json"}
+  ],
+  "verdict": "Draft 5 kept."
+}

@@ -1,0 +1,64 @@
+{
+ "scores": {
+  "plainWords": 3,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 1 (STEPS[0], 'What the load sees') and card step 8 (STEPS[7]) slip 1",
+   "problem": "'Turn the load down and it draws more current.' To an electrician, turning a load down means less load and less current, so the sentence reads as a contradiction and he has to stop. It means lowering the load's resistance. 'The load only meets two terminals' is also odd wording. Step 8's slip says 'A smaller load draws more.', the same trap.",
+   "fix": "STEPS[0] text: 'Why can a whole network act like one battery? The load connects to just two terminals, A and B. Lower the load\\'s resistance and it draws more current. The voltage across it sags, just as a battery\\'s does.\\n\\nSo, seen from A and B, the network can be swapped for one source behind one resistor. That is its [[Thevenin equivalent]].' read: the same, with 'As the load\\'s resistance comes down, it draws more current.' in place of the third sentence. STEPS[7] slip 1 why: 'That is the current with a 12 Ω load. A smaller resistance draws more.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 10 (STEPS[9], 'Most power to the load')",
+   "problem": "'A big load draws little current. A tiny load gets little voltage.' In the trade a big load is a heavy one that draws a lot of current, the opposite of what is meant (a high resistance). The second sentence skips its why: the voltage is lost because nearly all of Vth drops in Rth (explain part 6 says so). The rule `Pmax = Vth² ÷ 4Rth` is stated after the answer, never read out in words and never shown on the example, though the last question needs exactly that working.",
+   "fix": "text: 'Which load takes the most power? Slide the load and watch the dot on the curve. A load of high resistance draws little current. A load of almost no resistance gets little voltage: nearly all of Vth drops in Rth.\\n\\nIn between, the power peaks when the load equals Rth, 1 Ω. The rule: `Pmax = Vth² ÷ 4Rth`, Vth squared over four times Rth. Here 13 × 13 ÷ (4 × 1) = **42.25 W**.' read: the same, with 'The curve shows the load\\'s power at every load.' as its second sentence."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7], 'Now you: a 9 Ω load') slip 13",
+   "problem": "'That is the Norton current' uses a term the card first teaches on the next step.",
+   "fix": "slip 13 why: 'That is the current with A joined straight to B and no load at all. The 9 Ω load holds the current back. Add it to Rth first.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8], 'Norton: join A to B')",
+   "problem": "A link is missing: why joining A to B gives 13 ÷ 1. On the equivalent, the 13 V then pushes through the 1 Ω alone. IN is not read out in words, though Vth was ('said \"V Thevenin\"'). 'A 13 A source' should say current source, the kind he met in i4.",
+   "fix": "text: 'What current flows if you join A straight to B? That is the Norton current, IN, said \"I Norton\". Joined, the 13 V pushes through the 1 Ω alone. Cover I: IN = 13 ÷ 1 = **13 A**.\\n\\nSwap to the equivalent. The [[Norton equivalent]] is a 13 A current source with the same 1 Ω across it. The link carries 13 A either way.' read: the same, ending 'The link carries 13 A in both.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 3, 4 and 7 (STEPS[2], STEPS[3] why, STEPS[6])",
+   "problem": "Two actions share one line: 'Cover I: I = 2 ÷ (2 + 2) = 0.5 A' adds the loop's resistance and covers I at once, so the triangle's R corner holds a sum (explain parts 2 and 4 split them). Also a shorter route exists for Vth: with two equal 2 Ω, A sits halfway between the two EMFs, which is the quick nodal line he learnt in i3, (0.5 + 0.5) × V_A = 0.5 × 14 + 0.5 × 12. The loop working is still worth keeping, since it ties to V = E − Ir.",
+   "fix": "STEPS[2] numbered lines: '1. Find the net push: 14 − 12 = 2 V.\\n2. Add the loop\\'s resistance: 2 + 2 = 4 Ω.\\n3. Cover I: I = 2 ÷ 4 = 0.5 A.\\n4. Find the charger\\'s drop: 0.5 × 2 = 1 V.\\n5. Take it off: Vth = 14 − 1 = **13 V**.\\nCheck: two equal 2 Ω put A halfway between 14 V and 12 V.' STEPS[3] why: '1. Find the net push: 16 − 12 = 4 V.\\n2. Add the loop\\'s resistance: 2 + 2 = 4 Ω.\\n3. Cover I: I = 4 ÷ 4 = 1 A round the loop.\\n4. Find the charger\\'s drop: 1 × 2 = 2 V.\\n5. Take it off: Vth = 16 − 2 = **14 V**.' STEPS[6]: 'At 12 Ω: 1 + 12 = 13 Ω, then cover I: 13 ÷ 13 = **1 A**.' Measure STEPS[2] and STEPS[3] (440 and 501 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "canvas, card step 10 (STEPS[9]) power plot",
+   "problem": "The plot's RL axis is linear from 0.5 to 25 Ω, so the peak at 1 Ω sits against the left edge and its rising side is one slider step long. The low-resistance half of the cause ('almost no resistance gets little voltage') cannot be seen.",
+   "fix": "In canvas/reducer.js's power panel, map RL to x on a log scale from the slider's min to its max, with ticks at 0.5, 1, 2, 5, 10 and 25 Ω, so the hump around Rth shows on both sides."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5]) name",
+   "problem": "The name says 'a 6 Ω battery lead' while the task says 'the battery's resistance' and step 1's foot says each 2 Ω is the source's own resistance and its cable together.",
+   "fix": "name: 'Now you: a 6 Ω battery resistance'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10]) slip 98",
+   "problem": "'At the peak the load gets only half of Vth. Divide by 4 × Rth.' skips why half of Vth means a quarter.",
+   "fix": "slip 98 why: 'That divides by 2 × Rth. At the peak the load gets half of Vth. Its current is also half of IN. Half times half is a quarter, so divide by 4 × Rth.'"
+  }
+ ],
+ "summary": "Steps are 1-based as Dan sees them, with the STEPS index in brackets. Every figure checks: Vth = 14 − 0.5 × 2 = 13 V, Rth = 2 × 2 ÷ 4 = 1 Ω, 1 A at 12 Ω, IN = 13 A (7 A + 6 A on the link), 42.25 W at RL = Rth; the card's own examples are 16 V giving 14 V and 14 × 14 ÷ 4 = 49 W, a 6 Ω battery resistance giving 12 ÷ 8 = 1.5 Ω, and a 9 Ω load drawing 13 ÷ 10 = 1.3 A. Rth leads with product over sum, the simplest method. The voltmeter turns into an ohmmeter (Ω, 1.00 Ω) when both sources are killed, each killed EMF drawn as a wire labelled 'killed', and the footnote says plainly 'This kill is on paper only. Never put an ohmmeter on a network with live sources.' The network-beside-equivalent ammeters and the Norton swap show the cause well. Blocking is plain words only: 'turn the load down' and 'a big load draws little current' use trade words the opposite way round, and the most-power step skips why a tiny load gets little voltage. No answer is given away (the 49 W plot waits behind a ?), heights 377 to 613 px with Why? open, interactive fields match the card, no layout faults."
+}

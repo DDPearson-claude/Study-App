@@ -1,0 +1,686 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:14:19.066Z",
+ "startedAt": "2026-12-12T23:14:19.066Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i7",
+  "title": "Power factor correction",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the power triangle flatten and the supply current fall while the real power stays the same, when you switch in capacitor stages.",
+   "title": "Switching in the capacitor",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in eleven steps on one picture, with Back and Next.\n\nA 230 V, 50 Hz supply feeds an older fluorescent fitting. Its choke makes its current lag. Say the fitting takes 69 W at a power factor of 0.6, lagging, so it draws 0.5 A. Say a correction capacitor can be switched in across it, in stages of 46 VAr, up to four. On some steps a slider sets the number of stages.\n\nThe power triangle is there on every step but one, where the currents are the point. On its own it is drawn larger. The fitting's 69 W lies along the base. Its 92 VAr point up. The capacitor's VAr, drawn in magenta, point down beside them. The slope is the supply's VA. Each side carries its value, and an arc marks the angle φ.\n\nOn some steps the currents are drawn beside it, with the supply voltage, V, as the thin flat arrow. The fitting's current lags V, so it points down and to the right. The capacitor's current points straight up from its tip, 90° ahead of V. The supply current runs from the start to the end. These arrows carry names, not values.\n\nThe readouts give the supply current and the power factor. With no stages, the supply carries the fitting's own 0.5 A, at 0.6 lagging. One stage, 46 VAr, halves the upright: the power factor rises to 0.83 and the current falls to 0.36 A. Two stages, 92 VAr, cancel the upright. The slope lies flat on the base: 69 VA, a power factor of 1 and 0.3 A. The base never changes, because the fitting still takes 69 W.\n\nThree stages over-correct. The slope drops below the base, and the power factor is 0.83, leading. Four stages, 184 VAr, leave 92 VAr pointing down. The supply is back to 0.5 A and 0.6, now leading.\n\nThe worked example, correcting to 0.9, needs 58.6 VAr. That falls between one stage and two, so it is worked in words. On two steps the TOA triangle sits underneath, with O covered: O = T × A, so the upright is P × tan φ. On a question, a ? marks what is asked, or which way the slope goes, and the readouts show ? until you answer. While which way is asked, the capacitor's arrows are left out too, and its VAr are named beside the top of the fitting's arrow.",
+   "ignores": "The capacitor is an ideal part. A real one wastes a little power as heat. The waves are perfect sine waves. A real fitting's current is not quite a sine wave, and a capacitor only corrects the out-of-step part. The supply holds exactly 230 V. Nothing in the cable turns: the arrows are drawings that keep track of the waves. A real capacitor's VAr depend on the supply's frequency. One stage gives more VAr on 60 Hz than on 50 Hz.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Supply voltage, UK mains, in volts",
+     "value": 230,
+     "kind": "constant"
+    },
+    {
+     "label": "Supply frequency, UK mains, in hertz",
+     "value": 50,
+     "kind": "constant"
+    },
+    {
+     "label": "Fitting's real power, in watts",
+     "value": 69,
+     "kind": "assumed"
+    },
+    {
+     "label": "Fitting's power factor, uncorrected",
+     "value": 0.6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Fitting's current, uncorrected, in amps",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Fitting's reactive power, in VAr",
+     "value": 92,
+     "kind": "computed"
+    },
+    {
+     "label": "Fitting's apparent power, uncorrected, in VA",
+     "value": 115,
+     "kind": "computed"
+    },
+    {
+     "label": "One capacitor stage, in VAr",
+     "value": 46,
+     "kind": "assumed"
+    },
+    {
+     "label": "Capacitor current's lead on V, in degrees",
+     "value": 90,
+     "kind": "constant"
+    },
+    {
+     "label": "Power factor with one stage",
+     "value": 0.83,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply current with one stage, in amps",
+     "value": 0.36,
+     "kind": "computed"
+    },
+    {
+     "label": "Two stages, in VAr",
+     "value": 92,
+     "kind": "computed"
+    },
+    {
+     "label": "Apparent power with two stages, in VA",
+     "value": 69,
+     "kind": "computed"
+    },
+    {
+     "label": "Power factor with two stages",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply current with two stages, in amps",
+     "value": 0.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Four stages, in VAr",
+     "value": 184,
+     "kind": "computed"
+    },
+    {
+     "label": "Frequency on many ships, in hertz",
+     "value": 60,
+     "kind": "constant"
+    },
+    {
+     "label": "Worked example: target power factor",
+     "value": 0.9,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: tan φ1, at 0.6",
+     "value": 1.333,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: tan φ2, at 0.9",
+     "value": 0.484,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: difference of the tangents",
+     "value": 0.849,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: capacitor's reactive power, in VAr",
+     "value": 58.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: new supply current, in amps",
+     "value": 0.33,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: motor real power, in kW",
+     "value": 1.84,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: motor power factor, uncorrected",
+     "value": 0.8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: target power factor",
+     "value": 0.95,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: tan φ1, at 0.8",
+     "value": 0.75,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: tan φ2, at 0.95",
+     "value": 0.329,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: capacitor's reactive power, in kVAr",
+     "value": 0.775,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: current before, in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: current after, in amps",
+     "value": 8.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Penalty threshold, usual, as a power factor",
+     "value": 0.9,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Penalty threshold, highest, as a power factor",
+     "value": 0.95,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Largest capacitor at a motor's terminals, % of no-load magnetising kVA",
+     "value": 85,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Practice: compressor motor real power, in kW",
+     "value": 2.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: compressor power factor, uncorrected",
+     "value": 0.75,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: target power factor",
+     "value": 0.95,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: tan φ1, at 0.75",
+     "value": 0.882,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: tan φ2, at 0.95",
+     "value": 0.329,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: difference of the tangents",
+     "value": 0.553,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: capacitor's reactive power, in kVAr",
+     "value": 1.22,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: current before, in amps",
+     "value": 12.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: current after, in amps",
+     "value": 10.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Extra VAr on 60 Hz, as a share",
+     "value": "1/5",
+     "kind": "computed"
+    },
+    {
+     "label": "Times the load kVAr that gives the same poor power factor, leading",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Wrong method: share of the kVAr cancelled, in %",
+     "value": 95,
+     "kind": "assumed"
+    },
+    {
+     "label": "Last step",
+     "value": 10,
+     "kind": "control"
+    },
+    {
+     "label": "Capacitor stages, most",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Apparent power with one stage, in VA",
+     "value": 82.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Three stages, in VAr",
+     "value": 138,
+     "kind": "computed"
+    },
+    {
+     "label": "VAr left over with three stages, pointing down",
+     "value": 46,
+     "kind": "computed"
+    },
+    {
+     "label": "Power factor with three stages, leading",
+     "value": 0.83,
+     "kind": "computed"
+    },
+    {
+     "label": "VAr left over with four stages, pointing down",
+     "value": 92,
+     "kind": "computed"
+    },
+    {
+     "label": "Apparent power with four stages, in VA",
+     "value": 115,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply current with four stages, in amps",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Power factor with four stages, leading",
+     "value": 0.6,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A load with a coil in it makes reactive power go back and forth along its cable. An older fluorescent fitting, with its choke, is one. Fit a capacitor across the load, and the capacitor supplies that reactive power on the spot. The cable then carries less current. This is [[power factor correction]].\n\n**1. Why a capacitor cuts the current**\nHow can adding a part cut the current? Remember a capacitor across a coil, in parallel. Its current is in antiphase with the coil's. So it feeds part of the coil's current, and the supply carries only the difference.\nNow see it as power. The coil's reactive power goes back and forth. So does the capacitor's, at exactly the opposite moments. That is because their currents are in antiphase. When the coil hands energy back, the capacitor takes it in. When the coil wants energy, the capacitor gives it out. So the energy swaps between the two of them.[^3] The capacitor supplies the coil's reactive power close by.[^4] Less current has to flow along the supply cable.[^5]\n\n**2. What falls, and what stays the same**\nDoes the load notice? No. It sits in parallel with the capacitor, so it keeps the same voltage, near enough. It draws the same current and takes the same real power. Only the supply cable notices: its current and kVA fall.[^6] On the power triangle, the kW along the base stays put. The capacitor's current leads, where the load's lags. So its kVAr points down, against the load's kVAr pointing up. The upright shrinks, so the slope, the kVA, shrinks too. The angle φ closes, and the power factor rises.[^7] One catch: only the cable from the supply to the capacitor carries less. The cable on to the load still carries the load's full current.\n\n**3. Sizing the capacitor: the rule**\nHow many kVAr does the capacitor need? It must remove the kVAr you don't want. That is the kVAr now, minus the kVAr you want to leave. On the power triangle, the upright is the base times tan φ. That is TOA: cover O, and T and A sit side by side. So Q = P × tan φ, and P stays the same. The rule to remember: Qc = P × (tan φ1 − tan φ2).[^8][^9] Read it as \"the capacitor's kVAr is the kW times the drop in tan φ\". Here φ1 is the angle now, and φ2 the angle you want. Get each from its power factor: cos⁻¹, then tan, on a calculator.[^10]\n\n**4. Worked example: the fluorescent fitting**\nSay an older fluorescent fitting takes 69 W from 230 V, at a power factor of 0.6, lagging. It draws 0.5 A. You want a power factor of 0.9. How many VAr must the capacitor give?\n1. Put in the real power: Qc = 69 × (tan φ1 − tan φ2).\n2. Turn each power factor into its tangent: Qc = 69 × (1.333 − 0.484).\n3. Subtract inside the bracket: Qc = 69 × 0.849.\n4. Multiply: Qc = 58.6 VAr.\nThe new current is 69 W ÷ (230 V × 0.9) = 0.33 A, down from 0.5 A. The fitting still takes 69 W, so the lamp gives the same light.\nNow you: correct a 1.84 kW motor from 0.8 to 0.95. Here tan φ1 is 0.75 and tan φ2 is 0.329. You should get about 0.775 kVAr. The supply current falls from 10 A to 8.4 A.\n\n**5. Why suppliers care**\nWhy does anyone pay to fit capacitors? A poor power factor means more current for the same kW. So the supplier must provide extra capacity in transformers, lines and generators.[^11] More current also means more heat lost in every cable, because that heat goes with I²R. So suppliers often raise a large user's bill for a poor power factor.[^12] They usually add a penalty below 0.9, and some set it as high as 0.95.[^1] Inside an installation, correction means less current for the same kW. So new work can use smaller cables and switchgear.[^13][^14] Or you can add more kW of load without raising the kVA.[^15]\n\n**6. Never over-correct**\nWhat if the capacitor is too big? Its kVAr is then more than the load's. Its leading current is now bigger than the lagging part of the load's current. So the supply current now leads, and the power factor is leading.[^16] The upright on the power triangle points down. A leading power factor causes the same losses as a lagging one of the same size.[^17] In severe cases, it can make generators unstable.[^18] So aim a little under 1, such as 0.95, and never fit more kVAr than the load uses. Where one set of capacitors serves a changing load, it needs automatic control. That stops it over-correcting when the load is light.[^19]\n\n**A capacitor across a load with a coil in it supplies the load's reactive power on the spot. The supply current falls, and the real power stays the same.[^6] Size it with Qc = P × (tan φ1 − tan φ2), never past the load's own kVAr.[^8]**"
+  },
+  "analogy": {
+   "text": "Picture a child on one end of a seesaw, with nobody on the other end. You have to lift them up, then take their weight on the way down. Your arms do all the up and down, over and over. Now sit a child of the same weight on the other end. As one goes down, the other goes up. The two children swap the effort between them, and your arms do very little. The first child is the coil, the second is the capacitor, and your arms are the supply cable. Seat a much heavier child on the other end, and your arms work hard again, on the other side.",
+   "breaks": "On the seesaw, your small push only covers friction. In a circuit, the cable still carries the real power, the load's useful work, such as a lamp's light. And the children swap effort slowly, through a solid plank. The coil and capacitor swap energy many times a second, through the wires between them."
+  },
+  "practice": {
+   "text": "**Safe way first:** a correction capacitor stores charge. It can stay charged after you isolate it. Prove it discharged at its own terminals before you touch it.\n\nTo size a correction capacitor for a single-phase load:\n- Measure the voltage, the current and the real power, or read them off the nameplate.\n- Find the power factor now: PF = P ÷ (V × I).\n- Pick the target. Keep it a little under 1, such as 0.95.\n- Turn both power factors into tangents: cos⁻¹, then tan.\n- Work out Qc = P × (tan φ1 − tan φ2). Put P in kW to get kVAr, or in W to get VAr.\n- Fit the capacitor across the load, in parallel, as close to it as you can.[^5]\n- Check: the load's watts are the same, and the supply current is near P ÷ (V × the target power factor).\n\n**Rules of thumb:** Never fit more kVAr than the load's own. Twice the load's kVAr gives the same poor power factor, only leading. Wired straight onto a motor's terminals, a capacitor should give at most 85% of the motor's no-load magnetising kVA.[^2] A capacitor's VAr rise with frequency, because its reactance, 1 ÷ (2πfC), falls. At the same voltage, a 50 Hz capacitor gives a fifth more VAr on 60 Hz. Many ships run at 60 Hz.\n\n**Worked example:** say a single-phase compressor motor takes 2.2 kW at a power factor of 0.75, from 230 V. Correct it to 0.95.\n1. Put in the real power: Qc = 2.2 × (tan φ1 − tan φ2).\n2. Turn each power factor into its tangent: Qc = 2.2 × (0.882 − 0.329).\n3. Subtract inside the bracket: Qc = 2.2 × 0.553.\n4. Multiply: Qc = 1.22 kVAr.\nBefore, the current was 2200 W ÷ (230 V × 0.75) = 12.8 A. After, it is 2200 W ÷ (230 V × 0.95) = 10.1 A. The motor still takes 2.2 kW.\n\n**Sizing it in microfarads:** capacitors are sold by their microfarads, μF. So first find the capacitor's reactance, XC. For a capacitor, Qc = V × I, and I = V ÷ XC. So Qc = V² ÷ XC, which turns round to XC = V² ÷ Qc. Then C = 1 ÷ (2πf × XC).\nSay the compressor above needs 1.22 kVAr on 230 V, 50 Hz.\n1. Turn kVAr into VAr: Qc = 1.22 × 1000 = 1220 VAr.\n2. Put in the numbers: XC = 230² ÷ 1220.\n3. Square the volts: XC = 52,900 ÷ 1220.\n4. Divide: XC = 43.36 Ω.\n5. Put in the numbers: C = 1 ÷ (2 × π × 50 × 43.36).\n6. Multiply out the bottom: C = 1 ÷ 13,622.\n7. Divide: C = 0.0000734 F, which is 73.4 μF.\n\n**Common mistakes**\n- Expecting the load's watts to fall. The load does the same work. The supply current and kVA fall.[^20] So does the heat lost in the cable.\n- Cancelling a share of the kVAr, such as 95% of it. A power factor of 0.95 is not 95% of the kVAr gone. Work out what must stay, and supply the difference.\n- Putting the power factors straight into the bracket. Turn each one into tan φ first.\n- Mixing up kVA and kVAr. kVA is the apparent power, the slope. kVAr is the reactive power, the upright.\n- Going too big. Past the load's own kVAr, the power factor falls again, leading.[^16]\n- Fitting the capacitor at the board and expecting the load's own cable to carry less."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-pfc"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Low & Medium Voltage Power Factor Correction Capacitors, Harmonic Filters and Line/Load Reactors Brochure",
+    "url": "https://www.gevernova.com/electrification/sites/default/files/2025-11/Low-and-Medium-Voltage-Capacitors-and-Equipment-Brochure-EN-974I-Hybrid-202507-R002.pdf",
+    "quote": "Power companies usually impose a billing penalty when power factor (P.F.) drops below 90% - although this figure could be as high as 95%."
+   },
+   {
+    "n": 2,
+    "title": "Power Factor Correction",
+    "url": "https://www.eca.co.uk/CMSPages/GetFile.aspx?guid=38d1e6c8-ad78-4e99-8745-9fe589d4ef3d",
+    "quote": "Where correction is connected directly onto the motor terminals/motor windings, the output of the capacitor should not exceed 85% of the no-load magnetising kVA of the motor to ensure self excitation does not occur."
+   },
+   {
+    "n": 3,
+    "title": "Power Factor— The Basics - IEA 4E",
+    "url": "https://www.iea-4e.org/wp-content/uploads/publications/2012/01/PowerFactorBasics.pdf",
+    "quote": "Capacitors store KVARS and release energy opposing the reactive energy caused by the inductor. The presence of both a capacitor and inductor in the same circuit results in the continuous alternating transfer of energy between the two."
+   },
+   {
+    "n": 4,
+    "title": "ial Power Factor Analys",
+    "url": "https://www.osti.gov/servlets/purl/654078",
+    "quote": "capacitors can help supply the reactive power closer to the loads"
+   },
+   {
+    "n": 5,
+    "title": "PFC Product Profile 2025",
+    "url": "https://www.tdk-electronics.tdk.com/download/174004/af7615a46f93c0fa639ca0b108748f46/pfc-katalog-pp.pdf",
+    "quote": "Capacitors are used to supply reactive energy to inductive loads. Reactive energy must be produced as closely as possible to the loads to prevent unnecessary flow of current in the network."
+   },
+   {
+    "n": 6,
+    "title": "Power Factor Correction",
+    "url": "https://www.eca.co.uk/CMSPages/GetFile.aspx?guid=38d1e6c8-ad78-4e99-8745-9fe589d4ef3d",
+    "quote": "By installing a capacitor bank to draw capacitive (leading) current, the inductive or lagging element of current can be reduced and the resultant total current (and kVA demand) can be reduced."
+   },
+   {
+    "n": 7,
+    "title": "Power Factor— The Basics - IEA 4E",
+    "url": "https://www.iea-4e.org/wp-content/uploads/publications/2012/01/PowerFactorBasics.pdf",
+    "quote": "Installing capacitors decreases the magnitude of reactive power (KVAR or foam), thus increasing your power factor."
+   },
+   {
+    "n": 8,
+    "title": "Guide for the Design and Production of LV Power Factor Correction Cubicles",
+    "url": "https://download.se.com/files?p_Doc_Ref=PFCED111008EN&p_enDocType=Catalog&p_File_Name=PFCED111008EN_web.pdf",
+    "quote": "QC can be determined from the formula: QC = P. (tanφ - tanφ‘), which is deduced from the diagram."
+   },
+   {
+    "n": 9,
+    "title": "Guide for the Design and Production of LV Power Factor Correction Cubicles",
+    "url": "https://download.se.com/files?p_Doc_Ref=PFCED111008EN&p_enDocType=Catalog&p_File_Name=PFCED111008EN_web.pdf",
+    "quote": "QC : power of the capacitor bank, in kvar P : active power, in kW tanφ: tangent of the phase angle - before compensation, tanφ‘: tangent of the phase angle - after compensation"
+   },
+   {
+    "n": 10,
+    "title": "Power Factor Correction",
+    "url": "https://www.eca.co.uk/CMSPages/GetFile.aspx?guid=38d1e6c8-ad78-4e99-8745-9fe589d4ef3d",
+    "quote": "kvar = kW demand ((tan(cos -1 existing PF) - tan(cos -1 target PF))"
+   },
+   {
+    "n": 11,
+    "title": "ial Power Factor Analys",
+    "url": "https://www.osti.gov/servlets/purl/654078",
+    "quote": "The utility must provide excess capacity in transformers, lines, and generators to accommodate the poor power factor."
+   },
+   {
+    "n": 12,
+    "title": "ial Power Factor Analys",
+    "url": "https://www.osti.gov/servlets/purl/654078",
+    "quote": "Utilities frequently increase the monthly demand charge because of poor power factor. This penalty is to provide economic incentive for the customer to correct the power factor."
+   },
+   {
+    "n": 13,
+    "title": "Guide for the Design and Production of LV Power Factor Correction Cubicles",
+    "url": "https://download.se.com/files?p_Doc_Ref=PFCED111008EN&p_enDocType=Catalog&p_File_Name=PFCED111008EN_web.pdf",
+    "quote": "Installing power factor correction equipment allows the conductors cross-section to be reduced, since less current is absorbed by the compensated installation for the same active power."
+   },
+   {
+    "n": 14,
+    "title": "Low & Medium Voltage Power Factor Correction Capacitors, Harmonic Filters and Line/Load Reactors Brochure",
+    "url": "https://www.gevernova.com/electrification/sites/default/files/2025-11/Low-and-Medium-Voltage-Capacitors-and-Equipment-Brochure-EN-974I-Hybrid-202507-R002.pdf",
+    "quote": "Reduction in Size of Transformers, Cables and Switchgear in New Installations – Thus Less Investment"
+   },
+   {
+    "n": 15,
+    "title": "Power factor correction: A guide for the plant engineer",
+    "url": "https://www.eaton.com/content/dam/eaton/products/low-voltage-power-distribution-controls-systems/power-factor-corrections/portfolio/eaton-pfc-guide-plant-engineer-SA02607001E.pdf",
+    "quote": "Therefore, by adding capacitors, you can add additional kW load to your system without altering the kVA."
+   },
+   {
+    "n": 16,
+    "title": "RUS Bulletin 1724D-112 The Application of Capacitors on Rural ...",
+    "url": "https://www.usda.gov/sites/default/files/guidance-documents/RUS%20Bulletin%201724D-112%20The%20Application%20of%20Capacitors%20on%20Rural%20Electric%20Systems.pdf",
+    "quote": "If the kVAr load on the system becomes less than the kVAr rating of the installed capacitors, a leading power factor will occur."
+   },
+   {
+    "n": 17,
+    "title": "RUS Bulletin 1724D-112 The Application of Capacitors on Rural ...",
+    "url": "https://www.usda.gov/sites/default/files/guidance-documents/RUS%20Bulletin%201724D-112%20The%20Application%20of%20Capacitors%20on%20Rural%20Electric%20Systems.pdf",
+    "quote": "A leading power factor will cause the same losses as a lagging power factor of the same magnitude."
+   },
+   {
+    "n": 18,
+    "title": "RUS Bulletin 1724D-112 The Application of Capacitors on Rural ...",
+    "url": "https://www.usda.gov/sites/default/files/guidance-documents/RUS%20Bulletin%201724D-112%20The%20Application%20of%20Capacitors%20on%20Rural%20Electric%20Systems.pdf",
+    "quote": "Leading system p.f. can, in severe instances, cause generators to become unstable."
+   },
+   {
+    "n": 19,
+    "title": "Power Factor Correction",
+    "url": "https://www.eca.co.uk/CMSPages/GetFile.aspx?guid=38d1e6c8-ad78-4e99-8745-9fe589d4ef3d",
+    "quote": "The equipment will need to be automatically controlled to avoid overcorrection at low loads."
+   },
+   {
+    "n": 20,
+    "title": "Power factor correction: A guide for the plant engineer",
+    "url": "https://www.eaton.com/content/dam/eaton/products/low-voltage-power-distribution-controls-systems/power-factor-corrections/portfolio/eaton-pfc-guide-plant-engineer-SA02607001E.pdf",
+    "quote": "Power factor correction capacitors increase system current-carrying capacity . Raising the power factor on a kW load reduces kVA."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: triangle -->\n<style>\n/* The triangle canvas's drawing roles: every colour is a kit role, so dark mode follows. The shared reference arrow\n   is ink, each part's own arrow and side teal (a capacitor's magenta, cat3, labelled), the sum (the slope) navy. */\n#scene text { font-family: var(--k-font); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tc { font-size: 16px; font-weight: 600; fill: var(--k-cat3); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tsd { font-size: 16px; font-weight: 600; fill: var(--k-ink); }\n#scene .tsc { font-size: 16px; font-weight: 600; fill: var(--k-cat3); }\n#scene .tsl { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .qs { font-size: 17px; font-weight: 800; fill: var(--k-ink); }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n/* The arrows: the reference (thin ink), each part's (teal; a capacitor's magenta), the sum (navy). */\n#scene .armRef { stroke: var(--k-ink); stroke-width: 1.8; stroke-linecap: round; }\n#scene .armRefh { fill: var(--k-ink); }\n#scene .armR, #scene .armX { stroke: var(--k-accent); stroke-width: 4; stroke-linecap: round; }\n#scene .armRh, #scene .armXh { fill: var(--k-accent); }\n#scene .armC { stroke: var(--k-cat3); stroke-width: 4; stroke-linecap: round; }\n#scene .armCh { fill: var(--k-cat3); }\n#scene .armS { stroke: var(--k-accent2); stroke-width: 4; stroke-linecap: round; }\n#scene .armSh { fill: var(--k-accent2); }\n/* The triangles' sides. */\n#scene .sideR, #scene .sideX { stroke: var(--k-accent); stroke-width: 3.4; stroke-linecap: round; }\n#scene .sideC { stroke: var(--k-cat3); stroke-width: 3.4; stroke-linecap: round; }\n#scene .slope { stroke: var(--k-accent2); stroke-width: 3.8; stroke-linecap: round; }\n#scene .join { stroke: var(--k-muted); stroke-width: 1.4; }\n#scene .rt { fill: none; stroke: var(--k-ink); stroke-width: 1.4; }\n#scene .arc { fill: none; stroke: var(--k-accent2); stroke-width: 1.8; }\n/* The rule's triangle (Module 1's). */\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.2; stroke-linejoin: round; }\n#scene .tlets { font-size: 19px; font-weight: 800; fill: var(--k-ink); }\n#scene .cover { fill: var(--k-accent2); }\n#scene .trule { font-size: 20px; font-weight: 700; fill: var(--k-accent2); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The triangle canvas: Module 5's phasors added tip to tail (Single-phase AC circuits and phasors), lessons i3, i4, i7 =====\n   On the left, a phasor diagram frozen at one moment; on the right, the same arrows laid into a right-angled triangle.\n   The shared quantity is the thin flat reference arrow (ink), each part's own arrow is teal (a capacitor's magenta),\n   and the sum, the slope, is navy. Each side carries its value; the rule's triangle may sit underneath. Three circuits:\n     series (i3): a heater R and a coil (or a capacitor) of reactance X in series on the supply. The current I is the\n       flat reference; the heater's voltage VR lies along it; the coil's voltage VL starts at VR's tip and points\n       straight up (a capacitor's VC straight down); the supply V runs from the start to the last tip, always 230 V.\n       Right: the impedance triangle, R flat, X upright, Z the slope: the voltage triangle with each side ÷ I. An arc\n       marks φ in both. Readouts: the current, the two voltages added as plain numbers, φ.\n     parallel (i4): a heater, a coil and a capacitor in parallel, each switched in or out. The supply V is the flat\n       reference; the heater's current IR lies along it, the coil's IL points straight down (lags 90°), the\n       capacitor's IC straight up (leads 90°). Right: the current triangle, IR flat, IL and IC sharing the upright\n       (IL down from IR's tip, IC up beside it from IL's tip), the supply current I the slope.\n     pfc (i7): a lagging load (a fluorescent fitting) and a capacitor switched in stages across it. Left: V flat, the\n       fitting's current lagging by φ1, the capacitor's current straight up from its tip, the supply current from the\n       start to the end. Right: the power triangle, P flat (W), the fitting's Q up (VAr), the capacitor's VAr down\n       beside it, the supply's S the slope (VA). Past the fitting's VAr the slope goes below the base: leading.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file; a slider's range is fixed when made):\n     V                          the supply in V RMS (default 230)\n     R                          series: the heater's resistance in Ω (default 30)\n     X: {min, max, step, value} series: the reactance slider in Ω (default 0 to 80 in 5 Ω steps, opening on 40)\n     RP, XL, XC                 parallel: the heater's resistance and the coil's and the capacitor's reactance in Ω\n                                (defaults 23, 46 and 57.5: 10 A, 5 A and 4 A on 230 V)\n     P, pf                      pfc: the load's real power in W and its power factor, lagging (defaults 69 and 0.6:\n                                0.5 A, 92 VAr, 115 VA on 230 V)\n     stage, stages              pfc: one capacitor stage's VAr and the most stages (defaults 46 and 4)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     circuit    'series' (default) | 'parallel' | 'pfc'\n     controls   what Dan may use: series 'X' (the reactance slider) and 'part' (Coil / Capacitor);\n                parallel 'heater', 'coil', 'cap' (a switch for each branch); pfc 'n' (the capacitor stages slider)\n                (defaults: series ['X', 'part'], parallel ['heater', 'coil', 'cap'], pfc ['n'])\n     X          series: the reactance on entering, in Ω (left out: kept as it was)\n     from       series, on a quiz step: while the question is open, the picture is drawn at X = from (the opening\n                picture he predicts from); a right answer or Why? redraws it at the step's X\n     part       series: 'L' (default, a coil: its voltage up, V leads I) | 'C' (a capacitor: its voltage down, V lags I)\n     on         parallel: the branches switched in on entering, any of 'R', 'L', 'C' (default ['R', 'L'])\n     RP, XL, XC parallel: this step's heater resistance or reactances in Ω, for a \"now you\" (default the lesson's)\n     n          pfc: the capacitor stages switched in on entering, 0 to stages (default 0)\n     phasor     false: the phasor diagram left out (the triangle alone; pfc draws it 1.6 times larger)\n     triangle   false: the triangle left out (the phasor diagram alone)\n     rule       a rule's triangle in a band underneath: 'VIR', 'VIX' and 'VIZ' (V on top, I and R, X or Z side by side),\n                'TOA' (O on top, T and A side by side: O = T × A), 'SOH', 'CAH', 'SVI' (S = V × I)\n     cover      with rule: the corner under a card, the rule left read out (\"I = V ÷ Z\", \"one over: divide\")\n     readouts   the card's readouts, any of: series 'I' (the current), 'sum' (the two voltages added as plain\n                numbers), 'phi' (φ, \"53.1°, V leads I\"); parallel 'sum' (the branch currents added as plain\n                numbers), 'phi', 'Z' (the circuit's impedance, V ÷ I); pfc 'I' (the supply current), 'pf' (the\n                power factor, \"0.83 lagging\") (default none). The rest have their homes on the drawing.\n     ask        what the open question asks; its place shows \"?\" and nothing that gives it away shows:\n                series 'V' | 'VR' | 'VX' | 'R' | 'X' (the X label and the slider) | 'Z' |\n                'way' (which way the upright points: no upright, slope or φ arc in either picture, the layout the\n                same above and below the line, the upright's size as \"X 60 Ω\" in ink with a \"which way ?\" tag);\n                parallel 'IR' | 'IL' | 'IC' | 'I' (the supply current, the slope; the branch labels lose their values,\n                and with the heater off the supply's own arrow is left out);\n                pfc 'P' | 'Qf' (the fitting's VAr) | 'Qc' (the capacitor's VAr) | 'S' |\n                'lead' (which way the slope goes: the supply current, S, φ and the capacitor's arrows hidden, its\n                VAr label beside the top of the fitting's arrow, a \"which way ?\" tag);\n                any readout's id ('I', 'sum', 'phi', 'Z', 'pf'): the card shows its readout as \"?\".\n   LAYOUT       parallel with the heater off: the coil's and the capacitor's arrows stand 16 apart, and the supply\n                current is its own upright arrow off to the right. φ's label sits in its wedge, or under the base\n                when the wedge is too narrow; under 25° it is left out if no spot is clear.\n   HEIGHT       series about 650 px with the slider, the buttons and three readouts; parallel about 530 to 610 px;\n                pfc about 480 px; the rule's band adds about 80 px.\n*/\nconst CANVAS = (function () {\n  // ---- constants: every number on the canvas is a control, one of these, or worked by a rule shown ----\n  var RAD = Math.PI / 180;\n  var LX = 56, RXO = 318;            // the phasor diagram's origin, and the triangle's (x); y is set per step\n  var LW = 180, RW = 150, VH = 120;  // longest flat arrow on the left, widest flat side on the right, tallest upright\n  var PFC_BIG = 1.6, PFC_BIGX = 190; // pfc with the phasor left out: the power triangle 1.6 times larger, its base from x = 190\n\n  var cfg, card, svg, art, cX, cPart, cHeat, cCoil, cCap, cN;\n  var RO = {};   // the readouts by output id\n  var last = null;\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function num(v) {\n    if (!isFinite(v)) return '—';\n    if (Math.abs(v) < 1e-9) return '0';\n    var s = String(+(+v).toPrecision(3));\n    if (/e/.test(s)) s = (+v).toFixed(6).replace(/0+$/, '').replace(/\\.$/, '');\n    return s.replace('-', '−');\n  }\n  function amps(v) { return Math.abs(v) < 1 ? String(+(+v).toFixed(2)) + ' A' : num(v) + ' A'; }   // 0.36 A, 0.3 A; 4.6 A, 11.2 A\n  function degs(d) { return num(Math.round(d * 10) / 10) + '°'; }\n\n  // ---- the model ----\n  function S() { return card ? card.state() || {} : {}; }\n  function circuitOf(s) { return s.circuit === 'parallel' || s.circuit === 'pfc' ? s.circuit : 'series'; }\n  function branchVals(s) { return { R: +(s.RP || cfg.RP), XL: +(s.XL || cfg.XL), XC: +(s.XC || cfg.XC) }; }\n  function series(R, X, part) {\n    var Z = Math.sqrt(R * R + X * X), I = cfg.V / Z;\n    return { Z: Z, I: I, VR: I * R, VX: I * X, sum: I * R + I * X, phiv: Math.atan2(X, R) / RAD, lead: part === 'C' ? -1 : 1 };\n  }\n  function parallel(b, on) {\n    var IR = on.R ? cfg.V / b.R : 0, IL = on.L ? cfg.V / b.XL : 0, IC = on.C ? cfg.V / b.XC : 0, net = IL - IC;\n    var I = Math.sqrt(IR * IR + net * net);\n    return { IR: IR, IL: IL, IC: IC, net: net, I: I, sum: IR + IL + IC, Z: I > 1e-12 ? cfg.V / I : 0, phiv: Math.atan2(Math.abs(net), IR) / RAD };\n  }\n  function pfc(n) {\n    var P = cfg.P, Qf = P * Math.tan(Math.acos(cfg.pf)), Qc = n * cfg.stage, Qn = Qf - Qc, Sva = Math.sqrt(P * P + Qn * Qn);\n    return { P: P, Qf: Qf, Qc: Qc, Qn: Qn, S: Sva, I: Sva / cfg.V, If: P / (cfg.V * cfg.pf), pfv: P / Sva, phiv: Math.atan2(Math.abs(Qn), P) / RAD };\n  }\n  function sideOf(lead, phiv) { return phiv < 0.05 ? '' : lead > 0 ? ' lagging' : ' leading'; }\n  // Every output is there in every circuit (0 or '' where it does not apply), so each readout always has its value.\n  // The supply current the parallel triangle prints is Is, not I: the I readout belongs to series and pfc.\n  function solve(p) {\n    var s = S(), c = circuitOf(s), o, out = { I: 0, sum: 0, phi: '', Zp: 0, pf: '' };\n    if (c === 'series') {\n      o = series(cfg.R, +p.X, p.part === 'C' ? 'C' : 'L');\n      out.I = o.I; out.sum = o.sum;\n      out.phi = degs(o.phiv) + (o.phiv < 0.05 ? '' : o.lead > 0 ? ', V leads I' : ', V lags I');\n    } else if (c === 'parallel') {\n      o = parallel(branchVals(s), { R: !!p.heater, L: !!p.coil, C: !!p.cap });\n      out.sum = o.sum; out.Zp = o.Z;   // 0 with nothing switched in: no current (the readout says so)\n      out.phi = degs(o.phiv) + (o.phiv < 0.05 ? '' : o.net > 0 ? ', I lags V' : ', I leads V');\n      o.Is = o.I;\n    } else {\n      o = pfc(+p.n);\n      out.I = o.I;\n      out.pf = K.fmt(o.pfv, { decimals: 2 }) + sideOf(o.Qn >= 0 ? 1 : -1, o.phiv);\n    }\n    // The drawing's own numbers ride along under names no readout uses.\n    Object.keys(o).forEach(function (k) { if (!(k in out)) out['d' + k] = o[k]; });\n    return out;\n  }\n  function drawn(o) { var d = {}; Object.keys(o).forEach(function (k) { if (k.charAt(0) === 'd') d[k.slice(1)] = o[k]; }); return d; }\n\n  // ---- drawing helpers ----\n  function want(s) { var c = circuitOf(s); return s.controls || (c === 'series' ? ['X', 'part'] : c === 'parallel' ? ['heater', 'coil', 'cap'] : ['n']); }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function tagW(text) { return Math.round(String(text).length * 9.2 + 18); }\n  function askTag(g, x, y, w, text, anchor) {\n    var x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2;\n    add(g, 'rect', { class: 'askbox', x: r1(x0), y: r1(y - 14), width: w, height: 28, rx: 7 });\n    add(g, 'text', { class: 'qs', x: r1(x0 + w / 2), y: r1(y + 6), 'text-anchor': 'middle' }, text);\n  }\n  // Every drawn line is noted (segs), so labels can be placed clear of them and of each other (placed).\n  var segs = [], placed = [], pend = [];\n  function seg(p, q) { segs.push([p[0], p[1], q[0], q[1]]); }\n  function line(g, cls, p, q) { add(g, 'line', { class: cls, x1: r1(p[0]), y1: r1(p[1]), x2: r1(q[0]), y2: r1(q[1]) }); seg(p, q); }\n  function arrow(g, cls, p, q, head) {\n    var dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), h = head || 11;\n    if (L < 1.5) return false;\n    seg(p, q);\n    if (L < h + 2) { add(g, 'line', { class: cls, x1: r1(p[0]), y1: r1(p[1]), x2: r1(q[0]), y2: r1(q[1]) }); return true; }\n    var ux = dx / L, uy = dy / L, bx = q[0] - ux * h, by = q[1] - uy * h, w = h * 0.5;\n    add(g, 'line', { class: cls, x1: r1(p[0]), y1: r1(p[1]), x2: r1(bx + ux), y2: r1(by + uy) });\n    add(g, 'path', { class: cls + 'h', d: 'M' + r1(q[0]) + ' ' + r1(q[1]) + 'L' + r1(bx - uy * w) + ' ' + r1(by + ux * w) + 'L' + r1(bx + uy * w) + ' ' + r1(by - ux * w) + 'Z' });\n    return true;\n  }\n  // ---- labels: each asks for a few spots, best first; it takes the first clear of every line and label ----\n  // lab(g, cls, key, text, [[x, y, anchor], ...]): while `key` is asked, a \"key ?\" tag goes there instead.\n  function lab(g, cls, key, text, cands) { pend.push({ g: g, cls: cls, key: key, text: text, cands: cands }); }\n  function boxOf(text, x, y, anchor, tag) {\n    var w = tag ? tagW(text) : String(text).length * 8.8 + 2, x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;\n    return tag ? { x0: x0, x1: x0 + w, y0: y - 20, y1: y + 8 } : { x0: x0, x1: x0 + w, y0: y - 13, y1: y + 4 };\n  }\n  function cross(a, b, c, d) {   // do segments ab and cd cross?\n    var o = function (p, q, r) { return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); };\n    return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0;\n  }\n  function hits(sg, bx) {\n    var a = [sg[0], sg[1]], b = [sg[2], sg[3]], m = 2, B = { x0: bx.x0 - m, x1: bx.x1 + m, y0: bx.y0 - m, y1: bx.y1 + m };\n    var inside = function (p) { return p[0] > B.x0 && p[0] < B.x1 && p[1] > B.y0 && p[1] < B.y1; };\n    if (inside(a) || inside(b)) return true;\n    var c = [[B.x0, B.y0], [B.x1, B.y0], [B.x1, B.y1], [B.x0, B.y1]];\n    for (var i = 0; i < 4; i++) if (cross(a, b, c[i], c[(i + 1) % 4])) return true;\n    return false;\n  }\n  function badness(bx) {\n    var n = 0;\n    if (bx.x0 < 2 || bx.x1 > 558 || bx.y0 < 2) n += 20;\n    placed.forEach(function (q) { if (bx.x0 < q.x1 + 4 && bx.x1 > q.x0 - 4 && bx.y0 < q.y1 + 2 && bx.y1 > q.y0 - 2) n += 10; });\n    segs.forEach(function (sg) { if (hits(sg, bx)) n += 5; });\n    return n;\n  }\n  function placeAll(ask) {\n    // Labels marked late (φ) go after the rest; an optional one is left out when it has no clear spot.\n    pend.filter(function (L) { return !L.late; }).concat(pend.filter(function (L) { return L.late; })).forEach(function (L) {\n      var tag = !!L.key && ask === L.key, text = tag ? L.key + ' ?' : L.text, best = null;\n      for (var i = 0; i < L.cands.length; i++) {\n        var c = L.cands[i], bx = boxOf(text, c[0], c[1], c[2], tag), bad = badness(bx);\n        if (!best || bad < best.bad) best = { c: c, bx: bx, bad: bad };\n        if (!bad) break;\n      }\n      if (L.optional && best.bad) return;\n      placed.push(best.bx);\n      if (tag) askTag(L.g, best.c[0], best.c[1] - 6, tagW(text), text, best.c[2] === 'middle' ? null : best.c[2]);\n      else add(L.g, 'text', { class: L.cls, x: r1(best.c[0]), y: r1(best.c[1]), 'text-anchor': best.c[2] }, text);\n    });\n    pend = [];\n  }\n  // Spots off a sloping line a→b: beside its middle on the side n points to, then near its far end b.\n  function slopeSpots(a, b, n) {\n    var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], anchor = n[0] < -0.3 ? 'end' : n[0] > 0.3 ? 'start' : 'middle';\n    var dy = function (ny) { return ny > 0.3 ? 14 : ny < -0.3 ? -2 : 5; };\n    var out = [[m[0] + 14 * n[0], m[1] + 14 * n[1] + dy(n[1]), anchor]];\n    var q = [a[0] + 0.72 * (b[0] - a[0]), a[1] + 0.72 * (b[1] - a[1])];\n    out.push([q[0] + 14 * n[0], q[1] + 14 * n[1] + dy(n[1]), anchor]);\n    q = [a[0] + 0.3 * (b[0] - a[0]), a[1] + 0.3 * (b[1] - a[1])];\n    out.push([q[0] + 14 * n[0], q[1] + 14 * n[1] + dy(n[1]), anchor]);\n    out.push([m[0] + 22 * n[0], m[1] + 22 * n[1] + dy(n[1]), anchor]);\n    return out;\n  }\n  // The left-hand normal of a→b, turned to point away from a given point (the triangle's other corner).\n  function awayFrom(a, b, c) {\n    var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, n = [dy / L, -dx / L];\n    var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];\n    if (n[0] * (c[0] - m[0]) + n[1] * (c[1] - m[1]) > 0) n = [-n[0], -n[1]];\n    return n;\n  }\n  // Spots beside an upright from (x, ya) to (x, yb): right of its middle, near each end, then left.\n  function uprightSpots(x, ya, yb, right) {\n    var m = (ya + yb) / 2, lo = Math.min(ya, yb), hi = Math.max(ya, yb), r = right === false ? [] : [[x + 10, m + 6, 'start'], [x + 10, lo + 16, 'start'], [x + 10, hi - 2, 'start']];\n    var l = [[x - 10, m + 6, 'end'], [x - 10, lo + 16, 'end'], [x - 10, hi - 2, 'end']];\n    return right === false ? l.concat([[x + 10, m + 6, 'start']]) : r.concat(l);\n  }\n  function arc(g, O, toDeg, up, r) {   // an arc from the flat line to a line toDeg above (up) or below it, \"φ\" in its wedge\n    if (toDeg < 3) return;\n    var t = toDeg * RAD * (up ? 1 : -1), q = [O[0] + r * Math.cos(t), O[1] - r * Math.sin(t)];\n    add(g, 'path', { class: 'arc', d: 'M' + (O[0] + r) + ' ' + O[1] + 'A' + r + ' ' + r + ' 0 0 ' + (up ? 0 : 1) + ' ' + r1(q[0]) + ' ' + r1(q[1]) });\n    for (var k = 0; k < 4; k++) { var t0 = t * k / 4, t1 = t * (k + 1) / 4; seg([O[0] + r * Math.cos(t0), O[1] - r * Math.sin(t0)], [O[0] + r * Math.cos(t1), O[1] - r * Math.sin(t1)]); }\n    // φ's label: in the wedge when it is wide enough to be clear of the slope; else under the base (the far side of\n    // the flat line from the wedge). Placed after every other label; under 25° it is left out if no spot is clear.\n    var h = t / 2, c = [];\n    if (toDeg > 16) c.push([O[0] + (r + 13) * Math.cos(h), O[1] - (r + 13) * Math.sin(h) + 6, 'middle']);\n    var yb = up ? O[1] + 20 : O[1] - 8;\n    c.push([O[0] + r * 0.6, yb, 'middle'], [O[0] + r + 8, yb, 'middle'], [O[0] - 8, O[1] + 6, 'end']);\n    pend.push({ g: g, cls: 'tn', key: '', text: 'φ', cands: c, late: true, optional: toDeg < 25 });\n  }\n  function rtMark(g, corner, dirUp, dirLeft) {   // a right-angle mark in the corner, into the triangle\n    var sx = dirLeft ? -9 : 9, sy = dirUp ? -9 : 9;\n    add(g, 'path', { class: 'rt', d: 'M' + r1(corner[0] + sx) + ' ' + r1(corner[1]) + 'V' + r1(corner[1] + sy) + 'H' + r1(corner[0]) });\n  }\n\n  // ---- the rule's triangle (Module 1's drawTriangle; CLAUDE.md: three single values only), its rule read beside it ----\n  var RULES = { VIR: ['V', 'I', 'R'], VIX: ['V', 'I', 'X'], VIZ: ['V', 'I', 'Z'], TOA: ['O', 'T', 'A'], SOH: ['O', 'S', 'H'], CAH: ['A', 'C', 'H'], SVI: ['S', 'V', 'I'] };\n  function ruleText(L3, cov) {\n    var top = L3[0], lf = L3[1], rt = L3[2];\n    return !cov || cov === top ? top + ' = ' + lf + ' × ' + rt : cov === lf ? lf + ' = ' + top + ' ÷ ' + rt : rt + ' = ' + top + ' ÷ ' + lf;\n  }\n  function drawRule(g, name, cover, cx, ty) {\n    var L3 = RULES[name];\n    if (!L3) return ty;\n    var top = L3[0], lf = L3[1], rt = L3[2], cov = cover != null && L3.indexOf(String(cover)) >= 0 ? String(cover) : '';\n    var w = 120, h = 86, mid = ty + h * 0.52, bot = ty + h;\n    add(g, 'path', { class: 'tri', d: 'M' + cx + ' ' + ty + 'L' + (cx + w / 2) + ' ' + bot + 'L' + (cx - w / 2) + ' ' + bot + 'Z' });\n    add(g, 'line', { class: 'tri', x1: r1(cx - w * 0.27), y1: r1(mid), x2: r1(cx + w * 0.27), y2: r1(mid) });\n    add(g, 'line', { class: 'tri', x1: cx, y1: r1(mid), x2: cx, y2: bot });\n    var spots = {}; spots[top] = [cx, mid - 9]; spots[lf] = [cx - w * 0.22, bot - 11]; spots[rt] = [cx + w * 0.22, bot - 11];\n    [top, lf, rt].forEach(function (k) {\n      var at = spots[k];\n      if (k === cov) add(g, 'rect', { class: 'cover', x: r1(at[0] - 15), y: r1(at[1] - 17), width: 30, height: 22, rx: 6 });\n      else add(g, 'text', { class: 'tlets', x: r1(at[0]), y: r1(at[1]), 'text-anchor': 'middle' }, k);\n    });\n    var tx = cx + w / 2 + 24;\n    add(g, 'text', { class: 'ta', x: r1(tx), y: r1(ty + 22) }, cov ? 'cover ' + cov : 'the triangle');\n    add(g, 'text', { class: 'trule', x: r1(tx), y: r1(ty + 52) }, ruleText(L3, cov));\n    if (cov) add(g, 'text', { class: 'tm', x: r1(tx), y: r1(ty + 78) }, cov === top ? 'side by side: multiply' : 'one over: divide');\n    return bot;\n  }\n\n  // ---- series: the voltage phasors (left) and the impedance triangle (right) ----\n  function drawSeries(L, R, o, s, ask, y0, up) {\n    var dir = up ? -1 : 1, kv = cfg.kv, kz = cfg.kz, capx = s.partNow === 'C', xName = capx ? 'VC' : 'VL', Xn = capx ? 'XC' : 'XL';\n    var xcls = capx ? 'armC' : 'armX', scls = capx ? 'sideC' : 'sideX', tcls = capx ? 'tsc' : 'tsd';\n    var away = up ? 24 : -10, near = up ? -14 : 28;   // under the flat line (away from the triangle), or over it\n    var way = ask === 'way';   // which way the upright points is the question: no upright, slope or arc anywhere\n    var later = [];            // the phasor's labels, placed after the triangle's so the triangle's keep their spots\n    if (s.phasor !== false) {\n      var O = [LX, y0], tipR = [LX + o.VR * kv, y0], tip = [tipR[0], y0 + dir * o.VX * kv], Iend = [LX + LW + 24, y0];\n      arrow(L, 'armRef', O, Iend, 10);\n      arrow(L, 'armR', O, tipR);\n      later.push([L, 'tb', '', 'I', [[Iend[0] + 6, y0 + 6, 'start'], [Iend[0], y0 + (up ? 24 : -10), 'end']]]);\n      later.push([L, 'tsd', 'VR', 'VR ' + num(o.VR) + ' V', [[LX + o.VR * kv / 2, y0 + away, 'middle'], [LX + 6, y0 + away, 'start']]]);\n      if (!way) {\n        arc(L, O, o.phiv, up, 34);\n        arrow(L, xcls, tipR, tip);\n        arrow(L, 'armS', O, tip);\n        // A short upright: right of its foot, then over (or under) its tip, then left of it.\n        var vxS = [[tip[0] + 8, y0 + near, 'start'], [tip[0], tip[1] + (up ? -12 : 24), 'middle'], [tip[0] - 8, tip[1] + (up ? -4 : 16), 'end']];\n        var ups = uprightSpots(tip[0], y0, tip[1]);\n        later.push([L, tcls, 'VX', xName + ' ' + num(o.VX) + ' V', o.VX * kv < 24 ? vxS.concat(ups) : ups.concat(vxS)]);\n        later.push([L, 'tsl', 'V', 'V ' + num(cfg.V) + ' V', [[tip[0] - 8, tip[1] + (up ? -8 : 20), 'end']].concat(slopeSpots(O, tip, awayFrom(O, tip, tipR)))]);\n      }\n    }\n    if (s.triangle !== false) {\n      var Q = [s.phasor === false ? 200 : way ? RXO - 20 : RXO, y0], cR = [Q[0] + cfg.R * kz, y0], cX2 = [cR[0], y0 + dir * (+o.X) * kz];\n      line(R, 'sideR', Q, cR);\n      lab(R, 'tsd', 'R', 'R ' + num(cfg.R) + ' Ω', [[(Q[0] + cR[0]) / 2, y0 + away, 'middle'], [Q[0], y0 + away, 'start']]);\n      if (way) {\n        // The upright's size in ink, with no direction, and the question beside it.\n        add(R, 'text', { class: 'tsd', x: r1(cR[0] + 10), y: r1(y0 + 6), 'text-anchor': 'start' }, 'X ' + num(+o.X) + ' Ω');\n        placed.push(boxOf('X ' + num(+o.X) + ' Ω', cR[0] + 10, y0 + 6, 'start'));\n        var wx = cR[0] + 10 + boxOf('X ' + num(+o.X) + ' Ω', 0, 0, 'start').x1 + 8;\n        askTag(R, wx, y0, tagW('which way ?'), 'which way ?', 'start');\n        placed.push(boxOf('which way ?', wx, y0 + 6, 'start', true));\n      } else {\n        if (Math.abs(cX2[1] - y0) > 1) line(R, scls, cR, cX2);\n        line(R, 'slope', Q, cX2);\n        if (Math.abs(cX2[1] - y0) > 16) rtMark(R, cR, up, true);\n        arc(R, Q, o.phiv, up, 26);\n        var xS = [[cR[0] + 8, y0 + near, 'start']], upx = uprightSpots(cR[0], y0, cX2[1]);\n        lab(R, tcls, 'X', Xn + ' ' + num(+o.X) + ' Ω', +o.X * kz < 24 ? xS.concat(upx) : upx.concat(xS));\n        lab(R, 'tsl', 'Z', 'Z ' + num(o.Z) + ' Ω', [[cX2[0] - 8, cX2[1] + (up ? -8 : 20), 'end']].concat(slopeSpots(Q, cX2, awayFrom(Q, cX2, cR))));\n      }\n    }\n    later.forEach(function (a) { lab.apply(null, a); });\n  }\n\n  // ---- parallel: the branch currents from one point (left) and the current triangle (right) ----\n  function drawParallel(L, R, o, s, ask, y0) {\n    var ki = cfg.ki, O = [LX, y0];\n    if (s.phasor !== false) {\n      var Vend = [LX + LW + 24, y0];\n      arrow(L, 'armRef', O, Vend, 10);\n      if (o.IR > 0) arrow(L, 'armR', O, [LX + o.IR * ki, y0]);\n      if (o.IL > 0) arrow(L, 'armX', O, [LX, y0 + o.IL * ki]);\n      if (o.IC > 0) arrow(L, 'armC', O, [LX, y0 - o.IC * ki]);\n      lab(L, 'tb', '', 'V ' + num(cfg.V) + ' V', [[Vend[0], y0 - 10, 'end'], [Vend[0], y0 + 24, 'end']]);\n      if (o.IR > 0) lab(L, 'ta', '', 'IR', [[LX + o.IR * ki / 2, y0 + 24, 'middle'], [LX + o.IR * ki / 2, y0 - 10, 'middle']]);\n      if (o.IL > 0) lab(L, 'ta', '', 'IL', [[LX + 10, y0 + o.IL * ki - 2, 'start'], [LX - 10, y0 + o.IL * ki - 2, 'end']]);\n      if (o.IC > 0) lab(L, 'tc', '', 'IC', [[LX + 10, y0 - o.IC * ki + 14, 'start'], [LX - 10, y0 - o.IC * ki + 14, 'end']]);\n    }\n    if (s.triangle !== false) {\n      var Q = [s.phasor === false ? 180 : RXO, y0], xt = Q[0] + o.IR * ki, both = o.IL > 0 && o.IC > 0, off = both ? 6 : 0;\n      var end = [xt, y0 + o.net * ki], yL = y0 + o.IL * ki, flat = Math.abs(o.net * ki) <= 14;\n      // While the supply current is asked, the branch labels carry names only: the task gives the values it means him to use.\n      var val = function (v) { return ask === 'I' ? '' : ' ' + amps(v); };\n      if (o.IR > 0) {\n        line(R, 'sideR', Q, [xt, y0]);\n        if (o.IL > 0) arrow(R, 'armX', [xt - off, y0], [xt - off, yL]);\n        if (both) line(R, 'join', [xt - off + 2, yL], [xt + off - 2, yL]);\n        if (o.IC > 0) arrow(R, 'armC', [xt + off, yL], [xt + off, end[1]]);\n        if (o.Is > 1e-9) arrow(R, 'armS', Q, end);\n        if (Math.abs(o.net * ki) > 16) rtMark(R, [xt, y0], o.net < 0, true);\n        arc(R, Q, o.phiv, o.net < 0, 26);\n        var sideIR = o.net * ki > 14 ? -10 : 24;   // IR's value on the side away from the slope\n        lab(R, 'tsd', 'IR', 'IR' + val(o.IR), [[(Q[0] + xt) / 2, y0 + sideIR, 'middle'], [(Q[0] + xt) / 2, y0 + (sideIR < 0 ? 24 : -10), 'middle']]);\n        var Itext = 'I ' + (o.Is > 1e-9 ? amps(o.Is) : '0 A');\n        if (o.Is > 1e-9 && !flat) lab(R, 'tsl', 'I', Itext, slopeSpots(Q, end, awayFrom(Q, end, [xt, y0])).concat([[Q[0] - 6, y0 + 6, 'end']]));\n        else lab(R, 'tsl', 'I', Itext, [[(Q[0] + xt) / 2, y0 + (sideIR < 0 ? 24 : -10), 'middle'], [Q[0] - 6, y0 + 6, 'end'], [xt + off + 12, end[1] + 6, 'start']]);\n        if (o.IL > 0) lab(R, 'tsd', 'IL', 'IL' + val(o.IL), both ? uprightSpots(xt - off, y0, yL, false) : uprightSpots(xt, y0, yL));\n        if (o.IC > 0) lab(R, 'tsc', 'IC', 'IC' + val(o.IC), uprightSpots(xt + off, yL, end[1]));\n      } else {\n        // No heater: the coil's and the capacitor's arrows stand 16 apart, each label on its own side, and the supply\n        // current is its own upright arrow off to the right (left out while it is asked: its length would say it).\n        var x0 = Q[0] + 30, xC = both ? x0 + 16 : x0, xI = xC + 96, yE = y0 + o.net * ki;\n        if (o.IL > 0) arrow(R, 'armX', [x0, y0], [x0, yL]);\n        if (both) line(R, 'join', [x0 + 2, yL], [xC - 2, yL]);\n        if (o.IC > 0) arrow(R, 'armC', [xC, o.IL > 0 ? yL : y0], [xC, yE]);\n        var drawI = o.Is > 1e-9 && ask !== 'I' && Math.abs(yE - y0) >= 1.5;\n        if (drawI) arrow(R, 'armS', [xI, y0], [xI, yE]);\n        var mI = drawI ? (y0 + yE) / 2 : y0;\n        lab(R, 'tsl', 'I', 'I ' + (o.Is > 1e-9 ? amps(o.Is) : '0 A'), [[xI + 10, mI + 6, 'start'], [xI, y0 + (o.net > 0 ? -10 : 24), 'middle'], [xI + 10, y0 + 6, 'start']]);\n        if (o.IL > 0) lab(R, 'tsd', 'IL', 'IL' + val(o.IL), uprightSpots(x0, y0, yL, false));\n        if (o.IC > 0) lab(R, 'tsc', 'IC', 'IC' + val(o.IC), uprightSpots(xC, o.IL > 0 ? yL : y0, yE));\n      }\n    }\n  }\n\n  // ---- pfc: the currents (left) and the power triangle (right) ----\n  function drawPfc(L, R, o, s, ask, y0) {\n    var ki = cfg.kiPfc, kp = cfg.kp * (s.phasor === false ? PFC_BIG : 1), O = [LX, y0], f1 = Math.acos(cfg.pf), hideDir = ask === 'lead';\n    if (s.phasor !== false) {\n      var Vend = [LX + LW + 24, y0];\n      arrow(L, 'armRef', O, Vend, 10);\n      var tf = [LX + o.If * ki * Math.cos(f1), y0 + o.If * ki * Math.sin(f1)], tc = [tf[0], tf[1] - (o.Qc / cfg.V) * ki];\n      arrow(L, 'armR', O, tf);\n      // While \"which way\" is asked, the capacitor's arrow is left out too: where it ends would give the answer away.\n      if (o.Qc > 0 && !hideDir) arrow(L, 'armC', tf, tc);\n      if (!hideDir) arrow(L, 'armS', O, tc);\n      lab(L, 'tb', '', 'V ' + num(cfg.V) + ' V', [[Vend[0], y0 - 10, 'end'], [Vend[0], y0 + 24, 'end']]);\n      lab(L, 'ta', '', 'fitting', [[tf[0] + 12, tf[1] + 6, 'start'], [tf[0] + 12, tf[1] - 8, 'start'], [tf[0] - 12, tf[1] + 14, 'end']]);\n      if (o.Qc > 0 && !hideDir) lab(L, 'tc', '', 'capacitor', uprightSpots(tf[0], tf[1], tc[1]).map(function (c) { return [c[0] + (c[2] === 'start' ? 2 : 0), c[1], c[2]]; }));\n      if (!hideDir) {\n        var n = Math.abs(tc[1] - y0) < 10 ? [0, -1] : awayFrom(O, tc, tf);\n        lab(L, 'tn', '', 'supply', slopeSpots(O, tc, n).concat([[LX - 8, y0 + 6, 'end']]));\n      }\n    }\n    if (s.triangle !== false) {\n      var Q = [s.phasor === false ? PFC_BIGX : RXO, y0], xt = Q[0] + o.P * kp, topF = y0 - o.Qf * kp, endY = y0 - o.Qn * kp, end = [xt, endY];\n      // `below` (the slope under the base) moves labels; while \"which way\" is asked it is taken as false, so they don't tell.\n      var below = !hideDir && o.Qn * kp < -14, flat = Math.abs(o.Qn * kp) <= 14, capOn = o.Qc > 0 && !hideDir, off = capOn ? 6 : 0;\n      line(R, 'sideR', Q, [xt, y0]);\n      arrow(R, 'armX', [xt - off, y0], [xt - off, topF]);\n      if (capOn) { line(R, 'join', [xt - off + 2, topF], [xt + off - 2, topF]); arrow(R, 'armC', [xt + off, topF], [xt + off, endY]); }\n      if (!hideDir) {\n        if (o.S > 1e-9) line(R, 'slope', Q, end);\n        arc(R, Q, o.phiv, o.Qn > 0, 26);\n      } else { askTag(R, xt + 76, y0 + 6, tagW('which way ?'), 'which way ?'); placed.push(boxOf('which way ?', xt + 76, y0 + 12, 'middle', true)); }\n      // P's value: under the base, or over it when the slope is below, ending clear of the upright.\n      lab(R, 'tsd', 'P', 'P ' + num(o.P) + ' W', below ? [[xt - off - 10, y0 - 10, 'end'], [(Q[0] + xt) / 2, y0 + 24, 'middle']] : [[(Q[0] + xt) / 2, y0 + 24, 'middle'], [(Q[0] + xt) / 2, y0 - 10, 'middle']]);\n      lab(R, 'tsd', 'Qf', 'fitting ' + num(o.Qf) + ' VAr', [[xt + off + 12, topF + 16, 'start'], [xt - off - 10, topF + 16, 'end'], [xt + off + 12, (y0 + topF) / 2 + 6, 'start']]);\n      // The capacitor's VAr: beside its arrow's end; while \"which way\" is asked, beside the top of the fitting's arrow.\n      if (o.Qc > 0) lab(R, 'tsc', 'Qc', 'capacitor ' + num(o.Qc) + ' VAr', hideDir ? [[xt + 12, topF + 38, 'start'], [xt + 12, topF + 58, 'start']] :\n        [[xt + off + 12, endY - 6, 'start'], [xt + off + 12, endY + 18, 'start'], [xt + off + 12, (topF + endY) / 2 + 6, 'start']]);\n      if (!hideDir) {\n        if (flat) lab(R, 'tsl', 'S', 'S ' + num(o.S) + ' VA', [[(Q[0] + xt) / 2, below ? y0 + 24 : y0 - 10, 'middle'], [Q[0] - 8, y0 + 6, 'end']]);\n        else lab(R, 'tsl', 'S', 'S ' + num(o.S) + ' VA', slopeSpots(Q, end, awayFrom(Q, end, [xt, y0])).concat([[Q[0] - 8, y0 + 6, 'end']]));\n      }\n    }\n  }\n\n  // ---- the picture ----\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, o = drawn(last.o), s = Object.assign({}, S()), ask = askOf(), c = circuitOf(s);\n    s.partNow = p.part;\n    while (art.firstChild) art.removeChild(art.firstChild);\n    segs = []; placed = []; pend = [];\n    var Lg = add(art, 'g', {}), Rg = add(art, 'g', {}), labels = add(art, 'g', {});\n    // How far the drawing reaches above and below the flat line (the lesson's largest, so nothing jumps as he plays).\n    var upExt, downExt, y0, bottom;\n    if (c === 'series') {\n      var up = p.part !== 'C';\n      var ext = Math.max(cfg.X.max * cfg.kz, cfg.vxMax * cfg.kv);\n      upExt = up ? ext + 30 : 36; downExt = up ? 34 : ext + 30;\n      if (ask === 'way') { upExt = 40; downExt = 40; }   // nothing above or below the line to say which way\n      y0 = 14 + upExt; bottom = y0 + downExt;\n      o = Object.assign({}, o, { X: +p.X });\n      // `from`: while the question is open, the picture stays as it opened, at X = from; the answer redraws at X.\n      if (ask && s.from != null && isFinite(+s.from)) o = Object.assign({}, series(cfg.R, +s.from, p.part), { X: +s.from });\n      drawSeries(Lg, Rg, o, s, ask, y0, up);\n    } else if (c === 'parallel') {\n      var b = branchVals(s), ki = cfg.ki;\n      upExt = cfg.V / b.XC * ki + 26; downExt = cfg.V / b.XL * ki + 32;\n      y0 = 14 + Math.max(upExt, 36); bottom = y0 + Math.max(downExt, 34);\n      drawParallel(Lg, Rg, o, s, ask, y0);\n    } else {\n      var h = cfg.pfH * (s.phasor === false ? PFC_BIG : 1);   // the triangle alone is drawn larger\n      y0 = 14 + h + 26; bottom = y0 + h + 34;\n      drawPfc(Lg, Rg, o, s, ask, y0);\n    }\n    placeAll(ask);\n    if (s.rule && RULES[s.rule]) bottom = drawRule(labels, s.rule, s.cover, 74, bottom + 16) + 8;\n    svg.setAttribute('viewBox', '0 0 560 ' + Math.ceil(bottom + 4));\n\n    // What it says to a screen reader.\n    var words;\n    if (c === 'series' && ask === 'way') words = 'A heater and one other part in series on ' + num(cfg.V) + ' V. The current flat, and the heater\\'s voltage along it. Beside it the impedance triangle\\'s flat side, R, and the size of its upright, X; which way the upright points is the question.';\n    else if (c === 'series') words = 'A heater and a ' + (p.part === 'C' ? 'capacitor' : 'coil') + ' in series on ' + num(cfg.V) + ' V. The phasor diagram: the current flat, the heater\\'s voltage along it, the ' + (p.part === 'C' ? 'capacitor\\'s voltage straight down' : 'coil\\'s voltage straight up') + ' from its tip, and the supply voltage the slope. Beside it the impedance triangle: R flat, X upright, Z the slope.';\n    else if (c === 'parallel') words = 'Branches in parallel on ' + num(cfg.V) + ' V: ' + [p.heater ? 'a heater' : '', p.coil ? 'a coil' : '', p.cap ? 'a capacitor' : ''].filter(Boolean).join(', ') + '. The supply voltage flat; the heater\\'s current along it, the coil\\'s straight down, the capacitor\\'s straight up. Beside it the current triangle, the supply current the slope' + (ask === 'I' ? ', its size the question.' : '.');\n    else words = 'A fluorescent fitting with ' + num(+p.n) + ' capacitor stages across it. Its current lags the supply voltage; the capacitor\\'s current points straight up from its tip. Beside it the power triangle: real power flat, the fitting\\'s reactive power up, the capacitor\\'s down beside it, and the supply\\'s apparent power the slope' + (ask === 'lead' ? ', which way it goes the question.' : '.');\n    svg.setAttribute('aria-label', words);\n  }\n\n  // ---- what the card shows around the canvas ----\n  function vis(el, on) { if (el) el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), w = want(s), c = circuitOf(s);\n    vis(cX.el, c === 'series' && w.indexOf('X') >= 0 && ask !== 'X');\n    vis(cPart.el, c === 'series' && w.indexOf('part') >= 0);\n    vis(cHeat.el, c === 'parallel' && w.indexOf('heater') >= 0);\n    vis(cCoil.el, c === 'parallel' && w.indexOf('coil') >= 0);\n    vis(cCap.el, c === 'parallel' && w.indexOf('cap') >= 0);\n    vis(cN.el, c === 'pfc' && w.indexOf('n') >= 0 && ask !== 'Qc');\n    card.controls.style.display = [cX.el, cPart.el, cHeat.el, cCoil.el, cCap.el, cN.el].some(function (el) { return el.style.display !== 'none'; }) ? '' : 'none';\n    var mine = { series: ['I', 'sum', 'phi'], parallel: ['sum', 'phi', 'Z'], pfc: ['I', 'pf'] }[c], asked = s.readouts || [], any = false;\n    Object.keys(RO).forEach(function (id) {\n      var key = id === 'Zp' ? 'Z' : id, on = mine.indexOf(key) >= 0 && asked.indexOf(key) >= 0;\n      RO[id].el.style.display = on ? '' : 'none';\n      any = any || on;\n    });\n    card.readouts.style.display = any ? '' : 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = { V: lesson.V || 230, R: lesson.R || 30, RP: lesson.RP || 23, XL: lesson.XL || 46, XC: lesson.XC || 57.5,\n      P: lesson.P || 69, pf: lesson.pf || 0.6, stage: lesson.stage || 46, stages: lesson.stages || 4 };\n    cfg.X = deep({ min: 0, max: 80, step: 5, value: 40 }, lesson.X);\n    // Scales, fixed for the lesson. Series: the supply's 230 V spans LW; X's largest fits VH.\n    cfg.kv = LW / cfg.V;\n    cfg.vxMax = cfg.V * cfg.X.max / Math.sqrt(cfg.R * cfg.R + cfg.X.max * cfg.X.max);\n    cfg.kz = Math.min(VH * 1.3 / Math.max(cfg.X.max, 1e-9), RW / cfg.R);\n    // Parallel: the heater's current fits RW, the larger of the coil's and capacitor's fits VH.\n    cfg.ki = Math.min(RW / (cfg.V / cfg.RP), VH / Math.max(cfg.V / cfg.XL, cfg.V / cfg.XC));\n    // pfc: the fitting's current and VAr, and the leading VAr past them, fit about ±90 units.\n    var p0 = pfc(0), pN = pfc(cfg.stages), qmax = Math.max(p0.Qf, Math.abs(pN.Qn));\n    cfg.pfH = 92;\n    cfg.kp = Math.min(cfg.pfH / qmax, RW / cfg.P);\n    cfg.pfH = qmax * cfg.kp;\n    cfg.kiPfc = Math.min(cfg.pfH / Math.max(p0.If * Math.sin(Math.acos(cfg.pf)), Math.abs(pN.Qn) / cfg.V, 1e-9), LW * 0.6 / (p0.If * cfg.pf));\n\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 300', width: '100%', role: 'img', 'aria-label': 'A phasor diagram and its triangle' });\n    card.fig.appendChild(svg);\n    art = add(svg, 'g', {});\n    cX = K.control({ id: 'X', label: 'Reactance X', min: cfg.X.min, max: cfg.X.max, step: cfg.X.step, value: cfg.X.value, unit: 'Ω', into: card.controls });\n    cPart = K.choice({ id: 'part', label: 'In series with the heater', options: [{ value: 'L', label: 'Coil' }, { value: 'C', label: 'Capacitor' }], value: 'L', into: card.controls });\n    cHeat = K.toggle({ id: 'heater', label: 'Heater branch', value: true, into: card.controls });\n    cCoil = K.toggle({ id: 'coil', label: 'Coil branch', value: true, into: card.controls });\n    cCap = K.toggle({ id: 'cap', label: 'Capacitor branch', value: false, into: card.controls });\n    cN = K.control({ id: 'n', label: 'Capacitor stages', min: 0, max: cfg.stages, step: 1, value: 0,\n      fmt: function (v) { return num(v) + (v === 1 ? ' stage, ' : ' stages, ') + num(v * cfg.stage) + ' VAr'; }, into: card.controls });\n    // One readout per output id (I and sum serve two circuits: their units follow the circuit).\n    RO.I = K.readout({ id: 'I', label: 'Current I', fmt: function (v) { return amps(v); }, into: card.readouts });\n    RO.sum = K.readout({ id: 'sum', label: 'Added plainly', fmt: function (v) { return num(v) + (circuitOf(S()) === 'series' ? ' V' : ' A'); }, into: card.readouts });\n    RO.phi = K.readout({ id: 'phi', label: 'Phase angle φ', into: card.readouts });\n    RO.Zp = K.readout({ id: 'Zp', label: 'Impedance Z', fmt: function (v) { return v > 0 ? num(v) + ' Ω' : 'no current'; }, into: card.readouts });\n    RO.pf = K.readout({ id: 'pf', label: 'Power factor', into: card.readouts });\n    K.model(solve);\n    K.update(function (p, o) {\n      var now = { X: cX.get(), part: cPart.get(), heater: cHeat.get(), coil: cCoil.get(), cap: cCap.get(), n: cN.get() };\n      if (Object.keys(now).some(function (k) { return p[k] !== now[k]; })) { p = Object.assign({}, p, now); o = solve(p); }   // read before a step set its controls\n      var bv = branchVals(S());   // parallel: the arrows' scale follows this step's branches\n      cfg.ki = Math.min(RW / (cfg.V / bv.R), VH / Math.max(cfg.V / bv.XL, cfg.V / bv.XC));\n      last = { p: p, o: o };\n      arrange();\n      draw();\n    });\n\n    // Known answers, worked by hand.\n    K.check('Series: a 30 Ω heater and a 40 Ω coil on 230 V: Z = √(30² + 40²) = 50 Ω, I = 4.6 A, VR = 138 V, VL = 184 V; added plainly 322 V, as arrows √(138² + 184²) = 230 V; φ = 53.1°', function () {\n      var o = series(30, 40, 'L');\n      return K.near(o.Z, 50, 1e-9) && K.near(o.I, 4.6, 1e-9) && K.near(o.VR, 138, 1e-9) && K.near(o.VX, 184, 1e-9) && K.near(o.sum, 322, 1e-9) &&\n        K.near(Math.sqrt(o.VR * o.VR + o.VX * o.VX), 230, 1e-9) && degs(o.phiv) === '53.1°';\n    });\n    K.check('Series at the slider\\'s ends: at 0 Ω, Z = 30 Ω and I = 7.67 A (φ 0°); at 80 Ω, Z = 85.4 Ω, I = 2.69 A, VR = 80.8 V, VL = 215 V, φ = 69.4°; the drawn slope is 230 V long at every setting', function () {\n      var a = series(30, 0, 'L'), b = series(30, 80, 'L');\n      var slope = [0, 15, 40, 65, 80].every(function (X) { var o = series(30, X, 'L'); return K.near(Math.hypot(o.VR * cfg.kv, o.VX * cfg.kv), 230 * cfg.kv, 1e-9); });\n      return K.near(a.Z, 30, 1e-12) && num(a.I) === '7.67' && a.phiv === 0 && num(b.Z) === '85.4' && num(b.I) === '2.69' && num(b.VR) === '80.8' && num(b.VX) === '215' && degs(b.phiv) === '69.4°' && slope;\n    });\n    K.check('Parallel on 230 V: a 23 Ω heater draws 10 A and a 46 Ω coil 5 A; the supply carries √(10² + 5²) = 11.2 A, not 15 A, at 26.6°; a 57.5 Ω capacitor draws 4 A, so the coil and capacitor alone need just 1 A, and all three 10.05 A', function () {\n      var b = { R: 23, XL: 46, XC: 57.5 }, two = parallel(b, { R: true, L: true }), lc = parallel(b, { L: true, C: true }), all = parallel(b, { R: true, L: true, C: true });\n      return K.near(two.IR, 10, 1e-12) && K.near(two.IL, 5, 1e-12) && num(two.I) === '11.2' && K.near(two.sum, 15, 1e-12) && degs(two.phiv) === '26.6°' &&\n        K.near(lc.IC, 4, 1e-12) && K.near(lc.I, 1, 1e-12) && lc.I < lc.IL && K.near(all.I, Math.sqrt(101), 1e-12) && num(all.I) === '10' && Math.round(all.I * 100) / 100 === 10.05;\n    });\n    K.check('Correction: a 69 W fitting at a power factor of 0.6 draws 0.5 A with 92 VAr (115 VA); one 46 VAr stage gives 0.83 and 0.36 A; two cancel to 69 VA, 1.00 and 0.3 A; four leave 92 VAr leading, 0.5 A at 0.6 leading', function () {\n      var c0 = pfc(0), c1 = pfc(1), c2 = pfc(2), c4 = pfc(4);\n      return cfg.P !== 69 || cfg.stage !== 46 || (K.near(c0.If, 0.5, 1e-9) && K.near(c0.Qf, 92, 1e-9) && K.near(c0.S, 115, 1e-9) && K.fmt(c1.pfv, { decimals: 2 }) === '0.83' && amps(c1.I) === '0.36 A' &&\n        K.near(c2.S, 69, 1e-9) && K.near(c2.pfv, 1, 1e-12) && K.near(c2.I, 0.3, 1e-12) && K.near(c4.Qn, -92, 1e-9) && K.near(c4.I, 0.5, 1e-9) && K.near(c4.pfv, 0.6, 1e-9) && c0.P === c4.P);\n    });\n    K.check('The rule\\'s triangles read out: with Z in R\\'s place, cover I and I = V ÷ Z; cover V and V = I × Z; TOA: cover T and T = O ÷ A, cover O and O = T × A', function () {\n      return ruleText(RULES.VIZ, 'I') === 'I = V ÷ Z' && ruleText(RULES.VIZ, 'V') === 'V = I × Z' && ruleText(RULES.TOA, 'T') === 'T = O ÷ A' && ruleText(RULES.TOA, 'O') === 'O = T × A' && ruleText(RULES.VIX, 'X') === 'X = V ÷ I';\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!cX) return;\n    var c = circuitOf(state);\n    if (state.X != null) cX.set(state.X, true);\n    if (c === 'series') cPart.set(state.part === 'C' ? 'C' : 'L', true);\n    if (c === 'parallel') {\n      var on = state.on || ['R', 'L'];\n      cHeat.set(on.indexOf('R') >= 0, true); cCoil.set(on.indexOf('L') >= 0, true); cCap.set(on.indexOf('C') >= 0, true);\n    }\n    if (c === 'pfc') cN.set(state.n != null ? +state.n : 0, true);\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: triangle\n// Lesson i7: Power factor correction. An older fluorescent fitting takes 69 W at a power factor of 0.6, lagging, on\n// 230 V, 50 Hz (0.5 A, 92 VAr, 115 VA); a capacitor across it switches in stages of 46 VAr, up to four (example\n// values, as the lesson says). The 0.9 worked example (58.6 VAr) falls between one stage and two, so it stays in words.\nconst LESSON = { V: 230, P: 69, pf: 0.6, stage: 46, stages: 4 };\nconst STEPS = [\n  { name: 'Add a part, cut the current', mode: 'explore', section: 1,\n    text: 'How can adding a part cut the current? Say an older fluorescent fitting takes 69 W on 230 V. Its choke makes its current lag, at a power factor of 0.6. It draws 0.5 A.\\n\\nSwitch in capacitor stages across it, and watch the supply current fall.',\n    read: 'How can adding a part cut the current? Say an older fluorescent fitting takes 69 W on 230 V. Its choke makes its current lag, at a power factor of 0.6. It draws 0.5 A.\\n\\nWith capacitor stages switched in across it, the supply current falls.',\n    state: { circuit: 'pfc', n: 0, phasor: false, controls: ['n'], readouts: ['I', 'pf'] },\n    foot: 'The fitting and the 46 VAr capacitor stages are example values, on 230 V, 50 Hz.' },\n\n  { name: 'The energy swaps on the spot', mode: 'explore', section: 1,\n    text: 'The capacitor\\'s current leads V by 90°, so its arrow points straight up. The fitting\\'s current lags, so it points partly down. When the choke hands energy back, the capacitor takes it in. When the choke wants energy, the capacitor gives it out.\\n\\nSo the energy swaps between them, close to the fitting. The supply cable no longer carries it back and forth. So less current flows in the cable.',\n    state: { circuit: 'pfc', n: 1, controls: [], readouts: [], triangle: false },\n    foot: 'Just like a coil and a capacitor in parallel: their currents are in antiphase.' },\n\n  { name: 'Does the fitting notice?', mode: 'quiz', section: 1,\n    task: 'One stage is switched in. What happens to the 69 W the fitting takes?',\n    state: { circuit: 'pfc', n: 1, ask: 'P', controls: [], readouts: ['I'] },\n    options: [\n      { label: 'It stays at 69 W', right: true, why: 'Right. The fitting keeps the same voltage, so it takes the same real power. The lamp gives the same light.' },\n      { label: 'It falls below 69 W', why: 'That mixes up the watts with the supply current. The supply current falls, but the fitting still has 230 V across it. So it still draws 0.5 A and takes the same 69 W.' },\n      { label: 'It rises above 69 W', why: 'That treats the capacitor as extra load that uses power. An ideal capacitor takes no real power. It only swaps energy with the choke, so the fitting stays at 69 W.' },\n    ],\n    why: 'The capacitor sits in parallel, so the fitting keeps its 230 V. It draws the same current and takes the same real power: **69 W**. Only the supply cable notices.',\n    foot: 'One stage is 46 VAr.' },\n\n  { name: 'What falls, what stays', mode: 'explore', section: 2,\n    text: 'The fitting\\'s 69 W lies along the base, and it stays put. The capacitor\\'s VAr point down, against the fitting\\'s 92 VAr pointing up. So the upright shrinks, and the slope shrinks with it. Power factor is P ÷ S, so it rises.\\n\\nOne stage of 46 VAr takes the power factor from 0.6 to 0.83. The supply current falls from 0.5 A to 0.36 A.',\n    state: { circuit: 'pfc', n: 1, phasor: false, controls: ['n'], readouts: ['I', 'pf'] },\n    foot: 'Only the cable from the supply to the capacitor carries less. The fitting\\'s own lead still carries 0.5 A.' },\n\n  { name: 'Sizing the capacitor', mode: 'explore', section: 3,\n    text: 'How many VAr does the capacitor need? On the power triangle, the upright is the base times tan φ. That\\'s TOA: cover O, and T and A sit side by side.\\n\\nSo the VAr now are P × tan φ1. The VAr you want to keep are P × tan φ2. The capacitor gives the difference. The rule to remember: `Qc = P × (tan φ1 − tan φ2)`. φ1 is the angle now, and φ2 the angle you want.',\n    state: { circuit: 'pfc', n: 0, controls: [], readouts: [], rule: 'TOA', cover: 'O' },\n    foot: 'Get each tan φ from its power factor: cos⁻¹, then tan, on a calculator.' },\n\n  { name: 'Worked: the fitting to 0.9', mode: 'explore', section: 4,\n    text: 'Say you want the fitting at 0.9.\\n1. Put in the power: Qc = 69 × (tan φ1 − tan φ2).\\n2. Turn each power factor into tan φ: Qc = 69 × (1.333 − 0.484).\\n3. Subtract: Qc = 69 × 0.849.\\n4. Multiply: Qc = **58.6 VAr**.\\n5. Find the new current: 69 ÷ (230 × 0.9) = 0.33 A.',\n    state: { circuit: 'pfc', n: 0, controls: [], readouts: ['I'], rule: 'TOA', cover: 'O' },\n    foot: 'The stages here are 46 VAr each, so 0.9 falls between one stage and two.' },\n\n  { name: 'Now you: all the way to 1', mode: 'quiz', section: 4,\n    task: 'Now correct the fitting all the way, to a power factor of 1. What current does the supply carry then?',\n    state: { circuit: 'pfc', n: 2, ask: 'I', triangle: false, controls: [], readouts: ['I'] },\n    answer: { value: 0.3, unit: 'A', decimals: 2, slips: [\n      { value: 0.5, why: 'That is the current before correction. At a power factor of 1, the same 69 W needs less current.' },\n      { value: 0.33, why: 'That is the current at 0.9. Going all the way to 1 cuts it further. Divide by 230 × 1.' },\n      { value: 3.33, why: 'That divides 230 by 69, upside down. The current is the watts over the volts times the power factor: 69 ÷ 230.' },\n      { value: 0.18, why: 'That multiplies by the old power factor, 0.6. Divide the watts by the volts times the new power factor, 1.' },\n    ] },\n    hint: 'Use I = P ÷ (V × power factor), with a power factor of 1.',\n    why: '1. Write the rule: I = P ÷ (V × power factor).\\n2. Put in the numbers: I = 69 ÷ (230 × 1).\\n3. Multiply: I = 69 ÷ 230.\\n4. Divide: I = **0.3 A**, down from 0.5 A.\\nThat takes two stages, 92 VAr: all of the fitting\\'s own.',\n    foot: 'The fitting still takes 69 W, so the lamp gives the same light.' },\n\n  { name: 'Why suppliers care', mode: 'explore', section: 5,\n    text: 'Why pay to fit capacitors? A poor power factor means more current for the same watts. So the supplier needs bigger transformers, lines and generators. More current also means more heat lost in every cable, because that heat goes with I²R.\\n\\nSo suppliers often charge a large user more when the power factor is below 0.9. Some draw that line at 0.95.',\n    state: { circuit: 'pfc', n: 0, phasor: false, controls: ['n'], readouts: ['I', 'pf'] },\n    foot: 'In new work, less current for the same watts means smaller cables and switchgear.' },\n\n  { name: 'Too many stages', mode: 'quiz', section: 5,\n    task: 'Three stages give 138 VAr, more than the fitting\\'s own 92 VAr. Which way does the slope go now?',\n    state: { circuit: 'pfc', n: 3, ask: 'lead', controls: [], readouts: ['pf'] },\n    options: [\n      { label: 'Below the base: leading', right: true, why: 'Right. The capacitor\\'s 138 VAr beat the fitting\\'s 92 VAr. 46 VAr are left over, pointing down, so the supply leads.' },\n      { label: 'Above the base: lagging', why: 'That treats more correction as always better. Past the fitting\\'s 92 VAr, the capacitor\\'s VAr win. The upright now points down, so the supply leads.' },\n      { label: 'Flat on the base: in step', why: 'Flat needs the VAr to cancel exactly, at two stages, 92 VAr. Three stages give 138 VAr, 46 more than the fitting\\'s. So the upright points down.' },\n    ],\n    why: 'The fitting gives 92 VAr up, and three stages give 138 VAr down. That leaves 138 − 92 = 46 VAr, pointing down. So the slope sits **below the base**: the supply leads.',\n    foot: 'Each stage is 46 VAr.' },\n\n  { name: 'Never over-correct', mode: 'synthesise', section: 6,\n    text: 'Put it together. Slide from 0 to 4 stages. The base never moves. Up to two stages, the upright shrinks and the current falls. Past two, the upright points down and the current rises again.\\n\\nToo many stages is a fault. A leading power factor heats the cables just as much as a lagging one. And a load\\'s VAr fall when it runs light, which tips a big capacitor into leading. So aim a little under 1, such as 0.95. Never fit more VAr than the load\\'s own.',\n    read: 'Put it together. The base never moves. Up to two stages, the upright shrinks and the current falls. Past two, the upright points down and the current rises again.\\n\\nToo many stages is a fault. A leading power factor heats the cables just as much as a lagging one. And a load\\'s VAr fall when it runs light, which tips a big capacitor into leading. So aim a little under 1, such as 0.95. Never fit more VAr than the load\\'s own.',\n    state: { circuit: 'pfc', n: 2, phasor: false, controls: ['n'], readouts: ['I', 'pf'] },\n    foot: 'Where one set of capacitors serves a changing load, automatic control stops it over-correcting.' },\n\n  { name: 'Last one: four stages', mode: 'quiz', section: 6,\n    task: 'Four stages give 184 VAr, twice the fitting\\'s own 92 VAr. What power factor does the supply see?',\n    state: { circuit: 'pfc', n: 4, ask: 'lead', controls: [], readouts: ['I', 'pf'] },\n    options: [\n      { label: '0.6, leading', right: true, why: 'Right. 92 VAr are left over, pointing down: the fitting\\'s own, flipped. So the triangle is the start\\'s mirror image.' },\n      { label: '0.6, lagging', why: 'The size is right, but not the direction. The capacitor\\'s VAr now beat the fitting\\'s, so the upright points down. The supply current leads.' },\n      { label: '0.83, leading', why: 'That is three stages, with 46 VAr left over. Four stages leave 184 − 92 = 92 VAr. That is as big as the fitting\\'s own, so the power factor is back to 0.6.' },\n    ],\n    why: '184 − 92 = 92 VAr are left over, pointing down: the fitting\\'s own, flipped. So the slope is 115 VA again, below the base. Power factor = 69 ÷ 115 = **0.6, leading**: as bad as before.',\n    foot: 'Each stage is 46 VAr.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Switching in the capacitor",
+  "brief": "The one thing you should see is the power triangle flatten and the supply current fall while the real power stays the same, when you switch in capacitor stages.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Series: a 30 Ω heater and a 40 Ω coil on 230 V: Z = √(30² + 40²) = 50 Ω, I = 4.6 A, VR = 138 V, VL = 184 V; added plainly 322 V, as arrows √(138² + 184²) = 230 V; φ = 53.1°",
+     "ok": true
+    },
+    {
+     "label": "Series at the slider's ends: at 0 Ω, Z = 30 Ω and I = 7.67 A (φ 0°); at 80 Ω, Z = 85.4 Ω, I = 2.69 A, VR = 80.8 V, VL = 215 V, φ = 69.4°; the drawn slope is 230 V long at every setting",
+     "ok": true
+    },
+    {
+     "label": "Parallel on 230 V: a 23 Ω heater draws 10 A and a 46 Ω coil 5 A; the supply carries √(10² + 5²) = 11.2 A, not 15 A, at 26.6°; a 57.5 Ω capacitor draws 4 A, so the coil and capacitor alone need just 1 A, and all three 10.05 A",
+     "ok": true
+    },
+    {
+     "label": "Correction: a 69 W fitting at a power factor of 0.6 draws 0.5 A with 92 VAr (115 VA); one 46 VAr stage gives 0.83 and 0.36 A; two cancel to 69 VA, 1.00 and 0.3 A; four leave 92 VAr leading, 0.5 A at 0.6 leading",
+     "ok": true
+    },
+    {
+     "label": "The rule's triangles read out: with Z in R's place, cover I and I = V ÷ Z; cover V and V = I × Z; TOA: cover T and T = O ÷ A, cover O and O = T × A",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "X",
+    "part",
+    "heater",
+    "coil",
+    "cap",
+    "n"
+   ],
+   "readouts": [
+    "I",
+    "sum",
+    "phi",
+    "Zp",
+    "pf"
+   ],
+   "outputs": [
+    "I",
+    "sum",
+    "phi",
+    "Zp",
+    "pf",
+    "dP",
+    "dQf",
+    "dQc",
+    "dQn",
+    "dS",
+    "dIf",
+    "dpfv",
+    "dphiv"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "steps": [
+      "Add a part, cut the current",
+      "The energy swaps on the spot",
+      "Does the fitting notice?",
+      "What falls, what stays",
+      "Sizing the capacitor",
+      "Worked: the fitting to 0.9",
+      "Now you: all the way to 1",
+      "Why suppliers care",
+      "Too many stages",
+      "Never over-correct",
+      "Last one: four stages"
+     ],
+     "value": 0
+    },
+    {
+     "id": "X",
+     "kind": "control",
+     "label": "Reactance X",
+     "min": 0,
+     "max": 80,
+     "step": 5,
+     "log": false,
+     "value": 40,
+     "shown": false
+    },
+    {
+     "id": "part",
+     "kind": "choice",
+     "label": "In series with the heater",
+     "options": [
+      "L",
+      "C"
+     ],
+     "labels": [
+      "Coil",
+      "Capacitor"
+     ],
+     "value": "L",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "heater",
+     "kind": "toggle",
+     "label": "Heater branch",
+     "options": [
+      false,
+      true
+     ],
+     "value": true,
+     "shown": false
+    },
+    {
+     "id": "coil",
+     "kind": "toggle",
+     "label": "Coil branch",
+     "options": [
+      false,
+      true
+     ],
+     "value": true,
+     "shown": false
+    },
+    {
+     "id": "cap",
+     "kind": "toggle",
+     "label": "Capacitor branch",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "n",
+     "kind": "control",
+     "label": "Capacitor stages",
+     "min": 0,
+     "max": 4,
+     "step": 1,
+     "log": false,
+     "value": 0,
+     "shown": true
+    }
+   ],
+   "actions": [],
+   "answers": [
+    {
+     "id": "kc7",
+     "answer": 0.3,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [
+    "SVG labels \"P 69 W\" and \"φ\" are only 3 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at step = step 4, and 3 more settings) [at 680 px wide]",
+    "SVG labels \"P 69 W\" and \"φ\" are only 4 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at step = step 4, and 3 more settings) [at 800 px wide]"
+   ],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 3
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:14:19.066Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Only older fluorescent fittings have a choke; the meter's 69 W is the whole fitting, not the lamp; the load's voltage rises slightly in real life; supplier power factor charges fall on large users, not households; a fixed capacitor at a motor needs no automatic control."
+   },
+   {
+    "path": "practice.text",
+    "problem": "\"Only the supply current and kVA fall\" contradicts the explanation: with less current, the heat lost in the supply cable falls too, so the supply's watts dip slightly; only the load's own watts stay the same."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "The fitting's 69 W and 0.6 power factor and the 46 VAr stage are values chosen for the picture (assumed) but are stated as plain facts; they should be worded as chosen."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

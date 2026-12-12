@@ -1,0 +1,58 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 3,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4,
+  "plainWords": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 2 and card step 3",
+   "problem": "Step 2, 'Double the current', asks where the cable settles. But step 3, 'Heat in, heat out', is the step that explains why a cable settles. So the question comes before the idea it tests. The answer also needs a link the card never gives. The card says 'The further it sits above the air, the faster heat escapes'. That only means a bigger rise lets out more heat. The right why then jumps from 'four times the heat' to 'so the rise is 4 × 15'. That step needs this link: heat escapes in step with the rise, so twice the rise lets out twice the heat. Also, the 35 °C at 50 A is stated as a fact about the cable. It should be named as the picture's example.",
+   "fix": "Swap the two steps so 'Heat in, heat out' comes first. Both stay section 2. In 'Heat in, heat out', text and read: after 'The hotter it gets, the faster heat escapes.' add 'It goes in step: twice the rise above the air lets out twice the heat.' In 'Double the current', text and read: replace 'The further it sits above the air, the faster heat escapes. In 20 °C air, 50 A settles it at 35 °C, 15 degrees above the air.' with 'Heat escapes in step with the rise above the air. Say that in 20 °C air, 50 A settles it at 35 °C, 15 degrees above the air.' Right option (80 °C) why: 'Right. Twice the current makes 2 × 2 = 4 times the heat. Letting out 4 times the heat takes 4 times the rise: 4 × 15 = 60 degrees. So 20 + 60 = 80 °C.' Step why: '1. Twice the current, 4 times the heat.\\n2. 4 times the heat needs 4 times the rise: 4 × 15 = 60 degrees.\\n3. Add the air: 20 + 60 = **80 °C**.' Keep the non-breaking spaces before °C."
+  },
+  {
+   "severity": "blocking",
+   "where": "explain part 2 (and part 5)",
+   "problem": "The panel beside these steps has the same gap. Part 2 says only 'The further it climbs above the air, the faster heat escapes.' Part 3 then says doubling the current makes the rise four times as big. The reason only arrives in part 5. It arrives as 'Textbooks add that the heat through a layer is in proportion to the temperature difference across it.' That sentence also tells Dan where an idea comes from, and CLAUDE.md says never do that. No footnote backs it either.",
+   "fix": "Part 2: after 'The further it climbs above the air, the faster heat escapes.' add 'It goes in step: twice the rise lets out twice the heat.' Part 5: replace 'Textbooks add that the heat through a layer is in proportion to the temperature difference across it. Twice the difference drives twice the heat.' with 'Remember from part 2: the heat escaping goes in step with how far the cable sits above the air.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9",
+   "problem": "The step goes from 'heat escaping goes with the headroom' and 'heat made goes with the current squared' straight to the square-root rule. It skips the link: at the rating the two are equal. The panel's part 5 has that link, but the card does not. The worked lines also switch to 'I' without saying that I is the new rating.",
+   "fix": "text: 'How much does a hotter room cut the rating? At the limit, heat escaping goes with the headroom. Heat made goes with the current squared. The two are equal at the rating, so the current goes with the square root of the headroom:\\n`new rating = old rating × √(new headroom ÷ old headroom)`.\\nIn 50 °C air:\\n1. Find the headrooms: 90 − 50 = 40, and 90 − 30 = 60.\\n2. Put them in: new rating = 100 × √(40 ÷ 60).\\n3. Divide: new rating = 100 × √0.667.\\n4. Take the root: new rating = 100 × 0.816 = **81.6 A**.' Merging the two headroom lines keeps the height near 608 px. Re-measure: the limit is 650 px."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12",
+   "problem": "Wrong option 'Yes: it settles near 69 °C' says 'Neighbouring cables make the way out twice as hard.' That reads as a fact about real cables. It is only the picture's example value, and step 8 and its footnote say a real bunch varies.",
+   "fix": "'That leaves out the bunch. On the picture, a bunch makes the way out twice as hard. So the rise doubles, from 29.4 to 58.8 degrees.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 ('Heat in, heat out')",
+   "problem": "'Drag the current and watch it settle.' The picture jumps straight to the settled temperature, and interactive.ignores says so. There is no settling to watch.",
+   "fix": "'Drag the current and watch where it settles.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10",
+   "problem": "Slip 81.6 A is also step 9's XLPE answer, because √(30 ÷ 45) = √(40 ÷ 60). The likeliest reason to type it is copying the last answer, and its why does not name that.",
+   "fix": "Slip 81.6 why: 'That is XLPE's figure in 50 °C air, and also what dividing the air temperatures gives. What matters is the degrees left before PVC's limit: 70 − 45 = 25 and 70 − 30 = 40.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "'Steps in the lesson' is 10, but the card has 12 steps (the step control's max is 11).",
+   "fix": "Set its value to 12."
+  }
+ ],
+ "summary": "The heat balance is taught well, and the swa canvas shows the cause. The heat arrows thicken with the current squared. The way-out choice wraps the cable in neighbours or insulation, and the thermometer moves to match. Every number is worked from the canvas's stated model: rated 100 A alone in 30 °C air (an example), so the rise above the air is 60 × (I ÷ 100)² × 1, 2 or 4. Checked: 100 A in 20 °C air gives 20 + 60 = 80 °C. PVC at 50 A gives 30 + 40 ÷ 4 = 40 °C. 100 A in a bunch gives 30 + 2 × 60 = 150 °C. 100 × √(40 ÷ 60) = 81.6 A, and 100 × √(25 ÷ 40) = 79.1 A. 70 A in a bunch in 40 °C air gives 40 + 60 × 0.49 × 2 = 98.8, about 99 °C. Every slip and wrong option checks out too. The example rating is named on step 4 ('an example rating, not a real cable's'), the PVC twin on step 5, and the bunch's ×2 on step 8. No BS 7671 table is reproduced. The square-root rule gives the same factors he already uses, and step 11 points him to them. The VIR triangle is drawn with V covered for volt drop, and P = I²R stays a plain rule. Blocking: the 'Double the current' quiz comes before the step that explains settling. Its answer also needs 'heat escapes in step with the rise', which neither the card nor panel part 2 says. Panel part 5 says it late, and as 'Textbooks add'. The rest is polish. The tallest step is 635 px. Every sentence is 20 words or fewer. All °C carry the non-breaking space. Sources: i5's page holds only the Prysmian check link, which is in its sources. i5 shows no IEEE or ZVEI figure, so removing those links left nothing unsourced."
+}

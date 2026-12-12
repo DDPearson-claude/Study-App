@@ -1,0 +1,76 @@
+{
+ "scores": {
+  "plain_words": 4,
+  "idea_lands": 4,
+  "why_complete": 3,
+  "canvas_shows_cause": 4,
+  "trade_comparison_honest": 5,
+  "nothing_invented": 5,
+  "reads_as_pleasure": 4,
+  "broken_down": 3,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 3 (STEPS[2], 'Two currents meet'), section; explain part 2",
+   "problem": "The predict is given away by the panel beside it. It is section 3, and explanation part 3 says '10 A minus 10 A gives 0 A. And 10 A plus 10 A gives 20 A. Neither is right.' That rules out 0 A and 20 A. It also says 'the line current is the two load currents added as arrows', which rules out 10 A, the current of one load. Only 17.3 A is left, so the answer is given away in full, not in part. Re-tagging the step to section 2 alone does not fix it: part 2 ends 'So in delta, the √3 goes on the current instead', and 1.732 × 10 = 17.3.",
+   "fix": "(1) Change the step's `section: 3` to `section: 2`. (2) In explain part 2, delete its last line, 'So in delta, the √3 goes on the current instead. The next part shows why.' Open part 4 with it instead: 'So in delta, the √3 goes on the current. How big is the line current? Subtract the arrows, just as for star\\'s line voltage.' (This replaces 'So how big is the line current? Subtract the arrows, just as for star\\'s line voltage.') Part 3 then opens at step 4, after he has answered. Order: 1, 2, 2, 3, 4, 4, 5, 5, 6, 6, 6, 6."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 4 (STEPS[3], 'Turn one round'), text",
+   "problem": "'At corner L1, I12 leaves and I31 arrives. So the line current is I12 minus I31.' skips the link that makes it a subtraction. What flows in at a corner must flow out, so IL + I31 = I12. Dan knows this rule from Module 2 ('in equals out at every junction'), but the card never calls on it. So the minus arrives from nowhere, and it is the step the whole √3 rests on.",
+   "fix": "text: 'Count each load\\'s current the same way round the ring. At corner L1, I12 leaves and I31 arrives. In equals out at a corner: IL + I31 = I12. So IL = I12 − I31.\\n\\nHow do you subtract an arrow? Turn it round. Here I31 swings round to point the other way. Then add it to I12, head to tail.' In explain part 3 (polish), after 'The other is counted as arriving.', add 'What flows in at a corner must flow out, so the line current is one load current minus the other.' Then delete the later sentence 'The line current is one load current minus the other.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 5 (STEPS[4], 'The 30° triangle'), text",
+   "problem": "The angle chain has three gaps. '120° apart end up 60° apart' does not show 180° − 120°. 'That leaves 120° at the joint' does not say it is left from a straight line, 180° − 60°. 'The other two angles share the 60° left: 30° each' never says why they share it equally. The two sides are equal, 10 A each, and i2 says this, but this card does not.",
+   "fix": "text: 'Join the turned I31 to the tip of I12. The arrow that closes the triangle is the line current, IL.\\n\\nTurning I31 swung it 180°, so the 120° gap became 180° − 120° = 60°. A straight line is 180°, so 180° − 60° = 120° is left inside the joint. The two 10 A sides are equal, so the other two angles match. They share the 60° left over: 30° each.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 7 (STEPS[6], 'Three 40 Ω elements'); canvas/threephase.js drawPair and drawRule",
+   "problem": "On the VIR triangle (asked of this review): the worked example says '2. Cover I in the VIR triangle: IP = 400 ÷ 40 = 10 A', but no triangle is drawn, and the words do not read it out either. CLAUDE.md: Ohm's law is always the VIR triangle, drawn where the canvas has one. This canvas already draws memory triangles (drawTriangle, for CAH and TOA), so a VIR option is a small fix. This is the one worked example that sets out the method the two 'Now you' steps copy, so here words alone are not enough. In the quiz whys (steps 8 and 10) words are acceptable, read out: see the polish finding below.",
+   "fix": "Canvas (canvas/threephase.js): (a) drawRule(L, s, c, cx): take the centre x as a parameter (left: 136, right: 422), and place the key lines at cx − 66. Add rule 'VIR': `r = ['V', 'I', 'R']`, key `['V  volts across one load', 'I  current through it', 'R  its resistance']` (no values, so nothing that is a readout is printed). drawTriangle already reads cover I as 'I = V ÷ R' and 'one over: divide'. (b) drawPair: add `else if (right === 'rule' && !ask) rb = drawRule(L, s, c, 422);` before the phasor branch. While a question is open the phasor is drawn instead, so on a quiz step the triangle shows only once he has answered. (c) Aria words: when right is 'rule', add ' The ' + s.rule + ' triangle, ' + s.cover + ' covered.' (d) Header: document `right: 'rule'` and `rule: 'VIR'`. Card step 7 state: `{ connect: 'delta', R: 40, right: 'rule', rule: 'VIR', cover: 'I', readouts: ['VP', 'IP', 'IL'] }`, which drops the √3 subtraction triangle (it is on steps 4 to 6). Text line 2: '2. Cover I in the VIR triangle. V sits over R, so divide: IP = 400 ÷ 40 = 10 A.' interactive.whatAmILookingAt: after the CAH paragraph add 'On the worked example the VIR triangle takes the phasor diagram\\'s place, with I covered: I = V ÷ R.' Rebuild and re-measure (486 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 8 and 10 (STEPS[7], STEPS[9]), why",
+   "problem": "The whys say only 'Cover I: IP = 400 ÷ 25 = 16 A' and 'Cover I: IP = 230 ÷ 25 = 9.2 A'. They do not name the triangle or read it out.",
+   "fix": "Step 8 why line 2: '2. Cover I in the VIR triangle. V sits over R, so divide: IP = 400 ÷ 25 = 16 A.' Step 10 why line 2: '2. Cover I in the VIR triangle. V sits over R, so divide: IP = 230 ÷ 25 = 9.2 A.' Optional, once the canvas fix is in: step 10 may add `right: 'rule', rule: 'VIR', cover: 'I'`, so the triangle shows after Why?. Do not add it to step 8, whose √3 triangle is the better picture after the answer."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5], 'Halve it: CAH'), text",
+   "problem": "It jumps to 'Cover A in CAH' without saying why half of IL is A. In i2 the same step says 'Half of VL sits next to the 30°.'",
+   "fix": "After 'Each half has one load current, IP, as its long side, and a 30° angle.' add 'Half of IL sits next to the 30°.' Re-measure (428 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8], 'The same loads in star'), text",
+   "problem": "'The voltage and the currents move together.' is vague. The text never says the line current falls from 17.3 A to 5.75 A, a third, which is what the switch shows. Only the read has it.",
+   "fix": "Second paragraph: 'In star the line current is the element\\'s current, 5.75 A. In delta it was 17.3 A, three times as much. Switch between Star and Delta to compare.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10], 'A third of the power'), text and read",
+   "problem": "'In star, each gives about 1.3 kW' is the one figure on the card not worked from a shown rule. The delta figure is worked (400 × 10).",
+   "fix": "Replace 'In star, each gives about 1.3 kW' with 'In star, each gives 230 × 5.75, about 1.3 kW' in text and read."
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "'Find one load\\'s current: IP = V ÷ R for a heater element, or V ÷ Z for a winding.' runs to 21 words.",
+   "fix": "'- Find one load\\'s current. For a heater element, cover I in the VIR triangle: IP = V ÷ R. For a winding, use Z in R\\'s place: IP = V ÷ Z.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "It says each load is 'labelled once as \"each 40 Ω\"'. That is true in delta only: in star the canvas labels each load '40 Ω'.",
+   "fix": "'Each load is a 40 Ω heater element, an example. In delta they are labelled once, \"each 40 Ω\"; in star each is labelled.'"
+  }
+ ],
+ "summary": "A good companion to i2. Each load across two lines gives VL = VP. The line current is built as a subtraction, the same 30° triangle as star, halved with CAH drawn. A worked heater, star against delta at a third of the power, and the 230 V elements linked in delta close it well. 'Star: the volts get √3; delta: the amps do' is used where it fits. IL = √3 × IP is a rule, never a triangle. The tug analogy and its breaks are true. The many-ships 440 V three-wire foot is cited. There is no 60 Hz, no 'at sea' and no 115 V. Setting LESSON.VL to 400, with VL, VP, IL, IP and P as readouts, works. The closing arrow labelled only 'IL', with no 'half' working on the canvas, is acceptable: the readouts beside it show IP 10 A and IL 17.3 A, and the card's numbered lines carry 8.66 A. The 77-word CAH step is acceptable at 428 px. All cards fit: the tallest is 615 px with Why? open. Four things block. (1) The step 3 predict is fully given away by explain part 3, not partly: it rules out 0 A and 20 A, and 'added as arrows' rules out 10 A. Re-tag it section 2 and move part 2's '√3 goes on the current' line into part 4. (2) Step 4 never says in equals out at the corner, so the minus is unexplained. (3) Step 5's angle chain skips 180° − 120°, the straight line, and the equal sides. (4) The worked example uses the VIR triangle in words only, on a canvas that already draws memory triangles. Add a VIR option drawn in the phasor panel's place. The quiz whys may stay in words if they read the triangle out."
+}

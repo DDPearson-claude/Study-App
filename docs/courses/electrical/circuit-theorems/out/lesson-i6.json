@@ -1,0 +1,761 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:21:45.815Z",
+ "startedAt": "2026-12-12T23:21:45.815Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i6",
+  "title": "Star-delta transformation",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the bridge becoming series and parallel when you swap its top triangle for a star.",
+   "title": "Swap the triangle, shrink the bridge",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A bridge of five resistors, drawn as a diamond. A is the top corner and B the bottom. C is the left corner and D the right. 5 Ω joins A to C, and 10 Ω joins A to D. A middle resistor of 10 Ω joins C to D. 10 Ω joins C to B, and the bottom-right resistor joins D to B. An 18 V supply sits across A and B, with an ammeter in its lead. A second ammeter sits in line with the middle resistor. Its display shows only the size of the middle current. An arrow on the middle arm shows which way it flows.\n\nAt first the bottom-right resistor is 2 Ω. The supply ammeter reads 3 A. Tags give each corner's voltage: A at 18 V, C at 10 V, D at 4 V and B at 0 V. The middle resistor carries 0.6 A, and its arrow points from C to D. That current crossing the middle is why no two resistors are in series.\n\nA Stage choice then swaps the drawing at once. On Delta, the top triangle, A, C and D, is shaded. On Star, three arms run from A, C and D to a new centre point. Each arm is the product of the two delta resistors at its corner over the sum of all three. That gives 2 Ω to A, 2 Ω to C and 4 Ω to D. Each shows as ? while it is asked.\n\nThe later stages reduce the rest. On Sides, the left side is 2 + 10 = 12 Ω, and the right side is 4 + 2 = 6 Ω. On Parallel, the two sides make 4 Ω. On One, adding the 2 Ω arm to A gives one 6 Ω resistor. The supply ammeter still reads 18 V ÷ 6 Ω = 3 A, because the swap changes nothing outside the triangle. The VIR triangle sits under the drawing on that step. The rule for going back, star to delta, is given in words only.\n\nThe star also gives the corner voltages. The 3 A drops 6 V in the 2 Ω arm, so the centre point sits at 12 V. The left side's 12 Ω carries 12 V ÷ 12 Ω = 1 A, which drops 2 V in its 2 Ω arm. So C sits at 10 V. The right side carries 2 A, which drops 8 V in its 4 Ω arm. So D sits at 4 V. Back in the real bridge, the middle 10 Ω has 10 V − 4 V = 6 V across it. That drives 0.6 A, the reading on the middle ammeter.\n\nOn the first step and the balance step, a slider sets the bottom-right resistor from 1 Ω to 40 Ω in 1 Ω steps, opening on 2 Ω. A readout on the balance step gives the resistance the supply sees. As you raise the resistor towards 20 Ω, the voltages at C and D draw closer. At 20 Ω the products of opposite sides match, 5 × 20 = 10 × 10, and the middle ammeter reads 0 A. Past 20 Ω the arrow on the middle arm turns round: the current flows from D to C. Balanced, the bridge measures 10 Ω, so the supply ammeter reads 18 V ÷ 10 Ω = 1.8 A.\n\nThe card's own questions use other example values. A delta of 10 Ω from A to C, 15 Ω from A to D and 25 Ω from C to D has an arm to A of 150 ÷ 50 = 3 Ω. With 8 Ω at the bottom right, the sides are 12 Ω and 12 Ω, so the bridge measures 6 + 2 = 8 Ω. With 4 Ω at the bottom left and 8 Ω at the bottom right, the bridge balances, 5 × 8 = 10 × 4, and measures 9 × 18 ÷ 27 = 6 Ω.",
+   "ignores": "The resistors keep their values whatever the current, and the wires have no resistance. The supply holds exactly 18 V, and the ammeters take nothing from the circuit. The star's centre point does not exist in the real bridge, so you could never put a probe on it. The swap holds only at the three corners. Inside it, the star's arms carry different currents from the real resistors. The 2 Ω arm to A carries the full 3 A. The real 5 Ω from A to C carries only 1.6 A.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Resistor from A to C, in ohms",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Resistor from A to D, in ohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Middle resistor, C to D, in ohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Resistor from C to B, in ohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Resistor from D to B, opening setting, in ohms",
+     "value": 2,
+     "kind": "control"
+    },
+    {
+     "label": "Supply across A and B, in volts",
+     "value": 18,
+     "kind": "assumed"
+    },
+    {
+     "label": "Sum of the three delta resistors, in ohms",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Product of 5 Ω and 10 Ω",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Product of 10 Ω and 10 Ω",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Star arm to A, in ohms",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Star arm to C, in ohms",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Star arm to D, in ohms",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Wrong arm from the parallel rule, in ohms",
+     "value": 3.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Sum of two used by mistake, in ohms",
+     "value": 15,
+     "kind": "computed"
+    },
+    {
+     "label": "Left side after the swap, in ohms",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Right side after the swap, in ohms",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Product and sum of the two sides",
+     "value": 72,
+     "kind": "computed"
+    },
+    {
+     "label": "Sum of the two sides, in ohms",
+     "value": 18,
+     "kind": "computed"
+    },
+    {
+     "label": "Two sides in parallel, in ohms",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Whole bridge, A to B, in ohms",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply current, in amps",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Now-you bottom-left resistor, in ohms",
+     "value": 4,
+     "kind": "control"
+    },
+    {
+     "label": "Now-you answer, in ohms",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage at the centre point, in volts",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Current in the left side, in amps",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Current in the right side, in amps",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage at C, in volts",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage at D, in volts",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage across the middle resistor, in volts",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Current in the middle resistor, in amps",
+     "value": 0.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Current in the real 5 Ω from A to C, in amps",
+     "value": 1.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Bottom-right slider, lowest, in ohms",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bottom-right slider, highest, in ohms",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bottom-right slider step, in ohms",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bottom-right resistor at balance, in ohms",
+     "value": 20,
+     "kind": "control"
+    },
+    {
+     "label": "Each side's total at balance, left, in ohms",
+     "value": 15,
+     "kind": "computed"
+    },
+    {
+     "label": "Each side's total at balance, right, in ohms",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Drop across each top resistor at balance, in volts",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage at C and D at balance, in volts",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Products of opposite sides at balance",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Product of the balanced sides",
+     "value": 450,
+     "kind": "computed"
+    },
+    {
+     "label": "Sum of the balanced sides, in ohms",
+     "value": 45,
+     "kind": "computed"
+    },
+    {
+     "label": "Balanced bridge, A to B, in ohms",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply current when balanced, in amps",
+     "value": 1.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Middle current when balanced, in amps",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: A to C, in ohms",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: A to D, in ohms",
+     "value": 120,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: middle arm, in ohms",
+     "value": 180,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: C to B, in ohms",
+     "value": 120,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: D to B, in ohms",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: product of one pair of opposite sides",
+     "value": 2400,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: product of the other pair",
+     "value": 14400,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: sum of the delta, in ohms",
+     "value": 360,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: arm to A, in ohms",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: arm to C, in ohms",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: arm to D, in ohms",
+     "value": 60,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: left side, in ohms",
+     "value": 150,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: right side, in ohms",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: sides in parallel, in ohms",
+     "value": 60,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: whole bridge, in ohms",
+     "value": 80,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: supply voltage, in volts",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: supply current, in amps",
+     "value": 0.15,
+     "kind": "computed"
+    },
+    {
+     "label": "Card example delta: A to C, in ohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card example delta: A to D, in ohms",
+     "value": 15,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card example delta: C to D, in ohms",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card example: star arm to A, in ohms",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Card example: bottom-right resistor, in ohms",
+     "value": 8,
+     "kind": "control"
+    },
+    {
+     "label": "Card example: each side with 8 Ω at the bottom right, in ohms",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Card example: whole bridge with 8 Ω at the bottom right, in ohms",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Card example: bottom-left resistor with 8 Ω at the bottom right, in ohms",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card example: balanced bridge, left side and right side, in ohms",
+     "value": "9 and 18",
+     "kind": "computed"
+    },
+    {
+     "label": "Card example: balanced bridge with 4 Ω and 8 Ω at the bottom, in ohms",
+     "value": 6,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "Some networks will not shrink by series and parallel. A bridge is the usual one. Swap one triangle of its resistors for a star of three, and it shrinks after all.\n\n**1. Why a bridge will not shrink**\nCan you find a bridge's resistance by series and parallel? Picture five resistors. A is at the top and B at the bottom. C and D are the two middle points, joined by a middle resistor.\nTwo resistors are in series only if the same current flows through both. C and D usually sit at different voltages, so some current crosses the middle. So the top and bottom resistors on each side carry different currents. Two resistors are in parallel only if they share both ends. No pair here does.[^1] So series and parallel cannot reduce a bridge, unless no current crosses the middle.[^2]\nYou know this shape from cable fault location. The detector sits where the middle resistor is.\n\n**2. Delta and star: the swap that helps**\nSo what can you do? Look at the top three resistors: A to C, A to D and C to D. They make a triangle between three corners. That is a [[delta]], named after the Greek letter Δ.\nNow picture three resistors that each run from one corner to a new centre point. That is a [[star]], also drawn as a Y. They are the same shapes as star and delta windings.\nFor every delta there is a star with the same resistance between each pair of corners.[^3] So you can swap one for the other. The rest of the network sees no difference. That swap is the [[star-delta transformation]].\n\n**3. The rule: delta to star**\nHow big is each arm of the star? The rule: each star arm is a product over a sum. On top, multiply the two delta resistors that meet at its corner. Underneath, add all three.[^4] It looks like product over sum, except the bottom adds all three.\nTake the top delta: 5 Ω from A to C, 10 Ω from A to D and 10 Ω from C to D.\n1. Add all three: 5 + 10 + 10 = 25 Ω.\n2. Find RA, the arm to A, where 5 Ω and 10 Ω meet: RA = (5 × 10) ÷ 25 = 50 ÷ 25 = 2 Ω.\n3. Find RC, the arm to C, where 5 Ω and 10 Ω meet: RC = (5 × 10) ÷ 25 = 2 Ω.\n4. Find RD, the arm to D, where both 10 Ω meet: RD = (10 × 10) ÷ 25 = 100 ÷ 25 = 4 Ω.\nDivide by only two and you get 50 ÷ 15, about 3.3 Ω. That is the parallel rule, and it is wrong here. Each arm comes out smaller than both delta resistors beside it. Use that as a quick check.\n\n**4. Worked example: the bridge shrinks**\nWhat does the whole bridge measure from A to B? Below the delta are 10 Ω from C to B and 2 Ω from D to B.\n1. Swap the top delta for its star. Its arms are 2 Ω to A, 2 Ω to C and 4 Ω to D.\n2. Add each side in series: 2 + 10 = 12 Ω on the left, 4 + 2 = 6 Ω on the right.\n3. Both sides run from the centre point to B, so they are in parallel. Product over sum: (12 × 6) ÷ (12 + 6) = 72 ÷ 18 = 4 Ω.\n4. Add the arm to A in series: 2 + 4 = 6 Ω.\nSo the bridge measures 6 Ω. Now put 18 V across it. Cover I on the VIR triangle: 18 V ÷ 6 Ω = 3 A flows in. The real bridge draws the same 3 A, because the swap changes nothing outside.\nNow you: make the bottom-left resistor 4 Ω instead of 10 Ω. You should get 5 Ω.\n\n**5. Going back: star to delta**\nCan you turn a star back into a delta? Yes. The rule for each delta resistor: add the two star arms at its ends. Then add their product divided by the third arm.[^5]\nCheck it on the star you just found, 2 Ω, 2 Ω and 4 Ω:\n1. A to C: 2 + 2 + (2 × 2) ÷ 4 = 4 + 1 = 5 Ω.\n2. A to D: 2 + 4 + (2 × 4) ÷ 2 = 6 + 4 = 10 Ω.\n3. C to D: 2 + 4 + (2 × 4) ÷ 2 = 6 + 4 = 10 Ω.\nThat is the delta you started with. With three equal resistors it is simpler. A delta of three equal resistors becomes a star of a third the value.[^6] A star of three equal arms becomes a delta of three times the value.[^7]\nThe swap keeps the resistance between each pair of corners, and the corner voltages. Currents inside the swapped part can differ.[^8]\n\n**6. The balanced bridge: no swap needed**\nWhen does the middle resistor carry no current? When C and D sit at the same voltage. Then nothing pushes current across it.\nMake the bottom-right resistor 20 Ω and put 18 V across A and B. If nothing crosses the middle, each side is a voltage divider. On the left, 5 Ω is a third of 15 Ω, so it drops 6 V. On the right, 10 Ω is a third of 30 Ω, so it drops 6 V too. C and D both sit at 12 V, so nothing does cross.\nThe rule: a bridge balances when the products of opposite sides are equal.[^9] Opposite sides share no corner. Here 5 × 20 = 10 × 10 = 100.\n1. Take the middle out: it carries nothing.\n2. Add each side: 5 + 10 = 15 Ω and 10 + 20 = 30 Ω.\n3. Use product over sum: (15 × 30) ÷ (15 + 30) = 450 ÷ 45 = 10 Ω.\nThat is the balance you set to locate a cable fault, with the detector reading zero.\n\n**Every delta has a matching star,[^3] so a bridge can shrink by series and parallel after all.**"
+  },
+  "analogy": {
+   "text": "You know star and delta from motor starting. A star-delta starter starts the motor in star, then switches it to delta. In star, the motor draws a third of the current it would draw in delta. The swap rule explains that third. Three equal arms in star act like a delta three times their value. So in star, the supply sees three times the resistance it sees in delta. Three times the resistance draws a third of the current.",
+   "breaks": "In a starter the windings are really reconnected, so the motor does change. It draws less current. The star-delta swap works the other way round. It changes the resistor values so that nothing outside changes at all. Motor windings are also AC impedances, not plain resistors."
+  },
+  "practice": {
+   "text": "- Check for balance first. Multiply each pair of opposite sides. If the products match, the middle carries no current. Take it out and use series and parallel.\n- If it is not balanced, find a triangle of three resistors between three junctions. That is a delta.\n- Swap it for a star. Each arm is the product of the two delta resistors at its corner, divided by the sum of all three.\n- Check that each arm is smaller than both delta resistors beside it.\n- Redraw the network with the star in place. Reduce it by series and parallel.\n- To find a current inside the old triangle, go back to the real network. Use the corner voltages, which the swap keeps.\n\n**Rules of thumb:** Pick the triangle whose swap leaves the rest in series and parallel. After one swap, the rest often reduces easily.[^10] Use the swap to find the resistance a supply sees. For one current inside, pick the method with the fewest equations.[^11] With three equal resistors, a delta becomes a star of a third the value. A star becomes a delta of three times the value.\n\n**Worked example:** say a test set holds a bridge. It has 60 Ω from A to C and 120 Ω from A to D. Its middle arm, from C to D, is 180 Ω. Below are 120 Ω from C to B and 40 Ω from D to B. What does its supply see?\n1. Check for balance. A to C times D to B: 60 × 40 = 2,400. A to D times C to B: 120 × 120 = 14,400. They differ, so swap.\n2. Add the top delta: 60 + 120 + 180 = 360 Ω.\n3. Find the arm to A: (60 × 120) ÷ 360 = 7,200 ÷ 360 = 20 Ω.\n4. Find the arm to C: (60 × 180) ÷ 360 = 10,800 ÷ 360 = 30 Ω.\n5. Find the arm to D: (120 × 180) ÷ 360 = 21,600 ÷ 360 = 60 Ω.\n6. Add each side: 30 + 120 = 150 Ω on the left, 60 + 40 = 100 Ω on the right.\n7. Combine them in parallel: (150 × 100) ÷ (150 + 100) = 15,000 ÷ 250 = 60 Ω.\n8. Add the arm to A: 20 + 60 = 80 Ω.\nOn a 12 V supply, cover I on the VIR triangle: 12 V ÷ 80 Ω = 0.15 A, which is 150 mA.\n\n**Common mistakes**\n- Using the delta resistor opposite a corner. Each arm uses the two that touch its corner.\n- Dividing by the sum of two. That is the parallel rule. The star rule divides by all three.\n- Taking a star arm's current as a real resistor's current. The swap keeps only the corner voltages and the resistance between corners.[^8]\n- In the reverse rule, dividing by the wrong arm. Divide by the arm that does not touch that delta resistor.\n- Swapping a bridge that is balanced. Check the products first: it may need no swap at all."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-ydelta"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Star-delta transformation — Electrical Circuits (Instrumentation) | AiCanCode.org",
+    "url": "https://www.aicancode.org/core/instru/network-analysis/star-delta-transformation",
+    "quote": "Bridge networks where no element is purely in series or parallel."
+   },
+   {
+    "n": 2,
+    "title": "6.7: Delta-Y Conversions",
+    "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/06%3A_Analysis_Theorems_and_Techniques/6.7%3A_Delta-Y_Conversions",
+    "quote": "Certain component configurations, such as bridged networks, cannot be reduced to a single resistance using basic series-parallel conversion techniques."
+   },
+   {
+    "n": 3,
+    "title": "6.7: Delta-Y Conversions",
+    "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/06%3A_Analysis_Theorems_and_Techniques/6.7%3A_Delta-Y_Conversions",
+    "quote": "for every delta network, there exists a Y network such that the resistances seen between the X, Y and Z terminals are identical, and vice versa."
+   },
+   {
+    "n": 4,
+    "title": "Resistance recap — NB2420 practical manuals",
+    "url": "https://nb-tudelft.github.io/Electronic_Instrumentation/miscellaneous/appendix/resistance.html",
+    "quote": "Each star resistance is therefore equal to the product of the two delta resistances connected to the same node, divided by the sum of all three delta resistances."
+   },
+   {
+    "n": 5,
+    "title": "Resistance recap — NB2420 practical manuals",
+    "url": "https://nb-tudelft.github.io/Electronic_Instrumentation/miscellaneous/appendix/resistance.html",
+    "quote": "each delta resistance is the sum of the two neighboring star resistances (the ones at the same two outer nodes) plus their product divided by the opposite star resistance (the one at the third node)."
+   },
+   {
+    "n": 6,
+    "title": "6.7: Delta-Y Conversions",
+    "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/06%3A_Analysis_Theorems_and_Techniques/6.7%3A_Delta-Y_Conversions",
+    "quote": "Note that if three identical resistors are used, the values of the Y equivalent will all be one-third of that value."
+   },
+   {
+    "n": 7,
+    "title": "6.7: Delta-Y Conversions",
+    "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/06%3A_Analysis_Theorems_and_Techniques/6.7%3A_Delta-Y_Conversions",
+    "quote": "the values of the delta equivalent will all be three times that value, the inverse of the situation when converting from delta to Y."
+   },
+   {
+    "n": 8,
+    "title": "Resistance recap — NB2420 practical manuals",
+    "url": "https://nb-tudelft.github.io/Electronic_Instrumentation/miscellaneous/appendix/resistance.html",
+    "quote": "The transformation preserves the behavior seen from the three outer terminals, but it does not mean that the internal currents and voltages inside the transformed subnetwork stay the same."
+   },
+   {
+    "n": 9,
+    "title": "Wheatstone bridge circuit: balance condition, alternating current bridge circuits",
+    "url": "https://edupanda.org/en/theory/circuit-theory/bridges",
+    "quote": "Balance condition of the Wheatstone bridge circuit: the products of the resistances of opposite sides, that is, sides without a common node, are equal."
+   },
+   {
+    "n": 10,
+    "title": "Resistance recap — NB2420 practical manuals",
+    "url": "https://nb-tudelft.github.io/Electronic_Instrumentation/miscellaneous/appendix/resistance.html",
+    "quote": "After transforming one part of the circuit, the rest often becomes much easier to reduce."
+   },
+   {
+    "n": 11,
+    "title": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+    "url": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+    "quote": "Choose the method that results in smaller number of variables or equations."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: reducer -->\n<style>\n/* The reducer's drawing roles: every colour is a kit role, so dark mode follows. cat1 and cat2 tell node levels apart\n   only (with a tag on each); red is a warning only; amber is the asked tag; teal for small labels and arrows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 600; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .th { font-size: 16px; font-weight: 700; fill: var(--k-accent); letter-spacing: .02em; }\n#scene .tq { font-size: 17px; font-weight: 700; fill: var(--k-accent2); }\n#scene .let { font-size: 19px; font-weight: 700; fill: var(--k-accent2); }\n#scene .rd { font-size: 18px; font-weight: 700; fill: var(--k-ink); }\n#scene .rdw { font-size: 18px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .big { font-size: 34px; font-weight: 700; fill: var(--k-muted); }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .wire.wc1 { stroke: var(--k-cat1); stroke-width: 3.4; }\n#scene .wire.wc2 { stroke: var(--k-cat2); stroke-width: 3.4; }\n#scene .wire.wc3 { stroke: var(--k-cat3); stroke-width: 3.4; }\n#scene .wire.wc4 { stroke: var(--k-cat4); stroke-width: 3.4; }\n#scene .link { fill: none; stroke: var(--k-ink); stroke-width: 4.5; stroke-linecap: round; }\n#scene .tag { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.6; }\n#scene .tag.wc1 { stroke: var(--k-cat1); stroke-width: 2.6; }\n#scene .tag.wc2 { stroke: var(--k-cat2); stroke-width: 2.6; }\n#scene .tag.wc3 { stroke: var(--k-cat3); stroke-width: 2.6; }\n#scene .tag.wc4 { stroke: var(--k-cat4); stroke-width: 2.6; }\n#scene .pill { fill: var(--k-bg); }\n#scene .band { fill: none; stroke: var(--k-fill1); stroke-width: 18; stroke-linejoin: round; }\n#scene .dband { fill: none; stroke: var(--k-fill1); stroke-width: 18; stroke-linejoin: round; stroke-linecap: round; }\n#scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-dasharray: 7 5; }\n#scene .lead { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .box { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 6 5; }\n#scene .node { fill: var(--k-ink); }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .csrc { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .carr { fill: none; stroke: var(--k-ink); stroke-width: 2.2; stroke-linecap: round; }\n#scene .carrh { fill: var(--k-ink); }\n#scene .meter { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2.4; }\n#scene .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .arr { fill: var(--k-accent); }\n#scene .marc { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linecap: round; }\n#scene .march { fill: var(--k-accent2); }\n#scene .earth { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .curve { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n#scene .dot { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .seg1 { fill: var(--k-cat1); }\n#scene .seg2 { fill: var(--k-cat2); }\n#scene .fill1 { fill: var(--k-fill1); }\n#scene .fill3 { fill: var(--k-fill3); }\n#scene .band1 { fill: var(--k-cat1); fill-opacity: .28; }\n#scene .band2 { fill: var(--k-cat2); fill-opacity: .28; }\n#scene .lbar { fill: var(--k-accent2); }\n#scene .rule { stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .tlet { font-size: 28px; font-weight: 800; fill: var(--k-ink); }\n#scene .cover { fill: var(--k-accent2); }\n#scene .trule { font-size: 20px; font-weight: 700; fill: var(--k-accent2); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The reducer: Module 6's core canvas (Circuit analysis and theorems), lessons i1 to i6 =====\n   One DC network drawn the way Module 2 draws one (IEC symbols, meters with displays, wires coloured by level, the VIR\n   triangle), solved exactly by nodal analysis every time anything moves. Three views:\n   'rails'   two to four branches side by side between a top rail and a bottom rail: sources (an EMF on the bottom\n             rail with its own resistance above it, so the top of each resistor is the top rail), loads, ideal current\n             sources, a link. The shared network of i1 to i4 (a 28 V charger behind 0.5 Ω, a 5 Ω load, a 24 V battery\n             behind 1 Ω: top rail 25 V, load 5 A, charger 6 A, battery charging at 1 A) is the default. It shows\n             branch-current arrows, round mesh arrows, shaded loops, rings round nodes with each current written as\n             G × (difference), a kill choice that shrinks a voltage source to a wire and opens a current source, a\n             Thevenin reduction (load off, sources killed, the equivalent beside or in place of the network, Norton),\n             and panels under the drawing: a watts ledger, superposition shares, a load-power plot, the VIR triangle.\n   'bridge'  five resistors in a diamond with a supply across it (i6), or a bridge with a voltage source in its middle\n             arm and a supernode ring (i3); it swaps the top delta for a star and reduces step by step.\n   'kinds'   an ideal voltage source and an ideal current source side by side, to kill: a wire and a gap (i4).\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file). A kit slider's range is fixed when it is made, so\n   the ranges are set once per lesson here. Each is {min, max, step, value, label?}:\n     E1      a slider for an EMF (default 24 to 30 V in 0.5 V steps, opening on 28 V; label 'Charger EMF')\n     E2      a second EMF slider (default 16 to 32 V in 1 V steps, opening on 24 V; label 'Supply B EMF')\n     RL      the load slider (default 1 to 12 Ω in 0.5 Ω steps, opening on 5 Ω; label 'Load RL')\n     BR      the bridge's bottom-right resistor (default 1 to 40 Ω in 1 Ω steps, opening on 2 Ω; label 'Bottom-right resistor')\n   and:\n     branches  the rails network for every step that does not give its own (default the charger network:\n               [{kind: 'src', E: 'E1', r: 0.5, name: 'charger', box: true}, {kind: 'R', R: 5, name: 'load'},\n                {kind: 'src', E: 24, r: 1, name: 'battery', box: true}])\n     names     the two sources' names for the kill choice's buttons, and the share labels (default ['charger',\n               'battery']): 'Both on', 'Charger only', 'Battery only', 'Both killed'. Set once per lesson (a kit\n               choice's labels are fixed when made), so a lesson that kills the bridge's sources names them here.\n     top       the top rail's node name (default 'A')\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     view       'rails' (default) | 'bridge' | 'kinds'\n     E1, E2, RL, BR   set those sliders on entering the step (left out: kept as they were)\n     on         'both' (default) | 'only1' | 'only2' | 'none': which sources are live, set on entering the step (the 'on'\n                control changes it, and the change is drawn: a killed voltage source's plates close up into a plain\n                wire, a killed current source shrinks away and leaves a gap; any resistance of its own stays).\n                Source 1 is the first source from the left, source 2 the second (bridge: the supply, then the middle\n                source). Every number on the canvas is the network with only the live sources.\n     controls   what Dan may use (two sliders at most): any of 'E1', 'E2', 'RL', 'BR', 'on', 'which', 'stage'.\n                Default none. The card's opening step needs one in view (the self-test wants a control on the\n                opening screen). offers: the kill choice's buttons on this step (default ['both', 'only1', 'only2'];\n                'kinds' view ['both', 'none']). stages: the bridge stage buttons shown (default all six).\n                A slider whose quantity is asked hides until answered.\n     ---- rails view ----\n     branches   left to right, 2 to 4 of (each may also take cur: its current's name for amps 'named', 'I_3'):\n                {kind: 'src', E, r, name, box} (an EMF of E volts, + upward, behind r ohms; E\n                a number or 'E1' / 'E2' to follow that slider; box: true draws a dashed box round it) |\n                {kind: 'R', R, name} (R a number or 'RL') | {kind: 'I', I, name} (an ideal current source pushing I amps\n                up, drawn as a circle with an arrow) | {kind: 'link', name} (a plain link). name: the heading above the\n                branch ('charger', 'load'; '' for none). For Thevenin, the load is the right-hand branch.\n     amps       true: an arrow on each branch, as long as its current and pointing the way it really flows, labelled\n                in amps (a current that turns round turns its arrow round; no current, no arrow) | 'named': each label\n                is the branch's current name over its value, \"I_2 =\" then \"−1.00 A\", signed against that branch's\n                own reference (a source's current out of its + terminal, upward; a load's downward), so a minus shows\n                when the arrow has turned round (names from each branch's cur, else I_1, I_2 ... from the left) |\n                'arrows': no labels | a list of branch numbers (1 from the left) labelled, the others bare | false\n     mesh       true: a round clockwise arrow in each window, I_A, I_B (I_C) with its value under it (negative: it really\n                flows anticlockwise), and a shared branch labelled under the bottom rail with the difference the way it\n                really flows, \"I_A − I_B = 5.00 A\" (down) or \"I_B − I_A = 4.00 A\" (up), and an arrow on it that way\n     loop       1 | 2 | 3 (that window) | 'outer' (round the outside) | 'super' (round the outside, labelled\n                \"supermesh\"; the branch inside is left out): that loop shaded\n     drops      true: the drop across each resistor labelled under its value (with loop, only those in the loop)\n     ring       'nodes': both rails ringed (the two nodes where branches meet) | 'top': the top rail ringed (node A),\n                and above each branch the current crossing the ring written as G × (difference), \"2 × (28 − V_A)\",\n                with the branch names moved up\n     nodes      true: the top rail and the bottom rail coloured (one colour each), a tag on the top rail's right end\n                giving its node voltage (\"A 25.00 V\"), and the earth symbol and \"0 V\" on the bottom rail\n     earth      true: the earth symbol and \"0 V\" alone (on with nodes or ring 'top')\n     quick      true: under the drawing, the quick way written straight down with this step's numbers:\n                \"(2 + 1 + 0.2) × V_A = 80\" (the conductances at the node; the right side adds G × E of the live sources)\n     tally      true: \"2 nodes · 2 meshes · 3 branches\" under the drawing\n     terminals  true: terminals A and B on the rails just before the right-hand branch (the load)\n     load       false: the right-hand branch taken off, the terminals left open (needs terminals)\n     link       true: a link across the terminals in place of the load, its current labelled (the Norton current)\n     meterA     true: an ammeter in the right-hand branch, its display under the bottom rail (10 A fuse: past it the\n                display reads \"Fuse blown\" in red and the branch is open)\n     meterV     true: a voltmeter across the terminals on the right, its display under it (with every source killed\n                and the load off it is an ohmmeter, Ω, and reads the resistance looking in)\n     equiv      'thevenin' | 'norton': the network drawn as its equivalent at the terminals (a dashed box \"Thevenin\"\n                holding Vth behind Rth; or IN with Rth across it), then the load | 'swap': the 'which' control picks\n                the network or its equivalent (norton: true for Norton) | 'beside': the network on the left and its\n                Thevenin equivalent on the right, each with the load and an ammeter, \"=\" between\n     sums       true: currents, drops and watts print to two decimals and the last of each sum is the total less the\n                others shown, so the arrows at the top rail, the drops round a shaded loop, the ledger's columns, the\n                shares and the mesh difference add up to the hundredth as drawn (default: two decimals, as worked)\n     panel      under the drawing (the power plot beside it when the drawing has two branches and no voltmeter):\n                'ledger' (watts delivered and watts used, a bar per part, a column each, the totals under them; a\n                source taking power in sits in the used column) | 'bar' (the load's current as two\n                stacked shares, source 1's and source 2's, worked one source at a time, and their total) | 'shares'\n                (the load current against E1, the two shares as bands, a dot at this setting) | 'power' (the load's\n                power against RL on a log scale with ticks, a dot at this load, \"RL = Rth\" at the peak). A panel, the drawing and one slider fill\n                the card: on such a step show at most one readout row.\n     triangle   'VIR' (or any three letters, 'PIV') with cover: the letter he wants: the triangle under the drawing,\n                the covered letter under a card and the rule left read out beside it (the bridge view takes it too)\n     ---- bridge view ----\n     E          the supply in V (default 18); TL, TR, M, BL: the resistors top-left, top-right, middle, bottom-left in Ω\n                (default 5, 10, 10, 10); BR is the 'BR' slider. mid: 'R' (default) | 'src' (the middle arm is a source\n                of Em volts, default 2, + at the right corner, no resistor of its own)\n     names      {top, left, right, bottom} (default {top: 'A', left: 'C', right: 'D', bottom: 'B'}; a bottom of '0 V'\n                draws the earth symbol)\n     stage      'bridge' (default) | 'delta' (the top triangle shaded) | 'star' (the star in its place: three arms to a\n                centre point, each the product of the two delta resistors at its corner over the sum of all three) |\n                'sides' (each side one resistor) | 'parallel' (the sides as one) | 'one' (one resistor A to B). Set on\n                entering; the 'stage' control steps it. The supply ammeter reads the same at every stage.\n     meters     true (default): an ammeter in the supply lead, and one in the middle arm (bridge and delta stages)\n     nodes      true: each corner's voltage in a tag (and the centre point's in star stages)\n     ring       'super': a dashed ring round the left and right corners and the middle source, each arm's current\n                written where it crosses as G × (difference)\n     amps       true: an arrow on each arm the way its current flows (no figures on the four outer arms, where the\n                resistor labels sit; a middle source's current is labelled over it, \"2.00 A\")\n     ---- every view ----\n     readouts   the card's readouts: any of 'P' (the load's power), 'Pshare1' and 'Pshare2' (the load's power from each\n                share alone), 'Pload' (the load's power from the total current), 'GL' (the load's conductance),\n                'Req' (the resistance the bridge's supply sees). Default none. Every other number has its home on the\n                canvas, so it shows in one place only.\n     ask        what the open question asks; its place shows \"?\" and nothing else gives it away:\n                rails: 'I1' to 'I4' (that branch's arrow: its label; every arrow takes one length) | 'IA' 'IB' 'IC'\n                (a mesh current) | 'Ishared' (the shared branch's label) | 'VA' (the top rail's tag) | 'V1' to 'V4'\n                (that branch resistor's drop) | 'Vth' (the voltmeter) | 'Rth' (the ohmmeter, or the equivalent's Rth)\n                | 'IN' (the link's label, or the Norton source) | 'I' (the load's ammeter) | 'tally' | 'quick' |\n                'ledger' (the used column's figures and total; the ? box on the used total) | 'ledger:<row name>'\n                (that row of the used column, 'ledger:battery': the ? box on that row, every other figure a plain ?) | 'share1' 'share2' (a share in the bar or band) |\n                'P' (the power plot waits) | 'E1' 'E2' 'RL' (that slider hides);\n                bridge: 'Rtop' 'Rleft' 'Rright' (a star arm; or 'R' + its corner's name, 'RA') | 'Rlside' 'Rrside'\n                (a side) | 'Rpar' | 'Req' | 'Is' (the supply ammeter) | 'Im' (the middle ammeter) | 'V' + a corner's\n                name ('VC'), or 'Vcentre'.\n                While asking: the quick line waits for 'VA'; any open question turns the ledger's figures and bars to ?;\n                a current, share, node voltage or ledger question keeps the drops off and gives every arrow one\n                length; a mesh current asked leaves the shared label as \"I_A − I_B\" with no value; a share asked\n                leaves the load's arrow unlabelled.\n   Every number is worked by a rule the lessons teach (Ohm's law, Kirchhoff's laws, nodal and mesh analysis,\n   superposition, Thevenin and Norton, star-delta). The figure is cropped to what it draws on each step.\n*/\nconst CANVAS = (function () {\n  // ---- constants: every number on the canvas is a control, one of these, or worked by a rule shown ----\n  var FUSE = 10;       // an ammeter's fuse in A (an example rating, as Modules 1 and 2)\n  var VRANGE = 600;    // the voltmeter's top range in V (past it a meter shows OL)\n  var T = 70, B = 270; // the rails\n  var ARR = 50;        // a full-length current arrow\n  var Y_R = 118, Y_ARR = 180, Y_CELL = 230;   // a branch: resistor centre, arrow centre, cell centre\n  var SUB = /([A-Za-z])_([A-Za-z0-9]+)/;\n  var BOXW = 124;      // a source's dashed box: from 34 left of its wire to 90 right (room for its labels)\n\n  var cfg, card, svg, last = null, crop = null, scaleStep = -1, Iscale = 1, anim = null;\n  var C = {}, RO = {};\n  var MORPH = [1, 1], lastOn = null;   // how far each source is drawn on (1) or killed (0)\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function niceUp(x) { if (!(x > 0)) return 1; var e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }\n  function niceAxis(x) { if (!(x > 0)) return 1; var e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e, steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]; for (var i = 0; i < steps.length; i++) if (m <= steps[i] + 1e-9) return steps[i] * e; return 10 * e; }\n  function r2(v) { return Math.round(v * 100) / 100; }\n  function f2(v, unit) { if (!isFinite(v)) return '—'; var a = Math.abs(r2(v)).toFixed(2); return (v < 0 && +a !== 0 ? '−' : '') + a + ' ' + unit; }\n  function num(v) { return String(+(+v).toPrecision(3)).replace('-', '−'); }\n  function ohm(v) { return !isFinite(v) || v > 1e9 ? 'open' : num(v) + ' Ω'; }\n  function par(a, b) { if (a === 0 || b === 0) return 0; if (!isFinite(a)) return b; if (!isFinite(b)) return a; return a * b / (a + b); }\n  function quiet() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('k-testing'); }\n\n  // ---- the state ----\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function viewOf(s) { return s.view === 'bridge' || s.view === 'kinds' ? s.view : 'rails'; }\n  function onFlags(p) { var o = String(p.on || 'both'); return [o === 'both' || o === 'only1', o === 'both' || o === 'only2']; }\n  function DEFBR() { return [{ kind: 'src', E: 'E1', r: 0.5, name: 'charger', box: true }, { kind: 'R', R: 5, name: 'load' }, { kind: 'src', E: 24, r: 1, name: 'battery', box: true }]; }\n\n  // ---- solving: modified nodal analysis on any small network ----\n  // els: {kind: 'R', a, b, R} | {kind: 'V', a, b, E} (+ at a; its current j leaves the + terminal) | {kind: 'I', a, b, I}\n  // (pushes I into node a). Node 0 is 0 V. Returns {v: node voltages, cur(el): the element's current a→b (R),\n  // out of + (V), or I}.\n  function gauss(A, b) {\n    var n = b.length;\n    for (var c = 0; c < n; c++) {\n      var pv = c;\n      for (var r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[pv][c])) pv = r;\n      if (Math.abs(A[pv][c]) < 1e-14) return null;\n      var t = A[c]; A[c] = A[pv]; A[pv] = t; var tb = b[c]; b[c] = b[pv]; b[pv] = tb;\n      for (var r2_ = c + 1; r2_ < n; r2_++) {\n        var f = A[r2_][c] / A[c][c];\n        if (!f) continue;\n        for (var k = c; k < n; k++) A[r2_][k] -= f * A[c][k];\n        b[r2_] -= f * b[c];\n      }\n    }\n    var x = new Array(n);\n    for (var i = n - 1; i >= 0; i--) { var sum = b[i]; for (var j = i + 1; j < n; j++) sum -= A[i][j] * x[j]; x[i] = sum / A[i][i]; }\n    return x;\n  }\n  function mna(nn, els) {\n    var vs = els.filter(function (e) { return e.kind === 'V'; }), m = nn - 1, N = m + vs.length, A = [], b = [], i;\n    for (i = 0; i < N; i++) { A.push(new Array(N).fill(0)); b.push(0); }\n    var ix = function (n) { return n > 0 ? n - 1 : -1; };\n    els.forEach(function (e) {\n      var a = ix(e.a), c = ix(e.b);\n      if (e.kind === 'R') {\n        var G = 1 / e.R;\n        if (a >= 0) A[a][a] += G;\n        if (c >= 0) A[c][c] += G;\n        if (a >= 0 && c >= 0) { A[a][c] -= G; A[c][a] -= G; }\n      } else if (e.kind === 'I') {\n        if (a >= 0) b[a] += e.I;\n        if (c >= 0) b[c] -= e.I;\n      }\n    });\n    vs.forEach(function (e, k) {\n      var row = m + k, a = ix(e.a), c = ix(e.b);\n      if (a >= 0) { A[a][row] -= 1; A[row][a] += 1; }\n      if (c >= 0) { A[c][row] += 1; A[row][c] -= 1; }\n      b[row] = e.E;\n    });\n    var x = N ? gauss(A, b) : [];\n    var v = [0];\n    for (i = 1; i < nn; i++) v.push(x ? x[i - 1] : 0);\n    return {\n      v: v, ok: !!x,\n      cur: function (e) {\n        if (!x) return 0;\n        if (e.kind === 'R') return (v[e.a] - v[e.b]) / e.R;\n        if (e.kind === 'I') return e.I;\n        return x[m + vs.indexOf(e)];\n      },\n    };\n  }\n\n  // ---- the rails network ----\n  // Resolves a step's branches against the sliders: [{kind, E, r, R, I, name, box, on (live), k (source number)}].\n  function branchesOf(s) { var b = Array.isArray(s.branches) && s.branches.length >= 2 ? s.branches : cfg.branches; return b.slice(0, 4); }\n  function resolve(list, p, on) {\n    var src = 0;\n    return list.map(function (b) {\n      var o = { kind: b.kind === 'R' || b.kind === 'I' || b.kind === 'link' ? b.kind : 'src', name: b.name == null ? '' : String(b.name), box: !!b.box, load: !!b.load, cur: b.cur ? String(b.cur) : '' };\n      if (o.kind === 'src') { o.E = typeof b.E === 'string' ? +p[b.E] : +b.E; o.Ekey = typeof b.E === 'string' ? b.E : null; o.r = +b.r || 0; }\n      if (o.kind === 'R') { o.R = typeof b.R === 'string' ? +p[b.R] : +b.R; o.Rkey = typeof b.R === 'string' ? b.R : null; }\n      if (o.kind === 'I') o.I = +b.I;\n      if (o.kind === 'src' || o.kind === 'I') { o.k = src; o.on = src < 2 ? !!on[src] : true; src++; }\n      else o.on = true;\n      return o;\n    });\n  }\n  // Builds the circuit; opts: {without: index taken off, killAll, inject (amps into the top rail)}.\n  function railsCircuit(list, opts) {\n    opts = opts || {};\n    var nn = 2, els = [];\n    list.forEach(function (b, k) {\n      if (k === opts.without || b.off) return;\n      var live = b.on && !opts.killAll;\n      if (b.kind === 'src') {\n        var n = nn++;\n        els.push({ kind: 'V', a: n, b: 0, E: live ? b.E : 0, br: k, role: 'emf' });\n        if (b.r > 0) els.push({ kind: 'R', a: n, b: 1, R: b.r, br: k, role: 'r' });\n        else els.push({ kind: 'V', a: n, b: 1, E: 0, br: k, role: 'tie' });\n      } else if (b.kind === 'R') els.push({ kind: 'R', a: 1, b: 0, R: b.R, br: k });\n      else if (b.kind === 'I') { if (live) els.push({ kind: 'I', a: 1, b: 0, I: b.I, br: k }); }\n      else if (b.kind === 'link') els.push({ kind: 'V', a: 1, b: 0, E: 0, br: k, role: 'link' });\n    });\n    if (opts.inject) els.push({ kind: 'I', a: 1, b: 0, I: opts.inject, br: -1 });\n    return { nn: nn, els: els };\n  }\n  // The upward current in each branch (a link or source: out of its top), and the node voltages.\n  function railsSolve(list, opts) {\n    var c = railsCircuit(list, opts), r = mna(c.nn, c.els), up = list.map(function () { return 0; }), inner = list.map(function () { return null; });\n    c.els.forEach(function (e) {\n      if (e.br < 0) return;\n      var b = list[e.br];\n      if (b.kind === 'src' && e.role === 'emf') { up[e.br] = r.cur(e); inner[e.br] = r.v[e.a]; }\n      else if (b.kind === 'R') up[e.br] = -r.cur(e);\n      else if (b.kind === 'I') up[e.br] = e.I;\n      else if (e.role === 'link') up[e.br] = r.cur(e);\n    });\n    up = up.map(function (x) { return Math.abs(x) < 1e-12 ? 0 : x; });\n    return { up: up, VA: Math.abs(r.v[1]) < 1e-12 ? 0 : r.v[1], inner: inner, ok: r.ok };\n  }\n  // The load: a branch with load: true, else the last resistor (or link) from the left.\n  function loadIndex(list) {\n    for (var k = 0; k < list.length; k++) if (list[k].load) return k;\n    for (var j = list.length - 1; j >= 0; j--) if (list[j].kind === 'R' || list[j].kind === 'link') return j;\n    return list.length - 1;\n  }\n  // Thevenin at the terminals across the right-hand branch: Vth open-circuit, Rth with every source killed.\n  function thevenin(list) {\n    var L = loadIndex(list), oc = railsSolve(list, { without: L }), rt = railsSolve(list, { without: L, killAll: true, inject: 1 });\n    var Vth = oc.VA, Rth = rt.ok ? rt.VA : Infinity;\n    return { Vth: Vth, Rth: Rth, IN: Rth > 0 && isFinite(Rth) ? Vth / Rth : 0 };\n  }\n  // The equivalent's branches, with the right-hand branch kept as the load.\n  function equivList(list, norton) {\n    var th = thevenin(list), L = list[loadIndex(list)], out;\n    if (norton) out = [{ kind: 'I', I: th.IN, name: 'Norton', on: true, k: 0, equiv: true }, { kind: 'R', R: th.Rth, name: 'Rth', on: true, equiv: true }];\n    else out = [{ kind: 'src', E: th.Vth, r: th.Rth, name: 'Thevenin', box: true, on: true, k: 0, equiv: true }];\n    return out.concat([deep(L, {})]);\n  }\n\n  // Everything the model reports for a rails step.\n  function railsNumbers(p, s, list) {\n    var on = onFlags(p), L = loadIndex(list), sol, blown = 0;\n    if (s.terminals && s.load === false) list[L].off = true;\n    if (s.terminals && s.link) list[L] = deep(list[L], { kind: 'link' });\n    sol = railsSolve(list);\n    if (s.meterA && !list[L].off && list[L].kind !== 'link' && Math.abs(sol.up[L]) > FUSE + 1e-9) { list[L].off = true; blown = 1; sol = railsSolve(list); }\n    var srcIdx = []; list.forEach(function (b, k) { if (b.kind === 'src' || b.kind === 'I') srcIdx.push(k); });\n    var loadI = -sol.up[L];   // down through the load\n    var o = { VA: sol.VA, IL: list[L].off ? 0 : loadI, blown: blown };\n    sol.up.forEach(function (u, k) { o['I' + (k + 1)] = u; });\n    var acc = 0, names = ['IA', 'IB', 'IC'];\n    for (var k = 0; k < list.length - 1; k++) { acc += sol.up[k]; o[names[k]] = Math.abs(acc) < 1e-12 ? 0 : acc; }\n    var shares = srcIdx.slice(0, 2).map(function (si, n) {\n      var only = list.map(function (b) { return deep(b, { on: b.kind === 'src' || b.kind === 'I' ? b.k === n : true }); });\n      return railsSolve(only);\n    });\n    o.share1 = shares[0] ? -shares[0].up[L] : 0;\n    o.share2 = shares[1] ? -shares[1].up[L] : 0;\n    var RLv = list[L].kind === 'R' ? list[L].R : 0;\n    var want = s.readouts || [];\n    var ledger = s.panel === 'ledger';   // the ledger prints the load's watts itself\n    o.P = want.indexOf('P') >= 0 && !ledger ? loadI * loadI * RLv : 0;\n    o.Pshare1 = want.indexOf('Pshare1') >= 0 ? o.share1 * o.share1 * RLv : 0;\n    o.Pshare2 = want.indexOf('Pshare2') >= 0 ? o.share2 * o.share2 * RLv : 0;\n    o.Pload = want.indexOf('Pload') >= 0 && !ledger ? loadI * loadI * RLv : 0;\n    o.GL = want.indexOf('GL') >= 0 && RLv > 0 ? 1 / RLv : 0;\n    o.Req = 0;\n    o._sol = sol; o._shares = shares; o._list = list;\n    return o;\n  }\n\n  // ---- the bridge ----\n  function bridgeVals(p, s) {\n    return { E: s.E != null ? +s.E : 18, TL: s.TL != null ? +s.TL : 5, TR: s.TR != null ? +s.TR : 10, M: s.M != null ? +s.M : 10, BL: s.BL != null ? +s.BL : 10, BR: +p.BR, mid: s.mid === 'src' ? 'src' : 'R', Em: s.Em != null ? +s.Em : 2 };\n  }\n  // Nodes: 0 bottom, 1 top, 2 left, 3 right.\n  function bridgeSolve(b, on) {\n    var els = [{ kind: 'V', a: 1, b: 0, E: on[0] ? b.E : 0, id: 'S' }, { kind: 'R', a: 1, b: 2, R: b.TL, id: 'TL' }, { kind: 'R', a: 1, b: 3, R: b.TR, id: 'TR' },\n      { kind: 'R', a: 2, b: 0, R: b.BL, id: 'BL' }, { kind: 'R', a: 3, b: 0, R: b.BR, id: 'BR' }];\n    els.push(b.mid === 'src' ? { kind: 'V', a: 3, b: 2, E: on[1] ? b.Em : 0, id: 'M' } : { kind: 'R', a: 2, b: 3, R: b.M, id: 'M' });\n    var r = mna(4, els), I = {};\n    els.forEach(function (e) { I[e.id] = r.cur(e); });\n    // Currents the way the arms run: TL top→left, TR top→right, BL left→bottom, BR right→bottom, M left→right.\n    // (A source's current leaves its + terminal, at the right corner: left to right through it, as a resistor's.)\n    return { v: r.v, Is: I.S, TL: I.TL, TR: I.TR, BL: I.BL, BR: I.BR, M: I.M };\n  }\n  function starOf(b) { var sum = b.TL + b.TR + b.M; return { RA: b.TL * b.TR / sum, RC: b.TL * b.M / sum, RD: b.TR * b.M / sum }; }\n  function bridgeNumbers(p, s) {\n    var b = bridgeVals(p, s), on = onFlags(p), sol = bridgeSolve(b, on), st = b.mid === 'R' ? starOf(b) : null;\n    var o = { Is: sol.Is, Im: sol.M, Vtop: sol.v[1], Vleft: sol.v[2], Vright: sol.v[3], Req: 0 };\n    if (st) {\n      o.RA = st.RA; o.RC = st.RC; o.RD = st.RD;\n      o.Rl = st.RC + b.BL; o.Rr = st.RD + b.BR; o.Rpar = par(o.Rl, o.Rr); o.Rtot = st.RA + o.Rpar;\n      o.Vcentre = sol.v[1] - sol.Is * st.RA;\n      if ((s.readouts || []).indexOf('Req') >= 0 && p.stage !== 'one') o.Req = o.Rtot;   // 'one' draws it\n    }\n    o._sol = sol; o._b = b;\n    return o;\n  }\n\n  function solveAll(p, s) {\n    var v = viewOf(s), o;\n    if (v === 'bridge') o = bridgeNumbers(p, s);\n    else if (v === 'kinds') o = { Req: 0 };\n    else o = railsNumbers(p, s, resolve(branchesOf(s), p, onFlags(p)));\n    ['P', 'Pshare1', 'Pshare2', 'Pload', 'GL', 'Req'].forEach(function (k) { if (!isFinite(o[k])) o[k] = 0; if (o[k] == null) o[k] = 0; });\n    return o;\n  }\n  // The model's plain numbers (the kit takes numbers only).\n  function modelOut(p) {\n    var o = solveAll(p, S()), out = {};\n    Object.keys(o).forEach(function (k) { if (k.charAt(0) !== '_' && typeof o[k] === 'number') out[k] = isFinite(o[k]) ? (Math.abs(o[k]) < 1e-12 ? 0 : o[k]) : 0; });\n    ['P', 'Pshare1', 'Pshare2', 'Pload', 'GL', 'Req'].forEach(function (k) { if (out[k] == null) out[k] = 0; });\n    return out;\n  }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function pts(list) { return list.map(function (q) { return r1(q[0]) + ',' + r1(q[1]); }).join(' '); }\n  // Text with subscripts: \"I_A − I_B\" draws the A and B lowered (the same size, so they stay readable).\n  function txt(parent, x, y, cls, anchor, s) {\n    var t = add(parent, 'text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' });\n    var rest = String(s), m, down = false;\n    while ((m = SUB.exec(rest))) {\n      var pre = rest.slice(0, m.index) + m[1];\n      var a = K.svg('tspan', down ? { dy: -4 } : {}); a.textContent = pre; t.appendChild(a);\n      var b = K.svg('tspan', { dy: 4 }); b.textContent = m[2]; t.appendChild(b);\n      down = true; rest = rest.slice(m.index + m[0].length);\n    }\n    if (rest || !t.childNodes.length) { var c = K.svg('tspan', down ? { dy: -4 } : {}); c.textContent = rest; t.appendChild(c); }\n    return t;\n  }\n  function pill(g, x, y, s, cls, anchor, tagCls) {   // text on a backing (a tag)\n    var w = String(s).replace(/_/g, '').length * 8.6 + 14, h = 26, x0 = anchor === 'start' ? x - 7 : anchor === 'end' ? x - w + 7 : x - w / 2;\n    add(g, 'rect', { class: tagCls || 'pill', x: r1(x0), y: r1(y - 18), width: r1(w), height: h, rx: 6 });\n    return txt(g, x, y, cls || 't', anchor, s);\n  }\n  function askTag(g, x, y, w, s, h) {\n    h = h || 30;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    txt(g, x, y + 8, 'q', 'middle', s);\n  }\n  function display(g, x, y, w, s, warn) {\n    add(g, 'rect', { class: 'disp', x: r1(x - w / 2), y: r1(y - 18), width: w, height: 36, rx: 6 });\n    add(g, 'text', { class: warn ? 'rdw' : 'rd', x: r1(x), y: r1(y + 6), 'text-anchor': 'middle' }, s);\n  }\n  function meterAt(g, x, y, letter) {\n    add(g, 'circle', { class: 'meter', cx: r1(x), cy: r1(y), r: 16 });\n    add(g, 'text', { class: 'let', x: r1(x), y: r1(y + 7), 'text-anchor': 'middle' }, letter);\n  }\n  // A current arrow centred on (x, y), pointing along (dx, dy), len long (Module 2's).\n  function arrow(g, x, y, dx, dy, len) {\n    var nx = -dy, ny = dx, hl = Math.min(12, len), tip = [x + dx * len / 2, y + dy * len / 2], tail = [x - dx * len / 2, y - dy * len / 2];\n    var neck = [tip[0] - dx * hl, tip[1] - dy * hl], P = [];\n    if (len > hl + 0.5) P.push([tail[0] + nx * 3, tail[1] + ny * 3], [neck[0] + nx * 3, neck[1] + ny * 3]);\n    P.push([neck[0] + nx * 8, neck[1] + ny * 8], tip, [neck[0] - nx * 8, neck[1] - ny * 8]);\n    if (len > hl + 0.5) P.push([neck[0] - nx * 3, neck[1] - ny * 3], [tail[0] - nx * 3, tail[1] - ny * 3]);\n    add(g, 'polygon', { class: 'arr', points: pts(P) });\n  }\n  function arrLen(I, asked) { if (asked) return 26; var a = Math.abs(I); return a < 1e-9 ? 0 : Math.max(10, Math.min(ARR, ARR * a / Iscale)); }\n  // A cell, upright, centred on (x, y): the long thin + plate above, the short thick − plate below. m (0 to 1) is how\n  // far it is drawn on: killed, its plates close up and shrink into the wire.\n  function cellAt(g, x, y, m) {\n    var gap = 6 * m;\n    if (m > 0.04) {\n      add(g, 'line', { class: 'plate', x1: r1(x - 18 * m), y1: r1(y - gap), x2: r1(x + 18 * m), y2: r1(y - gap), 'stroke-width': 2.4 });\n      add(g, 'line', { class: 'plate', x1: r1(x - 9 * m), y1: r1(y + gap), x2: r1(x + 9 * m), y2: r1(y + gap), 'stroke-width': 6 });\n    }\n    return gap;\n  }\n  // An ideal current source: a circle with an arrow inside, the way it pushes; m shrinks it away (killed: a gap).\n  function csrcAt(g, x, y, m, dirUp) {\n    var R = 16 * m;\n    if (m <= 0.04) return 0;\n    add(g, 'circle', { class: 'csrc', cx: r1(x), cy: r1(y), r: r1(R) });\n    var s = dirUp ? -1 : 1, L = 9 * m;\n    add(g, 'line', { class: 'carr', x1: r1(x), y1: r1(y - s * L), x2: r1(x), y2: r1(y + s * (L - 3 * m)) });\n    add(g, 'path', { class: 'carrh', d: 'M' + r1(x) + ' ' + r1(y + s * (L + 2 * m)) + 'L' + r1(x - 5 * m) + ' ' + r1(y + s * (L - 6 * m)) + 'L' + r1(x + 5 * m) + ' ' + r1(y + s * (L - 6 * m)) + 'Z' });\n    return R;\n  }\n  function earthAt(g, lab, x, y, label) {\n    add(g, 'line', { class: 'earth', x1: x, y1: y, x2: x, y2: y + 12 });\n    [[14, 12], [9, 18], [4, 24]].forEach(function (w) { add(g, 'line', { class: 'earth', x1: x - w[0], y1: y + w[1], x2: x + w[0], y2: y + w[1] }); });\n    if (label) add(lab, 'text', { class: 'tb', x: x - 20, y: y + 24, 'text-anchor': 'end' }, label);\n  }\n  // A resistor drawn along any line: a rectangle turned to the line's angle, centred on (x, y).\n  function resAt(g, x, y, ang, len, w) {\n    len = len || 50; w = w || 20;\n    add(g, 'rect', { class: 'res', x: r1(x - len / 2), y: r1(y - w / 2), width: len, height: w, transform: 'rotate(' + r1(ang * 180 / Math.PI) + ' ' + r1(x) + ' ' + r1(y) + ')' });\n  }\n  function gtext(G) { return num(G); }\n\n  // ---- the rule's triangle (CLAUDE.md: Ohm's law is always the VIR triangle; Module 1's drawTriangle, copied) ----\n  function drawTriangle(g, s, cx, ty) {\n    var L3 = String(s.triangle).match(/[A-Za-z]/g) || [];\n    if (L3.length !== 3) return 0;\n    var top = L3[0], lf = L3[1], rt = L3[2], cov = s.cover && L3.indexOf(s.cover) >= 0 ? s.cover : '';\n    var w = 150, h = 128, mid = ty + h * 0.52, bot = ty + h;\n    add(g, 'path', { class: 'tri', d: 'M' + cx + ' ' + ty + 'L' + (cx + w / 2) + ' ' + bot + 'L' + (cx - w / 2) + ' ' + bot + 'Z' });\n    add(g, 'line', { class: 'tri', x1: r1(cx - w * 0.27), y1: r1(mid), x2: r1(cx + w * 0.27), y2: r1(mid) });\n    add(g, 'line', { class: 'tri', x1: cx, y1: r1(mid), x2: cx, y2: bot });\n    var spots = {}; spots[top] = [cx, mid - 14]; spots[lf] = [cx - w * 0.2, bot - 18]; spots[rt] = [cx + w * 0.2, bot - 18];\n    [top, lf, rt].forEach(function (k) {\n      var at = spots[k];\n      if (k === cov) add(g, 'rect', { class: 'cover', x: r1(at[0] - 17), y: r1(at[1] - 24), width: 34, height: 32, rx: 6 });\n      else add(g, 'text', { class: 'tlet', x: r1(at[0]), y: r1(at[1]), 'text-anchor': 'middle' }, k);\n    });\n    var rule = !cov || cov === top ? top + ' = ' + lf + ' × ' + rt : cov === lf ? lf + ' = ' + top + ' ÷ ' + rt : rt + ' = ' + top + ' ÷ ' + lf;\n    var rx = cx + w / 2 + 40;\n    add(g, 'text', { class: 'ta', x: rx, y: ty + 40 }, cov ? 'cover ' + cov : 'the triangle');\n    add(g, 'text', { class: 'trule', x: rx, y: ty + 74 }, rule);\n    if (cov) add(g, 'text', { class: 'tm', x: rx, y: ty + 102 }, cov === top ? 'side by side: multiply' : 'one over the other: divide');\n    return h;\n  }\n\n  // ================= the rails view =================\n  // Draws one network: list (resolved), sol ({up, VA, inner}), xs (branch centres), o (options). Returns {bottom, labels}.\n  function drawRails(L, list, sol, xs, o) {\n    var s = o.s, ask = o.ask, n = list.length, x1 = xs[0], xn = xs[n - 1], Li = loadIndex(list);\n    var term = !!o.terminals && Li === n - 1, xt = xn - 44, loadOff = !!list[Li].off, two = !!s.sums;\n    var railEnd = term && loadOff ? xt : xn;\n    var col = function (node) { return o.colour ? (node === 1 ? ' wc1' : node === 0 ? ' wc2' : '') : ''; };\n    var under = B + 24;   // the lowest thing drawn so far\n\n    // Shaded loop under everything.\n    if (o.loop != null && n >= 2) {\n      var lp = o.loop, poly;\n      if (lp === 'outer' || lp === 'super') poly = [[x1, T], [railEnd, T], [railEnd, B], [x1, B]];\n      else { var w = Math.max(1, Math.min(n - 1, +lp)); poly = [[xs[w - 1], T], [xs[w], T], [xs[w], B], [xs[w - 1], B]]; }\n      add(L.band, 'polygon', { class: 'band', points: pts(poly) });\n    }\n    // The rails.\n    add(L.wires, 'line', { class: 'wire' + col(1), x1: x1, y1: T, x2: railEnd, y2: T });\n    add(L.wires, 'line', { class: 'wire' + col(0), x1: x1, y1: B, x2: railEnd, y2: B });\n    xs.forEach(function (x, k) {\n      if (k > 0 && k < n - 1 && !(list[k].off)) { add(L.parts, 'circle', { class: 'node', cx: x, cy: T, r: 4 }); add(L.parts, 'circle', { class: 'node', cx: x, cy: B, r: 4 }); }\n    });\n    if (term) {\n      [T, B].forEach(function (y) { add(L.parts, 'circle', { class: 'term', cx: xt, cy: y, r: 5 }); });\n      add(L.labels, 'text', { class: 'tb', x: xt - 10, y: T - 9, 'text-anchor': 'end' }, 'A');\n      add(L.labels, 'text', { class: 'tb', x: xt - 10, y: B + 22, 'text-anchor': 'end' }, 'B');\n      under = Math.max(under, B + 26);\n    }\n\n    // Which drops show, and what each label reads (with sums, the last of a loop is what is left).\n    // While a current, a share or the node voltage is asked, the drops stay off (V = IR would give it away).\n    var hush = /^(I[1-4]|IA|IB|IC|Ishared|VA|share1|share2|IN|I|ledger(:.+)?)$/.test(ask);\n    var drops = {}, inLoop = function (k) {\n      if (!s.drops) return false;\n      if (o.loop == null) return true;\n      if (o.loop === 'outer' || o.loop === 'super') return k === 0 || k === n - 1;\n      var w = +o.loop; return k === w - 1 || k === w;\n    };\n    list.forEach(function (b, k) {\n      if (b.off || !inLoop(k) || hush) return;\n      if (b.kind === 'src' && b.r > 0) drops[k] = Math.abs(sol.up[k]) * b.r;\n      if (b.kind === 'R') drops[k] = Math.abs(sol.up[k]) * b.R;\n    });\n    if (two && o.loop != null) {\n      // Round the loop clockwise: the EMFs pushing your way = the drops in your way, so the drawn drops add up.\n      var ks = Object.keys(drops).map(Number).sort(function (a, b) { return a - b; });\n      if (ks.length >= 2) {\n        var lk = ks[ks.length - 1], leftK = ks[0], sgn = {}, emf = 0;\n        // clockwise: up the left-hand branch of the loop, down the right-hand one\n        ks.forEach(function (k) { var dirUp = k === leftK; var Ialong = dirUp ? sol.up[k] : -sol.up[k]; sgn[k] = Ialong >= 0 ? 1 : -1; });\n        [leftK, lk].forEach(function (k) { var b = list[k]; if (b.kind === 'src' && b.on) emf += (k === leftK ? 1 : -1) * b.E * MORPH_ON(b); });\n        var shown = 0;\n        ks.slice(0, -1).forEach(function (k) { drops[k] = r2(drops[k]); shown += sgn[k] * drops[k]; });\n        drops[lk] = Math.abs(r2(r2(emf) - shown));\n      }\n    }\n\n    // Arrow labels: with sums, the currents at the top rail add up as drawn.\n    var shownI = sol.up.map(function (u) { return two ? r2(u) : u; });\n    if (two) { var rest = 0, lastK = -1; list.forEach(function (b, k) { if (!b.off) { if (lastK >= 0) rest += shownI[lastK]; lastK = k; } }); if (lastK >= 0) shownI[lastK] = r2(-rest); }\n    var labelled = function (k) { return s.amps === true || s.amps === 'named' || (Array.isArray(s.amps) && s.amps.indexOf(k + 1) >= 0); };\n    var asking = /^(I[1-4]|IA|IB|IC|Ishared|IN|I|share1|share2|ledger(:.+)?)$/.test(ask);\n    var meshAsk = /^(IA|IB|IC)$/.test(ask), shareAsk = /^share[12]$/.test(ask);\n\n    xs.forEach(function (x, k) {\n      var b = list[k];\n      if (b.off) return;\n      var yTop = T, m = b.kind === 'src' || b.kind === 'I' ? MORPH_ON(b) : 1;\n      // Its heading.\n      if (b.name && o.heads) add(L.labels, 'text', { class: 'th', x: x + (b.box ? 28 : 0), y: o.headY, 'text-anchor': 'middle' }, b.name);\n      if (b.box) add(L.back, 'rect', { class: 'box', x: x - 34, y: T + 16, width: BOXW, height: B - T - 32, rx: 6 });\n      var R0 = Y_R - 22, R1 = Y_R + 22;\n      if (b.kind === 'src') {\n        add(L.wires, 'line', { class: 'wire' + col(1), x1: x, y1: T, x2: x, y2: b.r > 0 ? R0 : Y_CELL });\n        if (b.r > 0) add(L.parts, 'rect', { class: 'res', x: x - 9, y: R0, width: 18, height: 44 });\n        var gp = cellAt(L.parts, x, Y_CELL, m);\n        add(L.wires, 'line', { class: 'wire', x1: x, y1: b.r > 0 ? R1 : Y_CELL - gp, x2: x, y2: Y_CELL - gp });\n        add(L.wires, 'line', { class: 'wire' + col(0), x1: x, y1: Y_CELL + gp, x2: x, y2: B });\n        if (b.r > 0) {\n          if (ask === 'Rth' && b.equiv) askTag(L.labels, x + 46, Y_R, 76, 'Rth = ?');\n          else txt(L.labels, x + 18, Y_R + 5, 't', 'start', ohm(b.r));\n        }\n        if (m > 0.5) {\n          add(L.labels, 'text', { class: 'tb', x: x - 24, y: Y_CELL - 2, 'text-anchor': 'end' }, '+');\n          if (ask === 'Vth' && b.equiv) askTag(L.labels, x + 50, Y_CELL, 84, 'Vth = ?');\n          else if (b.Ekey && ask === b.Ekey) askTag(L.labels, x + 40, Y_CELL, 48, '?', 28);\n          else txt(L.labels, x + 18, Y_CELL + 6, 'tb', 'start', num(b.E) + ' V');\n        } else txt(L.labels, x + 18, Y_CELL + 6, 'tm', 'start', 'killed');\n      } else if (b.kind === 'R') {\n        add(L.wires, 'line', { class: 'wire' + col(1), x1: x, y1: T, x2: x, y2: R0 });\n        add(L.parts, 'rect', { class: 'res', x: x - 9, y: R0, width: 18, height: 44 });\n        var meterHere = o.meterA && k === Li;\n        add(L.wires, 'line', { class: 'wire' + col(0), x1: x, y1: R1, x2: x, y2: meterHere ? Y_CELL - 16 : B });\n        if (meterHere) { add(L.wires, 'line', { class: 'wire' + col(0), x1: x, y1: Y_CELL + 16, x2: x, y2: B }); meterAt(L.parts, x, Y_CELL, 'A'); }\n        if (ask === 'Rth' && b.equiv) askTag(L.labels, x + 46, Y_R, 76, 'Rth = ?');\n        else if (b.Rkey && ask === b.Rkey) askTag(L.labels, x + 40, Y_R, 48, '?', 28);\n        else txt(L.labels, x + 18, Y_R + 5, 't', 'start', ohm(b.R));\n      } else if (b.kind === 'I') {\n        add(L.wires, 'line', { class: 'wire' + col(1), x1: x, y1: T, x2: x, y2: Y_CELL - Math.max(16 * m, 6) });\n        add(L.wires, 'line', { class: 'wire' + col(0), x1: x, y1: Y_CELL + Math.max(16 * m, 6), x2: x, y2: B });\n        csrcAt(L.parts, x, Y_CELL, m, b.I >= 0);\n        if (m <= 0.5) { add(L.parts, 'circle', { class: 'term', cx: x, cy: Y_CELL - 6, r: 3.5 }); add(L.parts, 'circle', { class: 'term', cx: x, cy: Y_CELL + 6, r: 3.5 }); }\n        if (m > 0.5) {\n          if (ask === 'IN' && b.equiv) askTag(L.labels, x + 46, Y_CELL, 76, 'IN = ?');\n          else txt(L.labels, x + 22, Y_CELL + 6, 'tb', 'start', num(Math.abs(b.I)) + ' A');\n        } else txt(L.labels, x + 22, Y_CELL + 6, 'tm', 'start', 'killed');\n      } else if (b.kind === 'link') {\n        add(L.wires, 'line', { class: 'link', x1: x, y1: T, x2: x, y2: B });\n        txt(L.labels, x + 18, Y_R + 5, 'tm', 'start', 'link');\n      }\n      // Its current arrow: in mesh mode only on a shared branch (the difference); else with amps, or on a link.\n      var shared = !!o.mesh && k > 0 && k < n - 1, showArr = shared || (!!s.amps && !o.mesh) || (b.kind === 'link' && o.linkLabel);\n      if (showArr) {\n        var I = sol.up[k], isAsk = ask === 'I' + (k + 1) || (b.kind === 'link' && ask === 'IN') || (shared && ask === 'Ishared');\n        var len = arrLen(I, asking);\n        if (len) arrow(L.marks, x, Y_ARR, 0, I >= 0 ? -1 : 1, len);\n        if (shared) {\n          // The shared branch: the difference of the two mesh currents, under the bottom rail.\n          var nm = ['I_A', 'I_B', 'I_C', 'I_D'];\n          // Written the way it really flows: I_A − I_B down, or I_B − I_A up when that is the positive one.\n          var diff = two ? r2(o.mesh[k - 1]) - r2(o.mesh[k]) : o.mesh[k - 1] - o.mesh[k], up = diff < -1e-9;\n          var dn = up ? nm[k] + ' − ' + nm[k - 1] : nm[k - 1] + ' − ' + nm[k];\n          if (meshAsk) txt(L.labels, x, B + 28, 'tq', 'middle', nm[k - 1] + ' − ' + nm[k]);\n          else if (isAsk) { txt(L.labels, x - 32, B + 28, 'tq', 'end', dn + ' ='); askTag(L.labels, x, B + 22, 50, '?', 28); }\n          else txt(L.labels, x, B + 28, 'tq', 'middle', dn + ' = ' + f2(Math.abs(diff), 'A'));\n          under = Math.max(under, B + 36);\n        } else if ((labelled(k) || (b.kind === 'link' && o.linkLabel)) && !(shareAsk && k === Li)) {\n          if (s.amps === 'named') {\n            // Named: \"I_2 =\" over its value, signed against the branch's own reference (a source's out of its +\n            // terminal, up; a load's down), while the arrow points the way it really flows.\n            var ref = b.kind === 'src' || b.kind === 'I' ? 1 : -1;\n            txt(L.labels, x + 18, Y_ARR - 8, 'tq', 'start', (b.cur || 'I_' + (k + 1)) + ' =');\n            if (isAsk) askTag(L.labels, x + 40, Y_ARR + 14, 48, '?', 26);\n            else txt(L.labels, x + 18, Y_ARR + 16, 'tn', 'start', f2(ref * shownI[k], 'A'));\n          } else if (isAsk) askTag(L.labels, x + 40, Y_ARR, 48, '?', 28);\n          else txt(L.labels, x + 18, Y_ARR + 6, 'tn', 'start', f2(Math.abs(shownI[k]), 'A'));\n        }\n      }\n      // Its drop, under its value.\n      if (drops[k] != null) {\n        if (ask === 'V' + (k + 1)) askTag(L.labels, x + 40, Y_R + 26, 48, '?', 26);\n        else add(L.labels, 'text', { class: 'tb', x: x + 18, y: Y_R + 27 }, f2(drops[k], 'V'));\n      }\n    });\n    // Loads off: the open ends at the terminals. The meters.\n    if (o.meterA && !loadOff && list[Li].kind === 'R') {\n      if (ask === 'I') askTag(L.labels, xn, B + 40, 92, '?');\n      else display(L.labels, xn, B + 40, 96, o.blown ? '0.00 A' : f2(Math.abs(sol.up[Li]), 'A'), o.blown);\n      if (o.blown) add(L.labels, 'text', { class: 'tw', x: xn + 54, y: B + 46 }, 'Fuse blown');\n      under = Math.max(under, B + 60);\n    }\n    if (o.meterV) {\n      var xv = (term ? Math.max(xn, xt) : xn) + 96, my = (T + B) / 2, from = loadOff ? xt : xn;\n      add(L.leads, 'path', { class: 'lead', d: 'M' + from + ' ' + T + 'H' + xv + 'V' + (my - 16) + 'M' + xv + ' ' + (my + 16) + 'V' + B + 'H' + from });\n      var ohms = o.allKilled && loadOff;\n      meterAt(L.parts, xv, my, ohms ? 'Ω' : 'V');\n      var vread = o.VA;\n      if ((ask === 'Vth' && !ohms) || (ask === 'Rth' && ohms)) askTag(L.labels, xv, my + 52, 92, '?');\n      else display(L.labels, xv, my + 52, 100, ohms ? (isFinite(o.Rth) ? f2(o.Rth, 'Ω') : 'OL') : Math.abs(vread) > VRANGE ? 'OL' : f2(vread, 'V'));\n    }\n    // Mesh arrows.\n    if (o.mesh) {\n      var nmz = ['I_A', 'I_B', 'I_C'];\n      for (var w = 0; w < n - 1; w++) {\n        var cx = xs[w] + (list[w].box ? 118 : 108), cy = 154, R = 22;\n        var a0 = -Math.PI * 0.62, a1 = Math.PI * 1.25, steps = 24, P = [];\n        for (var j = 0; j <= steps; j++) { var a = a0 + (a1 - a0) * j / steps; P.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }\n        add(L.marks, 'polyline', { class: 'marc', points: pts(P) });\n        var ae = a1, tx = -Math.sin(ae), ty = Math.cos(ae), hx = cx + R * Math.cos(ae), hy = cy + R * Math.sin(ae);\n        add(L.marks, 'path', { class: 'march', d: 'M' + r1(hx + tx * 9) + ' ' + r1(hy + ty * 9) + 'L' + r1(hx - ty * 6 - tx * 2) + ' ' + r1(hy + tx * 6 - ty * 2) + 'L' + r1(hx + ty * 6 - tx * 2) + ' ' + r1(hy - tx * 6 - ty * 2) + 'Z' });\n        txt(L.labels, cx, cy + 6, 'tq', 'middle', nmz[w]);\n        if (ask === ['IA', 'IB', 'IC'][w]) askTag(L.labels, cx, cy + 40, 50, '?', 26);\n        else txt(L.labels, cx, cy + 46, 'tn', 'middle', f2(two ? r2(o.mesh[w]) : o.mesh[w], 'A'));\n      }\n    }\n    // Rings round nodes.\n    if (o.ring === 'nodes' || o.ring === 'top') {\n      add(L.marks, 'rect', { class: 'ring', x: x1 - 20, y: T - 13, width: railEnd - x1 + 40, height: 26, rx: 13 });\n      if (o.ring === 'nodes') add(L.marks, 'rect', { class: 'ring', x: x1 - 20, y: B - 13, width: railEnd - x1 + 40, height: 26, rx: 13 });\n    }\n    if (o.ring === 'top' && s.balance !== false) {\n      var Vn = o.topName;\n      xs.forEach(function (x, k) {\n        var b = list[k], t = null;\n        if (b.off) return;\n        if (b.kind === 'src' && b.r > 0) t = gtext(1 / b.r) + ' × (' + num(b.E * (b.on ? 1 : 0)) + ' − V_' + Vn + ')';\n        else if (b.kind === 'R') t = gtext(1 / b.R) + ' × V_' + Vn;\n        else if (b.kind === 'I' && b.on) t = f2(b.I, 'A');\n        if (t) txt(L.labels, x + (b.box ? 28 : 0), o.headY + 24, 'tq', 'middle', t);\n      });\n    }\n    // The node's tag and the earth.\n    if (o.nodes) {\n      var tx0 = railEnd + (list[n - 1].box ? BOXW - 22 : 28);\n      if (ask === 'VA') { pill(L.labels, tx0, T + 5, o.topName + '   ', 'tb', 'start', 'tag' + col(1)); askTag(L.labels, tx0 + 44, T, 44, '?', 28); }\n      else pill(L.labels, tx0, T + 5, o.topName + '  ' + f2(o.VA, 'V'), 'tb', 'start', 'tag' + col(1));\n    }\n    if (o.earth) { earthAt(L.parts, L.labels, x1, B, '0 V'); under = Math.max(under, B + 30); }\n    return { bottom: under, right: o.meterV ? xn + 150 : xn + 66 };\n  }\n  function MORPH_ON(b) { return b.equiv ? 1 : b.k != null && b.k < 2 ? MORPH[b.k] : 1; }\n\n  // Branch centres for n branches starting at x0, pitch d.\n  function spread(n, x0, d) { var o = []; for (var k = 0; k < n; k++) o.push(x0 + k * d); return o; }\n\n  function drawRailsView(L, s, p, o, ask) {\n    var list = o._list, sol = o._sol, n = list.length, two = !!s.sums;\n    var eq = s.equiv, showEq = eq === 'thevenin' || eq === 'norton' || (eq === 'swap' && p.which === 'equiv');\n    var norton = eq === 'norton' || (eq === 'swap' && !!s.norton);\n    var on = onFlags(p), allKilled = !on[0] && !on[1];\n    var heads = s.ring === 'top' && s.balance !== false ? 20 : 44;\n    var base = {\n      s: s, ask: ask, heads: true, headY: heads, terminals: !!s.terminals, meterA: !!s.meterA, colour: !!s.nodes,\n      nodes: !!s.nodes, earth: !!(s.earth || s.nodes || s.ring === 'top'), ring: s.ring, loop: s.loop, topName: cfg.top,\n      linkLabel: !!s.link, blown: !!o.blown, allKilled: allKilled, VA: o.VA,\n    };\n    var bottom = B + 24, right = 0, words;\n    if (eq === 'beside') {\n      // The network on the left, its Thevenin equivalent on the right, each with the load and an ammeter.\n      var th = thevenin(list), el = equivList(list, false), es = railsSolve(el);\n      var xsL = spread(n, 44, n >= 3 ? 100 : 130), xsR = [384, 484];\n      var r1o = drawRails(L, list, sol, xsL, deep(base, { heads: false, nodes: false, earth: false, ring: null, loop: null }));\n      var r2o = drawRails(L, el.map(function (b) { return deep(b, { box: false }); }), es, xsR, deep(base, { heads: false, nodes: false, earth: false, ring: null, loop: null, mesh: null, VA: es.VA, Rth: th.Rth }));\n      add(L.labels, 'text', { class: 'th', x: (xsL[0] + xsL[n - 1]) / 2, y: 30, 'text-anchor': 'middle' }, 'the network');\n      add(L.labels, 'text', { class: 'th', x: 434, y: 30, 'text-anchor': 'middle' }, 'Thevenin equivalent');\n      add(L.labels, 'text', { class: 'big', x: 330, y: (T + B) / 2 + 12, 'text-anchor': 'middle' }, '=');\n      bottom = Math.max(r1o.bottom, r2o.bottom); right = 560;\n      words = 'The network and, beside it, its Thevenin equivalent' + (ask === 'Vth' || ask === 'Rth' ? '' : ' (' + f2(th.Vth, 'V') + ' behind ' + ohm(th.Rth) + ')') + ', each feeding the same load with an ammeter in it.';\n    } else {\n      var dl = showEq ? equivList(list, norton) : list, dsol = showEq ? railsSolve(dl) : sol, th2 = thevenin(list);\n      var nd = dl.length, xs = spread(nd, 60, nd >= 4 ? 128 : 150);\n      var mesh = s.mesh && !showEq ? ['IA', 'IB', 'IC'].slice(0, nd - 1).map(function (k) { return o[k]; }) : null;\n      var ro = drawRails(L, dl, dsol, xs, deep(base, { mesh: mesh, meterV: !!s.meterV, VA: dsol.VA, Rth: th2.Rth }));\n      bottom = ro.bottom; right = ro.right;\n      words = describeRails(dl, dsol, s, ask, showEq, norton, th2);\n      // A narrow drawing (two branches, no voltmeter) leaves room for the power plot beside it.\n      o._sideBox = s.panel === 'power' && nd <= 2 && !s.meterV;\n      if (o._sideBox) { drawPanel(L.side, s, p, o, ask, T); s = deep(s, { panel: null }); }\n    }\n    // Lines under the drawing.\n    var y = bottom + 30;\n    if (s.loop === 'super') { add(L.labels, 'text', { class: 'ta', x: 210, y: y - 4, 'text-anchor': 'middle' }, 'supermesh: round the outside'); y += 26; }\n    if (s.quick && viewOf(s) === 'rails' && !(ask === 'VA' || ask === 'quick')) {\n      var Gs = [], Gl = [], rhs = 0;   // the sources' conductances first, then the loads'\n      list.forEach(function (b) {\n        if (b.off) return;\n        if (b.kind === 'src' && b.r > 0) { Gs.push(gtext(1 / b.r)); rhs += b.on ? b.E / b.r : 0; }\n        else if (b.kind === 'R') Gl.push(gtext(1 / b.R));\n        else if (b.kind === 'I' && b.on) rhs += b.I;\n      });\n      Gs = Gs.concat(Gl);\n      txt(L.labels, 30, y, 'tq', 'start', '(' + Gs.join(' + ') + ') × V_' + cfg.top + ' = ' + num(rhs)); y += 28;\n    } else if (s.quick && ask === 'quick') { askTag(L.labels, 140, y - 6, 220, '(…) × V_' + cfg.top + ' = ?'); y += 30; }\n    if (s.tally) {\n      var nb = list.filter(function (b) { return !b.off; }).length;\n      if (ask === 'tally') askTag(L.labels, 140, y - 6, 200, '? nodes · ? meshes');\n      else add(L.labels, 'text', { class: 'tq', x: 30, y: y }, '2 nodes · ' + (nb - 1) + ' meshes · ' + nb + ' branches');\n      y += 28;\n    }\n    if (s.panel) y = drawPanel(L.side, s, p, o, ask, y + 4) + 6;\n    if (s.triangle) y += drawTriangle(L.side, s, 120, y + 10) + 20;\n    return words;\n  }\n\n  function describeRails(list, sol, s, ask, showEq, norton, th) {\n    var parts = list.filter(function (b) { return !b.off; }).map(function (b) {\n      if (b.kind === 'src') return (b.name ? b.name + ': ' : '') + (MORPH_ON(b) < 0.5 ? 'killed, a plain wire' : (ask === 'Vth' && b.equiv ? 'its voltage' : f2(b.E, 'V'))) + ' behind ' + (ask === 'Rth' && b.equiv ? 'its resistance' : ohm(b.r));\n      if (b.kind === 'R') return (b.name ? b.name + ' ' : '') + ohm(b.R);\n      if (b.kind === 'I') return (b.name ? b.name + ': ' : '') + (MORPH_ON(b) < 0.5 ? 'a current source, killed, a gap' : 'a current source of ' + (ask === 'IN' && b.equiv ? 'the asked current' : f2(b.I, 'A')));\n      return 'a link';\n    });\n    var w = (showEq ? (norton ? 'The Norton equivalent: ' : 'The Thevenin equivalent: ') : 'Branches between a top rail and a bottom rail: ') + parts.join('; ') + '.';\n    if (s.amps && !/^I[1-4]$/.test(ask)) w += ' Arrows show each branch current the way it flows.';\n    if (s.mesh) w += ' A clockwise mesh current circles each window.';\n    if (s.loop != null) w += ' One loop is shaded.';\n    return w;\n  }\n\n  // ---- panels under the rails drawing ----\n  function drawPanel(g, s, p, o, ask, y0) {\n    var list = o._list, sol = o._sol, two = !!s.sums;\n    if (s.panel === 'ledger') {\n      var del = [], used = [];\n      list.forEach(function (b, k) {\n        if (b.off) return;\n        var u = sol.up[k];\n        if (b.kind === 'src') {\n          var Pe = b.E * (b.on ? 1 : 0) * u;\n          if (Math.abs(Pe) > 1e-9) (Pe > 0 ? del : used).push({ name: b.name || 'source', W: Math.abs(Pe) });\n          if (b.r > 0) used.push({ name: ohm(b.r), W: u * u * b.r });\n        } else if (b.kind === 'R') used.push({ name: b.name || ohm(b.R), W: u * u * b.R });\n        else if (b.kind === 'I' && b.on) { var Pi = o.VA * b.I; if (Math.abs(Pi) > 1e-9) (Pi > 0 ? del : used).push({ name: b.name || 'source', W: Math.abs(Pi) }); }\n      });\n      var D = 0;\n      del.forEach(function (x) { x.show = two ? r2(x.W) : x.W; D += x.show; });\n      var restU = D;\n      used.forEach(function (x, i) { if (i < used.length - 1) { x.show = two ? r2(x.W) : x.W; restU -= x.show; } else x.show = two ? r2(restU) : x.W; });\n      var big = Math.max.apply(null, [1e-9].concat(del.map(function (x) { return x.W; }), used.map(function (x) { return x.W; })));\n      var scale = 96 / niceUp(big * 1.05), hide = !!ask;   // any open question: the watts would give it away\n      var colDraw = function (x0, title, rows, isUsed) {\n        add(g, 'text', { class: 'th', x: x0, y: y0 + 14 }, title);\n        rows.forEach(function (rw, i) {\n          var yy = y0 + 42 + i * 26;\n          add(g, 'text', { class: 't', x: x0, y: yy }, rw.name);\n          if (!hide) add(g, 'rect', { class: 'lbar', x: x0 + 82, y: yy - 13, width: r1(Math.max(2, rw.W * scale)), height: 14, rx: 2 });\n          if (hide && isUsed && ask === 'ledger:' + rw.name) askTag(g, x0 + 230, yy - 4, 44, '?', 26);\n          else if (hide) add(g, 'text', { class: 'tb', x: x0 + 252, y: yy, 'text-anchor': 'end' }, '?');\n          else add(g, 'text', { class: 'tb', x: x0 + 252, y: yy, 'text-anchor': 'end' }, f2(rw.show, 'W'));\n        });\n      };\n      colDraw(14, 'watts delivered', del, false);\n      colDraw(290, 'watts used', used, true);\n      var rows = Math.max(del.length, used.length), yt = y0 + 42 + rows * 26;\n      add(g, 'line', { class: 'rule', x1: 14, y1: yt - 16, x2: 266, y2: yt - 16 });\n      add(g, 'line', { class: 'rule', x1: 290, y1: yt - 16, x2: 542, y2: yt - 16 });\n      add(g, 'text', { class: 'tb', x: 14, y: yt + 4 }, 'total');\n      add(g, 'text', { class: 'tb', x: 266, y: yt + 4, 'text-anchor': 'end' }, hide ? '?' : f2(D, 'W'));\n      add(g, 'text', { class: 'tb', x: 290, y: yt + 4 }, 'total');\n      if (hide && ask === 'ledger') askTag(g, 520, yt - 2, 44, '?', 28);\n      else if (hide) add(g, 'text', { class: 'tb', x: 542, y: yt + 4, 'text-anchor': 'end' }, '?');\n      else add(g, 'text', { class: 'tb', x: 542, y: yt + 4, 'text-anchor': 'end' }, f2(D, 'W'));\n      return yt + 12;\n    }\n    if (s.panel === 'bar') {\n      // One row per share, each worked with the other source killed, then the load current: the two stacked.\n      var a = o.share1, b2 = o.share2, sa = two ? r2(a) : a, sb = two ? r2(b2) : b2, tot = sa + sb;\n      var max = niceUp(Math.max(Math.abs(a) + Math.abs(b2), 1e-9) * 1.1), bx = 170, W = 270, sc = W / max;\n      var rows = [[cfg.names[0] + '\\'s share', [[sa, 'seg1']], 'share1', sa], [cfg.names[1] + '\\'s share', [[sb, 'seg2']], 'share2', sb], ['load current', [[sa, 'seg1'], [sb, 'seg2']], 'tot', tot]];\n      rows.forEach(function (rw, i) {\n        var yy = y0 + 20 + i * 32, x = bx;\n        add(g, 'text', { class: i === 2 ? 'tb' : 'ta', x: 14, y: yy + 5 }, rw[0]);\n        if (!(ask === rw[2] || (i === 2 && (ask === 'share1' || ask === 'share2')))) rw[1].forEach(function (sg) { var w = Math.max(0, sg[0]) * sc; add(g, 'rect', { class: sg[1], x: r1(x), y: yy - 10, width: r1(w), height: 18, rx: 2 }); x += w; });\n        if (ask === rw[2]) askTag(g, 520, yy, 48, '?', 28);\n        else if (i === 2 && (ask === 'share1' || ask === 'share2')) add(g, 'text', { class: 'tb', x: 546, y: yy + 5, 'text-anchor': 'end' }, '?');\n        else add(g, 'text', { class: 'tb', x: 546, y: yy + 5, 'text-anchor': 'end' }, f2(rw[3], 'A'));\n      });\n      add(g, 'line', { class: 'rule', x1: 14, y1: y0 + 70, x2: 546, y2: y0 + 70 });\n      return y0 + 96;\n    }\n    if (s.panel === 'shares') {\n      // The load current against E1: source 2's share flat, source 1's in proportion to E1 (a straight line).\n      var X0 = 80, X1 = 520, Y0 = y0 + 26, Y1 = y0 + 126, lo = cfg.E1.min, hi = cfg.E1.max;\n      var at = function (E) { var l2 = resolve(branchesOf(s), deep(p, { E1: E }), [true, true]); var oo = railsNumbers(deep(p, { E1: E }), s, l2); return { a: oo.share1, b: oo.share2 }; };\n      var A0 = at(lo), A1 = at(hi), top = niceAxis(Math.max(A0.a + A0.b, A1.a + A1.b, 1e-9) * 1.1);\n      var sx = function (E) { return X0 + (E - lo) / (hi - lo) * (X1 - X0); }, sy = function (I) { return Y1 - I / top * (Y1 - Y0); };\n      add(g, 'rect', { class: 'gbox', x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0 });\n      var hideB = ask === 'share2', hideA = ask === 'share1';\n      if (!hideB) add(g, 'polygon', { class: 'band2', points: pts([[X0, Y1], [X1, Y1], [X1, sy(A1.b)], [X0, sy(A0.b)]]) });\n      if (!hideA && !hideB) {\n        add(g, 'polygon', { class: 'band1', points: pts([[X0, sy(A0.b)], [X1, sy(A1.b)], [X1, sy(A1.a + A1.b)], [X0, sy(A0.a + A0.b)]]) });\n        add(g, 'line', { class: 'curve', x1: X0, y1: r1(sy(A0.a + A0.b)), x2: X1, y2: r1(sy(A1.a + A1.b)) });\n        var E = +p.E1, cur = at(E);\n        add(g, 'circle', { class: 'dot', cx: r1(sx(E)), cy: r1(sy(cur.a + cur.b)), r: 6 });\n      }\n      if (!hideB) add(g, 'text', { class: 'tb', x: X0 + 12, y: r1((sy(0) + sy(A0.b)) / 2 + 6) }, cfg.names[1] + '\\'s share');\n      if (!hideA && !hideB) add(g, 'text', { class: 'tb', x: X1 - 12, y: r1((sy(A1.b) + sy(A1.a + A1.b)) / 2 + 6), 'text-anchor': 'end' }, cfg.names[0] + '\\'s share');\n      add(g, 'text', { class: 'tm', x: X0 - 8, y: Y0 + 6, 'text-anchor': 'end' }, num(top));\n      add(g, 'text', { class: 'tm', x: X0 - 8, y: Y1 + 5, 'text-anchor': 'end' }, '0');\n      add(g, 'text', { class: 'ta', x: X0 - 8, y: Y0 - 12 }, 'load current (A)');\n      add(g, 'text', { class: 'tm', x: X0, y: Y1 + 22, 'text-anchor': 'middle' }, num(lo));\n      add(g, 'text', { class: 'tm', x: X1, y: Y1 + 22, 'text-anchor': 'middle' }, num(hi));\n      add(g, 'text', { class: 'ta', x: (X0 + X1) / 2, y: Y1 + 22, 'text-anchor': 'middle' }, cfg.E1.label.charAt(0).toLowerCase() + cfg.E1.label.slice(1) + ' (V)');\n      return Y1 + 30;\n    }\n    if (s.panel === 'power') {\n      var th = thevenin(o._list), Rl = cfg.RL;\n      var Pof = function (R) { return th.Vth * th.Vth * R / Math.pow(R + th.Rth, 2); };\n      var side = !!o._sideBox, PX0 = side ? 350 : 80, PX1 = side ? 540 : 520, PY0 = side ? T + 6 : y0 + 26, PY1 = side ? B - 30 : y0 + 126, pk = niceAxis(Math.max(Pof(th.Rth), 1e-9) * 1.1);\n      // RL runs on a log scale (when its range starts above 0), so the hump round Rth shows on both sides.\n      var lg = Rl.min > 0, fx = function (R) { return lg ? Math.log(R / Rl.min) / Math.log(Rl.max / Rl.min) : (R - Rl.min) / (Rl.max - Rl.min); };\n      var px = function (R) { return PX0 + fx(R) * (PX1 - PX0); }, py = function (P) { return PY1 - P / pk * (PY1 - PY0); };\n      add(g, 'rect', { class: 'gbox', x: PX0, y: PY0, width: PX1 - PX0, height: PY1 - PY0 });\n      add(g, 'text', { class: 'ta', x: side ? PX0 - 26 : PX0 - 8, y: PY0 - 12 }, 'power in the load (W)');\n      add(g, 'text', { class: 'tm', x: PX0 - 8, y: PY0 + 6, 'text-anchor': 'end' }, num(pk));\n      add(g, 'text', { class: 'tm', x: PX0 - 8, y: PY1 + 5, 'text-anchor': 'end' }, '0');\n      var ticks = lg ? [0.5, 1, 2, 5, 10, 25, 50, 100].filter(function (t) { return t > Rl.min * 1.01 && t < Rl.max * 0.99; }) : [];\n      [Rl.min].concat(ticks, [Rl.max]).forEach(function (t) {\n        add(g, 'line', { class: 'axis', x1: r1(px(t)), y1: PY1, x2: r1(px(t)), y2: PY1 + 5 });\n        add(g, 'text', { class: 'tm', x: r1(px(t)), y: PY1 + 22, 'text-anchor': 'middle' }, num(t));\n      });\n      txt(g, (PX0 + PX1) / 2, PY1 + 44, 'ta', 'middle', 'R_L (Ω)' + (lg ? ', log scale' : ''));\n      if (ask === 'P') { askTag(g, (PX0 + PX1) / 2, (PY0 + PY1) / 2, 52, '?'); return PY1 + 52; }\n      var line = [];\n      for (var k = 0; k <= 160; k++) { var R = lg ? Rl.min * Math.pow(Rl.max / Rl.min, k / 160) : Rl.min + (Rl.max - Rl.min) * k / 160; line.push([px(R), py(Pof(R))]); }\n      add(g, 'polyline', { class: 'curve', points: pts(line) });\n      if (th.Rth >= Rl.min && th.Rth <= Rl.max) {\n        add(g, 'line', { class: 'guide', x1: r1(px(th.Rth)), y1: r1(py(Pof(th.Rth))), x2: r1(px(th.Rth)), y2: PY1 });\n        txt(g, r1(px(th.Rth) + 8), r1((py(Pof(th.Rth)) + PY1) / 2 + 6), 'tm', 'start', 'R_L = Rth');   // under the hump, clear of the curve\n      }\n      if (!o.blown) add(g, 'circle', { class: 'dot', cx: r1(px(+p.RL)), cy: r1(py(Pof(+p.RL))), r: 6 });\n      return PY1 + 52;\n    }\n    return y0;\n  }\n\n  // ================= the bridge view =================\n  var PA = [260, 56], PC = [140, 186], PD = [380, 186], PB = [260, 316], PS = [260, 143], XS = 44;\n  function mid(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }\n  function angOf(a, b) { return Math.atan2(b[1] - a[1], b[0] - a[0]); }\n  function drawBridgeView(L, s, p, o, ask) {\n    var b = o._b, sol = o._sol, st = STAGES.indexOf(p.stage) >= 0 ? p.stage : 'bridge', names = deep({ top: 'A', left: 'C', right: 'D', bottom: 'B' }, s.names || {});\n    var star = /^(star|sides|parallel|one)$/.test(st) && b.mid === 'R', meters = s.meters !== false, on = onFlags(p);\n    var m1 = MORPH[0], m2 = MORPH[1];\n    var wires = L.wires, parts = L.parts, lab = L.labels;\n    var V = { top: sol.v[1], left: sol.v[2], right: sol.v[3], bottom: 0 };\n    var wire = function (a, c) { add(wires, 'line', { class: 'wire', x1: a[0], y1: a[1], x2: c[0], y2: c[1] }); };\n    // A resistor on the arm a–c, with its label off to the side (out: +1 one side, −1 the other).\n    var arm = function (a, c, label, askKey, side, labelAt) {\n      wire(a, c);\n      var mm = mid(a, c), an = angOf(a, c), len = Math.hypot(c[0] - a[0], c[1] - a[1]);\n      resAt(parts, mm[0], mm[1], an, Math.min(50, len - 30), 20);\n      var nx = -Math.sin(an) * side, ny = Math.cos(an) * side, lx = labelAt ? labelAt[0] : mm[0] + nx * 26, ly = labelAt ? labelAt[1] : mm[1] + ny * 26;\n      var anchor = Math.abs(nx) < 0.3 ? 'middle' : nx < 0 ? 'end' : 'start';\n      if (askKey && askKey.indexOf(ask) >= 0 && ask) askTag(lab, lx + (anchor === 'end' ? -24 : anchor === 'start' ? 24 : 0), ly - 6, 48, '?', 28);\n      else txt(lab, lx, ly + 5, 't', anchor, label);\n    };\n    var askKeysArm = function (pos) { return pos === 'top' ? ['Rtop', 'R' + names.top] : pos === 'left' ? ['Rleft', 'R' + names.left] : ['Rright', 'R' + names.right]; };\n    // The supply: from the top corner left, down the left side, back to the bottom corner.\n    var YC = 266;\n    add(wires, 'path', { class: 'wire', d: 'M' + PA[0] + ' ' + PA[1] + 'H' + XS + 'V' + (YC - 6 * m1) + 'M' + XS + ' ' + (YC + 6 * m1) + 'V' + PB[1] + 'H' + PB[0] });\n    cellAt(parts, XS, YC, m1);\n    if (m1 > 0.5) { add(lab, 'text', { class: 'tb', x: XS - 22, y: YC - 2, 'text-anchor': 'end' }, '+'); txt(lab, XS + 22, YC + 6, 'tb', 'start', num(b.E) + ' V'); }\n    else txt(lab, XS + 22, YC + 6, 'tm', 'start', 'killed');\n    if (meters) {\n      add(wires, 'line', { class: 'wire', x1: XS, y1: 114, x2: XS, y2: 146 });\n      meterAt(parts, XS, 130, 'A');\n      if (ask === 'Is') askTag(lab, XS + 64, 130, 72, '?');\n      else display(lab, XS + 64, 130, 80, f2(Math.abs(sol.Is), 'A'));\n    }\n    // The arms.\n    if (!star) {\n      if (st === 'delta') add(L.band, 'polygon', { class: 'dband', points: pts([PA, PC, PD]) });\n      arm(PA, PC, ohm(b.TL), null, 1, null);\n      arm(PA, PD, ohm(b.TR), null, -1, null);\n      arm(PC, PB, ohm(b.BL), null, 1, null);\n      arm(PD, PB, o_BR(b, s), null, -1, null);\n      // The middle arm: a resistor (with an ammeter in line) or a source.\n      if (b.mid === 'R') {\n        wire(PC, [195, 186]);\n        resAt(parts, 220, 186, 0, 50, 20);\n        txt(lab, 220, 168, 't', 'middle', ohm(b.M));\n        if (meters) {\n          wire([245, 186], [294, 186]); meterAt(parts, 310, 186, 'A'); wire([326, 186], PD);\n          if (ask === 'Im') askTag(lab, 292, 216, 72, '?');\n          else display(lab, 292, 216, 76, f2(Math.abs(sol.M), 'A'));\n        } else wire([245, 186], PD);\n        if (s.amps && Math.abs(sol.M) > 1e-9 && ask !== 'Im') arrow(L.marks, 360, 186, sol.M > 0 ? 1 : -1, 0, 22);\n      } else {\n        var cxm = 260, g2 = 6 * m2;\n        wire(PC, [cxm - g2, 186]); wire([cxm + g2, 186], PD);\n        if (m2 > 0.04) {\n          add(parts, 'line', { class: 'plate', x1: r1(cxm + g2), y1: r1(186 - 18 * m2), x2: r1(cxm + g2), y2: r1(186 + 18 * m2), 'stroke-width': 2.4 });\n          add(parts, 'line', { class: 'plate', x1: r1(cxm - g2), y1: r1(186 - 9 * m2), x2: r1(cxm - g2), y2: r1(186 + 9 * m2), 'stroke-width': 6 });\n        }\n        if (m2 > 0.5) { add(lab, 'text', { class: 'tb', x: cxm + 14, y: 172 }, '+'); txt(lab, cxm, 220, 'tb', 'middle', num(b.Em) + ' V'); }\n        else txt(lab, cxm, 220, 'tm', 'middle', 'killed');\n        if (s.amps && Math.abs(sol.M) > 1e-9) { arrow(L.marks, 200, 186, sol.M > 0 ? 1 : -1, 0, 26); txt(lab, 200, 174, 'tn', 'middle', f2(Math.abs(sol.M), 'A')); }\n      }\n    } else {\n      var stv = starOf(b);\n      if (st === 'star') {\n        arm(PA, PS, ohm(stv.RA), askKeysArm('top'), -1, [PS[0] + 18, (PA[1] + PS[1]) / 2]);\n        arm(PS, PC, ohm(stv.RC), askKeysArm('left'), 1, null);\n        arm(PS, PD, ohm(stv.RD), askKeysArm('right'), -1, null);\n        arm(PC, PB, ohm(b.BL), null, 1, null);\n        arm(PD, PB, o_BR(b, s), null, -1, null);\n        add(parts, 'circle', { class: 'node', cx: PS[0], cy: PS[1], r: 4.5 });\n      } else if (st === 'sides') {\n        arm(PA, PS, ohm(stv.RA), askKeysArm('top'), -1, [PS[0] + 18, (PA[1] + PS[1]) / 2]);\n        wire(PS, PC); wire(PS, PD);\n        arm(PC, PB, ohm(stv.RC + b.BL), ['Rlside'], 1, null);\n        arm(PD, PB, ohm(stv.RD + b.BR), ['Rrside'], -1, null);\n        add(parts, 'circle', { class: 'node', cx: PS[0], cy: PS[1], r: 4.5 });\n      } else if (st === 'parallel') {\n        arm(PA, PS, ohm(stv.RA), askKeysArm('top'), -1, [PS[0] + 18, (PA[1] + PS[1]) / 2]);\n        arm(PS, PB, ohm(par(stv.RC + b.BL, stv.RD + b.BR)), ['Rpar'], -1, [PS[0] + 18, (PS[1] + PB[1]) / 2]);\n        add(parts, 'circle', { class: 'node', cx: PS[0], cy: PS[1], r: 4.5 });\n      } else {\n        arm(PA, PB, ohm(stv.RA + par(stv.RC + b.BL, stv.RD + b.BR)), ['Req'], -1, [PS[0] + 18, 191]);\n      }\n    }\n    // Corner dots and names (with their voltages when nodes is on).\n    var corners = [['top', PA, 'start', [12, -8]], ['left', PC, 'end', [-14, 6]], ['right', PD, 'start', [14, 6]], ['bottom', PB, 'start', [12, 18]]];\n    if (st === 'parallel' || st === 'one') corners = corners.filter(function (c) { return c[0] === 'top' || c[0] === 'bottom'; });\n    if (st === 'sides') corners = corners.filter(function (c) { return c[0] !== 'left' && c[0] !== 'right'; });\n    corners.forEach(function (c) {\n      var key = c[0], P = c[1], nm = names[key];\n      add(parts, 'circle', { class: 'node', cx: P[0], cy: P[1], r: 4.5 });\n      if (key === 'bottom' && nm === '0 V') { earthAt(parts, lab, P[0] + 60, PB[1], null); add(lab, 'text', { class: 'tb', x: P[0] + 82, y: PB[1] + 26 }, '0 V'); return; }\n      var x = P[0] + c[3][0], y = P[1] + c[3][1];\n      if (s.nodes) {\n        if (ask === 'V' + nm && nm) { pill(lab, x, y, nm + '   ', 'tb', c[2], 'tag'); askTag(lab, c[2] === 'end' ? x - 22 : x + 30, y - 5, 40, '?', 26); }\n        else pill(lab, x, y, (nm ? nm + '  ' : '') + f2(V[key], 'V'), 'tb', c[2], 'tag');\n      } else if (nm) add(lab, 'text', { class: 'tb', x: x, y: y, 'text-anchor': c[2] }, nm);\n    });\n    if (star && s.nodes && st !== 'one') {\n      if (ask === 'Vcentre') askTag(lab, PS[0], PS[1] + 32, 44, '?', 26);\n      else pill(lab, PS[0], PS[1] + 38, f2(o.Vcentre, 'V'), 'tb', 'middle', 'tag');\n    }\n    // Arrows on the four outer arms (labelled), the middle's drawn above.\n    if (s.amps && !star) {\n      [['TL', PA, PC], ['TR', PA, PD], ['BL', PC, PB], ['BR', PD, PB]].forEach(function (a) {\n        var I = sol[a[0]], an = angOf(a[1], a[2]), d = I >= 0 ? 1 : -1, P = [a[1][0] + (a[2][0] - a[1][0]) * 0.24, a[1][1] + (a[2][1] - a[1][1]) * 0.24];\n        if (Math.abs(I) > 1e-9) arrow(L.marks, P[0], P[1], Math.cos(an) * d, Math.sin(an) * d, 22);\n      });\n    }\n    // The supernode ring, and each arm's current where it crosses it.\n    if (s.ring === 'super' && !star) {\n      add(L.marks, 'rect', { class: 'ring', x: PC[0] - 26, y: 148, width: PD[0] - PC[0] + 52, height: 80, rx: 34 });\n      // Each current as G × (difference); with 1 Ω (1 S) arms just the difference.\n      var vn = function (key) { return key === 'top' ? num(b.E * (on[0] ? 1 : 0)) : 'V_' + names[key]; };\n      var term = function (R, a, c) { var G = 1 / R, d = c == null ? a : a + ' − ' + c; return Math.abs(G - 1) < 1e-9 ? d : gtext(G) + ' × ' + (c == null ? d : '(' + d + ')'); };\n      txt(lab, 148, 136, 'tq', 'end', term(b.TL, vn('top'), vn('left')));\n      txt(lab, 372, 136, 'tq', 'start', term(b.TR, vn('top'), vn('right')));\n      txt(lab, 172, 250, 'tq', 'end', term(b.BL, vn('left')));\n      txt(lab, 348, 250, 'tq', 'start', term(b.BR, vn('right')));\n    }\n    var bottom = PB[1] + 34;\n    if (s.triangle) drawTriangle(L.side, s, 120, bottom + 10);\n    return 'A bridge: ' + (star ? 'its top delta swapped for a star' : 'five arms in a diamond') + ', fed by a ' + num(b.E) + ' V supply' + (meters ? (ask === 'Is' ? ', an ammeter in its lead' : ', its ammeter reading ' + f2(Math.abs(sol.Is), 'A')) : '') + '.';\n  }\n  function o_BR(b, s) { return ohm(b.BR); }\n\n  // ================= the kinds view =================\n  function drawKindsView(L, s, p, o, ask) {\n    var lab = L.labels, items = [[150, 'voltage source', 'a wire'], [410, 'current source', 'a gap']];\n    items.forEach(function (it, k) {\n      var x = it[0], m = MORPH[k], yT = 70, yB = 250, yc = 160;\n      add(lab, 'text', { class: 'th', x: x, y: 40, 'text-anchor': 'middle' }, it[1]);\n      add(L.parts, 'circle', { class: 'term', cx: x, cy: yT, r: 5 });\n      add(L.parts, 'circle', { class: 'term', cx: x, cy: yB, r: 5 });\n      if (k === 0) {\n        var gp = cellAt(L.parts, x, yc, m);\n        add(L.wires, 'line', { class: 'wire', x1: x, y1: yT + 5, x2: x, y2: yc - gp });\n        add(L.wires, 'line', { class: 'wire', x1: x, y1: yc + gp, x2: x, y2: yB - 5 });\n        if (m > 0.5) add(lab, 'text', { class: 'tb', x: x - 24, y: yc - 2, 'text-anchor': 'end' }, '+');\n      } else {\n        var R = csrcAt(L.parts, x, yc, m, true);\n        add(L.wires, 'line', { class: 'wire', x1: x, y1: yT + 5, x2: x, y2: yc - Math.max(R, 18) });\n        add(L.wires, 'line', { class: 'wire', x1: x, y1: yc + Math.max(R, 18), x2: x, y2: yB - 5 });\n        if (m <= 0.5) { add(L.parts, 'circle', { class: 'term', cx: x, cy: yc - 18, r: 3.5 }); add(L.parts, 'circle', { class: 'term', cx: x, cy: yc + 18, r: 3.5 }); }\n      }\n      add(lab, 'text', { class: m > 0.5 ? 'tm' : 'tb', x: x + 30, y: yc + 6 }, m > 0.5 ? 'on' : 'killed: ' + it[2]);\n    });\n    return 'An ideal voltage source and an ideal current source. ' + (MORPH[0] < 0.5 ? 'The voltage source is killed: a plain wire. ' : '') + (MORPH[1] < 0.5 ? 'The current source is killed: a gap.' : '');\n  }\n\n  // ================= draw =================\n  function draw() {\n    if (!svg || !last) return;\n    var s = S(), ask = askOf(), p = last.p, v = viewOf(s);\n    var o = solveAll(p, s);\n    scaleFor(p, s);\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var root = add(svg, 'g', {});\n    var L = { band: add(root, 'g', {}), back: add(root, 'g', {}), side: add(root, 'g', {}), wires: add(root, 'g', {}), parts: add(root, 'g', {}), marks: add(root, 'g', {}), leads: add(root, 'g', {}), labels: add(root, 'g', {}) };\n    var words;\n    if (v === 'bridge') words = drawBridgeView(L, s, p, o, ask);\n    else if (v === 'kinds') words = drawKindsView(L, s, p, o, ask);\n    else words = drawRailsView(L, s, p, o, ask);\n    svg.setAttribute('aria-label', words);\n    fitView(root);\n  }\n  function fitView(root) {\n    var b = null;\n    try { b = root.getBBox(); } catch (e) { b = null; }\n    if (!b || b.height < 20) { svg.setAttribute('viewBox', '0 0 560 420'); return; }\n    var y0 = Math.floor(b.y - 10), y1 = Math.ceil(b.y + b.height + 10);\n    if (crop) { y0 = Math.min(y0, crop[0]); y1 = Math.max(y1, crop[1]); }\n    crop = [y0, y1];\n    svg.setAttribute('viewBox', '0 ' + y0 + ' 560 ' + (y1 - y0));\n  }\n  // Each step's arrow scale: a full arrow a little over the biggest current at the step's opening values.\n  function scaleFor(p, s) {\n    var i = card ? card.index() : 0;\n    if (i === scaleStep) return;\n    scaleStep = i;\n    if (viewOf(s) !== 'rails') { Iscale = 1; return; }\n    var o = solveAll(p, s), big = 0;\n    o._sol.up.forEach(function (u) { big = Math.max(big, Math.abs(u)); });\n    Iscale = Math.max(big * 1.25, 1e-6);\n  }\n\n  // ---- what the card shows around the canvas ----\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange(p) {\n    var s = S(), ask = askOf(), v = viewOf(s), want = s.controls || [], has = function (k) { return want.indexOf(k) >= 0; };\n    ['E1', 'E2', 'RL'].forEach(function (k) { vis(C[k], has(k) && v === 'rails' && ask !== k); });\n    vis(C.BR, has('BR') && v === 'bridge' && ask !== 'BR');\n    vis(C.on, has('on'));\n    var offers = s.offers || (v === 'kinds' ? ['both', 'none'] : ['both', 'only1', 'only2']);\n    if (C.on) C.on.el.querySelectorAll('button').forEach(function (b, k) { b.style.display = offers.indexOf(['both', 'only1', 'only2', 'none'][k]) >= 0 ? '' : 'none'; });\n    vis(C.which, has('which') && v === 'rails' && s.equiv === 'swap');\n    vis(C.stage, has('stage') && v === 'bridge');\n    var stages = s.stages || ['bridge', 'delta', 'star', 'sides', 'parallel', 'one'];\n    if (C.stage) C.stage.el.querySelectorAll('button').forEach(function (b, k) { b.style.display = stages.indexOf(STAGES[k]) >= 0 ? '' : 'none'; });\n    var asked = s.readouts || [], any = false;\n    Object.keys(RO).forEach(function (k) { var on = asked.indexOf(k) >= 0; RO[k].el.style.display = on ? '' : 'none'; any = any || on; });\n    card.readouts.style.display = any ? '' : 'none';\n  }\n  var STAGES = ['bridge', 'delta', 'star', 'sides', 'parallel', 'one'];\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      E1: deep({ min: 24, max: 30, step: 0.5, value: 28, label: 'Charger EMF' }, lesson.E1),\n      E2: deep({ min: 16, max: 32, step: 1, value: 24, label: 'Supply B EMF' }, lesson.E2),\n      RL: deep({ min: 1, max: 12, step: 0.5, value: 5, label: 'Load RL' }, lesson.RL),\n      BR: deep({ min: 1, max: 40, step: 1, value: 2, label: 'Bottom-right resistor' }, lesson.BR),\n      branches: Array.isArray(lesson.branches) && lesson.branches.length >= 2 ? lesson.branches : DEFBR(),\n      names: Array.isArray(lesson.names) && lesson.names.length >= 2 ? lesson.names : ['charger', 'battery'],\n      top: lesson.top || 'A',\n    };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 420', width: '100%', role: 'img', 'aria-label': 'A DC network' });\n    card.fig.appendChild(svg);\n    var into = card.controls;\n    ['E1', 'E2', 'RL', 'BR'].forEach(function (k) {\n      var r = cfg[k], unit = k === 'RL' || k === 'BR' ? 'Ω' : 'V';\n      C[k] = K.control({ id: k, label: r.label, min: r.min, max: r.max, step: r.step, value: r.value, unit: unit, into: into });\n    });\n    var cap = function (w) { return w.charAt(0).toUpperCase() + w.slice(1); };\n    C.on = K.choice({ id: 'on', label: 'Sources', options: [{ value: 'both', label: 'Both on' }, { value: 'only1', label: cap(cfg.names[0]) + ' only' }, { value: 'only2', label: cap(cfg.names[1]) + ' only' }, { value: 'none', label: 'Both killed' }], value: 'both', into: into });\n    C.which = K.choice({ id: 'which', label: 'Show', options: [{ value: 'real', label: 'The network' }, { value: 'equiv', label: 'Its equivalent' }], value: 'real', into: into });\n    C.stage = K.choice({ id: 'stage', label: 'Stage', options: [{ value: 'bridge', label: 'Bridge' }, { value: 'delta', label: 'Delta' }, { value: 'star', label: 'Star' }, { value: 'sides', label: 'Sides' }, { value: 'parallel', label: 'Parallel' }, { value: 'one', label: 'One' }], value: 'bridge', into: into });\n    [['P', 'Power in the load', 'W'], ['Pshare1', 'Load power, ' + cfg.names[0] + '\\'s share', 'W'], ['Pshare2', 'Load power, ' + cfg.names[1] + '\\'s share', 'W'],\n      ['Pload', 'Load power, total current', 'W'], ['GL', 'Load conductance G', 'S'], ['Req', 'Resistance the supply sees', 'Ω']].forEach(function (x) {\n      RO[x[0]] = K.readout({ id: x[0], label: x[1], fmt: function (v) { return x[2] === 'S' ? num(v) + ' S' : x[2] === 'Ω' ? num(v) + ' Ω' : f2(v, x[2]); }, into: card.readouts });\n    });\n    K.model(modelOut);   // the real network's numbers (a bridge's stage changes the drawing, not the numbers)\n    anim = K.anim({\n      button: false, into: card.controls,\n      step: function (dt) {\n        if (!last) return false;\n        var tg = onFlags(last.p), done = true;\n        [0, 1].forEach(function (k) { var t = tg[k] ? 1 : 0; if (MORPH[k] !== t) { var d = dt / 0.8; MORPH[k] = Math.abs(t - MORPH[k]) <= d ? t : MORPH[k] + (t > MORPH[k] ? d : -d); } if (MORPH[k] !== t) done = false; });\n        draw();\n        return !done;\n      },\n    });\n    K.update(function (p, o) {\n      last = { p: p, o: o };\n      var s = S();\n      if (lastOn != null && p.on !== lastOn) { if (quiet()) { var f = onFlags(p); MORPH = [f[0] ? 1 : 0, f[1] ? 1 : 0]; } else anim.play(); }\n      lastOn = p.on;\n      arrange(p);\n      draw();\n    });\n\n    // Known answers, worked by hand.\n    var P0 = { E1: 28, E2: 24, RL: 5, BR: 2, on: 'both', which: 'real', stage: 'bridge' };\n    var at = function (x, st) { return solveAll(deep(P0, x || {}), st || {}); };\n    K.check('The charger network: 28 V behind 0.5 Ω and 24 V behind 1 Ω on 5 Ω put the top rail at 80 ÷ 3.2 = 25 V; the load takes 5 A, the charger gives 6 A and 1 A flows into the battery; 168 W delivered = 18 + 1 + 125 + 24 W used; at 24 V the load takes 4.5 A, the charger 3 A and the battery gives 1.5 A', function () {\n      var o = at(), d = at({ E1: 24 }), u = o._sol.up;\n      var used = u[0] * u[0] * 0.5 + u[2] * u[2] * 1 + 25 * 5 + 24 * Math.abs(u[2]);\n      return K.near(o.VA, 25, 1e-9) && K.near(o.IL, 5, 1e-9) && K.near(u[0], 6, 1e-9) && K.near(u[2], -1, 1e-9) && K.near(28 * u[0], 168, 1e-9) && K.near(used, 168, 1e-9) &&\n        K.near(d.IL, 4.5, 1e-9) && K.near(d.I1, 3, 1e-9) && K.near(d.I3, 1.5, 1e-9);\n    });\n    K.check('Mesh: 28 V behind 2 Ω and 24 V behind 4 Ω sharing 4 Ω give I_A = 4 A and I_B = −1 A, so the load carries 4 − (−1) = 5 A; a 4 A source between the meshes with 4 Ω on the right gives I_A = 2 A and I_B = 6 A', function () {\n      var m = at({}, { branches: [{ kind: 'src', E: 28, r: 2 }, { kind: 'R', R: 4 }, { kind: 'src', E: 24, r: 4 }] });\n      var sm = at({}, { branches: [{ kind: 'src', E: 28, r: 2 }, { kind: 'I', I: 4 }, { kind: 'R', R: 4 }] });\n      return K.near(m.IA, 4, 1e-9) && K.near(m.IB, -1, 1e-9) && K.near(m.IA - m.IB, m.IL, 1e-9) && K.near(m.IL, 5, 1e-9) && K.near(sm.IA, 2, 1e-9) && K.near(sm.IB, 6, 1e-9);\n    });\n    K.check('Superposition: the charger alone gives the load 0.2 × 56 ÷ 3.2 = 3.5 A and the battery alone 1.5 A, which add to the 5 A; in the battery\\'s branch 17.5 A down and 16.5 A up leave 1 A in; the shares\\' powers, 61.25 W + 11.25 W, are not the real 125 W; the charger\\'s share grows 0.125 A a volt', function () {\n      var o = at(), b1 = at({ on: 'only1' }), b2 = at({ on: 'only2' }), hi = at({ E1: 30 });\n      return K.near(o.share1, 3.5, 1e-9) && K.near(o.share2, 1.5, 1e-9) && K.near(o.share1 + o.share2, o.IL, 1e-9) && K.near(b1.I3, -17.5, 1e-9) && K.near(b2.I3, 16.5, 1e-9) &&\n        K.near(3.5 * 3.5 * 5 + 1.5 * 1.5 * 5, 72.5, 1e-9) && !K.near(72.5, o.IL * o.IL * 5, 1) && K.near((hi.share1 - o.share1) / 2, 0.125, 1e-9);\n    });\n    K.check('Thevenin: 14 V and 12 V each behind 2 Ω give Vth = 13 V, Rth = 2 × 2 ÷ 4 = 1 Ω and IN = 13 A; a 12 Ω load draws 13 ÷ 13 = 1 A and 5.5 Ω draws 2 A, on the network and its equivalent alike; at RL = Rth the load takes 13² ÷ 4 = 42.25 W', function () {\n      var br = [{ kind: 'src', E: 14, r: 2 }, { kind: 'src', E: 12, r: 2 }, { kind: 'R', R: 'RL' }];\n      var l12 = resolve(br, deep(P0, { RL: 12 }), [true, true]), th = thevenin(l12), eq = railsSolve(equivList(l12, false)), nt = railsSolve(equivList(l12, true));\n      var a = at({ RL: 12 }, { branches: br }), b5 = at({ RL: 5.5 }, { branches: br }), m = at({ RL: 1 }, { branches: br, readouts: ['P'] });\n      return K.near(th.Vth, 13, 1e-9) && K.near(th.Rth, 1, 1e-9) && K.near(th.IN, 13, 1e-9) && K.near(a.IL, 1, 1e-9) && K.near(-eq.up[1], 1, 1e-9) && K.near(-nt.up[2], 1, 1e-9) && K.near(b5.IL, 2, 1e-9) && K.near(m.P, 42.25, 1e-9);\n    });\n    K.check('Star-delta: the delta 5, 10, 10 Ω becomes arms of 50 ÷ 25 = 2, 2 and 100 ÷ 25 = 4 Ω; the bridge is 2 + (12 ∥ 6) = 6 Ω, so 18 V drives 3 A, C sits at 10 V, D at 4 V and 0.6 A crosses the middle; at 20 Ω it balances (0 A) and draws 1.8 A; the supernode bridge puts A at 5 V and B at 7 V with 2 A through its source', function () {\n      var o = at({}, { view: 'bridge', readouts: ['Req'] }), bal = at({ BR: 20 }, { view: 'bridge' });\n      var sn = at({ BR: 1 }, { view: 'bridge', E: 12, TL: 1, TR: 1, BL: 1, mid: 'src', Em: 2 });\n      return K.near(o.RA, 2, 1e-9) && K.near(o.RC, 2, 1e-9) && K.near(o.RD, 4, 1e-9) && K.near(o.Rtot, 6, 1e-9) && K.near(o.Req, 6, 1e-9) && K.near(o.Is, 3, 1e-9) && K.near(o.Vleft, 10, 1e-9) && K.near(o.Vright, 4, 1e-9) && K.near(o.Im, 0.6, 1e-9) && K.near(o.Vcentre, 12, 1e-9) &&\n        Math.abs(bal.Im) < 1e-9 && K.near(bal.Is, 1.8, 1e-9) && K.near(sn.Vleft, 5, 1e-9) && K.near(sn.Vright, 7, 1e-9) && K.near(sn.Im, 2, 1e-9) && K.near(sn._sol.TL, 7, 1e-9);\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.E1) return;\n    ['E1', 'E2', 'RL', 'BR'].forEach(function (k) { if (state[k] != null) C[k].set(state[k], true); });\n    var on = ['both', 'only1', 'only2', 'none'].indexOf(state.on) >= 0 ? state.on : 'both';\n    C.on.set(on, true);\n    var f = onFlags({ on: on });\n    MORPH = [f[0] ? 1 : 0, f[1] ? 1 : 0];\n    lastOn = on;\n    C.which.set(state.which === 'equiv' ? 'equiv' : 'real', true);\n    C.stage.set(STAGES.indexOf(state.stage) >= 0 ? state.stage : 'bridge', true);\n    crop = null; scaleStep = -1;\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: reducer\n// Lesson i6, Star-delta transformation. The lesson's bridge: 5 Ω from A to C, 10 Ω from A to D, 10 Ω in the middle\n// (C to D), 10 Ω from C to B and the bottom-right resistor on its slider (1 to 40 Ω, opening on 2 Ω), on 18 V.\n// Its top delta swaps for a star of 2, 2 and 4 Ω; the bridge is 2 + (12 × 6 ÷ 18) = 6 Ω and draws 3 A; C sits at 10 V\n// and D at 4 V, so 0.6 A crosses the middle; at 20 Ω it balances. The card's own questions use other example values,\n// so the panel's working never gives them away: a delta of 10, 10 and 5 Ω (the arm to A is 100 ÷ 25 = 4 Ω); 8 Ω at\n// the bottom right (12 × 12 ÷ 24 + 2 = 8 Ω); 4 Ω and 8 Ω at the bottom (balanced: 9 × 18 ÷ 27 = 6 Ω).\n// No animated fold: the Stage choice swaps the drawing at once. The middle ammeter shows only the size of its\n// current; the arrow on the middle arm (amps) shows its direction. The reverse rule has no drawing.\nconst LESSON = { BR: { min: 1, max: 40, step: 1, value: 2, label: 'Bottom-right resistor' } };\nconst STEPS = [\n  { name: 'A bridge that will not shrink', mode: 'explore', section: 1,\n    text: 'Can you find this bridge\\'s resistance by series and parallel? Two resistors are in series only if the same current flows through both. Here C sits at 10 V and D at 4 V. That 6 V across the middle 10 Ω pushes 0.6 A across.\\n\\nDrag the bottom-right resistor. The middle current changes. It falls to zero at only one setting.',\n    read: 'Can you find this bridge\\'s resistance by series and parallel? Two resistors are in series only if the same current flows through both. Here C sits at 10 V and D at 4 V. That 6 V across the middle 10 Ω pushes 0.6 A across.\\n\\nAs the bottom-right resistor changes, the middle current changes too. It falls to zero at only one setting.',\n    state: { view: 'bridge', stage: 'bridge', BR: 2, nodes: true, amps: true, controls: ['BR'] },\n    foot: 'You know this shape from cable fault location. The detector sits where the middle resistor is.' },\n\n  { name: 'In series?', mode: 'quiz', section: 1,\n    task: 'Are the 5 Ω from A to C and the 10 Ω from C to B in series?',\n    options: [\n      { label: 'No: current leaves C through the middle', right: true, why: 'Right. At C, 0.6 A turns off through the middle. So the 10 Ω below carries less than the 5 Ω above.' },\n      { label: 'Yes: one follows the other down the left', why: 'That is true of the drawing, not the currents. Series needs the same current through both. At C, some current turns off through the middle.' },\n      { label: 'Yes: they both meet at the corner C', why: 'Sharing one end is not enough. Series means nothing else joins where they meet. Here the middle resistor joins at C too, and takes some current away.' },\n      { label: 'No: the two of them are in parallel', why: 'Parallel needs both ends shared. The 5 Ω runs from A to C, and the 10 Ω from C to B. They share only C, so they are not in parallel either.' },\n    ],\n    why: 'Series needs the same current through both. At C, 0.6 A turns off through the middle. So the 10 Ω below carries 0.6 A less than the 5 Ω above, and **they are not in series**.',\n    state: { view: 'bridge', stage: 'bridge', BR: 2, ask: 'Im' },\n    foot: 'The 18 V supply and the resistor values are example values, picked to keep the sums easy.' },\n\n  { name: 'A delta and a star', mode: 'explore', section: 2,\n    text: 'Look at the top three resistors. They make a triangle between A, C and D. That is a [[delta]]. Three arms meeting at one centre point make a [[star]], like star and delta windings.\\n\\nSwitch between Delta and Star. Every delta has a star with the same resistance between each pair of corners. So the supply ammeter reads 3 A either way.',\n    read: 'Look at the top three resistors. They make a triangle between A, C and D. That is a [[delta]]. Three arms meeting at one centre point make a [[star]], like star and delta windings.\\n\\nIn the star, each arm runs from a corner to a new centre point. Every delta has a star with the same resistance between each pair of corners. So the supply ammeter reads 3 A either way.',\n    still: { stage: 'star' },\n    state: { view: 'bridge', stage: 'delta', BR: 2, stages: ['bridge', 'delta', 'star'], controls: ['stage'] },\n    foot: 'Delta is named after the Greek letter Δ. A star is also drawn as a Y.' },\n\n  { name: 'The rule: delta to star', mode: 'explore', section: 3,\n    text: 'How big is each arm? The rule: each arm is a product over a sum. Multiply the two delta resistors at its corner. Divide by all three added.\\n1. Add all three: 5 + 10 + 10 = 25 Ω.\\n2. The arm to A: 5 × 10 ÷ 25 = **2 Ω**.\\n3. The arm to C: 5 × 10 ÷ 25 = **2 Ω**.\\n4. The arm to D: 10 × 10 ÷ 25 = **4 Ω**.',\n    state: { view: 'bridge', stage: 'star', BR: 2, stages: ['delta', 'star'], controls: ['stage'] },\n    foot: 'Check: each arm comes out smaller than both delta resistors beside it.' },\n\n  { name: 'Now you: a new delta', mode: 'quiz', section: 3,\n    task: 'Take a new delta, as an example. It has 10 Ω from A to C, 15 Ω from A to D and 25 Ω from C to D. What is the star arm to A?',\n    answer: { value: 3, unit: 'Ω', decimals: 0, slips: [\n      { value: 6, why: 'That divides by the sum of two, 10 + 15. That is the parallel rule. The star rule divides by all three: 50 Ω.' },\n      { value: 5, why: 'That uses the 25 Ω, which runs from C to D, away from A. The arm to A uses the two resistors that touch A: 10 Ω and 15 Ω.' },\n      { value: 7.5, why: 'That uses the 25 Ω, which runs from C to D, away from A. The arm to A uses the two resistors that touch A: 10 Ω and 15 Ω.' },\n      { value: 150, why: 'That is the product alone. Divide it by the sum of all three: 150 ÷ 50.' },\n      { value: 50, why: 'That is the sum of all three. It goes underneath. On top goes the product of the two at A.' },\n    ] },\n    hint: 'Multiply the two delta resistors that touch A. Divide by the sum of all three.',\n    why: '1. Add all three: 10 + 15 + 25 = 50 Ω.\\n2. Multiply the two at A: 10 × 15 = 150.\\n3. Divide: the arm to A = 150 ÷ 50 = **3 Ω**.\\nCheck: 3 Ω is smaller than both 10 Ω and 15 Ω beside it.',\n    state: { view: 'bridge', TL: 10, TR: 15, M: 25, BR: 2, stage: 'star', meters: false, ask: 'RA' },\n    foot: 'The delta of 10, 15 and 25 Ω is an example, used only on this step.' },\n\n  { name: 'The bridge shrinks', mode: 'explore', section: 4,\n    text: 'What does the whole bridge measure from A to B? Step it from Star down to One.\\n1. Add each path down to B: 2 + 10 = 12 Ω through C, and 4 + 2 = 6 Ω through D.\\n2. Product over sum: 12 × 6 ÷ (12 + 6) = 4 Ω.\\n3. Add the arm to A: 2 + 4 = **6 Ω**.\\nCover I: 18 ÷ 6 = **3 A**, the same as the real bridge draws.',\n    read: 'What does the whole bridge measure from A to B? Reduce it one stage at a time.\\n1. Add each path down to B: 2 + 10 = 12 Ω through C, and 4 + 2 = 6 Ω through D.\\n2. Product over sum: 12 × 6 ÷ (12 + 6) = 4 Ω.\\n3. Add the arm to A: 2 + 4 = **6 Ω**.\\nCover I: 18 ÷ 6 = **3 A**, the same as the real bridge draws.',\n    still: { stage: 'one' },\n    state: { view: 'bridge', stage: 'star', BR: 2, stages: ['star', 'sides', 'parallel', 'one'], triangle: 'VIR', cover: 'I', controls: ['stage'] },\n    foot: 'The supply ammeter reads 3 A at every stage: the swap changes nothing outside the triangle.' },\n\n  { name: 'Now you: 8 Ω at the bottom right', mode: 'quiz', section: 4,\n    task: 'Now the bottom-right resistor is 8 Ω, as an example. The star stays 2, 2 and 4 Ω. What does the whole bridge measure from A to B?',\n    answer: { value: 8, unit: 'Ω', decimals: 0, slips: [\n      { value: 6, why: 'That is the two sides in parallel, or the old answer. Now add the 2 Ω arm to A on top: 2 + 6.' },\n      { value: 12, why: 'That is one side alone: 2 + 10, or 4 + 8. The two sides sit side by side, so combine them: 12 × 12 ÷ 24.' },\n      { value: 26, why: 'That adds every resistor in series. The two sides run side by side from the centre point to B. Combine them by product over sum first.' },\n      { value: 14, why: 'That adds the arm to A to one side, 2 + 12. The two sides are in parallel, so combine them first: 6 Ω. Then add the 2 Ω.' },\n    ] },\n    hint: 'Add each side, combine the two sides by product over sum, then add the 2 Ω arm to A.',\n    why: '1. Add each path down to B: 2 + 10 = 12 Ω and 4 + 8 = 12 Ω.\\n2. Product over sum: 12 × 12 ÷ (12 + 12) = 6 Ω.\\n3. Add the arm to A: 2 + 6 = **8 Ω**.',\n    state: { view: 'bridge', BR: 8, stage: 'star', meters: false, readouts: ['Req'], ask: 'Req' },\n    foot: '8 Ω at the bottom right is an example value, used only on this step.' },\n\n  { name: 'Back again: star to delta', mode: 'explore', section: 5,\n    text: 'Can you turn a star back into a delta? Yes. The rule for each delta resistor: add the two arms at its ends. Then add their product divided by the third arm, the one that does not touch it.\\n1. A to C: 2 + 2 + (2 × 2) ÷ 4 = **5 Ω**.\\n2. C to D: 2 + 4 + (2 × 4) ÷ 2 = **10 Ω**.\\nThat is the delta you started with.',\n    still: { stage: 'delta' },\n    state: { view: 'bridge', stage: 'star', BR: 2, stages: ['delta', 'star'], controls: ['stage'] },\n    foot: 'With three equal arms it is simpler: a star becomes a delta of three times the value.' },\n\n  { name: 'Balance the bridge', mode: 'synthesise', section: 6,\n    text: 'When does the middle carry nothing? When C and D sit at the same voltage. Drag the bottom-right resistor to 20 Ω. C and D both sit at 12 V, and the middle ammeter reads 0 A.\\n\\nThe rule: a bridge balances when the products of opposite sides match. Opposite sides share no corner: 5 × 20 = 10 × 10. Past 20 Ω, the middle arrow turns round.',\n    read: 'When does the middle carry nothing? When C and D sit at the same voltage. At 20 Ω on the bottom right, C and D both sit at 12 V. The middle ammeter reads 0 A.\\n\\nThe rule: a bridge balances when the products of opposite sides match. Opposite sides share no corner: 5 × 20 = 10 × 10. Past 20 Ω, the middle current turns round and flows from D to C.',\n    still: { BR: 20 },\n    state: { view: 'bridge', stage: 'bridge', BR: 2, nodes: true, amps: true, readouts: ['Req'], controls: ['BR'] },\n    foot: 'That is the balance you set to locate a cable fault, with the detector reading zero.' },\n\n  { name: 'Last one: check for balance', mode: 'quiz', section: 6,\n    task: 'Now the bottom-left is 4 Ω and the bottom-right 8 Ω, as an example. What does the whole bridge measure from A to B?',\n    answer: { value: 6, unit: 'Ω', decimals: 0, slips: [\n      { value: 27, why: 'That adds both sides in series. The two sides run side by side from A to B. Combine them by product over sum: 9 × 18 ÷ 27.' },\n      { value: 9, why: 'That is the left side alone, 5 + 4. The right side, 10 + 8 = 18 Ω, sits beside it. Combine them by product over sum.' },\n      { value: 18, why: 'That is the right side alone, 10 + 8. The left side, 5 + 4 = 9 Ω, sits beside it. Combine them by product over sum.' },\n      { value: 5, why: 'That is the answer with 2 Ω at the bottom right. Now it is 8 Ω, which balances the bridge.' },\n    ] },\n    hint: 'Check for balance first: 5 × 8 and 10 × 4. If they match, take the middle out and use series and parallel.',\n    why: '1. Check for balance: 5 × 8 = 10 × 4 = 40. So the middle carries nothing.\\n2. Take it out. Add each side: 5 + 4 = 9 Ω on the left, 10 + 8 = 18 Ω on the right.\\n3. Product over sum: 9 × 18 ÷ 27 = **6 Ω**.\\nNo swap needed.',\n    state: { view: 'bridge', BL: 4, BR: 8, stage: 'bridge', meters: false, readouts: ['Req'], ask: 'Req' },\n    foot: '4 Ω and 8 Ω at the bottom are example values, used only on this step.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Swap the triangle, shrink the bridge",
+  "brief": "The one thing you should see is the bridge becoming series and parallel when you swap its top triangle for a star.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "The charger network: 28 V behind 0.5 Ω and 24 V behind 1 Ω on 5 Ω put the top rail at 80 ÷ 3.2 = 25 V; the load takes 5 A, the charger gives 6 A and 1 A flows into the battery; 168 W delivered = 18 + 1 + 125 + 24 W used; at 24 V the load takes 4.5 A, the charger 3 A and the battery gives 1.5 A",
+     "ok": true
+    },
+    {
+     "label": "Mesh: 28 V behind 2 Ω and 24 V behind 4 Ω sharing 4 Ω give I_A = 4 A and I_B = −1 A, so the load carries 4 − (−1) = 5 A; a 4 A source between the meshes with 4 Ω on the right gives I_A = 2 A and I_B = 6 A",
+     "ok": true
+    },
+    {
+     "label": "Superposition: the charger alone gives the load 0.2 × 56 ÷ 3.2 = 3.5 A and the battery alone 1.5 A, which add to the 5 A; in the battery's branch 17.5 A down and 16.5 A up leave 1 A in; the shares' powers, 61.25 W + 11.25 W, are not the real 125 W; the charger's share grows 0.125 A a volt",
+     "ok": true
+    },
+    {
+     "label": "Thevenin: 14 V and 12 V each behind 2 Ω give Vth = 13 V, Rth = 2 × 2 ÷ 4 = 1 Ω and IN = 13 A; a 12 Ω load draws 13 ÷ 13 = 1 A and 5.5 Ω draws 2 A, on the network and its equivalent alike; at RL = Rth the load takes 13² ÷ 4 = 42.25 W",
+     "ok": true
+    },
+    {
+     "label": "Star-delta: the delta 5, 10, 10 Ω becomes arms of 50 ÷ 25 = 2, 2 and 100 ÷ 25 = 4 Ω; the bridge is 2 + (12 ∥ 6) = 6 Ω, so 18 V drives 3 A, C sits at 10 V, D at 4 V and 0.6 A crosses the middle; at 20 Ω it balances (0 A) and draws 1.8 A; the supernode bridge puts A at 5 V and B at 7 V with 2 A through its source",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "E1",
+    "E2",
+    "RL",
+    "BR",
+    "on",
+    "which",
+    "stage"
+   ],
+   "readouts": [
+    "P",
+    "Pshare1",
+    "Pshare2",
+    "Pload",
+    "GL",
+    "Req"
+   ],
+   "outputs": [
+    "Is",
+    "Im",
+    "Vtop",
+    "Vleft",
+    "Vright",
+    "Req",
+    "RA",
+    "RC",
+    "RD",
+    "Rl",
+    "Rr",
+    "Rpar",
+    "Rtot",
+    "Vcentre",
+    "P",
+    "Pshare1",
+    "Pshare2",
+    "Pload",
+    "GL"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "steps": [
+      "A bridge that will not shrink",
+      "In series?",
+      "A delta and a star",
+      "The rule: delta to star",
+      "Now you: a new delta",
+      "The bridge shrinks",
+      "Now you: 8 Ω at the bottom right",
+      "Back again: star to delta",
+      "Balance the bridge",
+      "Last one: check for balance"
+     ],
+     "value": 0
+    },
+    {
+     "id": "E1",
+     "kind": "control",
+     "label": "Charger EMF",
+     "min": 24,
+     "max": 30,
+     "step": 0.5,
+     "log": false,
+     "value": 28,
+     "shown": false
+    },
+    {
+     "id": "E2",
+     "kind": "control",
+     "label": "Supply B EMF",
+     "min": 16,
+     "max": 32,
+     "step": 1,
+     "log": false,
+     "value": 24,
+     "shown": false
+    },
+    {
+     "id": "RL",
+     "kind": "control",
+     "label": "Load RL",
+     "min": 1,
+     "max": 12,
+     "step": 0.5,
+     "log": false,
+     "value": 5,
+     "shown": false
+    },
+    {
+     "id": "BR",
+     "kind": "control",
+     "label": "Bottom-right resistor",
+     "min": 1,
+     "max": 40,
+     "step": 1,
+     "log": false,
+     "value": 2,
+     "shown": true
+    },
+    {
+     "id": "on",
+     "kind": "choice",
+     "label": "Sources",
+     "options": [
+      "both",
+      "only1",
+      "only2",
+      "none"
+     ],
+     "labels": [
+      "Both on",
+      "Charger only",
+      "Battery only",
+      "Both killed"
+     ],
+     "value": "both",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "which",
+     "kind": "choice",
+     "label": "Show",
+     "options": [
+      "real",
+      "equiv"
+     ],
+     "labels": [
+      "The network",
+      "Its equivalent"
+     ],
+     "value": "real",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "stage",
+     "kind": "choice",
+     "label": "Stage",
+     "options": [
+      "bridge",
+      "delta",
+      "star",
+      "sides",
+      "parallel",
+      "one"
+     ],
+     "labels": [
+      "Bridge",
+      "Delta",
+      "Star",
+      "Sides",
+      "Parallel",
+      "One"
+     ],
+     "value": "bridge",
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc5",
+     "answer": 3,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc7",
+     "answer": 8,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc10",
+     "answer": 6,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 4
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:21:45.815Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "\"Series and parallel cannot reduce a bridge\" is contradicted by part 6, where a balanced bridge reduces once its middle is taken out; narrowed with words already explained."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "The slider runs to 40 Ω; past 20 Ω the voltages at C and D move apart again, so \"draw closer\" holds only on the way up to 20 Ω."
+   }
+  ],
+  "notes": [
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "It describes a bottom-right resistor slider (1 to 40 Ω), but the frozen controls list only the step stepper; the canvas build must supply it."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

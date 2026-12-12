@@ -1,0 +1,366 @@
+{
+  "iid": "i5",
+  "title": "Thevenin and Norton",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the load current reading the same on the full network and on its 13 V, 1 Ω box when you move the load slider, so one line, 13 ÷ (1 + RL), gives every load's current.",
+    "title": "One box for the whole network",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "The network from the explanation, drawn the way you read a drawing. On the left, a 14 V charger feeds point A on the top wire through a 2 Ω resistor. On the right, a 12 V battery feeds the same point through its own 2 Ω. The bottom wire, B, is their common negative. The load, RL, hangs from A to B, with an ammeter in its branch and a voltmeter across A and B. The Load slider sets RL from 0.5 Ω to 25 Ω in 0.5 Ω steps, opening on 12 Ω.\n\nThe steps take the network apart and put it back as one box. With the load off, one loop is left. The charger out-pushes the battery by 2 V round 4 Ω, so 0.5 A flows, and A sits at 14 − 0.5 × 2 = 13 V. The voltmeter reads that open-circuit voltage: Vth. Next, each source shrinks to a plain wire. Looking in from A and B, the two 2 Ω now sit side by side, so product over sum gives 1 Ω. That is Rth, shown as ? while it is asked.\n\nThen the network folds into one box, 13 V behind 1 Ω, with the load back on. Move the load slider and the ammeter reads the same on the real network and on the box, because the load and Rth are in series: I = 13 ÷ (1 + RL). That is 1 A at 12 Ω and 2 A at 5.5 Ω. A link then shorts A to B, and its current arrow reads 13 A, the Norton current, 13 ÷ 1. The box redraws as a 13 A source with 1 Ω across it. On the last steps a readout gives the load's power, P = VI. It peaks at 42.25 W with the load at 1 Ω, equal to Rth, where the voltmeter reads half of Vth, 6.5 V.",
+    "ignores": "The charger and the battery are ideal sources holding 14 V and 12 V, with each one's internal resistance and cable lumped into its 2 Ω. Real ones drift with charge and temperature. Every resistor holds its value whatever the current, and that is what lets the swap work. A part inside the network whose resistance changes with current, such as a lamp filament, would make Vth and Rth shift as the load changed. The wires have no resistance and the meters take nothing from the circuit. The box matches the network only at A and B, not inside it. With the load off, the real charger still pushes 0.5 A into the battery and warms both 2 Ω resistors, while the open box carries nothing.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Charger voltage, in volts",
+        "value": 14,
+        "kind": "assumed"
+      },
+      {
+        "label": "Battery voltage, in volts",
+        "value": 12,
+        "kind": "assumed"
+      },
+      {
+        "label": "Resistance behind each source, in ohms",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load slider, lowest, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load slider, highest, in ohms",
+        "value": 25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load slider step, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load, opening setting, in ohms",
+        "value": 12,
+        "kind": "control"
+      },
+      {
+        "label": "Net push round the open loop, in volts",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Resistance round the open loop, in ohms",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Loop current with the load off, in amps",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Drop in the charger's resistor, load off, in volts",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Thevenin voltage Vth, in volts",
+        "value": 13,
+        "kind": "computed"
+      },
+      {
+        "label": "Product and sum of the two 2 Ω resistors",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Thevenin resistance Rth, in ohms",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Total resistance with the 12 Ω load, in ohms",
+        "value": 13,
+        "kind": "computed"
+      },
+      {
+        "label": "Load current with the 12 Ω load, in amps",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Wrong answer leaving Rth out, in amps",
+        "value": 1.08,
+        "kind": "computed"
+      },
+      {
+        "label": "Second load, in ohms",
+        "value": 5.5,
+        "kind": "control"
+      },
+      {
+        "label": "Total resistance with the 5.5 Ω load, in ohms",
+        "value": 6.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Load current with the 5.5 Ω load, in amps",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Voltage at A with the 12 Ω load, in volts",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger current with the 12 Ω load, in amps",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery current with the 12 Ω load, in amps",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "Now-you load, in ohms",
+        "value": 25,
+        "kind": "control"
+      },
+      {
+        "label": "Total resistance with the 25 Ω load, in ohms",
+        "value": 26,
+        "kind": "computed"
+      },
+      {
+        "label": "Load current with the 25 Ω load, in amps",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger's share of the short-circuit current, in amps",
+        "value": 7,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery's share of the short-circuit current, in amps",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Norton current IN, in amps",
+        "value": 13,
+        "kind": "computed"
+      },
+      {
+        "label": "Matched load, in ohms",
+        "value": 1,
+        "kind": "control"
+      },
+      {
+        "label": "Total resistance at the match, in ohms",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Current at the match, in amps",
+        "value": 6.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Load voltage at the match, in volts",
+        "value": 6.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Vth squared, in volts squared",
+        "value": 169,
+        "kind": "computed"
+      },
+      {
+        "label": "Most power into the load, in watts",
+        "value": 42.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Power in the 12 Ω load, in watts",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: supply voltage, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: supply's internal resistance, in ohms",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: cable's two cores, out and back, in ohms",
+        "value": 0.4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: Rth at the panel, in ohms",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: first load, in ohms",
+        "value": 11.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: total with the first load, in ohms",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: current with the first load, in amps",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: panel voltage with the first load, in volts",
+        "value": 23,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: second load, in ohms",
+        "value": 2.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: total with the second load, in ohms",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: current with the second load, in amps",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: panel voltage with the second load, in volts",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: short-circuit current at the panel, in amps",
+        "value": 48,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice test: volts lost on load, in volts",
+        "value": 1,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Seen from the two terminals a load connects to, a network of sources and fixed resistors acts like one source behind one resistor. Find those two numbers once, and every load you try is a one-line sum.\n\n**1. What a load actually sees**\nWhat does a load know about the network feeding it? Only what reaches its two terminals: a voltage that sags as it draws more current. A battery does exactly that, with its EMF behind its internal resistance.\nSo a network of linear parts can be swapped, at two terminals, for one ideal voltage source behind one resistor.[^1] Linear means each resistance stays the same whatever current flows through it. Any load then draws the same current, with the same voltage across it, from the swap as from the real network.[^7]\nThat swap is the network's [[Thevenin equivalent]]. Its voltage is Vth, read \"V Thevenin\", and its resistance is Rth. Real chargers and batteries drift with charge and temperature, so treat the two numbers as a snapshot.\n\n**2. Find Vth: take the load off**\nWhat would a voltmeter read across the two terminals with the load taken off? That reading is Vth.[^2] The rule: Vth is the open-circuit voltage between the terminals.\nSay a 14 V charger and a 12 V battery each feed point A through 2 Ω. The load hangs from A down to B, their common negative.\n1. Take the load off. One loop is left: charger, 2 Ω, 2 Ω, battery.\n2. Find the loop current. The charger out-pushes the battery by 14 − 12 = 2 V, round 2 + 2 = 4 Ω. Cover I on the VIR triangle: I = 2 ÷ 4 = 0.5 A.\n3. Take the drop in the charger's 2 Ω off its 14 V: Vth = 14 − 0.5 × 2.\n4. Multiply first: Vth = 14 − 1 = 13 V.\nIt is just the charger's terminal voltage, V = E − Ir.\n\n**3. Find Rth: kill the sources and look in**\nIf every source lost its push and you put an ohmmeter on A and B, what would it read? That reading is Rth. Predict first: two 2 Ω paths share the job, so it reads less than 2 Ω.\nKill each source as in superposition. A voltage source with zero volts across it is just a wire.[^36] A current source carrying zero current is just a gap.[^37] Keep any resistance that belongs to a source. The rule: Rth is the resistance between the terminals with every source killed.[^3]\n1. Kill both sources: the charger and the battery become wires.\n2. Look in from A and B: both 2 Ω now join A to B, in parallel.\n3. Use product over sum: Rth = (2 × 2) ÷ (2 + 2) = 4 ÷ 4.\n4. Divide: Rth = 1 Ω.\nSo the whole network is 13 V behind 1 Ω.\n\n**4. The payoff: a new load is one line**\nWhat current does a 12 Ω load draw from this network? The load and Rth are in series, so their resistances add. The rule: I = Vth ÷ (Rth + RL), where RL is the load's resistance.\n1. Add the resistances: 1 + 12 = 13 Ω.\n2. Cover I on the triangle: I = 13 ÷ 13 = 1 A.\nForget Rth and you would get 13 ÷ 12, about 1.08 A, which is too much. A 5.5 Ω load: I = 13 ÷ (1 + 5.5) = 13 ÷ 6.5 = 2 A. Each new load is one line, where the real network would need solving again.\nCheck 12 Ω on the real network. A sits at 1 × 12 = 12 V. The charger pushes (14 − 12) ÷ 2 = 1 A and the battery (12 − 12) ÷ 2 = 0 A: 1 A in, 1 A out.\nNow you: a 25 Ω load. You should get 0.5 A.\n\n**5. Norton: the same box with a current source**\nWhat current flows if you short A to B? The charger gives 14 ÷ 2 = 7 A and the battery 12 ÷ 2 = 6 A, so 13 A in all. That short-circuit current is the Norton current, IN.[^8] The rule: IN = Vth ÷ Rth. Cover I on the triangle: 13 ÷ 1 = 13 A, the same.\nThe [[Norton equivalent]] is the same box drawn another way: that 13 A source with the same 1 Ω across it. Each form converts to the other.[^9]\nAny voltage source behind a resistor swaps for a current source of E ÷ R with that resistor across it.[^10] That swap is a [[source transformation]]. Use it here:\n1. Swap each source: 7 A across 2 Ω, and 6 A across 2 Ω.\n2. Add the currents: 7 + 6 = 13 A.\n3. Combine the resistors: (2 × 2) ÷ (2 + 2) = 1 Ω.\n4. Swap back: V = 13 × 1 = 13 V, behind 1 Ω.\n\n**6. Most power to the load**\nWhich load takes the most power? A load of huge resistance draws almost no current. A load of almost none leaves almost no voltage. In between, the power peaks, as it did for a battery: when the load's resistance equals Rth.[^11]\nAt the match, Rth and the load are equal, so they share Vth equally. The load gets Vth ÷ 2 and the current is Vth ÷ 2Rth. Multiply them for the rule: Pmax = Vth² ÷ 4Rth.\n1. Set the load to Rth: RL = 1 Ω.\n2. Find the current: I = 13 ÷ (1 + 1) = 6.5 A.\n3. Find the load's volts: V = 6.5 × 1 = 6.5 V.\n4. Multiply: P = VI = 6.5 × 6.5 = 42.25 W.\nThe rule agrees: 13 × 13 ÷ 4 = 42.25 W. The 12 Ω load took just 12 × 1 = 12 W. But the match is no place to run a supply: the load gets only half the open-circuit voltage.\n\n**Seen from two terminals, a linear network is one voltage source behind one resistor,[^6] so any load's current is just I = Vth ÷ (Rth + RL).**"
+  },
+  "analogy": {
+    "text": "You already use this idea when you work out a prospective fault current. Everything upstream of the fault, from the transformer through every cable, is treated as one voltage behind one loop impedance. The fault current is that voltage divided by that impedance. In this lesson's terms, the supply is Vth behind Rth, and a fault is a load of almost no resistance, so the fault current is close to the Norton current.",
+    "breaks": "The supply is AC, so its impedance holds reactance as well as resistance: the same methods on AC bring that in. The impedance you measure is a snapshot. The network upstream can be rearranged, and a fault heats the conductors and raises their resistance. A real fault also has some resistance of its own, so it draws a little less than the Norton current."
+  },
+  "practice": {
+    "text": "- Safety first: never short a supply or a battery to find its short-circuit current. Work it out as Vth ÷ Rth instead.\n- Mark the two terminals the load connects to, then take the load off.\n- Find Vth, the voltage between the terminals with nothing connected. Use the simplest method that fits: one loop, a divider or one nodal equation.\n- Kill every source: a voltage source becomes a wire and a current source a gap. Keep each source's own resistance.\n- Find Rth, the resistance looking in from the terminals. Series resistances add, and two in parallel go product over sum.\n- For any load: I = Vth ÷ (Rth + RL), and the load's voltage is I × RL.\n- For Norton: IN = Vth ÷ Rth, with Rth across the current source.\n- On real kit, two readings do it: the voltage with nothing connected, then the voltage and current on a known load. Rth = volts lost ÷ current, just as for a battery's internal resistance.\n\n**Rules of thumb:** Seen from the far end, a cable's resistance adds straight onto the source's Rth. A circuit whose voltage sags badly on load has a high Rth somewhere: a long or thin cable, a poor joint or a weak source.\n\n**Worked example:** say a 24 V DC supply with 0.1 Ω inside feeds a panel at the end of a long cable, and the cable's two cores add 0.4 Ω out and back.\n1. Find Vth. With nothing connected no current flows, so nothing drops in the cable: Vth = 24 V.\n2. Find Rth. Kill the supply, and its 0.1 Ω and the cable's 0.4 Ω are in series: Rth = 0.1 + 0.4 = 0.5 Ω.\n3. Try an 11.5 Ω load: I = 24 ÷ (0.5 + 11.5) = 24 ÷ 12 = 2 A. The panel gets 2 × 11.5 = 23 V.\n4. Try a 2.5 Ω load: I = 24 ÷ (0.5 + 2.5) = 24 ÷ 3 = 8 A. The panel gets 8 × 2.5 = 20 V.\n5. Find the short-circuit current at the panel: IN = 24 ÷ 0.5 = 48 A. That is what a fault there would draw, worked out rather than tested.\nTo check it by test, read 24 V at the panel with nothing on, then 23 V with 2 A flowing. Rth = (24 − 23) ÷ 2 = 1 ÷ 2 = 0.5 Ω, the same.\n\n**Common mistakes**\n- Measuring Vth with the load still on. The load draws current, so the reading sags below Vth.\n- Treating a killed voltage source as a break. Zero volts across it makes it a plain wire. Only a killed current source is a break.\n- Killing a source's internal resistance along with its push. Only the push goes.\n- Drawing the load in parallel with Rth in the Thevenin box. They are in series. In the Norton box, Rth sits across the current source.\n- Reading the box for currents or heat inside the network. It tells you only what reaches the terminals.\n- Matching a load to a supply's Rth. The load then gets only half the open-circuit voltage."
+  },
+  "practiceSkills": [
+    "ee-thevenin"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "6.200 Notes: Thevenin-Helmholtz and Mayer-Norton Theorems",
+      "url": "https://circuits.mit.edu/_static/S23/handouts/lec03b/lecture03b.pdf",
+      "quote": "any circuit network consisting of linear elements and ideal sources with a single port can be replaced at its terminals by a single ideal resistor and ideal voltage source"
+    },
+    {
+      "n": 2,
+      "title": "ECE220 Lesson 6",
+      "url": "https://engineering.louisville.edu/raise/EE220/L6.html",
+      "quote": "Find the open circuit voltage between the two points of interest. This will be the Thevenin voltage."
+    },
+    {
+      "n": 3,
+      "title": "ECE220 Lesson 6",
+      "url": "https://engineering.louisville.edu/raise/EE220/L6.html",
+      "quote": "Short circuit all voltage sources, open circuit all current sources, and find the resistance seen looking into the two points. This is the Thevenin resistance."
+    },
+    {
+      "n": 6,
+      "title": "ECE220 Lesson 6",
+      "url": "https://engineering.louisville.edu/raise/EE220/L6.html",
+      "quote": "If we need to find the behavior of a circuit between two points, Thevenin's Theorem can reduce the circuit to a voltage source in series with a resistor."
+    },
+    {
+      "n": 7,
+      "title": "Module 2: Analysis of DC circuits",
+      "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+      "quote": "would have identical behaviour (i.e. same current flow and same voltage drop across it) if the initial circuit is considered or if the equivalent circuit is considered."
+    },
+    {
+      "n": 8,
+      "title": "5.4: Thévenin's and Norton's Theorems - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.4%3A_Thevenin's_and_Norton's_Theorems",
+      "quote": "instead of finding the open circuit output voltage, the short circuit output current is found. This is the Norton current."
+    },
+    {
+      "n": 9,
+      "title": "5.4: Thévenin's and Norton's Theorems - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.4%3A_Thevenin's_and_Norton's_Theorems",
+      "quote": "if a Thévenin equivalent is found, a source conversion can be performed on it to yield the Norton equivalent."
+    },
+    {
+      "n": 10,
+      "title": "Module 2: Analysis of DC circuits",
+      "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+      "quote": "As was studied in module 1, a real voltage source can always be redrawn as an equivalent real current source according to the following transformation rule:"
+    },
+    {
+      "n": 11,
+      "title": "ECE220 Lesson 6",
+      "url": "https://engineering.louisville.edu/raise/EE220/L6.html",
+      "quote": "It can be easily shown that this condition will exist if the load connected to the circuit is made equal to the Thevenin resistance."
+    },
+    {
+      "n": 36,
+      "title": "Module 2: Analysis of DC circuits",
+      "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+      "quote": "Cancelling a voltage source consists of considering that its voltage drop is zero. This is equivalent to redrawing it as a short-circuit."
+    },
+    {
+      "n": 37,
+      "title": "Module 2: Analysis of DC circuits",
+      "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+      "quote": "Cancelling a current source consists of considering that the current flowing through it is zero. This is equivalent to transform the source into open-circuit."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

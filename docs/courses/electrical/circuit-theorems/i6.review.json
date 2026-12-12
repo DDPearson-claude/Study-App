@@ -1,0 +1,64 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 1 (STEPS[0], 'A bridge that will not shrink') and card step 2 (STEPS[1], 'In series?')",
+   "problem": "Step 1 answers step 2's question one screen early: 'So 0.6 A crosses the middle, and no pair is in series.' Step 2 then asks whether the 5 Ω and the 10 Ω below it are in series, and its footnote ('A bridge shrinks by series and parallel only when no current crosses the middle') hints again while the question is open. Step 1 also skips two links: why 10 V and 4 V give 0.6 A (6 V across the middle 10 Ω), and why that stops a pair being in series (current splits at C). The second link is the question, so it should be left for him to reason.",
+   "fix": "STEPS[0] text: 'Can you find this bridge\\'s resistance by series and parallel? Two resistors are in series only if the same current flows through both. Here C sits at 10 V and D at 4 V. That 6 V across the middle 10 Ω pushes 0.6 A across.\\n\\nDrag the bottom-right resistor. The middle current changes. It falls to zero at only one setting.' read: the same, with 'As the bottom-right resistor changes, the middle current changes too. It falls to zero at only one setting.' as its second paragraph. STEPS[1] foot: 'The 18 V supply and the resistor values are example values, picked to keep the sums easy.' (this also names the bridge's values as examples, which the card never does)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1]) right option why and step why",
+   "problem": "'1.6 A comes down the 5 Ω, but only 1 A goes on down the 10 Ω' gives two figures the card never shows or works (no arrows are labelled on this step). The reason needs no new numbers: 0.6 A turns off at C.",
+   "fix": "Right option why: 'Right. At C, 0.6 A turns off through the middle. So the 10 Ω below carries less than the 5 Ω above.' Step why: 'Series needs the same current through both. At C, 0.6 A turns off through the middle. So the 10 Ω below carries 0.6 A less than the 5 Ω above, and **they are not in series**.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4], 'Now you: a new delta')",
+   "problem": "The new delta is the old one turned round. Its arm to A is the same sum, 10 × 10 ÷ 25 = 4 Ω, that step 4 and explain part 3 beside it work as the arm to D. So he can match the pattern without choosing the two resistors at A.",
+   "fix": "Use new numbers. task: 'Take a new delta, as an example. It has 10 Ω from A to C, 15 Ω from A to D and 25 Ω from C to D. What is the star arm to A?' state: { view: 'bridge', TL: 10, TR: 15, M: 25, BR: 2, stage: 'star', meters: false, ask: 'RA' } (arms drawn: ? to A, 5 Ω to C, 7.5 Ω to D). answer 3 Ω. slips: 6 ('That divides by the sum of two, 10 + 15. That is the parallel rule. The star rule divides by all three: 50 Ω.'); 5 and 7.5 ('That uses the 25 Ω, which runs from C to D, away from A. The arm to A uses the two resistors that touch A: 10 Ω and 15 Ω.'); 150 ('That is the product alone. Divide it by the sum of all three: 150 ÷ 50.'); 50 ('That is the sum of all three. It goes underneath. On top goes the product of the two at A.'). hint unchanged. why: '1. Add all three: 10 + 15 + 25 = 50 Ω.\\n2. Multiply the two at A: 10 × 15 = 150.\\n3. Divide: the arm to A = 150 ÷ 50 = **3 Ω**.\\nCheck: 3 Ω is smaller than both 10 Ω and 15 Ω beside it.' foot: 'The delta of 10, 15 and 25 Ω is an example, used only on this step.' Update the 'Card example' entries in interactive.numbers and the last paragraph of interactive.whatAmILookingAt to match."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 6, 7 and 10 (STEPS[5], STEPS[6] why, STEPS[9] why)",
+   "problem": "'Each side: 2 + 10 = 12 Ω and 4 + 2 = 6 Ω' does not say which sides (the two paths from the centre point down to B), and 'In parallel: 12 × 6 ÷ 18' uses product over sum without naming the shortcut or writing the sum.",
+   "fix": "STEPS[5] lines: '1. Add each path down to B: 2 + 10 = 12 Ω through C, and 4 + 2 = 6 Ω through D.\\n2. Product over sum: 12 × 6 ÷ (12 + 6) = 4 Ω.\\n3. Add the arm to A: 2 + 4 = **6 Ω**.' STEPS[6] why: '1. Add each path down to B: 2 + 10 = 12 Ω and 4 + 8 = 12 Ω.\\n2. Product over sum: 12 × 12 ÷ (12 + 12) = 6 Ω.\\n3. Add the arm to A: 2 + 6 = **8 Ω**.' STEPS[9] why line 2: '2. Take it out. Add each side: 5 + 4 = 9 Ω on the left, 10 + 8 = 18 Ω on the right.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7], 'Back again: star to delta')",
+   "problem": "'Then add their product over the third arm' makes him read twice: which arm is the third, and 'over' means divide. The footnote gives the delta-to-star shortcut on the star-to-delta step.",
+   "fix": "text: 'Can you turn a star back into a delta? Yes. The rule for each delta resistor: add the two arms at its ends. Then add their product divided by the third arm, the one that does not touch it.' (numbered lines unchanged). foot: 'With three equal arms it is simpler: a star becomes a delta of three times the value.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8], 'Balance the bridge')",
+   "problem": "'The products of opposite sides match' never says which sides are opposite; the panel says 'Opposite sides share no corner.'",
+   "fix": "second paragraph: 'The rule: a bridge balances when the products of opposite sides match. Opposite sides share no corner: 5 × 20 = 10 × 10. Past 20 Ω, the middle arrow turns round.' (read: '... Past 20 Ω, the middle current turns round and flows from D to C.')"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas, card step 3 (STEPS[2]) delta shading",
+   "problem": "Colour: the shaded delta is drawn in amber (fill2). In this canvas amber already means 'the asked value' (the ? box), and in the app it means what is due. The shading only marks the area under discussion, which the kit gives to fill1, as the shaded loops of i1 to i3 use.",
+   "fix": "In canvas/reducer.css, `#scene .dband` stroke: var(--k-fill1) (the same role as `.band`), keeping amber for the ? tag and the key-term highlighter."
+  },
+  {
+   "severity": "polish",
+   "where": "practice (drill ee-ydelta, app/src/js/56-drill.js toDelta and its hint)",
+   "problem": "The drill works star to delta another way: all three pair products added, divided by the opposite arm. The lesson teaches 'add the two arms at its ends, then add their product divided by the third arm'. The answers agree, but Dan meets two different rules for one job.",
+   "fix": "toDelta's lines: 'Add the two arms at its ends: R_A + R_B = …', 'Add their product divided by the third arm: R_A × R_B ÷ R_C = …', 'R_AB = … + … = …' (letters per the side asked). Hint: 'Star to delta: each delta side = the two star arms at its ends added, plus their product ÷ the third arm.'"
+  }
+ ],
+ "summary": "Steps are 1-based as Dan sees them, with the STEPS index in brackets. All figures check: the delta 5, 10, 10 Ω gives a star of 2, 2 and 4 Ω; the bridge is 2 + 12 × 6 ÷ 18 = 6 Ω and draws 3 A; C at 10 V and D at 4 V put 0.6 A through the middle; balance at 20 Ω (5 × 20 = 10 × 10, C and D at 12 V, 10 Ω, 1.8 A); the card's examples give 100 ÷ 25 = 4 Ω, 2 + 12 × 12 ÷ 24 = 8 Ω, and a balanced 9 × 18 ÷ 27 = 6 Ω. The reverse rule is in words only and checks (5 Ω and 10 Ω back). I set the balance step to 20 Ω and 25 Ω: at 20 Ω the middle reads 0.00 A with no arrow; at 25 Ω the arrow on the middle arm points from D to C (0.04 A), as the words say. Blocking: step 1 answers step 2's series question before he is asked, and its footnote hints again. Step 2 then checks the rule part 1 of the panel states, which is fine as a say-it-back check once the card stops giving it. Colour: the amber delta is a polish point; amber should stay for the ? tag. Heights 377 to 623 px with Why? open; no layout faults."
+}

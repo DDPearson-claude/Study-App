@@ -1,0 +1,88 @@
+{
+  "scores": {
+    "plain_words": 4,
+    "idea_lands": 5,
+    "why_complete": 4,
+    "canvas_shows_cause": 5,
+    "trade_comparison_honest": 5,
+    "nothing_invented": 4,
+    "reads_as_pleasure": 4,
+    "broken_down": 4,
+    "blueprint": 4
+  },
+  "findings": [
+    {
+      "severity": "polish",
+      "where": "card step 0 (Free or held)",
+      "problem": "\"Turn the push on, for copper and for diamond.\" reads as if there were two switches. There is one switch, and it pushes both strips.",
+      "fix": "Replace with: \"Turn on the push. It puts a voltage across both strips.\" (In `read`, keep \"With a push across each strip, ...\".)"
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 0 and 1 (canvas)",
+      "problem": "The first two screens already show the band boxes and the labels \"conduction band\", \"valence band\", \"gap 6 eV\" and \"no gap\". The words on those screens are about free and held electrons and never mention them. Four new terms sit on screen two steps before step 2 explains them.",
+      "fix": "Add a state key to canvas/bands.js, `bands: false`, that leaves out the band boxes, their dots and their labels (the strips, names and kinds stay). Set it on steps 0 and 1. If that is too costly, add to step 0's text: \"The boxes above each strip come next.\""
+    },
+    {
+      "severity": "polish",
+      "where": "card step 1 (canvas: the ? over diamond's kind)",
+      "problem": "The amber ? tag over diamond's kind (y 28 to 56) sits on top of the \"conduction band\" label (baseline y 70). At 1440 px the tag's bottom edge touches the tops of the letters. Readable, but crowded.",
+      "fix": "In canvas/bands.js, draw the kind's ? tag 24 units tall, centred at y 39 (give askTag a height argument, default 28). It then clears the label by about 8 units. Leave the other tags as they are."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 2 (Two shelves of energy)",
+      "problem": "\"Energy rises up the page\" is easy to misread as energy moving upwards. And \"An electron jumps all of it, or stays put\" gives no reason. The reason, that no electron can sit inside the gap, is in explanation part 2 but not on the card.",
+      "fix": "\"Energy rises up the page.\" becomes \"Higher up the page means more energy.\" \"An electron jumps all of it, or stays put.\" becomes \"No electron can sit inside the gap. So an electron jumps all of it, or stays put.\""
+    },
+    {
+      "severity": "polish",
+      "where": "card step 3 (No gap, or a wide one)",
+      "problem": "\"Diamond's lower band is completely full, so no electron can move within it.\" skips the link: a full band has no empty place to move into.",
+      "fix": "\"Diamond's lower band is completely full. There is no empty place to move into, so no electron can move along it.\""
+    },
+    {
+      "severity": "polish",
+      "where": "card step 5 (A small gap heat can cross)",
+      "problem": "The step says heat lifts a few of silicon's electrons across. It does not say why heat crosses 1.2 eV but not diamond's 6 eV. The title promises that reason.",
+      "fix": "After \"At room temperature, heat lifts a few electrons across.\" add: \"Heat gives electrons small, random kicks. A few kicks are big enough for 1.2 eV. Almost none are big enough for diamond's 6 eV.\" (About 85 words in all.)"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 7 (Heat: one rises, one falls)",
+      "problem": "It opens \"Why do they go opposite ways?\", but the card has not yet said that copper's resistance rises. \"A warm metal keeps the same free electrons\" means the same number of them.",
+      "fix": "First paragraph: \"Warm copper, and its resistance rises, as in a filament lamp. Warm silicon, and it falls. Why? A warm metal keeps the same number of free electrons. But its atoms shake harder, so its electrons bump into them more. So copper's resistance rises.\""
+    },
+    {
+      "severity": "polish",
+      "where": "card step 8 (Sort three materials), item 3; explain part 6, step 3",
+      "problem": "\"Divide the gaps: 6 ÷ 1.2 = 5. Diamond's is five times wider, so it is an insulator.\" is a detour. Being five times silicon's gap is not what makes diamond an insulator. The simplest test is the one item 2 uses: compare the gap with about 1 eV. The division also repeats step 4's sum.",
+      "fix": "Card item 3: \"3. Look at diamond. Its gap is 6 eV, far wider than 1 eV. So it is an insulator.\" Explain part 6 step 3: \"3. Look at diamond. Its gap is 6 eV, far wider than about 1 eV. So diamond is an insulator.\" Drop interactive.numbers \"Diamond's gap over silicon's, times\" (step 4's \"one fifth\" entry stays)."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 9 (Germanium joins in), foot",
+      "problem": "The footnote, \"Heat damages a cable's insulation first, so the insulation decides how hot it may run.\", has nothing to do with germanium or this screen. It does not ground anything on the screen.",
+      "fix": "Foot: \"Germanium's gap is drawn to the same scale as the others, at its size at 0 K.\" The cable-insulation line is already in explanation part 6 and the practice tab."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 10 (Same voltage, warmer), why",
+      "problem": "The why goes from resistance to current without the link the question turns on: at the same voltage, more ohms means less current.",
+      "fix": "why: \"Same voltage: more ohms let less current through. Copper's resistance rises, so its current dips. Silicon's resistance falls, so its current **rises**.\""
+    },
+    {
+      "severity": "polish",
+      "where": "card step 10, option \"Both rise\" why; practice, Common mistakes 1",
+      "problem": "\"so its current dips a little\" undersells it. From 20 °C to 100 °C, copper's resistance rises by about a third (0.0039 × 80 = 0.31), so its current falls by about a quarter. That is small beside silicon, but not little to an electrician.",
+      "fix": "Card: \"Heat only adds bumps, so its current dips.\" Practice: \"Heat adds bumps, so the current dips.\""
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 6 and 10 (kit)",
+      "problem": "The kit can break a line between \"100\" and \"°C\" in the task. A kit fix is planned. Noted only, not counted against the card.",
+      "fix": "None in the lesson; the planned kit fix covers it."
+    }
+  ],
+  "summary": "A clear, honest lesson. Free or held electrons, then two shelves of energy, then no gap, a wide gap or a small one. Then why heat pushes a metal's resistance up and a semiconductor's down, worked on copper, silicon and diamond, with germanium as the check. The band picture matches research.json: copper's bands overlap, diamond's full band and 6 eV gap, silicon 1.2 eV and germanium 0.78 eV at 0 K, about one free electron per metal atom, more bumps in a hot metal, more free electrons in a hot semiconductor. The canvas shows the cause, not just the result: the atoms shake harder, copper's zigzag grows and its drift slows, silicon's dots jump the gap and join the drift. Silicon stays off the canvas until step 4, so its 1.2 eV is not given away. Step 4's answer, 6 ÷ 5 = 1.2 eV, comes from the stated one fifth, with 0 K in the words. Germanium is said to be a semiconductor whose resistance falls. The last question asks what happens to each current, one step past the resistance arrows the card has already shown. Every wrong option names its own mistake. Every card is under 650 px (tallest 615). No blocking findings. The polish: two short missing links (step 2: why the jump is all or nothing; step 5: why heat crosses 1.2 eV but not 6 eV), a detour in the worked example's step 3, an unrelated footnote on step 9, the Ohm's-law link in the last why, the band labels showing before step 2 explains them, and the ? tag crowding the 'conduction band' label (not blocking)."
+}

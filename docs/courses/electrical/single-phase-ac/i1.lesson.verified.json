@@ -1,0 +1,229 @@
+{
+  "iid": "i1",
+  "title": "R, L and C on AC: which one leads",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is a capacitor's current peaking before its voltage, and a coil's after, when you swap parts.",
+    "title": "Which one leads?",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Next.\n\nOn the left, two arrows turn anticlockwise together about the centre of a circle. V is the supply voltage. I is the current. A dashed line carries each tip across to a pen on the right. The pens draw the two waves on one time axis. It spans one cycle, 20 ms at 50 Hz. A label over the waves names the timing: \"I in step with V\", \"I leads V by 90°\" or \"I lags V by 90°\".\n\nUnder the waves is the circuit. A 230 V, 50 Hz supply, as UK mains, feeds one part. On some steps you pick a resistor, a coil or a capacitor with three buttons. The capacitor's plates carry + and − marks that grow with its voltage. That is because the charge held is the capacitance times the voltage. The coil has rings of magnetic field that grow with its current. The resistor stores nothing. A small arrow on the top wire shows the current's size and direction at that instant.\n\nA slider turns the arrows by hand, and Spin sets them turning, 150 times slower than real. On one question the current's arrow and wave stay hidden until you answer. One step shades the power at each instant. Above the axis, energy flows into the part. Below it, energy flows back to the supply. Some steps show CIVIL with the half that applies picked out, or the VIR triangle, or the time between the two peaks.\n\nWith the resistor, the current is V ÷ R at every instant. So the arrows point the same way and the waves peak together. With the capacitor, the current is the charge flowing in each moment. Charge flows fastest as the voltage crosses zero, and stops at the voltage's peak. So I sits 90° ahead of V, and its wave peaks 5 ms earlier. With the coil, the supply must balance the coil's back-EMF. That push grows with how fast the current changes. So the current changes fastest at the voltage's peak, and crosses zero there. I sits 90° behind V, and its wave peaks 5 ms later.\n\nThe voltage wave peaks at about 325 V, the supply's peak. That is 230 V times 1.414, the square root of 2. The current wave is drawn the same height for every part, on its own scale. This picture is about timing only.",
+    "ignores": "The parts are ideal. The coil's wire has no resistance and the capacitor leaks no charge, so the shifts are exactly 90°. A real coil's resistance makes its lag less than 90°. The current's real size is left out: each current wave is drawn the same height. The power shading is drawn on its own scale too. The circuit is shown long after switch-on, once any switch-on surge has died away. Time is slowed right down so you can watch one cycle. At 50 Hz a cycle takes 20 ms.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Supply voltage, UK mains RMS, in volts",
+        "value": 230,
+        "kind": "constant"
+      },
+      {
+        "label": "Peak-over-RMS factor, the square root of 2",
+        "value": 1.414,
+        "kind": "constant"
+      },
+      {
+        "label": "Supply voltage peak, about, in volts",
+        "value": 325,
+        "kind": "computed"
+      },
+      {
+        "label": "Supply frequency, UK mains, in hertz",
+        "value": 50,
+        "kind": "constant"
+      },
+      {
+        "label": "One cycle at 50 Hz, in milliseconds",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "A quarter cycle at 50 Hz, in milliseconds",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Resistor: angle between current and voltage, in degrees",
+        "value": 0,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Capacitor: current leads voltage by, in degrees",
+        "value": 90,
+        "kind": "constant",
+        "source": 2
+      },
+      {
+        "label": "Coil: current lags voltage by, in degrees",
+        "value": 90,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "Times slower than real on the screen",
+        "value": 150,
+        "kind": "computed"
+      },
+      {
+        "label": "Coil question: the voltage's peak, in ms into the cycle",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Coil question: the current's peak, in ms into the cycle",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: the angle V has turned to, in degrees",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: the coil's current arrow, in degrees",
+        "value": -60,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: the same angle counted anticlockwise, in degrees",
+        "value": 300,
+        "kind": "computed"
+      },
+      {
+        "label": "Last question: the angle V has turned to, in degrees",
+        "value": 90,
+        "kind": "assumed"
+      },
+      {
+        "label": "Last question: the capacitor's current arrow, in degrees",
+        "value": 180,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A resistor's current rises and falls in step with its voltage. A capacitor's current runs a quarter cycle ahead of its voltage. A coil's current runs a quarter cycle behind. The reason is that a coil and a capacitor store energy and hand it back. Here you need only the timing. How big the current is comes next.\n\n**1. A resistor: the current keeps in step**\nWhat does a heater's current do while the supply voltage swings? It just follows the voltage. Ohm's law works at every instant. Cover I on the VIR triangle: I = V ÷ R. Double the voltage at one instant, and the current doubles at that instant. So the two waves peak together and cross zero together.[^4]\nA resistor's voltage and current are always in phase.[^1] On a phasor diagram, their arrows lie on top of each other.\nWhy is there no delay? A resistor stores nothing. All the energy it takes turns straight into heat. So there is nothing to fill up first. A coil and a capacitor both store energy. That is what makes them different.\n\n**2. A capacitor: the current comes first**\nHow does a capacitor's voltage go up? Charge has to flow onto its plates first. You know Q = CV: the charge equals the capacitance times the voltage. So when the voltage rises, charge must flow in. The faster it rises, the faster the charge flows. That flow of charge is the current.\nA sine wave climbs fastest as it crosses zero. So charge flows in fastest then, and the current is at its biggest.[^5] Near the peak the voltage levels off, so the current dies away. At the peak the capacitor is full, and the current stops for an instant.[^6] Then the voltage falls, and the charge flows back out.\nThe rule to remember: in a capacitor, the current leads the voltage by 90°.[^2]\n\n**3. A coil: the current comes last**\nWhat does a coil do when you try to change its current? It pushes back. Its back-EMF tries to keep the current as it is.[^7] Remember: the faster the current changes, the bigger the back-EMF.\nTake an [[ideal coil]], with no resistance in its wire. Nothing else takes any voltage, so its back-EMF balances the supply at every instant.\nSo at the supply's peak, the back-EMF is biggest, and the current changes fastest. A sine changes fastest as it crosses zero. So the current crosses zero as the voltage peaks. While the voltage is plus, it keeps pushing the current up. So the current peaks a quarter cycle after the voltage. At its own peak, the current stops changing for an instant. No change means no back-EMF, so the voltage is zero then.[^8]\nThe rule to remember: in a coil, the current lags the voltage by 90°.[^3]\n\n**4. Why: energy stored and handed back**\nWhy do a coil and a capacitor fall out of step? Both store energy and give it back. A capacitor stores it in the electric field between its plates.[^9] A coil stores it in its magnetic field.[^10]\nAs a capacitor's voltage climbs, charge flows in and energy is stored. As it falls, the charge and its energy flow back to the supply. Over a whole cycle, an ideal coil gives back as much as it takes.[^11] Multiply the volts by the amps at any instant to get the power then. When it is plus, energy flows in. When it is minus, energy flows back.\nA capacitor's voltage comes from its charge, so current must flow before the voltage rises. A coil's field comes from its current, so the supply must push before the current grows.[^12]\nA real coil's wire has some resistance. So its current lags by less than 90°.\n\n**5. CIVIL: the memory aid**\nHow do you remember which way round? Just say [[CIVIL]].[^13] C is for capacitor and L is for coil: the letters for capacitance and inductance. Read the word in two halves.\nC, I, V: in a capacitor, I comes before V. So the current leads.\nV, I, L: V comes before I in a coil.[^14] So the current lags.\nA resistor has no letter in the word. Its current neither leads nor lags.\n\"Before\" means the wave that peaks first. On a phasor diagram, that arrow sits further round anticlockwise.\n\n**6. Drawing the arrows**\nHow do you draw the arrows for a part on the supply? Draw the voltage flat, pointing right. Then place the current with CIVIL. Say a capacitor sits across the 230 V supply:\n1. Draw the voltage flat: V at 0°.\n2. Read CIVIL: I comes before V, so I leads by 90°.\n3. Turn I ahead, anticlockwise: I at 0° + 90°.\n4. Add: I at 90°, pointing straight up.[^15]\nNow you: a coil. V comes before I, so I sits 90° behind. I at 0° − 90° = −90°, pointing straight down.\nAn older fluorescent fitting has a coil in it, called a choke. So the fitting's current lags. A capacitor's current leads, the other way.\n\n**A capacitor's current leads its voltage by 90°, a coil's lags by 90°, and a resistor's keeps in step.[^15]**"
+  },
+  "analogy": {
+    "text": "Picture a capacitor as a tank of water, filled and emptied by a pump that swings back and forth. The water's depth is the voltage, and the flow is the current. The depth can only rise after water flows in. So the flow is fastest as the depth passes halfway, and it stops at the top. The flow comes first, just as a capacitor's current leads. Now picture a coil as water in a long, heavy pipe. The water must be pushed before it moves. So the push peaks first, and the flow peaks a quarter cycle later. That is a coil's current lagging.",
+    "breaks": "A tank cannot go below empty, but a capacitor's voltage swings just as far negative. So think of depths above and below the halfway mark. The pipe's water has real weight, but nothing in a coil's current is heavy. Its push back comes from its magnetic field. And real water loses energy to friction, while an ideal coil or capacitor hands it all back."
+  },
+  "practice": {
+    "text": "**Safety first:** on a live circuit, use differential probes rated for its voltage. A standard probe's ground clip is wired to earth. Clipped across a live part, it causes a short. Use a current clamp probe for the current. A capacitor can stay charged after the supply goes off, so discharge it before you handle it.\n\nTo work out whether a current leads or lags:\n- Take the voltage across the part as your reference. On a phasor diagram, draw it flat.\n- Ask what the part stores. Charge on plates means a capacitor. A magnetic field means a coil. A heater stores nothing.\n- Say CIVIL. In a C, I comes before V, so the current leads by 90°. V comes before I in an L, so the current lags by 90°.\n- Draw a leading current 90° anticlockwise of the voltage, pointing up. Draw a lagging one 90° clockwise, pointing down.\n- On a scope, compare matching points, such as the upward zero crossings. Turn the time gap into degrees with φ = 360° × Δt ÷ T. Here φ is the angle, Δt the gap and T one cycle's time.\n\n**Rules of thumb:** at 50 Hz a quarter cycle is 5 ms. At 60 Hz, as on many ships, it is about 4.2 ms. Either way, a quarter cycle is 90°. A load built round a coil, such as a contactor coil or a choke, draws a lagging current. A heater's current keeps in step with its voltage.\n\n**Worked example:** you put a scope across an unmarked part on a 50 Hz supply. A current clamp probe on a second channel shows its current. Its current crosses zero going up 5 ms before its voltage. What is the part?\n1. Write the rule: φ = 360° × Δt ÷ T.\n2. Put in the 5 ms gap and the 20 ms period: φ = 360° × 5 ÷ 20.\n3. Find the share of a cycle, 5 out of 20: φ = 360° × 0.25.\n4. Multiply: φ = 90°.\n5. Name the leader: the current crosses first, so I leads V by 90°.\n6. Match it to CIVIL: I before V is C, I, V.\nSo the part is a capacitor.\n\n**Common mistakes**\n- Reading CIVIL backwards. V, I, L means V comes first, so a coil's current lags.\n- Expecting a coil's or a capacitor's current to peak with its voltage. In an ideal one, the current peaks as the voltage crosses zero.\n- Comparing a peak on one wave with a zero crossing on the other. Compare like with like.\n- Thinking a coil or capacitor on AC uses up energy like a heater. An ideal one hands back what it takes each cycle.\n- Expecting exactly 90° from a real coil. Its wire has resistance, so the lag is less than 90°."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-civil"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Examining Series RL Circuit Behavior - Technical Articles",
+      "url": "http://eepower.com/technical-articles/examining-series-rl-circuit-behavior",
+      "quote": "The voltage (V R ) across the resistance is always in phase with the current through the resistance."
+    },
+    {
+      "n": 2,
+      "title": "Resistor, Capacitor, and Inductor",
+      "url": "https://pages.hmc.edu/ruye/e84/lectures/ch1/node3.html",
+      "quote": "The current (red) has a 90 degree phase lead compared to the voltage (green), as it takes time for the voltage across the capacitor to build up;"
+    },
+    {
+      "n": 3,
+      "title": "Resistor, Capacitor, and Inductor",
+      "url": "https://pages.hmc.edu/ruye/e84/lectures/ch1/node3.html",
+      "quote": "The current (red) has a 90 degree phase lag compared to the voltage (green) as it takes time to overcome the counter potential of the inductor for the current to flow;"
+    },
+    {
+      "n": 4,
+      "title": "chap23",
+      "url": "http://galileo.phys.virginia.edu/classes/202.sc2k.spring03/chap23/chap23.html",
+      "quote": "voltage and current are always in phase , i.e. when one has a maximum, a minimum or a zero, so does the other."
+    },
+    {
+      "n": 5,
+      "title": "chap23",
+      "url": "http://galileo.phys.virginia.edu/classes/202.sc2k.spring03/chap23/chap23.html",
+      "quote": "we notice that the charging up is faster at the beginning (i.e. when the voltage between plates is near zero) and it slows down as the voltage approaches its maximum value."
+    },
+    {
+      "n": 6,
+      "title": "23.11 Reactance, Inductive and Capacitive - College Physics 2e | OpenStax",
+      "url": "https://openstax.org/books/college-physics-2e/pages/23-11-reactance-inductive-and-capacitive",
+      "quote": "The capacitor is affecting the current, having the ability to stop it altogether when fully charged."
+    },
+    {
+      "n": 7,
+      "title": "AC Inductor Circuits | Reactance and Impedance—Inductive | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-3/ac-inductor-circuits",
+      "quote": "this induced voltage is always of such a polarity as to try to maintain current at its present value."
+    },
+    {
+      "n": 8,
+      "title": "AC Inductor Circuits | Reactance and Impedance—Inductive | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-3/ac-inductor-circuits",
+      "quote": "the instantaneous voltage is zero whenever the instantaneous current is at a peak (zero change, or level slope, on the current sine wave)"
+    },
+    {
+      "n": 9,
+      "title": "AC Capacitor Circuits | Reactance and Impedance—Capacitive | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-4/ac-capacitor-circuits",
+      "quote": "Capacitive reactance is the opposition that a capacitor offers to alternating current due to its phase-shifted storage and release of energy in its electric field."
+    },
+    {
+      "n": 10,
+      "title": "AC Inductor Circuits | Reactance and Impedance—Inductive | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-3/ac-inductor-circuits",
+      "quote": "Inductive reactance is the opposition that an inductor offers to alternating current due to its phase-shifted storage and release of energy in its magnetic field."
+    },
+    {
+      "n": 11,
+      "title": "AC Inductor Circuits | Reactance and Impedance—Inductive | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-3/ac-inductor-circuits",
+      "quote": "the inductor releases just as much power back to the circuit as it absorbs over the span of a complete cycle."
+    },
+    {
+      "n": 12,
+      "title": "23.11 Reactance, Inductive and Capacitive - College Physics 2e | OpenStax",
+      "url": "https://openstax.org/books/college-physics-2e/pages/23-11-reactance-inductive-and-capacitive",
+      "quote": "Current lags behind voltage, since inductors oppose change in current."
+    },
+    {
+      "n": 13,
+      "title": "http://learnabout-electronics.org/Downloads/ac_theory_module10.pdf",
+      "url": "http://learnabout-electronics.org/Downloads/ac_theory_module10.pdf",
+      "quote": "The mnemonic CIVIL introduced in Module 5.1 still works for these diagrams."
+    },
+    {
+      "n": 14,
+      "title": "Examining Series RL Circuit Behavior - Technical Articles",
+      "url": "http://eepower.com/technical-articles/examining-series-rl-circuit-behavior",
+      "quote": "The inductor voltage (V L ) leads the current through the inductor by 90°."
+    },
+    {
+      "n": 15,
+      "title": "http://learnabout-electronics.org/Downloads/ac_theory_module10.pdf",
+      "url": "http://learnabout-electronics.org/Downloads/ac_theory_module10.pdf",
+      "quote": "the parallel phasor diagram shows the current IC through the capacitor leading the supply voltage VS by 90°, while the inductive current IL lags the supply voltage by 90°."
+    }
+  ]
+}

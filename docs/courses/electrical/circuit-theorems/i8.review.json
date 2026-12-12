@@ -1,0 +1,58 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 5
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "explain part 4",
+   "problem": "Part 4 proves the rule by substitution before stating it: 'The first is α = R ÷ 2L ... The damping ratio is ζ = α ÷ ω0. Dividing by ω0 is the same as multiplying by √(LC). So ζ = (R ÷ 2L) × √(LC) = (R ÷ 2) × √(C ÷ L).' The last line skips its middle step (√(LC) ÷ L = √(C ÷ L)), so a tired electrician cannot follow it. CLAUDE.md rule 5: state the rule directly, no detours or proofs by substitution, at most one short sentence of why. The new symbol α is used nowhere else.",
+   "fix": "Replace from 'It compares two speeds. The first is α = R ÷ 2L' through '= (R ÷ 2) × √(C ÷ L).' with: 'It compares two speeds. One is how fast the swings die away. The other is how fast it would swing with no resistance.[^1]' Keep 'The rule to remember: ζ = (R ÷ 2) × √(C ÷ L).' and the lines after it. Drop footnote 13 if nothing else cites it."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4], 'How fast it swings'), text",
+   "problem": "'Here f0 is about 159 Hz. A lightly damped circuit rings close to f0, just a little slower. Here the first two peaks come 6.31 ms apart.' leaves out the link that shows 'a little slower': one swing at 159 Hz takes 6.28 ms. Dan has to work 1 ÷ 159 himself to see it. The 159 Hz is also not worked on the card.",
+   "fix": "Second paragraph: 'Here ω0 = 1 ÷ √(0.01 × 0.0001) = 1000, so f0 is about 159 Hz. One swing at 159 Hz takes 1 ÷ 159 = 6.28 ms. Here the first two peaks come 6.31 ms apart. Resistance slows the swing a little.' Add {\"label\": \"One swing at f0, 1 ÷ 159, in ms\", \"value\": 6.28, \"kind\": \"computed\"} to interactive.numbers."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8], 'Worked: a filter that rings'), text and foot",
+   "problem": "'The loop has 2 Ω.' is terse; the panel says what the 2 Ω is. Step 2 puts in 0.0001 and 0.01 without saying which is C and which is L, or that they are 100 µF and 10 mH in farads and henries. 'The capacitor peaks at about 41.5 V' does not say where the figure comes from: it is read off the graph's peak marker. The foot's 'parts rated for the swing' is vaguer than it needs to be.",
+   "fix": "text: 'Say a 24 V supply feeds a filter: a 10 mH choke and a 100 µF capacitor. The choke's winding and the wiring add up to 2 Ω. Does it ring at switch-on?\\n1. Write the rule: ζ = (R ÷ 2) × √(C ÷ L).\\n2. Put in C = 0.0001 F and L = 0.01 H: ζ = (2 ÷ 2) × √(0.0001 ÷ 0.01).\\n3. Halve R, and divide inside the root: ζ = 1 × √0.01.\\n4. Take the root: **ζ = 0.1**. That is well below 1, so it rings.\\n\\nRead the first peak off the graph: about **41.5 V**, far above the 24 V supply.' foot: 'So the parts in a lightly damped filter must be rated for that peak, not just for 24 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5], 'Three ways to settle'), text and read",
+   "problem": "Underdamped and overdamped are marked as key terms; 'Critically damped' is not, though it is just as new.",
+   "fix": "In both text and read: 'Critically damped' becomes '[[Critically damped]]'."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 2",
+   "problem": "'With more resistance still, it never rings. But it takes even longer to settle.' 'Even longer' has nothing to compare with: the sentence before says the ringing dies out faster.",
+   "fix": "'With more resistance still, it never rings. But past that point, more resistance makes it slower to settle.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas (damping.js, the rule line), seen on card steps 8 to 12",
+   "problem": "The worked rule line under the circuit sits about 3 px above the graph's axis titles ('capacitor's voltage (V)', 'current (A)'). It reads, but the two lines look jammed together.",
+   "fix": "Move the rule line up by about 6 units (or the graph's titles down by the same), so a clear gap separates them."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "The Put it together step's still states R = 10 Ω, ζ = 0.5 and a time line at 3 ms; none of these is listed. The energy step's bars read 21.42 mJ and 20.63 mJ at 1.5 ms (checked: ½ × 0.01 × 2.07² and ½ × 0.0001 × 20.3²).",
+   "fix": "Add {\"label\": \"Put it together: resistance, in ohms\", \"value\": 10, \"kind\": \"control\"}, {\"label\": \"Put it together: damping ratio at 10 Ω\", \"value\": 0.5, \"kind\": \"computed\"}, {\"label\": \"Put it together: time line, in ms\", \"value\": 3, \"kind\": \"control\"}."
+  }
+ ],
+ "summary": "A very good lesson. The cause chain is complete and in plain words: two stores, the coil keeps its current going, so the capacitor goes past 24 V; the resistor takes some energy out each swing; more resistance, less ringing, then a creep. The canvas shows the cause: the energy bars at a moment, the dashed 2 Ω and 20 Ω curves, the kind label, the 41.50 V peak marker and the 6.31 ms bracket. Every figure checks against the exact response: ζ = R ÷ 20 (0.1 at 2 Ω, 0.4 at 8 Ω, 1 at 20 Ω, 3 at 60 Ω), ω0 = 1000 rad/s and f0 = 159 Hz, the peaks 6.31 ms apart, the first peak 41.50 V, and the bars at 1.5 ms. Critical damping is only ever 'the quickest rise that never passes 24 V'; nothing says it settles quickest (the fastest 2 % settling is near ζ = 0.8, about 16 Ω). ζ = (R ÷ 2) × √(C ÷ L) is a rule read out in words, never a triangle, with the R ÷ 20 shortcut in the 8 Ω answer. The suspension analogy and its 'breaks' are honest, and every wrong option names its own misconception. No calculus. Cards measure 448 to 646 px, all under 650. One blocking point, in the panel: part 4 derives ζ by substitution with a skipped algebra step, which the How to explain rules forbid; cut it to the 'two speeds' sentence. Polish: link 159 Hz to 6.31 ms, name the 2 Ω and the units in the worked step, read 41.5 V off the graph, and a few small wording and layout points."
+}

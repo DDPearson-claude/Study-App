@@ -1,0 +1,109 @@
+{
+  "lesson": "i6",
+  "draft": 1,
+  "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md): idea in one line, rule in words, one worked example, misconception shown failing, trade analogy with where it breaks, practice, recap",
+    "WRITE.md 'Plain words: the first rule' (Dan, 12 Dec): one idea a sentence, most 8 to 15 words and none over 20, every number says what it is, no clever phrasing",
+    "brief.md lesson 6: a bridge that will not reduce, delta to star by product over the sum of all three, the reverse rule, the balanced Wheatstone bridge as the special case; his cable fault location bridges used, the bridge's history left out",
+    "i5 (finalised, passed as --prior): its terms (Thevenin equivalent, Norton equivalent, source transformation) not re-defined, a different analogy",
+    "WRITE.md: format steps, 3 to 6 numbered parts of about 120 words, practiceSkills ee-ydelta, only the step control, outputs [], the network canvas (not built yet: described from brief.md section 3, which names the delta-to-star swap and a bridge)",
+    "CLAUDE.md How to explain, the easiest method, the VIR triangle, product over sum and its star-delta cousin, Explain in your own words, the laptop lesson format",
+    "validator: ok, no problems, no warnings"
+  ],
+  "faults": [
+    {
+      "fault": "plain words: sentences over 20 words",
+      "where": "the two rules (parts 3 and 5), part 4 steps 1 and 3, the takeaway, the practice example's opening, the brief",
+      "finding": "Both rules are 22 to 24 words in one breath, the very sentences he must remember. The takeaway is 23 words and the brief 24.",
+      "fix": "Say each rule in short pieces: 'Each star arm is a product over a sum. On top, multiply the two delta resistors that meet at its corner. Underneath, add all three.' Reverse: 'Add the two star arms at its ends. Then add their product divided by the third arm.' Takeaway: 'Every delta has a matching star, so a bridge can shrink by series and parallel after all.' Split the long steps and the practice opening."
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 1",
+      "finding": "'At C and at D, some current turns off through the middle' gives no reason why it should. The reason, that C and D usually sit at different voltages, is also what part 6 turns on.",
+      "fix": "'C and D usually sit at different voltages, so some current crosses the middle.'"
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 6",
+      "finding": "Each side is treated as a plain voltage divider without saying that this holds only while nothing crosses the middle.",
+      "fix": "'Suppose nothing crosses the middle. Then each side is a voltage divider.' End the check with 'so nothing does cross'."
+    },
+    {
+      "fault": "length (laptop format)",
+      "where": "explain part 6",
+      "finding": "About 141 words and 213 tokens, against about 120 words.",
+      "fix": "Fold each divider into one sentence ('On the left, 5 Ω is a third of 15 Ω, so it drops 6 V') and the cable-fault tie into one."
+    },
+    {
+      "fault": "How to explain: the easiest method",
+      "where": "explain part 5 and practice",
+      "finding": "Nothing says when the swap is the quick route and when it is not. For one current inside a bridge, a method with fewer equations can be quicker than swapping and working back.",
+      "fix": "Practice rule of thumb: use the swap for the resistance a supply sees; for one current inside, pick the method with the fewest equations."
+    },
+    {
+      "fault": "plain words: numbers that do not say what they are",
+      "where": "practice step 1",
+      "finding": "'60 × 40 = 2,400 and 120 × 120 = 14,400' does not say which sides are multiplied.",
+      "fix": "'A to C times D to B: 60 × 40 = 2,400. A to D times C to B: 120 × 120 = 14,400.'"
+    },
+    {
+      "fault": "How to explain: the VIR triangle wherever Ohm's law is worked",
+      "where": "explain part 4, practice",
+      "finding": "'18 V ÷ 6 Ω = 3 A' and '12 V ÷ 80 Ω' are worked without naming the triangle.",
+      "fix": "'Cover I on the VIR triangle: 18 V ÷ 6 Ω = 3 A.'"
+    },
+    {
+      "fault": "false absolute",
+      "where": "explain part 3",
+      "finding": "'Each arm always comes out smaller than both resistors beside it' is true for any positive resistors, but 'always' reads as a slogan.",
+      "fix": "'Each arm comes out smaller than both delta resistors beside it. Use that as a quick check.'"
+    },
+    {
+      "fault": "plain words: a phrase that needs reading twice",
+      "where": "part 3 ('two on top, all three underneath'), part 5 ('what the three corners see', 'Three equal resistors are simpler'), analogy ('the windings look three times bigger'), breaks ('in this lesson')",
+      "finding": "Each is compressed or talks about the lesson.",
+      "fix": "'It is a cousin of product over sum. The top multiplies two resistors. The bottom adds all three.' 'The swap keeps the resistance between each pair of corners, and the corner voltages.' 'With three equal resistors it is simpler.' 'Seen from the supply, star windings act like a delta three times bigger.' 'The star-delta swap works the other way round.'"
+    },
+    {
+      "fault": "How to explain: a new idea as an everyday question",
+      "where": "explain part 3",
+      "finding": "'What value is each star arm?' is stiff.",
+      "fix": "'How big is each arm of the star?'"
+    }
+  ],
+  "kept": [
+    "One bridge carries the whole lesson: 5 Ω, 10 Ω and 10 Ω in the top delta, 10 Ω and 2 Ω below, 18 V across it. Whole-number answers: star arms 2, 2 and 4 Ω; sides 12 and 6 Ω; 6 Ω in all; 3 A from the supply.",
+    "The misconception shown failing: dividing by the sum of two gives about 3.3 Ω where the rule gives 2 Ω.",
+    "The reverse rule checked by turning the star 2, 2 and 4 Ω back into the 5, 10 and 10 Ω delta.",
+    "The balanced case on the same bridge: the bottom-right resistor at 20 Ω makes both sides drop 6 V in their top resistor, so C and D sit at 12 V and the bridge is 10 Ω.",
+    "whatAmILookingAt shows the swap keeps the corner voltages (C at 10 V, D at 4 V) and uses them on the real middle resistor (0.6 A), while ignores shows the inside currents differ (3 A in the star arm, 1.6 A in the real 5 Ω)."
+  ],
+  "rounds": [
+    {
+      "draft": 2,
+      "faults": [
+        {
+          "fault": "length",
+          "where": "explain parts 3 and 6",
+          "finding": "About 127 and 136 words.",
+          "fix": "Shorter cousin line; the divider condition as one sentence ('If nothing crosses the middle, each side is a voltage divider'). Part 6 left at about 135 words: each sentence is a link in why C and D match."
+        },
+        {
+          "fault": "footnote on words its quote does not hold",
+          "where": "explain part 3",
+          "finding": "[^4] sat on 'each star arm is a product over a sum', before the words that say which product and which sum.",
+          "fix": "Move [^4] to the end of the rule, after 'Underneath, add all three.'"
+        },
+        {
+          "fault": "plain words: repeated or compressed phrasing",
+          "where": "part 3 cousin line, practice mistake 3, analogy, whatAmILookingAt",
+          "finding": "'with all three underneath' repeats the line before; 'what the corners see' survived in practice; 'star windings act like a delta three times bigger' is loose; 'current turning off at C and D' can read as switching off.",
+          "fix": "'It looks like product over sum, except the bottom adds all three.' 'The swap keeps only the corner voltages and the resistance between corners.' 'So in star, the supply sees three times the resistance it sees in delta.' 'That current crossing the middle ...'"
+        }
+      ],
+      "result": "draft 3: validator ok, no problems, no warnings; every sentence 20 words or fewer except the brief (about 20 real words); copied to i6.lesson.json and finalised"
+    }
+  ]
+}

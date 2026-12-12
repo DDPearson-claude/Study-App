@@ -1,0 +1,70 @@
+{
+  "scores": {
+    "plain_words": 4,
+    "idea_lands": 5,
+    "why_complete": 4,
+    "canvas_shows_cause": 4,
+    "trade_comparison_honest": 5,
+    "nothing_invented": 5,
+    "reads_as_pleasure": 4,
+    "broken_down": 5,
+    "blueprint": 4
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card steps 8 to 10 (AC crowds outwards; Predict: 60 Hz; Less area, more ohms) and the skin view's graph",
+      "problem": "The current graph first appears on step 8, labelled \"current density\", a term the card never explains. Step 8's words do not mention it. Step 9's question puts its ? on that graph, and the answer draws the curve there. Only step 10 says what it shows: \"The graph shows how much current flows at each distance from the centre.\" So for two screens Dan sees a graph nobody has explained.",
+      "fix": "Step 8 text: \"Does AC use the whole of a thick conductor? Not evenly. It crowds towards the surface. This is the [[skin effect]], and it grows as the frequency rises.\\n\\nOn DC, as here, the current fills the copper evenly. The graph shows how much current flows at each distance from the centre. On DC it is flat. The [[skin depth]] is roughly how deep most of the current flows.\\n\\nLenz's law explains it. The changing current makes a changing magnetic field inside the wire. That field pushes back hardest at the centre. So the current moves out.\" Step 10 text and read: drop \"The graph shows how much current flows at each distance from the centre.\" In canvas/conductor.js, relabel the graph's upright \"current density\" as \"current per mm²\" (graphBox's last argument and the aria words), and say the same in interactive.whatAmILookingAt (\"plots that current density\" becomes \"plots the current per mm²\")."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 3 (Aluminium: wider but lighter)",
+      "problem": "Four small gaps. \"So it needs 1.64 times the area\" does not say what for. \"weighs ... 0.49 of the copper\" is stiff. The opening question, why power lines are aluminium, is answered only in the footnote (\"fewer supports\"). And \"meets the copper line\" could mean the solid copper curve, which the aluminium dot never meets. It is the dotted level marked \"2.5 mm² copper\".",
+      "fix": "text: \"Why are power lines aluminium, when copper conducts better? Aluminium's resistivity is 0.0282 Ω·mm²/m, 1.64 times copper's. So to match copper's ohms, it needs 1.64 times the area: 2.5 × 1.64 = 4.1 mm².\\n\\nBut size for size, aluminium weighs about 30% as much. So the matching run weighs 1.64 × 0.30 = 0.49 times as much as the copper. That is about half, so a line needs fewer supports. Widen the aluminium until its dot meets the dotted 2.5 mm² copper level.\" Make the same changes in `read` (last sentence: \"At 4.1 mm², the aluminium's dot meets the dotted 2.5 mm² copper level.\"). foot: \"Where space is tight, copper gives the same ohms in a smaller cable.\""
+    },
+    {
+      "severity": "polish",
+      "where": "card step 6 (Heat adds ohms)",
+      "problem": "The worked example warms the run to 70 °C but does not say why 70 °C. research.json has a source that PVC's maximum working temperature is 70 °C. That ties the sum to cables Dan already sizes, the 'why' above his tables.",
+      "fix": "\"Warm 0.344 Ω from 20 to 70 °C:\" becomes \"Warm 0.344 Ω from 20 °C to 70 °C, the hottest a PVC cable may run:\". Add research.json source 41 (Prysmian, PVC vs XLPE: \"PVC has a maximum working temperature of 70°C\") to the lesson's sources. Change interactive.numbers \"Worked example: hot conductor, in °C\" (70) from assumed to constant, citing it. Use the same words in explain part 5's example."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 8 (AC crowds outwards)",
+      "problem": "\"One picture uses Lenz's law.\" sits next to a real picture, so \"picture\" reads as the canvas. \"That field pushes back hardest at the centre\" gives no reason why the centre.",
+      "fix": "Use \"Lenz's law explains it.\" (in the blocking fix's text above). If a source is added to research.json, add one reason after \"hardest at the centre\": \"The centre is ringed by the most field.\" Otherwise leave the sentence as it is."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 10 foot; explain part 6",
+      "problem": "\"skin effect can add several percent\" does not say what to. In explain part 6, \"it can add several percent\" comes straight after a sentence about skin depth, so \"it\" reads as the skin depth.",
+      "fix": "Foot: \"In a large power cable at 50 or 60 Hz, skin effect can add several percent to the resistance.\" Explain part 6: \"In a large power cable at 50 or 60 Hz, the skin effect can add several percent to the resistance, depending on the conductor's diameter.[^19]\""
+    },
+    {
+      "severity": "polish",
+      "where": "card step 10 (canvas: the skin view at 1 MHz)",
+      "problem": "At 1 MHz the current rim is drawn 4 units deep. The copper outline (cuedge, a 4-unit orange stroke centred on the edge) covers half of it. So the disc looks empty with an orange ring, and the thin rim of current barely shows; only the graph carries it. The orange is cat2 (#E66633), copper's own colour all through the lesson, and is clearly apart from the warning red (#9F3038). It is not a colour-meaning fault.",
+      "fix": "In canvas/conductor.js, draw the skin view's copper outline 2 units wide, just outside the disc (r = SKR + 1). Set RIM to 8, so the navy rim of current shows inside the orange line at 1 MHz (it is already labelled \"drawn thicker\")."
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 6, last paragraph",
+      "problem": "\"So a conductor that runs hotter has more resistance. The same current then makes more heat in it, by P = I²R.\" ends the skin-effect part, where it does not follow. It belongs to the heat part.",
+      "fix": "Move that paragraph to the end of part 5, after the \"Now you: warm it to 90 °C\" line."
+    },
+    {
+      "severity": "polish",
+      "where": "interactive.whatAmILookingAt",
+      "problem": "\"On the last steps the picture is a large solid copper conductor\" no longer fits: the last step goes back to the bar and its graph.",
+      "fix": "\"Near the end, the picture becomes a large solid copper conductor, cut across.\" Add: \"The last question goes back to the bar.\""
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 3 and 5 (readout label)",
+      "problem": "The readout label \"Weight, copper run = 1\" is hard to read at a glance.",
+      "fix": "In canvas/conductor.js: label \"Weight (2.5 mm² copper run = 1)\"."
+    }
+  ],
+  "summary": "A well-pitched lesson. It gives the why under the tables Dan already uses (more metres add bumps, more area lets more electrons drift side by side), not the tables. Then the rule R = ρ × L ÷ A, worked left to right with no triangle and the expression rewritten each step. Then aluminium's 1.64 times area at about half the weight, the oxide skin and creep at joints (taught as argued), R2 = R1 × (1 + α × Δt) as a rule, and skin effect. All three typed questions use their own examples, introduced with 'Say', and each is computed from the rule on screen: 0.0172 × 40 ÷ 4 = 0.172 Ω; 4 × 1.64 = 6.56 mm² (6.6 accepted); 0.344 × (1 + 0.0039 × 40) = 0.398 Ω. Every slip value checks. While each question is open, the canvas hides its curves and readouts, so nothing gives an answer away. Every number on the cards is a control, computed, cited (0.0172, 0.0282, 0.30, 0.0039, 8.5 mm, 0.066 mm) or named as an example (400 mm², 22.6 mm). Every card is under 650 px (tallest 615). One blocking finding: the current graph is on screen from step 8 and used in step 9's question, but it is only explained on step 10, and its 'current density' label is never explained. The polish: step 3's small gaps (what the 1.64 is for, answering the power-line question in the words, which line the dot meets), the PVC 70 °C tie, two pronoun and 'percent of what' fixes, the 1 MHz rim hidden under the copper outline (the orange is copper's colour, not warning red), and a misplaced paragraph in explain part 6."
+}

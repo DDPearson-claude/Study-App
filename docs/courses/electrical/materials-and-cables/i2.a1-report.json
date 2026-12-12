@@ -1,0 +1,213 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "The resistivity of copper is about 0.0172 Ω·mm²/m and aluminium's 0.0282, a factor of 1.64",
+        "ok": true,
+        "source": "https://qcables.nl/en/knowledge/copper-or-aluminium"
+      },
+      {
+        "label": "R = ρ × L ÷ A: 50 m of 2.5 mm² copper is 0.0172 × 50 ÷ 2.5 = 0.344 Ω; 100 m is 0.688 Ω; in aluminium 0.564 Ω; twice the area halves it",
+        "ok": true
+      },
+      {
+        "label": "Aluminium matches the copper run at 2.5 × 1.64 = 4.1 mm² (0.344 Ω again) and weighs 4.1 ÷ 2.5 × 0.30 = 0.49 of it, about half",
+        "ok": true
+      },
+      {
+        "label": "R2 = R1 × (1 + α × Δt): the 0.344 Ω run warmed from 20 °C reads 0.344 × 1.195 = 0.411 Ω at 70 °C and 0.438 Ω at 90 °C, on a straight line",
+        "ok": true
+      },
+      {
+        "label": "For copper at 60 Hz the skin depth is approximately 8.5 mm, while at 1 MHz it drops to about 0.066 mm",
+        "ok": true,
+        "source": "https://technav.ieee.org/topic/skin-effect"
+      },
+      {
+        "label": "The 400 mm² solid conductor is 2 × √(400 ÷ π) = 22.6 mm across; at 60 Hz its centre carries a little less current density than its surface (0.8 to 0.9 of it), at DC the same, at 1 MHz almost none",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "mat",
+      "A",
+      "L",
+      "T",
+      "freq"
+    ],
+    "readouts": [
+      "R",
+      "W"
+    ],
+    "outputs": [
+      "R",
+      "R20",
+      "W"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "What sets the ohms",
+          "The rule, worked",
+          "Now you: 40 m of 4 mm²",
+          "Aluminium: wider but lighter",
+          "Now you: match 4 mm²",
+          "Aluminium joints need care",
+          "Heat adds ohms",
+          "Now you: 60 °C",
+          "AC crowds outwards",
+          "Predict: 60 Hz",
+          "Less area, more ohms",
+          "Halve the ohms"
+        ],
+        "value": 0
+      },
+      {
+        "id": "mat",
+        "kind": "choice",
+        "label": "Material",
+        "options": [
+          "copper",
+          "aluminium"
+        ],
+        "labels": [
+          "Copper",
+          "Aluminium"
+        ],
+        "value": "copper",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "A",
+        "kind": "control",
+        "label": "Cross-section A",
+        "min": 1.5,
+        "max": 10,
+        "step": 0.1,
+        "log": false,
+        "value": 2.5,
+        "shown": true,
+        "snap": [
+          2.5,
+          4.1
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "control",
+        "label": "Length L",
+        "min": 10,
+        "max": 100,
+        "step": 10,
+        "log": false,
+        "value": 50,
+        "shown": true
+      },
+      {
+        "id": "T",
+        "kind": "control",
+        "label": "Temperature",
+        "min": 20,
+        "max": 90,
+        "step": 5,
+        "log": false,
+        "value": 20,
+        "shown": false,
+        "snap": [
+          70,
+          90
+        ]
+      },
+      {
+        "id": "freq",
+        "kind": "choice",
+        "label": "Frequency",
+        "options": [
+          "dc",
+          "60",
+          "1M"
+        ],
+        "labels": [
+          "DC",
+          "60 Hz",
+          "1 MHz"
+        ],
+        "value": "dc",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [],
+    "answers": [
+      {
+        "id": "kc3",
+        "answer": 0.172,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc5",
+        "answer": 6.56,
+        "accept": [
+          6.6
+        ],
+        "ok": true
+      },
+      {
+        "id": "kc8",
+        "answer": 0.398,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "mat = \"aluminium\"",
+    "A = 7.875",
+    "L = 77.5",
+    "T = 72.5",
+    "freq = \"60\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/materials-and-cables/i2.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/materials-and-cables/i2.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/materials-and-cables/i2.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/materials-and-cables/i2.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/materials-and-cables/i2.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/materials-and-cables/i2.a1-1280-dark-end.png"
+  ]
+}

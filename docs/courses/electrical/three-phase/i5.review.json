@@ -1,0 +1,70 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 7",
+   "problem": "A link in the cause is missing. 'With unequal loads, the leftover current has no neutral to flow in. So the load's star point shifts, until the three currents add to zero.' Why would the star point move? The card never says that the three currents must now add to zero by themselves, or that each load's current depends on the voltage across it. Panel part 5 has both links. A tired reader gets a jump from 'nowhere to flow' to 'the star point shifts'.",
+   "fix": "In text and read, replace 'With unequal loads, the leftover current has no neutral to flow in. So the load\\'s star point shifts, until the three currents add to zero. It is said to float.' with 'With unequal loads, the leftover current has no neutral to flow in. So the three line currents must add to zero by themselves. Each load\\'s current depends on the voltage across it. So the load\\'s star point shifts, or floats, until they do.' This is about 12 more words, one line, from 578 px to about 611 px."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 9",
+   "problem": "The step is called 'Why the light load gets the high voltage', but the card never says the 'why'. Worked step 2, 'Compare them: 23 : 4.6 = 5 : 1', goes straight to sharing out the 400 V. It skips 'same current, so the bigger resistance takes the bigger voltage, and the light load is the bigger resistance'. Only the footnote says 'The same current flows through both'. Panel part 6 states it.",
+   "fix": "Replace '2. Compare them: 23 : 4.6 = 5 : 1.' with '2. Compare them: 23 : 4.6 = 5 : 1. The same current flows through both, so the bigger resistance takes the bigger share.' Change the foot to 'Example values. L3 is off.' The step is 546 px, so there is room."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 3 (canvas/threephase.js, drawSum)",
+   "problem": "The picture gives the answer away. While 'IN = ?' is open, the head-to-tail chain still draws the navy closing arrow. With 20, 20 and 50 A, that arrow lies along I3 and is plainly shorter than it, and longer than the 20 A arrows. Of the options 30, 90, 50 and 0 A, only 30 A fits what he can see. The same arrow lets him estimate step 6's typed answer too. These are the only two steps in the module that ask 'IN'.",
+   "fix": "In drawSum change `if (big) arrow(gN, 'aN', 'hN', O, pS, 13);` to `if (big && ask !== 'IN') arrow(gN, 'aN', 'hN', O, pS, 13);`. The open gap and the 'IN = ?' tag at the last head stay, and that gap is the point. After Check or Why?, the arrow is drawn as now."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 10, explain part 5",
+   "problem": "Checked as asked. The only safety line on the card, 'Isolate all three phases and prove dead before you disconnect a shared neutral', sits in the footnote of the synthesise step. A footnote is for scale or an assumption. The brief calls this lesson a safety lesson. The card's words and the explanation speak only of damaged equipment, never of the danger to the person working on it. The line belongs in the step's words, where he has just opened the neutral himself. The careful wording 'the light load can rise towards line voltage' is right: it appears on step 8's Why?, in step 10 and in part 5, and nowhere claims the full 400 V. Note that research.json has no source for the isolation line. It is standard safe isolation, which Dan holds Level 3 qualifications in. The practice text already carries it the same way.",
+   "fix": "Step 10, text and read: after 'That damages most single-phase equipment.' add 'Never disconnect a shared neutral with a phase live. Isolate all three and prove dead first.' This is one more line, from 578 px to about 611 px. Keep the foot as it is: a safety line said twice does no harm. In explain part 5, after 'That overvoltage damages most single-phase equipment on it.[^14]' add 'So never disconnect a shared neutral while any phase it serves is live.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 foot, interactive.numbers",
+   "problem": "Checked as asked. A live load turns red above 253 V (230 V + 10%). research.json supports this: source n=26, ENA statutory information, 'At 400 volts nominal: normally a three-phase supply, with a permitted range of voltage variation from plus 10% to minus 6%'. The lesson does not cite it, though: numbers lists 253 as a 'constant' with no source, and the source is not among the lesson's sources. On the card, red first appears on step 7 (292 V once he turns L1 down), and nothing tells Dan what red means. Step 7's foot only repeats step 1's.",
+   "fix": "(1) Step 7 foot: 'Red marks a load above 253 V: 230 V plus 10%, the top of the supply\\'s allowed range.' (2) i5.lesson.verified.json: add research source 26 (the ENA quote above) to sources. Make the 253 entry kind 'computed'. Add {\"label\": \"Most the supply may rise above nominal, in %\", \"value\": 10, \"kind\": \"constant\", \"source\": <its new n>}."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8, explain parts 5 and 6",
+   "problem": "'Which voltage rises?' is tagged section 5. Panel part 5 ends 'The rule to remember: the lightly loaded phase's voltage rises, and the heavily loaded phase's falls', which is the right option word for word. He has just seen it happen on step 7, so this is a say-it-back check, not a prediction. Still, the panel answers it.",
+   "fix": "In explain.text, move part 5's last paragraph ('The rule to remember: the lightly loaded phase\\'s voltage rises ... damages most single-phase equipment on it.[^14]', with the new safety sentence) to part 6, right after part 6's opening question 'Why does the light load get the high voltage?'. Part 5 then ends at 'This fault is an [[open neutral]].'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5",
+   "problem": "'But L1 and L3 do not point opposite ways.' He has to work out why they would need to point opposite ways. The missing link is that taking one from the other treats them as opposite.",
+   "fix": "In text, replace 'But L1 and L3 do not point opposite ways. They sit 120° apart, so that answer is wrong.' with 'That treats L1 and L3 as pointing opposite ways. They sit 120° apart, so that answer is wrong.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 2 and 3 (canvas/threephase.js, drawSum)",
+   "problem": "This is the builder's canvas note, judged as polish. Drawn from one point, the neutral arrow lies on top of a phase arrow when one load differs from two equal ones. On this lesson only step 5 draws from one point, and its 40, 60 and 80 A cannot be changed, so Dan never reaches that case. He does reach the head-to-tail version. With L3 above the other two (step 2's slider, and step 3's answer), the closing arrow covers the end of I3. That is true to the physics and still readable. With L3 below the other two, for example 60, 60 and 30 A, the 'IN = 30 A' label prints over the 'I3' label and arrowhead. The step 3 chain is also small (20 A is about 25 px), and its I1 and I2 labels crowd the arrows.",
+   "fix": "In drawSum, in chain mode, label the closing arrow beside its middle, away from the chain, as the phase labels are. Replace `var at = big ? pS : [O[0], O[1] + 2], dir = big ? dirOf(sumz) : [0, 1];` with `var side = chain && t >= 1, at = big ? (side ? lerp(O, pS, 0.5) : pS) : [O[0], O[1] + 2], dir = big ? (side ? outN(O, pS, cen) : dirOf(sumz)) : [0, 1];`. If the closing arrow is within 2° of a phase arrow's line, shift it 6 px along outN(O, pS, cen) so both show. Re-check step 2 at L3 = 80, 30 and 0 A and step 3 after Why."
+  },
+  {
+   "severity": "polish",
+   "where": "practice (problem generator ee-neutral, app/src/js/56-drill.js)",
+   "problem": "The Practice tab's harder problem says 'Work it as a phasor sum' and works it with cos and sin parts. The lesson teaches a simpler method: take out the shared part, then the formula or head to tail (CLAUDE.md: the easiest, simplest method). Its heater problem also puts a 440 V four-wire star with a neutral beside a lesson that says many ships run 440 V on three wires.",
+   "fix": "In ee-neutral's last level, work the answer as the lesson does. Take the smallest current off all three, then I_N = √(a² + b² − ab) on the two leftovers. Show the cos and sin parts at most once, as 'the same sum written another way'. Use 400 V only (230 V a phase) for the four-wire heater problem."
+  }
+ ],
+ "summary": "A strong safety lesson with an excellent open-neutral picture. The ring moves towards the heavy load, and the light load's voltage climbs and turns red. Every answer checks. 20, 20 and 50 A give 30 A. 30, 50 and 60 A leave 0, 20 and 30 A, so √(400 + 900 − 600) = √700 = 26.5 A, with slips 30, 140 and 36.1 each named. The open-neutral question gives 11.5 Ω : 3.83 Ω = 3 : 1, so 400 ÷ 4 = 100 V a part and L1 gets 300 V. The canvas gives 315 V for 10, 50 and 50 A, and about 270, 235 and 194 V for 40, 60 and 80 A, both by hand. VIR is worked in words ('cover R'). The canvas has no VIR triangle, so that is not a fault. The safety wording is careful ('can rise towards line voltage'). Red appears only on a live load above 253 V, which research n=26 supports but the lesson does not cite or explain. There is no 'at sea' and no 115 V. Heights: highest 623 px, step 11 after Why. Four blocking points. Two causal links are missing on the card (why the star point floats, and why the light load takes the bigger share). Step 3's picture draws the answer arrow. The isolation rule is only a footnote. Sheet: shots/i5-review.png."
+}

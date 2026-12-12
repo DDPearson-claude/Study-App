@@ -1,0 +1,90 @@
+{
+  "title": "Three-phase AC systems",
+  "hook": "A big workshop motor runs from three live wires and nothing coming back, while the neutral beside them can be much thinner. So where does the current return, and what goes wrong if that thin neutral breaks?",
+  "oneBreath": "Three-phase is three ordinary sine-wave supplies, each a third of a cycle behind the last, sharing one set of wires. Joined in star or in delta, the same three coils give different line and phase values, and the √3 between them comes straight from drawing the phasors. The power, the neutral and the way you measure it all follow from that same picture.",
+  "ideas": [
+    {
+      "id": "i1",
+      "title": "Three phases from one machine",
+      "oneLine": "Three coils set 120° apart give three supplies a third of a cycle apart, and when the loads match their currents cancel and the total power stays steady.",
+      "deps": [],
+      "kind": "mechanism"
+    },
+    {
+      "id": "i2",
+      "title": "Star connection",
+      "oneLine": "In star, each load sits between a line and the star point, so line current equals phase current and line voltage is a fixed multiple of phase voltage.",
+      "deps": [
+        "i1"
+      ],
+      "kind": "quantity"
+    },
+    {
+      "id": "i3",
+      "title": "Delta connection",
+      "oneLine": "In a delta connection each load sits across two lines, so it sees the full line voltage and line current is a fixed multiple of phase current.",
+      "deps": [
+        "i1",
+        "i2"
+      ],
+      "kind": "quantity"
+    },
+    {
+      "id": "i4",
+      "title": "Three-phase power",
+      "oneLine": "The power of a balanced three-phase load follows from its line voltage, line current and power factor, and a capacitor bank can raise that power factor.",
+      "deps": [
+        "i2",
+        "i3"
+      ],
+      "kind": "skill"
+    },
+    {
+      "id": "i5",
+      "title": "Unbalanced star loads and the neutral",
+      "oneLine": "With unequal star loads the neutral carries the phasor sum of the phase currents, and a broken neutral lets the star point shift, overvolting some loads.",
+      "deps": [
+        "i1",
+        "i2"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "i6",
+      "title": "Measuring three-phase power",
+      "oneLine": "One, two or three wattmeters measure three-phase power depending on the system, and the two readings of the two-wattmeter method change with the power factor.",
+      "deps": [
+        "i3",
+        "i4",
+        "i5"
+      ],
+      "kind": "skill"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "c1",
+      "iid": "i1",
+      "q": "A three-phase motor runs clockwise on its three supply leads. An electrician swaps any two of those leads and switches on again. What does the motor do?",
+      "options": [
+        "Runs the same way, because it still gets all three phases",
+        "Runs the opposite way",
+        "Does not start, because the leads must stay in their original order"
+      ],
+      "answer": 1,
+      "why": "Swapping two leads changes the order in which the phases reach the windings, so the magnetic field turns the other way and the motor follows it. All three phases are still there. Only the order changed."
+    },
+    {
+      "id": "c2",
+      "iid": "i3",
+      "q": "Three identical heaters are first joined in star, then rewired in delta, each time to the same three-phase supply lines. Which way do the heaters give out more total power?",
+      "options": [
+        "Star, because the neutral wire shares the load",
+        "The same either way, because they are the same heaters on the same supply",
+        "Delta, because each heater sees a bigger voltage"
+      ],
+      "answer": 2,
+      "why": "In delta each heater sits across two lines, so it gets the larger line voltage and gives out much more power. In star it gets only the smaller phase voltage. The heaters and supply are the same, but the connection changes the voltage across each heater."
+    }
+  ]
+}

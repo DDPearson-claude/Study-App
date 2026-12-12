@@ -1,0 +1,378 @@
+{
+  "iid": "i4",
+  "title": "Superposition",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is only the charger's share of the load current grow as you turn the charger up.",
+    "title": "Each source's share, then add",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "The drawing is the same network as before. Three branches run between a top rail and a bottom rail. On the left, a dashed box holds the charger: its EMF in series with 0.5 Ω. In the middle is the 5 Ω load. On the right, a dashed box holds the battery: a 24 V EMF in series with 1 Ω.\n\nUnder the drawing, a Sources choice picks what is on: Both on, Charger only or Battery only. A killed source's EMF closes up into a plain wire, labelled \"killed\". Its resistor stays where it was. Arrows on the branches are as long as the current they carry, and some are labelled in amps. With one source on, the arrows show that source's shares. With both on, they show the totals.\n\nOn some steps a bar sits under the drawing. It shows the charger's share of the load current, the battery's share, and the two stacked as the load current. Each share is worked with the other source killed. On the last teaching step a plot takes its place: the load current against the charger's EMF, with the battery's share as a flat band and the charger's share on top. A slider sets the charger's EMF, from 24 V to 30 V in 0.5 V steps, opening on 28 V. On the step that works each source alone, the quick way from nodal analysis is written under the drawing.\n\nOne step shows the two kinds of ideal source side by side, with a choice of Both on or Both killed. A voltage source, killed, becomes a wire. A current source, drawn as a circle with an arrow, becomes a gap when killed.\n\nOn the power step, readouts give the load's power from each share alone, and from the total current. On the last question a readout gives the load's power.\n\nThe rule, step by step. Call the charger's EMF E. With the battery killed, the charger's share of the top rail is 2 × E ÷ 3.2. The 3.2 is the conductances joined to the top rail: 2 + 1 + 0.2 siemens. At 28 V that share is 56 ÷ 3.2 = 17.5 V. So the load's share from the charger is 0.2 × 17.5 = 3.5 A. With the charger killed, the battery's share is 24 ÷ 3.2 = 7.5 V. So the load gets 1.5 A from the battery.\n\nTurn the charger up and only its share grows. The battery's 1.5 A stays put, because that share does not involve the charger's EMF. The charger's share grows by 0.125 A for each volt. So the plot is a straight line. It runs from 4.5 A at 24 V to 5.25 A at 30 V. It sits on a flat 1.5 A band, which is the battery's share.\n\nInside the battery's branch, the two shares point opposite ways. At 28 V, the charger pushes 17.5 A down into the battery, and the battery pushes 16.5 A up. So 1 A flows in, and the battery charges. At 24 V, the charger's share is 15 A down. The battery's 16.5 A up wins by 1.5 A, so it helps feed the load. The two shares are equal near 26.4 V, between two slider steps.\n\nThe card's first question turns the charger down to 26 V. Its other questions use 30 V. At 30 V, the charger's share of the top rail is 60 ÷ 3.2 = 18.75 V, so it gives the load 0.2 × 18.75 = 3.75 A. In the battery's branch, 18.75 A down less 16.5 A up leaves 2.25 A flowing in. The load takes 3.75 + 1.5 = 5.25 A, so its power is 5.25 × 5.25 × 5 = 137.8 W. The two shares' powers would add to only 81.6 W.",
+    "ignores": "The charger and the battery are drawn as ideal sources, each behind a fixed resistance. A real battery's voltage changes with its state of charge. A real charger limits its current, so it is not a fixed voltage behind a resistor either. The resistances are example values, far bigger than real leads, picked to keep the sums easy. The resistors keep the same resistance whatever current flows, so the network stays linear. A real resistor warms up and changes a little. Killing a source is done on paper. It is never a short on a real battery.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Charger EMF, opening setting, in volts",
+        "value": 28,
+        "kind": "control"
+      },
+      {
+        "label": "Charger EMF slider, lowest, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger EMF slider, highest, in volts",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger EMF slider step, in volts",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger and lead resistance, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Battery EMF, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Battery and lead resistance, in ohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load resistance, in ohms",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger, battery and load conductances, in siemens",
+        "value": "2, 1 and 0.2",
+        "kind": "computed"
+      },
+      {
+        "label": "Conductances joined to the top rail, in siemens",
+        "value": 3.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger term, 2 × 28, in amps",
+        "value": 56,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger's share of the top rail at 28 V, in volts",
+        "value": 17.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery's share of the top rail, in volts",
+        "value": 7.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger's share of the load current at 28 V, in amps",
+        "value": 3.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery's share of the load current, in amps",
+        "value": 1.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Top rail voltage, both sources on, in volts",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "Load current, both sources on, in amps",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger's share in the battery branch at 28 V, in amps (down)",
+        "value": 17.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery's share in its own branch, in amps (up)",
+        "value": 16.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Net current into the battery at 28 V, in amps",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger's share of the load per volt of its EMF, in amps",
+        "value": 0.125,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger turned down to, in volts (Now you)",
+        "value": 24,
+        "kind": "control"
+      },
+      {
+        "label": "Charger's share of the load at 24 V, in amps",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Load current with the charger at 24 V, in amps",
+        "value": 4.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger's share in the battery branch at 24 V, in amps",
+        "value": 15,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery current out at 24 V, in amps",
+        "value": 1.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Load current with the charger at 30 V, in amps",
+        "value": 5.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger EMF where the battery current turns round, near, in volts",
+        "value": 26.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Load power from the charger's share alone, in watts",
+        "value": 61.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Load power from the battery's share alone, in watts",
+        "value": 11.25,
+        "kind": "computed"
+      },
+      {
+        "label": "The two share powers added, in watts",
+        "value": 72.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Real load power, in watts",
+        "value": 125,
+        "kind": "computed"
+      },
+      {
+        "label": "Total load current squared",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "Shares squared and added",
+        "value": 14.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice bridge: supply, in volts",
+        "value": 12,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice bridge: each resistor, in ohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice bridge: source between A and B, in volts",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice bridge: supply's share at A and at B, in volts",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice bridge: each node's two resistors in parallel, in ohms",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice bridge: current from the 2 V source alone, in amps",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice bridge: 2 V source's share at B and at A, in volts",
+        "value": "+1 and −1",
+        "kind": "computed"
+      },
+      {
+        "label": "Practice bridge: voltage at A, in volts",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice bridge: voltage at B, in volts",
+        "value": 7,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger EMF on the card's questions, in volts",
+        "value": 30,
+        "kind": "control"
+      },
+      {
+        "label": "Charger's share of the top rail at 30 V, in volts",
+        "value": 18.75,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger's share of the load current at 30 V, in amps",
+        "value": 3.75,
+        "kind": "computed"
+      },
+      {
+        "label": "Net current into the battery at 30 V, in amps",
+        "value": 2.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Load power at 30 V, in watts",
+        "value": 137.8,
+        "kind": "computed"
+      },
+      {
+        "label": "The two share powers at 30 V added, in watts",
+        "value": 81.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger EMF on the predict question, in volts",
+        "value": 26,
+        "kind": "control"
+      },
+      {
+        "label": "Charger's share of the load at 26 V, in amps",
+        "value": 3.25,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Superposition takes the sources one at a time. You find what each source does alone, with the others switched off. Then you add the results. It works for currents and voltages, in circuits whose parts keep current in proportion to voltage.\n\n**1. Each source's share, then add**\nRemember the 28 V charger and 24 V battery feeding the 5 Ω load? How much of the load's 5 A comes from each? That is what [[superposition]] finds.\nThe rule to remember: in a [[linear]] circuit, each current is the sum of what each source makes alone.[^1] The same goes for each voltage. For the load: 3.5 A from the charger plus 1.5 A from the battery makes 5 A.\nLinear means each part's current stays in proportion to its voltage: double the volts, double the amps. Resistors do that, by Ohm's law.\nWhy do the shares add? Say one source puts V_1 across a resistor, and the other puts V_2. Together, its current is (V_1 + V_2) ÷ R. That is just V_1 ÷ R plus V_2 ÷ R. It holds in every resistor, so every current adds.\n\n**2. Switching a source off: a wire or a gap**\nHow do you switch a source off on paper, and change nothing else? Set its voltage or current to zero, but keep any resistance it has. This is called [[killing]] the source.[^2]\nAn ideal voltage source holds its voltage, whatever current flows. Set to zero, it holds 0 V whatever current flows. That is just a plain wire.[^3]\nAn ideal current source pushes a set current, whatever voltage that takes. Set to zero, it lets no current through. That is a gap, an open circuit.[^4]\nThe rule to remember: kill a voltage source with a wire, and a current source with a gap.[^5] Only the EMF is switched off. Any resistance the source has stays in place.\n\n**3. Worked example: each source alone**\nKill one source at a time. With one source left, series and parallel would work again. The quick way from nodal analysis is shorter still. A killed source's resistor now runs straight to 0 V. Its G still goes in the bracket on the left. Its EMF adds nothing on the right.\n1. Kill the battery and balance the top rail: (2 + 1 + 0.2) × V = 2 × 28.\n2. Add up and divide: V = 56 ÷ 3.2 = 17.5 V, the charger's share of the top rail.\n3. Kill the charger and balance again: (2 + 1 + 0.2) × V = 1 × 24.\n4. Add up and divide: V = 24 ÷ 3.2 = 7.5 V, the battery's share of the top rail.\n5. Work out the load's shares, G × V: 0.2 × 17.5 = 3.5 A from the charger, 0.2 × 7.5 = 1.5 A from the battery.\n\n**4. Add the shares, with their directions**\nNow add. The top rail is 17.5 + 7.5 = 25 V. The load takes 3.5 + 1.5 = 5 A. Plain Kirchhoff and nodal analysis gave the same. Three methods, one answer.[^6]\nShares can point opposite ways. Then you subtract. Take the battery's own branch.\n1. The charger's share: 1 × 17.5 = 17.5 A, down into the battery.\n2. The battery's share: 1 × (24 − 7.5) = 16.5 A, up out of it.\n3. Add with signs: 17.5 − 16.5 = 1 A into the battery.\nSo the battery charges at 1 A. Its small current is the difference between two big shares.\nNow you: turn the charger down to 24 V. The charger's share of the load shrinks in proportion, to 3 A. You should get 4.5 A in the load.\n\n**5. Do not add the shares' powers**\nCan you add the shares' powers too? Not with DC shares like these. Power goes with the current squared, and squares do not add.[^7]\n1. The charger's share alone would heat the load with 3.5 × 3.5 × 5 = 61.25 W.\n2. The battery's share alone would give 1.5 × 1.5 × 5 = 11.25 W.\n3. Added, those make 72.5 W.\n4. The real load power is 5 × 5 × 5 = 125 W.\nThe total current squared is 25, but 3.5 squared plus 1.5 squared is only 14.5. So add the currents first. Then work out the power from the total.[^8]\nThe parts must be linear too. Remember the filament lamp, whose resistance rises as it heats? With parts like that, the shares do not add.[^9]\n\n**6. When to choose superposition**\nIs it the quickest method? Usually not. It generally takes more work than nodal or mesh analysis.[^10] Here nodal did the whole job in one line.\nRemember the rule for choosing a method? Each source's share wanted: superposition. So use it when one source's share is what you want. Use it too when the sources are different kinds, such as a DC source and an AC one.[^11]\n\n**In a linear circuit, add each source's share of a current or voltage, then find power from the totals.[^12]**"
+  },
+  "analogy": {
+    "text": "Think of the voltage drop on a cable that feeds two loads. Each load's current makes its own drop along the shared cable. You can work out each load's drop alone, then add them to get the total drop. Superposition does the same with sources: each one's share is worked out alone, then added.",
+    "breaks": "The drops add only while the cable's resistance stays put. A cable that heats up changes its resistance. And the heat in the cable does not add the same way. It goes with the total current squared, so two DC loads together heat it more than their separate heats added up."
+  },
+  "practice": {
+    "text": "- Killing a source is done on paper only. Never short a real battery or supply to switch it off: the fault current can be huge.\n- List the sources. Kill all of them except one: a voltage source becomes a wire, a current source a gap.\n- Keep any resistance that belongs to a killed source.\n- Solve the one-source circuit the quickest way: series and parallel, or the quick way from nodal analysis.\n- Draw an arrow on each share, showing which way it flows.\n- Repeat for each source in turn.\n- Add the shares with their signs. A share against your arrow counts as minus.\n- Work out any power last, from the total current or voltage.\n\n**Rules of thumb:** Each share is in proportion to its own source. Double the source, double its share. Do not add the shares' powers: add the currents, then square the total. Do not use superposition with a lamp, a diode, or anything whose resistance changes with its current.\n\n**Worked example:** take the bridge from nodal analysis, a general example. A 12 V supply feeds four 1 Ω resistors. A 2 V source joins node A to node B, with B on its + side. Find the voltages at A and B.\n1. Kill the 2 V source. It becomes a wire joining A and B.\n2. Read the 12 V supply's share. Each side is two equal 1 Ω resistors across 12 V. So A and B sit halfway down: 6 V each.\n3. Kill the 12 V supply instead. The top node now joins 0 V.\n4. Combine each node's two resistors to 0 V, product over sum: 1 × 1 ÷ (1 + 1) = 0.5 Ω.\n5. Find the 2 V source's current with the VIR triangle: 2 ÷ (0.5 + 0.5) = 2 A.\n6. Read the 2 V source's share with V = IR: B sits 2 × 0.5 = 1 V above 0 V, and A sits 1 V below.\n7. Add the shares: V_A = 6 − 1 = 5 V, and V_B = 6 + 1 = 7 V.\nThat matches the supernode answer: 5 V at A and 7 V at B.\n\n**Common mistakes**\n- Taking out a killed source's own resistance. Only its EMF goes; the battery's 1 Ω stays.\n- Killing a voltage source with a gap. It must be a wire, because a source at 0 V holds no voltage across it.\n- Adding shares without their directions. A share flowing the other way is a minus.\n- Adding powers from each share. Add the currents first, then work out the power.\n- Using it on a circuit with lamps or diodes, whose current is not in proportion to their voltage."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-superpos"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Superposition Theorem | DC Network Analysis | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/superposition-theorem",
+      "quote": "The superposition theorem states that any linear circuit with more than one power source can be analyzed by summing the currents and voltages from each individual power source."
+    },
+    {
+      "n": 2,
+      "title": "analysis-2.dvi",
+      "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf",
+      "quote": "the response of the circuit can be written as the sum of the responses of the circuit to individual sources with all other sources “killed” (i.e., their strength set to zero.)"
+    },
+    {
+      "n": 3,
+      "title": "Module 2: Analysis of DC circuits",
+      "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+      "quote": "Cancelling a voltage source consists of considering that its voltage drop is zero. This is equivalent to redrawing it as a short-circuit."
+    },
+    {
+      "n": 4,
+      "title": "Module 2: Analysis of DC circuits",
+      "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+      "quote": "Cancelling a current source consists of considering that the current flowing through it is zero. This is equivalent to transform the source into open-circuit."
+    },
+    {
+      "n": 5,
+      "title": "4.3: Superposition Theorem - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/04%3A_Analysis_Theorems_and_Techniques/4.03%3A_Superposition_Theorem",
+      "quote": "all remaining voltage sources will be shorted and all remaining current sources will be opened."
+    },
+    {
+      "n": 6,
+      "title": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "url": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+      "quote": "You can also use one method to check your results of the other method."
+    },
+    {
+      "n": 7,
+      "title": "10.7: Superposition Theorem - Workforce LibreTexts",
+      "url": "https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_I_-_Direct_Current_%28Kuphaldt%29/10%3A_DC_Network_Analysis/10.07%3A_Superposition_Theorem",
+      "quote": "Power dissipations, being nonlinear functions, do not algebraically add to an accurate total when only one source is considered at a time."
+    },
+    {
+      "n": 8,
+      "title": "4.3: Superposition Theorem - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/04%3A_Analysis_Theorems_and_Techniques/4.03%3A_Superposition_Theorem",
+      "quote": "although power is a square law function (i.e., it is proportional to the square of voltage or current), it can be computed from the resulting voltage or current values"
+    },
+    {
+      "n": 9,
+      "title": "10.7: Superposition Theorem - Workforce LibreTexts",
+      "url": "https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_I_-_Direct_Current_%28Kuphaldt%29/10%3A_DC_Network_Analysis/10.07%3A_Superposition_Theorem",
+      "quote": "The need for linearity also means this Theorem cannot be applied in circuits where the resistance of a component changes with voltage or current."
+    },
+    {
+      "n": 10,
+      "title": "analysis-2.dvi",
+      "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf",
+      "quote": "In general superposition requires more work than node-voltage or mesh-current methods."
+    },
+    {
+      "n": 11,
+      "title": "analysis-2.dvi",
+      "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf",
+      "quote": "If sources are fundamentally different (e.g., dc and ac sources as we see later)."
+    },
+    {
+      "n": 12,
+      "title": "4.3: Superposition Theorem - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/04%3A_Analysis_Theorems_and_Techniques/4.03%3A_Superposition_Theorem",
+      "quote": "Superposition can only be applied to networks that are linear and bilateral. Further, it cannot be used to find values for non-linear functions, such as power, directly."
+    }
+  ]
+}

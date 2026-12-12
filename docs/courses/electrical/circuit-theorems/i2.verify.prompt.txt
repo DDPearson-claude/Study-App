@@ -1,0 +1,559 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Circuit analysis and theorems
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i2 "Mesh analysis" — Giving each window of a network its own loop current turns the problem into a few simple equations, one for each window. [skill]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i3 Nodal analysis — Choosing one point as zero volts and balancing the currents at every other junction turns the problem into equations in voltages.
+- i4 Superposition — With only parts whose current stays in proportion to voltage, each source's share of a current can be found alone and then added.
+- i5 Thevenin and Norton — Seen from two terminals, a linear network behaves like one source with one resistance, so a changing load needs no new solving.
+- i6 Star-delta transformation — A delta (triangle) of three resistors swaps for a star (Y) of three, which lets a stubborn bridge shrink by series and parallel.
+- i7 The same methods on AC — Replace resistances with impedances and the same mesh, nodal and Thevenin methods work, with the sums done in complex numbers.
+- i8 Second-order transients — An inductor and a capacitor swap energy, so after a switch-on the circuit settles smoothly or rings, depending on how much resistance damps it.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Ch 3 - Methods of Analysis.notebook 1 — https://www.siue.edu/~jokling/courses/ece210/Ch%2003%20-%20Methods%20of%20Analysis.pdf
+    "Mesh analysis (also sometimes known as loop analysis) uses mesh currents instead of element currents as the circuit variables"
+[R2] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "mesh currents, that automatically satisfy KCLs. As such, mesh-current method reduces circuit solution to writing a bunch of KVLs."
+[R3] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "mesh analysis uses KVL to create a series of loop equations that can be solved for mesh currents."
+[R4] http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf — http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf
+    "is the branch current (algebraic sum of mesh currents) through that resistor in the CW direction."
+[R5] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "the current through any particular component may be an individual mesh current or a combination of two mesh currents."
+[R6] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "If this is the case, the currents will show up as negative values, and thus we know that they're really flowing counter-clockwise."
+[R7] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "Because of i-v characteristics of a current source does not specify its voltage, we have to modify mesh-current method."
+[R8] Module 2: Analysis of DC circuits — https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf
+    "current sources provide a certain value of current, but the voltage drop across them depends on the circuit configuration"
+[R9] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "We define a supermesh as the combination of two meshes which have a current source on their boundary"
+[R10] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "KVL on the supermesh does not include that"
+[R11] Module 2: Analysis of DC circuits — https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf
+    "A supermesh is a closed path that contains the branch where the ideal current source is connected."
+[R12] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "We do not solve for a supermesh current, we simply use the supermesh to define the loop for the KVL summation."
+[R13] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "The first one is found from the i-v characteristics of the current source (its current should be 2 A):"
+[R14] http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf — http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf
+    "Mesh analysis is not quite as general as nodal analysis because it is only applicable to a circuit that is planar."
+[R15] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "Planar circuits are those that can be drawn on a flat plane without having any of their wires cross."
+[R16] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Current is the flow of charge, and charge is conserved; thus, whatever charge flows into the junction must flow out."
+[R17] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Kirchhoff’s loop rule states that the algebraic sum of potential differences, including voltage supplied by the voltage sources and resistive elements, in any loop must be equal to zero."
+[R18] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Each time a rule is applied, it produces an equation. If there are as many independent equations as unknowns, then the problem can be solved."
+[R19] http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf — http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf
+    "A circuit with fewer nodes than meshes is better analyzed using nodal analysis, while a circuit with fewer meshes than nodes is better analyzed using mesh analysis."
+[R20] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "We always want to reduce the circuit equations into the smallest number of equations in smallest number of unknowns."
+[R21] http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf — http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf
+    "Choose the method that results in smaller number of variables or equations."
+[R22] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "and proceed with the method that results in the smallest number of equations to solve."
+[R23] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "Mesh also has the disadvantage of being limited to planar circuits while there are no such limits to nodal."
+[R24] 3.2: Nodal Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.02%3A_Nodal_Analysis
+    "If a circuit uses voltage sources exclusively, or even a very large proportion of voltage sources, an alternate technique called mesh analysis may be a better choice than using numerous conversions."
+[R25] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "On the down side, the resulting set of mesh currents requires further processing in order to find either branch currents or node voltages, while nodal analysis produces node voltages directly with no further processing."
+[R26] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "Compared to nodal analysis, mesh analysis has the advantage of dealing with resistances rather than conductances when writing the system of equations."
+[R27] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "In general superposition requires more work than node-voltage or mesh-current methods."
+[R28] http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf — http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf
+    "You can also use one method to check your results of the other method."
+[R29] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Any two loops in the system will contain all information needed to solve the circuit. Adding the third loop provides redundant information."
+[R30] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Do not include nodes that are not linearly independent, meaning nodes that contain the same information."
+[R31] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "One way to check that the solutions are consistent is to check the power supplied by the voltage sources and the power dissipated by the resistors:"
+[R32] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "two circuit analysis rules can be used to analyze any circuit, simple or complex."
+[R33] Module 3: Analysis of AC circuits — https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module3_notes.pdf
+    "The representation of circuits in the frequency domain makes possible the application of all the circuit-solving methods that were studied for the analysis of DC circuits to the analysis of AC circuits."
+[R34] CircuitsU — https://www.circuitsu.com/doc/help/6-acCircuits/acintro
+    "It turns out that most of the techniques used to analyze DC circuits can also be applied to AC circuits"
+Notes (claims, and the sources that support them):
+- Mesh analysis uses a current for each mesh instead of for each element, which reduces the number of equations that must be solved together. [R1]
+- Mesh currents already satisfy the junction rule, so the circuit is solved by writing only voltage-law equations round each mesh. [R2][R3]
+- A resistor on the boundary of two meshes carries the algebraic sum of the two mesh currents, which is their difference when both are drawn clockwise. [R4][R5]
+- A mesh current drawn the wrong way simply comes out negative, and that tells you it really flows the other way. [R6]
+- An ideal current source on the boundary of two meshes leaves an unknown voltage across it, so the usual loop equations for those two meshes cannot be written. [R7][R8]
+- A supermesh joins the two meshes that share the current source, so the voltage-law equation round its outside never involves the source’s unknown voltage. [R9][R10][R11]
+- No current is solved for the supermesh itself. It only defines the loop for the voltage-law sum, and the source’s own current gives the second equation. [R12][R13]
+- Mesh analysis can be applied only to planar circuits, which can be drawn with no branches crossing. [R14][R15]
+- Charge is conserved, so whatever charge flows into a junction must flow out of it. That is Kirchhoff’s junction rule. [R16]  (from an idea this one builds on)
+- Kirchhoff’s loop rule says the potential differences around any loop, including the sources and the resistors, add up to zero. [R17]  (from an idea this one builds on)
+- Each time a Kirchhoff rule is applied it gives one equation, and the problem can be solved when there are as many independent equations as unknowns. [R18]  (from an idea this one builds on)
+- A circuit with fewer nodes than meshes is better analysed by nodal analysis, and one with fewer meshes than nodes by mesh analysis. [R19]  (from an idea this one builds on)
+- The aim in choosing a method is the smallest number of equations in the smallest number of unknowns. [R20][R21][R22]  (from an idea this one builds on)
+- Mesh analysis works only on planar circuits, which can be drawn with no wires crossing, while nodal analysis has no such limit. [R14][R23][R15]  (from an idea this one builds on)
+- Where a circuit is mostly voltage sources, mesh analysis may be a better choice than converting them all to current sources for nodal analysis. [R24]  (from an idea this one builds on)
+- Nodal analysis gives node voltages directly, while mesh analysis gives mesh currents that need a further step to reach branch currents or node voltages. [R25]  (from an idea this one builds on)
+- Mesh analysis deals with resistances, where nodal analysis writes its equations with conductances. [R26]  (from an idea this one builds on)
+- Superposition generally takes more work than node-voltage or mesh-current analysis. [R27]  (from an idea this one builds on)
+- Solving a circuit by one method gives a check on the answer from the other. [R28]  (from an idea this one builds on)
+- In a worked example with two meshes, any two loops are enough to solve the circuit, and a third loop only adds redundant information. [R29]  (from an idea this one builds on)
+- Only the nodes that are linearly independent are needed, because the others contain the same information. [R30]  (from an idea this one builds on)
+- A check on any solution is to compare the power supplied by the voltage sources with the power dissipated by the resistors. [R31]  (from an idea this one builds on)
+- Kirchhoff’s two rules, the junction rule and the loop rule, can be used to analyse any circuit, simple or complex. [R32]  (whole topic)
+- The mesh, nodal, superposition and Thevenin methods carry over to AC circuits once the circuit is written in the frequency domain with impedances. [R33][R34]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i2",
+ "title": "Mesh analysis: a current round each window",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the load's current stay equal to I_A − I_B as you turn supply B.",
+  "title": "Two mesh currents, one shared load",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "The network has two windows side by side. On the left is supply A: a 28 V EMF with 2 Ω in its branch. In the middle is the shared 4 Ω load. On the right is supply B: a 24 V EMF with 4 Ω. Both supplies have their + terminal at the top.\n\nInside each window, a round arrow shows its mesh current, I_A on the left and I_B on the right. Both are drawn clockwise and labelled in amps. A negative value means that current really flows anticlockwise. The shared load is labelled with its current, I_A − I_B, and an arrow shows which way it flows.\n\nOn the loop-rule steps, one mesh is shaded and the drop across each part in it is labelled. On some steps a slider sets supply B's EMF. It runs from 16 V to 32 V in 1 V steps, opening on 24 V.\n\nThe rule, step by step. Round mesh A, the drops add up to 28 V: 28 = 2I_A + 4(I_A − I_B), so 28 = 6I_A − 4I_B. Round mesh B, supply B pushes against I_B: −24 = 4I_B + 4(I_B − I_A), so −24 = 8I_B − 4I_A. Solving the pair gives I_A = 4 A and I_B = −1 A. So 1 A really flows anticlockwise, up through supply B. The load carries 4 − (−1) = 5 A, and has 20 V across it.\n\nTurn supply B up and it pushes harder against I_B, so I_B grows more negative. The load's voltage rises, so supply A gives less. At 32 V, I_B = −2.5 A and I_A = 3 A, and the load takes 5.5 A. Turn it down and I_B passes zero near 18.7 V, between two slider steps. Below that it flows clockwise, so supply B is being charged. At 16 V, I_B = 0.5 A and I_A = 5 A, and the load takes 4.5 A. At every setting the load's current equals I_A − I_B.\n\nOn the supermesh steps the drawing changes. The middle branch becomes a 4 A current source pushing upwards. Supply B is replaced by the 4 Ω load. The supermesh, the loop round the outside of both windows, is shaded. The source's branch is left out of it. Here I_A = 2 A and I_B = 6 A, and 6 − 2 = 4 A flows up through the source.",
+  "ignores": "The supplies are drawn as fixed EMFs behind fixed resistances. The current source holds exactly 4 A. Real supplies only come close to these. The round arrows can suggest two currents passing each other in the shared branch. Only branch currents are real. In an outside branch, that is the mesh current. In a shared branch, only the difference flows. The wires are drawn with no resistance.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Supply B EMF, opening setting, in volts",
+    "value": 24,
+    "kind": "control"
+   },
+   {
+    "label": "Supply B EMF slider, lowest, in volts",
+    "value": 16,
+    "kind": "assumed"
+   },
+   {
+    "label": "Supply B EMF slider, highest, in volts",
+    "value": 32,
+    "kind": "assumed"
+   },
+   {
+    "label": "Supply B EMF slider step, in volts",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Supply A EMF, in volts",
+    "value": 28,
+    "kind": "assumed"
+   },
+   {
+    "label": "Resistance in supply A branch, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Resistance in supply B branch, in ohms",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Shared load, in ohms",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Shared-branch example: I_A, in amps",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Shared-branch example: I_B, in amps",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Shared-branch example: shared current, in amps",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Mesh A total resistance, in ohms",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Mesh B total resistance, in ohms",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Mesh B rearranged: number term",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Mesh B rearranged: I_B multiplier",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "After substitution: I_B multiplier before gathering",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "After substitution: number term",
+    "value": 36,
+    "kind": "computed"
+   },
+   {
+    "label": "After gathering: I_B multiplier",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Mesh current I_A at 24 V, in amps",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Mesh current I_B at 24 V, in amps",
+    "value": -1,
+    "kind": "computed"
+   },
+   {
+    "label": "Load current at 24 V, in amps",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Load voltage at 24 V, in volts",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Supply B EMF where I_B passes zero, in volts",
+    "value": 18.7,
+    "kind": "computed"
+   },
+   {
+    "label": "I_A with supply B at 32 V, in amps",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "I_B with supply B at 32 V, in amps",
+    "value": -2.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Load current with supply B at 32 V, in amps",
+    "value": 5.5,
+    "kind": "computed"
+   },
+   {
+    "label": "I_A with supply B at 16 V, in amps",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "I_B with supply B at 16 V, in amps",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Load current with supply B at 16 V, in amps",
+    "value": 4.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Charger network: mesh A total resistance, in ohms",
+    "value": 5.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Charger network: shared load, in ohms",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Charger network: mesh B total resistance, in ohms",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Charger network: charger EMF, in volts",
+    "value": 28,
+    "kind": "assumed"
+   },
+   {
+    "label": "Charger network: battery EMF, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Charger network: I_A, in amps",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Charger network: I_B, in amps",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Charger network: load current, in amps",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Supermesh: current source, in amps",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Supermesh: I_A, in amps",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Supermesh: I_B, in amps",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Supermesh: number term after substitution",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Supermesh: I_A terms gathered",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: each supply EMF, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: supply A branch resistance, in ohms",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: supply B branch resistance, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: load, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: mesh A total resistance, in ohms",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: mesh B total resistance, in ohms",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: I_A, in amps",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: I_B, in amps",
+    "value": -3,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: load current, in amps",
+    "value": 9,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: load voltage, in volts",
+    "value": 18,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "Mesh analysis gives each window of a network its own current, circling round it. Then you write one loop equation per window, and solve. Two windows need two equations. Plain Kirchhoff took three.\n\n**1. A current round each window**\nWhat if each window had its own current, going round and round it? Draw one in each mesh, all clockwise: I_A round the left mesh, I_B round the right. Each is a [[mesh current]].\nMesh analysis uses these as its unknowns, in place of the branch currents.[^1] A branch on the outside belongs to one mesh only. So its current is just that mesh's current.[^2]\nMesh currents obey the junction rule by themselves.[^3] Each one flows into a node and straight back out of it. So in equals out at every node, with no equation needed.\nThat leaves only the loop rule, one equation per mesh.[^4] Two meshes give two unknowns and two equations.\n\n**2. The shared branch carries the difference**\nWhat flows in the branch two meshes share? Both mesh currents pass through it.\nFollow them. Going clockwise round the left mesh, I_A runs down the shared branch. Going clockwise round the right mesh, I_B runs up it. They run opposite ways, so one counts as plus and the other as minus.\nThe rule to remember: a shared branch carries your mesh current minus your neighbour's.[^5]\nRead I_A − I_B as: the current down the shared branch, the way I_A goes.\nSay I_A = 3 A and I_B = 1 A, both clockwise. The shared branch carries 3 − 1 = 2 A, downwards.\n\n**3. The loop rule round one mesh**\nSay two DC supplies share one load. Supply A is 28 V behind 2 Ω. Supply B is 24 V behind 4 Ω. The shared load is 4 Ω.\nWalk round mesh A. The drops must add up to its 28 V EMF.[^6] The 2 Ω drops 2I_A. The load carries I_A − I_B, so it drops 4(I_A − I_B).\n1. Write the loop rule: 28 = 2I_A + 4(I_A − I_B).\n2. Multiply out the bracket: 28 = 2I_A + 4I_A − 4I_B.\n3. Add the I_A terms: 28 = 6I_A − 4I_B.\nThe rule to remember: EMF your way round = your current × the whole mesh's resistance − your neighbour's current × the shared resistance.\nHere 6 Ω is all of mesh A, and 4 Ω is the shared part. An EMF counts plus if it pushes your way round, minus if it pushes against. It pushes your way when you pass through it from − to +.\n\n**4. Worked example: solve the pair by substitution**\nClockwise, I_B runs down through supply B, from its + to its −. So supply B pushes against I_B, and its 24 V goes in with a minus.\n1. Write mesh B. Its whole resistance is 4 + 4 = 8 Ω: −24 = 8I_B − 4I_A.\n2. Get I_A on its own. Add 4I_A + 24 to both sides: 4I_A = 8I_B + 24.\n3. Divide by 4: I_A = 2I_B + 6.\n4. Substitute into mesh A: 28 = 6(2I_B + 6) − 4I_B.\n5. Multiply out: 28 = 12I_B + 36 − 4I_B.\n6. Gather the I_B terms: 28 = 8I_B + 36.\n7. Take 36 from both sides: −8 = 8I_B.\n8. Divide by 8: I_B = −1 A.\n9. Work back: I_A = 2 × (−1) + 6 = 4 A.\nYour calculator's equation mode does the same sum another way. Write each line as so much I_A plus so much I_B: 6I_A − 4I_B = 28 and −4I_A + 8I_B = −24. Then key in the three numbers on each line.\n\n**5. Read the answers and check them**\nWhat does I_B = −1 A mean? A mesh current that comes out negative really flows the other way.[^7] So 1 A flows up out of supply B's + terminal. Supply B is delivering power.\nFind the load's current with the shared-branch rule: I_A − I_B = 4 − (−1). Taking away a minus adds, so the load takes 5 A.\nCheck it with V = E − Ir, the rule for a supply's terminal voltage. The load has 5 A × 4 Ω = 20 V across it. Supply A's terminals give 28 − 4 × 2 = 20 V. Supply B's give 24 − 1 × 4 = 20 V. All three join the same two nodes, so they must agree.\nNow you: remember the charger and battery? Write its two mesh equations. You should get 28 = 5.5I_A − 5I_B and −24 = 6I_B − 5I_A. Then check that I_A = 6 A and I_B = 1 A fit both. I_B is positive, so it flows clockwise into the battery: charging, as before.\n\n**6. A current source between meshes: the supermesh**\nWhat if the shared branch holds a current source? That is a supply that holds its current fixed. The voltage across it is whatever the circuit needs.[^8] So the loop rule round either mesh would bring in that unknown voltage.[^9]\nThe fix: walk round the outside of both meshes together, skipping the source. That bigger loop is a [[supermesh]].[^10] Its loop equation never needs the source's voltage.[^11] The source's own current gives the second equation.[^12]\nKeep supply A on the left. Make the middle branch a 4 A source pushing upwards. Make the right branch just the 4 Ω load.\n1. Walk the supermesh: 28 = 2I_A + 4I_B.\n2. Write the source's equation. Going up, the middle branch carries I_B − I_A. The source sets that to 4 A, so I_B = I_A + 4.\n3. Substitute: 28 = 2I_A + 4(I_A + 4) = 6I_A + 16.\n4. Solve: 6I_A = 12, so I_A = 2 A and I_B = 6 A.\nThe load is on the outside, so it carries I_B = 6 A.\nReal supplies only come close to these ideal ones, so real readings differ a little.\n\nSo a network with two sources and a shared load needs just one equation per window. The answers still check with volts or watts.\n\n**Give each mesh a clockwise current, and write one loop equation per mesh, with shared branches carrying the difference.[^4]**"
+ },
+ "analogy": {
+  "text": "Picture two rooms side by side, each with a fan driving the air round it clockwise. Along the outside walls, each room has only its own fan's flow. In the doorway between them, the left fan pushes air one way and the right fan the other. So the doorway gets the difference of the two.",
+  "breaks": "Air can swirl and bunch up, and a fan does not set its flow exactly. Charge cannot pile up anywhere in a circuit. And a mesh current is only a way of counting. In a shared branch, only one current really flows: the difference."
+ },
+ "practice": {
+  "text": "- Check the network is planar: one you can draw with no wires crossing.[^13] Mesh analysis only works on those.[^14]\n- Draw a mesh current round each window, all clockwise.\n- Walk each mesh: EMF your way round = your current × the whole mesh's resistance − your neighbour's current × the shared resistance.\n- Give an EMF a plus if it pushes your way round, and a minus if it pushes against.\n- A current source on a shared branch: walk the supermesh round both meshes, then add the source's own equation.\n- Solve by substitution: get one current on its own, then put it into the other equation.\n- Turn mesh currents into branch currents. An outside branch carries its mesh current. A shared branch carries the difference.\n- Check: branches between the same two nodes give the same voltage, and the watts balance.\n\n**Rules of thumb:** One mesh current per window, so two windows means two equations. A negative mesh current just flows anticlockwise. Taking away a negative adds, so a shared branch can carry more than either mesh current. With equal EMFs, the supply with less resistance in its branch gives more current.\n\n**Worked example:** two 24 V DC supplies feed one 2 Ω load in parallel. Say supply A has 1 Ω in its branch, and supply B has 2 Ω. How do they share the load?\n1. Write mesh A. Its whole resistance is 1 + 2 = 3 Ω: 24 = 3I_A − 2I_B.\n2. Write mesh B. Supply B pushes against I_B: −24 = 4I_B − 2I_A.\n3. Get I_A on its own from mesh B: 2I_A = 4I_B + 24, so I_A = 2I_B + 12.\n4. Substitute into mesh A: 24 = 3(2I_B + 12) − 2I_B = 6I_B + 36 − 2I_B = 4I_B + 36.\n5. Solve: 4I_B = −12, so I_B = −3 A. Then I_A = 2 × (−3) + 12 = 6 A.\n6. Read the branches. Supply A gives 6 A. Supply B gives 3 A, as I_B really runs anticlockwise. The load takes 6 − (−3) = 9 A.\n7. Check the volts. The load has 9 × 2 = 18 V across it. Supply A gives 24 − 6 × 1 = 18 V. Supply B gives 24 − 3 × 2 = 18 V.\nSo the supply with 1 Ω gives twice the current of the one with 2 Ω. Equal voltages do not mean equal shares.\n\n**Common mistakes**\n- Adding the mesh currents in a shared branch. Both clockwise means they oppose there, so take one from the other.\n- Losing the minus on an EMF that pushes against your mesh current.\n- Losing the minus on a negative mesh current before working out a shared branch.\n- Writing a loop equation through a current source. Its voltage is unknown, so walk the supermesh instead."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-mesh"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Ch 3 - Methods of Analysis.notebook 1",
+   "url": "https://www.siue.edu/~jokling/courses/ece210/Ch%2003%20-%20Methods%20of%20Analysis.pdf",
+   "quote": "Mesh analysis (also sometimes known as loop analysis) uses mesh currents instead of element currents as the circuit variables"
+  },
+  {
+   "n": 2,
+   "title": "3.3: Mesh Analysis - Engineering LibreTexts",
+   "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis",
+   "quote": "the current through any particular component may be an individual mesh current or a combination of two mesh currents."
+  },
+  {
+   "n": 3,
+   "title": "analysis-2.dvi",
+   "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf",
+   "quote": "mesh currents, that automatically satisfy KCLs. As such, mesh-current method reduces circuit solution to writing a bunch of KVLs."
+  },
+  {
+   "n": 4,
+   "title": "3.3: Mesh Analysis - Engineering LibreTexts",
+   "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis",
+   "quote": "mesh analysis uses KVL to create a series of loop equations that can be solved for mesh currents."
+  },
+  {
+   "n": 5,
+   "title": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+   "url": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+   "quote": "is the branch current (algebraic sum of mesh currents) through that resistor in the CW direction."
+  },
+  {
+   "n": 6,
+   "title": "10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
+   "quote": "Kirchhoff’s loop rule states that the algebraic sum of potential differences, including voltage supplied by the voltage sources and resistive elements, in any loop must be equal to zero."
+  },
+  {
+   "n": 7,
+   "title": "3.3: Mesh Analysis - Engineering LibreTexts",
+   "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis",
+   "quote": "If this is the case, the currents will show up as negative values, and thus we know that they're really flowing counter-clockwise."
+  },
+  {
+   "n": 8,
+   "title": "Module 2: Analysis of DC circuits",
+   "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+   "quote": "current sources provide a certain value of current, but the voltage drop across them depends on the circuit configuration"
+  },
+  {
+   "n": 9,
+   "title": "analysis-2.dvi",
+   "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf",
+   "quote": "Because of i-v characteristics of a current source does not specify its voltage, we have to modify mesh-current method."
+  },
+  {
+   "n": 10,
+   "title": "analysis-2.dvi",
+   "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf",
+   "quote": "We define a supermesh as the combination of two meshes which have a current source on their boundary"
+  },
+  {
+   "n": 11,
+   "title": "analysis-2.dvi",
+   "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf",
+   "quote": "KVL on the supermesh does not include that"
+  },
+  {
+   "n": 12,
+   "title": "analysis-2.dvi",
+   "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf",
+   "quote": "The first one is found from the i-v characteristics of the current source (its current should be 2 A):"
+  },
+  {
+   "n": 13,
+   "title": "3.3: Mesh Analysis - Engineering LibreTexts",
+   "url": "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis",
+   "quote": "Planar circuits are those that can be drawn on a flat plane without having any of their wires cross."
+  },
+  {
+   "n": 14,
+   "title": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+   "url": "http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf",
+   "quote": "Mesh analysis is not quite as general as nodal analysis because it is only applicable to a circuit that is planar."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

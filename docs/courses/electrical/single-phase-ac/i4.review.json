@@ -1,0 +1,94 @@
+{
+ "scores": {
+  "plain_words": 4,
+  "idea_lands": 3,
+  "why_complete": 3,
+  "canvas_shows_cause": 4,
+  "trade_comparison_honest": 5,
+  "nothing_invented": 4,
+  "reads_as_pleasure": 4,
+  "broken_down": 4,
+  "blueprint": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 8 (Add a capacitor)",
+   "problem": "It asks 'How can the supply carry less than one branch?' but never answers it. The worked case keeps the heater in and gets about 10 A. That is more than every branch: heater 10 A, coil 5 A, capacitor 4 A. The missing step is explain part 6's 'leave the heater out': 5 − 4 = 1 A. The lesson's own aim (interactive.brief) is to see the supply fall below a branch.",
+   "fix": "State: { circuit: 'parallel', on: ['L', 'C'], controls: ['heater', 'coil', 'cap'], readouts: ['sum'], rule: 'VIX', cover: 'I' }. Text: 'How can the supply carry less than one branch? Leave the heater off for now. The coil draws 5 A, pointing down. A 57.5 Ω capacitor draws 230 ÷ 57.5 = 4 A, pointing up. They cancel, so the supply carries just 5 − 4 = 1 A. That is less than either branch.\\n\\nNow switch the heater in. The supply is √(10² + 1²), **about 10 A**, down from 11.2 A.' In `read`, 'Now switch the heater in.' becomes 'With the heater in,' and the next sentence follows on. Canvas: with the heater off the current triangle bunches into one strip about 20 units wide. IL, IC and the I arrow overlap, and I's head sits on IL's. When IR is 0, space the coil's and capacitor's arrows about 16 units apart, draw I's arrow to one side, keep each label on its own side, and leave I's arrow out while 'I' is asked (on step 9 its length matches IL's 2 A). Re-measure the height (now 610 px)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card steps 1, 2 and 3 (Every branch gets 230 V; Each current points its own way; What does the supply carry?)",
+   "problem": "Step 3's answer is on screen before he answers. Step 2 opens with the heater and coil in, and its current triangle labels the slope 'I 11.2 A'. Switching the coil in on step 1 shows the same. On step 3 itself the slope is drawn, visibly longer than the 10 A side.",
+   "fix": "Add triangle: false to the state of steps 1, 2 and 3. They are about the shared voltage, the arrow directions and the prediction. The current triangle, with I 11.2 A, first appears on step 4, after he has answered."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1",
+   "problem": "'That's why V is the flat arrow.' Why does shared mean flat? A link is missing.",
+   "fix": "'It is the one thing every branch shares. So draw V first, lying flat, and measure each current from it.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2",
+   "problem": "'A coil's current lags by 90°, so IL points straight down.' Why down? It skips 'the arrows turn anticlockwise, so behind is below'.",
+   "fix": "'A coil's current lags by 90°. The arrows turn anticlockwise, so lagging means below V: IL points straight down.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2, foot",
+   "problem": "'lags by a little less than 90°': 'a little' goes beyond the verified lesson, which says 'less than 90°'. How much less depends on the coil.",
+   "fix": "'A real coil's wire has resistance, so its current lags by less than 90°.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (The current triangle)",
+   "problem": "The rule is not read out in words.",
+   "fix": "After the rule add: 'Read it as: the supply current is the root of the flat side squared plus the upright squared.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 6, 7 and 11 (worked lines)",
+   "problem": "'Square and add' is two actions in one numbered step. The explanation splits them.",
+   "fix": "Step 6: '4. Square each one: I = √(100 + 25).\\n5. Add: I = √125.' then renumber. Do the same in step 7's why (√(100 + 100), then √200) and step 11's why (√(25 + 4), then √29)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (Now you: a 23 Ω coil)",
+   "problem": "The picture labels 'IL 10 A' while the VIX band asks him to find it, so the first step of the working is done for him. The why ends 'lagging by 45°' with no working for the angle.",
+   "fix": "While 'I' is asked, label the triangle's IL without its value, as the phasor diagram does (canvas), or drop the VIX band. In the why, end step 5 at 'I = **14.1 A**.' and add '6. Find the angle: tan φ = 10 ÷ 10 = 1, so φ = 45°, lagging.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9, option '6 A'",
+   "problem": "'They are in antiphase' is jargon the card never explains.",
+   "fix": "'They are half a cycle apart, so they cancel: 4 − 2 = 2 A.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas (parallel), seen on steps 2, 8 and 10 and step 11 after the answer",
+   "problem": "With the heater and capacitor in, φ is about 22°, and its label sits on the slope. The join under IL's arrowhead shows as two specks.",
+   "fix": "When φ is under 25°, put φ's label outside the arc, under the base. Draw the join line only where no arrowhead covers it."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 2",
+   "problem": "'When the coil's current flows down its branch, the capacitor's flows up its own.' The picture's 'down' and 'up' get mixed with the wires.",
+   "fix": "'At every instant they flow opposite ways. When one flows out of the supply, the other flows back.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "22 words: 'Find each branch's current with the VIR triangle: I = V ÷ R for a resistor, I = V ÷ X for a coil or capacitor.'",
+   "fix": "'Find each branch's current with the VIR triangle. For a resistor, I = V ÷ R. For a coil or capacitor, I = V ÷ X.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.brief",
+   "problem": "'The supply current drop below the coil current when you add the capacitor.' With the heater in, the supply (10 A) stays above the coil's 5 A. It is true only with the heater off.",
+   "fix": "'The one thing you should see is the supply current fall below a branch's current when the capacitor cancels most of the coil's.'"
+  }
+ ],
+ "summary": "The parallel story is sound: V is shared and flat, CIVIL sets the arrows, readings that do not add up, the current triangle, the currents method with no impedance detour (the simplest method; product over sum would not apply here). VIR, VIX and TOA are drawn where used. Two blocking faults. The headline idea, 'the supply can carry less than one branch', is asked on step 8 but never shown: the worked case keeps the heater in and gives 10 A. And step 3's answer, I 11.2 A, is labelled on step 2's triangle. The builder's clash-avoiding states are not what Dan always sees: he can switch the heater off on steps 2, 8 and 10. That gives the bunched coil-and-capacitor picture, which is also step 9's question picture, and the φ label on the slope near 22°. Numbers, slips and heights (all under 640 px) check out; 230 V and 50 Hz only."
+}

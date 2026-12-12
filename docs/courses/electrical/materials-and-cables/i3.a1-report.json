@@ -1,0 +1,260 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Polymeric materials such as XLPE used in power cables have dielectric strengths of 20 to 40 kV/mm under ideal conditions",
+        "ok": true,
+        "source": "https://technav.ieee.org/topic/dielectric-breakdown/"
+      },
+      {
+        "label": "Field = voltage ÷ thickness: 10 kV across 1 mm is 10 kV/mm and holds; 10 kV across 0.5 mm reaches the band at 20 kV/mm; 50 kV across 1 mm is past it. Breakdown voltage = strength × thickness: 20 to 40 kV for 1 mm, 10 to 20 kV for 0.5 mm",
+        "ok": true
+      },
+      {
+        "label": "PVC has a maximum working temperature of 70 °C, XLPE 90 °C",
+        "ok": true,
+        "source": "https://uk.prysmian.com/media/news/pvc-vs-xlpe"
+      },
+      {
+        "label": "Insulation materials are divided into thermal classes, B = 130 °C, F = 155 °C, H = 180 °C",
+        "ok": true,
+        "source": "https://www.zvei.org/fileadmin/user_upload/Presse_und_Medien/Publikationen/2024/September/Failure_Reasons_for_Insulations/Merkblatt-01_Isolation_E_rev2_en.pdf"
+      },
+      {
+        "label": "The heat balance: 100 A alone in 30 °C air settles at 90 °C; 50 A at 30 + 60 ÷ 4 = 45 °C; 50 A in thermal insulation at 30 + 4 × 15 = 90 °C. Ratings: 100 × √(1 ÷ 4) = 50 A in insulation, 70.7 A in a bunch, 100 × √(40 ÷ 60) = 81.6 A alone in 50 °C air; PVC rated 100 A in 30 °C air: 70.7 A in 50 °C air",
+        "ok": true
+      },
+      {
+        "label": "Life halves for each step over the limit: 100 A in 40 °C air runs at 100 °C, life 0.50; in 50 °C air at 110 °C, 0.25; at 100 °C an 8 °C step gives 0.42 and a 5 °C step 0.25; at 90 °C it is 1",
+        "ok": true
+      },
+      {
+        "label": "Corrected to 20 °C, doubling for each 10 °C a reading was taken above it, 2000, 950 at 30 °C, 1800, 600 at 30 °C and 700 MΩ read 2000, 1900, 1800, 1200 and 700 MΩ",
+        "ok": true
+      },
+      {
+        "label": "The VIR triangle reads out V = I × R with V covered, and I = V ÷ R with I covered",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "V",
+      "t",
+      "temp",
+      "I",
+      "Ta",
+      "way",
+      "halve",
+      "corr"
+    ],
+    "readouts": [
+      "E",
+      "Vb",
+      "T",
+      "Iz",
+      "L"
+    ],
+    "outputs": [
+      "E",
+      "Vb",
+      "T",
+      "Iz",
+      "L"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Volts on each millimetre",
+          "What field?",
+          "When insulation gives way",
+          "Does it hold?",
+          "What 1 mm can hold",
+          "Now you: 1.5 mm",
+          "Hot plastic: PVC and XLPE",
+          "Rubber and powder",
+          "Motor windings: thermal classes",
+          "A hot winding",
+          "Both limits at 85 °C",
+          "Which limit?"
+        ],
+        "value": 0
+      },
+      {
+        "id": "V",
+        "kind": "control",
+        "label": "Voltage across the ring",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "log": false,
+        "value": 10,
+        "shown": true,
+        "snap": [
+          20,
+          40
+        ]
+      },
+      {
+        "id": "t",
+        "kind": "control",
+        "label": "Thickness",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.1,
+        "log": false,
+        "value": 1,
+        "shown": false
+      },
+      {
+        "id": "temp",
+        "kind": "control",
+        "label": "Conductor temperature",
+        "min": 20,
+        "max": 200,
+        "step": 5,
+        "log": false,
+        "value": 70,
+        "shown": false,
+        "snap": [
+          70,
+          90,
+          130,
+          155,
+          180
+        ]
+      },
+      {
+        "id": "I",
+        "kind": "control",
+        "label": "Current",
+        "min": 0,
+        "max": 150,
+        "step": 5,
+        "log": false,
+        "value": 50,
+        "shown": false,
+        "snap": [
+          100
+        ]
+      },
+      {
+        "id": "Ta",
+        "kind": "control",
+        "label": "Air temperature",
+        "min": 10,
+        "max": 50,
+        "step": 5,
+        "log": false,
+        "value": 30,
+        "shown": false
+      },
+      {
+        "id": "way",
+        "kind": "choice",
+        "label": "Way out",
+        "options": [
+          "alone",
+          "bunched",
+          "insulation"
+        ],
+        "labels": [
+          "Alone in air",
+          "In a bunch",
+          "In insulation"
+        ],
+        "value": "alone",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "halve",
+        "kind": "choice",
+        "label": "Halving step",
+        "options": [
+          "10",
+          "8",
+          "5"
+        ],
+        "labels": [
+          "10 °C",
+          "8 °C",
+          "5 °C"
+        ],
+        "value": "10",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "corr",
+        "kind": "toggle",
+        "label": "Correct each reading to 20 °C",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      }
+    ],
+    "actions": [],
+    "answers": [
+      {
+        "id": "kc2",
+        "answer": 16,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "V = 37.5",
+    "t = 1.625",
+    "temp = 155",
+    "I = 112.5",
+    "Ta = 40",
+    "way = \"bunched\"",
+    "halve = \"8\"",
+    "corr = false"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/materials-and-cables/i3.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/materials-and-cables/i3.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/materials-and-cables/i3.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/materials-and-cables/i3.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/materials-and-cables/i3.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/materials-and-cables/i3.a1-1280-dark-end.png"
+  ]
+}

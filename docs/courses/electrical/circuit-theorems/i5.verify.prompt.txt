@@ -1,0 +1,548 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Circuit analysis and theorems
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i5 "Thevenin and Norton" — Seen from two terminals, a linear network behaves like one source with one resistance, so a changing load needs no new solving. [quantity]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i6 Star-delta transformation — A delta (triangle) of three resistors swaps for a star (Y) of three, which lets a stubborn bridge shrink by series and parallel.
+- i7 The same methods on AC — Replace resistances with impedances and the same mesh, nodal and Thevenin methods work, with the sums done in complex numbers.
+- i8 Second-order transients — An inductor and a capacitor swap energy, so after a switch-on the circuit settles smoothly or rings, depending on how much resistance damps it.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] 6.200 Notes: Thevenin-Helmholtz and Mayer-Norton Theorems — https://circuits.mit.edu/_static/S23/handouts/lec03b/lecture03b.pdf
+    "any circuit network consisting of linear elements and ideal sources with a single port can be replaced at its terminals by a single ideal resistor and ideal voltage source"
+[R2] ECE220 Lesson 6 — https://engineering.louisville.edu/raise/EE220/L6.html
+    "Find the open circuit voltage between the two points of interest. This will be the Thevenin voltage."
+[R3] ECE220 Lesson 6 — https://engineering.louisville.edu/raise/EE220/L6.html
+    "Short circuit all voltage sources, open circuit all current sources, and find the resistance seen looking into the two points. This is the Thevenin resistance."
+[R4] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "if one “kills” all of the sources in the subcircuit, the remaining circuit should be equivalent to the Thevenin’s resistance."
+[R5] ECE220 Lesson 6 — https://engineering.louisville.edu/raise/EE220/L6.html
+    "Besides being useful for characterizing unknown circuits, Thevenin's Theorem is also good for simplifying known circuits."
+[R6] ECE220 Lesson 6 — https://engineering.louisville.edu/raise/EE220/L6.html
+    "If we need to find the behavior of a circuit between two points, Thevenin's Theorem can reduce the circuit to a voltage source in series with a resistor."
+[R7] Module 2: Analysis of DC circuits — https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf
+    "would have identical behaviour (i.e. same current flow and same voltage drop across it) if the initial circuit is considered or if the equivalent circuit is considered."
+[R8] 5.4: Thévenin's and Norton's Theorems - Engineering LibreTexts — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.4%3A_Thevenin's_and_Norton's_Theorems
+    "instead of finding the open circuit output voltage, the short circuit output current is found. This is the Norton current."
+[R9] 5.4: Thévenin's and Norton's Theorems - Engineering LibreTexts — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.4%3A_Thevenin's_and_Norton's_Theorems
+    "if a Thévenin equivalent is found, a source conversion can be performed on it to yield the Norton equivalent."
+[R10] Module 2: Analysis of DC circuits — https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf
+    "As was studied in module 1, a real voltage source can always be redrawn as an equivalent real current source according to the following transformation rule:"
+[R11] ECE220 Lesson 6 — https://engineering.louisville.edu/raise/EE220/L6.html
+    "It can be easily shown that this condition will exist if the load connected to the circuit is made equal to the Thevenin resistance."
+[R12] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Current is the flow of charge, and charge is conserved; thus, whatever charge flows into the junction must flow out."
+[R13] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Kirchhoff’s loop rule states that the algebraic sum of potential differences, including voltage supplied by the voltage sources and resistive elements, in any loop must be equal to zero."
+[R14] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Each time a rule is applied, it produces an equation. If there are as many independent equations as unknowns, then the problem can be solved."
+[R15] http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf — http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf
+    "A circuit with fewer nodes than meshes is better analyzed using nodal analysis, while a circuit with fewer meshes than nodes is better analyzed using mesh analysis."
+[R16] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "We always want to reduce the circuit equations into the smallest number of equations in smallest number of unknowns."
+[R17] http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf — http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf
+    "Choose the method that results in smaller number of variables or equations."
+[R18] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "and proceed with the method that results in the smallest number of equations to solve."
+[R19] http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf — http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf
+    "Mesh analysis is not quite as general as nodal analysis because it is only applicable to a circuit that is planar."
+[R20] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "Mesh also has the disadvantage of being limited to planar circuits while there are no such limits to nodal."
+[R21] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "Planar circuits are those that can be drawn on a flat plane without having any of their wires cross."
+[R22] 3.2: Nodal Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.02%3A_Nodal_Analysis
+    "If a circuit uses voltage sources exclusively, or even a very large proportion of voltage sources, an alternate technique called mesh analysis may be a better choice than using numerous conversions."
+[R23] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "On the down side, the resulting set of mesh currents requires further processing in order to find either branch currents or node voltages, while nodal analysis produces node voltages directly with no further processing."
+[R24] 3.3: Mesh Analysis - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/03%3A_Nodal_and_Mesh_Analysis_Dependent_Sources/3.03%3A_Mesh_Analysis
+    "Compared to nodal analysis, mesh analysis has the advantage of dealing with resistances rather than conductances when writing the system of equations."
+[R25] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "In general superposition requires more work than node-voltage or mesh-current methods."
+[R26] http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf — http://www2.siit.tu.ac.th/prapun/ecs203/ECS203%202014%20ch%203%20u3.pdf
+    "You can also use one method to check your results of the other method."
+[R27] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Any two loops in the system will contain all information needed to solve the circuit. Adding the third loop provides redundant information."
+[R28] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Do not include nodes that are not linearly independent, meaning nodes that contain the same information."
+[R29] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "One way to check that the solutions are consistent is to check the power supplied by the voltage sources and the power dissipated by the resistors:"
+[R30] Superposition Theorem | DC Network Analysis | Electronics Textbook — https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/superposition-theorem
+    "The superposition theorem states that any linear circuit with more than one power source can be analyzed by summing the currents and voltages from each individual power source."
+[R31] 4.3: Superposition Theorem - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/04%3A_Analysis_Theorems_and_Techniques/4.03%3A_Superposition_Theorem
+    "The basic idea is to determine the contribution of each source by itself, and then adding the results to get the final answer(s)."
+[R32] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "the response of the circuit can be written as the sum of the responses of the circuit to individual sources with all other sources “killed” (i.e., their strength set to zero.)"
+[R33] 4.3: Superposition Theorem - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/04%3A_Analysis_Theorems_and_Techniques/4.03%3A_Superposition_Theorem
+    "Superposition can only be applied to networks that are linear and bilateral. Further, it cannot be used to find values for non-linear functions, such as power, directly."
+[R34] 4.3: Superposition Theorem - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/04%3A_Analysis_Theorems_and_Techniques/4.03%3A_Superposition_Theorem
+    "all remaining voltage sources will be shorted and all remaining current sources will be opened."
+[R35] 10.7: Superposition Theorem - Workforce LibreTexts — https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_I_-_Direct_Current_%28Kuphaldt%29/10%3A_DC_Network_Analysis/10.07%3A_Superposition_Theorem
+    "all other voltage sources are replaced by wires (shorts), and all current sources with open circuits (breaks)."
+[R36] Module 2: Analysis of DC circuits — https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf
+    "Cancelling a voltage source consists of considering that its voltage drop is zero. This is equivalent to redrawing it as a short-circuit."
+[R37] Module 2: Analysis of DC circuits — https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf
+    "Cancelling a current source consists of considering that the current flowing through it is zero. This is equivalent to transform the source into open-circuit."
+[R38] 10.7: Superposition Theorem - Workforce LibreTexts — https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_I_-_Direct_Current_%28Kuphaldt%29/10%3A_DC_Network_Analysis/10.07%3A_Superposition_Theorem
+    "Power dissipations, being nonlinear functions, do not algebraically add to an accurate total when only one source is considered at a time."
+[R39] 4.3: Superposition Theorem - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/04%3A_Analysis_Theorems_and_Techniques/4.03%3A_Superposition_Theorem
+    "although power is a square law function (i.e., it is proportional to the square of voltage or current), it can be computed from the resulting voltage or current values"
+[R40] 10.7: Superposition Theorem - Workforce LibreTexts — https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_I_-_Direct_Current_%28Kuphaldt%29/10%3A_DC_Network_Analysis/10.07%3A_Superposition_Theorem
+    "The need for linearity also means this Theorem cannot be applied in circuits where the resistance of a component changes with voltage or current."
+[R41] analysis-2.dvi — http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/ckt-thry/analysis-2.pdf
+    "If sources are fundamentally different (e.g., dc and ac sources as we see later)."
+[R42] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "two circuit analysis rules can be used to analyze any circuit, simple or complex."
+[R43] Module 3: Analysis of AC circuits — https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module3_notes.pdf
+    "The representation of circuits in the frequency domain makes possible the application of all the circuit-solving methods that were studied for the analysis of DC circuits to the analysis of AC circuits."
+[R44] CircuitsU — https://www.circuitsu.com/doc/help/6-acCircuits/acintro
+    "It turns out that most of the techniques used to analyze DC circuits can also be applied to AC circuits"
+Notes (claims, and the sources that support them):
+- Thevenin’s theorem replaces a linear circuit with a single port by one ideal voltage source and one ideal resistor at its terminals. [R1]
+- The Thevenin voltage is found as the open-circuit voltage between the two points of interest. [R2]
+- The Thevenin resistance is found by short-circuiting the voltage sources, open-circuiting the current sources and finding the resistance seen looking in. [R3][R4]
+- Thevenin’s theorem can reduce a known circuit to a voltage source in series with a resistor, to find its behaviour between two points. [R5][R6]
+- Anything connected between the two terminals behaves the same, with the same current and voltage drop, whether the original circuit or its equivalent is used. [R7]
+- For a Norton equivalent the short-circuit output current is found instead of the open-circuit voltage, and this is the Norton current. [R8]
+- A Thevenin equivalent can be converted to a Norton equivalent by a source conversion, and a real voltage source can always be redrawn as a real current source. [R9][R10]
+- Maximum power is delivered to a load when the load resistance is made equal to the Thevenin resistance. [R11]
+- Charge is conserved, so whatever charge flows into a junction must flow out of it. That is Kirchhoff’s junction rule. [R12]  (from an idea this one builds on)
+- Kirchhoff’s loop rule says the potential differences around any loop, including the sources and the resistors, add up to zero. [R13]  (from an idea this one builds on)
+- Each time a Kirchhoff rule is applied it gives one equation, and the problem can be solved when there are as many independent equations as unknowns. [R14]  (from an idea this one builds on)
+- A circuit with fewer nodes than meshes is better analysed by nodal analysis, and one with fewer meshes than nodes by mesh analysis. [R15]  (from an idea this one builds on)
+- The aim in choosing a method is the smallest number of equations in the smallest number of unknowns. [R16][R17][R18]  (from an idea this one builds on)
+- Mesh analysis works only on planar circuits, which can be drawn with no wires crossing, while nodal analysis has no such limit. [R19][R20][R21]  (from an idea this one builds on)
+- Where a circuit is mostly voltage sources, mesh analysis may be a better choice than converting them all to current sources for nodal analysis. [R22]  (from an idea this one builds on)
+- Nodal analysis gives node voltages directly, while mesh analysis gives mesh currents that need a further step to reach branch currents or node voltages. [R23]  (from an idea this one builds on)
+- Mesh analysis deals with resistances, where nodal analysis writes its equations with conductances. [R24]  (from an idea this one builds on)
+- Superposition generally takes more work than node-voltage or mesh-current analysis. [R25]  (from an idea this one builds on)
+- Solving a circuit by one method gives a check on the answer from the other. [R26]  (from an idea this one builds on)
+- In a worked example with two meshes, any two loops are enough to solve the circuit, and a third loop only adds redundant information. [R27]  (from an idea this one builds on)
+- Only the nodes that are linearly independent are needed, because the others contain the same information. [R28]  (from an idea this one builds on)
+- A check on any solution is to compare the power supplied by the voltage sources with the power dissipated by the resistors. [R29]  (from an idea this one builds on)
+- Superposition says a linear circuit with several sources can be analysed one source at a time, then the currents and voltages summed. [R30][R31]  (from an idea this one builds on)
+- In each partial circuit the other sources are set to zero strength. [R32]  (from an idea this one builds on)
+- Superposition can be applied only to networks that are linear and bilateral. [R33]  (from an idea this one builds on)
+- A voltage source set to zero is replaced by a short circuit, and a current source set to zero by an open circuit. [R34][R35]  (from an idea this one builds on)
+- A cancelled voltage source has zero voltage drop, which is the same as a short. A cancelled current source carries zero current, which is the same as an open circuit. [R36][R37]  (from an idea this one builds on)
+- Superposition cannot be used to find power directly, because power does not add up when one source is considered at a time. [R33][R38]  (from an idea this one builds on)
+- Power can still be found by working it out from the total currents and voltages that superposition gives. [R39]  (from an idea this one builds on)
+- Superposition does not work where a component’s resistance changes with its voltage or current. [R40]  (from an idea this one builds on)
+- Superposition is often more work than nodal or mesh analysis, but it is used where sources are fundamentally different, such as dc and ac sources. [R25][R41]  (from an idea this one builds on)
+- Kirchhoff’s two rules, the junction rule and the loop rule, can be used to analyse any circuit, simple or complex. [R42]  (whole topic)
+- The mesh, nodal, superposition and Thevenin methods carry over to AC circuits once the circuit is written in the frequency domain with impedances. [R43][R44]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i5",
+ "title": "Thevenin and Norton",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the same load current when you swap the network for 13 V behind 1 Ω.",
+  "title": "One source for the whole network",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "The network from the explanation. On the left, a 14 V charger feeds point A on the top wire through a 2 Ω resistor. On the right, a 12 V battery feeds point A through its own 2 Ω. The bottom wire, B, is the negative they share. The load, RL, connects from A to B. An ammeter in the load's branch reads its current. A voltmeter across A and B reads the voltage the load gets. The Load slider sets RL from 0.5 Ω to 25 Ω in 0.5 Ω steps. It opens on 12 Ω.\n\nThe steps take the network apart, then rebuild it as one source and one resistor. First the load comes off, leaving one loop. The battery pushes back against the charger, so the net push is 2 V. That 2 V drives 0.5 A round the loop's 4 Ω. The current drops 1 V in the charger's 2 Ω, so A sits at 13 V. The voltmeter reads it: that is Vth.\n\nNext, each source shrinks to a plain wire. Seen from A and B, the two 2 Ω resistors are now side by side. Product over sum gives 1 Ω, which is Rth. It shows as ? while it is asked.\n\nThen the network folds into its Thevenin equivalent: 13 V behind 1 Ω, with the load back on. A switch swaps between the real network and the equivalent. At every load setting, the ammeter reads the same on both. The load and Rth are in series, so I = 13 V ÷ (1 Ω + RL). That gives 1 A at 12 Ω and 2 A at 5.5 Ω.\n\nA link then joins A to B. Its current arrow reads 13 A, the Norton current, 13 V ÷ 1 Ω. The equivalent redraws as a 13 A source with 1 Ω across it. On the last steps a readout shows the load's power, P = VI. It peaks at 42.25 W when the load is 1 Ω, equal to Rth. There the voltmeter reads 6.5 V, half of Vth.",
+  "ignores": "The charger and battery are drawn as perfect sources, holding exactly 14 V and 12 V. Each one's internal resistance and cable are lumped into its 2 Ω. Real ones change with charge and temperature. Every resistor keeps its value whatever the current. That is what makes the swap work. A lamp filament inside the network would not, because its resistance rises as it heats. Then Vth and Rth would shift as the load changed. The wires have no resistance, and the meters take nothing from the circuit. The equivalent matches the network only at A and B, not inside. With the load off, the real charger still pushes 0.5 A into the battery. The open equivalent carries no current at all.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Charger voltage, in volts",
+    "value": 14,
+    "kind": "assumed"
+   },
+   {
+    "label": "Battery voltage, in volts",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Resistance behind each source, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Load slider, lowest, in ohms",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Load slider, highest, in ohms",
+    "value": 25,
+    "kind": "assumed"
+   },
+   {
+    "label": "Load slider step, in ohms",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Load, opening setting, in ohms",
+    "value": 12,
+    "kind": "control"
+   },
+   {
+    "label": "Net push round the open loop, in volts",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Resistance round the open loop, in ohms",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Loop current with the load off, in amps",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Drop in the charger's resistor, load off, in volts",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Thevenin voltage Vth, in volts",
+    "value": 13,
+    "kind": "computed"
+   },
+   {
+    "label": "Product and sum of the two 2 Ω resistors",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Thevenin resistance Rth, in ohms",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Total resistance with the 12 Ω load, in ohms",
+    "value": 13,
+    "kind": "computed"
+   },
+   {
+    "label": "Load current with the 12 Ω load, in amps",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Wrong answer leaving Rth out, in amps",
+    "value": 1.08,
+    "kind": "computed"
+   },
+   {
+    "label": "Second load, in ohms",
+    "value": 5.5,
+    "kind": "control"
+   },
+   {
+    "label": "Total resistance with the 5.5 Ω load, in ohms",
+    "value": 6.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Load current with the 5.5 Ω load, in amps",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage at A with the 12 Ω load, in volts",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "Charger current with the 12 Ω load, in amps",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you load, in ohms",
+    "value": 25,
+    "kind": "control"
+   },
+   {
+    "label": "Load current with the 25 Ω load, in amps",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Charger swapped to a current source, in amps",
+    "value": 7,
+    "kind": "computed"
+   },
+   {
+    "label": "Battery swapped to a current source, in amps",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Norton current IN, in amps",
+    "value": 13,
+    "kind": "computed"
+   },
+   {
+    "label": "Matched load, in ohms",
+    "value": 1,
+    "kind": "control"
+   },
+   {
+    "label": "Total resistance at the match, in ohms",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Current at the match, in amps",
+    "value": 6.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Load voltage at the match, in volts",
+    "value": 6.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Vth squared, in volts squared",
+    "value": 169,
+    "kind": "computed"
+   },
+   {
+    "label": "Most power into the load, in watts",
+    "value": 42.25,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: supply voltage, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: supply's internal resistance, in ohms",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: cable's two cores, out and back, in ohms",
+    "value": 0.4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: Rth at the panel, in ohms",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: first load, in ohms",
+    "value": 11.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: total with the first load, in ohms",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: current with the first load, in amps",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: panel voltage with the first load, in volts",
+    "value": 23,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: second load, in ohms",
+    "value": 2.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: total with the second load, in ohms",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: current with the second load, in amps",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: panel voltage with the second load, in volts",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: short-circuit current at the panel, in amps",
+    "value": 48,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice test: volts lost on load, in volts",
+    "value": 1,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A whole network can act like one battery. Seen from the two terminals a load connects to, it is one voltage behind one resistance. Work out those two numbers once. Then every load you try is a one-line sum.\n\n**1. What a load actually sees**\nWhy can a whole network act like one battery? A load connects to just two terminals. It gets a voltage across them, and that voltage drives a current. Draw more current and the voltage sags. A battery does the same, because its EMF sits behind its internal resistance.\nSo, at two terminals, a network can be swapped for one voltage source behind one resistor.[^1] This works when every part is linear. Linear means its resistance stays the same whatever the current. Any load gets the same current and voltage either way.[^2]\nThat one source and resistor are the network's [[Thevenin equivalent]]. Its voltage is Vth, read \"V Thevenin\". Its resistance is Rth. Real chargers and batteries change a little with charge and temperature, so Vth and Rth can shift too.\n\n**2. Find Vth: take the load off**\nWhat would a voltmeter read across the terminals with the load disconnected? That reading is Vth.[^3] The rule: Vth is the open-circuit voltage between the two terminals.\nSay a 14 V charger and a 12 V battery each feed point A through 2 Ω. The load connects from A to B, the negative wire they share.\n1. Take the load off. One loop is left: charger, 2 Ω, 2 Ω, battery.\n2. Find the net push. The battery pushes back against the charger: 14 V − 12 V = 2 V.\n3. Add the loop's resistance: 2 Ω + 2 Ω = 4 Ω.\n4. Cover I on the VIR triangle: I = 2 V ÷ 4 Ω = 0.5 A, the loop current.\n5. Find the drop in the charger's 2 Ω: 0.5 A × 2 Ω = 1 V.\n6. Take it off the charger's 14 V: Vth = 14 V − 1 V = 13 V.\nThat is just V = E − Ir, the charger's terminal voltage.\n\n**3. Find Rth: kill the sources and look in**\nSuppose you could turn every source down to zero. What would an ohmmeter read between A and B? That reading is Rth.\nTurning a source down to zero is called killing it. A voltage source at zero volts is just a wire.[^4] A current source at zero amps is just a gap.[^5] Any resistance inside a source stays. The rule: Rth is the resistance between the terminals with every source killed.[^6]\n1. Kill both sources: the charger and the battery become wires.\n2. Look in from A and B. Each 2 Ω now joins A to B, so they are in parallel. Expect less than 2 Ω.\n3. Use product over sum: Rth = (2 × 2) ÷ (2 + 2) = 4 ÷ 4.\n4. Divide: Rth = 1 Ω.\nSo, seen from A and B, the network acts like 13 V behind 1 Ω.\n\n**4. The payoff: a new load is one line**\nWhat current will a 12 Ω load draw? The load and Rth are in series, so their resistances add. The rule: I = Vth ÷ (Rth + RL). Read it as: the current is Vth over Rth plus the load's resistance.\n1. Add the resistances: 1 Ω + 12 Ω = 13 Ω.\n2. Cover I on the triangle: I = 13 V ÷ 13 Ω = 1 A.\nLeave Rth out and you get 13 V ÷ 12 Ω, about 1.08 A. That is too much.\nNow a 5.5 Ω load: I = 13 V ÷ (1 + 5.5) Ω = 13 V ÷ 6.5 Ω = 2 A. Each new load is one line. The real network would need solving again each time.\nCheck the 1 A on the real network. A sits at 1 A × 12 Ω = 12 V. The charger sends (14 − 12) V ÷ 2 Ω = 1 A. The battery sends nothing, because A matches its 12 V.\nNow you: try a 25 Ω load. You should get 0.5 A.\n\n**5. Norton: the same equivalent with a current source**\nWhat current would flow if you joined A straight to B? That is the Norton current, IN, read \"I Norton\".[^7] The rule: IN = Vth ÷ Rth. Cover I on the triangle: IN = 13 V ÷ 1 Ω = 13 A.\nThe [[Norton equivalent]] is a 13 A current source with the same 1 Ω across it. It is the Thevenin equivalent drawn another way.[^8]\nAny voltage source with a resistor in series can be swapped the same way.[^9] It becomes a current source of E ÷ R, with the resistor across it. This is a [[source transformation]]. Use it to check the answer:\n1. Swap the charger: 14 V ÷ 2 Ω = 7 A, with 2 Ω across it.\n2. Swap the battery: 12 V ÷ 2 Ω = 6 A, with 2 Ω across it.\n3. Add the two currents: 7 A + 6 A = 13 A.\n4. Combine the two 2 Ω by product over sum: 1 Ω.\nThat is 13 A with 1 Ω across it, the Norton equivalent again.\n\n**6. Most power to the load**\nWhich load takes the most power? A load of very high resistance draws almost no current. A load of almost no resistance gets almost no voltage, because nearly all of Vth drops in Rth. Both get little power. In between, the power peaks when the load's resistance equals Rth.[^10] You found the same peak with a battery's internal resistance.\nAt that point the load and Rth are equal, so each takes half of Vth. The rule: Pmax = Vth² ÷ 4Rth. Read it as: the most power is Vth squared over four times Rth.\n1. Set the load to Rth: RL = 1 Ω.\n2. Find the current: I = 13 V ÷ 2 Ω = 6.5 A.\n3. Find the load's voltage: V = 6.5 A × 1 Ω = 6.5 V.\n4. Multiply for the power: P = 6.5 V × 6.5 A = 42.25 W.\nThe rule agrees: 13² ÷ 4 = 169 ÷ 4 = 42.25 W. A supply is not run there. Its load would get only half of Vth.\n\n**Seen from two terminals, a linear network is just Vth behind Rth.[^11]**"
+ },
+ "analogy": {
+  "text": "You already use this idea for prospective fault current. Everything upstream of the fault is treated as one voltage behind one loop impedance. That covers the transformer and every cable on the way. The fault current is that voltage divided by that impedance. So the supply is Vth behind Rth. A fault is a load of almost no resistance. So the fault current is close to the Norton current.",
+  "breaks": "The supply is AC, so its impedance includes reactance as well as resistance. The same methods work on AC, with impedance in place of resistance.[^12] The impedance you measure only holds for that moment. The network upstream can be rearranged. A fault also heats the conductors and raises their resistance. And a real fault has some resistance of its own. So it draws a little less than the Norton current."
+ },
+ "practice": {
+  "text": "- Safety first: never short a supply or a battery to find its short-circuit current. Work it out as Vth ÷ Rth instead.\n- Mark the two terminals the load connects to. Take the load off.\n- Find Vth, the voltage between the terminals with nothing connected. Use the simplest method: one loop, a divider or one nodal equation.\n- Kill every source. A voltage source becomes a wire. A current source becomes a gap. Keep each source's own resistance.\n- Find Rth, the resistance looking in from the terminals. Series resistances add. Two in parallel go product over sum.\n- For any load, the current is I = Vth ÷ (Rth + RL). The load's voltage is I × RL.\n- For Norton, IN = Vth ÷ Rth, with Rth across the current source.\n- On real kit, take two readings. First read the voltage with nothing connected. Then read the voltage and current on a known load. Rth = volts lost ÷ current, as for a battery's internal resistance. The volts lost are the first reading minus the second.\n\n**Rules of thumb:** Seen from the far end, a cable's resistance adds straight onto the source's Rth. A voltage that sags badly on load means a high Rth somewhere. Look for a long or thin cable, a poor joint or a weak source.\n\n**Worked example:** say a 24 V DC supply has 0.1 Ω inside. It feeds a panel at the end of a long cable. The cable's two cores add 0.4 Ω, out and back.\n1. Find Vth. With nothing connected, no current flows and nothing drops in the cable. So Vth = 24 V.\n2. Find Rth. Kill the supply. Its 0.1 Ω and the cable's 0.4 Ω are in series: Rth = 0.1 Ω + 0.4 Ω = 0.5 Ω.\n3. Try an 11.5 Ω load: I = 24 V ÷ (0.5 + 11.5) Ω = 24 V ÷ 12 Ω = 2 A. The panel gets 2 A × 11.5 Ω = 23 V.\n4. Try a 2.5 Ω load: I = 24 V ÷ (0.5 + 2.5) Ω = 24 V ÷ 3 Ω = 8 A. The panel gets 8 A × 2.5 Ω = 20 V.\n5. Find the short-circuit current at the panel: IN = 24 V ÷ 0.5 Ω = 48 A. A fault at the panel would draw about that. Work it out. Never test it.\nCheck it by test. The panel reads 24 V with nothing on, and 23 V with 2 A flowing. Rth = 1 V lost ÷ 2 A = 0.5 Ω, the same.\n\n**Common mistakes**\n- Measuring Vth with the load still on. The load draws current, so the reading sags below Vth.\n- Treating a killed voltage source as a break. At zero volts it is a plain wire. Only a killed current source is a break.\n- Killing a source's internal resistance too. Only its push goes.\n- Putting the load across Rth in the Thevenin equivalent. They are in series. In the Norton equivalent, Rth sits across the current source.\n- Using the equivalent for currents or heat inside the network. It only tells you what reaches the terminals.\n- Matching a load to a supply's Rth. The load then gets only half the open-circuit voltage."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-thevenin"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "6.200 Notes: Thevenin-Helmholtz and Mayer-Norton Theorems",
+   "url": "https://circuits.mit.edu/_static/S23/handouts/lec03b/lecture03b.pdf",
+   "quote": "any circuit network consisting of linear elements and ideal sources with a single port can be replaced at its terminals by a single ideal resistor and ideal voltage source"
+  },
+  {
+   "n": 2,
+   "title": "Module 2: Analysis of DC circuits",
+   "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+   "quote": "would have identical behaviour (i.e. same current flow and same voltage drop across it) if the initial circuit is considered or if the equivalent circuit is considered."
+  },
+  {
+   "n": 3,
+   "title": "ECE220 Lesson 6",
+   "url": "https://engineering.louisville.edu/raise/EE220/L6.html",
+   "quote": "Find the open circuit voltage between the two points of interest. This will be the Thevenin voltage."
+  },
+  {
+   "n": 4,
+   "title": "Module 2: Analysis of DC circuits",
+   "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+   "quote": "Cancelling a voltage source consists of considering that its voltage drop is zero. This is equivalent to redrawing it as a short-circuit."
+  },
+  {
+   "n": 5,
+   "title": "Module 2: Analysis of DC circuits",
+   "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+   "quote": "Cancelling a current source consists of considering that the current flowing through it is zero. This is equivalent to transform the source into open-circuit."
+  },
+  {
+   "n": 6,
+   "title": "ECE220 Lesson 6",
+   "url": "https://engineering.louisville.edu/raise/EE220/L6.html",
+   "quote": "Short circuit all voltage sources, open circuit all current sources, and find the resistance seen looking into the two points. This is the Thevenin resistance."
+  },
+  {
+   "n": 7,
+   "title": "5.4: Thévenin's and Norton's Theorems - Engineering LibreTexts",
+   "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.4%3A_Thevenin's_and_Norton's_Theorems",
+   "quote": "instead of finding the open circuit output voltage, the short circuit output current is found. This is the Norton current."
+  },
+  {
+   "n": 8,
+   "title": "5.4: Thévenin's and Norton's Theorems - Engineering LibreTexts",
+   "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.4%3A_Thevenin's_and_Norton's_Theorems",
+   "quote": "if a Thévenin equivalent is found, a source conversion can be performed on it to yield the Norton equivalent."
+  },
+  {
+   "n": 9,
+   "title": "Module 2: Analysis of DC circuits",
+   "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module2_notes.pdf",
+   "quote": "As was studied in module 1, a real voltage source can always be redrawn as an equivalent real current source according to the following transformation rule:"
+  },
+  {
+   "n": 10,
+   "title": "ECE220 Lesson 6",
+   "url": "https://engineering.louisville.edu/raise/EE220/L6.html",
+   "quote": "It can be easily shown that this condition will exist if the load connected to the circuit is made equal to the Thevenin resistance."
+  },
+  {
+   "n": 11,
+   "title": "ECE220 Lesson 6",
+   "url": "https://engineering.louisville.edu/raise/EE220/L6.html",
+   "quote": "If we need to find the behavior of a circuit between two points, Thevenin's Theorem can reduce the circuit to a voltage source in series with a resistor."
+  },
+  {
+   "n": 12,
+   "title": "Module 3: Analysis of AC circuits",
+   "url": "https://ocw.uc3m.es/pluginfile.php/3910/mod_page/content/20/Module3_notes.pdf",
+   "quote": "The representation of circuits in the frequency domain makes possible the application of all the circuit-solving methods that were studied for the analysis of DC circuits to the analysis of AC circuits."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

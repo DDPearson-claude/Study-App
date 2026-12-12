@@ -1,0 +1,500 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:21:45.815Z",
+ "startedAt": "2026-12-12T23:21:45.815Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i8",
+  "title": "Second-order transients: settle or ring",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the capacitor's voltage ringing past 24 V, then settling without overshoot, then creeping, as you raise the resistance.",
+   "title": "An RLC circuit switched on",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Next.\n\nAlong the top is a series circuit. It has a 24 V DC supply, a switch and a resistor. Then come a 10 mH coil and a 100 µF capacitor. Below it is a graph of what happens after the switch closes, over 40 ms. It has two lines: the capacitor's voltage in navy, on the left scale, and the current in teal, on the right scale. A dashed line marks 24 V, where the capacitor's voltage ends up. The curves draw themselves from the switching as each step opens, and Switch on draws them again.\n\nThe Resistance slider runs from 1 Ω to 60 Ω, opening on 2 Ω. Some steps keep a dashed copy of the 2 Ω or the 20 Ω curve, to compare. A readout gives ζ, worked out from the rule ζ = (R ÷ 2) × √(C ÷ L). Some steps write the rule under the circuit, with the numbers put in. With this coil and capacitor, √(C ÷ L) is 0.1, so ζ is just R ÷ 20 Ω. A label names the kind of settling: underdamped below ζ = 1, critically damped at 1, and overdamped above.\n\nAt 2 Ω, ζ is 0.1. The voltage shoots well past 24 V, to about 41.5 V, then swings back below it and rings. Each swing is smaller than the last. That peak is worked out from the exact response of the ideal circuit. The current is zero at each peak and each dip of the voltage, and biggest in between. The Time after switching slider moves a dashed line along the graph. Two bars show the energy in each store at that moment, in millijoules: ½Li² in the coil and ½Cv² in the capacitor. At a peak, no current flows in the coil, so the energy sits in the capacitor. In between, the current is big, so the coil holds energy too. One step brackets the first two peaks: 6.31 ms apart, close to 159 times a second. Its readout gives f0 = 1 ÷ (2π√(LC)), about 159 Hz.\n\nAt 20 Ω, ζ is 1. The voltage rises to 24 V without passing it. This is the quickest it settles without passing 24 V. At 40 Ω, ζ is 2, and at 60 Ω, ζ is 3. The voltage creeps up more and more slowly, and never passes 24 V. One question asks for ζ at 8 Ω: (8 ÷ 2) × 0.1 = 0.4, so it still rings.\n\nWhile a question is open, the asked value shows a ? or waits, and so does any working or label that would give it away.\n\nThe curves are the response of an ideal series circuit with these values, switched on from rest.",
+   "ignores": "Every part is ideal. The coil's winding resistance is counted in the resistor, and the capacitor leaks nothing. The switch closes in no time, and the supply holds 24 V whatever current flows. Every curve starts from rest, with the capacitor empty and no current. On paper the ringing and the creep never quite finish. A real circuit settles to within what a meter can see. A real choke's inductance can change with its current, so a real filter only roughly follows these shapes.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Supply voltage, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Coil (choke) inductance, in mH",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Coil inductance, in henries",
+     "value": 0.01,
+     "kind": "computed"
+    },
+    {
+     "label": "Capacitance, in µF",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Capacitance, in farads",
+     "value": 0.0001,
+     "kind": "computed"
+    },
+    {
+     "label": "Resistance, opening setting, in ohms",
+     "value": 2,
+     "kind": "control"
+    },
+    {
+     "label": "Resistance slider, lowest, in ohms",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Resistance slider, highest, in ohms",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Graph's time axis, in ms",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "L times C, in seconds squared",
+     "value": 0.000001,
+     "kind": "computed"
+    },
+    {
+     "label": "Square root of L times C, in seconds",
+     "value": 0.001,
+     "kind": "computed"
+    },
+    {
+     "label": "Square root of C over L for this coil and capacitor",
+     "value": 0.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Resistance that gives ζ = 1 here, in ohms",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Damping ratio at 2 Ω",
+     "value": 0.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Damping ratio at the critical border",
+     "value": 1,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Damping ratio at 40 Ω",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Damping ratio at 60 Ω",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "C over L, inside the root",
+     "value": 0.01,
+     "kind": "computed"
+    },
+    {
+     "label": "L over C, inside the root for the critical resistance",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Square root of L over C",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Undamped angular frequency ω0, in rad/s",
+     "value": 1000,
+     "kind": "computed"
+    },
+    {
+     "label": "Undamped frequency f0, about, in Hz",
+     "value": 159,
+     "kind": "computed"
+    },
+    {
+     "label": "Time between swings at ζ = 0.1, about, in ms",
+     "value": 6.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: resistance, in ohms",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: inductance, in mH",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: inductance, in henries",
+     "value": 0.001,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: capacitance, in µF",
+     "value": 1000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: capacitance, in farads",
+     "value": 0.001,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: loop resistance, in ohms",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: half the resistance, in ohms",
+     "value": 0.05,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: damping ratio",
+     "value": 0.05,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: critical resistance, in ohms",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "First peak of the capacitor's voltage at 2 Ω, from rest, about, in volts",
+     "value": 41.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Time between the first two peaks at 2 Ω, in ms",
+     "value": 6.31,
+     "kind": "computed"
+    },
+    {
+     "label": "Time after switching slider, opening setting on the energy step, in ms",
+     "value": 1.5,
+     "kind": "control"
+    },
+    {
+     "label": "Card question: resistance, in ohms",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: damping ratio at 8 Ω",
+     "value": 0.4,
+     "kind": "computed"
+    },
+    {
+     "label": "One swing at f0, 1 ÷ f0, in ms",
+     "value": 6.28,
+     "kind": "computed"
+    },
+    {
+     "label": "Put it together: resistance, in ohms",
+     "value": 10,
+     "kind": "control"
+    },
+    {
+     "label": "Put it together: damping ratio at 10 Ω",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Put it together: time line, in ms",
+     "value": 3,
+     "kind": "control"
+    }
+   ]
+  },
+  "explain": {
+   "text": "Switch a resistor, a coil and a capacitor in series onto DC. The capacitor's voltage might climb smoothly to the supply voltage. Or it might shoot past and swing up and down before it settles. How much resistance there is decides which.\n\n**1. Two stores pass energy back and forth**\nWhat changes when a coil and a capacitor share a circuit? Both store energy. The capacitor stores it in its electric field, the coil in its magnetic field.\nRemember the time constant? One store and a resistor give a smooth curve. That is a first-order circuit. Two different stores make a second-order circuit. Its curve can do more than climb smoothly.[^2]\nFollow it from switch-on, with little resistance. Current flows, and the capacitor charges. When its voltage reaches the supply's, current is still flowing. A coil keeps its current going, so more charge is pushed in. The capacitor's voltage goes past the supply's. Now the capacitor pushes back. The current slows, stops and reverses. Energy passes back and forth between the two stores, like a weight bouncing on a spring.[^3] This swing is called ringing.[^4]\n\n**2. The resistor takes energy out on every swing**\nWhy does the ringing die away? The current flows through the resistor on every swing. The resistor turns some energy into heat each time. So each swing is smaller than the last.\nMore resistance takes out more energy each swing. The ringing dies out faster, until there is no ringing at all.[^5] With more resistance still, it never rings. But past that point, more resistance makes it slower to settle.[^6]\nWith no resistance, nothing would take energy out, so it would keep swinging. It would swing at one frequency, set by L and C.[^7] That is the series resonant frequency: ω0 = 1 ÷ √(LC), and f0 = ω0 ÷ 2π.[^8] Read ω0 as \"omega nought\", in radians per second. A lightly damped circuit rings close to f0, just a little slower.\n\n**3. Three ways it can settle**\nSo the resistance gives three ways to settle. Picture the capacitor's voltage after switch-on.\n[[Underdamped]] means little resistance. The voltage shoots past the supply and swings up and down. The swings die away. It rings at one frequency.[^9]\nCritically damped means just enough resistance to stop the ringing. This is the quickest it can settle without ringing. It is the border between the other two.[^10]\n[[Overdamped]] means more resistance than that. It never rings, but it creeps up slowly.[^6]\nCan a critically damped circuit overshoot? It depends on how it starts. From rest means the capacitor is empty and no current flows. Switched on from rest, it rises without passing the final value.[^11] From some other starting points, it can overshoot once.[^12]\n\n**4. The rule: the damping ratio**\nHow much resistance is enough? One number tells you: the [[damping ratio]], ζ, read \"zeta\". It has no unit.[^1]\nIt compares two speeds. One is how fast the swings die away. The other is how fast it would swing with no resistance.[^1]\nThe rule to remember: ζ = (R ÷ 2) × √(C ÷ L).\nRead it as: zeta equals half the resistance, times the square root of C over L.\nζ below 1 rings. ζ = 1 is critical. ζ above 1 creeps.[^1]\nThe rule predicts the direction. More R damps more. A bigger C damps more. A bigger L damps less, because the coil holds on to its current harder.\n\n**5. Worked example: a filter that rings**\nSay a 24 V DC supply feeds a filter: a 10 mH choke and a 100 µF capacitor. The choke's winding and the wiring add up to 2 Ω. These are example values. Does it ring at switch-on?\n1. Write the rule: ζ = (R ÷ 2) × √(C ÷ L).\n2. Put in ohms, farads and henries: ζ = (2 ÷ 2) × √(0.0001 ÷ 0.01).\n3. Halve the resistance: ζ = 1 × √(0.0001 ÷ 0.01).\n4. Divide inside the root: ζ = 1 × √0.01.\n5. Take the root: ζ = 1 × 0.1 = 0.1.\nζ is well below 1, so it rings. For a moment the capacitor sees more than 24 V.\nHere ω0 = 1 ÷ √(0.01 × 0.0001) = 1 ÷ √0.000001 = 1 ÷ 0.001 = 1000 rad/s. So f0 = 1000 ÷ 2π, about 159 Hz. It rings at close to that.\nWhat resistance makes it critical? Set ζ = 1. Then half of R must equal √(L ÷ C). So R = 2 × √(L ÷ C) = 2 × √(0.01 ÷ 0.0001) = 2 × √100 = 2 × 10 = 20 Ω.\nNow you: make it 40 Ω. You should get ζ = 2, so it creeps.\n\n**A coil and a capacitor swap energy. The circuit rings when ζ is below 1, and creeps when ζ is above 1.[^1]**"
+  },
+  "analogy": {
+   "text": "Think of a car's suspension after a bump. The spring plays the capacitor, and the car's moving weight plays the coil. The spring stores energy as it squashes. The moving car carries on past level, so it bounces. The shock absorber turns some of that movement into heat on every bounce. Worn shock absorbers let the car bounce several times. Good ones settle it in one smooth movement. Very stiff ones make it creep back slowly.",
+   "breaks": "A car has one weight moving in one place. In the circuit, charge moves through every part at once. A real shock absorber's push does not grow exactly in step with speed. So a real car only roughly follows the three shapes."
+  },
+  "practice": {
+   "text": "- Safety first. A filter's capacitor can hold charge after switch-off. Isolate it, discharge it and prove it dead before you touch it.\n- Find R, L and C. R includes the coil's own winding and the wiring.\n- Convert to ohms, henries and farads. 10 mH is 0.01 H. 100 µF is 0.0001 F.\n- Work out ζ = (R ÷ 2) × √(C ÷ L).\n- Read it. Below 1, it rings. At 1, it settles quickest without ringing. Above 1, it creeps.\n- The resistance that would just stop the ringing is R = 2 × √(L ÷ C).\n\n**Rules of thumb:** more R damps more. A bigger C damps more. A bigger L damps less. In ζ, C is on top. In the critical resistance, L is on top.\n\n**Worked example:** a 24 V DC supply feeds a filter of 1 mH and 1000 µF. The wiring and the choke's winding add up to 0.1 Ω. These are example values. Does it ring, and what resistance would stop it?\n1. Write the rule: ζ = (R ÷ 2) × √(C ÷ L).\n2. Put in the numbers: ζ = (0.1 ÷ 2) × √(0.001 ÷ 0.001).\n3. Halve the resistance: ζ = 0.05 × √(0.001 ÷ 0.001).\n4. Divide inside the root: ζ = 0.05 × √1.\n5. Take the root: ζ = 0.05 × 1 = 0.05.\nζ is far below 1, so it rings.\n6. Find the critical resistance: R = 2 × √(L ÷ C) = 2 × √(0.001 ÷ 0.001) = 2 × 1 = 2 Ω.\nSo it would take about 2 Ω in the loop to stop the ringing. The wiring gives only 0.1 Ω, so this filter rings.\n\n**Common mistakes**\n- Leaving millihenries and microfarads as they are. Convert to henries and farads first.\n- Turning C ÷ L upside down. ζ has C on top. The critical resistance has L on top.\n- Thinking more resistance always settles it faster. Past ζ = 1, it gets slower again.[^6]\n- Thinking critical damping can never overshoot. From rest it does not. From some other starting points, it can overshoot once.[^12]\n- Expecting it to ring at exactly f0. Damping makes it ring a little slower."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-damping"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Acadia University Engineering Labs - LAB 7 Damping in RLC Circuits",
+    "url": "https://sites.google.com/view/apsclabs/home/fall/circuits/7",
+    "quote": "ζ = α/ω o, this is a unitless parameter where: ζ<1 for an underdamped, ζ>1 for an overdamped, and ζ=1 for a critically damped circuit."
+   },
+   {
+    "n": 2,
+    "title": "1.6 Second-Order Transients",
+    "url": "https://my.ece.utah.edu/~ece2210/ECE2210_Week09_F21.pdf",
+    "quote": "When there are two different types of energy-storage elements, the transient responses can be much more interesting than the simple exponential curves that we've seen so far."
+   },
+   {
+    "n": 3,
+    "title": "1.6 Second-Order Transients",
+    "url": "https://my.ece.utah.edu/~ece2210/ECE2210_Week09_F21.pdf",
+    "quote": "A circuit with both a capacitor and an inductor is like a mechanical system with both a mass and a spring."
+   },
+   {
+    "n": 4,
+    "title": "1.6 Second-Order Transients",
+    "url": "https://my.ece.utah.edu/~ece2210/ECE2210_Week09_F21.pdf",
+    "quote": "Many of these systems can oscillate or \"ring\" when a transient is applied."
+   },
+   {
+    "n": 5,
+    "title": "301Lab1",
+    "url": "https://faculty.sfsu.edu/sites/default/files/documents/301Lab1.pdf",
+    "quote": "the oscillation will die out more and more rapidly until the point is reached where there will be no more oscillation."
+   },
+   {
+    "n": 6,
+    "title": "301Lab1",
+    "url": "https://faculty.sfsu.edu/sites/default/files/documents/301Lab1.pdf",
+    "quote": "not only is there no oscillation, but the system takes even a longer time to reach its steady state."
+   },
+   {
+    "n": 7,
+    "title": "1.6 Second-Order Transients",
+    "url": "https://my.ece.utah.edu/~ece2210/ECE2210_Week09_F21.pdf",
+    "quote": "It is the frequency that the system would oscillate at if there were no damping ( R = 0 in our case)"
+   },
+   {
+    "n": 8,
+    "title": "Acadia University Engineering Labs - LAB 7 Damping in RLC Circuits",
+    "url": "https://sites.google.com/view/apsclabs/home/fall/circuits/7",
+    "quote": "ω o = 1/sqrt(LC), and f o = ω o /2π, measured in radians per second, or Hertz."
+   },
+   {
+    "n": 9,
+    "title": "1.6 Second-Order Transients",
+    "url": "https://my.ece.utah.edu/~ece2210/ECE2210_Week09_F21.pdf",
+    "quote": "ω is frequency at which the underdamped circuit will \"ring\" or \"oscillate\" in response to a transient."
+   },
+   {
+    "n": 10,
+    "title": "1.6 Second-Order Transients",
+    "url": "https://my.ece.utah.edu/~ece2210/ECE2210_Week09_F21.pdf",
+    "quote": "The best use of the critically damped case is as a conceptual border between the over- and under-damped cases."
+   },
+   {
+    "n": 11,
+    "title": "SECTION 4: SECOND-ORDER TRANSIENT RESPONSE",
+    "url": "https://web.engr.oregonstate.edu/~webbky/ENGR202_files/SECTION%204%20Second%20Order%20Transient%20Response.pdf",
+    "quote": "Response never exceeds its final value"
+   },
+   {
+    "n": 12,
+    "title": "1.6 Second-Order Transients",
+    "url": "https://my.ece.utah.edu/~ece2210/ECE2210_Week09_F21.pdf",
+    "quote": "and can result in a single overshoot."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: damping -->\n<style>\n/* Damping's drawing roles: every colour is a kit role, so dark mode follows. Volts navy, amps teal (as Module 3's\n   transient); amber is the asked tag only. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 600; fill: var(--k-accent2); }\n#scene .tc { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tk { font-size: 18px; font-weight: 700; fill: var(--k-ink); }\n#scene .trule { font-size: 18px; font-weight: 700; fill: var(--k-accent2); }\n#scene .q { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .pill { fill: var(--k-bg); }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .plateC { fill: var(--k-ink); }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .coil { fill: none; stroke: var(--k-ink); stroke-width: 2.6; }\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n#scene .cur { stroke: var(--k-accent2); stroke-width: 1.6; stroke-dasharray: 5 4; }\n#scene .dim { stroke: var(--k-ink); stroke-width: 1.6; }\n#scene .curveV { fill: none; stroke: var(--k-accent2); stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }\n#scene .curveI { fill: none; stroke: var(--k-accent); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .ghost { fill: none; stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 6 5; }\n#scene .dotV { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .dotI { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 2; }\n#scene .track { fill: var(--k-sunk); }\n#scene .ebar { fill: var(--k-accent2); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== Damping: Module 6's canvas for lesson i8 (second-order transients) =====\n   Along the top, a series circuit switched onto DC: a supply, a switch, a resistor, a coil and a capacitor. Below it,\n   what happens after the switch closes, from rest (the capacitor empty, no current): the capacitor's voltage (navy,\n   the left scale) and the current (teal, the right scale) against time, a dashed line at the supply voltage where the\n   capacitor ends up. A resistance slider takes it from underdamped ringing, through critical, to an overdamped creep;\n   the damping ratio comes from the rule ζ = (R ÷ 2) × √(C ÷ L) (a rule written out, never a triangle), and a label\n   names the kind of settling. A time cursor can show the energy in each store at one moment: ½Li² in the coil and\n   ½Cv² in the capacitor, passing back and forth. Every curve is the exact response of an ideal series RLC circuit.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file):\n     V      the supply in V (default 24)\n     L      the coil in H (default 0.01: 10 mH)\n     C      the capacitor in F (default 0.0001: 100 µF)\n     R      {min, max, step, value}: the resistance slider in Ω (default 1 to 60 Ω in 1 Ω steps, opening on 2 Ω)\n     tmax   the time axis in ms (default 40)\n     Vtop   the left scale's top in V (default 50); the current's scale matches it at 20 V per A unless Itop is\n            given (default Vtop ÷ 20 A); the zero line sits so the current can swing below it\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     R          the slider on entering the step (left out: kept)\n     controls   what Dan may use: any of 'R', 't' (the time cursor, 0 to tmax), 'play' (a \"Switch on\" button that\n                draws the curves again from the switching) (default ['R']). Two sliders at most. The opening step needs\n                one in view. A slider asked about hides until answered.\n     curves     'both' (default) | 'v' (the capacitor's voltage alone) | 'i' (the current alone)\n     kind       true (default): the kind of settling named top right (under the energy bars with cursor):\n                \"underdamped: it rings\" (ζ below 1), \"critically damped\" (ζ = 1), \"overdamped: it creeps\" (ζ above 1)\n     rule       true: the rule written out in one line under the circuit, \"ζ = (R ÷ 2) × √(C ÷ L)\", with this step's\n                numbers worked in after it (\"= (2 ÷ 2) × √(0.0001 ÷ 0.01) = 0.1\"), a clear gap above the graph's titles\n     peak       true: the first peak of the capacitor's voltage marked with its value (underdamped only)\n     period     true: the first two peaks bracketed with the time between them (underdamped only)\n     cursor     true: a dashed line at the 't' slider's time, dots on both curves, and two bars beside the circuit,\n                the energy in the coil (½Li²) and in the capacitor (½Cv²) at that moment, in mJ\n     ghost      a resistance in Ω: that curve drawn too, muted and dashed, labelled with its R (to compare)\n     readouts   the card's readouts: any of 'zeta' (ζ), 'f0' (the series resonant frequency, 1 ÷ (2π√(LC)), Hz),\n                'Rcrit' (the resistance that makes ζ = 1, 2 × √(L ÷ C)) (default ['zeta'])\n     ask        what the open question asks; its place shows \"?\" and nothing gives it away:\n                'zeta' (its readout and the worked rule; the kind label waits) | 'kind' (the label; the curves and the\n                worked rule wait too, as the shape is the answer) | 'curve' (the curves wait) | 'peak' | 'period' |\n                'R' (that slider hides) | 'f0' | 'Rcrit'. While a question is open the card shows every readout as ?.\n   The curves draw themselves over about 3 s as the step opens (shown whole while a question is open), and redraw\n   whole at once when R moves.\n*/\nconst CANVAS = (function () {\n  var PLAY = 3;   // seconds the curves take to draw (drawing pace only)\n  var cfg, card, svg, last = null, anim = null, crop = null;\n  var C = {}, RO = {};\n  var CLK = { t: 1 };   // how much of the time axis is drawn, 0 to 1\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function quiet() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('k-testing'); }\n  function num(v) { return String(+(+v).toPrecision(3)).replace('-', '−'); }\n  function f2(v) { return (Math.round(v * 100) / 100).toFixed(2).replace('-', '−'); }\n\n  // ---- the model: an ideal series RLC switched onto V from rest ----\n  function zetaOf(R) { return (R / 2) * Math.sqrt(cfg.C / cfg.L); }\n  // {v: the capacitor's voltage, i: the current} t seconds after switching.\n  function resp(R, t) {\n    var V = cfg.V, L = cfg.L, Cc = cfg.C, a = R / (2 * L), w0 = 1 / Math.sqrt(L * Cc), z = a / w0;\n    if (t <= 0) return { v: 0, i: 0 };\n    if (Math.abs(z - 1) < 1e-9) { var e = Math.exp(-a * t); return { v: V * (1 - e * (1 + a * t)), i: (V / L) * t * e }; }\n    if (z < 1) {\n      var wd = Math.sqrt(w0 * w0 - a * a), ea = Math.exp(-a * t);\n      return { v: V * (1 - ea * (Math.cos(wd * t) + (a / wd) * Math.sin(wd * t))), i: (V / (wd * L)) * ea * Math.sin(wd * t) };\n    }\n    var r = Math.sqrt(a * a - w0 * w0), s1 = -a + r, s2 = -a - r, e1 = Math.exp(s1 * t), e2 = Math.exp(s2 * t);\n    return { v: V * (1 + (s2 * e1 - s1 * e2) / (s1 - s2)), i: (V / L) * (e1 - e2) / (s1 - s2) };\n  }\n  // The underdamped peaks of v: at t = kπ ÷ ωd (where the current is zero).\n  function peaks(R) {\n    var L = cfg.L, Cc = cfg.C, a = R / (2 * L), w0 = 1 / Math.sqrt(L * Cc);\n    if (a >= w0) return [];\n    var wd = Math.sqrt(w0 * w0 - a * a), out = [];\n    for (var k = 1; k * Math.PI / wd <= cfg.tmax / 1000; k += 2) out.push(k * Math.PI / wd);\n    return out;\n  }\n  function hideCurve0(ask) { return ask === 'curve' || ask === 'kind'; }\n  function kindOf(z) { return Math.abs(z - 1) < 1e-9 ? 'critically damped' : z < 1 ? 'underdamped: it rings' : 'overdamped: it creeps'; }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function pts(list) { return list.map(function (q) { return r1(q[0]) + ',' + r1(q[1]); }).join(' '); }\n  function pill(g, x, y, text, cls, anchor) {\n    var w = String(text).length * 8.6 + 12, x0 = anchor === 'start' ? x - 6 : anchor === 'end' ? x - w + 6 : x - w / 2;\n    add(g, 'rect', { class: 'pill', x: r1(x0), y: r1(y - 18), width: r1(w), height: 25, rx: 6 });\n    return add(g, 'text', { class: cls || 't', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, text);\n  }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 30;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 8), 'text-anchor': 'middle' }, text);\n  }\n\n  // ---- the circuit along the top ----\n  function drawCircuit(g, lab, R) {\n    var X0 = 40, X1 = 330, T = 26, B = 112, MY = 69;\n    add(g, 'path', { class: 'wire', d: 'M' + X0 + ' ' + (MY - 6) + 'V' + T + 'H96M128 ' + T + 'H148M198 ' + T + 'H222M274 ' + T + 'H' + X1 + 'V' + (MY - 6) + 'M' + X1 + ' ' + (MY + 6) + 'V' + B + 'H' + X0 + 'V' + (MY + 6) });\n    add(g, 'line', { class: 'plate', x1: X0 - 16, y1: MY - 6, x2: X0 + 16, y2: MY - 6, 'stroke-width': 2.4 });\n    add(g, 'line', { class: 'plate', x1: X0 - 8, y1: MY + 6, x2: X0 + 8, y2: MY + 6, 'stroke-width': 6 });\n    add(lab, 'text', { class: 'tb', x: X0 - 20, y: MY - 2, 'text-anchor': 'end' }, '+');\n    add(lab, 'text', { class: 'tb', x: X0 + 22, y: MY + 6 }, num(cfg.V) + ' V');\n    // The switch, closed.\n    add(g, 'circle', { class: 'term', cx: 99, cy: T, r: 3.5 }); add(g, 'circle', { class: 'term', cx: 125, cy: T, r: 3.5 });\n    add(g, 'line', { class: 'wire', x1: 99, y1: T, x2: 125, y2: T });\n    add(lab, 'text', { class: 'tm', x: 112, y: T + 26, 'text-anchor': 'middle' }, 'switch');\n    add(g, 'rect', { class: 'res', x: 148, y: T - 10, width: 50, height: 20 });\n    add(lab, 'text', { class: 't', x: 173, y: T + 30, 'text-anchor': 'middle' }, askOf() === 'R' ? 'R' : num(R) + ' Ω');\n    var d = 'M222 ' + T; for (var k = 0; k < 4; k++) d += 'a6.5 6.5 0 0 1 13 0';\n    add(g, 'path', { class: 'coil', d: d });\n    add(lab, 'text', { class: 't', x: 248, y: T + 30, 'text-anchor': 'middle' }, num(cfg.L * 1000) + ' mH');\n    add(g, 'rect', { class: 'plateC', x: X1 - 18, y: MY - 8, width: 36, height: 4 });\n    add(g, 'rect', { class: 'plateC', x: X1 - 18, y: MY + 4, width: 36, height: 4 });\n    add(lab, 'text', { class: 't', x: X1 - 24, y: MY + 6, 'text-anchor': 'end' }, num(cfg.C * 1e6) + ' µF');\n  }\n\n  // ---- the graph ----\n  var GX0 = 70, GX1 = 486, GY0 = 182, GY1 = 346;\n  function draw() {\n    if (!svg || !last) return;\n    var s = S(), ask = askOf(), R = +last.p.R, z = zetaOf(R), tmax = cfg.tmax / 1000;\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var root = add(svg, 'g', {}), back = add(root, 'g', {}), g = add(root, 'g', {}), lab = add(root, 'g', {});\n    drawCircuit(g, lab, R);\n    // Scales: volts on the left, amps on the right, the zero line shared.\n    var Vtop = cfg.Vtop, Itop = cfg.Itop, Vbot = -cfg.Vbot, zero = GY0 + (GY1 - GY0) * Vtop / (Vtop - Vbot);\n    var showI = s.curves !== 'v', showV = s.curves !== 'i';\n    var gx = function (t) { return GX0 + t / tmax * (GX1 - GX0); };\n    var gyV = function (v) { return zero - K.clamp(v / Vtop, Vbot / Vtop - 0.04, 1.04) * (zero - GY0); };\n    var gyI = function (i) { return zero - K.clamp(i / Itop, Vbot / Vtop - 0.04, 1.04) * (zero - GY0); };\n    add(back, 'rect', { class: 'gbox', x: GX0, y: GY0, width: GX1 - GX0, height: GY1 - GY0 });\n    add(back, 'line', { class: 'axis', x1: GX0, y1: r1(zero), x2: GX1, y2: r1(zero) });\n    add(back, 'line', { class: 'guide', x1: GX0, y1: r1(gyV(cfg.V)), x2: GX1, y2: r1(gyV(cfg.V)) });\n    add(lab, 'text', { class: 'tn', x: GX0 - 8, y: r1(gyV(cfg.V) + 5), 'text-anchor': 'end' }, num(cfg.V));\n    add(lab, 'text', { class: 'tn', x: GX0 - 8, y: GY0 + 6, 'text-anchor': 'end' }, num(Vtop));\n    add(lab, 'text', { class: 'tn', x: GX0 - 8, y: r1(zero + 5), 'text-anchor': 'end' }, '0');\n    if (showV) add(lab, 'text', { class: 'tn', x: GX0 - 30, y: GY0 - 12 }, 'capacitor\\'s voltage (V)');\n    if (showI) {\n      add(lab, 'text', { class: 'tc', x: GX1 + 8, y: GY0 + 6 }, num(Itop));\n      add(lab, 'text', { class: 'tc', x: GX1 + 8, y: r1(zero + 5) }, '0');\n      add(lab, 'text', { class: 'tc', x: GX1 + 8, y: GY1 + 2 }, '−' + num(Itop * cfg.Vbot / Vtop));\n      add(lab, 'text', { class: 'tc', x: GX1 + 30, y: GY0 - 12, 'text-anchor': 'end' }, 'current (A)');\n    }\n    add(lab, 'text', { class: 'tm', x: GX0, y: GY1 + 22, 'text-anchor': 'middle' }, '0');\n    add(lab, 'text', { class: 'tm', x: GX1, y: GY1 + 22, 'text-anchor': 'middle' }, num(cfg.tmax) + ' ms');\n    add(lab, 'text', { class: 'tm', x: (GX0 + GX1) / 2, y: GY1 + 22, 'text-anchor': 'middle' }, 'time after the switch closes');\n    // A muted comparison curve.\n    if (s.ghost != null && !hideCurve0(ask) && showV) {\n      var gp = [];\n      for (var j = 0; j <= 240; j++) { var tg = tmax * j / 240; gp.push([gx(tg), gyV(resp(+s.ghost, tg).v)]); }\n      add(back, 'polyline', { class: 'ghost', points: pts(gp) });\n      var gend = resp(+s.ghost, tmax * 0.75);\n      pill(lab, gx(tmax * 0.75), r1(gyV(gend.v) + 26), num(+s.ghost) + ' Ω', 'tm', 'middle');\n    }\n    // The curves, as far as the clock has run.\n    var upto = card.asking() || quiet() ? 1 : CLK.t, n = 320, vp = [], ip = [];\n    var hideCurve = ask === 'curve' || ask === 'kind';\n    if (!hideCurve) {\n      for (var k = 0; k <= n * upto; k++) { var t = tmax * k / n, q = resp(R, t); vp.push([gx(t), gyV(q.v)]); ip.push([gx(t), gyI(q.i)]); }\n      if (showI) add(g, 'polyline', { class: 'curveI', points: pts(ip) });\n      if (showV) add(g, 'polyline', { class: 'curveV', points: pts(vp) });\n    } else askTag(lab, (GX0 + GX1) / 2, (GY0 + zero) / 2, 52, '?');\n    // Marks: the first peak, the time between peaks.\n    var pk = peaks(R), drawn = upto >= 1;\n    if (s.peak && pk.length && drawn && !hideCurve0(ask)) {\n      var p1 = resp(R, pk[0]);\n      add(g, 'circle', { class: 'dotV', cx: r1(gx(pk[0])), cy: r1(gyV(p1.v)), r: 5 });\n      if (ask === 'peak') askTag(lab, r1(gx(pk[0]) + 34), r1(gyV(p1.v) - 4), 48, '?', 28);\n      else pill(lab, r1(gx(pk[0]) + 10), r1(gyV(p1.v) + 2), f2(p1.v) + ' V', 'tn', 'start');\n    }\n    if (s.period && pk.length >= 2 && drawn && !hideCurve0(ask)) {\n      var xa = gx(pk[0]), xb = gx(pk[1]), yb = r1(gyV(cfg.V) + 8);\n      add(g, 'line', { class: 'dim', x1: r1(xa), y1: yb, x2: r1(xb), y2: yb });\n      add(g, 'line', { class: 'dim', x1: r1(xa), y1: yb - 6, x2: r1(xa), y2: yb + 6 });\n      add(g, 'line', { class: 'dim', x1: r1(xb), y1: yb - 6, x2: r1(xb), y2: yb + 6 });\n      [pk[0], pk[1]].forEach(function (tp) { add(g, 'line', { class: 'guide', x1: r1(gx(tp)), y1: yb - 6, x2: r1(gx(tp)), y2: r1(gyV(resp(R, tp).v) + 6) }); });\n      if (ask === 'period') askTag(lab, r1((xa + xb) / 2), yb + 20, 48, '?', 26);\n      else pill(lab, r1((xa + xb) / 2), yb + 26, f2((pk[1] - pk[0]) * 1000) + ' ms', 'tb', 'middle');\n    }\n    // The time cursor and the two stores.\n    if (s.cursor) {\n      var tc = K.clamp(+last.p.t / 1000, 0, tmax), qc = resp(R, tc), xc = gx(tc);\n      add(back, 'line', { class: 'cur', x1: r1(xc), y1: GY0, x2: r1(xc), y2: GY1 });\n      if (!hideCurve0(ask)) {\n        if (showV) add(g, 'circle', { class: 'dotV', cx: r1(xc), cy: r1(gyV(qc.v)), r: 5.5 });\n        if (showI) add(g, 'circle', { class: 'dotI', cx: r1(xc), cy: r1(gyI(qc.i)), r: 5.5 });\n      }\n      var EL = 0.5 * cfg.L * qc.i * qc.i * 1000, EC = 0.5 * cfg.C * qc.v * qc.v * 1000, Emax = 0.5 * cfg.C * Math.pow(2 * cfg.V, 2) * 1000;\n      var bx = 362, bw = 96, rows = [['coil ½Li²', EL], ['capacitor ½Cv²', EC]];\n      rows.forEach(function (rw, k) {\n        var yy = 42 + k * 50;\n        add(lab, 'text', { class: 'ta', x: bx, y: yy }, rw[0]);\n        add(back, 'rect', { class: 'track', x: bx, y: yy + 8, width: bw, height: 14, rx: 3 });\n        add(g, 'rect', { class: 'ebar', x: bx, y: yy + 8, width: r1(K.clamp(rw[1] / Emax, 0, 1) * bw), height: 14, rx: 3 });\n        add(lab, 'text', { class: 'tb', x: bx + bw + 8, y: yy + 20 }, f2(rw[1]) + ' mJ');\n      });\n    }\n    // The kind of settling, and the rule.\n    var ky2 = s.cursor ? 140 : 52;\n    if (s.kind !== false) {\n      if (ask === 'kind') askTag(lab, 500, ky2 - 6, 52, '?', 28);\n      else if (ask !== 'zeta' && ask !== 'curve') add(lab, 'text', { class: 'tk', x: 548, y: ky2, 'text-anchor': 'end' }, kindOf(z));\n    }\n    if (s.rule) {\n      // The rule in one line, then this step's numbers worked in (the answer waits while ζ or the kind is asked).\n      var worked = ask !== 'zeta' && ask !== 'kind' ? ' = (' + num(R) + ' ÷ 2) × √(' + num(cfg.C) + ' ÷ ' + num(cfg.L) + ') = ' + num(z) : '';\n      // y 144 leaves a clear gap above the graph's axis titles (at GY0 − 12).\n      add(lab, 'text', { class: 'trule', x: 30, y: 144 }, 'ζ = (R ÷ 2) × √(C ÷ L)' + worked);\n    }\n    svg.setAttribute('aria-label', 'A series circuit: ' + num(cfg.V) + ' V, a switch, ' + (ask === 'R' ? 'a resistor' : num(R) + ' Ω') + ', ' + num(cfg.L * 1000) + ' mH and ' + num(cfg.C * 1e6) + ' µF. Below, the capacitor\\'s voltage and the current after the switch closes' +\n      (ask === 'curve' || ask === 'kind' || ask === 'zeta' ? '.' : ': ' + kindOf(z) + '.'));\n    fitView(root);\n  }\n  function fitView(root) {\n    var b = null;\n    try { b = root.getBBox(); } catch (e) { b = null; }\n    if (!b || b.height < 20) { svg.setAttribute('viewBox', '0 0 560 420'); return; }\n    var y0 = Math.floor(b.y - 10), y1 = Math.ceil(b.y + b.height + 10);\n    if (crop) { y0 = Math.min(y0, crop[0]); y1 = Math.max(y1, crop[1]); }\n    crop = [y0, y1];\n    svg.setAttribute('viewBox', '0 ' + y0 + ' 560 ' + (y1 - y0));\n  }\n\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), want = s.controls || ['R'];\n    vis(C.R, want.indexOf('R') >= 0 && ask !== 'R');\n    vis(C.t, want.indexOf('t') >= 0);\n    if (anim && anim.el) anim.el.style.display = want.indexOf('play') >= 0 ? '' : 'none';\n    var ro = s.readouts || ['zeta'], any = false;\n    Object.keys(RO).forEach(function (k) { var on = ro.indexOf(k) >= 0; RO[k].el.style.display = on ? '' : 'none'; any = any || on; });\n    card.readouts.style.display = any ? '' : 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = { V: lesson.V || 24, L: lesson.L || 0.01, C: lesson.C || 0.0001, R: deep({ min: 1, max: 60, step: 1, value: 2 }, lesson.R), tmax: lesson.tmax || 40, Vtop: lesson.Vtop || 50 };\n    cfg.Itop = lesson.Itop || cfg.Vtop / 20;\n    cfg.Vbot = cfg.Vtop * 0.8;   // the zero line's room below for the current swinging back\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 420', width: '100%', role: 'img', 'aria-label': 'A series RLC circuit switched onto DC' });\n    card.fig.appendChild(svg);\n    C.R = K.control({ id: 'R', label: 'Resistance R', min: cfg.R.min, max: cfg.R.max, step: cfg.R.step, value: cfg.R.value, unit: 'Ω', snap: [20], into: card.controls });\n    C.t = K.control({ id: 't', label: 'Time after switching', min: 0, max: cfg.tmax, step: 0.5, value: 3, unit: 'ms', into: card.controls });\n    RO.zeta = K.readout({ id: 'zeta', label: 'Damping ratio ζ', fmt: function (v) { return K.fmt(v, { decimals: 2 }); }, into: card.readouts });\n    RO.f0 = K.readout({ id: 'f0', label: 'Resonant frequency f0', fmt: function (v) { return K.fmt(v, { decimals: 0 }) + ' Hz'; }, into: card.readouts });\n    RO.Rcrit = K.readout({ id: 'Rcrit', label: 'Critical resistance', fmt: function (v) { return K.fmt(v, { decimals: 1 }) + ' Ω'; }, into: card.readouts });\n    K.model(function (p) {\n      var w0 = 1 / Math.sqrt(cfg.L * cfg.C), ro = S().readouts || ['zeta'];\n      // A readout the step does not show reads 0, so no label elsewhere ever echoes it.\n      return { zeta: ro.indexOf('zeta') >= 0 ? zetaOf(+p.R) : 0, f0: ro.indexOf('f0') >= 0 ? w0 / (2 * Math.PI) : 0, Rcrit: ro.indexOf('Rcrit') >= 0 ? 2 * Math.sqrt(cfg.L / cfg.C) : 0 };\n    });\n    anim = K.anim({\n      label: 'Switch on', into: card.controls,\n      step: function (dt) {\n        if (!last || card.asking()) return false;\n        if (CLK.t >= 1) CLK.t = 0;\n        CLK.t = Math.min(1, CLK.t + dt / PLAY);\n        draw();\n        return CLK.t < 1;\n      },\n    });\n    K.update(function (p) {\n      var moved = last && last.p && +last.p.R !== +p.R;\n      last = { p: p };\n      if (moved) { CLK.t = 1; if (anim.playing()) anim.pause(); }   // a new R draws its whole curve at once\n      arrange();\n      draw();\n    });\n\n    // Known answers, worked by hand.\n    K.check('ζ = (R ÷ 2) × √(C ÷ L) with 10 mH and 100 µF: √(C ÷ L) = 0.1, so 2 Ω gives 0.1, 20 Ω gives 1, 40 Ω gives 2 and 60 Ω gives 3; critical at R = 2 × √(L ÷ C) = 20 Ω', function () {\n      return K.near(Math.sqrt(cfg.C / cfg.L), 0.1, 1e-12) && K.near(zetaOf(2), 0.1, 1e-12) && K.near(zetaOf(20), 1, 1e-12) && K.near(zetaOf(40), 2, 1e-12) && K.near(zetaOf(60), 3, 1e-12) && K.near(2 * Math.sqrt(cfg.L / cfg.C), 20, 1e-9);\n    });\n    K.check('ω0 = 1 ÷ √(LC) = 1000 rad/s, about 159 Hz; at ζ = 0.1 the peaks come 2π ÷ ωd ≈ 6.3 ms apart, and the current is zero at each peak', function () {\n      var pk = peaks(2), w0 = 1 / Math.sqrt(cfg.L * cfg.C);\n      return K.near(w0, 1000, 1e-9) && K.near(w0 / (2 * Math.PI), 159.15, 0.01) && pk.length >= 2 && K.near((pk[1] - pk[0]) * 1000, 6.3, 0.05) && Math.abs(resp(2, pk[0]).i) < 1e-9;\n    });\n    K.check('Underdamped at 2 Ω the voltage shoots to 24 × (1 + e^(−πζ ÷ √(1 − ζ²))) ≈ 41.5 V, past the supply; critically damped and overdamped it never passes 24 V, and overdamped is slower', function () {\n      var p1 = resp(2, peaks(2)[0]).v, over = false, slow = true;\n      for (var k = 1; k <= 400; k++) { var t = 0.04 * k / 400; if (resp(20, t).v > 24 + 1e-9 || resp(40, t).v > 24 + 1e-9) over = true; if (resp(40, t).v > resp(20, t).v + 1e-9) slow = false; }\n      return K.near(p1, 24 * (1 + Math.exp(-Math.PI * 0.1 / Math.sqrt(0.99))), 1e-9) && p1 > 41 && !over && slow;\n    });\n    K.check('From rest it starts at 0 V and 0 A and ends at the supply\\'s 24 V with no current, whatever the resistance', function () {\n      return [2, 20, 40].every(function (R) { var a = resp(R, 0), e = resp(R, 2); return a.v === 0 && a.i === 0 && K.near(e.v, 24, 1e-6) && Math.abs(e.i) < 1e-6; });\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.R) return;\n    if (state.R != null) C.R.set(state.R, true);\n    if (state.t != null) C.t.set(state.t, true);\n    crop = null;\n    CLK.t = (card && card.asking()) || quiet() ? 1 : 0;\n    if (CLK.t < 1) Promise.resolve().then(function () { if (anim && !anim.playing()) anim.play(); });\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: damping\n// Lesson i8, second-order transients. The lesson's filter (the canvas defaults): a 24 V supply, a 10 mH choke and a\n// 100 µF capacitor, so √(C ÷ L) = 0.1 and ζ = R ÷ 20; the resistance slider runs 1 to 60 Ω, opening on 2 Ω, on a\n// 40 ms time axis. At 2 Ω (ζ = 0.1) the capacitor peaks at about 41.5 V (the canvas's peak marker, worked from the\n// exact response), so the parts must be rated for the swing (NOTES-FOR-CARDS). Critical damping is never called the\n// quickest to settle: only the quickest that never passes 24 V. The questions ask what the panel beside them does not\n// work out: the energy at a peak (section 1), the curve at 60 Ω (section 3), ζ at 8 Ω and which change damps more\n// (section 5).\nconst STEPS = [\n  { name: 'Switch it on', mode: 'explore', section: 1,\n    text: 'What happens when a coil and a capacitor share a circuit? Watch the curves draw from the moment the switch closes. The navy line is the capacitor\\'s voltage. The teal line is the current.\\n\\nThe voltage climbs past the dashed 24 V line, then swings back below it. It keeps swinging, a little less each time. This is called [[ringing]]. Press Switch on to see it again.',\n    read: 'What happens when a coil and a capacitor share a circuit? The navy line is the capacitor\\'s voltage. The teal line is the current.\\n\\nThe voltage climbs past the dashed 24 V line, then swings back below it. It keeps swinging, a little less each time. This is called [[ringing]].',\n    state: { R: 2, controls: ['play'], kind: false, readouts: [] },\n    foot: 'The 24 V supply, 10 mH choke, 100 µF capacitor and 2 Ω are example values.' },\n\n  { name: 'Energy passes back and forth', mode: 'explore', section: 1,\n    text: 'Why does it go past 24 V? Both parts store energy. When the capacitor reaches 24 V, current is still flowing. A coil keeps its current going, so more charge is pushed in.\\n\\nThen the capacitor pushes back, and the current reverses. Move the time and watch the two bars. The energy passes back and forth, like a weight bouncing on a spring.',\n    read: 'Why does it go past 24 V? Both parts store energy. When the capacitor reaches 24 V, current is still flowing. A coil keeps its current going, so more charge is pushed in.\\n\\nThen the capacitor pushes back, and the current reverses. The two bars show the energy passing back and forth, like a weight bouncing on a spring.',\n    state: { R: 2, cursor: true, t: 1.5, controls: ['t'], kind: false, readouts: [] },\n    still: { t: 1.5 },\n    foot: 'The bars show the energy in each store, in millijoules: ½Li² in the coil, ½Cv² in the capacitor.' },\n\n  { name: 'At the peak', mode: 'quiz', section: 1,\n    task: 'At the first peak, the voltage stops rising for an instant. Where is the stored energy at that moment?',\n    options: [\n      { label: 'In the capacitor: the coil holds none', right: true, why: 'Right. At the peak no current flows for an instant, so the coil holds nothing.' },\n      { label: 'In the coil: the current is biggest there', why: 'The current is biggest between a peak and a dip, not at the peak. At the peak the current has stopped. So the coil holds nothing, and the energy is in the capacitor.' },\n      { label: 'Shared equally by the coil and capacitor', why: 'They hold about the same partway up, not at the peak. At the peak the current is zero, so the coil\\'s share is zero. It is all in the capacitor.' },\n      { label: 'Gone: the resistor turned it into heat', why: 'The resistor takes only a little on each swing. Most of the energy is still there, which is why it swings back. At the peak it sits in the capacitor.' },\n    ],\n    why: 'At a peak the voltage stops rising, so no current flows for that instant. A coil with no current holds no energy. So it all sits in the capacitor.',\n    state: { R: 2, peak: true, kind: false, readouts: [], controls: [], ask: 'peak' },\n    foot: 'Ideal parts: the capacitor leaks nothing, and the supply holds 24 V whatever current flows.' },\n\n  { name: 'The resistor takes energy out', mode: 'explore', section: 2,\n    text: 'Why does the ringing die away? The current flows through the resistor on every swing. The resistor turns some energy into heat each time. So each swing is smaller than the last.\\n\\nDrag R up from 2 Ω and compare with the dashed 2 Ω curve. More resistance takes out more energy each swing. The ringing dies away faster.',\n    read: 'Why does the ringing die away? The current flows through the resistor on every swing. The resistor turns some energy into heat each time. So each swing is smaller than the last.\\n\\nHere R is 8 Ω, against the dashed 2 Ω curve. More resistance takes out more energy each swing. The ringing dies away faster.',\n    state: { R: 2, ghost: 2, controls: ['R'], kind: false, readouts: [] },\n    still: { R: 8 },\n    foot: 'R counts the choke\\'s own winding and the wiring, not just a resistor.' },\n\n  { name: 'How fast it swings', mode: 'explore', section: 2,\n    text: 'How fast does it swing? With no resistance it would swing for ever, at one frequency set by L and C. That is the series resonant frequency: `ω0 = 1 ÷ √(LC)` and `f0 = ω0 ÷ 2π`. Read ω0 as \"omega nought\".\\n\\nHere ω0 = 1 ÷ √(0.01 × 0.0001) = 1000 rad/s, so f0 is about 159 Hz. One swing at f0 takes 1 ÷ f0, about 6.28 ms. Here the first two peaks come 6.31 ms apart. Resistance slows the swing a little.',\n    state: { R: 2, peak: true, period: true, kind: false, readouts: ['f0'], controls: [] },\n    foot: 'ω0 is in radians per second. Dividing by 2π turns it into hertz, cycles a second.' },\n\n  { name: 'Three ways to settle', mode: 'explore', section: 3,\n    text: 'So the resistance gives three ways to settle. Drag R and watch the label.\\n\\n[[Underdamped]]: little resistance, so it shoots past 24 V and rings. [[Critically damped]], at 20 Ω here: just enough resistance to stop the ringing. It is the quickest rise that never passes 24 V. [[Overdamped]]: more than that, so it never rings, but it creeps up slowly.',\n    read: 'So the resistance gives three ways to settle. Here R is 20 Ω, against the dashed 2 Ω curve.\\n\\n[[Underdamped]]: little resistance, so it shoots past 24 V and rings. [[Critically damped]], at 20 Ω here: just enough resistance to stop the ringing. It is the quickest rise that never passes 24 V. [[Overdamped]]: more than that, so it never rings, but it creeps up slowly.',\n    state: { R: 20, ghost: 2, controls: ['R'], readouts: [] },\n    still: { R: 20 },\n    foot: 'On paper the ringing and the creep never quite finish. A real circuit settles to within what a meter can see.' },\n\n  { name: 'Predict: 60 Ω', mode: 'quiz', section: 3,\n    task: 'Now R is 60 Ω, three times the 20 Ω that just stops the ringing. Which curve will the capacitor\\'s voltage follow?',\n    options: [\n      { label: 'A slow creep up to 24 V, never passing it', right: true, why: 'Right. 60 Ω is well past the 20 Ω that stops the ringing. So it is overdamped: no ringing, just a slow creep.' },\n      { label: 'Ringing, with smaller swings than at 2 Ω', why: 'Ringing needs less resistance than the 20 Ω that stops it. At 60 Ω the resistor takes the energy out before a swing can start. So it creeps.' },\n      { label: 'One swing past 24 V, then it settles', why: 'From rest, even 20 Ω rises without passing 24 V. More resistance only slows it down. So it never passes 24 V: it creeps.' },\n      { label: 'A jump straight to 24 V, then flat', why: 'The capacitor fills with charge through the resistor and the coil. That takes time, so its voltage cannot jump. With this much resistance it climbs slowly.' },\n    ],\n    why: '60 Ω is three times the 20 Ω that just stops the ringing. So it is overdamped: no ringing, and a slower creep than at 20 Ω.',\n    state: { R: 60, ghost: 20, controls: [], readouts: [], ask: 'curve' },\n    foot: 'Each curve starts from rest: the capacitor empty and no current.' },\n\n  { name: 'The rule: the damping ratio', mode: 'explore', section: 4,\n    text: 'How much resistance is enough? One number tells you: the [[damping ratio]], ζ, read \"zeta\". It has no unit.\\n\\nThe rule to remember: `ζ = (R ÷ 2) × √(C ÷ L)`. Read it as: zeta equals half the resistance, times the square root of C over L. Below 1 it rings. At 1 it is critical. Above 1 it creeps.',\n    state: { R: 2, rule: true, controls: ['R'], readouts: ['zeta'] },\n    foot: 'ζ compares two speeds: how fast the swings die away, and how fast it would swing with no resistance.' },\n\n  { name: 'Worked: a filter that rings', mode: 'explore', section: 5,\n    text: 'Say a 24 V supply feeds a filter: a 10 mH choke and a 100 µF capacitor. The choke\\'s winding and the wiring add up to 2 Ω. Does it ring at switch-on?\\n1. Write the rule: ζ = (R ÷ 2) × √(C ÷ L).\\n2. Put in C = 0.0001 F and L = 0.01 H: ζ = (2 ÷ 2) × √(0.0001 ÷ 0.01).\\n3. Halve R, and divide inside the root: ζ = 1 × √0.01.\\n4. Take the root: **ζ = 0.1**. That is well below 1, so it rings.\\n\\nRead the first peak off the graph: about **41.5 V**, far above the 24 V supply.',\n    state: { R: 2, rule: true, peak: true, controls: [], readouts: ['zeta'] },\n    foot: 'So the parts in a lightly damped filter must be rated for that peak, not just for 24 V.' },\n\n  { name: 'Now you: 8 Ω', mode: 'quiz', section: 5,\n    task: 'The same filter now has 8 Ω in the loop. What is ζ?',\n    answer: { value: 0.4, unit: '', decimals: 1, slips: [\n      { value: 0.8, why: 'That uses all of R: 8 × 0.1. The rule halves R first, so (8 ÷ 2) × 0.1.' },\n      { value: 0.04, why: 'That skips the square root: 4 × 0.01. Take the root first: √0.01 = 0.1. Then 4 × 0.1.' },\n      { value: 40, why: 'That turns C ÷ L upside down, giving √100 = 10. In ζ, C goes on top: √(0.0001 ÷ 0.01) = 0.1.' },\n    ] },\n    hint: 'Use ζ = (R ÷ 2) × √(C ÷ L), with C = 0.0001 F and L = 0.01 H.',\n    why: '1. Write the rule: ζ = (R ÷ 2) × √(C ÷ L).\\n2. Put in the numbers: ζ = (8 ÷ 2) × √(0.0001 ÷ 0.01).\\n3. Halve R, and divide inside the root: ζ = 4 × √0.01.\\n4. Take the root: ζ = 4 × 0.1 = **0.4**. Below 1, so it still rings.\\nShortcut: for this filter √(C ÷ L) is 0.1, so ζ is just R ÷ 20.',\n    state: { R: 8, rule: true, controls: [], readouts: ['zeta'], ask: 'zeta' },\n    foot: '8 Ω is an example value.' },\n\n  { name: 'Put it together', mode: 'synthesise', section: 5,\n    text: 'Put it together. Drag R to change ζ. Move the time to follow the energy.\\n\\nAt low ζ the energy swaps back and forth many times. From ζ = 1 up, the voltage never passes 24 V.',\n    read: 'Put it together. Here R is 10 Ω, so ζ is 0.5. The time line sits 3 ms after switch-on.\\n\\nAt low ζ the energy swaps back and forth many times. From ζ = 1 up, the voltage never passes 24 V.',\n    state: { R: 10, cursor: true, t: 3, controls: ['R', 't'], readouts: ['zeta'] },\n    still: { R: 10, t: 3 },\n    foot: 'A real choke\\'s inductance can change with its current, so a real filter only roughly follows these shapes.' },\n\n  { name: 'Damp it more', mode: 'quiz', section: 5,\n    task: 'This filter rings at switch-on. Which one change would damp it more?',\n    options: [\n      { label: 'Put more resistance in the loop', right: true, why: 'Right. R sits on top in ζ = (R ÷ 2) × √(C ÷ L). More R gives a bigger ζ, so it damps more.' },\n      { label: 'Fit a choke with more inductance', why: 'A bigger L damps less. L sits underneath, inside the root, so ζ gets smaller. The coil holds on to its current harder.' },\n      { label: 'Fit a capacitor with less capacitance', why: 'A smaller C damps less. C sits on top, inside the root, so ζ gets smaller with it.' },\n      { label: 'Raise the supply voltage it runs on', why: 'The supply is not in the rule at all. A bigger supply gives a bigger swing, but ζ stays the same. So it rings just as much.' },\n    ],\n    why: 'Read the rule ζ = (R ÷ 2) × √(C ÷ L). R is on top, so more R gives a bigger ζ. C is on top inside the root, so a bigger C damps more too. L is underneath, so a bigger L damps less.',\n    state: { R: 2, rule: true, controls: [], readouts: ['zeta'], ask: 'zeta' },\n    foot: 'In ζ, C is on top. In the critical resistance, 2 × √(L ÷ C), L is on top.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "An RLC circuit switched on",
+  "brief": "The one thing you should see is the capacitor's voltage ringing past 24 V, then settling without overshoot, then creeping, as you raise the resistance.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "ζ = (R ÷ 2) × √(C ÷ L) with 10 mH and 100 µF: √(C ÷ L) = 0.1, so 2 Ω gives 0.1, 20 Ω gives 1, 40 Ω gives 2 and 60 Ω gives 3; critical at R = 2 × √(L ÷ C) = 20 Ω",
+     "ok": true
+    },
+    {
+     "label": "ω0 = 1 ÷ √(LC) = 1000 rad/s, about 159 Hz; at ζ = 0.1 the peaks come 2π ÷ ωd ≈ 6.3 ms apart, and the current is zero at each peak",
+     "ok": true
+    },
+    {
+     "label": "Underdamped at 2 Ω the voltage shoots to 24 × (1 + e^(−πζ ÷ √(1 − ζ²))) ≈ 41.5 V, past the supply; critically damped and overdamped it never passes 24 V, and overdamped is slower",
+     "ok": true
+    },
+    {
+     "label": "From rest it starts at 0 V and 0 A and ends at the supply's 24 V with no current, whatever the resistance",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "R",
+    "t"
+   ],
+   "readouts": [
+    "zeta",
+    "f0",
+    "Rcrit"
+   ],
+   "outputs": [
+    "zeta",
+    "f0",
+    "Rcrit"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Switch it on",
+      "Energy passes back and forth",
+      "At the peak",
+      "The resistor takes energy out",
+      "How fast it swings",
+      "Three ways to settle",
+      "Predict: 60 Ω",
+      "The rule: the damping ratio",
+      "Worked: a filter that rings",
+      "Now you: 8 Ω",
+      "Put it together",
+      "Damp it more"
+     ],
+     "value": 0
+    },
+    {
+     "id": "R",
+     "kind": "control",
+     "label": "Resistance R",
+     "min": 1,
+     "max": 60,
+     "step": 1,
+     "log": false,
+     "value": 2,
+     "shown": false,
+     "snap": [
+      20
+     ]
+    },
+    {
+     "id": "t",
+     "kind": "control",
+     "label": "Time after switching",
+     "min": 0,
+     "max": 40,
+     "step": 0.5,
+     "log": false,
+     "value": 3,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Switch on"
+   ],
+   "answers": [
+    {
+     "id": "kc10",
+     "answer": 0.4,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 4
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:21:45.815Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "The switch-on story (voltage reaches the supply and passes it) is true only with little resistance; the current slows and stops before it reverses; ω0 is the swing rate with no resistance, not the actual one; the slower ringing is textbook-certain (ωd = ω0√(1−ζ²)), so said plainly."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "At 20 Ω the curve is not the quickest to settle on this slider: near 16 Ω (ζ = 0.8) it overshoots slightly but is within 2% of 24 V by about 3.8 ms, against 5.8 ms at 20 Ω. Also \"swings 6.3 ms apart\" means peak to peak, so say peaks."
+   },
+   {
+    "path": "practice.text",
+    "problem": "Damped ringing being a little slower than f0 is textbook-certain (ωd = ω0√(1−ζ²)); say it plainly rather than narrate where it comes from."
+   }
+  ],
+  "notes": [
+   {
+    "path": "explain.text",
+    "problem": "No overshoot size is given; \"more than 24 V\" is true. From rest at ζ = 0.1 the peak is about 41.5 V, 24 × (1 + e^(−πζ/√(1−ζ²))), which matters for a capacitor's voltage rating if a later revision wants it."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

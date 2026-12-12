@@ -1,0 +1,128 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "ζ = (R ÷ 2) × √(C ÷ L) with 10 mH and 100 µF: √(C ÷ L) = 0.1, so 2 Ω gives 0.1, 20 Ω gives 1, 40 Ω gives 2 and 60 Ω gives 3; critical at R = 2 × √(L ÷ C) = 20 Ω",
+        "ok": true
+      },
+      {
+        "label": "ω0 = 1 ÷ √(LC) = 1000 rad/s, about 159 Hz; at ζ = 0.1 the peaks come 2π ÷ ωd ≈ 6.3 ms apart, and the current is zero at each peak",
+        "ok": true
+      },
+      {
+        "label": "Underdamped at 2 Ω the voltage shoots to 24 × (1 + e^(−πζ ÷ √(1 − ζ²))) ≈ 41.5 V, past the supply; critically damped and overdamped it never passes 24 V, and overdamped is slower",
+        "ok": true
+      },
+      {
+        "label": "From rest it starts at 0 V and 0 A and ends at the supply's 24 V with no current, whatever the resistance",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "R",
+      "t"
+    ],
+    "readouts": [
+      "zeta",
+      "f0",
+      "Rcrit"
+    ],
+    "outputs": [
+      "zeta",
+      "f0",
+      "Rcrit"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Switch it on",
+          "Energy passes back and forth",
+          "At the peak",
+          "The resistor takes energy out",
+          "How fast it swings",
+          "Three ways to settle",
+          "Predict: 60 Ω",
+          "The rule: the damping ratio",
+          "Worked: a filter that rings",
+          "Now you: 8 Ω",
+          "Put it together",
+          "Damp it more"
+        ],
+        "value": 0
+      },
+      {
+        "id": "R",
+        "kind": "control",
+        "label": "Resistance R",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "log": false,
+        "value": 2,
+        "shown": false,
+        "snap": [
+          20
+        ]
+      },
+      {
+        "id": "t",
+        "kind": "control",
+        "label": "Time after switching",
+        "min": 0,
+        "max": 40,
+        "step": 0.5,
+        "log": false,
+        "value": 3,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Switch on"
+    ],
+    "answers": [
+      {
+        "id": "kc10",
+        "answer": 0.4,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

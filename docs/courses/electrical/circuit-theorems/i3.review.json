@@ -1,0 +1,76 @@
+{
+ "scores": {
+  "plainWords": 3,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 1 (STEPS[0], 'Read each node from 0 V'); also STEPS[3].task and STEPS[4].text",
+   "problem": "'Turn the load down. VA falls' reads backwards to an electrician. Turning a load down means it draws less, which would lift VA. Here the load's resistance goes down, so it draws more and VA falls. The step also names the reference node without saying how to pick it. The fact-checked rule, pick the node joined to the most sources, is only in the panel. The drawing has the fact-checked layout: each EMF stands on the bottom rail with its resistor above, node A at the top.",
+   "fix": "text: 'Clip your black lead to the bottom rail and call it 0 V. That point is the [[reference node]]. Pick the node joined to the most sources: here the bottom rail touches both. Put the red lead on the top rail, node A. The tag shows that reading, VA: the [[node voltage]] of A.\\n\\nTurn the load's resistance down. It draws more, VA falls, and below 24 V the battery's arrow turns round.' read: the same first paragraph, then 'With the load's resistance turned down to 2 Ω, it draws more and VA falls below 24 V. The battery's arrow turns round: now it helps feed the load.' STEPS[3].task: 'Now you. Say the load's resistance is turned down to 1 Ω, and node A falls to 20 V. What current flows in through the charger's 0.5 Ω?' STEPS[4].text and .read: 'Turn the load.' becomes 'Turn the load's resistance.' Re-measure STEPS[0] (now 422 px)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 1 foot (STEPS[0]); explain part 1; practice, first bullet; sources",
+   "problem": "Safety. Step 1 tells Dan to clip his leads onto a live charger and battery board, with no word on safe test leads. Even at 24 V a battery can drive a huge current into a probe that slips. The practice says 'fused, shrouded probes' but cites nothing, and this module's research.json has no GS38 quote.",
+   "fix": "STEPS[0].foot: 'On a real board this is live testing: use fused test leads and your live-testing procedure.' Explain part 1, after 'Touch the red lead on each node in turn.' add 'On a live board, use fused test leads.[^17]' Practice, first bullet: end it with '[^17]'. Add source 17 to i3.lesson.verified.json and as n=99 to $D/research.json (copied from build/electrical/dc-networks/research.json n=100, already quote-checked): title 'Electrical test equipment for use by electricians GS38', url 'https://www.hse.gov.uk/PUBNS/priced/gs38.pdf', quote 'For voltage detection or measurement, test leads protected by a fuse (or fuses) are recommended when voltmeters and in particular multimeters are used.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 3 (STEPS[2], 'A difference over a resistance')",
+   "problem": "'The charger's 0.5 Ω is 2 S: 2 × (28 − VA).' never says where the 28 comes from: the charger holds the bottom of its 0.5 Ω at 28 V, and the top is at VA. The whole method rests on that link, and the card gives it only in the next step's hint. Nor does it say that 2 × (28 − VA) is the charger's current, or why G helps: you multiply instead of divide.",
+   "fix": "Third paragraph: 'Turn R upside down to get [[conductance]], G = 1 ÷ R, in siemens, S. Then I = G × (V₁ − V₂): you multiply instead of divide. The charger holds the bottom of its 0.5 Ω at 28 V, and the top is at VA. Its 0.5 Ω is 2 S, so its current is 2 × (28 − VA).' Re-measure (now 461 px)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 8 (STEPS[7], 'The quick way')",
+   "problem": "The quick rule '(sum of G at the node) × V = sum of (G × V) at its neighbours' is never read out in words, and 'neighbour' is never explained. The charger's neighbour is not even a drawn node: it is the point inside its box, held at 28 V. A tired reader could not use the rule on a new network from this. It is the shortcut the lesson builds to.",
+   "fix": "Second paragraph: 'The rule: (sum of G at the node) × V = sum of (G × V) at its neighbours. Read it: add up the conductances at the node, and multiply by its voltage. That equals each neighbour's voltage times its G, all added up. A neighbour is the far end of each resistor: here 28 V, 24 V and 0 V. A neighbour at 0 V adds nothing. The line under the drawing is that rule, written straight down.' Re-measure (now 379 px)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 10 (STEPS[9], 'Turn the load')",
+   "problem": "'A smaller load has a bigger G' reads backwards to an electrician: a smaller load draws less. It means a smaller resistance. Then 'Only that G changes in the quick line, so VA falls' skips the link: the sum of G grows while the other side stays at 80, so VA is 80 divided by a bigger number.",
+   "fix": "text: 'Now turn the load's resistance from 12 Ω down to 1 Ω. A smaller resistance has a bigger G. In the quick line, only the load's G changes. The sum of G grows, and the other side stays at 80. So VA = 80 ÷ (2 + 1 + G) falls. At 3 Ω, VA is 24 V and the battery's arrow vanishes. Below that, the battery turns round and helps the charger.' read: 'From 12 Ω down to 1 Ω, the load's G grows. The sum of G grows, and the other side stays at 80. So VA = 80 ÷ (2 + 1 + G) falls. At 3 Ω, VA is 24 V and the battery's arrow vanishes. Below that, the battery turns round and helps the charger.' Re-measure (now 531 px)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 11 (STEPS[10], 'A source between two nodes')",
+   "problem": "A new drawing appears, a bridge, but the words never say what it is: a 12 V supply, four 1 Ω resistors, and a 2 V source from A to B with B on its + side. Step 1's '(12 − VA)' with no G needs the 1 S that is only in the footnote. Step 3's 'VB = VA + 2' needs the + side, which is only in the picture. '2. Gather and halve' is two actions in one line.",
+   "fix": "text: 'What if a source joins two nodes with no resistor of its own? Here a 2 V source joins A to B, + at B. It has no G, so you cannot write its current. Ring A, B and the source as one [[supernode]]. Its current stays inside the ring.\\n1. Balance the ring, in = out: (12 − VA) + (12 − VB) = VA + VB.\\n2. Gather: 24 = 2VA + 2VB. Halve: VA + VB = 12.\\n3. B is on the + side: VB = VA + 2.\\n4. Substitute: 2VA + 2 = 12, so **VA = 5 V** and VB = 7 V.\\nPress Supply only to make the source a plain wire: both then sit at 6 V.' read: the same, with the last line 'Without the source, both would sit at 6 V.' foot: 'A 12 V supply and four 1 Ω resistors: each 1 Ω is 1 S, so each current is its voltage difference.' Re-measure (now 591 px). If it passes 650 px, shorten the last line to 'Supply only makes the source a wire: both sit at 6 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 why (STEPS[3])",
+   "problem": "'3. Cover I: I = G × (V₁ − V₂)' mixes the triangle with the conductance form. Covering I gives V ÷ R, which the drawn triangle shows.",
+   "fix": "'3. Cover I: I = 8 ÷ 0.5 = **16 A**, into node A. With G it is 2 × 8, the same.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain parts 1 and 5",
+   "problem": "Part 5 opens 'Look at step 5 again' and later says 'skip steps 2 to 5'. Beside a card that counts 'Step 8 of 12', 'step 5' could mean the card. Part 1 says 'few loops, use mesh' where i1 says meshes; loops include the outside loop.",
+   "fix": "Part 5: 'Look at step 5 of the worked example again.' and 'Next time, skip the worked example's steps 2 to 5.' Part 1: 'Few nodes, use nodal; few meshes, use mesh.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 6, 7 and 11 (STEPS[5] text, STEPS[6] why, STEPS[10] text)",
+   "problem": "In the sheet, expressions break mid-way: '1 × (24 −' / 'VA)', '80 =' / '3.2VA', '80 − 3VA =' / '0.2VA', '(12 −' / 'VB)'.",
+   "fix": "Write the spaces round − + = inside each short side as no-break spaces (U+00A0), e.g. '(24 − VA)', '(12 − VB)', '80 = 3.2VA'. Keep ordinary spaces after '=' in long chains. Check the sheet."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11]) picture",
+   "problem": "The supply ammeter's letter A, and its reading '15.00 A' once answered, sit just above node A's label. Ammeter A, node A and amps crowd one corner.",
+   "fix": "Optional canvas tweak: draw the bridge's supply ammeter lower on its lead, well below the level of node A's label. Or leave it: the card's words make the question clear."
+  }
+ ],
+ "summary": "Nodal analysis is the strongest of the three in method. The fact-checked layout is right (each EMF on the bottom rail, its resistor above, node A the top). Then a ring with each current written as G × difference, the balance as numbered steps treating VA like an x, and the quick way written straight down. That is the simplest method and is taught as Dan likes. Every typed answer checks: at 1 Ω and 20 V the charger gives 2 × 8 = 16 A; 26.5 V and 2 Ω give 77 ÷ 3.5 = 22 V; 30 V and 1 Ω give 84 ÷ 4 = 21 V; the 0.5 Ω, 3 V bridge gives VA = 6 V, VB = 9 V and 12 + 3 = 15 A. Each slip is a real mistake, and no 'now you' uses numbers the panel beside it works. Cards stay 351 to 633 px at 1440. The words lag the picture in five places, all blocking. 'Turn the load down' and 'a smaller load' mean the opposite to an electrician. The card never says why the bottom rail is chosen (joined to the most sources) or why the charger's end of its 0.5 Ω sits at 28 V. The quick rule's 'neighbours' is never explained. The supernode step changes the drawing without saying what it is. Safety: step 1 has him clip leads on a live board with no fused leads; add a GS38-sourced line. A source is only ever killed on paper. Subscripts (VA in the card, V_A drawn) are consistent and fine. VIR for I = V ÷ R only; no triangle on the nodal equations."
+}

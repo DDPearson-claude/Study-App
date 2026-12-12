@@ -1,0 +1,266 @@
+{
+  "iid": "i2",
+  "title": "Star connection",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the line voltage staying 1.732 times the phase voltage as you slide VP.",
+    "title": "Two phase arrows, one line voltage",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "On the left is the star. Three loads each run from a line, L1, L2 or L3, to the star point in the middle. A neutral runs from the star point. One voltmeter sits across a load and reads the phase voltage, VP. Another sits between two lines and reads the line voltage, VL.\n\nOn the right is the phasor star. Three phase voltage arrows, 230 V long, sit 120° apart. On the subtraction steps, V2 turns round to point the other way. Joined head to tail with V1, it makes a triangle with a 120° angle at the joint. The arrow that closes the triangle is the line voltage.\n\nHalved, the triangle shows its two 30° angles. Each half of the line voltage is cos 30° × 230 = 199.2 V. So the whole line voltage is 398.4 V.\n\nOn the explore steps, a Phase voltage slider sets the length of all three arrows. It runs from 100 V to 260 V, an example range, and opens at 230 V. The line voltage follows at 1.732 times the phase voltage. So the triangle keeps its shape and only changes size.",
+    "ignores": "The arrows are frozen. Real ones turn once each cycle, and the triangle turns with them, keeping its shape. The three phase voltages are exactly equal and exactly 120° apart, as on a healthy supply. Real supply voltages vary a little. The loads are plain boxes, so the picture is the same for heater elements or motor windings.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Example load current, in amps",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "UK phase voltage, line to neutral, in volts",
+        "value": 230,
+        "kind": "constant",
+        "source": 42
+      },
+      {
+        "label": "Phase voltages added as plain numbers, in volts",
+        "value": 460,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap between V1 and V2, in degrees",
+        "value": 120,
+        "kind": "constant",
+        "source": 4
+      },
+      {
+        "label": "Turning an arrow round, in degrees",
+        "value": 180,
+        "kind": "constant"
+      },
+      {
+        "label": "Gap between V1 and turned V2, in degrees",
+        "value": 60,
+        "kind": "computed"
+      },
+      {
+        "label": "Inside angle at the joint, in degrees",
+        "value": 120,
+        "kind": "computed"
+      },
+      {
+        "label": "Angles of a triangle, in degrees",
+        "value": 180,
+        "kind": "constant"
+      },
+      {
+        "label": "Angle left for the other two, in degrees",
+        "value": 60,
+        "kind": "computed"
+      },
+      {
+        "label": "Each base angle, in degrees",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "cos 30°",
+        "value": 0.866,
+        "kind": "constant"
+      },
+      {
+        "label": "Half the line voltage, in volts",
+        "value": 199.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Line voltage from 230 V phase, in volts",
+        "value": 398.4,
+        "kind": "computed"
+      },
+      {
+        "label": "UK nominal line voltage, in volts",
+        "value": 400,
+        "kind": "constant",
+        "source": 9
+      },
+      {
+        "label": "Two times cos 30°",
+        "value": 1.732,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Root three, about",
+        "value": 1.732,
+        "kind": "constant",
+        "source": 6
+      },
+      {
+        "label": "Shift between line and phase voltage, in degrees",
+        "value": 30,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "Line voltage on many ships, in volts",
+        "value": 440,
+        "kind": "constant",
+        "source": 43
+      },
+      {
+        "label": "Star winding voltage on 440 V, in volts",
+        "value": 254,
+        "kind": "computed"
+      },
+      {
+        "label": "Phase voltage slider, lowest, in volts",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "Phase voltage slider, highest, in volts",
+        "value": 260,
+        "kind": "assumed"
+      },
+      {
+        "label": "Phase voltage slider, opening setting, in volts",
+        "value": 230,
+        "kind": "control"
+      },
+      {
+        "label": "Practice: heater element resistance, in ohms",
+        "value": 23,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: 400 V divided by 1.732, in volts",
+        "value": 231,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: element and line current, in amps",
+        "value": 10,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "In a star connection, each load runs from one line to a shared middle point. So each line carries its own load's current. The voltage between two lines is 1.732 times the voltage across one load. That 1.732 is √3, and it comes from drawing the two voltages as arrows.\n\n**1. Each load from a line to the star point**\nHow do you join three loads to a three-phase supply? In a star, one end of each load goes to its own line. The other three ends join at one point in the middle, the star point. Drawn out, the loads make a Y, like a three-pointed star. So this is a [[star connection]]. The neutral, where there is one, runs from the star point.[^13]\nPhase values belong to one load. Line values are what you measure on the lines. The [[phase voltage]], VP, is the voltage across one load, from its line to the star point. The phase current, IP, is the current through one load. The line current, IL, is the current in one line.\n\n**2. The current: each line is in series with its load**\nWhat current does each line carry? Follow one line to its load. Nothing branches off on the way, so the line and its load are in series. Series current is the same all the way round. So the line current is the phase current.[^1]\nThe rule to remember: in star, IL = IP. Read it as \"the line current equals the phase current\". So if one load draws 10 A, a clamp meter on its line reads 10 A. That holds whether the loads are balanced or not.\n\n**3. The voltage between two lines: subtract the arrows**\nWhat does a voltmeter read between L1 and L2? The tempting answer is 230 + 230 = 460 V. That is wrong. You cannot add the two 230 V phase voltages as plain numbers.[^3]\nCall L1's phase voltage V1, and L2's phase voltage V2. Both are measured from the star point. The meter reads how far L1 is above L2. So it reads V1 minus V2, the difference of two arrows 120° apart.[^4] Think of two shelves measured from the floor: the gap is one height minus the other. This difference is the [[line voltage]], VL.\nHow do you subtract an arrow? Minus V2 is just V2 turned round, in antiphase. So turn V2 round, then add it to V1 head to tail. The arrow from the start to the finish is the line voltage.\n\n**4. The 30° triangle: where √3 comes from**\nHow long is that arrow? Turning V2 round swings it 180°. So the 120° gap becomes 180° − 120° = 60°. At the joint, the turned V2 heads off 60° from the line of V1. So the inside angle there is 180° − 60° = 120°. The two 230 V sides are equal, so the other two angles are equal. They share the 60° left over, so each is 30°.\nHalve the triangle down the middle. Each half has a 230 V hypotenuse and a 30° angle. Half of VL is the side next to the 30°. Cover A in CAH: C and H sit side by side, so A = C × H.\n1. Write the rule: half of VL = cos 30° × 230.\n2. Put in cos 30°, which is 0.866: half of VL = 0.866 × 230.\n3. Multiply: half of VL = 199.2 V.\n4. Double it: VL = 2 × 199.2 = 398.4 V.\nThat rounds to 400 V, the UK's nominal line voltage.[^9]\n\n**5. The rule in one line, and the shortcut**\nLook back at the steps: VL = 2 × cos 30° × 230. And 2 × cos 30° = 1.732, which is √3.[^5] So the rule to remember: in a balanced star, VL = √3 × VP.[^2] Read it as \"the line voltage equals root three times the phase voltage\". To go back, divide: VP = VL ÷ √3. The line voltage arrow also sits 30° round from the phase voltage arrow.[^7]\nThe shortcut: \"star: the volts get √3; delta: the amps do\". In star, line and phase currents are equal. The √3 goes on the volts.\nNow you: a motor wound in star on a 440 V supply, as on many ships.[^43] What voltage does each winding get? Answer: VP = 440 ÷ 1.732 = 254 V.\n\n**6. The neutral: two voltages from one supply**\nWhy is a four-wire star supply so useful? It gives two voltages from one set of wires. Single-phase loads go from a line to the neutral, on 230 V.[^42] Three-phase loads go across the lines, on 400 V.[^10] A delta has no star point, so it cannot offer a neutral.[^14]\nWhen does the neutral carry nothing? It carries the three line currents added together. On a balanced star load they add to zero, so the neutral carries no current.[^11] Unequal loads leave some current over, and the neutral carries that.\n\nSo the neutral can be thin: on a balanced star load, it carries little or nothing.\n\n**In a balanced star, line current equals phase current, and line voltage is √3 times phase voltage.[^2]**"
+  },
+  "analogy": {
+    "text": "Two people set off from the same gate. Each walks 230 m in a straight line, with 120° between their paths. How far apart do they end up? They would be 460 m apart only if they walked in opposite directions. In fact they end up about 398 m apart, 1.732 times one walk. The gate is the star point. Each walk is a phase voltage. The gap between the walkers is the line voltage.",
+    "breaks": "The walks are fixed on the ground. A voltage arrow turns round once each cycle, and its value swaps sign every half cycle. The triangle turns with the arrows and keeps its shape, so the gap stays 1.732 times one arrow."
+  },
+  "practice": {
+    "text": "- First, sort your values. Line values are on the lines. Phase values belong to one load.\n- In a balanced star, VL = √3 × VP. For the line voltage, multiply the phase voltage by 1.732.\n- To go back, divide: VP = VL ÷ 1.732.\n- For a load's current, use its phase voltage and the VIR triangle: I = V ÷ R. In star, that is the line current too.\n- Check the answer. A line voltage is less than twice the phase voltage. If you get 460 V from 230 V, you added the numbers.\n\n**Rules of thumb:** a 230 V phase voltage gives 400 V between lines. A 440 V line voltage gives 254 V on each star winding. Star: the volts get √3; delta: the amps do.\n\n**Worked example:** a heater has three 23 Ω elements in star, on a 400 V supply. What does each line carry?\n1. Find each element's voltage. In star it is the phase voltage: VP = 400 ÷ 1.732 = 231 V. That is the 230 V phase voltage you know.\n2. Find its current with the VIR triangle. Cover I, and V sits over R: IP = 231 ÷ 23 = 10 A.\n3. In star the line current is the phase current: IL = IP = 10 A.\nSo a clamp meter on any line reads 10 A.\n\n**Common mistakes**\n- Adding the phase voltages as plain numbers. 230 + 230 = 460 V is wrong. The voltages are 120° apart, so the line voltage is 398 V, called 400 V.\n- Putting the √3 on the current in star. In star the line current equals the phase current.\n- Giving one load the line voltage in star. Each load gets the phase voltage, 230 V on a UK supply.\n- Dividing when you should multiply. In a balanced star, the line voltage is the bigger of the two.\n- Expecting the neutral to carry nothing when the loads differ. It carries the current left over."
+  },
+  "practiceSkills": [
+    "ac-3ph-line"
+  ],
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "sources": [
+    {
+      "n": 1,
+      "title": "Three-phase systems: voltages, Y and delta connections, wire N",
+      "url": "https://edupanda.org/en/theory/circuit-theory/three-phase-systems",
+      "quote": "The phase current (through the phase impedance) is the line current."
+    },
+    {
+      "n": 2,
+      "title": "Three-phase Y and Delta Configurations | Polyphase AC Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-10/three-phase-y-delta-configurations",
+      "quote": "In balanced “Y” circuits, the line voltage is equal to phase voltage times the square root of 3, while the line current is equal to phase current."
+    },
+    {
+      "n": 3,
+      "title": "Three-phase systems: voltages, Y and delta connections, wire N",
+      "url": "https://edupanda.org/en/theory/circuit-theory/three-phase-systems",
+      "quote": "It is the difference of two phasors, not the sum of their RMS values"
+    },
+    {
+      "n": 4,
+      "title": "Three-Phase Power Systems – Electrical_Docs",
+      "url": "https://bthek1.github.io/Electrical_Docs/three_phase_power_systems.html",
+      "quote": "The voltage between two lines is the difference of two phasors 120 degrees apart."
+    },
+    {
+      "n": 5,
+      "title": "Three-Phase Systems - Engineer Underground",
+      "url": "https://engineerunderground.com/resources/electronics/electrical-power/three-phase-systems",
+      "quote": "the voltage between two lines is the difference of two phase voltages, 2 × cos 30° = 1.732 times the phase value."
+    },
+    {
+      "n": 6,
+      "title": "Three-phase electric power | IEEE Technology Navigator",
+      "url": "https://technav.ieee.org/topic/three-phase-electric-power",
+      "quote": "The line-to-line voltage, measured between any two phase conductors, equals the square root of three (approximately 1.732) times the line-to-neutral voltage."
+    },
+    {
+      "n": 7,
+      "title": "Wye & delta connections — Phasor learn",
+      "url": "https://www.phasors.io/learn/wye-delta-connections",
+      "quote": "The two voltages of a three-phase supply differ by √3 in size and 30° in time"
+    },
+    {
+      "n": 9,
+      "title": "UK Three-Phase Voltage: 400V or 415V? Explained · Energy Academy",
+      "url": "https://energyacademyuk.org/courses/electrical-science/three-phase-basics",
+      "quote": "In the UK, a three-phase supply is nominally 400 V measured between any two lines and 230 V from a line to neutral"
+    },
+    {
+      "n": 10,
+      "title": "Three-phase electric power | IEEE Technology Navigator",
+      "url": "https://technav.ieee.org/topic/three-phase-electric-power",
+      "quote": "European low-voltage grids operate at 400 V line-to-line from 230 V line-to-neutral."
+    },
+    {
+      "n": 11,
+      "title": "Three-phase Power Systems | Polyphase AC Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-10/three-phase-power-systems",
+      "quote": "So long as the loads remain balanced (equal resistance, equal currents), the neutral wire will not have to carry any current at all."
+    },
+    {
+      "n": 13,
+      "title": "9.3: Three-Phase Connections",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/09%3A_Polyphase_Power/9.3%3A_Three-Phase_Connections",
+      "quote": "One item to note is that delta-connected systems are always three wire systems while Y-connected systems can make use of a fourth neutral wire (the common point to which all three sources connect)."
+    },
+    {
+      "n": 14,
+      "title": "6.061 Class Notes, Chapter 3: Polyphase Networks",
+      "url": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/c6393a58319200a5344752de0cf47ec4_MIT6_061S11_ch3.pdf",
+      "quote": "It should be noted that the wye connection is at least potentially a four-terminal connection, while the delta connection is inherently three-terminal."
+    },
+    {
+      "n": 42,
+      "title": "The Electricity Safety, Quality and Continuity Regulations 2002",
+      "url": "https://www.legislation.gov.uk/uksi/2002/2665/regulation/27",
+      "quote": "the voltage declared in respect of a low voltage supply shall be 230 volts between the phase and neutral conductors at the supply terminals."
+    },
+    {
+      "n": 43,
+      "title": "Marine Electrical Knowledge",
+      "url": "https://dl.icdst.org/pdfs/files/0309b023f2fa7a4ab585cf0a8e52e732.pdf",
+      "quote": "Most ships have a 3-phase A.C., 3-wire, 440V insulated-neutral system."
+    }
+  ]
+}

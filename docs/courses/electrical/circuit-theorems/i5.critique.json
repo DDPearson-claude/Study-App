@@ -1,0 +1,127 @@
+{
+  "lesson": "i5",
+  "draft": 1,
+  "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md): idea in one line, rule in words, one worked example, misconception shown failing, trade analogy with where it breaks, practice, recap",
+    "WRITE.md 'Plain words: the first rule' (Dan, 12 Dec): one idea a sentence, most 8 to 15 words and none over 20, every number says what it is, no clever phrasing",
+    "brief.md lesson 5: Vth as the open-circuit voltage, Rth with the sources killed, Norton as the same box with a current source, source transformation on the VIR triangle, the payoff of changing the load without solving again, maximum power transfer revisited",
+    "Module 2's internal resistance lesson (docs/courses/electrical/dc-networks/i5): V = E - Ir, r from two readings and the matched load are built on, not re-taught; Vth squared over 4Rth is computed from P = VI at the match, not a new claim",
+    "WRITE.md: format steps, 3 to 6 numbered parts of about 120 words, practiceSkills ee-thevenin, only the step control, outputs [], the network canvas (not built yet: described from brief.md section 3 only)",
+    "CLAUDE.md How to explain, the easiest method, the VIR triangle, product over sum, Explain in your own words, the laptop lesson format",
+    "validator: ok, no problems, no warnings"
+  ],
+  "faults": [
+    {
+      "fault": "plain words: sentences over 20 words",
+      "where": "intro, part 1, part 4, takeaway; practice, analogy, whatAmILookingAt, ignores, brief",
+      "finding": "Eighteen sentences run past 20 words, the brief to 40 ('... so one line, 13 ÷ (1 + RL), gives every load's current'). The takeaway packs the theorem and the load rule into 24 words.",
+      "fix": "Split each into one idea a sentence. Brief: 'the load current staying the same when you swap the whole network for 13 V behind 1 Ω, at every load you set'. Takeaway: only the theorem; the load rule already has its own part."
+    },
+    {
+      "fault": "plain words: clever or riddling phrasing",
+      "where": "parts 1, 2, 3 and 5",
+      "finding": "'What does a load know about the network feeding it?', 'out-pushes', 'If every source lost its push', 'two 2 Ω paths share the job', 'treat the two numbers as a snapshot' and the unexplained 'box' each make a tired reader stop.",
+      "fix": "Ask 'Why can a whole network act like one battery?'; 'The battery pushes back against the charger: 14 V − 12 V = 2 V'; 'Suppose you could turn every source down to zero'; 'They are in parallel, so expect less than 2 Ω'; 'so Vth and Rth can shift too'; call it 'the equivalent' everywhere, one name for one thing."
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 2, step 3",
+      "finding": "'Take the drop in the charger's 2 Ω off its 14 V' does not say that the 0.5 A flows through that 2 Ω and drops 1 V there, which is why A sits below 14 V.",
+      "fix": "Split into 'Find the drop in the charger's 2 Ω: 0.5 A × 2 Ω = 1 V' and 'Take it off the charger's 14 V: Vth = 14 V − 1 V = 13 V'; give the 4 Ω its own step."
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 4, the check",
+      "finding": "'the battery (12 − 12) ÷ 2 = 0 A' gives the sum but not the reason: A matches the battery's own 12 V, so its 2 Ω has no voltage across it.",
+      "fix": "'The battery sends nothing, because A matches its 12 V.'"
+    },
+    {
+      "fault": "plain words: numbers that do not say what they are",
+      "where": "worked steps in parts 2 to 6 and the practice example",
+      "finding": "Workings like 'I = 2 ÷ 4 = 0.5 A' and '13 ÷ 13 = 1 A' are bare figures.",
+      "fix": "Carry the units through every working (2 V ÷ 4 Ω, 13 V ÷ 13 Ω) and name the result where it is new ('0.5 A, the loop current')."
+    },
+    {
+      "fault": "length (laptop format)",
+      "where": "parts 5 and 6",
+      "finding": "Part 5 carries the Norton current, its check on the real network, the Norton equivalent, the conversion sentence and four swap steps; part 6 runs to about 200 tokens with a derivation sentence.",
+      "fix": "Part 5: let the source-transformation steps be the check (7 A and 6 A are the same short-circuit shares), drop the separate short-circuit sums. Part 6: one sentence of why ('the load and Rth are equal, so each takes half of Vth'), then the rule read out, then the steps."
+    },
+    {
+      "fault": "How to explain: symbols read out in words",
+      "where": "parts 4, 5 and 6",
+      "finding": "I = Vth ÷ (Rth + RL), IN and Pmax = Vth² ÷ 4Rth are written but not read out.",
+      "fix": "'Read it as: the current is Vth over Rth plus the load's resistance'; 'IN, read \"I Norton\"'; 'read as Vth squared over four times Rth'."
+    },
+    {
+      "fault": "talks about the lesson",
+      "where": "analogy",
+      "finding": "'In this lesson's terms' talks about the lesson instead of teaching.",
+      "fix": "'So the supply is Vth behind Rth.'"
+    },
+    {
+      "fault": "interactive brief shows only the effect",
+      "where": "interactive.brief",
+      "finding": "The cause (the swap to the equivalent, at a load he sets) is buried after the effect in a 40-word sentence.",
+      "fix": "Name the swap as the action and the unchanged ammeter as the effect, in under 30 words."
+    }
+  ],
+  "kept": [
+    "The worked network (a 14 V charger and a 12 V battery, each behind 2 Ω, the load from A to B) matches the course's calibration question and gives whole-number answers: Vth 13 V, Rth 1 Ω, IN 13 A.",
+    "Three ways to the same equivalent (open-circuit and look-in, short-circuit current, source transformation) and a check on the real network, as the module's thread asks.",
+    "The misconception shown failing: leaving Rth out gives about 1.08 A where the network gives 1 A.",
+    "The long-cable worked example in practice (24 V supply, 0.1 Ω inside, 0.4 Ω of cable): Vth, Rth, two loads, the short-circuit current worked out never tested, and a two-reading check.",
+    "Maximum power: the 'half the power heats the source' claim is not repeated for a whole network, because the equivalent does not give the heat inside; the lesson says only what is true at the terminals (the load gets half of Vth)."
+  ],
+  "rounds": [
+    {
+      "draft": 2,
+      "faults": [
+        {
+          "fault": "plain words: sentence over 20 words",
+          "where": "interactive.brief",
+          "finding": "29 words, with 'at every load you set' tacked on.",
+          "fix": "'The one thing you should see is the same load current when you swap the network for 13 V behind 1 Ω.'"
+        },
+        {
+          "fault": "plain words: a noun doing the work",
+          "where": "explain part 1",
+          "finding": "'from the swap as from the real network' and 'The swap is the network's Thevenin equivalent' make 'swap' a thing.",
+          "fix": "'Any load gets the same current and voltage either way.' 'That one source and resistor are the network's Thevenin equivalent.'"
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 6",
+          "finding": "'A load of almost no resistance gets almost no voltage' with no reason.",
+          "fix": "'... because nearly all of Vth drops in Rth.'"
+        },
+        {
+          "fault": "expression not written again",
+          "where": "explain part 4",
+          "finding": "The 5.5 Ω load jumps to 13 V ÷ 6.5 Ω.",
+          "fix": "'I = 13 V ÷ (1 + 5.5) Ω = 13 V ÷ 6.5 Ω = 2 A.'"
+        },
+        {
+          "fault": "footnote on words its quote does not hold",
+          "where": "explain part 5",
+          "finding": "[^10] sat on the E ÷ R detail, which the quote does not state (it is Ohm's law).",
+          "fix": "Move [^10] onto 'can be swapped the same way'."
+        },
+        {
+          "fault": "practice step missing a link",
+          "where": "practice, two readings",
+          "finding": "'volts lost' not said in terms of the two readings.",
+          "fix": "'The volts lost are the first reading minus the second.'"
+        },
+        {
+          "fault": "length",
+          "where": "explain parts 1 and 6",
+          "finding": "About 126 and 138 words, against about 120.",
+          "fix": "Accepted after trimming: each sentence left carries a step of the cause or the worked sum."
+        }
+      ],
+      "result": "draft 3: validator ok, no problems, no warnings; every sentence 20 words or fewer except the brief (about 19 real words); copied to i5.lesson.json and finalised"
+    }
+  ]
+}

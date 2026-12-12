@@ -1,0 +1,82 @@
+{
+ "scores": {
+  "plain_words": 4,
+  "idea_lands": 4,
+  "why_complete": 3,
+  "canvas_shows_cause": 4,
+  "trade_comparison_honest": 5,
+  "nothing_invented": 5,
+  "reads_as_pleasure": 4,
+  "broken_down": 4,
+  "blueprint": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 5 (Sizing the capacitor)",
+   "problem": "A link is missing. The card goes from 'the upright is the base times tan φ' straight to Qc = P × (tan φ1 − tan φ2). It never says the VAr now are P × tan φ1, the VAr to keep are P × tan φ2, and the capacitor gives the difference.",
+   "fix": "Text: 'How many VAr does the capacitor need? On the power triangle, the upright is the base times tan φ. That's TOA: cover O, and T and A sit side by side.\\n\\nSo the VAr now are P × tan φ1. The VAr you want to keep are P × tan φ2. The capacitor gives the difference. The rule to remember: `Qc = P × (tan φ1 − tan φ2)`. φ1 is the angle now, and φ2 the angle you want.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 10 (Never over-correct)",
+   "problem": "'So aim a little under 1' does not follow from 'a leading power factor wastes as much'. Why not exactly 1? The step that loads change, and a capacitor sized for 1 then leads, is missing. Over-correction is not named as a fault in plain words, and 'wastes' does not say what is wasted.",
+   "fix": "Second paragraph: 'Too many stages is a fault. A leading power factor heats the cables just as much as a lagging one. And a load's VAr fall when it runs light, which tips a big capacitor into leading. So aim a little under 1, such as 0.95. Never fit more VAr than the load's own.' Keep the first paragraph and the foot."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 11 (Last one: four stages)",
+   "problem": "The picture shows the whole answer while the question is open: the slope drawn below the base, labelled 'S 115 VA', beside 'P 69 W'. 69 ÷ 115 = 0.6, leading, can be read straight off.",
+   "fix": "State: { circuit: 'pfc', n: 4, ask: 'lead', controls: [], readouts: ['I', 'pf'] }. This hides the supply current, S and φ, and shows 'which way ?' until he answers. Pair it with the canvas change in the next finding."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 9 (Too many stages), canvas pfc ask 'lead'",
+   "problem": "The 'lead' ask hides the slope, but the capacitor's magenta arrow still ends visibly below the base. On the left its current's tip sits above V. Where the slope goes can be read off the picture.",
+   "fix": "In drawPfc, while hideDir: leave out the capacitor's arrows on both pictures, and the join line. Put its label ('capacitor 138 VAr') beside the top of the fitting's arrow, not at the arrow's end (its usual spots sit at endY, which gives the end away). After the answer, draw everything as now. Step 11 uses the same change."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 3 (Does the fitting notice?), step 2 and explain intro",
+   "problem": "The answer is shown before he answers. Step 2's power triangle, one stage in, labels the base 'P 69 W'. The explanation's opening paragraph, in view beside the question at section 1, says 'The load still does the same work.' The foot points at the unchanged base too.",
+   "fix": "Step 2 state: add triangle: false (its words are about the currents). Delete 'The load still does the same work.' from the opening paragraph of explain.text (part 2 and the bold summary keep it). Step 3 foot: 'One stage is 46 VAr.' Better still, ask before he plays: step 1 without the slider (controls: [], 'In a moment you will switch in capacitor stages across it.'), so the slider first comes on step 4."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (The energy swaps on the spot)",
+   "problem": "'So the energy swaps between them, and less current flows along the supply cable.' It skips why the swap means less current.",
+   "fix": "'So the energy swaps between them, close to the fitting. The supply cable no longer carries it back and forth. So less current flows in the cable.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (What falls, what stays)",
+   "problem": "'and the power factor rises' skips the link: power factor is P ÷ S.",
+   "fix": "'So the upright shrinks, and the slope shrinks with it. Power factor is P ÷ S, so it rises.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (Why suppliers care)",
+   "problem": "'charge a large user more below 0.9' leaves out what is below 0.9. 'Some set it as high as 0.95' has an unclear 'it'.",
+   "fix": "'So suppliers often charge a large user more when the power factor is below 0.9. Some draw that line at 0.95.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas (pfc), steps 1, 4, 8, 10 at 3 or 4 stages, and steps 9 and 11 after the answer",
+   "problem": "'P 69 W' touches the teal upright when the slope is below the base. The join line at the top of the upright shows as two specks beside the arrowhead.",
+   "fix": "When the slope is below the base, end P's label about 10 units left of the upright (anchor 'end' at xt − off − 10). Draw the join line only where no arrowhead covers it."
+  },
+  {
+   "severity": "polish",
+   "where": "canvas (pfc), phasor left out",
+   "problem": "The power triangle is small, about 100 of 560 units wide, with the right half empty. It reads, but it is cramped for the picture the lesson is about.",
+   "fix": "When phasor is false, scale the power triangle up (about 1.6 times kp) and centre it."
+  },
+  {
+   "severity": "polish",
+   "where": "practice (ee-pfc drill)",
+   "problem": "Level 3 of the ee-pfc drill asks for the capacitance in μF, using X_C = V² ÷ Qc. The lesson never teaches it.",
+   "fix": "Add to practice.text: 'To size the capacitor in microfarads, first find its reactance. For a capacitor, Q = V × I and I = V ÷ XC. So XC = V² ÷ Qc. Then C = 1 ÷ (2πf × XC).'"
+  }
+ ],
+ "summary": "The lesson is well built. A part added cuts the current, the energy swaps on the spot, the watts stay, the TOA triangle (O = T × A, single values) gives the bracket rule, and a numbered worked example follows. Then suppliers, and over-correction. Keeping the 0.9 worked example in words is right: the foot says plainly why it falls between stages. Not given away: the Practice tab's 'Twice the load's kVAr gives the same poor power factor, only leading' is the general rule behind the last question. It sits on a tab he opens for drills, not beside the card, and it is a rule of thumb worth having, so keep it. But the card's own pictures give away three of its four questions: P 69 W one stage in, before step 3; the capacitor arrow ending below the base on step 9; S 115 VA below the base on step 11. The sizing rule and 'aim a little under 1' each skip a link. Over-correction should be named a fault plainly. Softer: the slider on steps 1, 4 and 8 runs to 4 stages, so he may already have read '0.60 leading' (the range is fixed per lesson). The 'S at 2 stages' clash is avoided: every slider step is triangle-only. Facts, sources and numbers check out. 230 V and 50 Hz throughout, and 60 Hz only as 'many ships'."
+}
