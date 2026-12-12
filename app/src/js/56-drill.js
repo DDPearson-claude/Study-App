@@ -4456,7 +4456,7 @@
   function relLines(l, mur, A, who) {
     var bot = MU0 * mur * A, S = l / bot;
     return { S: S, lines: ['Use the rule S = l ' + DIV + ' (µ0 ' + TIMES + ' µr ' + TIMES + ' A)' + (who ? ' for the ' + who : '') + '. Multiply the bottom first: ' + MU0s + ' ' + TIMES + ' ' + num(mur) + ' ' + TIMES + ' ' + num(A) + ' = ' + sci(bot, 5) + '.',
-      'Divide: S' + (who ? '_' + who.split(' ')[0] : '') + ' = ' + num(l) + ' ' + DIV + ' (' + sci(bot, 5) + ') = ' + trim(S, 0) + ' A/Wb.'] };
+      'Divide: S' + (who ? '_' + who.split(' ')[0] : '') + ' = ' + num(l) + ' ' + DIV + ' (' + sci(bot, 5) + ') = ' + trim(S, 0) + ' At/Wb.'] };
   }
   skill('ee-tx', 'ee-reluctance', 'Reluctance and the magnetic circuit', { calc: true, hint: formula('S = l ' + DIV + ' (µ0 ' + TIMES + ' µr ' + TIMES + ' A), with l in m, A in m² and µ0 = ' + MU0s + ' H/m.  Air has µr = 1.  ' + FLUX + ' = MMF ' + DIV + ' S, by the triangle: MMF on top, ' + FLUX + ' and S side by side') }, function (L, R) {
     var MUR = [400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000], AC = [2, 2.5, 4, 5, 6, 8, 10, 12, 16, 20], S, F, phi, lcm, Acm, mur, o;
@@ -4465,21 +4465,21 @@
       S = R.int(2, 40) * 50000; var w = R.pick(['phi', 'F', 'S']);
       if (w === 'phi') {
         F = R.int(2, 40) * 50; phi = F / S;
-        return number('A magnetic circuit has a reluctance of ' + num(S) + ' A/Wb. A coil drives an MMF of ' + F + ' At round it. Find the flux, in mWb.' + dpNote(3), phi * 1000, { dp: 3, unit: 'mWb', v: 'phi', g: { S: S, F: F } },
+        return number('A magnetic circuit has a reluctance of ' + num(S) + ' At/Wb. A coil drives an MMF of ' + F + ' At round it. Find the flux, in mWb.' + dpNote(3), phi * 1000, { dp: 3, unit: 'mWb', v: 'phi', g: { S: S, F: F } },
           ['Cover ' + FLUX + ' in the triangle. MMF sits over S, so divide: ' + FLUX + ' = ' + F + ' ' + DIV + ' ' + num(S) + ' = ' + sig(phi, 6) + ' Wb.', down(phi, 'Wb', 'mWb', 3)]);
       }
       phi = R.int(1, 40) / 4; F = phi / 1000 * S;
-      if (w === 'F') return number('A flux of ' + num(phi) + ' mWb flows round a magnetic circuit whose reluctance is ' + num(S) + ' A/Wb. What MMF drives it?' + dpNote(1), F, { dp: 1, unit: 'At', v: 'F', g: { S: S, phi: phi } },
+      if (w === 'F') return number('A flux of ' + num(phi) + ' mWb flows round a magnetic circuit whose reluctance is ' + num(S) + ' At/Wb. What MMF drives it?' + dpNote(1), F, { dp: 1, unit: 'At', v: 'F', g: { S: S, phi: phi } },
         [up(phi, 'mWb', 'Wb'), 'Cover MMF in the triangle. ' + FLUX + ' and S sit side by side, so multiply: MMF = ' + times(phi / 1000, S) + ' = ' + num(F, 1) + ' At.']);
-      return number('An MMF of ' + num(F) + ' At drives a flux of ' + num(phi) + ' mWb round a magnetic circuit. Find its reluctance.', S, { dp: 0, unit: 'A/Wb', v: 'S', g: { F: F, phi: phi } },
-        [up(phi, 'mWb', 'Wb'), 'Cover S in the triangle. MMF sits over ' + FLUX + ', so divide: S = ' + num(F) + ' ' + DIV + ' ' + trim(phi / 1000, 9) + ' = ' + num(S, 0) + ' A/Wb.']);
+      return number('An MMF of ' + num(F) + ' At drives a flux of ' + num(phi) + ' mWb round a magnetic circuit. Find its reluctance.', S, { dp: 0, unit: 'At/Wb', v: 'S', g: { F: F, phi: phi } },
+        [up(phi, 'mWb', 'Wb'), 'Cover S in the triangle. MMF sits over ' + FLUX + ', so divide: S = ' + num(F) + ' ' + DIV + ' ' + trim(phi / 1000, 9) + ' = ' + num(S, 0) + ' At/Wb.']);
     }
     lcm = R.int(8, 60); Acm = R.pick(AC); mur = R.pick(MUR);
     var ring = 'An iron ring has a mean length of ' + lcm + ' cm and a cross-section of ' + num(Acm) + ' cm². Its relative permeability is ' + mur + '.';
     if (L === 2) {
       o = relLines(lcm / 100, mur, Acm / 1e4);
-      if (R.bool()) return number(ring + mu0Given + ' Find its reluctance, in kA/Wb.' + dpNote(1), o.S / 1000, { dp: 1, unit: 'kA/Wb', v: 'ring', g: { l: lcm, A: Acm, mur: mur } },
-        cmLines(lcm, Acm).concat(o.lines, [up(o.S, 'A/Wb', 'kA/Wb', 1)]));
+      if (R.bool()) return number(ring + mu0Given + ' Find its reluctance, in kAt/Wb.' + dpNote(1), o.S / 1000, { dp: 1, unit: 'kAt/Wb', v: 'ring', g: { l: lcm, A: Acm, mur: mur } },
+        cmLines(lcm, Acm).concat(o.lines, [up(o.S, 'At/Wb', 'kAt/Wb', 1)]));
       var N, I, B;
       do { lcm = R.int(8, 60); Acm = R.pick(AC); mur = R.pick(MUR); N = R.int(2, 40) * 25; I = R.int(1, 20) / 4; o = relLines(lcm / 100, mur, Acm / 1e4); B = N * I / o.S / (Acm / 1e4); } while (B < 0.2 || B > 1.5);
       phi = N * I / o.S;
@@ -4500,9 +4500,9 @@
     }
     var A = Acm / 1e4, oi = relLines(lcm / 100, mur, A, 'iron'), og = relLines(g / 1000, 1, A, 'gap'), St = oi.S + og.S;
     var gapM = 'Turn the gap into m. Divide by 1000: ' + num(g) + ' ' + DIV + ' 1000 = ' + num(g / 1000) + ' m.';
-    var add = 'The two are in series, so add them: S = ' + trim(oi.S, 0) + ' + ' + trim(og.S, 0) + ' = ' + trim(St, 0) + ' A/Wb.';
-    if (w3 === 'total') return number(core + mu0Given + ' Find the total reluctance, in kA/Wb.' + dpNote(1), St / 1000, { dp: 1, unit: 'kA/Wb', v: 'total', g: { l: lcm, A: Acm, mur: mur, gap: g } },
-      cmLines(lcm, Acm).concat(oi.lines, [gapM], og.lines, [add, up(St, 'A/Wb', 'kA/Wb', 1)]));
+    var add = 'The two are in series, so add them: S = ' + trim(oi.S, 0) + ' + ' + trim(og.S, 0) + ' = ' + trim(St, 0) + ' At/Wb.';
+    if (w3 === 'total') return number(core + mu0Given + ' Find the total reluctance, in kAt/Wb.' + dpNote(1), St / 1000, { dp: 1, unit: 'kAt/Wb', v: 'total', g: { l: lcm, A: Acm, mur: mur, gap: g } },
+      cmLines(lcm, Acm).concat(oi.lines, [gapM], og.lines, [add, up(St, 'At/Wb', 'kAt/Wb', 1)]));
     var N3 = R.int(4, 40) * 50, I3 = R.int(1, 20) / 4, F3 = N3 * I3, ph3 = F3 / St;
     return number(core + ' A coil of ' + N3 + ' turns on it carries ' + num(I3) + ' A.' + mu0Given + ' Find the flux, in mWb.' + dpNote(3), ph3 * 1000, { dp: 3, unit: 'mWb', v: 'flux', g: { l: lcm, A: Acm, mur: mur, gap: g, N: N3, I: I3 } },
       cmLines(lcm, Acm).concat(oi.lines, [gapM], og.lines, [add, 'Cover MMF in the triangle. N and I sit side by side, so multiply: MMF = ' + N3 + ' ' + TIMES + ' ' + num(I3) + ' = ' + num(F3) + ' At.',
@@ -4549,9 +4549,9 @@
         FLUX + '₂ = ' + num(ph) + ' ' + TIMES + ' ' + f1 + ' ' + DIV + ' ' + f2 + ' = ' + num(ph2, 2) + ' mWb.',
         f2 < f1 ? 'The flux rises at the lower frequency, so the core runs nearer saturation and hotter.' : 'The flux falls at the higher frequency, so the core runs further from saturation.']);
   });
-  skill('ee-tx', 'ee-tx-reflect', 'A load seen from the primary', { calc: true, hint: formula('Z_p = Z_s ' + TIMES + ' (N_1 ' + DIV + ' N_2)².  The turns ratio is the voltage ratio: N_1 ' + DIV + ' N_2 = V_1 ' + DIV + ' V_2.  The current steps the other way: I_p = I_s ' + TIMES + ' N_2 ' + DIV + ' N_1') }, function (L, R) {
+  skill('ee-tx', 'ee-tx-reflect', 'A load seen from the primary', { calc: true, hint: formula('Z_1 = Z_2 ' + TIMES + ' (N_1 ' + DIV + ' N_2)².  The turns ratio is the voltage ratio: N_1 ' + DIV + ' N_2 = V_1 ' + DIV + ' V_2.  The current steps the other way: I_1 = I_2 ' + TIMES + ' N_2 ' + DIV + ' N_1') }, function (L, R) {
     var ZS = [2, 4, 5, 8, 10, 12, 15, 16, 20, 25, 50], N1, N2, Z, k;
-    var ruleZ = function (Z, k2, Zp, dp) { return 'Use the rule Z_p = Z_s ' + TIMES + ' (N_1 ' + DIV + ' N_2)²: Z_p = ' + num(Z) + ' ' + TIMES + ' ' + trim(k2, 4) + ' = ' + (dp == null ? trim(Zp, 4) : num(Zp, dp)) + ' ' + OHM + '.'; };
+    var ruleZ = function (Z, k2, Zp, dp) { return 'Use the rule Z_1 = Z_2 ' + TIMES + ' (N_1 ' + DIV + ' N_2)²: Z_1 = ' + num(Z) + ' ' + TIMES + ' ' + trim(k2, 4) + ' = ' + (dp == null ? trim(Zp, 4) : num(Zp, dp)) + ' ' + OHM + '.'; };
     if (L === 1) {
       N2 = R.int(2, 30) * 10; k = R.pick([2, 3, 4, 5, 10, 0.5, 0.25]); N1 = N2 * k; Z = R.pick(ZS);
       return number('A transformer has ' + N1 + ' turns on its primary and ' + N2 + ' on its secondary. ' + an(num(Z) + ' ' + OHM) + ' load sits on the secondary. What impedance does the primary see?', Z * k * k,
@@ -4570,11 +4570,11 @@
       var heat = R.int(2, 40), Is = V2 / heat, Ip = Is * V2 / V1;
       return number('A ' + V1 + ' V to ' + V2 + ' V transformer feeds ' + an(heat + ' ' + OHM, true) + ' heater on its secondary. Taking the transformer as ideal, find its primary current.' + dpNote(3), Ip,
         { dp: 3, unit: 'A', v: 'Ip', g: { V1: V1, V2: V2, R: heat } },
-        [ohmR(V2, heat, 'I_s', Is), 'The current steps the other way to the voltage. Use the rule I_p = I_s ' + TIMES + ' V_2 ' + DIV + ' V_1.', 'I_p = ' + trim(Is, 4) + ' ' + TIMES + ' ' + V2 + ' ' + DIV + ' ' + V1 + ' = ' + num(Ip, 3) + ' A.']);
+        [ohmR(V2, heat, 'I_2', Is), 'The current steps the other way to the voltage. Use the rule I_1 = I_2 ' + TIMES + ' V_2 ' + DIV + ' V_1.', 'I_1 = ' + trim(Is, 4) + ' ' + TIMES + ' ' + V2 + ' ' + DIV + ' ' + V1 + ' = ' + num(Ip, 3) + ' A.']);
     }
     var Zs = R.pick([2, 4, 8, 15, 16, 32, 50, 75]), Zp = R.pick([100, 150, 200, 300, 450, 600, 800, 1000, 1200, 2000]), q = Zp / Zs, rt = Math.sqrt(q);
     var lead = 'A signal source works best into ' + Zp + ' ' + OHM + '. Its load is ' + Zs + ' ' + OHM + ', so a transformer is put between them to make the load look like ' + Zp + ' ' + OHM + '.';
-    var lines = ['Turn the rule round: (N_1 ' + DIV + ' N_2)² = Z_p ' + DIV + ' Z_s.', 'Divide: ' + Zp + ' ' + DIV + ' ' + Zs + ' = ' + trim(q, 4) + '.', 'Take the square root: N_1 ' + DIV + ' N_2 = ' + ROOT + trim(q, 4) + ' = ' + trim(rt, 4) + '.'];
+    var lines = ['Turn the rule round: (N_1 ' + DIV + ' N_2)² = Z_1 ' + DIV + ' Z_2.', 'Divide: ' + Zp + ' ' + DIV + ' ' + Zs + ' = ' + trim(q, 4) + '.', 'Take the square root: N_1 ' + DIV + ' N_2 = ' + ROOT + trim(q, 4) + ' = ' + trim(rt, 4) + '.'];
     if (R.bool()) return number(lead + ' What turns ratio N_1 ' + DIV + ' N_2 does it need?' + dpNote(2), rt, { dp: 2, v: 'match', g: { Zp: Zp, Zs: Zs } }, lines.slice(0, 2).concat(['Take the square root: N_1 ' + DIV + ' N_2 = ' + ROOT + trim(q, 4) + ' = ' + num(rt, 2) + '.']));
     N1 = R.int(4, 40) * 50;
     return number(lead + ' Its primary has ' + N1 + ' turns. How many turns does its secondary need?' + dpNote(0).replace('0 decimal places', 'the nearest whole turn'), N1 / rt, { dp: 0, unit: 'turns', v: 'N2', g: { Zp: Zp, Zs: Zs, N1: N1 } },
