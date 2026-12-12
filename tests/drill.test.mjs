@@ -30,9 +30,9 @@ const typed = (p) => (p.kind === 'fraction' ? p.answer.replace('−', '-') : p.k
 // An expression as the problems write it, typed the way he would: x^2, a plain minus, no spaces.
 const asTyped = (t) => t.replace(/\^\{(\d)\}/g, '^$1').replace(/−/g, '-').replace(/\s+/g, '');
 
-test('the menu: sixteen groups, every skill named once, with a rule or formula to show', () => {
-  assert.equal(D.groups.length, 16);
-  assert.deepEqual([...D.groups.slice(9).map((g) => g.id)], ['me-maths', 'me-mech', 'me-elec', 'ee-dc', 'ee-net', 'ee-em', 'ee-ac']);
+test('the menu: twenty groups, every skill named once, with a rule or formula to show', () => {
+  assert.equal(D.groups.length, 20);
+  assert.deepEqual([...D.groups.slice(9).map((g) => g.id)], ['me-maths', 'me-mech', 'me-elec', 'ee-dc', 'ee-net', 'ee-em', 'ee-ac', 'ee-1ph', 'ee-thm', 'ee-3ph', 'ee-mat']);
   for (const g of D.groups) assert.ok(g.skills.length > 0, g.id);
   assert.ok(skills.length >= 40, 'about forty skills in the first batch');
   assert.equal(new Set(skills.map((s) => s.id)).size, skills.length);
@@ -230,6 +230,91 @@ const again = {
     near(p, { peak: pk, rms: 0.707 * pk, p2p: 2 * pk, avg: 0.637 * pk, p2pR: 2 * pk, avgR: 0.637 * pk, rmsP2P: 0.707 * pk, ff: 0.707 / 0.637, cf: 1 / 0.707, meter: 1.11 * g.avg }[p.v], at);
   },
   'ee-phase': (p, g, at) => near(p, { phi: 360 * g.dt / g.T, 'phi-f': 360 * g.dt / (1000 / g.f), signed: 360 * (g.t1 - g.t2) * g.f / 1000, dt: g.phi / 360 * 1000 / g.f, div: 360 * g.d / g.cyc }[p.v], at),
+  // The electrical curriculum, Modules 5 to 8: by other routes where there is one (nodal analysis for
+  // the loop, mesh and superposition networks, a brute-force network for Thevenin, R ÷ 2πL for the
+  // bandwidth, the identity ζ = R ÷ R_crit, cos(30° ∓ φ) for the wattmeters).
+  'ee-civil': (p, g, at) => near(p, { phase: g.cap ? 90 : -90, ms: 1000 / g.f / 4, next: g.t0 + (g.later ? 1 : -1) * 1000 / g.f / 4, scope: (g.leads ? 1 : -1) * 360 * g.dt * g.f / 1000, freq: 1000 / (4 * g.dt) }[p.v], at),
+  'ee-par-ac': (p, g, at) => {
+    const X = g.X != null ? g.X : g.L != null ? TAU * g.f * g.L / 1000 : 1 / (TAU * g.f * g.C * 1e-6);
+    if (p.v === 'IX') return near(p, Math.sqrt(g.I ** 2 - (g.V / g.R) ** 2), at);
+    near(p, { I: g.V * Math.sqrt(1 / g.R ** 2 + 1 / X ** 2), phi: Math.atan(g.R / X) * 180 / Math.PI, pf: X / Math.hypot(g.R, X) }[p.v], at);
+  },
+  'ee-resonance': (p, g, at) => near(p, {
+    fr: g.L && g.C ? 1 / (TAU * Math.sqrt(g.L / 1000 * g.C * 1e-6)) : 0, I: g.V / g.R, Q: TAU * g.f * g.L / 1000 / g.R, bw: g.R / (TAU * g.L / 1000),
+    VC: TAU * g.f * g.L / 1000 * g.V / g.R, C: 1e6 / ((TAU * g.f) ** 2 * g.L / 1000) }[p.v], at),
+  'ee-pfc': (p, g, at) => {
+    const kvar = g.P * (Math.tan(Math.acos(g.p1)) - Math.tan(Math.acos(g.p2)));
+    near(p, { Q: kvar, Ib: g.P * 1000 / (g.V * g.p1), Ia: g.P * 1000 / (g.V * g.p2), fall: g.P * 1000 / g.V * (1 / g.p1 - 1 / g.p2),
+      C: kvar * 1000 / (TAU * g.f * g.V ** 2) * 1e6, Cq: g.Q * 1000 / (TAU * g.f * g.V ** 2) * 1e6 }[p.v], at);
+  },
+  'ee-twoloop': (p, g, at) => {
+    const V = (g.E1 / g.R1 + g.E2 / g.R2) / (1 / g.R1 + 1 / g.R2 + 1 / g.R3);
+    near(p, { I1: (g.E1 - V) / g.R1, I2: (g.E2 - V) / g.R2, I3: V / g.R3 }[g.ask], at);
+  },
+  'ee-mesh': (p, g, at) => {
+    // The same network by nodal analysis: the shared R_3's top node at V, the right source driving down its side.
+    const V = (g.E1 / g.R1 - g.E2 / g.R2) / (1 / g.R1 + 1 / g.R2 + 1 / g.R3), I1 = (g.E1 - V) / g.R1, I2 = (V + g.E2) / g.R2;
+    near(p, { I1: I1, I2: I2, I3: Math.abs(V / g.R3) }[g.ask], at);
+  },
+  'ee-nodal': (p, g, at) => {
+    // Superposition: each source's share of the node voltage with the other killed.
+    const par = (a, b) => a * b / (a + b), V = g.E1 * par(g.R2, g.R3) / (g.R1 + par(g.R2, g.R3)) + g.E2 * par(g.R1, g.R3) / (g.R2 + par(g.R1, g.R3));
+    near(p, p.v === 'V' ? V : p.v === 'I1' ? (g.E1 - V) / g.R1 : V / g.R3, at);
+  },
+  'ee-superpos': (p, g, at) => {
+    const s = g.opp ? -1 : 1, e2 = g.only === 1 ? 0 : s * g.E2, e1 = g.only === 2 ? 0 : g.E1;
+    near(p, Math.abs((e1 / g.R1 + e2 / g.R2) / (1 / g.R1 + 1 / g.R2 + 1 / g.R3) / g.R3), at);
+  },
+  'ee-thevenin': (p, g, at) => {
+    const par = (a, b) => a * b / (a + b), Is = g.E / (g.R1 + par(g.R2, g.R3 + g.RL)), IL = (g.E - Is * g.R1) / (g.R3 + g.RL);
+    const Isc = g.E / (g.R1 + (g.R3 ? par(g.R2, g.R3) : 0)) * (g.R3 ? g.R2 / (g.R2 + g.R3) : 1);
+    near(p, { Vth: g.E * g.R2 / (g.R1 + g.R2), Rth: par(g.R1, g.R2) + g.R3, IL: IL, IN: Isc, VL: IL * g.RL }[p.v], at);
+  },
+  'ee-ydelta': (p, g, at) => {
+    if (p.v === 'delta') { const a = { A: g.ra, B: g.rb, C: g.rc }, [x, y] = g.side.split(''), z = 'ABC'.replace(x, '').replace(y, ''); return near(p, a[x] + a[y] + a[x] * a[y] / a[z], at); }
+    const S = g.ab + g.bc + g.ca;
+    near(p, { A: g.ab * g.ca, B: g.ab * g.bc, C: g.bc * g.ca }[g.X] / S, at);
+  },
+  'ee-jz': (p, g, at) => {
+    const r = g.r != null ? g.r : g.r1 + g.r2, x = g.x != null ? g.x : g.x1 + g.x2;
+    near(p, { Z: Math.hypot(r, x), sZ: Math.hypot(r, x), phi: Math.atan2(x, r) * 180 / Math.PI, sphi: Math.atan2(x, r) * 180 / Math.PI, sI: g.V / Math.hypot(r, x) }[p.v], at);
+  },
+  'ee-damping': (p, g, at) => {
+    if (p.v === 'Rc') return near(p, 2 * Math.sqrt(g.L / g.C), at);
+    const Rcrit = 2 * Math.sqrt(g.L / 1000 / (g.C * 1e-6));
+    near(p, p.v === 'z' ? g.R / Rcrit : g.z * Rcrit, at);
+  },
+  'ee-3ph-gen': (p, g, at) => {
+    if (p.v === 'sum') return near(p, -(g.v1 + g.v2), at);
+    const pk = p.v === 'line' ? g.VL / R3 * Math.SQRT2 : g.pk;
+    near(p, pk * Math.sin((g.th - 120 * (g.n - 1)) * Math.PI / 180), at);
+  },
+  'ee-neutral': (p, g, at) => {
+    // The phasor sum itself, the three currents at 0°, −120° and +120°.
+    const [a, b, c] = g.I, ang = [0, -120, 120].map((d) => d * Math.PI / 180);
+    near(p, Math.hypot(a * Math.cos(ang[0]) + b * Math.cos(ang[1]) + c * Math.cos(ang[2]), a * Math.sin(ang[0]) + b * Math.sin(ang[1]) + c * Math.sin(ang[2])), at);
+  },
+  'ee-wattmeter': (p, g, at) => {
+    if (p.v === 'P') return near(p, g.w1 + g.w2, at);
+    if (p.v === 'pf') return near(p, (g.w1 + g.w2) / (2 * Math.sqrt(g.w1 ** 2 - g.w1 * g.w2 + g.w2 ** 2)), at);
+    const phi = Math.acos(g.pf), P = g.P != null ? g.P : R3 * g.V * g.I * g.pf / 1000, VI = P / (R3 * g.pf);
+    near(p, VI * Math.cos(Math.PI / 6 + (p.v === 'W1' ? -phi : phi)), at);
+  },
+  'ee-resistivity': (p, g, at) => {
+    const rho = { copper: 1.72e-8, aluminium: 2.82e-8 }[g.m || 'copper'];
+    near(p, { R: rho * g.L / (g.A * 1e-6), mR: rho * g.L / (g.A * 1e-6) * 1000, L: g.R * g.A * 1e-6 / rho, A: rho * g.L / g.R * 1e6, match: g.A * 2.82 / 1.72, fault: g.R * g.A * 1e-6 / rho / 2 }[p.v], at);
+  },
+  'ee-tempco': (p, g, at) => {
+    const a = 0.0039, R20 = g.Ra != null ? g.Ra / (1 + a * (g.ta - 20)) : null;
+    near(p, { R2: g.R1 * (1 + a * (g.t2 - 20)), dt: (g.R2 - g.R1) / (a * g.R1), temp: 20 + (g.R2 - g.R1) / (a * g.R1), cold: g.R2 / (1 + a * (g.t2 - 20)), two: R20 * (1 + a * (g.tb - 20)) }[p.v], at);
+  },
+  'ee-dielectric': (p, g, at) => near(p, { Vb: g.E * g.t, t: g.V * g.SF / g.E, work: g.E * g.t / g.SF, peak: g.Vr * 1.414 * g.SF / g.E, sf: g.E * g.t / g.V }[p.v], at),
+  'ee-hysteresis': (p, g, at) => near(p, { P: g.area * g.vol * g.f, E: g.area * g.vol, area: g.P / (g.vol * g.f), freq: g.P1 / g.f1 * g.f2 }[p.v], at),
+  'ee-derate': (p, g, at) => {
+    const k = g.f.reduce((a, b) => a * b, 1);
+    near(p, { Iz: g.It * k, It: g.Ib / k, margin: g.It * k - g.Ib }[p.v], at);
+  },
+  'ee-ageing': (p, g, at) => near(p, { life: g.life * Math.pow(0.5, g.dT / 10), cool: g.life * Math.pow(2, g.dT / 10), rise: 10 * Math.log2(g.life / g.target), temp: g.rating + 10 * Math.log2(g.life / g.target) }[p.v], at),
   'tx-ratio': (p, g, at) => near(p, { Vs: g.Vp * g.Ns / g.Np, Ns: g.Np * g.Vs / g.Vp, Is: g.Ip * g.Vp / g.Vs, Ip: g.S * 1000 / g.Vp, 'Is-kVA': g.S * 1000 / g.Vs }[p.v], at),
 };
 // The ME180 skills (Ready for ME180): worked out again in tests/drill-me180/, by other routes where there is one.
@@ -438,7 +523,7 @@ test('Ready for ME180: twelve lessons in order, each with skills that exist, eve
 test('Electrical engineering: Module 1 practises its own skills; a conversion is answered in the unit it asks for', () => {
   const ee = D.sets.find((x) => x.id === 'ee');
   assert.equal(ee.title, 'Electrical engineering');
-  assert.deepEqual([...ee.groups.map((g) => g.id)], ['ee-m1', 'ee-m2', 'ee-m3', 'ee-m4']);
+  assert.deepEqual([...ee.groups.map((g) => g.id)], ['ee-m1', 'ee-m2', 'ee-m3', 'ee-m4', 'ee-m5', 'ee-m6', 'ee-m7', 'ee-m8']);
   for (const s of ee.groups[0].skills) assert.ok(D.skill(s.id), s.id);
   for (const id of ['ee-charge', 'ee-volt', 'ee-prefix', 'ee-ohm', 'ee-cond', 'ee-power', 'ee-kwh', 'ee-eff']) assert.ok(ee.groups[0].skills.some((s) => s.id === id), id);
   // 4.7 kΩ in Ω: 4700 is right; "4.7 kΩ" typed back is the question's figure, not a conversion.
@@ -502,4 +587,65 @@ test('Electrical engineering, Modules 2 to 4: each module its skills in order, w
   assert.ok(open && short, 'both faults turn up');
   assert.equal(open.value, open.g.V, open.q);
   assert.equal(short.value, 0, short.q);
+});
+
+test('Electrical engineering, Modules 5 to 8: each module its skills in order, worked the How to explain way', () => {
+  const ee = D.sets.find((x) => x.id === 'ee');
+  const mods = Object.fromEntries(ee.groups.map((g) => [g.id, [g.title, [...g.skills.map((s) => s.id)]]]));
+  assert.deepEqual(mods['ee-m5'], ['Module 5: Single-phase AC', ['ee-civil', 'ac-xl', 'ac-xc', 'ac-z', 'me-rc-ac', 'ee-par-ac', 'ee-resonance', 'ac-pf', 'ee-pfc']]);
+  assert.deepEqual(mods['ee-m6'], ['Module 6: Circuit theorems', ['ee-twoloop', 'ee-mesh', 'ee-nodal', 'ee-superpos', 'ee-thevenin', 'ee-ydelta', 'ee-jz', 'ee-damping']]);
+  assert.deepEqual(mods['ee-m7'], ['Module 7: Three-phase', ['ee-3ph-gen', 'ac-3ph-line', 'ac-3ph-power', 'ee-neutral', 'ee-wattmeter']]);
+  assert.deepEqual(mods['ee-m8'], ['Module 8: Materials and cables', ['ee-resistivity', 'ee-tempco', 'ee-dielectric', 'ee-hysteresis', 'ee-derate', 'ee-ageing']]);
+  const ids = ee.groups.flatMap((g) => g.skills.map((s) => s.id));
+  assert.equal(new Set(ids).size, ids.length, 'a skill in one module only');
+  // The new skills, each in its topic on All topics.
+  const fresh = { 'ee-1ph': ['ee-civil', 'ee-par-ac', 'ee-resonance', 'ee-pfc'], 'ee-thm': ['ee-twoloop', 'ee-mesh', 'ee-nodal', 'ee-superpos', 'ee-thevenin', 'ee-ydelta', 'ee-jz', 'ee-damping'],
+    'ee-3ph': ['ee-3ph-gen', 'ee-neutral', 'ee-wattmeter'], 'ee-mat': ['ee-resistivity', 'ee-tempco', 'ee-dielectric', 'ee-hysteresis', 'ee-derate', 'ee-ageing'] };
+  const titles = { 'ee-1ph': 'Single-phase AC', 'ee-thm': 'Circuit theorems', 'ee-3ph': 'Three-phase', 'ee-mat': 'Materials and cables' };
+  for (const [gid, list] of Object.entries(fresh)) {
+    const g = D.groups.find((x) => x.id === gid);
+    assert.equal(g.title, titles[gid]);
+    assert.deepEqual([...g.skills.map((s) => s.id)], list);
+  }
+  // Ohm's law always by the triangle (with X or Z in R's place), never "both sides"; a triangle only on
+  // single values; single-phase sums on 230 or 110 V, never 400, 415, 440 or 115 V; and never P = VI
+  // on a three-phase supply. The reused skills are held to the same rules.
+  const single = [...fresh['ee-1ph'], 'ac-xl', 'ac-xc', 'ac-z', 'me-rc-ac', 'ac-pf'], three = [...fresh['ee-3ph'], 'ac-3ph-line', 'ac-3ph-power'];
+  const ohm = /(^|[\s:(])(I|R|r) = V ÷|(^|[\s:])V = I ×|(^|[\s:])I(_\w+)? = [\d.]+ ÷ [\d.]+ = /;
+  for (const id of [...Object.values(fresh).flat(), ...single.slice(4), ...three.slice(3)]) for (let L = 1; L <= 3; L++) for (let seed = 1; seed <= 120; seed++) {
+    const p = D.make(id, L, D.rng(seed * 4099 + L)), at = `${id} L${L} seed ${seed}: ${p.q}`;
+    for (const x of p.steps) {
+      assert.doesNotMatch(x, /both sides/, at);
+      if (ohm.test(x)) assert.match(x, /triangle/, at + ' | ' + x);
+      if (/Cover \S+ in the (\w+ )?triangle/.test(x)) assert.doesNotMatch(x, /½|²|√|π|ζ/, at + ' | ' + x);
+      if (three.includes(id)) assert.doesNotMatch(x, /P = V ?I\b|P = V ×|P sits over V/, at + ' | ' + x);
+    }
+    if (single.includes(id)) assert.doesNotMatch(p.q, /\b(400|415|440|115) V\b/, at);
+    if (id === 'ee-resistivity') assert.match(p.q, /1\.72 × 10\^\{−8\}|2\.82 × 10\^\{−8\}/, at + ': the resistivity is given');
+    if (id === 'ee-tempco') assert.match(p.q, /0\.0039 per °C/, at + ': α is given');
+  }
+  const find = (id, L, ok) => { for (let seed = 1; seed < 800; seed++) { const q = D.make(id, L, D.rng(seed)); if (ok(q)) return q; } return null; };
+  // CIVIL: a capacitor's current leads (+90°), a coil's lags (−90°).
+  const cap = find('ee-civil', 1, (q) => q.v === 'phase' && q.g.cap), coil = find('ee-civil', 1, (q) => q.v === 'phase' && !q.g.cap);
+  assert.ok(cap && coil, 'both components turn up');
+  assert.equal(cap.value, 90, cap.q); assert.equal(coil.value, -90, coil.q);
+  assert.equal(D.grade('-90', coil).state, 'right', coil.q);
+  // A battery being charged reads negative, and a minus sign typed is read.
+  const charged = find('ee-twoloop', 3, (q) => q.g.ask === 'I2' && q.value < 0);
+  assert.ok(charged, 'a battery on charge');
+  assert.equal(D.grade(String(charged.value), charged).state, 'right', charged.q);
+  assert.ok(charged.steps.some((x) => /being charged/.test(x)), charged.q);
+  // Damping is named from ζ.
+  const over = find('ee-damping', 2, (q) => q.v === 'z' && q.value > 1.05), under = find('ee-damping', 1, (q) => q.v === 'z' && q.value < 0.95);
+  assert.ok(over && under, 'both kinds of damping turn up');
+  assert.match(over.steps[over.steps.length - 1], /overdamped/); assert.match(under.steps[under.steps.length - 1], /underdamped/);
+  // An answer in another prefix counts: a core's resistance in mΩ typed in Ω.
+  const mr = find('ee-resistivity', 2, (q) => q.v === 'mR');
+  assert.ok(mr, 'an answer in mΩ');
+  assert.equal(D.grade(String(mr.value / 1000) + ' Ω', mr).state, 'right', mr.q);
+  // The three phase voltages of a balanced supply add to zero.
+  for (let seed = 1; seed < 40; seed++) {
+    const q = D.make('ee-3ph-gen', 2, D.rng(seed)), g = q.g, v = [0, 1, 2].map((k) => g.pk * Math.sin((g.th - 120 * k) * Math.PI / 180));
+    assert.ok(Math.abs(v[0] + v[1] + v[2]) < 1e-9, q.q);
+  }
 });
