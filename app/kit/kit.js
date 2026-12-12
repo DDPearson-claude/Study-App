@@ -3059,9 +3059,11 @@
       }
     });
 
-    // Words with **bold**, [[key terms]] (or *term*) and `formulas`, never as HTML.
+    // Words with **bold**, [[key terms]] (or *term*) and `formulas`, never as HTML. A number keeps
+    // its unit on its line ("96 W", "4.7 kΩ", "13 A"): the space between them does not break.
+    var UNIT_AFTER = /(\d) (?=(?:[pnµμumkMG]?(?:A|V|W|Ω|C|J|S|F|H|Hz|Wh|VA|s|h|min)|%|°)(?![A-Za-z]))/g;
     function rich(node, s) {
-      String(s == null ? '' : s).split(/\n\s*\n|\n/).forEach(function (para) {
+      String(s == null ? '' : s).replace(UNIT_AFTER, '$1\u00a0').split(/\n\s*\n|\n/).forEach(function (para) {
         if (!para.trim()) return;
         var p = K.el('p'), re = /\*\*([^*\n]+)\*\*|\[\[([^\]\n]+)\]\]|`([^`\n]+)`|\*([^*\n]+)\*/g, from = 0, m;
         while ((m = re.exec(para))) {

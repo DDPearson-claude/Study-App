@@ -87,7 +87,7 @@ const look = (fr) => fr.evaluate(() => {
     foot: document.querySelector('.kc-foot').textContent, footShown: !document.querySelector('.kc-foot').hidden,
     held: document.querySelector('.kc-fig').classList.contains('is-held'), sliderOff: document.querySelector('.kc-controls input').disabled,
     roShown: ro ? getComputedStyle(ro).visibility : null, ask: getComputedStyle(document.getElementById('ask')).display,
-    picks: [...document.querySelectorAll('#picks button')].map((b) => b.textContent), picksId: document.querySelectorAll('[id="picks"]').length,
+    picks: [...document.querySelectorAll('#picks button')].map((b) => b.textContent.replace(/\s+/g, ' ')), nbsp: [...document.querySelectorAll('#picks button')].every((b) => /\d\u00a0A/.test(b.textContent)), picksId: document.querySelectorAll('[id="picks"]').length,
     fb: step && step.querySelector('.kc-fb') ? step.querySelector('.kc-fb').textContent : '', fbState: step && step.querySelector('.kc-fb') ? step.querySelector('.kc-fb').getAttribute('data-state') : null,
     why: step && step.querySelector('.kc-why') ? !step.querySelector('.kc-why').hidden : false,
     back: document.querySelector('.kc-back').disabled, next: document.querySelector('.kc-next').textContent, nextOff: document.querySelector('.kc-next').disabled,
@@ -97,7 +97,7 @@ const look = (fr) => fr.evaluate(() => {
   };
 });
 const click = (fr, sel, text) => fr.evaluate(([s, t]) => {
-  const b = [...document.querySelectorAll(s)].find((x) => x.offsetParent !== null && (!t || x.textContent.trim() === t));
+  const b = [...document.querySelectorAll(s)].find((x) => x.offsetParent !== null && (!t || x.textContent.replace(/\s+/g, ' ').trim() === t));
   if (!b) throw new Error('no ' + s + ' ' + (t || ''));
   b.click();
 }, [sel, text || '']);
@@ -124,6 +124,7 @@ s = await look(fr);
 expect('step 2 says Question, the bar at half', s.count === 'Step 2 of 4 · Question' && parseFloat(s.bar) === 50, s);
 expect('the canvas is held: its slider off, its readout ?, its ? marker drawn', s.held && s.sliderOff && s.roShown === 'hidden' && s.ask !== 'none', s);
 expect('the options are in #picks (one on the page)', s.picks.join() === '1 A,4 A,2 A' && s.picksId === 1, s);
+expect('a number keeps its unit on its line (no-break space)', s.nbsp, s);
 await click(fr, '#picks button', '4 A');
 await click(fr, '.kc-check');
 await wait();
