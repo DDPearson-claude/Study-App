@@ -67,6 +67,11 @@ hand for motors and right hand for generators, product over sum for two in paral
 (each rung × 1000), the log laws in one line (× becomes +, ÷ becomes −, a power drops to the front),
 "add 273" for kelvin, the power triangle (kW and kVAr as the sides, kVA the slope), and "star: the volts
 get √3; delta: the amps do".
+**Plain words, always** (Dan, 12 Dec: "Make sure the language you use to teach me is simple, readable and most importantly
+understandable for a human. Sometimes you have a tendency to explain things in a way that make absolutely no sense."):
+one idea a sentence, most 8 to 15 words and none over 20; everyday words first, a technical word explained the first time;
+what happens, then why, one step at a time with no missing link; no clever phrasing, stacked metaphors or abstract nouns
+doing the work; every number says what it is. If a tired electrician would read a sentence twice, rewrite it.
 Tone: warm, direct and confident, talking to him as "you"; short sentences; "just" where a thing
 really is simple; no hedging and no showing off. "First principles" (above) means starting from what
 he knows, not proving every rule. In a lesson, one screen holds one of these parts; the picture

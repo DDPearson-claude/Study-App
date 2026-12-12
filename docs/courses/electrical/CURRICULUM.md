@@ -75,3 +75,8 @@ Module 1 was built as: research (Sonnet) → seven lessons written (Opus) → fr
 kind (`canvas/loop.js`, `ladder.js`, `energy.js`) → one card per lesson → fresh review of every screen → fixes →
 an independent confirm. The briefs each stage used are in docs/courses/electrical/dc-theory (WRITE.md, CARDS.md,
 REVIEW.md, FIX.md) and are the template for the next modules.
+
+Stage 2 started 12 Dec (Dan: "Green light, move onto stage 2"). That night Dan: "just push on through all stages until
+complete ill review in the morning", with plain, human language as the first rule (CLAUDE.md "Plain words, always"). So
+Stages 2, 3 and 4 are built and published one after another without waiting for his review between them; he reviews them
+all in the morning.
