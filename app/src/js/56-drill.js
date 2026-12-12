@@ -4915,36 +4915,35 @@
       [dropLine, iLine(I / 1000), down(I / 1000, 'A', 'mA'), 'With the load unplugged, the Zener takes all of it. This is its worst case.',
         'Cover P in the triangle. V and I sit side by side, so multiply: P = ' + num(Vz) + ' ' + TIMES + ' ' + sig(I, 6) + ' = ' + num(Vz * I, 1) + ' mW.']);
   });
-  skill('ee-pe', 'ee-switch-loss', 'Switch losses: hard on, hard off', { calc: true, hint: formula('Loss in a switch = the volts across it ' + TIMES + ' the amps through it, by the triangle: P = V ' + TIMES + ' I.  Hard off: no current, so no loss.  A linear regulator drops V_in ' + MINUS + ' V_out at the full load current') }, function (L, R) {
-    var DEV = [['A MOSFET', [0.05, 0.1, 0.15, 0.2, 0.3]], ['An IGBT', [1.5, 1.8, 2, 2.2, 2.5]], ['A saturated transistor', [0.1, 0.2, 0.3]], ['A thyristor', [1, 1.2, 1.5, 1.8]]];
+  skill('ee-pe', 'ee-switch-loss', 'Switch losses: fully on, fully off', { calc: true, hint: formula('Loss in a switch = the volts across it ' + TIMES + ' the amps through it, by the triangle: P = V ' + TIMES + ' I.  Fully off: no current, so no loss.  Part-way on: the load takes the rest of the supply, so find the current by the VIR triangle first') }, function (L, R) {
+    var DEV = [['A MOSFET', [0.05, 0.1, 0.15, 0.2, 0.3]], ['A saturated transistor', [0.1, 0.2, 0.3]]];
     var d = R.pick(DEV), Vs = R.pick(d[1]), I = R.int(2, 60), P = Vs * I;
     var pLine = function (V, I, P, dp) { return 'Cover P in the triangle. V and I sit side by side, so multiply: P = ' + num(V) + ' ' + TIMES + ' ' + trim(I, 4) + ' = ' + (dp == null ? trim(P, 4) : num(P, dp)) + ' W.'; };
-    if (L === 1) return number(d[0] + ' switched hard on has ' + num(Vs) + ' V across it while it carries ' + I + ' A. Find the power it loses as heat.' + dpNote(2), P, { dp: 2, unit: 'W', v: 'on', g: { V: Vs, I: I } },
-      [pLine(Vs, I, P, 2), 'Hard on, the volts across it are tiny, so the loss is small for the power it switches.']);
+    if (L === 1) return number(d[0] + ' switched fully on has ' + num(Vs) + ' V across it while it carries ' + I + ' A. Find the power it loses as heat.' + dpNote(2), P, { dp: 2, unit: 'W', v: 'on', g: { V: Vs, I: I } },
+      [pLine(Vs, I, P, 2), 'Fully on, the volts across it are tiny, so the loss is small for the power it switches.']);
     if (L === 2) {
-      if (R.bool()) {
-        var mO = R.pick([5, 8, 10, 15, 20, 25, 40, 50, 80, 100]), Ro = mO / 1000, Vd = I * Ro;
-        return number('A MOSFET switched hard on has an on-resistance of ' + mO + ' m' + OHM + '. It carries ' + I + ' A. Find the power it loses.' + dpNote(2), Vd * I, { dp: 2, unit: 'W', v: 'Ron', g: { R: mO, I: I } },
-          [up(mO, 'm' + OHM, OHM), 'Cover V in the triangle. I and R sit side by side, so multiply: V = ' + I + ' ' + TIMES + ' ' + num(Ro) + ' = ' + trim(Vd, 4) + ' V across it.', pLine(Vd, I, Vd * I, 2)]);
-      }
-      var D = R.int(1, 9) * 10;
-      return number(d[0] + ' is on for ' + D + '% of each cycle, with ' + num(Vs) + ' V across it at ' + I + ' A, and hard off the rest of the time. Ignoring the moments of switching, find its average loss.' + dpNote(2), P * D / 100,
-        { dp: 2, unit: 'W', v: 'avg', g: { V: Vs, I: I, D: D } },
-        ['When on: ' + pLine(Vs, I, P).charAt(0).toLowerCase() + pLine(Vs, I, P).slice(1), 'When hard off there is no current, so no loss: 0 W.', 'It is on ' + D + '% of the time: ' + num(D / 100) + ' ' + TIMES + ' ' + trim(P, 4) + ' = ' + num(P * D / 100, 2) + ' W.']);
+      var mO = R.pick([5, 8, 10, 15, 20, 25, 40, 50, 80, 100]), Ro = mO / 1000, Vd = I * Ro;
+      return number('A MOSFET switched fully on has an on-resistance of ' + mO + ' m' + OHM + '. It carries ' + I + ' A. Find the power it loses.' + dpNote(2), Vd * I, { dp: 2, unit: 'W', v: 'Ron', g: { R: mO, I: I } },
+        [up(mO, 'm' + OHM, OHM), 'Cover V in the triangle. I and R sit side by side, so multiply: V = ' + I + ' ' + TIMES + ' ' + num(Ro) + ' = ' + trim(Vd, 4) + ' V across it.', pLine(Vd, I, Vd * I, 2)]);
     }
-    var Vin = R.pick([12, 24, 30, 48]), Vo, Io = R.int(1, 10) / 2;
-    do { Vo = R.pick([3.3, 5, 9, 12, 15, 24]); } while (Vo >= Vin - 2);
-    var lin = (Vin - Vo) * Io, said = 'A ' + Vin + ' V DC supply feeds a ' + num(Vo) + ' V, ' + num(Io) + ' A load through a linear regulator.';
-    var linLines = ['A linear regulator drops the difference across itself: ' + Vin + ' ' + MINUS + ' ' + num(Vo) + ' = ' + trim(Vin - Vo, 3) + ' V.', 'It carries the whole load current, ' + num(Io) + ' A. ' + pLine(Vin - Vo, Io, lin)];
-    var w = R.pick(['linear', 'eff', 'saved']);
-    if (w === 'linear') return number(said + ' Find the power the regulator wastes as heat.' + dpNote(2), lin, { dp: 2, unit: 'W', v: 'linear', g: { Vin: Vin, Vo: Vo, Io: Io } }, linLines);
-    if (w === 'eff') return number(said + ' Find its efficiency, ignoring its own small supply current.' + dpNote(1), Vo / Vin * 100, { dp: 1, unit: '%', v: 'eff', g: { Vin: Vin, Vo: Vo } },
-      ['The same current flows in and out, so the efficiency is just the voltage ratio: V_out ' + DIV + ' V_in.', 'Divide: ' + num(Vo) + ' ' + DIV + ' ' + Vin + ' = ' + trim(Vo / Vin, 4) + '.', 'As a percentage: ' + trim(Vo / Vin, 4) + ' ' + TIMES + ' 100 = ' + num(Vo / Vin * 100, 1) + '%.']);
-    var Vsw = R.pick([0.05, 0.1, 0.15, 0.2]), Dd = Vo / Vin, sw = Vsw * Io * Dd;
-    return number(said + ' A buck converter replaces it. Its switch has ' + num(Vsw) + ' V across it at ' + num(Io) + ' A when on, is on for ' + num(Dd * 100, 1).replace(/\.0$/, '') + '% of the time, and is hard off the rest. Ignoring its other losses, how many watts does the change save?' + dpNote(2), lin - Vsw * Io * round(Dd, 3),
-      { dp: 2, unit: 'W', v: 'saved', g: { Vin: Vin, Vo: Vo, Io: Io, Vsw: Vsw, D: round(Dd, 3) } },
-      linLines.concat(['The switch when on: ' + pLine(Vsw, Io, Vsw * Io).charAt(0).toLowerCase() + pLine(Vsw, Io, Vsw * Io).slice(1), 'It is on ' + num(round(Dd, 3) * 100, 1).replace(/\.0$/, '') + '% of the time: ' + num(round(Dd, 3)) + ' ' + TIMES + ' ' + trim(Vsw * Io, 4) + ' = ' + trim(Vsw * Io * round(Dd, 3), 4) + ' W.',
-        'Take one from the other: ' + trim(lin, 4) + ' ' + MINUS + ' ' + trim(Vsw * Io * round(Dd, 3), 4) + ' = ' + num(lin - Vsw * Io * round(Dd, 3), 2) + ' W.']));
+    var Vsup = R.pick([12, 24]), Rh = R.pick([4, 6, 8, 12]), Vce = R.int(2, Vsup - 2), VR = Vsup - Vce, Ih = VR / Rh, Ph = Vce * Ih;
+    return number('A transistor switches a ' + Rh + ' ' + OHM + ' heater on a ' + Vsup + ' V DC supply. Part-way on, it has ' + Vce + ' V across it. Find the power the transistor loses as heat.' + dpNote(2), Ph,
+      { dp: 2, unit: 'W', v: 'part', g: { Vs: Vsup, R: Rh, Vce: Vce } },
+      ['The heater takes the rest of the supply: ' + Vsup + ' ' + MINUS + ' ' + Vce + ' = ' + VR + ' V.', 'Cover I in the triangle. V sits over R, so divide: I = ' + VR + ' ' + DIV + ' ' + Rh + ' = ' + trim(Ih, 4) + ' A.', pLine(Vce, Ih, Ph, 2), 'Part-way on, the switch has both volts across it and current through it, so it runs hot.']);
+  });
+  skill('ee-pe', 'ee-phase-time', 'Thyristor and TRIAC: how long the current flows', { calc: true, hint: formula('One cycle takes 1 ' + DIV + ' f, so a half-cycle takes 1 ' + DIV + ' (2f): 10 ms on 50 Hz.  Current flows from when it fires to the end of the half.  Take one from the other.  A thyristor uses the positive half only; a TRIAC uses both halves') }, function (L, R) {
+    var f = L === 3 ? 60 : 50, half = 500 / f, t, triac = L === 2 || (L === 3 && R.bool());
+    do { t = R.int(2, 18) / 2; } while (t >= half - 0.5);
+    var on = half - t, ans = triac ? 2 * on : on;
+    var lines = [];
+    if (L === 3) lines.push('One cycle takes 1 ' + DIV + ' 60 s = 16.67 ms, so each half takes 16.67 ' + DIV + ' 2 = 8.33 ms.');
+    else lines.push('On 50 Hz one cycle takes 20 ms, so each half takes 10 ms.');
+    lines.push('It fires ' + num(t) + ' ms into the half and conducts to the end of it. Take one from the other: ' + trim(half, 2) + ' ' + MINUS + ' ' + num(t) + ' = ' + num(on, 2) + ' ms.');
+    if (triac) lines.push('A TRIAC does the same in both halves: 2 ' + TIMES + ' ' + num(on, 2) + ' = ' + num(ans, 2) + ' ms each cycle.');
+    else lines.push('A thyristor conducts in the positive half only, so that is ' + num(on, 2) + ' ms each cycle.');
+    var dev = triac ? 'A TRIAC dimmer' : 'A thyristor';
+    return number(dev + ' on ' + f + ' Hz AC fires ' + num(t) + ' ms into each ' + (triac ? 'half-cycle' : 'positive half-cycle') + '. For how many milliseconds of each cycle does current flow?' + (L === 3 ? dpNote(2) : ''), ans,
+      { dp: L === 3 ? 2 : null, unit: 'ms', v: triac ? 'triac' : 'thy', g: { f: f, t: t } }, lines);
   });
   skill('ee-pe', 'ee-rectifier', 'Rectifiers and ripple', { calc: true, hint: formula('Average DC: full-wave V_dc = 0.9 ' + TIMES + ' V_rms (0.637 ' + TIMES + ' the peak); half-wave V_dc = 0.45 ' + TIMES + ' V_rms; three-phase bridge V_dc = 1.35 ' + TIMES + ' V_L.  Ripple ' + DELTA + 'V ' + '≈ I ' + DIV + ' (f ' + TIMES + ' C), with f the ripple frequency: the supply frequency for half-wave, twice it for full-wave') }, function (L, R) {
     var V = R.pick([6, 9, 12, 15, 18, 24, 30, 48, 110, 230]), f = R.pick([50, 60]);
@@ -6174,7 +6173,7 @@
     ['ee-m8', 'Module 8: Materials and cables', ['ee-resistivity', 'ee-tempco', 'ee-dielectric', 'ee-hysteresis', 'ee-derate', 'ee-ageing']],
     ['ee-m9', 'Module 9: Transformers', ['ee-reluctance', 'ee-tx-emf', 'tx-ratio', 'ee-tx-reflect', 'ee-tx-eff', 'ee-vector', 'ee-ct']],
     ['ee-m10', 'Module 10: Machines and drives', ['ee-sync-speed', 'ee-slip', 'ee-starting', 'ee-vf', 'ee-dc-motor', 'ee-alternator']],
-    ['ee-m11', 'Module 11: Power electronics', ['ee-zener', 'ee-switch-loss', 'ee-rectifier', 'ee-dcdc']],
+    ['ee-m11', 'Module 11: Power electronics', ['ee-zener', 'ee-switch-loss', 'ee-phase-time', 'ee-rectifier', 'ee-dcdc']],
     ['ee-m12', 'Module 12: Digital systems', ['ee-binary', 'ee-twos', 'ee-adder', 'ee-counter']],
     ['ee-m13', 'Module 13: Engineering maths', ['ee-polar', 'ee-cramer', 'ee-dvdt', 'ee-area', 'ee-first-order', 'ee-laplace', 'ee-thd']],
     ['ee-m14', 'Module 14: Control and instrumentation', ['ee-opamp', 'ee-4-20', 'ee-closed-loop', 'ee-zn']],

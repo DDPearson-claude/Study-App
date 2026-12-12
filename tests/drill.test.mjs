@@ -390,7 +390,8 @@ const again = {
     const Vr = g.Vin - g.Vz, I = g.R ? Vr / g.R : 0;
     near(p, { R: Vr / (g.I / 1000), I: I * 1000, R2: Vr / ((g.IL + g.Iz) / 1000), Iz: I * 1000 - g.IL, Pz: g.Vz * (I - g.IL / 1000) * 1000, Poff: g.Vz * I * 1000 }[p.v], at);
   },
-  'ee-switch-loss': (p, g, at) => near(p, { on: g.V * g.I, Ron: g.I ** 2 * g.R / 1000, avg: g.V * g.I * g.D / 100, linear: (g.Vin - g.Vo) * g.Io, eff: g.Vo / g.Vin * 100, saved: (g.Vin - g.Vo) * g.Io - g.Vsw * g.Io * g.D }[p.v], at),
+  'ee-switch-loss': (p, g, at) => near(p, { on: g.V * g.I, Ron: g.I ** 2 * g.R / 1000, part: g.Vce * (g.Vs - g.Vce) / g.R }[p.v], at),
+  'ee-phase-time': (p, g, at) => near(p, { thy: 500 / g.f - g.t, triac: 2 * (500 / g.f - g.t) }[p.v], at),
   'ee-rectifier': (p, g, at) => {
     const fr = (g.full ? 2 : 1) * g.f;
     near(p, { fw: 0.9 * g.V, hw: 0.45 * g.V, pk: 0.637 * g.pk, '3ph': 1.35 * g.VL, rf: g.k * g.f, peak: g.V * Math.SQRT2, dV: g.I / (fr * g.C * 1e-6), C: g.I / (fr * g.dV) * 1e6 }[p.v], at);
@@ -858,7 +859,7 @@ test('Electrical engineering, Modules 9 to 12: each module its skills in order, 
   const mods = Object.fromEntries(ee.groups.map((g) => [g.id, [g.title, [...g.skills.map((s) => s.id)]]]));
   assert.deepEqual(mods['ee-m9'], ['Module 9: Transformers', ['ee-reluctance', 'ee-tx-emf', 'tx-ratio', 'ee-tx-reflect', 'ee-tx-eff', 'ee-vector', 'ee-ct']]);
   assert.deepEqual(mods['ee-m10'], ['Module 10: Machines and drives', ['ee-sync-speed', 'ee-slip', 'ee-starting', 'ee-vf', 'ee-dc-motor', 'ee-alternator']]);
-  assert.deepEqual(mods['ee-m11'], ['Module 11: Power electronics', ['ee-zener', 'ee-switch-loss', 'ee-rectifier', 'ee-dcdc']]);
+  assert.deepEqual(mods['ee-m11'], ['Module 11: Power electronics', ['ee-zener', 'ee-switch-loss', 'ee-phase-time', 'ee-rectifier', 'ee-dcdc']]);
   assert.deepEqual(mods['ee-m12'], ['Module 12: Digital systems', ['ee-binary', 'ee-twos', 'ee-adder', 'ee-counter']]);
   const ids = ee.groups.flatMap((g) => g.skills.map((s) => s.id));
   assert.equal(new Set(ids).size, ids.length, 'a skill in one module only');
