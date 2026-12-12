@@ -3152,6 +3152,13 @@
       }
       if (Array.isArray(d.options)) {
         picks = K.el('div', { class: 'kc-picks', role: 'group', 'aria-label': 'Choose one' });
+        // Shown in an order of their own, never as written (the right one was written first too
+        // often): seeded by the question's options, and by the app's K_SHUFFLE when it passes one,
+        // so it is the same on every visit in a test and fresh on each mount in the app. Options
+        // that point at each other ("none of the above") keep their written order.
+        var labels = d.options.map(function (x) { return String(x.label); });
+        var order = labels.some(function (t) { return POINTS_AT_OTHERS.test(t); }) ? labels.map(function (_, k) { return k; }) : pickOrder(labels);
+        var btns = [];
         d.options.forEach(function (x, k) {
           var b = K.el('button', { type: 'button', class: 'k-btn secondary kc-pick', 'aria-pressed': 'false' });
           rich(b, x.label);
@@ -3160,11 +3167,12 @@
             if (st.res === 'right' || st.shown) return;
             markMoved();
             chosen = k;
-            Array.prototype.forEach.call(picks.children, function (c, j) { c.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+            btns.forEach(function (c, j) { c.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
             check.disabled = false;
           });
-          picks.appendChild(b);
+          btns[k] = b;
         });
+        order.forEach(function (k) { picks.appendChild(btns[k]); });
         check.disabled = true;
         el.appendChild(picks);
         check.addEventListener('click', function () {
@@ -3173,15 +3181,15 @@
           st.tries++;
           if (x.right) {
             st.res = 'right';
-            picks.children[chosen].classList.add('is-right');
+            btns[chosen].classList.add('is-right');
             lock();
             say('right', x.why || d.why, st.tries > 1 ? 'Right, on another go.' : 'Right.');
             told(i, 'right', false);
             settle(i);
           } else {
-            picks.children[chosen].classList.add('is-wrong');
-            picks.children[chosen].disabled = true;
-            picks.children[chosen].setAttribute('aria-pressed', 'false');
+            btns[chosen].classList.add('is-wrong');
+            btns[chosen].disabled = true;
+            btns[chosen].setAttribute('aria-pressed', 'false');
             chosen = -1;
             check.disabled = true;
             say('wrong', x.why, 'Not that one.');
@@ -3214,7 +3222,7 @@
         if (st.res !== 'right' && !st.shown) {
           st.shown = true;
           lock();
-          if (picks) d.options.forEach(function (x, k) { if (x.right) picks.children[k].classList.add('is-right'); });
+          if (picks) d.options.forEach(function (x, k) { if (x.right) btns[k].classList.add('is-right'); });
           if (field) { field.reveal(); field.input.readOnly = true; } else told(i, 'shown', false);
           settle(i);
         }

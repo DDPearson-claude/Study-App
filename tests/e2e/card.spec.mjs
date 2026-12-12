@@ -123,7 +123,7 @@ await wait();
 s = await look(fr);
 expect('step 2 says Question, the bar at half', s.count === 'Step 2 of 4 · Question' && parseFloat(s.bar) === 50, s);
 expect('the canvas is held: its slider off, its readout ?, its ? marker drawn', s.held && s.sliderOff && s.roShown === 'hidden' && s.ask !== 'none', s);
-expect('the options are in #picks (one on the page)', s.picks.join() === '1 A,4 A,2 A' && s.picksId === 1, s);
+expect('the options are in #picks (one on the page), shown in an order of their own', s.picks.slice().sort().join() === '1 A,2 A,4 A' && s.picks.join() !== '1 A,4 A,2 A' && s.picksId === 1, s);
 expect('a number keeps its unit on its line (no-break space)', s.nbsp, s);
 await click(fr, '#picks button', '4 A');
 await click(fr, '.kc-check');
