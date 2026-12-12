@@ -30,10 +30,10 @@ const typed = (p) => (p.kind === 'fraction' ? p.answer.replace('−', '-') : p.k
 // An expression as the problems write it, typed the way he would: x^2, a plain minus, no spaces.
 const asTyped = (t) => t.replace(/\^\{(\d)\}/g, '^$1').replace(/−/g, '-').replace(/\s+/g, '');
 
-test('the menu: twenty-four groups, every skill named once, with a rule or formula to show', () => {
-  assert.equal(D.groups.length, 24);
+test('the menu: twenty-eight groups, every skill named once, with a rule or formula to show', () => {
+  assert.equal(D.groups.length, 28);
   assert.deepEqual([...D.groups.slice(9).map((g) => g.id)], ['me-maths', 'me-mech', 'me-elec', 'ee-dc', 'ee-net', 'ee-em', 'ee-ac', 'ee-1ph', 'ee-thm', 'ee-3ph', 'ee-mat',
-    'ee-tx', 'ee-mach', 'ee-pe', 'ee-dig']);
+    'ee-tx', 'ee-mach', 'ee-pe', 'ee-dig', 'ee-maths', 'ee-ctrl', 'ee-psys', 'ee-design']);
   for (const g of D.groups) assert.ok(g.skills.length > 0, g.id);
   assert.ok(skills.length >= 40, 'about forty skills in the first batch');
   assert.equal(new Set(skills.map((s) => s.id)).size, skills.length);
@@ -421,7 +421,103 @@ const again = {
     if (p.v === 'bcd') return codeIs(p, g.k % 10, 4, at);
     let n = 0; while (2 ** n < g.M) n++;
     near(p, { mod: (g.s + g.k) % g.N, ff: n, div: g.f / 2 ** g.n, need: Math.log2(g.f / g.target) }[p.v], at);
+  },  // The electrical curriculum, Modules 13 to 16: by other routes where there is one (complex numbers in
+  // rectangular form for every polar sum, the rule of Sarrus and elimination for the grids, the exact
+  // exponentials, the IDMT curve from its formula, the cable size picked from the list by search).
+  'ee-polar': (p, g, at) => {
+    const C = (re, im) => ({ re, im }), P = (r, deg) => C(r * Math.cos(deg * Math.PI / 180), r * Math.sin(deg * Math.PI / 180));
+    const mul = (a, b) => C(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re), add = (a, b) => C(a.re + b.re, a.im + b.im);
+    const div = (a, b) => { const d = b.re ** 2 + b.im ** 2; return C((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+    const abs = (z) => Math.hypot(z.re, z.im), ang = (z) => Math.atan2(z.im, z.re) * 180 / Math.PI;
+    if (p.v === 'r') return near(p, abs(C(g.a, g.b)), at);
+    if (p.v === 'th') return near(p, ang(C(g.a, g.b)), at);
+    if (p.v === 're') return near(p, P(g.r, g.th).re, at);
+    if (p.v === 'im') return near(p, P(g.r, g.th).im, at);
+    let z;
+    if (p.v === 'mul') z = mul(P(g.I, g.Ia), P(g.r, g.th));
+    else if (p.v === 'div') z = div(P(g.V, g.pv), P(g.r, g.th));
+    else {
+      const Z = div(mul(C(g.R, g.XL), C(0, -g.XC)), add(C(g.R, g.XL), C(0, -g.XC)));
+      return near(p, { len: abs(Z), ang: ang(Z), I: g.V / abs(Z) }[g.ask], at);
+    }
+    near(p, g.ask === 'abs' ? abs(z) : ang(z), at);
   },
+  'ee-cramer': (p, g, at) => {
+    const sarrus = (M) => M[0][0] * M[1][1] * M[2][2] + M[0][1] * M[1][2] * M[2][0] + M[0][2] * M[1][0] * M[2][1] - M[0][2] * M[1][1] * M[2][0] - M[0][0] * M[1][2] * M[2][1] - M[0][1] * M[1][0] * M[2][2];
+    if (p.v === 'det2') return near(p, g.M[0][0] * g.M[1][1] - g.M[1][0] * g.M[0][1], at);
+    if (p.v === 'det3') return near(p, sarrus(g.M), at);
+    // Solve the mesh equations by elimination, then read the current asked for.
+    const n = g.M.length, A = g.M.map((row, i) => [...row, g.E[i]]);
+    for (let c = 0; c < n; c++) for (let r = c + 1; r < n; r++) { const f = A[r][c] / A[c][c]; for (let k = c; k <= n; k++) A[r][k] -= f * A[c][k]; }
+    const x = new Array(n).fill(0);
+    for (let r = n - 1; r >= 0; r--) { let s = A[r][n]; for (let k = r + 1; k < n; k++) s -= A[r][k] * x[k]; x[r] = s / A[r][r]; }
+    near(p, x[g.k], at);
+  },
+  'ee-dvdt': (p, g, at) => near(p, { iC: g.C * 1e-6 * g.rate * 1000, vL: g.L * g.rate, ramp: g.C * 1e-6 * (g.v2 - g.v1) / (g.ms / 1000) * 1000, kick: g.L / 1000 * g.I / (g.ms / 1000),
+    time: g.dV * g.C * 1e-6 / (g.mA / 1000) * 1000, cap: TAU * g.f * g.C * 1e-6 * g.V * Math.SQRT2 * 1000, coil: TAU * g.f * g.L * g.I }[p.v], at),
+  'ee-area': (p, g, at) => {
+    const sum = (f) => (g.list || []).reduce((s, x) => s + f(x), 0);
+    near(p, { avg: 0.637 * g.pk, rms: 0.707 * g.pk, peak: g.rms / 0.707, kWh: sum(([a, h]) => a * h), Ah: sum(([a, h]) => a * h), mins: sum(([P, m]) => P * m / 60),
+      avgP: sum(([P, m]) => P * m) / sum(([, m]) => m), ramp: g.P * (g.t1 / 2 + g.t2) }[p.v], at);
+  },
+  'ee-first-order': (p, g, at) => near(p, { rc: g.R * 1000 * g.C * 1e-6 * 1000, rl: g.L / g.R * 1000, chg1: g.V * (1 - Math.exp(-g.n)), dec1: g.V * Math.exp(-g.n),
+    chg: g.V * (1 - Math.exp(-g.ms / (g.R * g.C))), dec: g.V * Math.exp(-g.ms / (g.R * g.C)), coil: g.V / g.R * (1 - Math.exp(-g.ms / 1000 * g.R / g.L)),
+    zeta: g.R / 2 * Math.sqrt(g.C * 1e-6 / (g.L / 1000)), Rc: 2 * Math.sqrt(g.L / 1000 / (g.C * 1e-6)) }[p.v], at),
+  'ee-laplace': (p, g, at) => near(p, { tau: g.R * g.C, read: g.T, pole: 1000 / g.a, table: g.V * Math.exp(-g.a * g.t), sL: TAU * g.f * g.L / 1000, sC: 1 / (TAU * g.f * g.C * 1e-6),
+    A: g.V / g.a, B: -g.V / g.a, rc: g.V * (1 - Math.exp(-g.t / (g.R * g.C / 1000))), rl: g.V / g.R * (1 - Math.exp(-g.R / g.L * g.ms / 1000)) }[p.v], at),
+  'ee-thd': (p, g, at) => {
+    const sq = (g.h || []).reduce((s, x) => s + x * x, 0);
+    near(p, { freq: g.n * g.f, thd: Math.sqrt(sq) / g.I1 * 100, hrms: Math.sqrt(sq), total: Math.sqrt(g.I1 ** 2 + sq), missing: Math.sqrt((g.thd / 100 * g.I1) ** 2 - g.I5 ** 2) }[p.v], at);
+  },
+  'ee-opamp': (p, g, at) => {
+    const G = g.inv ? -g.Rf / g.R1 : 1 + g.Rf / g.R1;
+    near(p, { gain: G, out: G * g.Vin, Rf: (g.gain - 1) * g.R1, max: g.rail / Math.abs(G) * 1000, clip: Math.max(-g.rail, Math.min(g.rail, G * g.Vin)) }[p.v], at);
+  },
+  'ee-4-20': (p, g, at) => {
+    const val = (mA) => g.lo + (mA - 4) / 16 * (g.hi - g.lo), mA = (v) => 4 + 16 * (v - g.lo) / (g.hi - g.lo);
+    near(p, { val: val(g.I), mA: g.v != null && mA(g.v), V: g.I / 1000 * 250, Vval: val(g.V / 250 * 1000), valV: g.v != null && mA(g.v) / 1000 * 250 }[p.v], at);
+  },
+  'ee-closed-loop': (p, g, at) => near(p, { cl: g.G / (1 + g.G * g.H), out: g.S * g.K / (1 + g.K), err: g.S / (1 + g.K), pct: 100 / (1 + g.K), series: g.G1 * g.G2 / (1 + g.G1 * g.G2 * g.H),
+    halve: g.S * g.K / (1 + g.K) - g.S * g.K / 2 / (1 + g.K / 2), Kfor: 100 / g.e - 1 }[p.v], at),
+  'ee-zn': (p, g, at) => {
+    const Tu = g.Tu != null ? g.Tu : g.span / (g.n - 1), Kp = 0.6 * g.Ku;
+    near(p, { Kp, Ti: Tu / 2, Td: Tu / 8, Ki: Kp / (Tu / 2), Kd: Kp * Tu / 8 }[p.v], at);
+  },
+  'ee-per-unit': (p, g, at) => {
+    const zb = (kV, S) => kV * kV / S;
+    near(p, { zb: zb(g.kV, g.S) * (p.unit === 'mΩ' ? 1000 : 1), pu: g.ohm / g.zb, back: g.pu * g.zb, line: g.ohm / zb(g.kV, g.S), tot: g.ohm / zb(g.kV, g.S) + g.z / 100,
+      ohm: (g.ohm / zb(g.kV, g.S) + g.z / 100) * zb(g.lo, g.S) * 1000, rebase: g.old * zb(g.kV, g.So) / zb(g.kV, g.Sn) }[p.v], at);
+  },
+  'ee-fault-level': (p, g, at) => {
+    const Z = g.GF ? g.S / g.GF + g.pl + g.z / 100 : 0;
+    near(p, { times: 100 / g.z, pu: 1 / g.Z, base: g.S * 1e6 / (R3 * g.kV * 1000), tx: g.S / (R3 * g.kV) * 100 / g.z, level: g.list && g.S / g.list.reduce((a, b) => a + b, 0),
+      kA: g.FL / (R3 * g.kV), chainMVA: g.S / Z, chain: g.S / (R3 * g.kV) / Z }[p.v], at);
+  },
+  'ee-idmt': (p, g, at) => {
+    const SI = (M) => 0.14 / (M ** 0.02 - 1), prim = (r) => r.rs * r.a / r.b;
+    near(p, { M: g.F / g.set, tms: g.tms * g.t1, ct: g.F * g.b / g.a / g.rs, time: g.tms * SI(g.F / g.set), ctTime: g.tms * SI(g.F * g.b / g.a / g.rs),
+      race: g.fd && g.Ti * SI(g.F / prim(g.ic)) - g.Tf * SI(g.F / prim(g.fd)) }[p.v], at);
+  },
+  'ee-grading': (p, g, at) => {
+    // The curve read to 3 places, as the working reads it, so a TMS on a step's edge rounds the same way.
+    const SI = (M) => Math.round(0.14 / (M ** 0.02 - 1) * 1000) / 1000, step = (x) => Math.round(Math.ceil(x / 0.05 - 1e-9) * 0.05 * 100) / 100;
+    if (p.v === 'need') return near(p, g.TA * g.t1A + g.mg, at);
+    if (p.v === 'tms') return near(p, step(g.need / g.t1B), at);
+    const t1A = g.t1A != null ? g.t1A : SI(g.F / g.sA), t1B = g.t1B != null ? g.t1B : SI(g.F / g.sB), tA = g.TA * t1A, tms = step((tA + g.mg) / t1B);
+    assert.ok(Math.abs(tms / 0.05 - Math.round(tms / 0.05)) < 1e-9 && tms * t1B - tA >= g.mg - 1e-9, at + ': graded');
+    near(p, { tms: tms, tB: tms * t1B, gap: tms * t1B - tA }[g.ask], at);
+  },
+  'ee-max-demand': (p, g, at) => {
+    const pin = g.out / g.eff, md = g.light + g.heat + g.sock * g.share + pin;
+    near(p, { input: pin, conn: g.list && g.list.reduce((a, b) => a + b, 0), share: g.sock * g.share, md, conn2: g.light + g.heat + g.sock + pin,
+      I3: md * 1000 / (R3 * g.V * g.pf), I1: (g.lt + g.shw + g.sk * g.sh) * 1000 / 230 }[p.v], at);
+  },
+  'ee-adiabatic': (p, g, at) => {
+    const I = g.Zs ? 230 / g.Zs : g.I, S = (t) => Math.sqrt(I * I * t) / g.k;
+    if (p.v === 'std') return near(p, [1, 1.5, 2.5, 4, 6, 10, 16, 25, 35, 50].find((x) => x >= S(g.t) - 1e-9), at);
+    near(p, { S: S(g.t), Szs: S(g.t), tmax: (g.k * g.S / I) ** 2 }[p.v], at);
+  },
+  'ee-mtbf': (p, g, at) => near(p, { fail: g.N * g.h / g.m, mtbf: g.N * 8760 * g.Y / g.F, years: g.m / 8760, gap: g.m / g.N / 24, spares: g.N * 8760 / g.m * g.Y }[p.v], at),
 };
 // The ME180 skills (Ready for ME180): worked out again in tests/drill-me180/, by other routes where there is one.
 for (const list of [againMaths, againMech, againElec]) for (const [id, fn] of Object.entries(list)) again[id] = (p, g, at) => near(p, fn(p, g), at);
@@ -629,7 +725,8 @@ test('Ready for ME180: twelve lessons in order, each with skills that exist, eve
 test('Electrical engineering: Module 1 practises its own skills; a conversion is answered in the unit it asks for', () => {
   const ee = D.sets.find((x) => x.id === 'ee');
   assert.equal(ee.title, 'Electrical engineering');
-  assert.deepEqual([...ee.groups.map((g) => g.id)], ['ee-m1', 'ee-m2', 'ee-m3', 'ee-m4', 'ee-m5', 'ee-m6', 'ee-m7', 'ee-m8', 'ee-m9', 'ee-m10', 'ee-m11', 'ee-m12']);
+  assert.deepEqual([...ee.groups.map((g) => g.id)], ['ee-m1', 'ee-m2', 'ee-m3', 'ee-m4', 'ee-m5', 'ee-m6', 'ee-m7', 'ee-m8', 'ee-m9', 'ee-m10', 'ee-m11', 'ee-m12',
+    'ee-m13', 'ee-m14', 'ee-m15', 'ee-m16']);
   for (const s of ee.groups[0].skills) assert.ok(D.skill(s.id), s.id);
   for (const id of ['ee-charge', 'ee-volt', 'ee-prefix', 'ee-ohm', 'ee-cond', 'ee-power', 'ee-kwh', 'ee-eff']) assert.ok(ee.groups[0].skills.some((s) => s.id === id), id);
   // 4.7 kΩ in Ω: 4700 is right; "4.7 kΩ" typed back is the question's figure, not a conversion.
@@ -823,4 +920,99 @@ test('Electrical engineering, Modules 9 to 12: each module its skills in order, 
   assert.ok(c8.g.a + c8.g.b > 255, c8.q);
   const s8 = find('ee-adder', 2, (q) => q.v === 'sum8' && q.g.a + q.g.b > 255);
   assert.equal(parseInt(s8.key, 2), s8.g.a + s8.g.b - 256, s8.q);
+});
+
+test('Electrical engineering, Modules 13 to 16: each module its skills in order, worked the How to explain way', () => {
+  const ee = D.sets.find((x) => x.id === 'ee');
+  const mods = Object.fromEntries(ee.groups.map((g) => [g.id, [g.title, [...g.skills.map((s) => s.id)]]]));
+  assert.deepEqual(mods['ee-m13'], ['Module 13: Engineering maths', ['ee-polar', 'ee-cramer', 'ee-dvdt', 'ee-area', 'ee-first-order', 'ee-laplace', 'ee-thd']]);
+  assert.deepEqual(mods['ee-m14'], ['Module 14: Control and instrumentation', ['ee-opamp', 'ee-4-20', 'ee-closed-loop', 'ee-zn']]);
+  assert.deepEqual(mods['ee-m15'], ['Module 15: Power systems', ['ee-per-unit', 'ee-fault-level', 'ee-idmt', 'ee-grading']]);
+  assert.deepEqual(mods['ee-m16'], ['Module 16: Design and capstone', ['ee-max-demand', 'ee-adiabatic', 'ee-mtbf']]);
+  const ids = ee.groups.flatMap((g) => g.skills.map((s) => s.id));
+  assert.equal(new Set(ids).size, ids.length, 'a skill in one module only');
+  // The new skills, each in its topic on All topics.
+  const fresh = { 'ee-maths': mods['ee-m13'][1], 'ee-ctrl': mods['ee-m14'][1], 'ee-psys': mods['ee-m15'][1], 'ee-design': mods['ee-m16'][1] };
+  const titles = { 'ee-maths': 'Engineering maths', 'ee-ctrl': 'Control and instrumentation', 'ee-psys': 'Power systems', 'ee-design': 'Design and capstone' };
+  for (const [gid, list] of Object.entries(fresh)) {
+    const g = D.groups.find((x) => x.id === gid);
+    assert.equal(g.title, titles[gid]);
+    assert.deepEqual([...g.skills.map((s) => s.id)], list);
+  }
+  // Ohm's law by the triangle (with Z, Zs or a 250 Ω resistor in R's place), never "both sides"; a
+  // triangle only on three single values, never on a product, a power, a root or a constant; never
+  // P = VI or a single-phase current on a 400 or 440 V supply; no 115 V; 60 Hz only "on many ships", never
+  // at sea; every k value given as a "say" value; nothing about any boat or the Navy.
+  const ohm = /(^|[\s:(])(I|R|V)(\(s\))? = (?!1 ÷)[\d.]+ ÷ [\d.]+ = |(^|[\s:])V = [\d.]+ × 250 = |I = 230 ÷/;
+  for (const id of Object.values(fresh).flat()) for (let L = 1; L <= 3; L++) for (let seed = 1; seed <= 120; seed++) {
+    const p = D.make(id, L, D.rng(seed * 4099 + L)), at = `${id} L${L} seed ${seed}: ${p.q}`, all = [p.q, ...p.steps].join(' | ');
+    for (const x of p.steps) {
+      assert.doesNotMatch(x, /both sides/, at);
+      if (ohm.test(x)) assert.match(x, /triangle/, at + ' | ' + x);
+      if (/Cover \S+ in the (\w+ )?triangle/.test(x)) assert.doesNotMatch(x.split(':')[0], /½|²|√|π|0\.14|e\^|0\.637|0\.707/, at + ' | ' + x);
+    }
+    if (/\b(400|440) V\b/.test(p.q)) assert.doesNotMatch(all, /P = V ?I\b|P = V ×|P sits over V|single-phase/, at);
+    assert.doesNotMatch(all, /\b115 V\b/, at);
+    assert.doesNotMatch(all, /\b(boat|submarine|navy)\b|at sea/i, at);
+    assert.doesNotMatch(all.replace(/as on many ships/g, ''), /\bships?\b/, at + ': ships only as "on many ships"');
+    if (/ships/.test(p.q)) assert.match(p.q, /60 Hz/, at);
+    if (id === 'ee-adiabatic') assert.match(p.q, /Say k = \d+ for this conductor\./, at + ': k is given');
+    if (/three-phase/.test(p.q) && /I = P ÷/.test(all)) assert.match(all, /√3/, at);
+  }
+  const find = (id, L, ok) => { for (let seed = 1; seed < 3000; seed++) { const q = D.make(id, L, D.rng(seed)); if (ok(q)) return q; } return null; };
+  // Polar: multiply the lengths, add the angles; a capacitor's j part points down.
+  const mul = find('ee-polar', 2, (q) => q.v === 'mul' && q.g.ask === 'ang');
+  assert.ok(mul && Math.abs(mul.value - (mul.g.Ia + mul.g.th)) < 0.006, mul && mul.q);
+  const capTh = find('ee-polar', 1, (q) => q.v === 'th' && q.g.b < 0);
+  assert.ok(capTh.value < 0 && capTh.steps.some((x) => /points down/.test(x)), capTh.q);
+  // The mesh grids: a 3 × 3 determinant is worked plus, minus, plus, and Cramer's rule divides by the grid's own.
+  const d3 = find('ee-cramer', 2, (q) => q.v === 'det3');
+  assert.match(d3.steps[d3.steps.length - 1], /plus, minus, plus/, d3.q);
+  const c3 = find('ee-cramer', 3, (q) => q.v === 'cr3');
+  assert.match(c3.steps[c3.steps.length - 1], /Divide by the grid's determinant/, c3.q);
+  // Damping is named from ζ; a critically damped circuit needs R = 2√(L ÷ C).
+  const under = find('ee-first-order', 3, (q) => q.v === 'zeta' && q.value < 0.95), over = find('ee-first-order', 3, (q) => q.v === 'zeta' && q.value > 1.05);
+  assert.ok(under && over, 'both kinds of damping turn up');
+  assert.match(under.steps[under.steps.length - 1], /underdamped: it rings/); assert.match(over.steps[over.steps.length - 1], /overdamped/);
+  // Laplace: the cover-up rule's B is minus A.
+  const B = find('ee-laplace', 2, (q) => q.v === 'B');
+  assert.ok(B.value < 0 && Math.abs(B.value + B.g.V / B.g.a) < 0.006, B.q);
+  assert.equal(D.grade(String(B.value), B).state, 'right', 'a minus sign typed is read');
+  // THD: the harmonics add by their squares, never straight.
+  const thd = find('ee-thd', 1, (q) => q.v === 'thd' && q.g.h[0] * 4 === q.g.h[1] * 3);
+  assert.ok(thd && Math.abs(thd.value - 5 * thd.g.h[0] / 3 / thd.g.I1 * 100) < 0.06, thd && thd.q);
+  // Op-amps: the output stops at the rail; an inverting gain is negative.
+  const clip = find('ee-opamp', 3, (q) => q.v === 'clip' && Math.abs(q.value) === q.g.rail);
+  assert.ok(clip && clip.steps.some((x) => /stops there/.test(x)), clip && clip.q);
+  const inv = find('ee-opamp', 1, (q) => q.g.inv);
+  assert.ok(inv.value < 0, inv.q);
+  // 4–20 mA: 12 mA is half the range; 4 mA through 250 Ω is 1 V.
+  const half = find('ee-4-20', 1, (q) => q.v === 'val' && q.g.I === 12);
+  assert.equal(half.value, (half.g.lo + half.g.hi) / 2, half.q);
+  const V = find('ee-4-20', 1, (q) => q.v === 'V');
+  assert.ok(Math.abs(V.value - V.g.I / 4) < 0.006 && V.steps.some((x) => /Cover V in the triangle/.test(x)), V.q);
+  // IDMT: about 3 s at ten times setting and TMS 1; a grading TMS is a step of 0.05 and keeps the margin.
+  const ten = find('ee-idmt', 2, (q) => q.v === 'time' && q.g.F === 10 * q.g.set);
+  assert.ok(ten && Math.abs(ten.value - ten.g.tms * 2.97) < 0.01, ten && ten.q);
+  for (let seed = 1; seed < 200; seed++) {
+    const q = D.make('ee-grading', 3, D.rng(seed));
+    if (q.g.ask === 'tms') assert.ok(Math.abs(q.value * 20 - Math.round(q.value * 20)) < 1e-9, q.q);
+    if (q.g.ask === 'gap') assert.ok(q.value >= q.g.mg - 0.005, q.q);
+  }
+  // Per unit: a nameplate moved onto another base is worked by ohms and back, then as the one-line formula.
+  const rb = find('ee-per-unit', 3, (q) => q.v === 'rebase');
+  assert.ok(rb.steps.some((x) => /Go to ohms/.test(x)) && /written another way/.test(rb.steps[rb.steps.length - 1]), rb.q);
+  // A z% transformer lets through 100 ÷ z times full load.
+  const tz = find('ee-fault-level', 1, (q) => q.v === 'times' && q.g.z === 5);
+  assert.equal(tz.value, 20, tz.q);
+  // The adiabatic size is the first standard size at or above the sum.
+  const std = find('ee-adiabatic', 3, (q) => q.v === 'std');
+  assert.ok([1, 1.5, 2.5, 4, 6, 10, 16, 25, 35, 50].includes(std.value), std.q);
+  // An MTBF in years is said not to be a service life.
+  const yrs = find('ee-mtbf', 3, (q) => q.v === 'years');
+  assert.match(yrs.steps[yrs.steps.length - 1], /not how long one drive lasts/, yrs.q);
+  // Three-phase demand by √3; single-phase at unity power factor by the triangle.
+  const i3 = find('ee-max-demand', 3, (q) => q.v === 'I3'), i1 = find('ee-max-demand', 3, (q) => q.v === 'I1');
+  assert.ok(i3.steps.some((x) => /√3 × V_L × pf/.test(x)), i3.q);
+  assert.ok(i1.steps.some((x) => /Cover I in the triangle\. P sits over V/.test(x)), i1.q);
 });

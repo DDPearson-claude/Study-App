@@ -122,8 +122,9 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
   }));
   eq(menu.topics, ['Fractions', 'Negative numbers', 'Percentages', 'Powers and roots', 'Algebra', 'Equations and graphs', 'Trigonometry', 'Circuits', 'AC and three-phase',
     'ME180 maths', 'Mechanical principles', 'Electrical and electronic principles', 'DC theory', 'DC networks', 'Electromagnetism', 'AC fundamentals',
-    'Single-phase AC', 'Circuit theorems', 'Three-phase', 'Materials and cables', 'Transformers', 'Machines and drives', 'Power electronics', 'Digital systems'], 'the topics, grouped as the courses are');
-  eq(menu.ticked, [true].concat(new Array(23).fill(false)), 'the first topic ticked to start');
+    'Single-phase AC', 'Circuit theorems', 'Three-phase', 'Materials and cables', 'Transformers', 'Machines and drives', 'Power electronics', 'Digital systems',
+    'Engineering maths', 'Control and instrumentation', 'Power systems', 'Design and capstone'], 'the topics, grouped as the courses are');
+  eq(menu.ticked, [true].concat(new Array(27).fill(false)), 'the first topic ticked to start');
   eq(await page.evaluate(() => [...document.querySelectorAll('.dr-sets .chip')].map((c) => [c.textContent, c.getAttribute('aria-pressed')])), [['All topics', 'true'], ['Ready for calculus', 'false'], ['Ready for ME180', 'false'], ['Electrical engineering', 'false']], 'All topics open to start');
   eq(menu.counts, ['All 7 skills', '5 skills'], 'each topic says how many skills it holds');
   eq([menu.open, menu.all], [0, 'Tick all'], 'the skills folded away');
@@ -150,7 +151,7 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
   eq(await page.locator('.dr-topic[data-group="percentages"] .dr-skill input:checked').count(), 0, 'and cleared whole');
   // Tick all, then Clear all, then Generate with nothing ticked.
   await tap(app, '.dr-all');
-  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [24, 'Clear all'], 'Tick all ticks every topic');
+  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [28, 'Clear all'], 'Tick all ticks every topic');
   await tap(app, '.dr-all');
   eq(await page.locator('.dr-box:checked').count(), 0, 'Clear all clears them');
   await tap(app, '.dr-go');
@@ -510,10 +511,10 @@ await test('Ready for ME180: a link opens the set, twelve lessons all ticked, an
   eq(asked, 0, 'the model is never called');
 });
 
-await test('Electrical engineering: a topic per module, Modules 2 to 12 among them, each module\'s problems fit a phone', async () => {
+await test('Electrical engineering: a topic per module, Modules 2 to 16 among them, each module\'s problems fit a phone', async () => {
   const app = await open({ hash: '#/generator?set=ee' });
   const page = app.page;
-  await page.locator('.dr-topic[data-group="ee-m12"]').waitFor({ timeout: 20000 });
+  await page.locator('.dr-topic[data-group="ee-m16"]').waitFor({ timeout: 20000 });
   const menu = await page.evaluate(() => ({
     sets: [...document.querySelectorAll('.dr-sets .chip')].map((c) => c.getAttribute('aria-pressed')),
     topics: [...document.querySelectorAll('.dr-tt')].map((t) => t.textContent),
@@ -523,9 +524,10 @@ await test('Electrical engineering: a topic per module, Modules 2 to 12 among th
   eq(menu.sets, ['false', 'false', 'false', 'true'], 'the link opens Electrical engineering');
   eq(menu.topics, ['Module 1: DC theory', 'Module 2: DC networks', 'Module 3: Electromagnetism', 'Module 4: AC fundamentals',
     'Module 5: Single-phase AC', 'Module 6: Circuit theorems', 'Module 7: Three-phase', 'Module 8: Materials and cables',
-    'Module 9: Transformers', 'Module 10: Machines and drives', 'Module 11: Power electronics', 'Module 12: Digital systems'], 'a topic per module, in order');
+    'Module 9: Transformers', 'Module 10: Machines and drives', 'Module 11: Power electronics', 'Module 12: Digital systems',
+    'Module 13: Engineering maths', 'Module 14: Control and instrumentation', 'Module 15: Power systems', 'Module 16: Design and capstone'], 'a topic per module, in order');
   eq(menu.counts, ['All 9 skills', 'All 7 skills', 'All 9 skills', 'All 7 skills', 'All 9 skills', 'All 8 skills', 'All 5 skills', 'All 6 skills',
-    'All 7 skills', 'All 6 skills', 'All 4 skills', 'All 4 skills'], 'each module says how many skills it holds');
+    'All 7 skills', 'All 6 skills', 'All 4 skills', 'All 4 skills', 'All 7 skills', 'All 4 skills', 'All 4 skills', 'All 3 skills'], 'each module says how many skills it holds');
   eq(menu.ticked, true, 'every module ticked to start');
   await noSideways(app, 'ee menu');
   await shot(app, 'ee-menu-360-light');
@@ -606,6 +608,40 @@ await test('Electrical engineering, Modules 9 to 12: each module\'s problems are
   await page.locator('.dr-verdict.is-right').waitFor({ timeout: 4000 });
   assert(/^1 of \d+ right this sitting$/.test(await text(app, '.dr-count')), 'a right answer counts: ' + await text(app, '.dr-count'));
   await shot(app, 'ee-m12-right-360-light');
+  eq(asked, 0, 'the model is never called');
+});
+
+await test('Electrical engineering, Modules 13 to 16: each module\'s problems are its own skills and fit a phone, and a right answer counts', async () => {
+  const app = await open({ hash: '#/generator?set=ee' });
+  const page = app.page;
+  await page.locator('.dr-topic[data-group="ee-m16"]').waitFor({ timeout: 20000 });
+  // Module 13 at Hard, Module 14 at Medium, Module 15 at Hard and Module 16 at Easy: every problem one of
+  // the module's skills, with no sideways scroll.
+  const mods = {
+    'ee-m13': ['Complex numbers: polar form and parallel impedances', 'Determinants and Cramer\'s rule', 'Rates of change: i = C × dv/dt and v = L × di/dt',
+      'Areas: average, RMS and energy', 'Switching transients: τ, charging and damping', 'Laplace: the s-domain and partial fractions', 'Harmonics and THD'],
+    'ee-m14': ['Op-amp gain and output', 'The 4–20 mA loop', 'Closed-loop gain and steady error', 'Ziegler–Nichols tuning'],
+    'ee-m15': ['The per-unit system', 'Fault current and fault level', 'IDMT relay trip times', 'Grading two relays'],
+    'ee-m16': ['Maximum demand and line current', 'The adiabatic check', 'MTBF and failures a year'],
+  };
+  for (const [id, level] of [['ee-m13', 'Hard'], ['ee-m14', 'Medium'], ['ee-m15', 'Hard'], ['ee-m16', 'Easy']]) {
+    if (id !== 'ee-m13') { await tap(app, '.dr-change'); await page.locator('.dr-topics').waitFor({ timeout: 4000 }); }
+    await choose(app, [id], level);
+    const names = [await skillName(app)];
+    for (let i = 0; i < 6; i++) { await giveUp(app); names.push(await skillName(app)); }
+    for (const n of names) assert(mods[id].includes(n), `a ${id} skill: ${n}`);
+    await noSideways(app, id + ' problem');
+    await shot(app, id + '-360-light');
+  }
+  // Module 16's failures a year, worked out here from the question as it reads: units × 8760 ÷ MTBF.
+  await tap(app, '.dr-change');
+  await choose(app, ['ee-mtbf'], 'Easy');
+  const q = await question(app), m = /has (\d+) .*?MTBF of ([\d ]+) hours/.exec(q);
+  assert(m, 'a failures-a-year problem: ' + q);
+  await type(app, (Number(m[1]) * 8760 / Number(m[2].replace(/ /g, ''))).toFixed(2));
+  await page.locator('.dr-verdict.is-right').waitFor({ timeout: 4000 });
+  assert(/^1 of \d+ right this sitting$/.test(await text(app, '.dr-count')), 'a right answer counts: ' + await text(app, '.dr-count'));
+  await shot(app, 'ee-m16-right-360-light');
   eq(asked, 0, 'the model is never called');
 });
 
