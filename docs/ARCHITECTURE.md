@@ -2305,7 +2305,25 @@ JSON in `<script type="application/json" id="mu-offline">` (one part per documen
 written as `<`), then the app's script (`#mu-js`, its own text). `downloads.save` offers
 `my-university-offline-<date>.html` (no size cap short of the Android app's 200 MiB).
 
-**Running from the file** (05-offline.js, before 10-runtime.js). With `#mu-offline` present and no
+**The offline folder** (Dan, 12 Dec: "write all the data for our app to a folder on my computer that works
+completely offline"; Settings: "Save an offline folder", the first of the group's buttons, "Save one file" the
+second). `O.saveFolder` gathers the same documents and saves `my-university-offline-<date>.zip` (`O.zip`: stored,
+not compressed, UTF-8 names, no zip64; pure, so Node tests read it back with Python's zipfile). `O.folderFiles`
+lays the folder out: `Read me.txt` (`O.readMe`, CRLF), `My University.html` (the page as above, its documents block
+replaced by a small script that sets `window.muOffline = {head, want, got, docs, add}` and one `<script src>` per
+data file, in order), `data/library.js` (shelves, art, every `topics/{tid}`), `data/courses/{tid}.js` (that course's
+lessons, guides, research, case file and sheet), `data/you.js` (Dan's `data/users/{uid}/...`), and, when the db
+holds the fonts, `fonts/fonts.css` and `fonts/OFL.txt`. Each data file is a plain script, `muOffline.add(file,
+{path: doc, ...})` (U+2028/9 escaped), because a script loads from a file in every browser where reading JSON does
+not. **The fonts.** Online the head loads them from Google Fonts; a copy carries them. tools/fonts.mjs fetches the
+four families (latin, latin-ext, greek; docs/fonts/, OFL) and writes them as db documents: `fonts/faces` `{v, faces:
+[{family, style, weight, range, file}], licence}` and one `fonts/<file stem>` `{file, b64}` per woff2 (each under
+256 KiB). `O.gatherFonts` reads them (null when absent: the copy then uses the web fonts as the live app does);
+`O.fontCss` writes each face as a data: URL (no origin rules from a file), into `fonts/fonts.css` for the folder and
+an inline `#mu-fonts` style for the one file, after `window.muLocalFonts = 1`, which keeps head.html off Google
+Fonts.
+
+**Running from the file** (05-offline.js, before 10-runtime.js). With `#mu-offline` (or a folder's `window.muOffline`) present and no
 `window.claude`, it defines `window.claude.use`: `db` and `user` answer from the snapshot with the
 platform's contract (frozen documents, even/odd paths, set/update/delete, queries, onSnapshot;
 `user.id()` is the uid the copy was made for, so the private subtree is found); `downloads` saves
@@ -2316,7 +2334,9 @@ through a link; `sample`, `mcp` and `permissions` are null, so whatever needs Cl
 file opens again; a new copy has a new id, so an old copy's changes never land on it. A device
 that will not keep them (no IndexedDB within 4 s, or a write refused) gets one toast at once and a
 red line in Settings: save your progress before closing. `U.offline` = `{copy, madeAt, build, uid,
-ready, persistent(), changes(), progress()}`; null in the live app.
+folder, missing, ready, persistent(), changes(), progress()}`; null in the live app. A folder whose data files did
+not all load (`missing`, the files of `want` not in `got`) opens with what it has and says once, in a toast, to
+keep the data folder beside the page.
 
 **Bringing progress home.** In the copy, Settings' "Offline copy" group says when it was made and
 how much has changed, and "Save my progress" downloads `my-university-progress-<date>.json`:

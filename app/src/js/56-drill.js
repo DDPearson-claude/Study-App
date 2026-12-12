@@ -3455,7 +3455,30 @@
   });
 
   // Module 4: introduction to AC.
-  skill('ee-ac', 'ee-freq', 'Frequency, period and ω', { calc: true, hint: formula('f = 1 ' + DIV + ' T and T = 1 ' + DIV + ' f (the triangle: 1 on top, f and T side by side).  ω = 2' + PI + 'f, in rad/s') }, function (L, R) {
+  // The turning coil (lesson 1): v = Vmax × sin θ, θ counted from face-on, in degrees only.
+  skill('ee-ac', 'ee-coil', 'The turning coil', { calc: true, keys: [MINUS], hint: formula('v = Vmax ' + TIMES + ' sin ' + THETA + ', with ' + THETA + ' counted from face-on and the calculator in degrees') }, function (L, R) {
+    var Vm, th, words, first = [];
+    if (L === 1) {
+      Vm = R.pick([10, 12, 24, 50, 100]); th = R.pick([30, 90, 150, 210, 270, 330]);
+      words = 'is ' + th + DEG + ' past face-on';
+    } else if (L === 2) {
+      Vm = R.pick([10, 12, 24, 50, 100, 240]);
+      do { th = R.int(1, 71) * 5; } while (th % 90 === 0 || th % 30 === 0);
+      words = 'has turned ' + th + DEG + ' from face-on';
+    } else {
+      Vm = R.pick([12, 24, 50, 100, 240]); var n = R.int(1, 17) * 5, w = R.pick(['short', 'edge1', 'edge2']);
+      if (w === 'short') { th = 360 - n; words = 'is ' + n + DEG + ' short of coming back face-on'; first = ['Count ' + THETA + ' from face-on: a whole turn is 360' + DEG + ', so ' + THETA + ' = 360' + DEG + ' ' + MINUS + ' ' + n + DEG + ' = ' + th + DEG + '.']; }
+      else if (w === 'edge1') { th = 90 + n; words = 'is ' + n + DEG + ' past edge-on, in the first half of its turn'; first = ['Count ' + THETA + ' from face-on: edge-on is 90' + DEG + ' in the first half, so ' + THETA + ' = 90' + DEG + ' + ' + n + DEG + ' = ' + th + DEG + '.']; }
+      else { th = 270 + n; words = 'is ' + n + DEG + ' past edge-on, in the second half of its turn'; first = ['Count ' + THETA + ' from face-on: edge-on is 270' + DEG + ' in the second half, so ' + THETA + ' = 270' + DEG + ' + ' + n + DEG + ' = ' + th + DEG + '.']; }
+    }
+    var sn = Math.sin(th * Math.PI / 180), v = Vm * sn;
+    if (Math.abs(sn) < 1e-12) sn = 0;
+    var exact = Math.abs(v * 2 - Math.round(v * 2)) < 1e-9;
+    return number('A coil whose EMF peaks at ' + Vm + ' V ' + words + '. What is its EMF?' + (exact ? '' : dpNote(2)), v, { dp: exact ? null : 2, unit: 'V', v: 'coil-' + (L === 3 ? 'words' : 'deg'), g: { Vmax: Vm, theta: th } },
+      first.concat(['Put in the numbers: v = ' + Vm + ' ' + TIMES + ' sin ' + th + DEG + '.', 'Find the sine, calculator in degrees: v = ' + Vm + ' ' + TIMES + ' ' + num(sn, 4) + '.',
+        'Multiply: v = ' + (exact ? trim(v, 1) : num(v, 2)) + ' V.' + (v < 0 ? ' The minus sign says the EMF pushes the other way.' : '')]));
+  });
+  skill('ee-ac', 'ee-freq', 'Frequency, period and ω', { calc: true, keys: [MINUS], hint: formula('f = 1 ' + DIV + ' T and T = 1 ' + DIV + ' f (the triangle: 1 on top, f and T side by side).  ω = 2' + PI + 'f, in rad/s') }, function (L, R) {
     var EXACT = [20, 25, 40, 50, 80, 100, 125, 200, 250, 400, 500, 1000], f, T, w;
     var coverF = 'Cover f in the triangle. 1 sits over T, so divide: f = 1 ' + DIV + ' T.', coverT = 'Cover T in the triangle. 1 sits over f, so divide: T = 1 ' + DIV + ' f.';
     var wRule = 'Use the rule ω = 2' + PI + 'f: multiply the frequency by 2' + PI + '.';
@@ -3482,7 +3505,18 @@
       return number('A sine wave turns at ω = ' + w + ' rad/s. Find its frequency.' + dpNote(1), f, { dp: 1, unit: 'Hz', v: 'fw', g: { w: w } },
         ['Turn the rule round: f = ω ' + DIV + ' 2' + PI + '.', 'f = ' + w + ' ' + DIV + ' (2 ' + TIMES + ' ' + PI + ') = ' + num(f, 1) + ' Hz.']);
     }
-    var w3 = R.pick(['scope', 'wT', 'Tw']);
+    var w3 = R.pick(['scope', 'wT', 'Tw', 'vt']);
+    if (w3 === 'vt') {
+      // The voltage at a moment, the simplest way: the share of a cycle as degrees, then the sine.
+      f = R.pick([50, 60, 100]); T = 1000 / f;
+      var Vp = R.pick([10, 50, 100, 230, 325]), tm, th;
+      do { tm = R.int(1, Math.floor(T * 2)) / 2; th = 360 * tm / T; } while (Math.abs(th % 90) < 1e-9);
+      var sv = Math.sin(th * Math.PI / 180), vv = Vp * sv;
+      return number('A ' + f + ' Hz sine wave peaks at ' + Vp + ' V. What is its voltage ' + num(tm) + ' ms after it passes zero going up?' + dpNote(2), vv, { dp: 2, unit: 'V', v: 'vt', g: { f: f, Vp: Vp, t: tm } },
+        [coverT + ' T = 1 ' + DIV + ' ' + f + ' = ' + num(T / 1000, 6) + ' s, which is ' + trim(T, 3) + ' ms.', 'Find how far round it is: ' + THETA + ' = t ' + DIV + ' T ' + TIMES + ' 360' + DEG + ' = ' + num(tm) + ' ' + DIV + ' ' + trim(T, 3) + ' ' + TIMES + ' 360' + DEG + ' = ' + trim(th, 2) + DEG + '.',
+          'Find the sine, calculator in degrees: v = ' + Vp + ' ' + TIMES + ' sin ' + trim(th, 2) + DEG + ' = ' + Vp + ' ' + TIMES + ' ' + num(sv, 4) + ' = ' + num(vv, 2) + ' V.',
+          'In radians it is the same sum: 2' + PI + ' ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + num(tm / 1000) + ' = ' + num(2 * Math.PI * f * tm / 1000, 4) + ' rad, and sin of that, with the calculator in radians, gives the same ' + num(vv, 2) + ' V.']);
+    }
     if (w3 === 'scope') {
       var c, d, tdiv;
       do { c = R.int(1, 4); d = R.pick([2, 2.5, 3, 4, 5, 6, 8, 10]); tdiv = R.pick([0.5, 1, 2, 5, 10]); } while (c * d > 10);
@@ -3624,7 +3658,7 @@
     ['ee-m1', 'Module 1: DC theory', ['ee-charge', 'ee-volt', 'ee-prefix', 'pow-sci', 'ee-ohm', 'ee-cond', 'ee-power', 'ee-kwh', 'ee-eff']],
     ['ee-m2', 'Module 2: DC networks', ['el-series', 'el-parallel', 'ee-divider', 'me-sp-net', 'ee-kirchhoff', 'me-int-r', 'ee-fault']],
     ['ee-m3', 'Module 3: Electromagnetism', ['me-flux', 'ee-mmf', 'me-perm', 'me-force', 'ee-induced', 'ee-stored', 'me-cap-comb', 'ee-tau']],
-    ['ee-m4', 'Module 4: AC fundamentals', ['trig-wave', 'ee-freq', 'me-sine-eq', 'ac-rms', 'ee-factors', 'ee-phase']],
+    ['ee-m4', 'Module 4: AC fundamentals', ['ee-coil', 'trig-wave', 'ee-freq', 'me-sine-eq', 'ac-rms', 'ee-factors', 'ee-phase']],
   ];
   var sets = [
     { id: 'all', title: 'All topics', groups: groups },

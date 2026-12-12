@@ -7,7 +7,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const plain = (o) => JSON.parse(JSON.stringify(o));
@@ -27,7 +31,7 @@ function filePage(pack, { idb = false } = {}) {
   return { ctx, el, events, use: (n) => vm.runInContext(`window.claude.use(${JSON.stringify(n)})`, ctx) };
 }
 function livePage() {
-  const ctx = vm.createContext({ console, setTimeout, clearTimeout, JSON, Math, Promise, Date });
+  const ctx = vm.createContext({ console, setTimeout, clearTimeout, JSON, Math, Promise, Date, TextEncoder, Uint8Array, Uint32Array, DataView, ArrayBuffer });
   vm.runInContext('var window = globalThis;', ctx);
   ctx.U = { on: () => {}, rt: {}, offline: null };
   vm.runInContext(read('app/src/js/78-offline.js'), ctx, { filename: '78-offline.js' });
@@ -160,4 +164,112 @@ test('the file side reads a page the live side wrote, end to end', async () => {
   const plan = O.plan(P, prog.docs[P], PACK.docs[P]);
   assert.equal(plan.action, 'set');
   assert.deepEqual(Object.keys(plan.data.ideas).sort(), ['i1', 'i2']);
+});
+
+// ---- the offline folder (Dan, 12 Dec): a zip of the page, its data files and the fonts ----
+const SRC = { head: '<title>My University</title>', body: '<div id="app"></div>', css: 'body{}', js: 'var U = window.U || {};' };
+const FONTS = { faces: [{ family: 'Barlow', style: 'normal', weight: 400, range: 'U+0000-00FF', file: 'barlow-400-latin.woff2' }, { family: "Bad'}Name", style: 'italic', weight: '700;x', range: 'U+0-FF;}body{', file: 'x.woff2' }],
+  licence: 'SIL Open Font License', files: { 'barlow-400-latin.woff2': 'd09GMgABAAAA', 'x.woff2': 'AAAA")}' } };
+
+test('the zip opens in another tool, names and bytes intact', () => {
+  const O = livePage();
+  const bin = new Uint8Array(300); for (let i = 0; i < bin.length; i++) bin[i] = (i * 37) & 255;
+  const files = [{ name: 'Read me.txt', data: 'Hello\r\n' }, { name: 'data/courses/a-b.js', data: 'muOffline.add("x", {"k": "Ω µ √ − £"});\n' }, { name: 'fonts/f.woff2', data: bin }];
+  const parts = O.zip(files, new Date(2026, 11, 12, 10, 30, 0));
+  const dir = mkdtempSync(join(tmpdir(), 'mu-zip-')), file = join(dir, 'copy.zip');
+  writeFileSync(file, Buffer.concat(parts.map((p) => Buffer.from(p.buffer, p.byteOffset, p.byteLength))));
+  const py = spawnSync('python3', ['-I', '-c', [
+    'import sys, zipfile, json, hashlib',
+    'z = zipfile.ZipFile(sys.argv[1])',
+    'bad = z.testzip()',
+    'print(json.dumps({"bad": bad, "names": z.namelist(), "txt": z.read("data/courses/a-b.js").decode("utf8"), "bin": hashlib.sha256(z.read("fonts/f.woff2")).hexdigest(), "date": list(z.getinfo("Read me.txt").date_time)}))',
+  ].join('\n'), file], { encoding: 'utf8' });
+  assert.equal(py.status, 0, py.stderr);
+  const r = JSON.parse(py.stdout);
+  assert.equal(r.bad, null, 'every file passes its CRC check');
+  assert.deepEqual(r.names, files.map((f) => f.name));
+  assert.equal(r.txt, files[1].data);
+  assert.equal(r.bin, createHash('sha256').update(Buffer.from(bin)).digest('hex'));
+  assert.deepEqual(r.date, [2026, 12, 12, 10, 30, 0]);
+  assert.equal(O.crc32(new TextEncoder().encode('123456789')), 0xCBF43926, 'the standard CRC-32 check value');
+});
+
+test('the folder: the page, one data file per course, Dan\'s own file, the fonts and a read-me', () => {
+  const O = livePage();
+  const pack = Object.assign({}, PACK, { courses: 1, docs: Object.assign({}, PACK.docs, { 'art/motors-ab12c': { pic: 'data:image/webp;base64,AAAA' }, 'topics/motors-ab12c/guide/i1': { text: '</script>   line' } }) });
+  const files = O.folderFiles(pack, SRC, FONTS, new Date('2026-12-12T10:00:00Z'));
+  const names = plain(files.map((f) => f.name));
+  assert.deepEqual(names, ['Read me.txt', 'My University.html', 'data/library.js', 'data/courses/motors-ab12c.js', 'data/you.js', 'fonts/fonts.css', 'fonts/OFL.txt']);
+  const page = files[1].data;
+  const srcs = [...page.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
+  assert.deepEqual(srcs, ['data/library.js', 'data/courses/motors-ab12c.js', 'data/you.js'], 'the data files load in order, before the app');
+  assert.ok(page.indexOf('data/you.js') < page.indexOf('<script id="mu-js">'));
+  assert.ok(page.indexOf('window.muLocalFonts = 1') < page.indexOf('<title>'), 'the fonts flag is set before the head runs');
+  assert.match(page, /<link rel="stylesheet" href="fonts\/fonts.css">/);
+  const lib = files[2].data, course = files[3].data, you = files[4].data;
+  assert.match(lib, /"shelves\/electrical"/); assert.match(lib, /"topics\/motors-ab12c"/); assert.match(lib, /"art\/motors-ab12c"/);
+  assert.doesNotMatch(lib, /lessons\/i1/);
+  assert.match(course, /"topics\/motors-ab12c\/lessons\/i1"/); assert.match(course, /"topics\/motors-ab12c\/guide\/i1"/);
+  assert.ok(!course.includes(' '), 'line separators escaped');
+  assert.match(you, new RegExp(P.replace(/\//g, '\\/')));
+  const css = files[5].data;
+  assert.equal((css.match(/@font-face/g) || []).length, 2);
+  assert.match(css, /font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url\("data:font\/woff2;base64,d09GMgABAAAA"\)/);
+  assert.doesNotMatch(css, /Bad'\}|;x|body\{|"\)\}'/, 'a font record cannot break out of its rule');
+  const readMe = files[0].data;
+  assert.match(readMe, /^My University: your offline copy\r\nMade 6 Dec 2026, with 1 course and your progress\.\r\n/);
+  assert.match(readMe, /Open "My University.html"/);
+  assert.match(readMe, /SIL Open Font License/);
+  // No fonts in the db: no fonts folder, and the page loads the web fonts as the live app does.
+  const bare = O.folderFiles(pack, SRC, null);
+  assert.ok(!bare.some((f) => f.name.startsWith('fonts/')));
+  assert.ok(!bare[1].data.includes('muLocalFonts'));
+  assert.doesNotMatch(bare[0].data, /fonts folder|Fonts\r\n/);
+});
+
+test('the one-file copy carries the fonts inline, and the flag', () => {
+  const O = livePage();
+  const html = O.parts(PACK, SRC, FONTS).join('');
+  assert.ok(html.indexOf('window.muLocalFonts = 1') < html.indexOf('<title>'));
+  assert.match(html, /<style id="mu-fonts">@font-face\{font-family:'Barlow'/);
+  assert.ok(!O.parts(PACK, SRC).join('').includes('mu-fonts'));
+});
+
+// A folder's page opened from disk: the inline script and each data file run as plain scripts.
+function folderPage(files, { drop = [] } = {}) {
+  const events = [];
+  const ctx = vm.createContext({ console, setTimeout, clearTimeout, JSON, Math, Promise, Date, Map, Set, Object });
+  vm.runInContext('var window = globalThis;', ctx);
+  ctx.document = { getElementById: () => null };
+  ctx.indexedDB = undefined;
+  ctx.U = { emit: (e, d) => events.push([e, d]) };
+  const page = files.find((f) => f.name === 'My University.html').data;
+  vm.runInContext(page.match(/<script>(window\.muOffline = [\s\S]*?)<\/script>/)[1], ctx);
+  for (const f of files) if (/^data\/.+\.js$/.test(f.name) && !drop.includes(f.name)) vm.runInContext(f.data, ctx, { filename: f.name });
+  vm.runInContext(read('app/src/js/05-offline.js'), ctx, { filename: '05-offline.js' });
+  return { ctx, events, use: (n) => vm.runInContext(`window.claude.use(${JSON.stringify(n)})`, ctx) };
+}
+
+test('the folder opens from disk: every document answers, as from one file', async () => {
+  const O = livePage();
+  const pack = Object.assign({}, PACK, { docs: Object.assign({}, PACK.docs, { 'topics/motors-ab12c/guide/i1': { text: '</script>   line' } }) });
+  const pg = folderPage(O.folderFiles(pack, SRC, FONTS));
+  const db = await pg.use('db');
+  for (const p of Object.keys(pack.docs)) assert.deepEqual(plain((await db.doc(p).get()).data()), pack.docs[p], p);
+  assert.equal(pg.ctx.U.offline.folder, true);
+  assert.deepEqual(plain(pg.ctx.U.offline.missing), []);
+  assert.equal(pg.ctx.U.offline.uid, UID);
+  assert.equal(pg.ctx.muOffline, undefined, 'the loader is cleared once read');
+  assert.ok(!pg.events.some((e) => e[0] === 'offline-missing'));
+});
+
+test('a folder with a data file missing still opens, and says which', async () => {
+  const O = livePage();
+  const pg = folderPage(O.folderFiles(PACK, SRC, null), { drop: ['data/courses/motors-ab12c.js'] });
+  const db = await pg.use('db');
+  assert.equal((await db.doc('shelves/electrical').get()).data().title, 'Electrical engineering');
+  assert.equal((await db.doc('topics/motors-ab12c/lessons/i1').get()).exists, false);
+  await sleep(10);
+  assert.deepEqual(plain(pg.ctx.U.offline.missing), ['data/courses/motors-ab12c.js']);
+  assert.deepEqual(plain(pg.events.find((e) => e[0] === 'offline-missing')), ['offline-missing', ['data/courses/motors-ab12c.js']]);
 });

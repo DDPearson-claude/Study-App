@@ -3,7 +3,9 @@
 // document the app reads (shelves, course pictures, topics with their lessons, guides, research,
 // case files and formula sheets, and Dan's own profile, progress, review cards, dossiers and answer log) and
 // saves one HTML file: this page's own shell, styles and script with those documents inside, which
-// 05-offline.js runs from the file with no connection. "Bring in offline progress" takes the file
+// 05-offline.js runs from the file with no connection. "Save an offline folder" (Dan, 12 Dec) saves
+// the same as a zip of a folder: the page, its documents in data/*.js beside it, and the app's fonts
+// (fonts/*, so the copy looks as the live app does). "Bring in offline progress" takes the file
 // an offline copy's "Save my progress" wrote and merges it into the db (merge3, below), so study
 // done away from signal lands in the live app. Pure helpers (merge3, mergeCards, parts) take no DOM
 // and run in Node tests. Contract: docs/ARCHITECTURE.md section 13.
@@ -101,17 +103,162 @@ U.offlineCopy = (function () {
   };
   // JSON inside a script element: every "<" is escaped as the six characters \u003c, so nothing in it can end the element early.
   function safe(s) { return s.replace(/</g, '\\u003c'); }
-  // The offline page as Blob parts (one part per document, so no single huge string is built):
+  // ---------- the fonts, carried by a copy ----------
+  // Online the app loads its fonts from Google Fonts; a copy carries them, from the db's fonts/*
+  // documents (tools/fonts.mjs: fonts/faces lists each face, one document per font file).
+  // -> {faces: [{family, style, weight, range, file}], licence, files: {file: base64}} | null.
+  O.gatherFonts = function () {
+    var db = U.rt.db;
+    if (!db) return Promise.resolve(null);
+    return db.collection('fonts').get().then(function (q) {
+      var out = { faces: [], licence: '', files: {} };
+      q.docs.forEach(function (d) {
+        var v = d.data();
+        if (!isObj(v)) return;
+        if (d.id === 'faces') { out.faces = Array.isArray(v.faces) ? v.faces : []; out.licence = String(v.licence || ''); }
+        else if (typeof v.file === 'string' && typeof v.b64 === 'string') out.files[v.file] = v.b64;
+      });
+      out.faces = out.faces.filter(function (f) { return isObj(f) && out.files[f.file]; });
+      return out.faces.length ? out : null;
+    }, function () { return null; });
+  };
+  // The @font-face rules for those fonts, each file inside as a data: URL (no origin rules in any
+  // browser, from a file or a folder). Pure.
+  O.fontCss = function (fonts) {
+    if (!fonts || !fonts.faces.length) return '';
+    return fonts.faces.map(function (f) {
+      return "@font-face{font-family:'" + String(f.family).replace(/[^\w ]/g, '') + "';font-style:" + (f.style === 'italic' ? 'italic' : 'normal') +
+        ';font-weight:' + ((+f.weight | 0) || 400) + ';font-display:swap;src:url("data:font/woff2;base64,' + String(fonts.files[f.file]).replace(/[^A-Za-z0-9+/=]/g, '') +
+        '") format("woff2");unicode-range:' + String(f.range || 'U+0-10FFFF').replace(/[^Uu+0-9A-Fa-f?,\- ]/g, '') + '}';
+    }).join('\n') + '\n';
+  };
+
+  // ---------- the page ----------
+  // The offline page as parts: the fonts first (and the flag that keeps the head off Google Fonts),
   // the shell's head, the styles, the shell's body, the documents, then the app's script.
-  O.parts = function (pack, src) {
-    var head = {};
-    Object.keys(pack).forEach(function (k) { if (k !== 'docs') head[k] = pack[k]; });
-    var parts = ['<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n',
-      src.head, '\n<style id="mu-css">', src.css, '</style>\n</head>\n<body>\n', src.body,
-      '\n<script type="application/json" id="mu-offline">', safe(JSON.stringify(head)).replace(/\}$/, ',"docs":{')];
-    Object.keys(pack.docs).forEach(function (p, i) { parts.push((i ? ',' : '') + JSON.stringify(p) + ':' + safe(JSON.stringify(pack.docs[p]))); });
-    parts.push('}}</script>\n<script id="mu-js">', src.js, '</script>\n</body>\n</html>\n');
-    return parts;
+  function page(src, fontsHead, data) {
+    return ['<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n',
+      fontsHead || '', src.head, '\n<style id="mu-css">', src.css, '</style>\n</head>\n<body>\n', src.body, '\n']
+      .concat(data, ['\n<script id="mu-js">', src.js, '</script>\n</body>\n</html>\n']);
+  }
+  var FLAG = '<script>window.muLocalFonts = 1;</script>\n';
+  function headOf(pack) { var head = {}; Object.keys(pack).forEach(function (k) { if (k !== 'docs') head[k] = pack[k]; }); return head; }
+  // One file (the phone's copy) as Blob parts, one part per document so no single huge string is
+  // built: the documents as JSON in #mu-offline, the fonts inline.
+  O.parts = function (pack, src, fonts) {
+    var css = O.fontCss(fonts);
+    var data = ['<script type="application/json" id="mu-offline">', safe(JSON.stringify(headOf(pack))).replace(/\}$/, ',"docs":{')];
+    Object.keys(pack.docs).forEach(function (p, i) { data.push((i ? ',' : '') + JSON.stringify(p) + ':' + safe(JSON.stringify(pack.docs[p]))); });
+    data.push('}}</script>');
+    return page(src, css ? FLAG + '<style id="mu-fonts">' + css + '</style>\n' : '', data);
+  };
+
+  // ---------- an offline folder (the laptop's copy, saved as a zip) ----------
+  // Dan, 12 Dec: "write all the data for our app to a folder on my computer that works completely
+  // offline". The folder: My University.html (the app), Read me.txt, data/library.js (shelves,
+  // course pictures, every course's front page), data/courses/<course>.js (its lessons, guides,
+  // research, case file, formula sheet), data/you.js (Dan's own progress, reviews, dossiers and
+  // answers), fonts/fonts.css and fonts/OFL.txt. Each data file is a plain script that adds its
+  // documents to window.muOffline, which 05-offline.js reads: a script from a file works in every
+  // browser, where reading a file's JSON does not.
+  O.PAGE = 'My University.html';
+  function jsText(s) { return s.replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); }
+  // -> [{name, data: string}] in the order they go into the zip. Pure.
+  O.folderFiles = function (pack, src, fonts, when) {
+    var groups = { 'data/library.js': [], 'data/you.js': [] }, courses = [];
+    Object.keys(pack.docs).sort().forEach(function (p) {
+      var m = /^topics\/([^/]+)\/./.exec(p);
+      if (p.indexOf('data/users/') === 0) groups['data/you.js'].push(p);
+      else if (m) {
+        var f = 'data/courses/' + m[1].replace(/[^A-Za-z0-9_-]/g, '_') + '.js';
+        if (!groups[f]) { groups[f] = []; courses.push(f); }
+        groups[f].push(p);
+      } else groups['data/library.js'].push(p);
+    });
+    var order = ['data/library.js'].concat(courses, ['data/you.js']);
+    var css = O.fontCss(fonts);
+    var data = ['<script>window.muOffline = { head: ' + safe(JSON.stringify(headOf(pack))) + ', want: ' + safe(JSON.stringify(order)) +
+      ', got: [], docs: {}, add: function (file, docs) { this.got.push(file); Object.keys(docs).forEach(function (k) { this.docs[k] = docs[k]; }, this); } };</script>\n']
+      .concat(order.map(function (f) { return '<script src="' + f + '"></script>\n'; }));
+    var files = [
+      { name: 'Read me.txt', data: O.readMe(pack, !!css, when) },
+      { name: O.PAGE, data: page(src, css ? FLAG + '<link rel="stylesheet" href="fonts/fonts.css">\n' : '', data).join('') },
+    ];
+    order.forEach(function (f) {
+      files.push({ name: f, data: '// My University offline copy: ' + f + '\nmuOffline.add(' + JSON.stringify(f) + ', {\n' +
+        groups[f].map(function (p) { return JSON.stringify(p) + ': ' + jsText(JSON.stringify(pack.docs[p])); }).join(',\n') + '\n});\n' });
+    });
+    if (css) {
+      files.push({ name: 'fonts/fonts.css', data: '/* The app\'s fonts, for this offline copy (licence: OFL.txt beside this file). */\n' + css });
+      files.push({ name: 'fonts/OFL.txt', data: fonts.licence || 'SIL Open Font License, Version 1.1\n' });
+    }
+    return files;
+  };
+  // The folder's read-me, in Windows line endings so any editor shows it as lines. Pure.
+  O.readMe = function (pack, fonts, when) {
+    var made = longDate(pack.madeAt || when || '');
+    var lines = [
+      'My University: your offline copy',
+      'Made' + (made ? ' ' + made : '') + ', with ' + plural(pack.courses || 0, 'course', 'courses') + ' and your progress.',
+      '',
+      'To open it',
+      'Open "' + O.PAGE + '" in Chrome, Edge, Firefox or Safari. No internet needed.',
+      'Keep the folder together: the page reads the data' + (fonts ? ' and fonts folders' : ' folder') + ' beside it.',
+      '',
+      'What works here',
+      'Every course, lesson, interactive, practice problem, guide and review.',
+      'Anything Claude writes or marks needs the live app: Ask Claude, research, course pictures and new courses.',
+      '',
+      'Your progress',
+      'What you study here is kept in this browser on this computer, so use the same browser each time.',
+      'To take it back to the live app: in this copy, open Settings and choose Save my progress.',
+      'Then, in the live app, open Settings and choose Bring in offline progress.',
+      'A newer copy starts from the live app, so bring your progress in before you save a new one.',
+    ];
+    if (fonts) lines.push('', 'Fonts', 'Atkinson Hyperlegible, Barlow, Barlow Semi Condensed and JetBrains Mono, under the SIL Open Font License (fonts/OFL.txt).');
+    return lines.join('\r\n') + '\r\n';
+  };
+
+  // ---------- zip ----------
+  var CRC = null;
+  function crc32(bytes) {
+    if (!CRC) {
+      CRC = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC[n] = c >>> 0; }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = CRC[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  O.crc32 = crc32;
+  // A zip of [{name, data: string | Uint8Array}] as parts for a Blob: stored, not compressed (the
+  // copy stays as it is, and the page has nothing to inflate); names in UTF-8 (flag bit 11);
+  // under 4 GB and 65535 files, so no zip64. Pure (TextEncoder only), so Node tests run it.
+  O.zip = function (files, when) {
+    var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+    var d = when instanceof Date && !isNaN(when) ? when : new Date();
+    var time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+    var date = ((Math.min(Math.max(d.getFullYear(), 1980), 2107) - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = crc32(data);
+      var lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+      lh.setUint16(10, time, true); lh.setUint16(12, date, true); lh.setUint32(14, crc, true);
+      lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), name, data);
+      var ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, time, true); ch.setUint16(14, date, true); ch.setUint32(16, crc, true);
+      ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true);
+      ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), name);
+      offset += 30 + name.length + data.length;
+    });
+    var size = central.reduce(function (n, p) { return n + p.length; }, 0);
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, size, true); end.setUint32(16, offset, true);
+    return parts.concat(central, [new Uint8Array(end.buffer)]);
   };
   // This page's own source: the shell from the build, the styles and script from the page itself.
   O.source = function () {
@@ -120,16 +267,28 @@ U.offlineCopy = (function () {
     return { head: shell.head, body: shell.body, css: css.textContent, js: js.textContent };
   };
   O.filename = function () { return 'my-university-offline-' + U.today() + '.html'; };
+  O.folderName = function () { return 'my-university-offline-' + U.today() + '.zip'; };
   // -> {courses, docs, bytes}; rejects as downloads.save does ('declined' when Dan says no).
   O.save = function (onStep) {
     var dl = U.rt.downloads;
     if (!dl) return Promise.reject({ code: 'unavailable', message: 'Saving files is not available here.' });
     var src;
     try { src = O.source(); } catch (e) { return Promise.reject(e); }
-    return O.gather(onStep).then(function (pack) {
-      var blob = new Blob(O.parts(pack, src), { type: 'text/html' });
+    return Promise.all([O.gather(onStep), O.gatherFonts()]).then(function (r) {
+      var pack = r[0], blob = new Blob(O.parts(pack, src, r[1]), { type: 'text/html' });
       var n = Object.keys(pack.docs).length;
       return Promise.resolve(dl.save({ filename: O.filename(), data: blob })).then(function () { return { courses: pack.courses, docs: n, bytes: blob.size }; });
+    });
+  };
+  // The folder, as a zip -> {courses, files, bytes}.
+  O.saveFolder = function (onStep) {
+    var dl = U.rt.downloads;
+    if (!dl) return Promise.reject({ code: 'unavailable', message: 'Saving files is not available here.' });
+    var src;
+    try { src = O.source(); } catch (e) { return Promise.reject(e); }
+    return Promise.all([O.gather(onStep), O.gatherFonts()]).then(function (r) {
+      var files = O.folderFiles(r[0], src, r[1], new Date()), blob = new Blob(O.zip(files), { type: 'application/zip' });
+      return Promise.resolve(dl.save({ filename: O.folderName(), data: blob })).then(function () { return { courses: r[0].courses, files: files.length, bytes: blob.size }; });
     });
   };
 
@@ -212,14 +371,24 @@ U.offlineCopy = (function () {
       return group('Offline copy', lines, 'Save your progress, then bring it into the live app when you have signal again.');
     }
     if (!U.rt.db || !U.rt.uid) return null;
-    var copyBtn = h('button', { class: 'btn secondary small', type: 'button' }, 'Save an offline copy');
-    copyBtn.addEventListener('click', function () {
-      copyBtn.disabled = true; copyBtn.textContent = 'Gathering your courses…';
-      O.save(function (done, of) { copyBtn.textContent = 'Gathering ' + done + ' of ' + of + '…'; }).then(function (r) {
-        U.toast('Offline copy saved: ' + plural(r.courses, 'course', 'courses') + ', ' + mb(r.bytes) + '. Open it in Chrome on your phone or laptop.', { kind: 'good' });
-      }, function (e) {
-        if (!e || (e.code !== 'declined' && e.code !== 'cancelled')) U.toast('Could not save the offline copy: ' + U.errText(e), { kind: 'bad' });
-      }).then(function () { copyBtn.disabled = false; copyBtn.textContent = 'Save an offline copy'; });
+    // One button at a time: both gather every course.
+    var busy = false;
+    function saver(label, cls, run, done) {
+      var btn = h('button', { class: 'btn small' + (cls ? ' ' + cls : ''), type: 'button' }, label);
+      btn.addEventListener('click', function () {
+        if (busy) return;
+        busy = true; btn.disabled = true; btn.textContent = 'Gathering your courses…';
+        run(function (n, of) { btn.textContent = 'Gathering ' + n + ' of ' + of + '…'; }).then(done, function (e) {
+          if (!e || (e.code !== 'declined' && e.code !== 'cancelled')) U.toast('Could not save the offline copy: ' + U.errText(e), { kind: 'bad' });
+        }).then(function () { busy = false; btn.disabled = false; btn.textContent = label; });
+      });
+      return btn;
+    }
+    var folderBtn = saver('Save an offline folder', '', O.saveFolder, function (r) {
+      U.toast('Offline folder saved: ' + plural(r.courses, 'course', 'courses') + ', ' + mb(r.bytes) + '. Unzip it, then open ' + O.PAGE + '.', { kind: 'good', ms: 9000 });
+    });
+    var copyBtn = saver('Save one file', 'secondary', O.save, function (r) {
+      U.toast('Offline copy saved: ' + plural(r.courses, 'course', 'courses') + ', ' + mb(r.bytes) + '. Open it in Chrome on your phone or laptop.', { kind: 'good' });
     });
     var file = h('input', { type: 'file', accept: '.json,application/json', class: 'visually-hidden', tabindex: '-1', 'aria-hidden': 'true' });
     var inBtn = h('button', { class: 'btn secondary small', type: 'button', on: { click: function () { file.value = ''; file.click(); } } }, 'Bring in offline progress');
@@ -236,10 +405,14 @@ U.offlineCopy = (function () {
         inBtn.disabled = false; inBtn.textContent = 'Bring in offline progress';
       });
     });
-    return group('Offline copy', h('div', { class: 'set-offline-btns' }, copyBtn, inBtn, file),
-      'One file with every course and your progress, to open in Chrome on your phone or laptop with no signal. When you are back online, bring your progress in here.');
+    return group('Offline copy', h('div', { class: 'set-offline-btns' }, folderBtn, copyBtn, inBtn, file),
+      'Every course and your progress, to study with no signal. The folder is for your laptop: a zip to unzip, then open ' + O.PAGE + '. One file suits your phone. When you are back online, bring your progress in here.');
   };
   // An offline copy on a device that will not keep its changes says so once, as it opens.
+  // A folder whose data files did not all load says so once, as it opens.
+  U.on('offline-missing', function (files) {
+    U.toast('Part of this offline copy did not load (' + plural((files || []).length, 'file', 'files') + '). Keep the data folder beside ' + O.PAGE + '.', { kind: 'bad', ms: 12000 });
+  });
   U.on('offline-unsaved', function () {
     U.toast('This device will not keep your progress in this copy. Save it from Settings (Aa) before you close the page.', { kind: 'bad', ms: 12000 });
   });

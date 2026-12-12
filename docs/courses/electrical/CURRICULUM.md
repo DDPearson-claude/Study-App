@@ -37,9 +37,9 @@ Stage 1 uses no complex numbers or calculus. Starting at Level 2 is Dan's choice
 - Practice tab: parameterised drills with New numbers, answers accepted in any prefix (0.5 A or 500 mA), and a collapsible
   worked solution.
 - Notation: j not i; angles in degrees (radians only inside sin(ωt + φ)); IEC 60617 symbols (rectangular resistors); UK terms
-  (earthing, star, line and neutral, BS 7671, 50 Hz ashore and 60 Hz at sea).
+  (earthing, star, line and neutral, BS 7671, 50 Hz in the UK and 60 Hz on many ships).
 - Voice: plain English first, algebra second; analogies with where they break; numbers anchored to real kit (a 3 kW kettle at
-  230 V draws about 13 A; 440 V stepped down to 115 V; 60 Hz at sea). CLAUDE.md's How to explain rules all apply.
+  230 V draws about 13 A; 440 V stepped down to 115 V; 60 Hz on many ships). CLAUDE.md's How to explain rules all apply.
 
 ## How it maps onto the app
 

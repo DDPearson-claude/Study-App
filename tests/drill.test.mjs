@@ -222,7 +222,8 @@ const again = {
     near(p, { RC: g.R * 1e3 * g.C * 1e-6 * s, LR: g.L / g.R * s, '5tau': 5 * g.tau * s, '5RC': 5 * g.R * 1e3 * g.C * 1e-6 * s, V63: one * g.V, V37: (1 - one) * g.V, I63: one * g.V / g.R,
       'R-for': g.tau / (g.C * 1e-6) / 1e3, 'C-for': g.t5 / 5 / (g.R * 1e3) * 1e6 }[p.v], at);
   },
-  'ee-freq': (p, g, at) => near(p, { f: 1000 / g.T, T: 1000 / g.f, w: TAU * g.f, fw: g.w / TAU, scope: g.cycles * 1000 / (g.divs * g.tdiv), wT: TAU * 1000 / g.T, Tw: TAU / g.w * 1000 }[p.v], at),
+  'ee-freq': (p, g, at) => near(p, { f: 1000 / g.T, T: 1000 / g.f, w: TAU * g.f, fw: g.w / TAU, scope: g.cycles * 1000 / (g.divs * g.tdiv), wT: TAU * 1000 / g.T, Tw: TAU / g.w * 1000, vt: g.Vp * Math.sin(TAU * g.f * g.t / 1000) }[p.v], at),
+  'ee-coil': (p, g, at) => near(p, g.Vmax * Math.sin(g.theta * Math.PI / 180), at),
   'ee-factors': (p, g, at) => {
     const pk = g.pk != null ? g.pk : g.rms != null ? 1.414 * g.rms : g.p2p != null ? g.p2p / 2 : null;
     near(p, { peak: pk, rms: 0.707 * pk, p2p: 2 * pk, avg: 0.637 * pk, p2pR: 2 * pk, avgR: 0.637 * pk, rmsP2P: 0.707 * pk, ff: 0.707 / 0.637, cf: 1 / 0.707, meter: 1.11 * g.avg }[p.v], at);
@@ -463,11 +464,11 @@ test('Electrical engineering, Modules 2 to 4: each module its skills in order, w
   const mods = Object.fromEntries(ee.groups.map((g) => [g.id, [g.title, [...g.skills.map((s) => s.id)]]]));
   assert.deepEqual(mods['ee-m2'], ['Module 2: DC networks', ['el-series', 'el-parallel', 'ee-divider', 'me-sp-net', 'ee-kirchhoff', 'me-int-r', 'ee-fault']]);
   assert.deepEqual(mods['ee-m3'], ['Module 3: Electromagnetism', ['me-flux', 'ee-mmf', 'me-perm', 'me-force', 'ee-induced', 'ee-stored', 'me-cap-comb', 'ee-tau']]);
-  assert.deepEqual(mods['ee-m4'], ['Module 4: AC fundamentals', ['trig-wave', 'ee-freq', 'me-sine-eq', 'ac-rms', 'ee-factors', 'ee-phase']]);
+  assert.deepEqual(mods['ee-m4'], ['Module 4: AC fundamentals', ['ee-coil', 'trig-wave', 'ee-freq', 'me-sine-eq', 'ac-rms', 'ee-factors', 'ee-phase']]);
   const ids = ee.groups.flatMap((g) => g.skills.map((s) => s.id));
   assert.equal(new Set(ids).size, ids.length, 'a skill in one module only');
   // The new skills, each in its topic on All topics.
-  const fresh = { 'ee-net': ['ee-divider', 'ee-kirchhoff', 'ee-fault'], 'ee-em': ['ee-mmf', 'ee-induced', 'ee-stored', 'ee-tau'], 'ee-ac': ['ee-freq', 'ee-factors', 'ee-phase'] };
+  const fresh = { 'ee-net': ['ee-divider', 'ee-kirchhoff', 'ee-fault'], 'ee-em': ['ee-mmf', 'ee-induced', 'ee-stored', 'ee-tau'], 'ee-ac': ['ee-coil', 'ee-freq', 'ee-factors', 'ee-phase'] };
   const titles = { 'ee-net': 'DC networks', 'ee-em': 'Electromagnetism', 'ee-ac': 'AC fundamentals' };
   for (const [gid, list] of Object.entries(fresh)) {
     const g = D.groups.find((x) => x.id === gid);

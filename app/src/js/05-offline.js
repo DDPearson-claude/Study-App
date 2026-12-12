@@ -1,7 +1,8 @@
 // Offline copy, the file side (Dan, 6 Dec: "Turn this into an offline ready file as well as being
 // online"). A page saved by Settings' "Save an offline copy" (78-offline.js) carries every document
 // the app reads, as JSON in <script type="application/json" id="mu-offline"> placed before the
-// app's script. Opened from a file there is no claude.ai viewer and so no window.claude, and this
+// app's script; the page of an offline folder ("Save an offline folder", a zip) loads the same
+// documents from data/*.js beside it into window.muOffline first. Opened from a file there is no claude.ai viewer and so no window.claude, and this
 // file stands in for the runtime before 10-runtime.js asks for it:
 //   - db and user answer from the snapshot, with the same contract as the platform's (documents
 //     frozen on delivery, even/odd paths, set/update/delete, queries, onSnapshot);
@@ -16,11 +17,21 @@
 U.offline = null;
 (function () {
   if (typeof document === 'undefined' || typeof document.getElementById !== 'function' || typeof window === 'undefined') return;
-  var el = document.getElementById('mu-offline');
-  if (!el || window.claude) return;
-  var pack;
-  try { pack = JSON.parse(el.textContent); } catch (e) { console.error('offline copy: data unreadable', e); return; }
-  el.textContent = '';
+  // One file carries its documents in #mu-offline; a folder's page loads them from data/*.js
+  // beside it, each file adding its share to window.muOffline (78-offline.js writes both).
+  var el = document.getElementById('mu-offline'), folder = window.muOffline;
+  if ((!el && !folder) || window.claude) return;
+  var pack, missing = [];
+  if (el) {
+    try { pack = JSON.parse(el.textContent); } catch (e) { console.error('offline copy: data unreadable', e); return; }
+    el.textContent = '';
+  } else {
+    if (!folder || typeof folder !== 'object' || !folder.head || !folder.docs) return;
+    pack = Object.assign({}, folder.head, { docs: folder.docs });
+    var got = Array.isArray(folder.got) ? folder.got : [];
+    missing = (Array.isArray(folder.want) ? folder.want : []).filter(function (f) { return got.indexOf(f) < 0; });
+    try { delete window.muOffline; } catch (e) { window.muOffline = undefined; }
+  }
   if (!pack || pack.kind !== 'offline' || !pack.docs || typeof pack.docs !== 'object') return;
 
   var MAX_DOC = 256 * 1024;
@@ -259,8 +270,12 @@ U.offline = null;
     use: function (name) { return opened.then(function () { return namespaces[name] || null; }); },
   });
 
+  // A folder whose data files did not all load (moved apart, or one deleted) says so once.
+  if (missing.length) opened.then(function () { if (U.emit) U.emit('offline-missing', missing); });
+
   U.offline = {
     copy: copy, madeAt: pack.madeAt || null, build: pack.build || '', uid: uid,
+    folder: !el, missing: missing,
     ready: opened,
     persistent: function () { return !!idb; },
     changes: function () { return changed.size; },
