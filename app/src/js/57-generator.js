@@ -33,6 +33,7 @@
     all: 'Tick one topic or several. Each tap makes a new problem from one of them, picked at random.',
     calculus: 'The five topics calculus is built on. Tick one or several. Each tap makes a new problem from one of them, picked at random.',
     me180: 'A topic for each ME180 lesson, with the methods it uses. Tick one or several. Each tap makes a new problem from one of them, picked at random.',
+    ee: 'A topic for each module of the electrical curriculum, with the skills its lessons practise. Tick one or several. Each tap makes a new problem from one of them, picked at random.',
   };
 
   function href(skills, level, set) {

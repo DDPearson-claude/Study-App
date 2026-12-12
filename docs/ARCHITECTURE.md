@@ -1752,7 +1752,7 @@ is one `skill(group, id, name, {calc, keys, hint}, make(level, R))` in 56-drill.
 tests/drill.test.mjs wants a second sum for it (`again`; the ME180 skills' are in tests/drill-me180/).
 ```
 U.drill.groups -> [{id, title, skills: [{id, name, group, calc, keys, hint: {label, text}}]}]   U.drill.LEVELS
-U.drill.sets -> [{id: 'all' | 'calculus' | 'me180', title, groups: [{id, title, skills}]}]   All topics' groups are U.drill.groups
+U.drill.sets -> [{id: 'all' | 'calculus' | 'me180' | 'ee', title, groups: [{id, title, skills}]}]   All topics' groups are U.drill.groups; 'ee' (Electrical engineering) a topic per curriculum module
 U.drill.make(skillId, level 1..3, rand?) -> {skill, level, q, kind: 'number' | 'fraction' | 'expr', answer, steps, value, dp, unit, frac, key, poly, form, linear, vars, keys, v, g} | null
 U.drill.grade(text, problem) -> {state: 'right' | 'wrong' | 'empty' | 'unreadable' | 'lowest' | 'decimal' | 'form', say?, unit?, prefix?}
 U.drill.pick(skillIds, lastId?, rand?, setId?) -> skillId | null   the next problem's skill from the ticked ones, by the set's topics
@@ -2134,6 +2134,22 @@ topics started here are not source-checked); "Not connected." with the steps to 
     device, `mu-lw-tab`), Ask Claude at its foot. The lesson bar's back, progress and Ask give way
     to the outline and the panel; the calculator stays at the top right. Under 1400 px the outline
     is a rail of lesson numbers whose button opens it over the lesson.
+  - Practice problems (the electrical curriculum, Dan 12 Dec): a lesson's `practiceSkills` (problem
+    generator skill ids, 56-drill.js) put a problem at the top of its Practice tab, above its
+    `practice.text`: Easy / Medium / Hard (kept per device, `mu-lw-level`), the answer box (any
+    prefix of the unit: 0.5 A or 500 mA), Check, New numbers; a wrong answer gets one more go, then
+    the answer and the working open; a right one keeps the working folded under "Show the working".
+    Each answer is logged as the generator's are (`src: 'gen'`, with the lesson's tid and iid).
+  - The lesson card (kit.js `K.lessonCard`, KIT.md "The lesson card"; docs/courses/electrical/
+    CURRICULUM.md): the electrical curriculum's lessons are one card, not a `#stepbox` page, so wide
+    mode leaves them alone. A progress bar and "Step n of N" on top; the step's words or question
+    (Check and Why?, each wrong option's own misconception) on the left; the canvas with its
+    controls and readouts on the right (stacked under 640 px); the footnote and Back / Next / Finish
+    at the bottom. Its hidden `step` stepper is what the outline and the guide set; its STEPS are
+    the body's global (guide.mjs reads them: `show` and `want` are filled in); each Check is told
+    to the answer log (`kc<n>`). A card's drawing text is held to 11 px at laptop width (700 px and
+    up), not on a phone. Typed answers everywhere (K.answer, review cards, the generator) take the
+    same unit in another prefix; a conversion problem (`strict`) must be typed in its own unit.
   - The kit's wide mode (kit.js, kit.css `html.k-wide`; KIT.md): in a frame 700 px or wider, once
     `K.ready()` has run, a steps body's pictures, controls and readouts (direct children of
     `#stepbox`) move into a `.k-figcol` column beside its words, each leaving a comment where it was

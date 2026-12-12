@@ -2499,7 +2499,13 @@
     if (!m || !/\d/.test(m[2])) return { unreadable: true };
     var digits = m[2].trim(), rest = m[3].trim();
     if (rest && !/^[A-Za-zΩΩµμ°%²³\/·. ]+$/.test(rest)) return { unreadable: true };
-    if (rest && unit && rest.replace(/\s+/g, '').toLowerCase() !== String(unit).replace(/\s+/g, '').toLowerCase()) return { unreadable: true, unit: true };
+    var exp = 0, typedU = rest.replace(/\s+/g, ''), wantU = String(unit || '').replace(/\s+/g, '');
+    if (rest && unit && typedU !== wantU) {
+      // Another prefix first (M is mega, m milli), then the unit in other letter case.
+      exp = prefixExp(typedU, wantU);
+      if (exp == null && typedU.toLowerCase() === wantU.toLowerCase()) exp = 0;
+      if (exp == null) return { unreadable: true, unit: true };
+    }
     if (/^\d{1,3}( \d{3})+(\.\d*)?$/.test(digits)) digits = digits.replace(/ /g, '');      // 20 000
     if (/,/.test(digits)) {
       if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(digits)) digits = digits.replace(/,/g, '');     // 1,000 and 1,000.5
@@ -2507,7 +2513,27 @@
       else return { unreadable: true };
     }
     if (!/^(\d+\.?\d*|\.\d+)$/.test(digits)) return { unreadable: true };
-    return { value: (m[1] === '-' ? -1 : 1) * parseFloat(digits) };
+    var v = parseFloat(digits);
+    v = exp > 0 ? v * Math.pow(10, exp) : exp < 0 ? v / Math.pow(10, -exp) : v;
+    return { value: (m[1] === '-' ? -1 : 1) * v };
+  }
+  // The same unit in another prefix ("500 mA" typed for an answer in A, "0.5 A" for one in mA, "4.7
+  // kohm" for one in Ω): the power of ten from the typed unit to the answer's, else null. Squared,
+  // cubed and compound units are never rescaled. Amps, volts and watts may be typed in lower case.
+  var PREFIX_EXP = { p: -12, n: -9, 'µ': -6, 'μ': -6, u: -6, m: -3, k: 3, M: 6, G: 9 };
+  function unitSplit(u) {
+    u = String(u || '').replace(/\s+/g, '').replace(/\u2126/g, '\u03A9').replace(/ohms?$/i, '\u03A9');
+    if (!u || /[²³^\/\d]/.test(u)) return null;
+    var out = [{ e: 0, b: u }];
+    if (u.length > 1 && PREFIX_EXP[u.charAt(0)] != null) out.push({ e: PREFIX_EXP[u.charAt(0)], b: u.slice(1) });
+    return out;
+  }
+  function prefixExp(typed, unit) {
+    var a = unitSplit(typed), b = unitSplit(unit);
+    if (!a || !b) return null;
+    function same(x, y) { return x === y || (x.toLowerCase() === y.toLowerCase() && /^(a|v|w|va|var|wh)$/.test(y.toLowerCase())); }
+    for (var i = 0; i < a.length; i++) for (var j = 0; j < b.length; j++) if (a[i].b && same(a[i].b, b[j].b)) return a[i].e - b[j].e;
+    return null;
   }
   // The course's rounding: each line worked from the rounded figures shown, so the answer is the
   // figure printed (`answer`), accepted within half a unit in its last place (`decimals`, default
@@ -2981,6 +3007,264 @@
     return K;
   };
 
+  // ---------- the lesson card (the electrical curriculum: docs/courses/electrical/CURRICULUM.md) ----------
+  // K.lessonCard({steps, show?, into?, doneText?}) -> card
+  // One page, one canvas, 8 to 12 steps. On top a progress bar and "Step 3 of 10"; on the left the
+  // step's words, or its question with Check and Why?; on the right the lesson's canvas with its
+  // controls and readouts (card.fig, card.controls, card.readouts: the body draws into them, an
+  // <svg id="scene"> first); at the bottom the step's grounding footnote and Back / Next. A frame
+  // under 640 px stacks them. The steps are the body's global STEPS (tools/course/guide.mjs reads it):
+  //   {name, mode: 'explore' | 'quiz' | 'synthesise', section?, foot?, state?, still?,
+  //    text            the words (explore, synthesise): 2 to 4 short sentences; a blank line starts a paragraph
+  //    task, why       a question and the reason it is right (shown by Why?, and after a right answer)
+  //    options         [{label, right?, why}]: a pick; each wrong option's why names its own misconception
+  //    answer, hint    or a typed answer {value, unit?, decimals?, accept?, slips: [{value, why}], label?};
+  //                    hint answers a wrong figure no slip names}
+  // **bold**, [[key term]] and `a formula` mark the words. show(state, step, index) runs on every
+  // step change before the page redraws: set the canvas's controls there with set(v, true). While a
+  // question is unanswered the canvas is held (card.asking() is true: draw its ? marker; its
+  // controls are disabled); a right answer, or Why?, lets it go. Each Check is told to the app's
+  // answer log, as K.answer's are. The last step's Next is Finish (K.complete()).
+  // card: {fig, controls, readouts, step(), index(), state(), asking(), answered(i?), go(i)}
+  var cardMade = false;
+  K.lessonCard = function (o) {
+    o = o || {};
+    var who = 'K.lessonCard';
+    if (cardMade) throw new Error(who + ': one card a page');
+    var steps = Array.isArray(o.steps) ? o.steps : [];
+    if (!steps.length) throw new Error(who + ' needs steps');
+    cardMade = true;
+    var N = steps.length, cur = -1, done = false;
+    var S = steps.map(function () { return { res: null, tries: 0, shown: false }; });
+    try { window.S = S; } catch (e) { /* fine */ }
+    steps.forEach(function (d, i) {
+      if (!d || typeof d !== 'object') throw new Error(who + ': step ' + (i + 1) + ' is not an object');
+      d.mode = d.mode === 'quiz' || d.mode === 'synthesise' ? d.mode : 'explore';
+      var opts = Array.isArray(d.options) ? d.options : null;
+      if (d.mode === 'quiz') {
+        if (!d.task) fail(who + ': quiz step "' + (d.name || i + 1) + '" needs a task');
+        if (!d.why) fail(who + ': quiz step "' + (d.name || i + 1) + '" needs a why (Why? shows it)');
+        if (opts) {
+          var right = opts.filter(function (x) { return x && x.right; });
+          if (opts.length < 2 || right.length !== 1) fail(who + ': quiz step "' + (d.name || i + 1) + '" needs 2 or more options, exactly one right');
+          opts.forEach(function (x) { if (x && !x.right && !x.why) fail(who + ': option "' + x.label + '" in "' + (d.name || i + 1) + '" needs a why: the misconception it shows'); });
+          if (right[0]) d.want = String(right[0].label);
+        } else if (d.answer && isNum(+d.answer.value)) {
+          d.want = fmt(+d.answer.value, { dp: d.answer.decimals != null ? d.answer.decimals : Math.max(0, decimalsOf(+d.answer.value)) }) + (d.answer.unit ? ' ' + d.answer.unit : '');
+          if (!d.hint) fail(who + ': quiz step "' + (d.name || i + 1) + '" needs a hint for a wrong figure no slip names');
+        } else fail(who + ': quiz step "' + (d.name || i + 1) + '" needs options or an answer');
+      } else {
+        d.show = true;
+        if (!d.text) fail(who + ': step "' + (d.name || i + 1) + '" needs its words (text)');
+      }
+    });
+
+    // Words with **bold**, [[key terms]] (or *term*) and `formulas`, never as HTML.
+    function rich(node, s) {
+      String(s == null ? '' : s).split(/\n\s*\n|\n/).forEach(function (para) {
+        if (!para.trim()) return;
+        var p = K.el('p'), re = /\*\*([^*\n]+)\*\*|\[\[([^\]\n]+)\]\]|`([^`\n]+)`|\*([^*\n]+)\*/g, from = 0, m;
+        while ((m = re.exec(para))) {
+          if (m.index > from) p.appendChild(document.createTextNode(para.slice(from, m.index)));
+          p.appendChild(m[1] != null ? K.el('b', null, m[1]) : m[3] != null ? K.el('span', { class: 'kc-f' }, m[3]) : K.el('span', { class: 'term' }, m[2] != null ? m[2] : m[4]));
+          from = m.index + m[0].length;
+        }
+        if (from < para.length) p.appendChild(document.createTextNode(para.slice(from)));
+        node.appendChild(p);
+      });
+      return node;
+    }
+
+    var bar = K.el('i');
+    var barBox = K.el('div', { class: 'kc-bar', role: 'progressbar', 'aria-valuemin': '1', 'aria-valuemax': String(N), 'aria-label': 'Progress through the lesson' }, bar);
+    var count = K.el('p', { class: 'k-label kc-count', 'aria-live': 'polite' });
+    var words = K.el('div', { class: 'kc-words' });
+    var fig = K.el('div', { class: 'kc-canvas' });
+    var controlsBox = K.el('div', { class: 'k-controls kc-controls' });
+    var readoutsBox = K.el('div', { class: 'k-readouts kc-readouts' });
+    var figCol = K.el('div', { class: 'kc-fig' }, fig, controlsBox, readoutsBox);
+    var foot = K.el('p', { class: 'kc-foot' });
+    var back = K.el('button', { type: 'button', class: 'k-btn secondary kc-back' }, 'Back');
+    var next = K.el('button', { type: 'button', class: 'k-btn kc-next' }, 'Next');
+    var stepHold = K.el('div', { class: 'kc-stepper', hidden: true });
+    var root = K.el('div', { class: 'kc' },
+      K.el('div', { class: 'kc-top' }, barBox, count),
+      K.el('div', { class: 'kc-main' }, words, figCol),
+      K.el('div', { class: 'kc-bottom' }, foot, K.el('div', { class: 'kc-nav' }, back, next)),
+      stepHold);
+    place(root, o.into || document.body, who);
+    var stepper = K.stepper({ id: 'step', steps: steps.map(function (d, i) { return d.name || 'Step ' + (i + 1); }), value: 0, into: stepHold });
+    var setStep = stepper.set;
+    stepper.set = function (v, silent) { go(clamp(num(v, 0) | 0, 0, N - 1)); return setStep.call(stepper, v, silent); };
+    back.addEventListener('click', function () { markMoved(); stepper.set(cur - 1); });
+    next.addEventListener('click', function () {
+      markMoved();
+      if (cur < N - 1) { stepper.set(cur + 1); return; }
+      done = true;
+      next.textContent = 'Finished';
+      next.disabled = true;
+      K.complete();
+    });
+
+    // Each step's panel is built the first time it shows and kept, so a question keeps its answer
+    // when he comes back to it (and a typed answer's field is made once).
+    var panels = [];
+    function told(i, state, slip) {
+      if (testing) return;
+      post({ type: 'answer', id: 'kc' + (i + 1), state: state, slip: !!slip, step: i, title: String(steps[i].name || '').slice(0, 200) });
+    }
+    function settle(i) {
+      if (i === cur) hold(false);
+      heightSoon();
+      Promise.resolve().then(function () { run(); });   // the canvas lets go of its ? marker
+    }
+    function panel(i) {
+      if (panels[i]) return panels[i];
+      var d = steps[i], el = K.el('div', { class: 'kc-step', 'data-mode': d.mode });
+      el.appendChild(K.el('h2', { class: 'kc-name' }, d.name || ''));
+      if (d.mode !== 'quiz') { el.appendChild(rich(K.el('div', { class: 'kc-text' }), d.text)); panels[i] = el; return el; }
+      if (d.text) el.appendChild(rich(K.el('div', { class: 'kc-text' }), d.text));
+      el.appendChild(rich(K.el('div', { class: 'kc-task' }), d.task));
+      var fb = K.el('div', { class: 'kc-fb', 'aria-live': 'polite' });
+      var whyBox = K.el('div', { class: 'note kc-why', hidden: true });
+      rich(whyBox, d.why);
+      var check = K.el('button', { type: 'button', class: 'k-btn kc-check' }, 'Check');
+      var whyBtn = K.el('button', { type: 'button', class: 'k-btn secondary kc-whybtn' }, 'Why?');
+      var st = S[i], picks = null, chosen = -1, field = null;
+      function say(kind, text, lead) {
+        empty(fb);
+        fb.setAttribute('data-state', kind);
+        var box = K.el('div');
+        if (lead) box.appendChild(K.el('p', { class: 'kc-fb-lead' }, lead));
+        rich(box, text);
+        fb.appendChild(box);
+        heightSoon();
+      }
+      function empty(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+      function lock() {
+        if (picks) Array.prototype.forEach.call(picks.children, function (b) { b.disabled = true; });
+        check.disabled = true;
+      }
+      if (Array.isArray(d.options)) {
+        picks = K.el('div', { class: 'kc-picks', role: 'group', 'aria-label': 'Choose one' });
+        d.options.forEach(function (x, k) {
+          var b = K.el('button', { type: 'button', class: 'k-btn secondary kc-pick', 'aria-pressed': 'false' });
+          rich(b, x.label);
+          var p = b.querySelector('p'); if (p) { while (p.firstChild) b.insertBefore(p.firstChild, p); b.removeChild(p); }
+          b.addEventListener('click', function () {
+            if (st.res === 'right' || st.shown) return;
+            markMoved();
+            chosen = k;
+            Array.prototype.forEach.call(picks.children, function (c, j) { c.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+            check.disabled = false;
+          });
+          picks.appendChild(b);
+        });
+        check.disabled = true;
+        el.appendChild(picks);
+        check.addEventListener('click', function () {
+          if (chosen < 0 || st.res === 'right' || st.shown) return;
+          var x = d.options[chosen];
+          st.tries++;
+          if (x.right) {
+            st.res = 'right';
+            picks.children[chosen].classList.add('is-right');
+            lock();
+            say('right', x.why || d.why, st.tries > 1 ? 'Right, on another go.' : 'Right.');
+            told(i, 'right', false);
+            settle(i);
+          } else {
+            picks.children[chosen].classList.add('is-wrong');
+            picks.children[chosen].disabled = true;
+            picks.children[chosen].setAttribute('aria-pressed', 'false');
+            chosen = -1;
+            check.disabled = true;
+            say('wrong', x.why, 'Not that one.');
+            told(i, 'wrong', true);
+          }
+        });
+      } else {
+        var a = d.answer, slips = (a.slips || []).map(function (s) { return { value: +s.value, hint: String(s.why || s.hint || '') }; });
+        field = K.answer({ id: 'kc' + (i + 1), label: a.label || null, unit: a.unit || '', answer: +a.value, decimals: a.decimals, accept: a.accept, slips: slips, into: el,
+          onEnter: function () { check.click(); } });
+        check.addEventListener('click', function () {
+          if (st.res === 'right' || st.shown) return;
+          var r = field.check();
+          if (r.state === 'right') {
+            st.res = 'right'; st.tries++;
+            field.input.readOnly = true;
+            lock();
+            say('right', d.why, st.tries > 1 ? 'Right, on another go.' : 'Right.');
+            settle(i);
+          } else if (r.state === 'wrong') {
+            st.tries++;
+            say('wrong', r.slip != null && r.hint ? r.hint : d.hint, 'Not that figure.');
+          }
+        });
+      }
+      whyBtn.addEventListener('click', function () {
+        markMoved();
+        whyBox.hidden = false;
+        whyBtn.disabled = true;
+        if (st.res !== 'right' && !st.shown) {
+          st.shown = true;
+          lock();
+          if (picks) d.options.forEach(function (x, k) { if (x.right) picks.children[k].classList.add('is-right'); });
+          if (field) { field.reveal(); field.input.readOnly = true; } else told(i, 'shown', false);
+          settle(i);
+        }
+        heightSoon();
+      });
+      el.appendChild(K.el('div', { class: 'kc-acts' }, check, whyBtn));
+      el.appendChild(fb);
+      el.appendChild(whyBox);
+      panels[i] = el;
+      return el;
+    }
+    function asking(i) { var d = steps[i == null ? cur : i]; return !!d && d.mode === 'quiz' && S[i == null ? cur : i].res !== 'right' && !S[i == null ? cur : i].shown; }
+    function hold(on) {
+      figCol.classList.toggle('is-held', !!on);
+      Array.prototype.forEach.call(controlsBox.querySelectorAll('input, button, select'), function (x) { x.disabled = !!on; });
+    }
+    function go(i) {
+      if (i === cur) return;
+      cur = i;
+      Array.prototype.forEach.call(words.children, function (c) { c.hidden = true; var p = c.querySelector('.kc-picks'); if (p) p.removeAttribute('id'); });
+      var el = panel(i);
+      if (el.parentNode !== words) words.appendChild(el);
+      el.hidden = false;
+      var p = el.querySelector('.kc-picks'); if (p) p.id = 'picks';
+      var d = steps[i];
+      bar.style.width = ((i + 1) / N * 100).toFixed(2) + '%';
+      barBox.setAttribute('aria-valuenow', String(i + 1));
+      count.textContent = 'Step ' + (i + 1) + ' of ' + N + (d.mode === 'quiz' ? ' · Question' : '');
+      foot.textContent = d.foot || '';
+      foot.hidden = !d.foot;
+      back.disabled = i <= 0;
+      next.textContent = i >= N - 1 ? (done ? 'Finished' : 'Finish') : 'Next';
+      next.disabled = i >= N - 1 && done;
+      root.setAttribute('data-mode', d.mode);
+      if (typeof o.show === 'function') { try { o.show(d.state || {}, d, i); } catch (e) { fault(who + ' show', e); } }
+      hold(asking(i));
+      heightSoon();
+    }
+    var card = {
+      el: root, fig: fig, controls: controlsBox, readouts: readoutsBox,
+      step: function () { return steps[Math.max(cur, 0)]; },
+      index: function () { return Math.max(cur, 0); },
+      state: function () { var d = steps[Math.max(cur, 0)]; return (d && d.state) || {}; },
+      asking: function () { return cur >= 0 && asking(cur); },
+      answered: function (i) { i = i == null ? cur : i; return !!S[i] && (S[i].res === 'right' || S[i].shown); },
+      go: function (i) { markMoved(); stepper.set(i); return card; },
+    };
+    // The opening step is shown once the body's controls exist (the first redraw, from K.ready).
+    K.update(function (p) {
+      if (cur < 0) { go(clamp(num(p.step, 0) | 0, 0, N - 1)); Promise.resolve().then(function () { run(); }); }
+      else hold(asking(cur));
+    });
+    return card;
+  };
+
   // ---------- self-test ----------
   function describeEl(el) {
     var s = el.tagName.toLowerCase();
@@ -3133,7 +3417,11 @@
         }
       }
     }
-    var phone = document.documentElement.clientWidth < PHONE, page = rgbaOf(K.theme.c.bg) || [255, 255, 255, 1], panelBg = rgbaOf(K.theme.c.panel) || page;
+    // A lesson card is a laptop lesson (Dan, 8 Dec: the phone keeps only the daily review): its
+    // drawings are sized for the card's right-hand column, so their text is held to the phone's
+    // least size in a frame 700 px or wider, the laptop's, instead of on a phone.
+    var cw = document.documentElement.clientWidth, phone = cardMade ? cw >= 700 : cw < PHONE;
+    var page = rgbaOf(K.theme.c.bg) || [255, 255, 255, 1], panelBg = rgbaOf(K.theme.c.panel) || page;
     Array.prototype.forEach.call(document.body.querySelectorAll('svg'), function (svg) {
       if (svg.ownerSVGElement || svg.closest('button')) return;
       svgNow(svg, st, out, phone, page, panelBg);

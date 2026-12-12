@@ -187,8 +187,89 @@
       });
       return box;
     }
+    // Practice problems (the electrical curriculum, Dan 12 Dec: "parameterised calculation drills ...
+    // a New Numbers button ... accepting e.g. 0.5 A or 500 mA ... a collapsible step-by-step worked
+    // solution"): the lesson's practiceSkills, made by the problem generator (56-drill.js, code, never
+    // Claude), one at a time above the lesson's own tips. A wrong answer gets one more go, then the
+    // answer and the working; a right one keeps the working folded. Each answer goes to his answer log.
+    var D = U.drill;
+    var drillIds = D ? arr(lesson.practiceSkills).filter(function (id) { return typeof id === 'string' && !!D.skill(id); }) : [];
+    var LEVEL_KEY = 'mu-lw-level', drillEl = null;
+    function drawText(el, text) { return U.generator && U.generator.draw ? U.generator.draw(el, text) : (el.textContent = text, el); }
+    function drills() {
+      var level = 2, last = null;
+      try { var lv = Number(localStorage.getItem(LEVEL_KEY)); if (lv >= 1 && lv <= 3) level = lv; } catch (e) { /* fine */ }
+      var slot = U.h('div', { class: 'lw-drill-slot' });
+      var levels = U.h('div', { class: 'lw-drill-levels', role: 'group', 'aria-label': 'How hard' }, D.LEVELS.map(function (name, k) {
+        return U.h('button', { class: 'lw-lv', type: 'button', 'aria-pressed': k + 1 === level ? 'true' : 'false', on: { click: function () {
+          level = k + 1;
+          try { localStorage.setItem(LEVEL_KEY, String(level)); } catch (e) { /* fine */ }
+          Array.prototype.forEach.call(levels.children, function (b, j) { b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+          problem();
+        } } }, name);
+      }));
+      var box = U.h('section', { class: 'lw-drill', 'aria-label': 'Practice problems' },
+        U.h('div', { class: 'lw-drill-top' }, U.h('p', { class: 'lw-drill-eb' }, 'New numbers every time'), levels), slot);
+      function problem() {
+        var id = D.pick(drillIds, last, null, null) || drillIds[0];
+        last = id;
+        var p = D.make(id, level), s = D.skill(id), tries = 0, locked = false;
+        var log = U.answers ? U.answers.begin({ src: 'gen', set: topic.drillSet || null, skill: id, lv: level, q: p.q, tid: tid, iid: iid }) : null;
+        var msg = U.h('p', { class: 'qc-typed-msg small', role: 'status' });
+        var input = U.h('input', { class: 'input qc-typed-input', type: 'text', inputmode: 'decimal', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: '40',
+          'aria-label': 'Your answer' + (p.unit ? ', in ' + p.unit : '') });
+        var check = U.h('button', { class: 'btn lsn-main', type: 'button', disabled: 'disabled', on: { click: submit } }, 'Check');
+        var fresh = U.h('button', { class: 'btn secondary lw-drill-new', type: 'button', on: { click: problem } }, 'New numbers');
+        input.addEventListener('input', function () { check.disabled = !input.value.trim(); if (!locked) msg.textContent = ''; });
+        input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+        var answer = U.h('div', { class: 'qc-typed' }, U.h('div', { class: 'qc-typed-row' }, input, p.unit ? U.h('span', { class: 'qc-typed-unit', 'aria-hidden': 'true' }, p.unit) : null), msg);
+        var after = U.h('div', { class: 'lw-drill-after' });
+        U.clear(slot).appendChild(U.h('div', { class: 'lw-drill-q' },
+          U.h('p', { class: 'lw-drill-skill' }, s.name),
+          drawText(U.h('p', { class: 'lw-drill-text' }), p.q),
+          answer, U.h('div', { class: 'lw-drill-acts' }, check, fresh), after));
+        function working(open) {
+          var list = U.h('ol', { class: 'dr-steps' }, p.steps.map(function (line) { return drawText(U.h('li', null), line); }));
+          return open ? U.h('div', { class: 'lw-drill-work' }, U.h('p', { class: 'qc-label' }, 'The working'), list)
+            : U.h('details', { class: 'lw-drill-work' }, U.h('summary', null, 'Show the working'), list);
+        }
+        function submit() {
+          if (locked) return;
+          var r = D.grade(input.value, p);
+          if (r.state === 'empty') { msg.textContent = 'Type your answer first.'; return; }
+          if (r.state === 'unreadable') { msg.textContent = r.unit ? (p.unit ? 'Type the number in ' + p.unit + '.' : 'Type just the number.') : 'Type a number, like 12.5.'; return; }
+          if (r.prefix) { if (log) log.near('prefix'); msg.textContent = 'Check the prefix: this answer is in ' + p.unit + '.'; return; }
+          if (r.state === 'lowest' || r.state === 'form' || r.state === 'decimal') { msg.textContent = r.say || 'Nearly: give it in the form asked for.'; return; }
+          tries++;
+          if (r.state === 'wrong' && tries < 2) { if (log) log.go(false); msg.textContent = 'Not quite. Check your working and have one more go.'; try { input.select(); } catch (e) { /* fine */ } return; }
+          var right = r.state === 'right';
+          locked = true;
+          if (log) log.go(right, { final: true });
+          input.readOnly = true;
+          check.hidden = true;
+          msg.textContent = '';
+          answer.classList.add(right ? 'is-right' : 'is-wrong');
+          after.appendChild(right ? U.h('p', { class: 'lw-drill-verdict is-right' }, U.icon('tick'), U.h('span', null, tries > 1 ? 'Right on the second go.' : 'Right.'))
+            : U.h('p', { class: 'lw-drill-verdict is-wrong' }, 'The answer is ', drawText(U.h('strong', null), p.answer), '.'));
+          after.appendChild(working(!right));
+          fresh.textContent = 'Next problem';
+          try { fresh.focus({ preventScroll: true }); } catch (e) { /* fine */ }
+        }
+      }
+      problem();
+      return box;
+    }
+    function practiceTab() {
+      var wrap = U.h('div', { class: 'lw-practice' });
+      if (drillIds.length) wrap.appendChild(drillEl || (drillEl = drills()));
+      if (practice) {
+        if (drillIds.length) wrap.appendChild(U.h('h3', { class: 'lw-practice-h' }, 'Put it into practice'));
+        wrap.appendChild(reading(practice, 'Put it into practice'));
+      }
+      return wrap;
+    }
     if (explain) addTab('explain', 'Explanation', function () { return reading(explain, 'The explanation'); });
-    if (practice) addTab('practice', 'Practice', function () { return reading(practice, 'Put it into practice'); });
+    if (practice || drillIds.length) addTab('practice', 'Practice', practiceTab);
     function sheetTab(doc) {
       var secs = arr(doc && doc.sections).filter(function (s) { return s && arr(s.rules).length; });
       if (!secs.length || st.dead) return;

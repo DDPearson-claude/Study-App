@@ -2817,10 +2817,188 @@
     return number('Two voltages are ' + pair + '. Find the phase angle of ' + nb(what) + ' in degrees, negative if it lags.' + dpNote(1), ang, { dp: 1, unit: DEG, v: 'phase', g: g }, parts.concat(angLines));
   });
 
+  // ---------- the electrical curriculum, Module 1: DC theory (docs/courses/electrical/CURRICULUM.md) ----------
+  // Worked as Dan's lessons work them (CLAUDE.md, How to explain): one action a line, the numbers
+  // written in again; a triangle for Q = It, W = QV, V = IR, P = VI and E = Pt (cover the one you
+  // want: side by side multiplies, one over the other divides); a rule stated in one line where a
+  // corner would hold a power (P = I²R, P = V² ÷ R). Each lesson's Practice tab asks these.
+  var STEP_RUNG = { p: -12, n: -9, µ: -6, m: -3, '': 0, k: 3, M: 6, G: 9 };
+  function rungs(from, to) { return (STEP_RUNG[from] - STEP_RUNG[to]) / 3; }
+  // "4.7 kΩ to Ω" in words: how many rungs, which way, and the sum.
+  function ladder(v, from, to, unit) {
+    var n = rungs(from, to), k = Math.pow(1000, Math.abs(n)), out = n > 0 ? v * k : v / k;
+    var times = Math.abs(n) === 1 ? '1000' : Math.abs(n) === 2 ? '1000 twice (1 000 000)' : '1000 three times';
+    return { value: out, lines: [
+      from + unit + ' is ' + (Math.abs(n) === 1 ? 'one rung' : Math.abs(n) === 2 ? 'two rungs' : 'three rungs') + (n > 0 ? ' above ' : ' below ') + to + unit + ' on the prefix ladder.',
+      (n > 0 ? 'Going down the ladder, multiply by ' : 'Going up the ladder, divide by ') + times + ': ' + num(v) + ' ' + (n > 0 ? TIMES : DIV) + ' ' + num(k) + '.',
+      '= ' + num(out, places(out, 9)) + ' ' + to + unit + '.'] };
+  }
+  skill('ee-dc', 'ee-charge', 'Charge, current and time', { calc: true, hint: formula('Q = It.  The triangle: Q on top, I and t side by side') }, function (L, R) {
+    var I, t, Q, m;
+    if (L === 1) {
+      I = R.int(1, 20) / 2; t = R.int(2, 60) * 2; Q = I * t;
+      return number('A current of ' + num(I) + ' A flows for ' + t + ' seconds. How much charge passes?', Q, { unit: 'C', v: 'Q', g: { I: I, t: t } },
+        ['Cover Q in the triangle. I and t sit side by side, so multiply: Q = I ' + TIMES + ' t.', 'Put in the numbers: Q = ' + num(I) + ' ' + TIMES + ' ' + t + '.', 'Q = ' + num(Q) + ' C.']);
+    }
+    if (L === 2) {
+      m = R.int(2, 15); I = R.int(1, 12) / 2; Q = I * m * 60;
+      if (R.bool()) return number('A charge of ' + num(Q) + ' C passes in ' + m + ' minutes. Find the current.', I, { unit: 'A', v: 'I', g: { Q: Q, m: m } },
+        ['Turn the time into seconds: ' + m + ' ' + TIMES + ' 60 = ' + (m * 60) + ' s.', 'Cover I in the triangle. Q sits over t, so divide: I = Q ' + DIV + ' t.', 'I = ' + num(Q) + ' ' + DIV + ' ' + (m * 60) + ' = ' + num(I) + ' A.']);
+      return number('A current of ' + num(I) + ' A carries ' + num(Q) + ' C. How many minutes does that take?', m, { unit: 'min', v: 't', g: { Q: Q, I: I } },
+        ['Cover t in the triangle. Q sits over I, so divide: t = Q ' + DIV + ' I.', 't = ' + num(Q) + ' ' + DIV + ' ' + num(I) + ' = ' + num(m * 60) + ' s.', 'Turn seconds into minutes: ' + num(m * 60) + ' ' + DIV + ' 60 = ' + m + ' min.']);
+    }
+    var mA = R.pick([100, 200, 250, 400, 500, 750, 800, 1500]), h = R.int(1, 8);
+    Q = mA / 1000 * h * 3600;
+    return number('A charger delivers ' + mA + ' mA for ' + h + ' hour' + (h > 1 ? 's' : '') + '. How much charge is that, in coulombs?', Q, { unit: 'C', v: 'mAh', g: { mA: mA, h: h } },
+      ['Turn milliamps into amps. A is one rung up the ladder, so divide by 1000: ' + mA + ' ' + DIV + ' 1000 = ' + num(mA / 1000) + ' A.', 'Turn hours into seconds: ' + h + ' ' + TIMES + ' 3600 = ' + (h * 3600) + ' s.',
+        'Cover Q in the triangle. I and t sit side by side, so multiply: Q = ' + num(mA / 1000) + ' ' + TIMES + ' ' + (h * 3600) + '.', 'Q = ' + num(Q) + ' C.']);
+  });
+  skill('ee-dc', 'ee-volt', 'Volts: energy for each coulomb', { calc: true, hint: formula('W = QV.  The triangle: W on top, Q and V side by side') }, function (L, R) {
+    var Q, V, W;
+    if (L === 1) {
+      Q = R.int(2, 40); V = R.pick([1.5, 3, 5, 9, 12, 24]); W = Q * V;
+      return number('A ' + num(V) + ' V battery moves ' + Q + ' C of charge round a circuit. How much energy does it give them?', W, { unit: 'J', v: 'W', g: { Q: Q, V: V } },
+        ['A volt is a joule for every coulomb. Cover W in the triangle. Q and V sit side by side, so multiply: W = Q ' + TIMES + ' V.', 'W = ' + Q + ' ' + TIMES + ' ' + num(V) + '.', 'W = ' + num(W) + ' J.']);
+    }
+    if (L === 2) {
+      Q = R.int(2, 30) / 2; V = R.pick([1.5, 2, 6, 9, 12, 24, 48]); W = Q * V;
+      return number('A source gives ' + num(W) + ' J of energy to ' + num(Q) + ' C of charge. What is its voltage?', V, { unit: 'V', v: 'V', g: { Q: Q, W: W } },
+        ['Cover V in the triangle. W sits over Q, so divide: V = W ' + DIV + ' Q.', 'V = ' + num(W) + ' ' + DIV + ' ' + num(Q) + '.', 'V = ' + num(V) + ' V.']);
+    }
+    V = R.pick([12, 24, 110, 230, 440]); Q = R.int(2, 40) * 5; W = Q * V;
+    return number('A load takes ' + num(W / 1000) + ' kJ of energy from ' + Q + ' C of charge. What voltage is across it?', V, { unit: 'V', v: 'kJ', g: { Q: Q, W: W } },
+      ['Turn kilojoules into joules. Going down a rung, multiply by 1000: ' + num(W / 1000) + ' ' + TIMES + ' 1000 = ' + num(W) + ' J.', 'Cover V in the triangle. W sits over Q, so divide: V = W ' + DIV + ' Q.', 'V = ' + num(W) + ' ' + DIV + ' ' + Q + ' = ' + V + ' V.']);
+  });
+  // Prefix conversions: the answer must be typed in the unit asked for (strict), so typing the
+  // question's own figure and unit back is not taken as converting it.
+  skill('ee-dc', 'ee-prefix', 'Prefix conversions', { calc: false, hint: rule('Each rung of the ladder is ' + TIMES + ' 1000: G, M, k, the plain unit, m, ' + MU + ', n, p. Going down a rung, multiply by 1000. Going up, divide.') }, function (L, R) {
+    var c;
+    if (L === 1) c = R.pick([
+      [R.pick([1.5, 2.2, 4.7, 6.8, 10, 33]), 'k', '', OHM], [R.pick([250, 500, 750, 30, 15]), 'm', '', 'A'], [R.pick([2400, 3000, 1500, 750]), '', 'k', 'W'],
+      [R.pick([0.5, 0.25, 0.04, 1.2]), '', 'm', 'A'], [R.pick([11, 33, 3.3, 0.4]), 'k', '', 'V']]);
+    else if (L === 2) c = R.pick([
+      [R.pick([470, 100, 220, 47]), 'n', MU, 'F'], [R.pick([2.2, 1, 4.7, 10]), 'M', 'k', OHM], [R.pick([15000, 2500, 50000]), '', 'k', 'Hz'],
+      [R.pick([0.015, 0.0047, 0.2]), '', 'm', 'V'], [R.pick([330, 47, 680]), MU, 'm', 'A']]);
+    else c = R.pick([
+      [R.pick([4.7, 2.2, 1.5]), 'M', '', OHM], [R.pick([350, 75, 20]), MU, '', 'A'], [R.pick([0.0022, 0.00047]), '', MU, 'F'],
+      [R.pick([2.4, 0.9, 1.8]), 'G', 'M', 'Hz'], [R.pick([1200, 4700]), 'p', 'n', 'F']]);
+    var w = ladder(c[0], c[1], c[2], c[3]);
+    var p = number('Write ' + num(c[0]) + ' ' + c[1] + c[3] + ' in ' + (c[2] + c[3]) + '.', w.value, { unit: c[2] + c[3], v: c[1] + '>' + c[2], g: { v: c[0] } }, w.lines);
+    p.strict = true;
+    return p;
+  });
+  skill('ee-dc', 'ee-ohm', 'Ohm\'s law with the triangle', { calc: true, hint: formula('V = IR.  The triangle: V on top, I and R side by side') }, function (L, R) {
+    var V, I, r;
+    if (L === 1) {
+      I = R.int(2, 12); r = R.int(2, 25); V = I * r;
+      return number('A current of ' + I + ' A flows through a ' + r + ' ' + OHM + ' resistor. Find the voltage across it.', V, { unit: 'V', v: 'V', g: { I: I, R: r } },
+        ['Cover V in the triangle. I and R sit side by side, so multiply: V = I ' + TIMES + ' R.', 'V = ' + I + ' ' + TIMES + ' ' + r + '.', 'V = ' + V + ' V.']);
+    }
+    if (L === 2) {
+      V = R.pick([5, 9, 12, 24, 48, 110, 230]);
+      if (R.bool()) {
+        r = R.int(4, 120);
+        return number('A ' + r + ' ' + OHM + ' heater element is connected across ' + V + ' V. Find the current.' + dpNote(2), V / r, { dp: 2, unit: 'A', v: 'I', g: { V: V, R: r } },
+          ['Cover I in the triangle. V sits over R, so divide: I = V ' + DIV + ' R.', 'I = ' + V + ' ' + DIV + ' ' + r + '.', 'I = ' + num(V / r, 2) + ' A.']);
+      }
+      I = R.int(1, 30) / 2;
+      return number('A lamp on ' + V + ' V draws ' + num(I) + ' A. Find its resistance while lit.' + dpNote(2), V / I, { dp: 2, unit: OHM, v: 'R', g: { V: V, I: I } },
+        ['Cover R in the triangle. V sits over I, so divide: R = V ' + DIV + ' I.', 'R = ' + V + ' ' + DIV + ' ' + num(I) + '.', 'R = ' + num(V / I, 2) + ' ' + OHM + '.']);
+    }
+    r = R.pick([1, 1.5, 2.2, 3.3, 4.7, 6.8, 10]);
+    if (R.bool()) {
+      V = R.pick([5, 9, 12, 24]);
+      return number('A ' + num(r) + ' k' + OHM + ' resistor sits across ' + V + ' V. Find the current, in mA.' + dpNote(2), V / r, { dp: 2, unit: 'mA', v: 'I-k', g: { V: V, R: r } },
+        ['Turn k' + OHM + ' into ' + OHM + '. Going down a rung, multiply by 1000: ' + num(r) + ' ' + TIMES + ' 1000 = ' + num(r * 1000) + ' ' + OHM + '.', 'Cover I in the triangle. V sits over R, so divide: I = ' + V + ' ' + DIV + ' ' + num(r * 1000) + ' = ' + num(V / r / 1000, 6) + ' A.',
+          'Turn A into mA. Going down a rung, multiply by 1000: ' + num(V / r / 1000, 6) + ' ' + TIMES + ' 1000 = ' + num(V / r, 2) + ' mA.']);
+    }
+    I = R.int(2, 40);
+    return number('A ' + num(r) + ' k' + OHM + ' resistor carries ' + I + ' mA. Find the voltage across it.', r * I, { dp: places(r * I, 2), unit: 'V', v: 'V-k', g: { I: I, R: r } },
+      ['Turn mA into A. Going up a rung, divide by 1000: ' + I + ' ' + DIV + ' 1000 = ' + num(I / 1000) + ' A.', 'Turn k' + OHM + ' into ' + OHM + ': ' + num(r) + ' ' + TIMES + ' 1000 = ' + num(r * 1000) + ' ' + OHM + '.',
+        'Cover V in the triangle. I and R sit side by side, so multiply: V = ' + num(I / 1000) + ' ' + TIMES + ' ' + num(r * 1000) + '.', 'V = ' + num(r * I) + ' V.']);
+  });
+  skill('ee-dc', 'ee-cond', 'Conductance', { calc: true, hint: formula('G = 1 ' + DIV + ' R, in siemens (S)') }, function (L, R) {
+    var r, G;
+    if (L === 1) {
+      r = R.pick([2, 4, 5, 8, 10, 16, 20, 25, 40, 50, 80, 100, 125, 200]); G = 1 / r;
+      return number('What is the conductance of a ' + r + ' ' + OHM + ' resistor?', G, { unit: 'S', v: 'G', g: { R: r } },
+        ['Conductance is resistance turned upside down: G = 1 ' + DIV + ' R.', 'G = 1 ' + DIV + ' ' + r + '.', 'G = ' + num(G) + ' S.']);
+    }
+    if (L === 2) {
+      r = R.pick([1, 2, 2.5, 4, 5, 8, 10, 20, 25, 50]); G = 1 / r;
+      return number('A coil has ' + num(r) + ' k' + OHM + '. What is its conductance, in mS?', G, { unit: 'mS', v: 'G-k', g: { R: r } },
+        ['Turn k' + OHM + ' into ' + OHM + ': ' + num(r) + ' ' + TIMES + ' 1000 = ' + num(r * 1000) + ' ' + OHM + '.', 'G = 1 ' + DIV + ' R = 1 ' + DIV + ' ' + num(r * 1000) + ' = ' + num(G / 1000, 6) + ' S.',
+          'Turn S into mS. Going down a rung, multiply by 1000: ' + num(G / 1000, 6) + ' ' + TIMES + ' 1000 = ' + num(G) + ' mS.']);
+    }
+    G = R.pick([0.2, 0.25, 0.5, 2, 4, 5]); var V = R.pick([12, 24, 48]);
+    return number('A load has a conductance of ' + num(G) + ' S and sits across ' + V + ' V. Find the current.', G * V, { unit: 'A', v: 'I', g: { G: G, V: V } },
+      ['Turn conductance back into resistance: R = 1 ' + DIV + ' G = 1 ' + DIV + ' ' + num(G) + ' = ' + num(1 / G) + ' ' + OHM + '.', 'Cover I in the VIR triangle. V sits over R, so divide: I = ' + V + ' ' + DIV + ' ' + num(1 / G) + '.', 'I = ' + num(G * V) + ' A.']);
+  });
+  skill('ee-dc', 'ee-power', 'Power three ways', { calc: true, hint: formula('P = VI (the triangle: P on top, V and I side by side).  P = I²R.  P = V² ' + DIV + ' R') }, function (L, R) {
+    var V = R.pick([12, 24, 110, 230, 400, 440]), I, r, P;
+    if (L === 1) {
+      I = R.int(1, 26) / 2; P = V * I;
+      return number('A load on ' + V + ' V draws ' + num(I) + ' A. Find its power.', P, { unit: 'W', v: 'VI', g: { V: V, I: I } },
+        ['Cover P in the triangle. V and I sit side by side, so multiply: P = V ' + TIMES + ' I.', 'P = ' + V + ' ' + TIMES + ' ' + num(I) + '.', 'P = ' + num(P) + ' W.']);
+    }
+    if (L === 2) {
+      r = R.int(2, 40);
+      if (R.bool()) {
+        I = R.int(2, 15); P = I * I * r;
+        return number('A current of ' + I + ' A flows through ' + r + ' ' + OHM + '. How much power turns to heat?', P, { unit: 'W', v: 'I2R', g: { I: I, R: r } },
+          ['Use the rule P = I²R: square the current, then multiply by the resistance.', 'Square the current: ' + I + '² = ' + (I * I) + '.', 'Multiply by the resistance: ' + (I * I) + ' ' + TIMES + ' ' + r + ' = ' + P + ' W.']);
+      }
+      V = R.pick([12, 24, 48, 110, 230]); P = V * V / r;
+      return number('A ' + r + ' ' + OHM + ' element sits across ' + V + ' V. Find its power.' + dpNote(1), P, { dp: 1, unit: 'W', v: 'V2R', g: { V: V, R: r } },
+        ['Use the rule P = V² ' + DIV + ' R: square the voltage, then divide by the resistance.', 'Square the voltage: ' + V + '² = ' + (V * V) + '.', 'Divide by the resistance: ' + (V * V) + ' ' + DIV + ' ' + r + ' = ' + num(P, 1) + ' W.']);
+    }
+    P = R.pick([0.5, 1, 1.5, 2, 2.4, 3, 6, 7.5, 9]); V = R.pick([110, 115, 230, 440]);
+    if (R.bool()) return number('A ' + num(P) + ' kW load runs on ' + V + ' V. Find its current.' + dpNote(2), P * 1000 / V, { dp: 2, unit: 'A', v: 'I', g: { P: P, V: V } },
+      ['Turn kW into W. Going down a rung, multiply by 1000: ' + num(P) + ' ' + TIMES + ' 1000 = ' + num(P * 1000) + ' W.', 'Cover I in the triangle. P sits over V, so divide: I = P ' + DIV + ' V.', 'I = ' + num(P * 1000) + ' ' + DIV + ' ' + V + ' = ' + num(P * 1000 / V, 2) + ' A.']);
+    return number('A ' + num(P) + ' kW heater runs on ' + V + ' V. Find the resistance of its element.' + dpNote(2), V * V / (P * 1000), { dp: 2, unit: OHM, v: 'R', g: { P: P, V: V } },
+      ['Turn kW into W: ' + num(P) + ' ' + TIMES + ' 1000 = ' + num(P * 1000) + ' W.', 'Use the rule R = V² ' + DIV + ' P (P = V² ' + DIV + ' R turned round): square the voltage, then divide by the power.', 'Square the voltage: ' + V + '² = ' + (V * V) + '.', 'Divide by the power: ' + (V * V) + ' ' + DIV + ' ' + num(P * 1000) + ' = ' + num(V * V / (P * 1000), 2) + ' ' + OHM + '.']);
+  });
+  skill('ee-dc', 'ee-kwh', 'Energy and the bill', { calc: true, hint: formula('E = Pt (the triangle: E on top, P and t side by side).  kWh = kW ' + TIMES + ' hours.  Cost = kWh ' + TIMES + ' price for each kWh') }, function (L, R) {
+    var P, h, E, price, m;
+    if (L === 1) {
+      P = R.int(1, 12) / 2; h = R.int(2, 10); E = P * h;
+      return number('A ' + num(P) + ' kW heater runs for ' + h + ' hours. How much energy does it use, in kWh?', E, { unit: 'kWh', v: 'kWh', g: { P: P, h: h } },
+        ['Cover E in the triangle. P and t sit side by side, so multiply: E = P ' + TIMES + ' t.', 'With P in kW and t in hours, E comes out in kWh: ' + num(P) + ' ' + TIMES + ' ' + h + '.', 'E = ' + num(E) + ' kWh.']);
+    }
+    if (L === 2) {
+      P = R.pick([0.5, 1, 1.5, 2, 2.5, 3]); h = R.int(1, 8); price = R.int(20, 34); E = P * h;
+      return number('A ' + num(P) + ' kW appliance runs for ' + h + ' hour' + (h > 1 ? 's' : '') + '. Electricity costs ' + price + 'p for each kWh (a practice price). What does it cost, in pence?' + dpNote(1), E * price, { dp: 1, unit: 'p', v: 'cost', g: { P: P, h: h, price: price } },
+        ['Find the energy. Cover E in the triangle: E = P ' + TIMES + ' t = ' + num(P) + ' ' + TIMES + ' ' + h + ' = ' + num(E) + ' kWh.', 'Each kWh costs ' + price + 'p, so multiply: ' + num(E) + ' ' + TIMES + ' ' + price + '.', 'Cost = ' + num(E * price, 1) + 'p.']);
+    }
+    P = R.pick([60, 100, 400, 750, 1200, 2000]); m = R.pick([15, 30, 45, 90]);
+    E = P * m * 60;
+    return number('A ' + P + ' W load runs for ' + m + ' minutes. How much energy is that, in kJ?', E / 1000, { unit: 'kJ', v: 'J', g: { P: P, m: m } },
+      ['Turn minutes into seconds: ' + m + ' ' + TIMES + ' 60 = ' + (m * 60) + ' s.', 'Cover E in the triangle. P and t sit side by side, so multiply: E = ' + P + ' ' + TIMES + ' ' + (m * 60) + ' = ' + num(E) + ' J.',
+        'Turn J into kJ. Going up a rung, divide by 1000: ' + num(E) + ' ' + DIV + ' 1000 = ' + num(E / 1000) + ' kJ.']);
+  });
+  skill('ee-dc', 'ee-eff', 'Efficiency', { calc: true, hint: formula('efficiency = power out ' + DIV + ' power in ' + TIMES + ' 100%.  Losses = power in ' + MINUS + ' power out') }, function (L, R) {
+    var Pin, Pout, eta;
+    if (L === 1) {
+      Pin = R.pick([200, 400, 500, 800, 1000, 2000]); eta = R.pick([50, 60, 75, 80, 85, 90, 95]); Pout = Pin * eta / 100;
+      return number('A motor takes ' + Pin + ' W and gives out ' + num(Pout) + ' W at its shaft. What is its efficiency?', eta, { unit: '%', v: 'eta', g: { Pin: Pin, Pout: Pout } },
+        ['Efficiency is the share of the power in that comes out as useful power: power out ' + DIV + ' power in.', num(Pout) + ' ' + DIV + ' ' + Pin + ' = ' + num(eta / 100) + '.', 'Times 100 for a percentage: ' + eta + '%.']);
+    }
+    if (L === 2) {
+      Pin = R.pick([1.5, 2, 3, 4, 5.5, 7.5]); eta = R.pick([80, 84, 88, 90, 92]); Pout = Pin * eta / 100;
+      if (R.bool()) return number('A ' + num(Pin) + ' kW input feeds a drive that is ' + eta + '% efficient. Find the output power, in kW.' + dpNote(2), Pout, { dp: 2, unit: 'kW', v: 'out', g: { Pin: Pin, eta: eta } },
+        ['Turn the percentage into a decimal: ' + eta + ' ' + DIV + ' 100 = ' + num(eta / 100) + '.', 'Power out = power in ' + TIMES + ' efficiency = ' + num(Pin) + ' ' + TIMES + ' ' + num(eta / 100) + '.', 'Power out = ' + num(Pout, 2) + ' kW.']);
+      return number('A ' + num(Pin) + ' kW input feeds a drive that is ' + eta + '% efficient. How much power is lost as heat, in kW?' + dpNote(2), Pin - Pout, { dp: 2, unit: 'kW', v: 'loss', g: { Pin: Pin, eta: eta } },
+        ['Find the power out: ' + num(Pin) + ' ' + TIMES + ' ' + num(eta / 100) + ' = ' + num(Pout, 3) + ' kW.', 'Losses = power in ' + MINUS + ' power out = ' + num(Pin) + ' ' + MINUS + ' ' + num(Pout, 3) + '.', 'Losses = ' + num(Pin - Pout, 2) + ' kW.']);
+    }
+    Pout = R.pick([3, 5.5, 7.5, 11, 15, 22]); eta = R.pick([82, 86, 88, 90, 91]); Pin = Pout / (eta / 100);
+    return number('A motor gives ' + num(Pout) + ' kW at its shaft and is ' + eta + '% efficient. What power does it take from the supply, in kW?' + dpNote(2), Pin, { dp: 2, unit: 'kW', v: 'in', g: { Pout: Pout, eta: eta } },
+      ['Power in is more than power out, so divide by the efficiency.', 'Turn the percentage into a decimal: ' + eta + ' ' + DIV + ' 100 = ' + num(eta / 100) + '.', 'Power in = ' + num(Pout) + ' ' + DIV + ' ' + num(eta / 100) + ' = ' + num(Pin, 2) + ' kW.']);
+  });
+
   // ---------- the menu ----------
   var GROUPS = [['fractions', 'Fractions'], ['negative-numbers', 'Negative numbers'], ['percentages', 'Percentages'], ['powers-and-roots', 'Powers and roots'],
     ['algebra', 'Algebra'], ['equations', 'Equations and graphs'], ['trigonometry', 'Trigonometry'], ['circuits', 'Circuits'], ['ac', 'AC and three-phase'],
-    ['me-maths', 'ME180 maths'], ['me-mech', 'Mechanical principles'], ['me-elec', 'Electrical and electronic principles']];
+    ['me-maths', 'ME180 maths'], ['me-mech', 'Mechanical principles'], ['me-elec', 'Electrical and electronic principles'], ['ee-dc', 'DC theory']];
   var SKILL = {};
   SK.forEach(function (s) { SKILL[s.id] = s; });
   function pub(s) { return { id: s.id, name: s.name, group: s.group, calc: s.calc, keys: s.keys.slice(), hint: s.hint ? { label: s.hint.label, text: s.hint.text } : null }; }
@@ -2851,10 +3029,16 @@
     ['m12', '12 AC: sine waves, phasors and the power supply', ['me-sine-eq', 'me-rc-ac', 'me-phasor', 'trig-wave', 'ac-xc', 'ac-z', 'ac-rms']],
   ];
   function setGroups(list) { return list.map(function (g) { return { id: g[0], title: g[1], skills: g[2].map(function (id) { return pub(SKILL[id]); }) }; }); }
+  // Electrical engineering: one topic per module of the new curriculum (Dan, 12 Dec), each the
+  // skills its lessons' Practice tabs ask (a lesson's practiceSkills).
+  var EE = [
+    ['ee-m1', 'Module 1: DC theory', ['ee-charge', 'ee-volt', 'ee-prefix', 'pow-sci', 'ee-ohm', 'ee-cond', 'ee-power', 'ee-kwh', 'ee-eff']],
+  ];
   var sets = [
     { id: 'all', title: 'All topics', groups: groups },
     { id: 'calculus', title: 'Ready for calculus', groups: setGroups(CALCULUS) },
     { id: 'me180', title: 'Ready for ME180', groups: setGroups(ME180) },
+    { id: 'ee', title: 'Electrical engineering', groups: setGroups(EE) },
   ];
   function setOf(id) { return sets.filter(function (x) { return x.id === id; })[0] || null; }
 
@@ -2932,6 +3116,13 @@
       if (r.unreadable) return { state: 'unreadable' };
       if (r.n * p.frac.d !== p.frac.n * r.d) return { state: 'wrong' };
       return { state: r.low ? 'right' : 'lowest' };
+    }
+    // A conversion (strict) is answered in the unit it asks for: its own figure typed back in the
+    // question's unit would otherwise read as right.
+    if (p.strict && p.unit) {
+      var tail = /^[\s+\-−]*[\d.,\s]*\d\s*(.*)$/.exec(String(text || '').trim());
+      var typedUnit = tail ? tail[1].replace(/\s+/g, '') : '';
+      if (typedUnit && typedUnit.replace(/μ/g, 'µ').replace(/\u2126/g, OHM).replace(/^u/, 'µ').replace(/ohms?$/i, OHM) !== p.unit) return { state: 'unreadable', unit: true };
     }
     var g = U.cards.gradeTyped(text, { answer: p.key, loose: true });
     return g.state === 'unreadable' ? { state: 'unreadable', unit: !!g.unit } : g.prefix ? { state: 'wrong', prefix: true } : { state: g.state };

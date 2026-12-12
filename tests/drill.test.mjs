@@ -30,9 +30,9 @@ const typed = (p) => (p.kind === 'fraction' ? p.answer.replace('−', '-') : p.k
 // An expression as the problems write it, typed the way he would: x^2, a plain minus, no spaces.
 const asTyped = (t) => t.replace(/\^\{(\d)\}/g, '^$1').replace(/−/g, '-').replace(/\s+/g, '');
 
-test('the menu: twelve groups, every skill named once, with a rule or formula to show', () => {
-  assert.equal(D.groups.length, 12);
-  assert.deepEqual([...D.groups.slice(9).map((g) => g.id)], ['me-maths', 'me-mech', 'me-elec']);
+test('the menu: thirteen groups, every skill named once, with a rule or formula to show', () => {
+  assert.equal(D.groups.length, 13);
+  assert.deepEqual([...D.groups.slice(9).map((g) => g.id)], ['me-maths', 'me-mech', 'me-elec', 'ee-dc']);
   for (const g of D.groups) assert.ok(g.skills.length > 0, g.id);
   assert.ok(skills.length >= 40, 'about forty skills in the first batch');
   assert.equal(new Set(skills.map((s) => s.id)).size, skills.length);
@@ -166,6 +166,14 @@ const again = {
     near(p, p.v === 'power' ? deg(Math.atan2(g.Q, g.P)) : p.v === 'coil' ? deg(Math.atan2(g.X, g.R)) : deg(Math['a' + p.v](g.top / g.bot)), at);
   },
   'trig-rad': (p, g, at) => near(p, p.v === 'to-rad' ? g.deg * Math.PI / 180 : p.v === 'to-deg' ? g.rad * 180 / Math.PI : g.r * g.deg * Math.PI / 180, at),
+  'ee-charge': (p, g, at) => near(p, { Q: g.I * g.t, I: g.Q / (g.m * 60), t: g.Q / g.I / 60, mAh: g.mA / 1000 * g.h * 3600 }[p.v], at),
+  'ee-volt': (p, g, at) => near(p, { W: g.Q * g.V, V: g.W / g.Q, kJ: g.W / g.Q }[p.v], at),
+  'ee-prefix': (p, g, at) => { const E = { p: -12, n: -9, 'µ': -6, m: -3, '': 0, k: 3, M: 6, G: 9 }, [a, b] = p.v.split('>'); near(p, g.v * Math.pow(10, E[a] - E[b]), at); },
+  'ee-ohm': (p, g, at) => near(p, { V: g.I * g.R, I: g.V / g.R, R: g.V / g.I, 'V-k': g.I * g.R, 'I-k': g.V / g.R }[p.v], at),
+  'ee-cond': (p, g, at) => near(p, { G: 1 / g.R, 'G-k': 1 / g.R, I: g.G * g.V }[p.v], at),
+  'ee-power': (p, g, at) => near(p, { VI: g.V * g.I, I2R: g.I * g.I * g.R, V2R: g.V * g.V / g.R, I: g.P * 1000 / g.V, R: g.V * g.V / (g.P * 1000) }[p.v], at),
+  'ee-kwh': (p, g, at) => near(p, { kWh: g.P * g.h, cost: g.P * g.h * g.price, J: g.P * g.m * 60 / 1000 }[p.v], at),
+  'ee-eff': (p, g, at) => near(p, { eta: g.Pout / g.Pin * 100, out: g.Pin * g.eta / 100, loss: g.Pin * (1 - g.eta / 100), in: g.Pout / (g.eta / 100) }[p.v], at),
   'el-ohm': (p, g, at) => near(p, { V: g.I * g.R, I: g.V / g.R, R: g.V / g.I, 'V-k': g.I * g.R, 'I-k': g.V / g.R }[p.v], at),
   'el-power': (p, g, at) => near(p, { VI: g.V * g.I, I2R: g.I * g.I * g.R, V2R: g.V * g.V / g.R, I: g.P * 1000 / g.V, R: g.V * g.V / (g.P * 1000) }[p.v], at),
   'el-series': (p, g, at) => { const t = g.rs.reduce((a, b) => a + b, 0); near(p, p.v === 'total' ? t : p.v === 'I' ? g.V / t : g.V * g.rs[0] / t, at); },
@@ -336,7 +344,7 @@ test('algebra answers: the same amount in an unfinished form is said, not marked
 });
 
 test('the sets: All topics is every group; Ready for calculus is five topics, each mixed evenly', () => {
-  assert.deepEqual([...D.sets.map((x) => x.id)], ['all', 'calculus', 'me180']);
+  assert.deepEqual([...D.sets.map((x) => x.id)], ['all', 'calculus', 'me180', 'ee']);
   assert.equal(D.sets[0].groups, D.groups);
   const calc = D.sets[1];
   assert.equal(calc.title, 'Ready for calculus');
@@ -381,4 +389,29 @@ test('Ready for ME180: twelve lessons in order, each with skills that exist, eve
   let last = null;
   for (let i = 0; i < 24000; i++) { last = D.pick(ids, last, R, 'me180'); hits[lessonOf(last)]++; }
   for (let n = 1; n <= 12; n++) assert.ok(hits[n] > 1600 && hits[n] < 2400, 'lesson ' + n + ': ' + hits[n]);
+});
+
+test('Electrical engineering: Module 1 practises its own skills; a conversion is answered in the unit it asks for', () => {
+  const ee = D.sets.find((x) => x.id === 'ee');
+  assert.equal(ee.title, 'Electrical engineering');
+  assert.equal(ee.groups[0].id, 'ee-m1');
+  for (const s of ee.groups[0].skills) assert.ok(D.skill(s.id), s.id);
+  for (const id of ['ee-charge', 'ee-volt', 'ee-prefix', 'ee-ohm', 'ee-cond', 'ee-power', 'ee-kwh', 'ee-eff']) assert.ok(ee.groups[0].skills.some((s) => s.id === id), id);
+  // 4.7 kΩ in Ω: 4700 is right; "4.7 kΩ" typed back is the question's figure, not a conversion.
+  let p = null;
+  for (let seed = 1; seed < 400 && !p; seed++) { const q = D.make('ee-prefix', 1, D.rng(seed)); if (q.v === 'k>' && q.unit === 'Ω') p = q; }
+  assert.ok(p, 'a kΩ to Ω problem');
+  const k = p.g.v;
+  assert.equal(D.grade(String(k * 1000), p).state, 'right');
+  assert.equal(D.grade(k * 1000 + ' Ω', p).state, 'right');
+  assert.equal(D.grade(k + ' kΩ', p).state, 'unreadable', 'typed back in kΩ');
+  // Any other skill takes the answer in another prefix: 0.5 A or 500 mA.
+  const o = D.make('ee-ohm', 3, D.rng(11));
+  if (o.unit === 'mA') assert.equal(D.grade(String(o.value / 1000) + ' A', o).state, 'right', o.q);
+  // Steps are the How to explain kind: the VIR triangle for Ohm's law, never "both sides".
+  for (let seed = 1; seed < 80; seed++) for (let L = 1; L <= 3; L++) {
+    const q = D.make('ee-ohm', L, D.rng(seed));
+    assert.ok(q.steps.some((x) => /triangle/.test(x)), q.q);
+    assert.ok(!q.steps.some((x) => /both sides/.test(x)), q.q);
+  }
 });

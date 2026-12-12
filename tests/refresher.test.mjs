@@ -56,6 +56,19 @@ test('K.answer.grade: the course\'s figure within half a unit in its last place,
   assert.deepEqual(slip, { state: 'wrong', value: 23.08, slip: 0, hint: 'That is the line current.' });
 });
 
+test('K.answer.grade: the same unit in another prefix is the same answer (0.5 A or 500 mA)', () => {
+  const st = (t, s) => K.answer.grade(t, s).state;
+  assert.equal(st('500 mA', { answer: 0.5, unit: 'A' }), 'right');
+  assert.equal(st('500mA', { answer: 0.5, unit: 'A' }), 'right');
+  assert.equal(st('0.5 A', { answer: 500, unit: 'mA', decimals: 0 }), 'right');
+  assert.equal(st('4700 ohm', { answer: 4.7, unit: 'kΩ' }), 'right');
+  assert.equal(st('2.4 kW', { answer: 2400, unit: 'W', decimals: 0 }), 'right');
+  assert.equal(st('600 mA', { answer: 0.5, unit: 'A' }), 'wrong');
+  assert.equal(st('25 MA', { answer: 25, unit: 'mA' }), 'wrong', 'M is mega, never milli');
+  assert.deepEqual(plain(K.answer.grade('500 mV', { answer: 0.5, unit: 'A' })), { state: 'unreadable', unit: true }, 'another unit');
+  assert.equal(st('2400 mm²', { answer: 0.0024, unit: 'm²' }), 'unreadable', 'a squared unit is never rescaled');
+});
+
 test('K.answer.grade: decimals, tolerance, grouping and signs', () => {
   assert.equal(K.answer.grade('0.44', { answer: 0.436 }).state, 'wrong', 'an answer with three places is held to three');
   assert.equal(K.answer.grade('0.436', { answer: 0.436 }).state, 'right');

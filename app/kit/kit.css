@@ -376,6 +376,57 @@ td { padding: 8px; border-bottom: 1px solid var(--k-line); vertical-align: top; 
 .k-summary + .k-kept { margin-top: 10px; }
 .k-kept { font-weight: 600; font-size: .9rem; color: var(--k-accent); }
 
+/* ---------- the lesson card (K.lessonCard: the electrical curriculum's lessons) ----------
+   Top: progress bar and "Step 3 of 10". Middle: the words or the question on the left, the canvas
+   with its controls on the right (stacked in a frame under 640 px). Bottom: the footnote, Back / Next. */
+.kc { display: grid; gap: 14px; max-width: 64rem; margin-inline: auto; }
+.kc-top { display: grid; gap: 6px; }
+.kc-bar { height: 6px; border-radius: 3px; background: var(--k-sunk); overflow: hidden; }
+.kc-bar > i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--k-accent2); transition: width .3s ease; }
+.kc-count { margin: 0; }
+.kc-main { display: grid; gap: 18px; align-items: start; }
+@media (min-width: 640px) { .kc-main { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 28px; } }
+.kc-words { min-width: 0; }
+.kc-step { display: grid; gap: 12px; animation: kc-in .3s ease-out both; }
+@keyframes kc-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+html.k-testing .kc-step { animation: none; }
+.kc-name { margin: 0; font-size: 1.3rem; line-height: 1.3; color: var(--k-ink); }
+.kc-text, .kc-task { display: grid; gap: 10px; }
+.kc-text p { line-height: 1.6; }
+.kc-task p { font-weight: 700; font-size: 1.08rem; line-height: 1.5; }
+.kc-f { font-weight: 650; white-space: nowrap; color: var(--k-accent2); }
+.kc-picks { display: grid; gap: 8px; }
+.kc-pick { justify-content: flex-start; width: 100%; min-height: 46px; text-align: left; white-space: normal; font-weight: 600; }
+.kc-pick[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+.kc-pick[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+.kc-pick.is-right { border-color: var(--k-good); color: var(--k-ink); box-shadow: inset 0 0 0 1.5px var(--k-good); opacity: 1; }
+.kc-pick.is-right::before { content: "\2713"; margin-right: .45em; font-weight: 800; color: var(--k-good); }
+.kc-pick.is-wrong { border-color: var(--k-warn); color: var(--k-muted); text-decoration: line-through; text-decoration-color: var(--k-warn); }
+.kc-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.kc-acts .k-btn { flex: 0 0 auto; min-width: 7rem; }
+.kc-fb:empty { display: none; }
+.kc-fb { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; font-size: .97rem; line-height: 1.55; background: var(--k-sunk); }
+.kc-fb[data-state="wrong"] { background: color-mix(in srgb, var(--k-warn) 10%, var(--k-bg)); border-left: 4px solid var(--k-warn); }
+.kc-fb[data-state="right"] { border-left: 4px solid var(--k-good); }
+.kc-fb-lead { font-weight: 800; }
+.kc-fb[data-state="wrong"] .kc-fb-lead { color: var(--k-warn); }
+.kc-fb[data-state="right"] .kc-fb-lead { color: var(--k-good); }
+.kc-fb > div > p + p, .kc-why p + p { margin-top: 6px; }
+.kc-why { font-size: .97rem; line-height: 1.55; }
+.kc-fig { min-width: 0; display: grid; gap: 12px; }
+.kc-canvas svg { display: block; width: 100%; height: auto; }
+.kc-controls:empty, .kc-readouts:empty { display: none; }
+.kc-fig.is-held .kc-controls { opacity: .55; }
+/* While a question is open its readouts show "?" (the number would answer it). */
+.kc-fig.is-held .kc-readouts .k-readout-value { visibility: hidden; position: relative; }
+.kc-fig.is-held .kc-readouts .k-readout-value::after { content: "?"; visibility: visible; position: absolute; left: 0; top: 0; color: var(--k-ink); }
+.kc-bottom { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--k-line); }
+@media (min-width: 640px) { .kc-bottom { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+.kc-foot { margin: 0; font-size: .86rem; line-height: 1.45; color: var(--k-muted); }
+.kc-foot[hidden] { display: block; visibility: hidden; }
+.kc-nav { display: flex; gap: 10px; justify-content: flex-end; }
+.kc-nav .k-btn { min-width: 7rem; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }

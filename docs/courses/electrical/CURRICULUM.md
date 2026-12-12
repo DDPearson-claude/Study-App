@@ -48,7 +48,10 @@ Stage 1 uses no complex numbers or calculus. Starting at Level 2 is Dan's choice
 - The card is the kit's lesson engine, `K.lessonCard` (app/kit/KIT.md): the module's canvas plus each lesson's step data,
   written as the blueprint's contract (name, mode, words or quiz, canvas state, footnote, section).
 - Practice drills are skills in the problem generator (app/src/js/56-drill.js), named by each lesson's `practiceSkills`,
-  so they also appear in the generator and count on the Strengths page.
+  so they also appear in the generator (set "Electrical engineering", a topic per module) and count on the Strengths page.
+  Answers in another prefix count (0.5 A or 500 mA) everywhere: in the card, the Practice tab and review.
+- A module's canvas is written once (`$D/canvas/<name>.js`) and each lesson is its step data (`$D/<iid>.card.js`);
+  `node tools/course/card.mjs --dir $D --idea iN --attempt N` joins them into the body attempt.mjs tests.
 - Quiz steps become spaced-review cards through the lesson's guide (tools/course/guide.mjs), as other steps lessons do.
 
 ## Build order (blueprint A4) and review gates

@@ -896,7 +896,11 @@
     if (!m || !/\d/.test(m[2])) return { unreadable: true };
     var digits = m[2].trim(), rest = m[3].trim();
     if (rest && !/^[A-Za-z\u03A9\u2126µμ°%²³\/·.^23 ]+$/.test(rest)) return { unreadable: true };
-    if (rest && (!unit || unitKey(rest) !== unitKey(unit))) return { unreadable: true, unit: true };
+    var exp = 0;
+    if (rest && (!unit || unitKey(rest) !== unitKey(unit))) {
+      exp = unit ? prefixExp(rest, unit) : null;
+      if (exp == null) return { unreadable: true, unit: true };
+    }
     if (/^\d{1,3}( \d{3})+(\.\d*)?$/.test(digits)) digits = digits.replace(/ /g, '');
     if (/,/.test(digits)) {
       if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(digits)) digits = digits.replace(/,/g, '');
@@ -904,7 +908,28 @@
       else return { unreadable: true };
     }
     if (!/^(\d+\.?\d*|\.\d+)$/.test(digits)) return { unreadable: true };
-    return { value: (m[1] === '-' ? -1 : 1) * parseFloat(digits) };
+    var v = parseFloat(digits);
+    v = exp > 0 ? v * Math.pow(10, exp) : exp < 0 ? v / Math.pow(10, -exp) : v;
+    return { value: (m[1] === '-' ? -1 : 1) * v };
+  }
+  // The same unit in another prefix ("500 mA" typed for an answer in A, "0.5 A" for one in mA, "4.7
+  // kohm" for one in Ω; the electrical curriculum's practice, docs/courses/electrical/CURRICULUM.md):
+  // the power of ten from the typed unit to the answer's, else null. Squared, cubed and compound
+  // units are never rescaled. Amps, volts and watts may be typed in lower case. (As kit.js reads it.)
+  var PREFIX_EXP = { p: -12, n: -9, 'µ': -6, 'μ': -6, u: -6, m: -3, k: 3, M: 6, G: 9 };
+  function unitSplit(u) {
+    u = String(u || '').replace(/\s+/g, '').replace(/\u2126/g, '\u03A9').replace(/ohms?$/i, '\u03A9');
+    if (!u || /[²³^\/\d]/.test(u)) return null;
+    var out = [{ e: 0, b: u }];
+    if (u.length > 1 && PREFIX_EXP[u.charAt(0)] != null) out.push({ e: PREFIX_EXP[u.charAt(0)], b: u.slice(1) });
+    return out;
+  }
+  function prefixExp(typed, unit) {
+    var a = unitSplit(typed), b = unitSplit(unit);
+    if (!a || !b) return null;
+    function same(x, y) { return x === y || (x.toLowerCase() === y.toLowerCase() && /^(a|v|w|va|var|wh)$/.test(y.toLowerCase())); }
+    for (var i = 0; i < a.length; i++) for (var j = 0; j < b.length; j++) if (a[i].b && same(a[i].b, b[j].b)) return a[i].e - b[j].e;
+    return null;
   }
   // An answer as the guide prints it, when it is a figure: a number and, at most, a unit
   // ("28.87 A", "1,000,000 mm²", "−3", "0.5 m", "About 9.26 V") -> {value, decimals, unit, about?};

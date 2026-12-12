@@ -237,9 +237,21 @@ test('typed answers are graded to the course\'s rounding: half a unit in the las
   assert.equal(g('47 uF', '47 µF'), 'right');
   assert.equal(g('168 m/us', '168 m/µs'), 'right', 'u for µ after a slash too');
   assert.equal(g('25.21 ma', '25.21 mA'), 'right', 'case does not matter for most units');
-  assert.equal(g('25.21 MA', '25.21 mA'), 'unreadable', 'but M (mega) is never m (milli)');
+  assert.equal(g('25.21 MA', '25.21 mA'), 'wrong', 'but M (mega) is never m (milli): 25.21 MA is far too big');
   assert.equal(g('2.5 Mohm', '2.5 MΩ'), 'right');
-  assert.equal(g('2.5 mohm', '2.5 MΩ'), 'unreadable');
+  assert.equal(g('2.5 mohm', '2.5 MΩ'), 'wrong');
+  // The same unit in another prefix is the same answer (the electrical curriculum, 12 Dec: "accepting e.g. 0.5 A or 500 mA").
+  assert.equal(g('500 mA', '0.5 A'), 'right', 'milliamps for amps');
+  assert.equal(g('0.5 A', '500 mA'), 'right', 'amps for milliamps');
+  assert.equal(g('0.5 a', '500 mA'), 'right', 'amps in lower case');
+  assert.equal(g('4.7 kohm', '4700 Ω'), 'right');
+  assert.equal(g('4700 ohms', '4.7 kΩ'), 'right');
+  assert.equal(g('2400 W', '2.4 kW'), 'right');
+  assert.equal(g('0.0024 MW', '2.4 kW'), 'right');
+  assert.equal(g('470 nF', '0.47 µF'), 'right');
+  assert.equal(g('600 mA', '0.5 A'), 'wrong', 'converted, then graded');
+  assert.equal(g('500 mV', '0.5 A'), 'unreadable', 'another unit is still not the answer');
+  assert.equal(g('24000 mm2', '0.024 m²'), 'unreadable', 'a squared unit is never rescaled');
   assert.deepEqual(plain(U.cards.figureOf('0.5 m')), { value: 0.5, decimals: 1, unit: 'm' });
   for (const notFigure of ['9⁸', '1/3', '3 1/2', '4 times the light', 'Floor B', 'Near 70.7 V', '16a²', '200 × 10⁶ N/m²']) assert.equal(U.cards.figureOf(notFigure), null, notFigure);
   // "About" answers (Dan, 27 Oct: worked on paper and typed in): the figure, within its rounding or 1%.
