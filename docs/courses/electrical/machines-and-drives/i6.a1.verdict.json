@@ -1,0 +1,215 @@
+{
+  "ok": false,
+  "reachChecked": true,
+  "problems": [
+    "While sweeping the controls: output \"fm\" has a readout, and the text \"machine 440 V, 59.4 Hz\" (<text.t>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)",
+    "While sweeping the controls: output \"Vm\" has a readout, and the text \"machine 440 V, 59.4 Hz\" (<text.t>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)"
+  ],
+  "report": {
+    "ok": false,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "As L1 peaks at 10 A, L2 and L3 read −5 A; the three fields add to 1 + 0.5 × cos 60° + 0.5 × cos 60° = 1.5 units along coil L1",
+        "ok": true
+      },
+      {
+        "label": "The field keeps 1.5 units at every instant and points along coil L2 a third of a cycle later (it turns clockwise); swapping L2 and L3 turns it the other way; coil L1 alone only pulses on one line",
+        "ok": true
+      },
+      {
+        "label": "Ns = 120 × f ÷ P: 3000 rpm for 2 poles and 1500 rpm for 4 on 50 Hz; 1800 rpm for 4 poles and 1200 for 6 on 60 Hz; 750 rpm for 8 poles on 50 Hz",
+        "ok": true
+      },
+      {
+        "label": "The sketch motor: full load at 1440 rpm, s = (1500 − 1440) ÷ 1500 = 0.04, rotor frequency 0.04 × 50 = 2 Hz; at standstill s = 1, 50 Hz, 6 times full-load current and 2 times full-load torque",
+        "ok": true
+      },
+      {
+        "label": "More load, more slip and more rotor current; the breakdown torque is 2.5 times full load near 1105 rpm; past it the motor stalls",
+        "ok": true
+      },
+      {
+        "label": "Star-delta cuts the starting current and torque to a third (2 and 0.67 times full load); the 65% tap to 0.65² = 0.42; a soft starter at half voltage to half the current and a quarter of the torque",
+        "ok": true
+      },
+      {
+        "label": "Started in star the pump stops short of full speed where the lowered curve meets its line; direct on line it runs up to full load at 1440 rpm",
+        "ok": true
+      },
+      {
+        "label": "A drive at 8 V per hertz: 320 V and 1200 rpm at 40 Hz, 200 V and 750 rpm at 25 Hz, 400 V held above 50 Hz; at 2.5 Hz the current at standstill stays near full load",
+        "ok": true
+      },
+      {
+        "label": "The fan on a drive: at 40 Hz it turns at about 0.8 of its 50 Hz speed and needs about half the power (0.8³ = 0.51)",
+        "ok": true
+      },
+      {
+        "label": "f = n × P ÷ 120: a four-pole set at 1800 rpm makes 60 Hz, at 1782 rpm 59.4 Hz; the power is greatest at 90° and past it the rotor pulls out",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": false,
+      "problems": [
+        "output \"fm\" has a readout, and the text \"machine 440 V, 59.4 Hz\" (<text.t>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)",
+        "output \"Vm\" has a readout, and the text \"machine 440 V, 59.4 Hz\" (<text.t>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)"
+      ]
+    },
+    "controls": [
+      "step",
+      "If",
+      "n",
+      "pload"
+    ],
+    "readouts": [
+      "Ns",
+      "N",
+      "s",
+      "fr",
+      "I",
+      "T",
+      "V",
+      "flux",
+      "P",
+      "fm",
+      "Vm",
+      "delta",
+      "Nr"
+    ],
+    "outputs": [
+      "Ns",
+      "N",
+      "s",
+      "fr",
+      "I",
+      "T",
+      "V",
+      "P",
+      "flux",
+      "Tst",
+      "Ist",
+      "fm",
+      "Vm",
+      "delta",
+      "Nr",
+      "stall",
+      "pull"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Locked in step",
+          "On 60 Hz, loaded",
+          "Drive it with an engine",
+          "Speed up the engine",
+          "Poles for a slow diesel",
+          "Now you: a 900 rpm diesel",
+          "The field current sets the voltage",
+          "Too slow",
+          "Join the busbar",
+          "Swapped leads",
+          "The power angle",
+          "Run it as a motor"
+        ],
+        "value": 0
+      },
+      {
+        "id": "If",
+        "kind": "control",
+        "label": "Field current",
+        "min": 50,
+        "max": 150,
+        "step": 1,
+        "log": false,
+        "value": 80,
+        "shown": false,
+        "snap": [
+          100
+        ]
+      },
+      {
+        "id": "n",
+        "kind": "control",
+        "label": "Engine speed n",
+        "min": 1740,
+        "max": 1860,
+        "step": 1,
+        "log": false,
+        "value": 1782,
+        "shown": false,
+        "snap": [
+          1782,
+          1800
+        ]
+      },
+      {
+        "id": "pload",
+        "kind": "control",
+        "label": "Shaft load (% of peak)",
+        "min": 0,
+        "max": 120,
+        "step": 1,
+        "log": false,
+        "value": 20,
+        "shown": true,
+        "snap": [
+          50,
+          100
+        ]
+      }
+    ],
+    "actions": [
+      "Close the breaker",
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc2",
+        "answer": 1800,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc4",
+        "answer": 61,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc6",
+        "answer": 8,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": false
+      },
+      {
+        "width": 800,
+        "ok": false
+      },
+      {
+        "width": 1040,
+        "ok": false
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

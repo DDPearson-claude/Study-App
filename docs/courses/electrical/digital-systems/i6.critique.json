@@ -1,0 +1,107 @@
+{
+  "draft": "i6.lesson.draft1.txt",
+  "validator": "one hard problem: interactive.numbers[1].source 72 is not in sources (the logic-level constant cites a source the lesson did not list)",
+  "faults": [
+    {
+      "fault": "causal step skipped",
+      "where": "explain, part 1",
+      "finding": "'The gates and adders you have met cannot do that' jumps to the conclusion. The link is missing: every push gives them the same inputs, so they must give the same output, and the light needs a different one each time.",
+      "fix": "Add the plain link: 'Every push gives them the same inputs, so they would give the same answer every time.'"
+    },
+    {
+      "fault": "causal step skipped",
+      "where": "explain, part 4",
+      "finding": "The part says a D latch passes every wiggle through, then names the flip-flop, but never says what acting at an edge buys: the output changes at most once a clock cycle, at a known moment.",
+      "fix": "After naming the flip-flop: 'So it changes at most once each clock cycle, at a moment you know.'"
+    },
+    {
+      "fault": "riddle or clever phrasing (Plain words)",
+      "where": "explain, part 4",
+      "finding": "'A D latch shows the catch' is a word-play line a tired reader has to decode, and 'Acting on the edge is what makes it a flip-flop, not a latch' is a 'not X' twist.",
+      "fix": "Say it straight: 'Take a latch with a data input, D, and an enable, E. This is a D latch.' and 'A latch that acts only at a clock edge is a flip-flop.'"
+    },
+    {
+      "fault": "teaching him his own trade",
+      "where": "explain, part 2",
+      "finding": "Six sentences walk him through a seal-in circuit he has wired for years.",
+      "fix": "Open on 'You know why a contactor stays in after you let go of Start', give the seal-in and Stop in two sentences, then spend the words on the mapping to S, R and Q."
+    },
+    {
+      "fault": "term used before it is explained",
+      "where": "explain, part 6",
+      "finding": "'an SR flip-flop' appears without being linked to the clocked SR latch the lesson built.",
+      "fix": "'A JK flip-flop is an SR flip-flop, one that acts at the clock edge, changed so it has no invalid state.'"
+    },
+    {
+      "fault": "vague step",
+      "where": "explain, part 3, step 2",
+      "finding": "'It sees two 0s' makes him look back to work out which two.",
+      "fix": "'It sees R = 0 and not-Q = 0, so it gives 1.'"
+    },
+    {
+      "fault": "parts too long",
+      "where": "explain, parts 2 to 6",
+      "finding": "146 to 183 words counted with symbols, against about 120 a part.",
+      "fix": "Cut repeated set-up (the push-button description, the seal-in walk-through, the extra 'D dips' sentence), merge the D-latch definition into one line, keep the numbered steps."
+    },
+    {
+      "fault": "sentences over 20 words (Plain words)",
+      "where": "opening, practice, whatAmILookingAt (4), ignores (2)",
+      "finding": "Eight sentences run past 20 words; the JK rule in whatAmILookingAt is a 32-word chain.",
+      "fix": "Split each: the JK rule becomes four short sentences, one per input pair."
+    },
+    {
+      "fault": "citation hygiene",
+      "where": "interactive.numbers",
+      "finding": "The logic-level constant cites source 72, which the lesson never lists.",
+      "fix": "List source 72 with the cited sources."
+    }
+  ],
+  "checked_and_kept": [
+    "How to explain: six numbered parts with plain headings, each opening on an everyday question; rules stated in one line ('S sets, R resets, neither holds'; 'at each rising edge, Q takes the value of D'; 'J sets, K resets, neither holds, both toggle'); the NOR latch and both worked examples as numbered imperative steps with the outputs written again after every step; a 'Now you' on the key misconception (D changing between edges).",
+    "The start-stop latch he wires is the picture of the SR latch, made plainly: Start is S, Stop is R, the seal-in contact is Q fed back.",
+    "The JK toggle ties back to the push-button light that opened the lesson, so the opening question is answered.",
+    "Brief names the cause (change D, step the clock) and the effect (Q changes only at the rising edge, flat between).",
+    "No false absolutes: falling-edge flip-flops are named, so the rising-edge rule is limited to the ones drawn; the takeaway says 'a clock edge'.",
+    "Setup and hold time named only as 'textbooks add', with no numbers; glitches left out.",
+    "Practice worked example from his work: his start-stop circuit read as a latch, with 'Stop wins' derived from the series stop contact, set against the two-NOR latch's forbidden input.",
+    "Three new terms only: latch, flip-flop, rising edge."
+  ],
+  "after_draft2": "draft2 written with every fix above; validator ok with no problems, soft problems or warnings.",
+  "second_pass": {
+    "draft": "i6.lesson.draft2.txt",
+    "faults": [
+      {
+        "fault": "false absolute",
+        "where": "explain, part 5",
+        "finding": "'Between edges, Q cannot change' is wider than the point: it is D that cannot change Q between edges.",
+        "fix": "'Between edges, nothing on D can change Q.'"
+      },
+      {
+        "fault": "background not flagged (How to explain, point 4)",
+        "where": "explain, part 3",
+        "finding": "The two-NOR walk-through reads as something he must master before he can use a latch.",
+        "fix": "Say plainly that the rule in part 2 is all he needs to use a latch, and this part shows why it works."
+      },
+      {
+        "fault": "sentence over 20 words",
+        "where": "explain, part 6",
+        "finding": "The JK definition is one 21-word sentence with an aside in the middle.",
+        "fix": "Two sentences: 'Think of an SR latch that acts only at the clock edge: an SR flip-flop. A JK flip-flop is that, changed so it has no invalid state.'"
+      },
+      {
+        "fault": "false absolute",
+        "where": "practice, rules of thumb",
+        "finding": "'A latch has no clock' is untrue of the D latch, whose enable acts like one.",
+        "fix": "'A plain SR latch has no clock.'"
+      },
+      {
+        "fault": "vague phrase",
+        "where": "opening paragraph",
+        "finding": "'only at one instant' reads as if the bit can change once ever.",
+        "fix": "'only at set moments: the clock's edges.'"
+      }
+    ],
+    "result": "draft3: validator ok, no sentence over 20 words outside the brief (34 words, within its 40), prose 100 to 125 words a part; copied to i6.lesson.json and finalised."
+  }
+}

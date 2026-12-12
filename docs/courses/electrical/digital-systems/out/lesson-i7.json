@@ -1,0 +1,557 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:48:33.990Z",
+ "startedAt": "2026-12-12T23:48:33.990Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i7",
+  "title": "Registers, counters and processors",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is each flip-flop toggling as the one before it falls from 1 to 0, so the four outputs count up in binary, when you step the clock pulse by pulse.",
+   "title": "Flip-flops that count",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "The card steps through one canvas in five scenes.\n\nFirst, a register: four D flip-flops in a row on one clock wire. Each flip-flop is a box marked 1D and C1, with a small triangle at C1 for the rising edge. Each has an input switch on its left and an output lamp above it. The lamps are worth 8, 4, 2 and 1. Under them is the number held, in binary and in decimal. Tap the switches, then press Clock, and all four outputs change together at the edge. One step rewires the row as a shift register. Each output feeds the next flip-flop's input, and the first takes its bit from a switch marked in. At each edge, every bit moves one place to the right. On the quiz step the lamps show what it holds now, and the line under them reads After one edge: ?.\n\nSecond, a 4-bit ripple counter. Four JK flip-flops sit in a row, with J and K held at 1, so each one toggles. A small circle at C1 means each acts on the falling edge, 1 to 0. The counter is drawn right to left, with arrowheads on the lines. The clock comes in on the right and feeds the first flip-flop, and each output feeds the next one's clock. So the first output, Q0, sits on the right, where the number is read from. The outputs Q3, Q2, Q1 and Q0 sit above the flip-flops, and the count is shown in binary and in decimal. Under it, a timing diagram draws the clock and the four outputs, one line under another. Each output's frequency is at its right, as the clock ÷ 2, ÷ 4 and so on, or in hertz. Each output line goes up and down half as often as the line above it. A Clock button sends one pulse. One step adds an AND gate on Q3 and Q1. It drives every flip-flop's clear input, R, which acts at once. So the count goes 0000 to 1001, then back to 0000, and the brief 1010 shows as a spike. On a quiz step the next count, or the outputs' frequencies, show a ?.\n\nThird, memory as two stacks of numbered places, RAM and ROM, on the same address wires. The address wires are switches, A1 and A0, into a decoder, and the place whose number they make is lit. What each place holds is drawn as a filled bar, with no values. A choice gives 2, 3 or 4 wires, which reach 4, 8 or 16 places. A power switch shows RAM losing its contents, which stay lost when the power returns. ROM keeps them.\n\nFourth, a block diagram of a processor: the program counter with its value, the ALU, the control, memory, and three buses. Arrows show the address bus going one way, out to memory, and the data bus going both ways. The control bus runs from the control to the other parts. Pick a part to light it and the parts wired to it. A Step button walks one fetch, with a line under it saying what is happening. The address goes out, the instruction comes back, the ALU acts, and the program counter goes up by 1. On a quiz step the program counter shows a ?.\n\nFifth, how switches build up into a processor, one stage at a time. Each press of Add a stage adds one. Transistor switches make gates. Gates make adders, and adders go into the ALU. Gates in a loop make flip-flops. Flip-flops make registers, counters and some RAM. A clock tells the flip-flops when to change.\n\nThe rule, step by step. Each flip-flop in the counter toggles when the one before it falls from 1 to 0. So the first output changes every pulse and the second every 2 pulses. The third changes every 4 and the fourth every 8. Read together, they count 0 to 15 in binary, then start again at 0. Each stage halves the frequency, so the fourth output runs at the clock ÷ 16.",
+   "ignores": "The counter's outputs are drawn changing at the same moment. In a real ripple counter, each stage changes a moment after the one before it. The clock is stepped by hand, where a real one runs by itself. The memory shows only a few places, and what they hold is drawn as bars, not values. The processor shows only the parts named here. A real processor has more parts. The fetch is drawn as four separate steps. It does not show how instructions are coded. A synchronous counter is described in words only, not drawn.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Flip-flops in the register and the counter",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Register example: bits loaded",
+     "value": "1011",
+     "kind": "assumed"
+    },
+    {
+     "label": "Register example: 8 + 2 + 1, in decimal",
+     "value": 11,
+     "kind": "computed"
+    },
+    {
+     "label": "Shift register example: the bits after each edge",
+     "value": "1000, 0100, 0010, 0001",
+     "kind": "assumed"
+    },
+    {
+     "label": "Counter: count after pulses 1 to 4",
+     "value": "001, 010, 011, 100",
+     "kind": "computed"
+    },
+    {
+     "label": "Counter clock example, in hertz",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Stage outputs, in hertz",
+     "value": "25, 12.5, 6.25 and 3.125",
+     "kind": "computed"
+    },
+    {
+     "label": "2 to the power 4",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Counts of a 4-bit counter",
+     "value": "0 to 15",
+     "kind": "computed"
+    },
+    {
+     "label": "Address wires and places: 2, 3 and 4 wires",
+     "value": "4, 8 and 16 places",
+     "kind": "computed"
+    },
+    {
+     "label": "Fetch example: program counter before and after",
+     "value": "0101, then 0110",
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: counts with 3 flip-flops",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: reset code for ten",
+     "value": "1010",
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: decade counter restarts per second at 50 Hz",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: the decade counter runs from, to",
+     "value": "0000 to 1001",
+     "kind": "computed"
+    },
+    {
+     "label": "BCD codes with no meaning",
+     "value": "1010 to 1111",
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Card question: shift register before the edge, with in at 0",
+     "value": "1011",
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: shift register after one edge",
+     "value": "0101",
+     "kind": "computed"
+    },
+    {
+     "label": "Counter: count on entering the first counter step",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: count before the pulse",
+     "value": "0111, which is 7",
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: count after the pulse",
+     "value": "1000, which is 8",
+     "kind": "computed"
+    },
+    {
+     "label": "Card now you: counter clock, in hertz",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card now you: stage outputs, in hertz",
+     "value": "30, 15, 7.5 and 3.75",
+     "kind": "computed"
+    },
+    {
+     "label": "Mod-10 step: count on entering",
+     "value": "1000, which is 8",
+     "kind": "assumed"
+    },
+    {
+     "label": "Mod-10 step: the AND gate's inputs",
+     "value": "Q3 and Q1",
+     "kind": "computed"
+    },
+    {
+     "label": "Memory step: address on entering",
+     "value": "10",
+     "kind": "assumed"
+    },
+    {
+     "label": "Card last question: program counter before and after the fetch",
+     "value": "1011, then 1100",
+     "kind": "assumed"
+    },
+    {
+     "label": "Frequency steps: count on entering",
+     "value": "1100, which is 12",
+     "kind": "assumed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "Line up flip-flops on one clock and they hold a whole number. That row is a register. Let each flip-flop toggle the next and the row counts. Add your adders, some memory and a few sets of wires, and you have a processor.\n\n**1. A register holds a whole number**\nHow do you store a number, not just one bit? Put several D flip-flops side by side on one clock. That row is a [[register]], a store for several bits.[^2] At each rising edge, every flip-flop copies its own input.[^3] They share the clock, so the whole number loads at once. It then sits at the outputs until the next edge.[^4]\nThe rule to remember: one clock edge loads the whole number.\nSay a 4-bit register sees 1011 at an edge. It now holds 1011, which is 8 + 2 + 1 = 11 in decimal.\nNow wire each flip-flop’s output into the next one’s input. That is a shift register. At each rising edge, every bit moves one place along.[^5] So 1000 becomes 0100, then 0010, then 0001.\n\n**2. A counter: each flip-flop toggles the next**\nHow can flip-flops count pulses? Use the JK toggle: with J and K both at 1, a flip-flop flips at each clock edge. Here they act on the falling edge, 1 to 0. The clock feeds the first one. Each of the others is clocked by the output before it, so it toggles when that output falls.[^6] The change ripples along the row, so this is a ripple counter.[^7]\nRead the outputs as a binary number, first flip-flop on the right. Start at 000.\n1. Pulse 1: the first flips to 1. Count: 001.\n2. Pulse 2: the first falls to 0, so the second flips to 1. Count: 010.\n3. Pulse 3: the first flips to 1. Count: 011.\n4. Pulse 4: the first falls, so the second falls, so the third flips. Count: 100.\nThat is 0 to 4 in binary. Each fall from 1 to 0 is a carry into the next column, as in your adder.\nThe rule to remember: each flip-flop toggles when the one before it falls from 1 to 0.\n\n**3. Dividing a frequency, and how far it counts**\nWhat frequency comes out of each stage? A toggling flip-flop’s Q goes up and down once for every two pulses it is fed. So its frequency is half the frequency it is fed.[^8] Each stage halves it again. The rule to remember: n stages divide the clock by 2ⁿ, read as 2 to the power n.\nSay a 50 Hz square wave clocks a 4-stage counter.\n1. Halve it at stage 1: 50 ÷ 2 = 25 Hz.\n2. Halve it at stage 2: 25 ÷ 2 = 12.5 Hz.\n3. Halve it at stage 3: 12.5 ÷ 2 = 6.25 Hz.\n4. Halve it at stage 4: 6.25 ÷ 2 = 3.125 Hz.\nThat is 50 ÷ 16, because 2⁴ = 16. The same four flip-flops give 16 counts, 0 to 15, then start again.\nRipple counters are fairly slow, because each stage adds its own small delay.[^9] A synchronous counter feeds the clock to every flip-flop at once.[^10] In a synchronous counter that counts up, a flip-flop toggles only when every flip-flop before it is at 1.[^11] So all its bits change together.[^12]\n\n**4. Memory: numbered places, reached by an address**\nWhere does a processor keep lots of numbers? In memory. Picture a stack of registers. Each place is reached by its own number, its address.[^13] A [[bus]] is a set of wires that carries information from place to place.[^14] The address bus carries the address, one bit on each wire.[^15]\nHow many places can those wires reach? Two wires carry two bits, so four patterns: 00, 01, 10 and 11.[^16] Each extra wire doubles the count, as each extra column did in binary.\n1. Start with 2 wires: 4 places.\n2. Add a third wire: 4 × 2 = 8 places.\n3. Add a fourth wire: 8 × 2 = 16 places, 0 to F in hex.\nThe rule to remember: n address wires reach 2ⁿ places.\nRAM can be read and written, but loses its data when the power goes off.[^17] ROM can only be read.[^18] In a basic ROM, the bits are built in, as transistors that are there or not.[^19] So they stay when the power goes off.\n\n**5. A processor: fetch, carry out, count on**\nWhat does a processor do? It fetches an instruction from memory and carries it out, then fetches the next.[^20] A register called the program counter, PC, holds the address of the next instruction.[^21] The [[ALU]], the arithmetic and logic unit, does the sums. It is a set of combinational circuits that add, subtract, compare and do logic.[^22] Your full adders sit in there.\nThe data bus carries data both ways, in and out.[^23] The control bus carries control signals.[^24] You need only the loop here, not how instructions are coded.\nSay PC holds address 0101.\n1. Send the address: 0101 goes out on the address bus. PC = 0101.\n2. Fetch: the instruction at 0101 comes back on the data bus. PC = 0101.\n3. Carry it out: if it says add, the ALU adds. PC = 0101.\n4. Count on: the program counter normally goes up by 1.[^20] PC = 0110.\n\n**6. From switches to a processor**\nHow do on-off switches become all this? One step at a time.\n1. Transistor switches make gates.\n2. Gates make adders, and adders go into the ALU.[^22]\n3. Gates in a loop make a flip-flop.\n4. Flip-flops in a row make registers and counters. Some RAM holds its bits in flip-flops too.[^25]\n5. A clock tells the flip-flops when to change.\nEach part is built mostly from the parts before it. The main extra is the clock, a circuit that ticks on its own.\nThat answers the calculator puzzle: gates in adders work out the sum, and gates in loops hold the answer.\n\n**Flip-flops in a row make registers and counters, and with an ALU, memory and buses they make a processor.**"
+  },
+  "analogy": {
+   "text": "Think of the rolling number wheels on an older electricity meter. Each wheel moves on one step when the wheel to its right rolls from 9 back to 0. A ripple counter works the same way, in twos. Each flip-flop toggles when the one before it falls from 1 back to 0.[^6] So the count carries along the row, one place at a time.",
+   "breaks": "A meter wheel has ten positions, 0 to 9. A flip-flop has two, 0 and 1. So the counter carries on every second count, where the meter carries on every tenth."
+  },
+  "practice": {
+   "text": "- Count the flip-flops: call it n.\n- The counter has 2ⁿ counts, from 0 up to 2ⁿ − 1. Double 1, n times, to get 2ⁿ.\n- The last stage’s frequency is the clock ÷ 2ⁿ. Halve once for each stage.\n- After k pulses from zero, the count is k in binary. After 2ⁿ pulses it is back at 0.\n- For N counts, take the fewest flip-flops that give at least N. Then reset when the count reaches N.\n\n**Rules of thumb:** Each extra flip-flop doubles the counts and halves the frequency again. Each extra address wire doubles the places. Four flip-flops or four address wires make one hex digit, 0 to F.\n\n**Worked example:** say you want a counter for one decimal digit on a display, 0 to 9.\n1. Try 3 flip-flops: 2³ = 8 counts, 0 to 7. Too few.\n2. Try 4 flip-flops: 2⁴ = 16 counts, 0 to 15. Enough.\n3. Reset at ten. A gate can spot 1010, which is ten, and clear the count to 0000. It drives the flip-flops’ clear inputs, which act at once, without waiting for a clock edge.\n4. Read the result: it counts 0000 to 1001, which is 0 to 9, then starts again.\nA counter with N counts is called a mod-N counter, so this is a mod-10 counter. Those ten codes are BCD, one decimal digit in four bits. The codes 1010 to 1111 have no meaning in BCD.[^1] If a 50 Hz clock drives it, the count starts again 50 ÷ 10 = 5 times a second.\n\n**Common mistakes**\n- Thinking n flip-flops count to n. They give 2ⁿ counts: 4 flip-flops give 16.\n- Counting up to 2ⁿ. The top count is 2ⁿ − 1, because the first count is 0.\n- Halving once for the whole counter. Each stage halves again, so 4 stages divide by 16.\n- Expecting a ripple counter’s bits to change at the same instant. The change runs along the row, stage by stage.[^26]\n- Mixing up the buses. The address goes one way, out to memory. Data goes both ways.\n- Expecting RAM to keep its data with the power off. It loses it.[^17] ROM keeps it."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-counter"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Digital Lab - 7-segment LED Display | Digital IC Projects | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/experiments/chpt-7/7-segment-display",
+    "quote": "In the BCD code, there is no real meaning for 1010, 1011, 1100, 1101, 1110, or 1111."
+   },
+   {
+    "n": 2,
+    "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+    "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+    "quote": "A register is a digital electronic device capable of storing several bits of data"
+   },
+   {
+    "n": 3,
+    "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+    "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+    "quote": "Data on each data input is stored in the flip-flop on the rising edge of CLOCK"
+   },
+   {
+    "n": 4,
+    "title": "5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1",
+    "quote": "At each rising edge of the clock, the register loads the new state, which then appears at the register’s output as the current state for the rest of the clock period."
+   },
+   {
+    "n": 5,
+    "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+    "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+    "quote": "On the rising edge of the clock, each bit moves right by one flip-flop"
+   },
+   {
+    "n": 6,
+    "title": "Asynchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters",
+    "quote": "When the Q output of a flip-flop transitions from 1 to 0, it commands the next flip-flop to toggle."
+   },
+   {
+    "n": 7,
+    "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+    "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+    "quote": "sometimes called a ripple counter because the data \"ripples\" from the output of one flip-flop to the input of the next"
+   },
+   {
+    "n": 8,
+    "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+    "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+    "quote": "The frequency of Q is half the frequency of CLOCK"
+   },
+   {
+    "n": 9,
+    "title": "ECE 294 - Analog and Digital Lab. Experiment 4: Counters — NJIT",
+    "url": "https://ecelabs.njit.edu/ece294/lab4.php",
+    "quote": "Since each flip-flop has a non-zero propagation delay, ripple counters are relatively slow."
+   },
+   {
+    "n": 10,
+    "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+    "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+    "quote": "All flip-flops clocked with the same signal"
+   },
+   {
+    "n": 11,
+    "title": "Counters | Digital Circuits 4: Sequential Circuits | Adafruit Learning System",
+    "url": "https://learn.adafruit.com/digital-circuits-4-sequential-circuits/counters",
+    "quote": "Each flip-flop only toggles when all the flip-flops to the left (i.e. lower place values) have a state of 1."
+   },
+   {
+    "n": 12,
+    "title": "Synchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/synchronous-counters",
+    "quote": "is one whose output bits change state simultaneously, with no ripple."
+   },
+   {
+    "n": 13,
+    "title": "LECTURE #14: RAM & ROM — University of Florida",
+    "url": "https://mil.ufl.edu/3701/classes/joel/14%20Lecture.pdf",
+    "quote": "Each register is indexed by an address (a number, usually in hexadecimal)."
+   },
+   {
+    "n": 14,
+    "title": "Introduction to Computing – Embedded system — INFLIBNET",
+    "url": "https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing",
+    "quote": "The CPU is connected to memory and I/O through strips of wires called a bus. It carries information from place to place."
+   },
+   {
+    "n": 15,
+    "title": "Introduction to Computing – Embedded system — INFLIBNET",
+    "url": "https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing",
+    "quote": "Address bus will communicate the address for memory locations. It is unidirectional and is used to identify the devices and memory connected to CPU"
+   },
+   {
+    "n": 16,
+    "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+    "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+    "quote": "One bit can present two values only: 1 and 0. Two bits can present four values: 00, 01, 10, and 11 which correspond to 0, 1, 2, and 3. Three bits can present eight values."
+   },
+   {
+    "n": 17,
+    "title": "Sec — KFUPM",
+    "url": "http://faculty.kfupm.edu.sa/COE/ashraf/RichFilesTeaching/COE_062_202/Lesson6_2.pdf",
+    "quote": "RAMs are volatile memories that will only retain the stored data as long as power is ON but will lose this data when power is turned OFF."
+   },
+   {
+    "n": 18,
+    "title": "Sec — KFUPM",
+    "url": "http://faculty.kfupm.edu.sa/COE/ashraf/RichFilesTeaching/COE_062_202/Lesson6_2.pdf",
+    "quote": "Read Only Memory (ROM) is memory whose stored data can only be read but cannot be re-written (altered)."
+   },
+   {
+    "n": 19,
+    "title": "hod83653_ch08.qxd — McGraw-Hill (Hodges, Jackson, Saleh)",
+    "url": "https://highered.mheducation.com/sites/dl/free/0072283653/109342/hodge_chapt08.pdf",
+    "quote": "Read-only memories (ROMs) store information according to the presence or absence of transistors joining rows to columns."
+   },
+   {
+    "n": 20,
+    "title": "CS 201: Computer Architecture — Yale University",
+    "url": "https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html",
+    "quote": "Usually after an instruction is executed, the program counter is increased by 1, and the whole \"fetch-execute\" cycle is repeated to execute the next instruction in memory."
+   },
+   {
+    "n": 21,
+    "title": "CS 201: Computer Architecture — Yale University",
+    "url": "https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html",
+    "quote": "There is a CPU register called the \"instruction counter\" or \"program counter\", which holds the address of the next instruction to execute."
+   },
+   {
+    "n": 22,
+    "title": "CS 201: Computer Architecture — Yale University",
+    "url": "https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html",
+    "quote": "The ALU can be thought of as a collection of combinational circuits to perform operations on data like addition, subtraction, comparison, logical operations, and the like."
+   },
+   {
+    "n": 23,
+    "title": "Introduction to Computing – Embedded system — INFLIBNET",
+    "url": "https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing",
+    "quote": "The grouping of data lines is called data bus. It is bidirectional, since the CPU must use it either to receive or to send data."
+   },
+   {
+    "n": 24,
+    "title": "Computer System — NCERT",
+    "url": "https://ncert.nic.in/textbook/pdf/kecs101.pdf",
+    "quote": "Control bus to communicate control signals between different components of a computer."
+   },
+   {
+    "n": 25,
+    "title": "hod83653_ch08.qxd — McGraw-Hill (Hodges, Jackson, Saleh)",
+    "url": "https://highered.mheducation.com/sites/dl/free/0072283653/109342/hodge_chapt08.pdf",
+    "quote": "random-access memories (RAM) may store information in flip-flop style circuits, or simply as charge on capacitors."
+   },
+   {
+    "n": 26,
+    "title": "Asynchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters",
+    "quote": "As you can see, the more bits that toggle with a given clock pulse, the more severe the accumulated delay time from LSB to MSB."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: clock -->\n<style>\n/* The clocked canvas's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .nm { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .cv { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .gl { font-size: 18px; font-weight: 700; fill: var(--k-ink); }\n#scene .big { font-size: 24px; font-weight: 800; fill: var(--k-ink); }\n#scene .ex { font-family: var(--k-mono); font-size: 17px; fill: var(--k-ink); }\n#scene .exb { font-family: var(--k-mono); font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .exw { font-family: var(--k-mono); font-size: 17px; font-weight: 700; fill: var(--k-warn); }\n#scene .bit { font-family: var(--k-mono); font-size: 19px; font-weight: 700; fill: var(--k-ink); }\n#scene .q { font-size: 21px; font-weight: 800; fill: var(--k-ink); }\n#scene .v1, #scene .v0 { font-family: var(--k-mono); font-size: 16px; font-weight: 700; paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }\n#scene .v1 { fill: var(--k-accent2); }\n#scene .v0 { fill: var(--k-muted); }\n#scene .w0 { fill: none; stroke: var(--k-strong); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }\n#scene .w1 { fill: none; stroke: var(--k-accent2); stroke-width: 3.6; stroke-linejoin: round; stroke-linecap: round; }\n#scene .j0 { fill: var(--k-strong); }\n#scene .j1 { fill: var(--k-accent2); }\n#scene .path { fill: none; stroke: var(--k-fill1); stroke-width: 16; stroke-linejoin: round; stroke-linecap: round; }\n#scene .gate { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; stroke-linejoin: round; }\n#scene .box { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }\n#scene .bub { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .bar { stroke: var(--k-ink); stroke-width: 1.8; stroke-linecap: round; }\n#scene .barw { stroke: var(--k-warn); stroke-width: 1.8; stroke-linecap: round; }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.8; }\n#scene .rail { stroke: var(--k-accent2); stroke-width: 3.6; stroke-linecap: round; }\n#scene .rail0 { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; }\n#scene .tr { fill: none; stroke: var(--k-ink); stroke-width: 2.2; stroke-linecap: round; }\n#scene .tr1 { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }\n#scene .arrh { fill: var(--k-ink); }\n#scene .lamp { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }\n#scene .lamp.on { fill: var(--k-fill2); stroke: var(--k-accent2); stroke-width: 3.2; }\n#scene .lampx { stroke: var(--k-ink); stroke-width: 1.6; stroke-linecap: round; }\n#scene .chip { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.6; }\n#scene .chip.on { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 2.6; }\n#scene .chip.fixed { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .ghost { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 5 4; }\n#scene .half { fill: none; stroke: var(--k-accent); stroke-width: 1.6; stroke-dasharray: 6 4; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .qbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; stroke-dasharray: 6 4; }\n#scene .th { font-size: 16px; font-weight: 700; fill: var(--k-accent); }\n#scene .tv { font-family: var(--k-mono); font-size: 16px; fill: var(--k-ink); }\n#scene .tvo { font-family: var(--k-mono); font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tvw { font-family: var(--k-mono); font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .tline { stroke: var(--k-line); stroke-width: 1.4; }\n#scene .tsep { stroke: var(--k-strong); stroke-width: 1.6; }\n#scene .trow { fill: var(--k-sunk); stroke: var(--k-accent2); stroke-width: 2; }\n#scene .cell { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .markbox { fill: none; stroke: var(--k-accent2); stroke-width: 3.2; }\n#scene .c1 { font-family: var(--k-mono); font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .c0 { font-family: var(--k-mono); font-size: 20px; fill: var(--k-muted); }\n#scene .lp1, #scene .lp2, #scene .lp3, #scene .lp4 { fill: none; stroke-width: 3; }\n#scene .lp1 { stroke: var(--k-cat1); } #scene .lp2 { stroke: var(--k-cat2); } #scene .lp3 { stroke: var(--k-cat3); } #scene .lp4 { stroke: var(--k-ink); }\n#scene .lt1 { fill: var(--k-cat1); } #scene .lt2 { fill: var(--k-cat2); } #scene .lt3 { fill: var(--k-cat3); } #scene .lt4 { fill: var(--k-ink); }\n#scene .bad { fill: none; stroke: var(--k-warn); stroke-width: 2.4; stroke-dasharray: 6 4; }\n#scene .hit { fill: var(--k-bg); fill-opacity: 0; cursor: pointer; }\n#scene .hit:focus-visible { outline: none; stroke: var(--k-accent2); stroke-width: 2; stroke-dasharray: 4 3; }\n#scene .trc { fill: none; stroke: var(--k-ink); stroke-width: 2.2; stroke-linejoin: round; }\n#scene .trq { fill: none; stroke: var(--k-accent2); stroke-width: 3.2; stroke-linejoin: round; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.3; stroke-dasharray: 4 4; }\n#scene .now { stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .edge { fill: var(--k-ink); }\n#scene .samp { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }\n#scene .coil { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; }\n#scene .coil.on { fill: var(--k-fill2); stroke: var(--k-accent2); stroke-width: 3; }\n#scene .blk { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }\n#scene .blk.on { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 3; }\n#scene .place { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.3; }\n#scene .place.on { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 2.6; }\n#scene .data { fill: var(--k-fill3); stroke: var(--k-strong); stroke-width: 1; }\n#scene .bus { fill: none; stroke: var(--k-strong); stroke-width: 7; stroke-linecap: butt; }\n#scene .bus.on { stroke: var(--k-accent2); }\n#scene .arr { fill: var(--k-strong); }\n#scene .arr.on { fill: var(--k-accent2); }\n#scene .tm2 { font-size: 16px; fill: var(--k-muted); }\n#scene .wq { fill: none; stroke: var(--k-strong); stroke-width: 1.8; stroke-dasharray: 4 4; opacity: .55; stroke-linejoin: round; }\n#scene .jq { fill: none; stroke: var(--k-strong); opacity: .55; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The clocked bench: Module 12's memory canvas (Digital systems), lessons i6 and i7 =====\n   Circuits that remember, and the clock that says when they change. A line carrying 1 is lit (thick, navy) and a gate's\n   output line is labelled 1 or 0; a line carrying 0 is thin and grey. Timing diagrams draw each signal against time,\n   one under another: the clock in ink, the inputs in ink, Q in navy; a dashed guide at each clock edge that acts, with\n   the edge's number, and a dot on each input where it is read. Dan taps a switch (a box holding 0 or 1) to change it;\n   push buttons are switches too (tap to press, tap again to let go). Nothing is tappable while a question is open.\n   IEC 60617 symbols: flip-flops as rectangles with 1D, 1J, 1K and C1 inside; a small triangle at C1 means it acts on a\n   clock edge, a circle outside it means the falling edge; gates as in the gate canvas.\n   On a quiz step a hidden value (the answer) is drawn as a dashed, faded wire with a hollow dot, never as a thin 0 wire.\n\n   CHANGES (fixes after review, 12 Dec): the counter's clock trace starts low, so each pulse is a rise then a fall and\n   every output changes on the clock's falling step (the circle at C1); the diagram is drawn up to just after the latest\n   pulse, so the traces end on the count shown. The latch's red \"not allowed\" note ends inside the drawing when the rung\n   is shown too. Hidden values are dashed (wire(), dot(), the rung). The register's quiz shows what it holds now with\n   \"After one edge: ?\". The build scene's button is \"Add a stage\" and its caption sits just under the boxes drawn. The\n   cpu's memory column leaves the places after PC unlabelled while PC is asked. The latch scene has no \"Start again\".\n\n   LESSON (optional `const LESSON = {...}`): none needed.\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     scene      'push' | 'latch' (default) | 'timing' | 'register' | 'counter' | 'memory' | 'cpu' | 'build'\n     taps       false: the switches are fixed (default true)\n     controls   what Dan may use (two at most), from: 'push' (a Push button, scene push), 'clock' (a Clock button:\n                timing, register, counter), 'power' (a Power on switch, memory), 'wires' (a choice of 2, 3 or 4 address\n                wires, memory), 'part' (a choice of part to light, cpu), 'step' (a Step button that walks the fetch,\n                cpu), 'next' (an \"Add a stage\" button that adds the next stage, build). Default none. A \"Start again\" button\n                (the step's opening state back) shows whenever the step has fewer than two, except in the latch scene\n                (no button there to mix up with Start; tapping a button again lets it go).\n     ask        what the open question asks; its place shows \"?\" and nothing else gives it away. When it is answered,\n                the canvas jumps to the asked state where there is one (the edge happens, the pulse arrives):\n                'light'  (push) the lamp\n                'Q'      (latch) Q and not-Q and the coil; (timing) Q just after the next rising edge: the diagram stops\n                         at the edge with \"?\" on Q, and once answered the clock steps through the edge\n                'q'      (register) what the outputs hold after the next edge: the lamps show what is held now, and\n                         the line under them \"After one edge: ?\" (then the edge happens)\n                'count'  (counter) the count after the next pulse (then the pulse happens)\n                'freq'   (counter) the outputs' frequencies\n                'places' (memory) how many places the wires reach\n                'pc'     (cpu) what the program counter holds (the memory places after PC lose their numbers while\n                         asked); 'bus' (cpu) the lit bus's name\n\n   ---- scene 'push': a push button, a circuit box, a lamp, and how many pushes so far. The lamp is on after an odd\n        number of pushes. Tap the button (or press Push) to push.\n     pushes     the count on entering the step (default 0)\n   ---- scene 'latch': the start-stop rung beside an SR latch of two NOR gates, sharing the buttons: S is Start, R is\n        Stop, and Q (the coil being in) is shared. The rung: supply, Start (normally open push button) with the coil's\n        own seal-in contact K in parallel, Stop (normally closed), the coil K, 0 V. The latch: the top NOR gives Q (R in),\n        the bottom gives not-Q (S in), each output wired back to the other gate. A change settles one gate at a time,\n        0.6 s apart, so pressing S shows not-Q drop to 0 first, then Q rise to 1. S and R both 1 makes Q and not-Q both\n        0, with a red note \"not allowed: Q and not-Q should be opposites\" (the rung: Stop wins).\n     show       ['rung', 'latch'] (default both), or one of them\n     in         the buttons on entering the step: '10' (S = 1, R = 0) or {S: 1}; left out: both released\n     q          Q on entering the step (default 0: Q = 0, not-Q = 1); it settles at once\n   ---- scene 'timing': a flip-flop with its switches above a timing diagram. Time runs in quarter clock cycles\n        (\"slots\"): the clock is 0 for two slots, then 1 for two. Rising edges come at slots 2, 6, 10, 14 ... Press Clock\n        to step on to the next edge (rising or falling). Flip D (or J, K) and the change lands in the middle of the\n        coming half cycle, so it can fall between two edges.\n     ff         'd' (default: a D flip-flop, rising edge: at each rising edge Q takes D) | 'latch' (a D latch: its enable\n                E takes the clock's place; while E is 1, Q follows D) | 'jk' (a JK flip-flop: J sets, K resets, neither\n                holds, both toggle)\n     D, J, K    the inputs as 0s and 1s, one per slot from slot 0 (spaces ignored): D: '0110 0110 0000' is the worked\n                example (D is 1 at edges 1 and 2, with a dip between, and 0 at edge 3). Past the end, the last value holds.\n     q0         Q at the start (default 0)\n     slots      how far the diagram is drawn on entering the step (default 0: nothing yet). slots: 10 stops just before\n                the third rising edge. The diagram shows the last 24 slots.\n     edges      false: no edge numbers (default true)\n   ---- scene 'register': four D flip-flops on one clock, each with its input switch on the left and its output lamp\n        above (worth 8, 4, 2, 1), and what the register holds, in binary and in decimal. Press Clock for a rising edge.\n     d          the input switches, '1011' (default)\n     q          what the register holds on entering the step, '0000' (default)\n     shift      true: a shift register: each output feeds the next input, the first input a switch (\"in\", default 0);\n                at each edge every bit moves one place to the right\n   ---- scene 'counter': a ripple counter. Flip-flops on falling edges with J and K held at 1, drawn first on the right\n        (signal flows right to left, arrowheads on the lines): the clock feeds the first, each output feeds the next\n        one's clock. Above each, its output (Q0 on the right). Under them, the count in binary and decimal, then a timing\n        diagram of the clock and each output, its frequency at the right. Press Clock for one pulse. The clock trace\n        starts low; each pulse is a step up, then a step down, and the outputs change on that step down (a dashed guide\n        marks it). The diagram ends just after the latest pulse, on the count shown, and keeps the last 16 pulses.\n     count      the count on entering the step (default 0); the diagram shows the pulses from 0 up to it\n     stages     4 (default) or 3 flip-flops\n     hz         the clock's frequency for the labels (50: 25 Hz, 12.5 Hz, 6.25 Hz, 3.125 Hz); left out: \"÷ 2\", \"÷ 4\" ...\n     mod        10: an AND gate spots 1010 (Q3 and Q1 both 1) and drives every flip-flop's clear input R at once; the\n                count goes 0000 to 1001 and back to 0000. The diagram shows the brief 1010 as a spike.\n   ---- scene 'memory': address wires (switches A1, A0 ...) into a decoder, and a stack of numbered places; the place\n        whose number the wires make is lit. With 'power', a power switch: off, RAM loses its contents (\"lost\") and they\n        stay lost when the power returns; ROM keeps them. The contents are drawn as filled bars, with no values.\n     wires      2 (default), 3 or 4: 4, 8 or 16 places\n     mem        'ram' (default) | 'rom' | 'both' (two stacks side by side on the same address wires)\n     addr       the address on entering the step, '01'\n   ---- scene 'cpu': a processor's parts: the program counter (PC, with its value), the ALU, the control, memory, and three\n        buses: the address bus (one way, out to memory), the data bus (both ways) and the control bus. A Step button walks\n        one fetch: 1 the address goes out, 2 the instruction comes back, 3 the ALU acts, 4 the program counter goes up by\n        1. A line under it says what is happening.\n     pc         the program counter on entering the step, '0101' (default)\n     stage      0 (default, nothing lit) to 4\n     part       a part lit on entering the step, with the parts that depend on it: 'pc' | 'alu' | 'memory' | 'control' |\n                'address' | 'data' | 'cbus'\n   ---- scene 'build': how switches scale into a processor, a stage at a time: 1 transistor switches make gates; 2 gates\n        make adders, and adders go into the ALU; 3 gates in a loop make a flip-flop; 4 flip-flops make registers,\n        counters and some RAM; 5 a clock tells the flip-flops when to change.\n     upto       how many stages show (1 to 5, default 5)\n*/\nconst CANVAS = (function () {\n  var W = 560;\n  var GL = { and: '&', or: '≥1', not: '1', nand: '&', nor: '≥1' };\n  var INV = { nand: 1, nor: 1, not: 1 };\n  var GH = { 1: 40, 2: 48, 3: 60 };\n\n  var card, svg, bClock, bPush, bStep, bNext, cPower, cWires, cPart, bAgain, anim;\n  var snap = null, wasAsk = '';\n  var PUSH = { n: 0 };\n  var LT = { S: 0, R: 0, Q: 0, nQ: 1, first: 'nQ', clock: 0, settling: false };\n  var TM = { now: 0, D: [], J: [], K: [], q0: 0, cur: { D: 0, J: 0, K: 0 } };\n  var CT = { hist: [0], glitch: {} };\n  var RG = { d: [1, 0, 1, 1], q: [0, 0, 0, 0], sin: 0 };\n  var MM = { addr: [0, 1, 0, 0], lost: false };\n  var CPU = { stage: 0, pc: 5 };\n  var BD = { upto: 5 };\n\n  // ================= drawing helpers =================\n  function add(p, tag, a, text) { var e = K.svg(tag, a); if (text != null) e.textContent = text; p.appendChild(e); return e; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function layers(parent, ox, oy) {\n    var g = add(parent, 'g', ox || oy ? { transform: 'translate(' + r1(ox || 0) + ' ' + r1(oy || 0) + ')' } : {});\n    return { root: g, p: add(g, 'g', {}), w: add(g, 'g', {}), g: add(g, 'g', {}), t: add(g, 'g', {}), h: add(g, 'g', {}) };\n  }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 32;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 7 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 7.5), 'text-anchor': 'middle' }, text);\n  }\n  function wire(L, pts, v) {\n    var d = 'M' + r1(pts[0]) + ' ' + r1(pts[1]);\n    for (var i = 2; i < pts.length; i += 2) d += 'L' + r1(pts[i]) + ' ' + r1(pts[i + 1]);\n    add(L.w, 'path', { class: wcls(v), d: d });\n  }\n  // A hidden value (null, the open question's answer) is drawn as a dashed wire and a hollow dot, so it never reads as 0.\n  function wcls(v) { return v === 1 ? 'w1' : v == null ? 'wq' : 'w0'; }\n  function dot(L, x, y, v) { add(L.t, 'circle', { class: v === 1 ? 'j1' : v == null ? 'jq' : 'j0', cx: r1(x), cy: r1(y), r: 4 }); }\n  function vlab(L, x, y, v, anchor) { if (v == null) return; add(L.t, 'text', { class: v ? 'v1' : 'v0', x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }, String(v)); }\n  function gate(L, t, x, y, nin) {\n    var h = GH[nin], ins = [], inv = !!INV[t];\n    add(L.g, 'rect', { class: 'gate', x: x, y: y, width: 48, height: h });\n    add(L.g, 'text', { class: 'gl', x: x + 24, y: y + 22, 'text-anchor': 'middle' }, GL[t]);\n    for (var k = 0; k < nin; k++) ins.push([x, y + h * (k + 1) / (nin + 1)]);\n    if (inv) add(L.g, 'circle', { class: 'bub', cx: x + 53, cy: r1(y + h / 2), r: 5 });\n    return { i: ins, o: [x + 48 + (inv ? 10 : 0), y + h / 2], h: h };\n  }\n  function chip(L, name, cx, cy, v, o) {\n    o = o || {};\n    var fixed = o.kind === 'fixed', out = o.kind === 'out';\n    var cls = 'chip' + (fixed ? ' fixed' : (out ? (v === 1 ? ' on' : ' fixed') : v ? ' on' : ''));\n    add(L.g, 'rect', { class: cls, x: cx - 18, y: cy - 16, width: 36, height: 32, rx: 7 });\n    add(L.t, 'text', { class: 'bit', x: cx, y: cy + 7, 'text-anchor': 'middle' }, v == null ? '' : String(v));\n    if (o.nameAt === 'left') add(L.t, 'text', { class: 'nm', x: cx - 25, y: cy + 6, 'text-anchor': 'end' }, o.label || name);\n    else if (o.nameAt !== 'none') add(L.t, 'text', { class: 'nm', x: cx, y: cy - 23, 'text-anchor': 'middle' }, o.label || name);\n    if (!fixed && !out && o.tap) hit(L, cx - 26, cy - (o.nameAt === 'left' ? 24 : 42), 52, o.nameAt === 'left' ? 48 : 66, (o.what || 'Switch ' + (o.label || name)) + ', now ' + v, o.tap);\n    return [cx + 18, cy];\n  }\n  function lamp(L, x, y, v, name, o) {\n    o = o || {};\n    add(L.g, 'circle', { class: 'lamp' + (v === 1 ? ' on' : ''), cx: x, cy: y, r: 16 });\n    var d = 11.3;\n    add(L.g, 'line', { class: 'lampx', x1: x - d, y1: y - d, x2: x + d, y2: y + d });\n    add(L.g, 'line', { class: 'lampx', x1: x - d, y1: y + d, x2: x + d, y2: y - d });\n    if (v == null) askTag(L.t, x, y, 30, '?', 30);\n    if (name) add(L.t, 'text', { class: 'nm', x: x, y: y - 24, 'text-anchor': 'middle' }, name);\n    return [x - 16, y];\n  }\n  function hit(L, x, y, w, h, label, fn) {\n    if (!tapsLive()) return;\n    var r = add(L.h, 'rect', { class: 'hit', x: r1(x), y: r1(y), width: r1(w), height: r1(h), role: 'button', tabindex: '0', 'aria-label': label });\n    r.addEventListener('pointerdown', function (ev) { ev.preventDefault(); fn(); });\n    r.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(); } });\n  }\n  function arrowL(L, x, y, on) { add(L.g, 'path', { class: 'arr' + (on ? ' on' : ''), d: 'M' + r1(x) + ' ' + y + 'l9 -5.5v11z' }); }\n  // A flip-flop box. pins: [{side: 'l' | 'r', y, label, clock?, falling?}]; returns pin points by label.\n  function ffBox(L, x, y, w, h, pins) {\n    add(L.g, 'rect', { class: 'gate', x: x, y: y, width: w, height: h });\n    var at = {};\n    pins.forEach(function (p) {\n      var left = p.side !== 'r', ex = left ? x : x + w, sgn = left ? 1 : -1, px = ex;\n      if (p.clock) add(L.g, 'path', { class: 'tr', d: 'M' + ex + ' ' + (p.y - 7) + 'L' + (ex + sgn * 9) + ' ' + p.y + 'L' + ex + ' ' + (p.y + 7) });\n      if (p.falling) { add(L.g, 'circle', { class: 'bub', cx: ex - sgn * 5, cy: p.y, r: 5 }); px = ex - sgn * 10; }\n      var tx = left ? x + (p.clock ? 12 : 5) : x + w - (p.clock ? 12 : 5);\n      if (p.label) add(L.t, 'text', { class: 't', x: tx, y: p.y + 6, 'text-anchor': left ? 'start' : 'end' }, p.label);\n      at[p.key || p.label] = [px, p.y];\n    });\n    return at;\n  }\n\n  // ================= what the step shows =================\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function tapsLive() { return !!card && !card.asking() && S().taps !== false; }\n  function sceneOf(s) { return s.scene || 'latch'; }\n  function bits(str, n, dflt) { var b = String(str == null ? dflt : str).replace(/[^01]/g, '').split('').map(Number); while (b.length < n) b.unshift(0); return b.slice(-n); }\n  function num(b) { return b.reduce(function (s, x) { return s * 2 + x; }, 0); }\n  function changed() { K.reveal(); K.refresh(); }\n\n  // ---------------- push: one button, a light that remembers ----------------\n  function pushScene(root, s, ask, words) {\n    var L = layers(root, 0, 0), on = PUSH.n % 2;\n    add(L.w, 'line', { class: 'rail', x1: 30, y1: 50, x2: 30, y2: 130 });\n    add(L.t, 'text', { class: 'ta', x: 30, y: 150, 'text-anchor': 'middle' }, 'supply');\n    wire(L, [30, 90, 82, 90], 1);\n    // An IEC push button (make contact): the blade, and the push-button top joined to it by a dashed stem.\n    add(L.g, 'circle', { class: 'term', cx: 82, cy: 90, r: 3 });\n    add(L.g, 'circle', { class: 'term', cx: 118, cy: 90, r: 3 });\n    add(L.w, 'line', { class: 'w0', x1: 82, y1: 90, x2: 115, y2: 73 });\n    add(L.g, 'line', { class: 'tr', x1: 100, y1: 80, x2: 100, y2: 52 });\n    add(L.g, 'path', { class: 'tr', d: 'M88 46H112M88 46V52M112 46V52' });\n    add(L.t, 'text', { class: 'nm', x: 100, y: 34, 'text-anchor': 'middle' }, 'push');\n    hit(L, 70, 20, 64, 90, 'Push the button', doPush);\n    wire(L, [118, 90, 170, 90], 0);\n    add(L.g, 'rect', { class: 'blk', x: 170, y: 60, width: 130, height: 60, rx: 6 });\n    add(L.t, 'text', { class: 't', x: 235, y: 86, 'text-anchor': 'middle' }, 'it must');\n    add(L.t, 'text', { class: 't', x: 235, y: 106, 'text-anchor': 'middle' }, 'remember');\n    var lv = ask === 'light' ? null : on;\n    wire(L, [300, 90, 354, 90], lv === 1 ? 1 : 0);\n    lamp(L, 370, 90, lv, 'light');\n    wire(L, [386, 90, 420, 90], 0);\n    add(L.w, 'line', { class: 'rail0', x1: 420, y1: 50, x2: 420, y2: 130 });\n    add(L.t, 'text', { class: 'ta', x: 420, y: 150, 'text-anchor': 'middle' }, '0 V');\n    add(L.t, 'text', { class: 'tb', x: 235, y: 186, 'text-anchor': 'middle' }, 'Pushes so far: ' + PUSH.n);\n    words.push('A push button, a circuit box that must remember, and a lamp. Pushes so far: ' + PUSH.n + '. ' + (lv == null ? 'Whether the light is on is the question.' : 'The light is ' + (on ? 'on.' : 'off.')));\n    return 200;\n  }\n  function doPush() { if (!tapsLive()) return; PUSH.n++; changed(); }\n\n  // ---------------- latch: the start-stop rung beside two NOR gates ----------------\n  function settleOnce() {   // one gate reacts; returns true if anything changed\n    var wantQ = LT.R || LT.nQ ? 0 : 1, wantN = LT.S || LT.Q ? 0 : 1;\n    var order = LT.first === 'Q' ? ['Q', 'nQ'] : ['nQ', 'Q'];\n    for (var i = 0; i < 2; i++) {\n      if (order[i] === 'Q' && LT.Q !== wantQ) { LT.Q = wantQ; LT.first = 'nQ'; return true; }\n      if (order[i] === 'nQ' && LT.nQ !== wantN) { LT.nQ = wantN; LT.first = 'Q'; return true; }\n    }\n    return false;\n  }\n  function settleAll() { for (var k = 0; k < 8 && settleOnce(); k++) { /* settle */ } }\n  function press(name) {\n    if (!tapsLive()) return;\n    LT[name] = LT[name] ? 0 : 1;\n    LT.first = name === 'S' ? 'nQ' : 'Q';   // the gate the button feeds reacts first\n    LT.clock = 0; LT.settling = true;\n    if (anim) anim.play();\n    changed();\n  }\n  function latchScene(root, s, ask, words) {\n    var show = s.show || ['rung', 'latch'], both = show.indexOf('rung') >= 0 && show.indexOf('latch') >= 0;\n    var hide = ask === 'Q', H = 0, Sv = LT.S, Rv = LT.R, Q = LT.Q, nQ = LT.nQ;\n    var vq = hide ? null : Q, vn = hide ? null : nQ;\n    if (show.indexOf('rung') >= 0) {\n      var L = layers(root, 10, 0), y = 76, yb = 128;\n      var nodeA = Sv || Q ? 1 : 0, coil = nodeA && !Rv ? 1 : 0, lt = function (v) { return hide ? null : v; };\n      add(L.w, 'line', { class: 'rail', x1: 16, y1: 40, x2: 16, y2: 150 });\n      add(L.t, 'text', { class: 'ta', x: 16, y: 170, 'text-anchor': 'middle' }, 'supply');\n      wire(L, [16, y, 40, y], 1);\n      wire(L, [40, y, 40, yb, 58, yb], 1); dot(L, 40, y, 1);\n      wire(L, [40, y, 58, y], 1);\n      // Start: a push button, normally open.\n      add(L.g, 'circle', { class: 'term', cx: 58, cy: y, r: 3 }); add(L.g, 'circle', { class: 'term', cx: 94, cy: y, r: 3 });\n      add(L.w, 'line', { class: 'w1', x1: 58, y1: y, x2: Sv ? 94 : 91, y2: Sv ? y : y - 17 });\n      add(L.g, 'line', { class: 'tr', x1: 76, y1: Sv ? y - 4 : y - 12, x2: 76, y2: y - 30 });\n      add(L.g, 'path', { class: 'tr', d: 'M66 ' + (y - 34) + 'H86M66 ' + (y - 34) + 'V' + (y - 30) + 'M86 ' + (y - 34) + 'V' + (y - 30) });\n      add(L.t, 'text', { class: 'nm', x: 76, y: y - 42, 'text-anchor': 'middle' }, 'Start');\n      hit(L, 50, y - 60, 52, 72, 'Start button (S), now ' + (Sv ? 'pressed' : 'released'), function () { press('S'); });\n      // The seal-in contact K, in parallel with Start.\n      add(L.g, 'circle', { class: 'term', cx: 58, cy: yb, r: 3 }); add(L.g, 'circle', { class: 'term', cx: 94, cy: yb, r: 3 });\n      add(L.w, 'line', { class: 'w1', x1: 58, y1: yb, x2: Q ? 94 : 91, y2: Q ? yb : yb - 17 });\n      add(L.t, 'text', { class: 'nm', x: 76, y: yb + 24, 'text-anchor': 'middle' }, 'K');\n      add(L.t, 'text', { class: 'ta', x: 104, y: yb + 24 }, 'seal-in');\n      wire(L, [94, yb, 112, yb, 112, y], lt(nodeA)); wire(L, [94, y, 132, y], lt(nodeA)); dot(L, 112, y, lt(nodeA));\n      // Stop: a push button, normally closed.\n      add(L.g, 'circle', { class: 'term', cx: 132, cy: y, r: 3 }); add(L.g, 'circle', { class: 'term', cx: 168, cy: y, r: 3 });\n      add(L.w, 'line', { class: wcls(lt(coil)), x1: 168, y1: y, x2: 168, y2: y - 13 });\n      add(L.w, 'line', { class: wcls(lt(nodeA)), x1: 132, y1: y, x2: Rv ? 163 : 173, y2: Rv ? y - 25 : y - 14 });\n      add(L.g, 'line', { class: 'tr', x1: 150, y1: Rv ? y - 17 : y - 9, x2: 150, y2: y - 34 });\n      add(L.g, 'path', { class: 'tr', d: 'M140 ' + (y - 38) + 'H160M140 ' + (y - 38) + 'V' + (y - 34) + 'M160 ' + (y - 38) + 'V' + (y - 34) });\n      add(L.t, 'text', { class: 'nm', x: 150, y: y - 46, 'text-anchor': 'middle' }, 'Stop');\n      hit(L, 124, y - 64, 52, 76, 'Stop button (R), now ' + (Rv ? 'pressed' : 'released'), function () { press('R'); });\n      wire(L, [168, y, 196, y], lt(coil));\n      add(L.g, 'rect', { class: 'coil' + (hide ? '' : Q ? ' on' : ''), x: 196, y: y - 14, width: 22, height: 28 });\n      add(L.t, 'text', { class: 'nm', x: 207, y: y - 22, 'text-anchor': 'middle' }, 'K');\n      if (hide) askTag(L.t, 207, y + 34, 30, '?', 28);\n      else add(L.t, 'text', { class: 'ta', x: 207, y: y + 34, 'text-anchor': 'middle' }, Q ? 'in' : 'out');\n      wire(L, [218, y, 238, y], 0);\n      add(L.w, 'line', { class: 'rail0', x1: 238, y1: 40, x2: 238, y2: 150 });\n      add(L.t, 'text', { class: 'ta', x: 238, y: 170, 'text-anchor': 'middle' }, '0 V');\n      H = 180;\n      words.push('A start-stop rung: Start ' + (Sv ? 'pressed' : 'released') + ', Stop ' + (Rv ? 'pressed' : 'released') + (hide ? '; whether the coil is in is the question.' : ', the coil ' + (Q ? 'in, its seal-in contact closed.' : 'out.')));\n    }\n    if (show.indexOf('latch') >= 0) {\n      var ox = both ? 276 : 120, LL = layers(root, ox, 8);\n      var pr = chip(LL, 'R', 32, 40, Rv, { nameAt: 'left', tap: function () { press('R'); }, what: 'R, the Stop button' });\n      var ps = chip(LL, 'S', 32, 152, Sv, { nameAt: 'left', tap: function () { press('S'); }, what: 'S, the Start button' });\n      var gq = gate(LL, 'nor', 96, 24, 2), gn = gate(LL, 'nor', 96, 120, 2);\n      wire(LL, [pr[0], 40, gq.i[0][0], 40], Rv);\n      wire(LL, [ps[0], 152, gn.i[1][0], 152], Sv);\n      wire(LL, [gq.o[0], gq.o[1], 228, gq.o[1]], vq); vlab(LL, gq.o[0] + 6, gq.o[1] - 8, vq);\n      wire(LL, [gn.o[0], gn.o[1], 228, gn.o[1]], vn); vlab(LL, gn.o[0] + 6, gn.o[1] - 8, vn);\n      // Each output wired back into the other gate.\n      wire(LL, [178, gq.o[1], 178, 90, 72, 90, 72, gn.i[0][1], gn.i[0][0], gn.i[0][1]], vq); dot(LL, 178, gq.o[1], vq);\n      wire(LL, [186, gn.o[1], 186, 104, 82, 104, 82, gq.i[1][1], gq.i[1][0], gq.i[1][1]], vn); dot(LL, 186, gn.o[1], vn);\n      add(LL.t, 'text', { class: 'nm', x: 234, y: gq.o[1] + 6 }, 'Q');\n      add(LL.t, 'text', { class: 'nm', x: 234, y: gn.o[1] + 6 }, 'not-Q');\n      if (hide) { askTag(LL.t, 208, gq.o[1] + 22, 30, '?', 28); askTag(LL.t, 208, gn.o[1] + 22, 30, '?', 28); }\n      var Hl = 186;\n      if (!hide && Sv && Rv) { add(LL.t, 'text', { class: 'tw', x: both ? 276 : 140, y: 200, 'text-anchor': both ? 'end' : 'middle' }, 'not allowed: Q and not-Q should be opposites'); Hl = 210; }\n      H = Math.max(H, 8 + Hl);\n      words.push('An SR latch of two NOR gates, each output wired back to the other gate: S = ' + Sv + ', R = ' + Rv + (hide ? '; Q and not-Q are the question.' : ', Q = ' + Q + ', not-Q = ' + nQ + '.'));\n    }\n    return H;\n  }\n\n  // ---------------- timing: a flip-flop and its timing diagram ----------------\n  function tvals(str) { return String(str == null ? '' : str).replace(/[^01]/g, '').split('').map(Number); }\n  function tAt(arr, k) { if (k < arr.length && arr[k] != null) return arr[k]; for (var j = Math.min(k, arr.length - 1); j >= 0; j--) if (arr[j] != null) return arr[j]; return 0; }\n  function clkAt(k) { return (k % 4) >= 2 ? 1 : 0; }\n  function tQ(ff, upto) {\n    var q = [], Q = TM.q0;\n    for (var k = 0; k < upto; k++) {\n      if (ff === 'latch') { if (clkAt(k)) Q = tAt(TM.D, k); }\n      else if (k > 0 && k % 4 === 2) {\n        if (ff === 'jk') { var j = tAt(TM.J, k - 1), kk = tAt(TM.K, k - 1); Q = j && kk ? 1 - Q : j ? 1 : kk ? 0 : Q; }\n        else Q = tAt(TM.D, k - 1);\n      }\n      q.push(Q);\n    }\n    return q;\n  }\n  function inNames(ff) { return ff === 'jk' ? ['J', 'K'] : ['D']; }\n  function curIn(n) { var a = TM[n]; return TM.now < a.length && a[TM.now] != null ? a[TM.now] : TM.cur[n]; }\n  function fillTo(k) { ['D', 'J', 'K'].forEach(function (n) { var a = TM[n]; for (var j = 0; j < k; j++) if (a[j] == null) a[j] = j > 0 ? tAt(a, j - 1) : TM.cur[n]; }); }\n  function toggleIn(n) {\n    if (!tapsLive()) return;\n    fillTo(TM.now);\n    var a = TM[n], old = curIn(n);\n    if (a[TM.now] == null) a[TM.now] = old;\n    a.length = TM.now + 1;\n    TM.cur[n] = 1 - old;\n    a[TM.now + 1] = TM.cur[n];\n    changed();\n  }\n  function clockStep() {   // on to the next edge: the two slots up to it take the inputs as they are\n    ['D', 'J', 'K'].forEach(function (n) { var a = TM[n]; for (var j = TM.now; j < TM.now + 2; j++) if (a[j] == null) a[j] = TM.cur[n]; });\n    TM.now += 2;\n    ['D', 'J', 'K'].forEach(function (n) { TM.cur[n] = tAt(TM[n], TM.now); });\n  }\n  function wave(L, vals, k0, k1, X, yHi, yLo, cls) {\n    if (k1 <= k0) return;\n    var Y = function (v) { return v ? yHi : yLo; }, d = 'M' + r1(X(k0)) + ' ' + Y(vals[k0]);\n    for (var k = k0; k < k1; k++) {\n      if (k > k0 && vals[k] !== vals[k - 1]) d += 'L' + r1(X(k)) + ' ' + Y(vals[k]);\n      d += 'L' + r1(X(k + 1)) + ' ' + Y(vals[k]);\n    }\n    add(L.w, 'path', { class: cls, d: d });\n  }\n  function timingScene(root, s, ask, words) {\n    var ff = s.ff || 'd', ins = inNames(ff), hide = ask === 'Q', L = layers(root, 0, 0);\n    // The flip-flop.\n    var bx = 160, by = 20, bw = 84, bh = 104;\n    var pins = ff === 'jk' ? [{ y: 40, label: '1J', key: 'J' }, { y: 72, label: 'C1', key: 'C', clock: true }, { y: 104, label: '1K', key: 'K' }, { side: 'r', y: 40, label: 'Q', key: 'Q' }]\n      : [{ y: 44, label: '1D', key: 'D' }, { y: 96, label: 'C1', key: 'C', clock: ff !== 'latch' }, { side: 'r', y: 44, label: 'Q', key: 'Q' }];\n    var at = ffBox(L, bx, by, bw, bh, pins);\n    ins.forEach(function (n) {\n      var v = curIn(n), p = chip(L, n, 70, at[n][1], v, { nameAt: 'left', tap: function () { toggleIn(n); } });\n      wire(L, [p[0], at[n][1], at[n][0], at[n][1]], v);\n    });\n    var clkNow = TM.now % 4 === 2 ? 1 : 0;   // the clock's level from now on (it has just risen at 2, 6, 10 ...)\n    add(L.g, 'rect', { class: 'blk', x: 40, y: at.C[1] - 15, width: 62, height: 30, rx: 5 });\n    add(L.g, 'path', { class: 'tr', d: 'M48 ' + (at.C[1] + 7) + 'h10v-14h10v14h10v-14h10' });\n    add(L.t, 'text', { class: 'ta', x: 131, y: at.C[1] - 8, 'text-anchor': 'middle' }, ff === 'latch' ? 'E' : 'clock');\n    wire(L, [102, at.C[1], at.C[0], at.C[1]], clkNow);\n    var qs = tQ(ff, TM.now + 2), qNow = qs[TM.now], vq = hide ? null : qNow;   // the cursor sits on an edge: Q as it is just after it\n    wire(L, [at.Q[0], at.Q[1], 318, at.Q[1]], vq); vlab(L, at.Q[0] + 8, at.Q[1] - 8, vq);\n    lamp(L, 334, at.Q[1], vq, 'Q');\n    add(L.t, 'text', { class: 'ta', x: 300, y: by + bh - 6 }, ff === 'latch' ? 'D latch' : ff === 'jk' ? 'JK flip-flop' : 'D flip-flop');\n    add(L.t, 'text', { class: 'tm', x: 300, y: by + bh + 14 }, ff === 'latch' ? 'Q follows D while E is 1' : 'acts on the rising edge');\n    // The timing diagram.\n    var y0 = 158, rh = 46, x0 = 84, x1 = 540, win = 24, k1 = TM.now, k0 = Math.max(0, k1 - win), span = Math.max(win, 16);\n    var sx = (x1 - x0) / span, X = function (k) { return x0 + (k - k0) * sx; };\n    var rows = [{ n: ff === 'latch' ? 'E' : 'clock', v: function (k) { return clkAt(k); }, cls: 'trc' }];\n    ins.forEach(function (n) { rows.push({ n: n, v: function (k) { return tAt(TM[n], k); }, cls: 'trc', samp: true }); });\n    rows.push({ n: 'Q', v: function (k) { return qs[k]; }, cls: 'trq', q: true });\n    var yEnd = y0 + rh * rows.length;\n    // Guides at each rising edge that has happened, numbered.\n    var en = 0;\n    for (var k = 2; k <= k1 + (hide ? 0 : 0); k += 4) {\n      en++;\n      if (k < k0 || k > k1) continue;\n      if (ff !== 'latch') {\n        add(L.p, 'line', { class: 'guide', x1: r1(X(k)), y1: y0 - 4, x2: r1(X(k)), y2: yEnd - 6 });\n        if (s.edges !== false) add(L.t, 'text', { class: 'ta', x: r1(X(k)), y: yEnd + 14, 'text-anchor': 'middle' }, String(en));\n      }\n    }\n    rows.forEach(function (rw, i) {\n      var yt = y0 + rh * i, yHi = yt + 8, yLo = yt + 34, vals = [];\n      for (var k2 = 0; k2 < k1; k2++) vals.push(rw.v(k2));\n      add(L.t, 'text', { class: rw.q ? 'nm' : 'ta', x: x0 - 12, y: yt + 27, 'text-anchor': 'end' }, rw.n);\n      add(L.p, 'line', { class: 'tline', x1: x0, y1: yLo + 6, x2: x1, y2: yLo + 6 });\n      wave(L, vals, k0, k1, X, yHi, yLo, rw.cls);\n      // The edge the cursor sits on: the clock's step, and Q's (unless Q is the question).\n      var vNow = i === 0 ? clkAt(k1) : rw.q ? qs[k1] : null;\n      if (k1 > 0 && vNow != null && vNow !== vals[k1 - 1] && !(rw.q && hide)) add(L.w, 'line', { class: rw.cls, x1: r1(X(k1)), y1: yHi, x2: r1(X(k1)), y2: yLo });\n      if (i === 0 && ff !== 'latch') for (var k3 = 2; k3 < k1; k3 += 4) if (k3 >= k0) add(L.g, 'path', { class: 'edge', d: 'M' + r1(X(k3)) + ' ' + (yt + 14) + 'l-5 8h10z' });\n      if (rw.samp && ff !== 'latch') for (var k4 = 2; k4 <= k1; k4 += 4) if (k4 >= k0 && k4 > 0) add(L.t, 'circle', { class: 'samp', cx: r1(X(k4)), cy: tAt(TM[rw.n], k4 - 1) ? yHi : yLo, r: 4.5 });\n      if (rw.q && ff !== 'latch') for (var k5 = 2; k5 <= k1; k5 += 4) if (k5 >= k0 && X(k5) + 16 < x1 && !(hide && k5 === k1)) vlab(L, X(k5) + 6, (qs[k5] ? yHi : yLo) - 7 + (qs[k5] ? 26 : 0), qs[k5]);\n    });\n    if (k1 > 0) add(L.p, 'line', { class: 'now', x1: r1(X(k1)), y1: y0 - 4, x2: r1(X(k1)), y2: yEnd - 6 });\n    if (hide) askTag(L.t, r1(X(k1) + 22), y0 + rh * (rows.length - 1) + 21, 34, '?', 30);\n    if (!k1) add(L.t, 'text', { class: 'tm', x: (x0 + x1) / 2, y: y0 + rh * rows.length / 2, 'text-anchor': 'middle' }, 'Press Clock to start');\n    var H = yEnd + (s.edges === false || ff === 'latch' ? 10 : 22);\n    words.push((ff === 'latch' ? 'A D latch' : ff === 'jk' ? 'A JK flip-flop' : 'A D flip-flop') + ' with ' + ins.map(function (n) { return n + ' = ' + curIn(n); }).join(' and ') +\n      ', and a timing diagram of the ' + (ff === 'latch' ? 'enable' : 'clock') + ', ' + ins.join(', ') + ' and Q over ' + k1 + ' quarter cycles. ' + (hide ? 'Q after the next rising edge is the question.' : 'Q is ' + qNow + ' now.'));\n    return H;\n  }\n\n  // ---------------- register: four D flip-flops on one clock ----------------\n  function regEdge(sh) { RG.q = sh ? [RG.sin].concat(RG.q.slice(0, 3)) : RG.d.slice(); }\n  function registerScene(root, s, ask, words) {\n    var L = layers(root, 0, 0), sh = !!s.shift, asked = ask === 'q', bx = function (k) { return 52 + 130 * k; };\n    for (var k = 0; k < 4; k++) {\n      var x = bx(k), at = ffBox(L, x, 84, 60, 72, [{ y: 104, label: '1D', key: 'D' }, { y: 140, label: 'C1', key: 'C', clock: true }, { side: 'r', y: 104, label: 'Q', key: 'Q' }]);\n      var qv = RG.q[k];   // asked: the lamps show what is held now; the question is the next edge\n      if (!sh || k === 0) {\n        (function (kk) {\n          var v = sh ? RG.sin : RG.d[kk];\n          var p = chip(L, sh ? 'in' : 'D' + (3 - kk), x - 30, 104, v, { nameAt: 'none', tap: function () { if (!tapsLive()) return; if (sh) RG.sin = 1 - RG.sin; else RG.d[kk] = 1 - RG.d[kk]; changed(); }, what: sh ? 'The input to the first flip-flop' : 'Input for the ' + Math.pow(2, 3 - kk) + 's bit' });\n          wire(L, [p[0], 104, x, 104], v);\n          if (sh) add(L.t, 'text', { class: 'nm', x: x - 30, y: 80, 'text-anchor': 'middle' }, 'in');\n        })(k);\n      }\n      var qout = sh && k < 3 ? [x + 60, 104, bx(k + 1), 104] : [x + 60, 104, x + 70, 104];\n      wire(L, qout, qv);\n      wire(L, [x + 70, 104, x + 70, 62], qv);\n      if (sh && k < 3) dot(L, x + 70, 104, qv);\n      lamp(L, x + 70, 46, qv, sh ? '' : String(Math.pow(2, 3 - k)));\n      wire(L, [x - 14, 164, x - 14, 140, x, 140], 0);\n    }\n    wire(L, [10, 164, bx(3) - 14, 164], 0);\n    add(L.t, 'text', { class: 'ta', x: 10, y: 186 }, 'clock (one wire to all four)');\n    if (asked) {\n      add(L.t, 'text', { class: 'tb', x: 20, y: 212 }, 'Holds ' + RG.q.join('') + ' now');\n      askTag(L.t, 400, 206, 200, 'After one edge: ?', 30);\n    } else add(L.t, 'text', { class: 'tb', x: 280, y: 212, 'text-anchor': 'middle' }, 'Holds ' + RG.q.join('') + ', which is ' + num(RG.q));\n    words.push((sh ? 'A shift register' : 'A 4-bit register') + ': four D flip-flops on one clock' + (sh ? ', each output feeding the next input; the first input is ' + RG.sin : ', inputs ' + RG.d.join('')) + '. ' + 'It holds ' + RG.q.join('') + '.' + (asked ? ' What it holds after the next edge is the question.' : ''));\n    return 224;\n  }\n\n  // ---------------- counter: a ripple counter and its timing diagram ----------------\n  function ctPulse(s) {\n    var n = s.stages === 3 ? 3 : 4, m = Math.pow(2, n), last = CT.hist[CT.hist.length - 1], nx = (last + 1) % m;\n    if (s.mod && nx === s.mod) { CT.glitch[CT.hist.length] = nx; nx = 0; }\n    CT.hist.push(nx);\n    if (CT.hist.length > 41) { CT.hist.shift(); var g2 = {}; Object.keys(CT.glitch).forEach(function (k) { if (+k > 1) g2[+k - 1] = CT.glitch[k]; }); CT.glitch = g2; CT.off = (CT.off || 0) + 1; }\n  }\n  // The counter's timing diagram, two slots a pulse: the clock is low in even slots and high in odd ones, so pulse p\n  // rises at slot 2p - 1 and falls at slot 2p, where the outputs take the count after pulse p.\n  function ctClk(sl) { return sl % 2 === 1 ? 1 : 0; }\n  function ctQ(sl, kk) { return (CT.hist[Math.floor(sl / 2)] >> kk) & 1; }\n  function fmtHz(v) { return String(+v.toPrecision(4)).replace('-', '−'); }\n  function counterScene(root, s, ask, words) {\n    var n = s.stages === 3 ? 3 : 4, L = layers(root, 0, 0), cnt = CT.hist[CT.hist.length - 1], hideC = ask === 'count', hideF = ask === 'freq';\n    var xk = function (k) { return 420 - 120 * k; }, Y0 = 22, bt = Y0 + 56, bb = bt + 100;\n    var b = []; for (var k = 0; k < n; k++) b.push((cnt >> k) & 1);\n    for (k = 0; k < n; k++) {\n      var x = xk(k), at = ffBox(L, x, bt, 64, 100, [{ side: 'r', y: bt + 16, label: '1J', key: 'J' }, { side: 'r', y: bt + 46, label: 'C1', key: 'C', clock: true, falling: true },\n        { side: 'r', y: bt + 76, label: '1K', key: 'K' }, { side: 'l', y: bt + 46, label: 'Q', key: 'Q' }]);\n      wire(L, [x + 64, bt + 16, x + 76, bt + 16], 1); vlab(L, x + 70, bt + 9, 1, 'middle');\n      wire(L, [x + 64, bt + 76, x + 76, bt + 76], 1); vlab(L, x + 70, bt + 96, 1, 'middle');\n      var v = b[k];\n      wire(L, k < n - 1 ? [x, bt + 46, xk(k + 1) + 74, bt + 46] : [x, bt + 46, x - 14, bt + 46], v);\n      if (k < n - 1) arrowL(L, xk(k + 1) + 74, bt + 46, v);\n      wire(L, [x - 14, bt + 46, x - 14, Y0 + 50], v); if (k < n - 1) dot(L, x - 14, bt + 46, v);\n      chip(L, 'Q' + k, x - 14, Y0 + 34, v, { kind: 'out', label: 'Q' + k });\n      if (s.mod) {\n        add(L.t, 'text', { class: 't', x: x + 32, y: bb - 6, 'text-anchor': 'middle' }, 'R');\n        wire(L, [x + 32, bb, x + 32, bb + 16], 0);\n      }\n    }\n    // The clock comes in from the right.\n    add(L.g, 'rect', { class: 'blk', x: 508, y: bt + 31, width: 46, height: 30, rx: 5 });\n    add(L.g, 'path', { class: 'tr', d: 'M513 ' + (bt + 53) + 'h9v-14h9v14h9v-14h9' });\n    add(L.t, 'text', { class: 'ta', x: 531, y: bt + 22, 'text-anchor': 'middle' }, 'clock');\n    wire(L, [508, bt + 46, 494, bt + 46], 0);\n    arrowL(L, 494, bt + 46, 0);\n    var Hc = bb + 8;\n    if (s.mod) {\n      var gx = 70, gy = bb + 26, g = gate(L, 'and', gx, gy, 2), q3 = (cnt >> 3) & 1, q1 = (cnt >> 1) & 1, clr = q3 && q1 ? 1 : 0;\n      add(L.t, 'text', { class: 'nm', x: gx - 44, y: g.i[0][1] - 6 }, 'Q3'); wire(L, [gx - 44, g.i[0][1], gx, g.i[0][1]], q3);\n      add(L.t, 'text', { class: 'nm', x: gx - 44, y: g.i[1][1] + 20 }, 'Q1'); wire(L, [gx - 44, g.i[1][1], gx, g.i[1][1]], q1);\n      wire(L, [g.o[0], g.o[1], 136, g.o[1], 136, bb + 16], clr); dot(L, 136, bb + 16, clr);\n      wire(L, [xk(n - 1) + 32, bb + 16, xk(0) + 32, bb + 16], clr);\n      add(L.t, 'text', { class: 'ta', x: 150, y: bb + 40 }, 'clear');\n      Hc = gy + 62;\n    }\n    var cy = Hc + 18;\n    if (hideC) askTag(L.t, 280, cy - 6, 240, 'After the next pulse: ?', 30);\n    else {\n      var glitchNow = CT.glitch[CT.hist.length - 1];\n      add(L.t, 'text', { class: 'tb', x: 280, y: cy, 'text-anchor': 'middle' }, 'Count: ' + b.slice().reverse().join('') + ', which is ' + cnt + (glitchNow ? '  (1010 spotted: cleared)' : ''));\n    }\n    // The timing diagram: the clock and each output, one pulse = two slots.\n    var y0 = cy + 18, rh = 36, x0 = 70, x1 = 466, np = CT.hist.length - 1, win = 16, p0 = Math.max(0, np - win), span = win * 2 + 1;\n    var sx = (x1 - x0) / span, X = function (sl) { return x0 + (sl - 2 * p0) * sx; };\n    var rows = [{ n: 'clock', v: ctClk, f: s.hz ? fmtHz(s.hz) + ' Hz' : 'clock', cls: 'trc' }];\n    for (k = 0; k < n; k++) (function (kk) { rows.push({ n: 'Q' + kk, v: function (sl) { return ctQ(sl, kk); }, f: s.hz ? fmtHz(s.hz / Math.pow(2, kk + 1)) + ' Hz' : '÷ ' + Math.pow(2, kk + 1), cls: 'trq', bit: kk }); })(k);\n    rows.forEach(function (rw, i) {\n      var yt = y0 + rh * i, yHi = yt + 6, yLo = yt + 28, vals = [];\n      for (var sl = 0; sl <= 2 * np; sl++) vals.push(rw.v(sl));\n      add(L.t, 'text', { class: i ? 'nm' : 'ta', x: x0 - 10, y: yt + 23, 'text-anchor': 'end' }, rw.n);\n      add(L.p, 'line', { class: 'tline', x1: x0, y1: yLo + 5, x2: x1, y2: yLo + 5 });\n      wave(L, vals, 2 * p0, 2 * np + 1, X, yHi, yLo, rw.cls);\n      if (rw.bit != null) Object.keys(CT.glitch).forEach(function (pk) { var p = +pk; if (p > p0 && p <= np && (CT.glitch[pk] >> rw.bit) & 1) add(L.w, 'path', { class: rw.cls, d: 'M' + r1(X(2 * p)) + ' ' + yLo + 'V' + yHi + 'h3V' + yLo }); });\n      if (i && hideF) askTag(L.t, 512, yt + 17, 60, '?', 26);\n      else add(L.t, 'text', { class: i ? 'tm' : 'ta', x: 476, y: yt + 23 }, rw.f);\n    });\n    for (var p = p0 + 1; p <= np; p++) add(L.p, 'line', { class: 'guide', x1: r1(X(2 * p)), y1: y0, x2: r1(X(2 * p)), y2: y0 + rh * rows.length - 4 });\n    if (!np) add(L.t, 'text', { class: 'tm', x: (x0 + x1) / 2, y: y0 + rh * 1.6, 'text-anchor': 'middle' }, 'Press Clock for a pulse');\n    words.push('A ' + n + '-bit ripple counter: each flip-flop toggles when the one before it falls from 1 to 0. ' + (hideC ? 'The next count is the question.' : 'Count ' + b.slice().reverse().join('') + ', which is ' + cnt + '.') +\n      ' A timing diagram shows the clock and each output; each output changes half as often as the line above it.');\n    return y0 + rh * rows.length + 6;\n  }\n\n  // ---------------- memory: address wires and numbered places ----------------\n  function memoryScene(root, s, ask, words) {\n    var L = layers(root, 0, 0), nw = (cWires ? +cWires.get() : +(s.wires || 2)) || 2, np = Math.pow(2, nw), hide = ask === 'places';\n    var mem = s.mem || 'ram', power = cPower ? !!cPower.get() : true, addr = MM.addr.slice(4 - nw), sel = num(addr);\n    var rh = np === 16 ? 22 : np === 8 ? 32 : 40, top = 50, hs = rh * np;\n    for (var w = 0; w < nw; w++) {\n      (function (ww) {\n        var y = top + 20 + 52 * ww, v = addr[ww];\n        var p = chip(L, 'A' + (nw - 1 - ww), 50, y, v, { nameAt: 'left', tap: function () { if (!tapsLive()) return; var i = 4 - nw + ww; MM.addr[i] = 1 - MM.addr[i]; changed(); } });\n        wire(L, [p[0], y, 110, y], v);\n      })(w);\n    }\n    add(L.g, 'rect', { class: 'box', x: 110, y: top, width: 40, height: Math.max(hs, 52 * nw), rx: 3 });\n    add(L.t, 'text', { class: 'ta', x: 130, y: top - 10, 'text-anchor': 'middle' }, 'decoder');\n    var cols = mem === 'both' ? [['RAM', 200], ['ROM', 380]] : [[mem === 'rom' ? 'ROM' : 'RAM', 200]];\n    if (hide) {\n      add(L.p, 'rect', { class: 'qbox', x: 190, y: top, width: 220, height: 160, rx: 10 });\n      add(L.t, 'text', { class: 'q', x: 300, y: top + 88, 'text-anchor': 'middle' }, '?');\n    } else {\n      for (var i = 0; i < np; i++) {\n        var y = top + rh * i + rh / 2, on = i === sel;\n        wire(L, [150, y, 190, y], on ? 1 : 0);\n        cols.forEach(function (c) {\n          var x = c[1] - 10, cw = 160, keep = c[0] === 'ROM' || (power && !MM.lost);\n          add(L.p, 'rect', { class: 'place' + (on ? ' on' : ''), x: x, y: y - rh / 2, width: cw, height: rh });\n          var lab = (i >> 0).toString(2); while (lab.length < nw) lab = '0' + lab;\n          add(L.t, 'text', { class: 'tv', x: x + 8, y: y + 6 }, lab + (np === 16 ? '  ' + i.toString(16).toUpperCase() : ''));\n          if (keep) add(L.p, 'rect', { class: 'data', x: x + 90, y: r1(y - rh / 2 + 5), width: 60, height: rh - 10, rx: 3 });\n          else add(L.t, 'text', { class: 'tm', x: x + 120, y: y + 6, 'text-anchor': 'middle' }, power ? 'lost' : 'off');\n        });\n        if (cols.length === 2) wire(L, [350, y, 370, y], on ? 1 : 0);\n      }\n      cols.forEach(function (c) { add(L.t, 'text', { class: 'tb', x: c[1] + 70, y: top - 10, 'text-anchor': 'middle' }, c[0]); });\n    }\n    var yb = top + Math.max(hs, 52 * nw, hide ? 160 : 0) + 28;\n    if (hide) askTag(L.t, 300, yb - 6, 220, nw + ' wires: ? places', 30);\n    else add(L.t, 'text', { class: 'tb', x: 300, y: yb, 'text-anchor': 'middle' }, nw + ' wires: ' + np + ' places' + (np === 16 ? ', 0 to F in hex' : ''));\n    words.push(nw + ' address wires reading ' + addr.join('') + ' into a decoder' + (hide ? '; how many places they reach is the question.' : ', lighting place ' + sel + ' of ' + np + '.') +\n      (mem !== 'rom' && (!power || MM.lost) ? ' The RAM has lost its contents.' : '') + (mem !== 'ram' ? ' The ROM keeps its contents.' : ''));\n    return yb + 10;\n  }\n\n  // ---------------- cpu: the parts and one fetch ----------------\n  var FETCH = ['', '1. Send the address: PC goes out on the address bus.', '2. Fetch: the instruction comes back on the data bus.', '3. Carry it out: the ALU does the sum.', '4. Count on: the program counter goes up by 1.'];\n  var DEP = { pc: ['pc', 'address', 'memory'], alu: ['alu', 'data'], memory: ['memory', 'address', 'data'], control: ['control', 'cbus'], address: ['address', 'pc', 'memory'], data: ['data', 'memory', 'alu'], cbus: ['cbus', 'control', 'pc', 'alu', 'memory'] };\n  function cpuScene(root, s, ask, words) {\n    var L = layers(root, 0, 0), st = CPU.stage, part = cPart ? cPart.get() : (s.part || 'none');\n    var lit = {}; (DEP[part] || []).forEach(function (p) { lit[p] = 1; });\n    if (st === 1) { lit.pc = 1; lit.address = 1; lit.memory = 1; }\n    if (st === 2) { lit.memory = 1; lit.data = 1; }\n    if (st === 3) { lit.alu = 1; lit.data = 1; }\n    if (st === 4) { lit.pc = 1; }\n    var pcv = st >= 4 ? CPU.pc + 1 : CPU.pc, pcb = pcv.toString(2); while (pcb.length < 4) pcb = '0' + pcb;\n    var at = CPU.pc.toString(2); while (at.length < 4) at = '0' + at;\n    var blk = function (key, x, y, w, h, title) { add(L.g, 'rect', { class: 'blk' + (lit[key] ? ' on' : ''), x: x, y: y, width: w, height: h, rx: 6 }); if (title) add(L.t, 'text', { class: 'tb', x: x + w / 2, y: y + 22, 'text-anchor': 'middle' }, title); };\n    var bus = function (key, d, name, nx, ny, anchor) {\n      add(L.w, 'path', { class: 'bus' + (lit[key] ? ' on' : ''), d: d });\n      if (ask === 'bus' && lit[key] && card.asking()) askTag(L.t, nx + (anchor === 'end' ? -30 : 30), ny - 6, 60, '?', 28);\n      else add(L.t, 'text', { class: 'ta', x: nx, y: ny, 'text-anchor': anchor || 'start' }, name);\n    };\n    blk('pc', 20, 30, 124, 74, 'PC');\n    if (ask === 'pc' && card.asking()) askTag(L.t, 82, 82, 70, '?', 28);\n    else add(L.t, 'text', { class: 'bit', x: 82, y: 90, 'text-anchor': 'middle' }, pcb);\n    add(L.t, 'text', { class: 'tm', x: 82, y: 22, 'text-anchor': 'middle' }, 'program counter');\n    blk('alu', 220, 128, 100, 64, '');\n    add(L.t, 'text', { class: 'tb', x: 270, y: 166, 'text-anchor': 'middle' }, 'ALU');\n    blk('control', 20, 196, 124, 46, 'control');\n    blk('memory', 410, 24, 130, 220, 'memory');\n    for (var i = 0; i < 6; i++) {\n      var addr = (CPU.pc - 2 + i), ab = addr.toString(2); while (ab.length < 4) ab = '0' + ab;\n      var on = addr === CPU.pc && (st === 1 || st === 2);\n      add(L.g, 'rect', { class: 'place' + (on ? ' on' : ''), x: 422, y: 56 + 30 * i, width: 106, height: 28 });\n      if (!(ask === 'pc' && card.asking() && addr > CPU.pc)) add(L.t, 'text', { class: 'tv', x: 430, y: 76 + 30 * i }, ab);   // asked: the next address is not listed\n    }\n    bus('address', 'M144 70H398', 'address bus', 170, 58);\n    add(L.g, 'path', { class: 'arr' + (lit.address ? ' on' : ''), d: 'M410 70l-13 -9v18z' });\n    bus('data', 'M332 160H398', 'data bus', 340, 148);\n    add(L.g, 'path', { class: 'arr' + (lit.data ? ' on' : ''), d: 'M410 160l-13 -9v18z' });\n    add(L.g, 'path', { class: 'arr' + (lit.data ? ' on' : ''), d: 'M320 160l13 -9v18z' });\n    bus('cbus', 'M144 219H398M270 219V204M82 196V116', 'control bus', 160, 238);\n    add(L.g, 'path', { class: 'arr' + (lit.cbus ? ' on' : ''), d: 'M410 219l-13 -9v18z' });\n    add(L.g, 'path', { class: 'arr' + (lit.cbus ? ' on' : ''), d: 'M270 192l-9 13h18z' });\n    add(L.g, 'path', { class: 'arr' + (lit.cbus ? ' on' : ''), d: 'M82 104l-9 13h18z' });\n    var line = FETCH[st];\n    if (st === 1) line += ' PC = ' + at + '.';\n    if (st === 4) line += ' PC = ' + pcb + '.';\n    if (ask === 'pc' && card.asking() && st === 4) line = FETCH[4];\n    if (ask === 'bus' && card.asking()) line = '';\n    if (line) add(L.t, 'text', { class: 'tb', x: 280, y: 274, 'text-anchor': 'middle' }, line);\n    words.push('A processor: the program counter holding ' + (ask === 'pc' ? 'a value that is the question' : pcb) + ', the ALU, the control, and memory, joined by the address bus (one way, out to memory), the data bus (both ways) and the control bus.' + (line ? ' ' + line : ''));\n    return 286;\n  }\n\n  // ---------------- build: from switches to a processor ----------------\n  function buildScene(root, s, ask, words) {\n    var L = layers(root, 0, 0), up = BD.upto;\n    var B = { sw: [10, 28, 'transistor', 'switches', 1], gates: [160, 28, 'gates', '', 1], add: [310, 28, 'adders', '', 2], alu: [440, 28, 'ALU', '', 2],\n      ff: [160, 128, 'flip-flops', '', 3], reg: [310, 128, 'registers,', 'counters', 4], ram: [440, 128, 'some RAM', '', 4], clk: [10, 228, 'clock', '', 5] };\n    var A = [['sw', 'gates', 1], ['gates', 'add', 2], ['add', 'alu', 2], ['gates', 'ff', 3], ['ff', 'reg', 4], ['reg', 'ram', 4], ['clk', 'ff', 5]];\n    var w = 110, h = 52;\n    Object.keys(B).forEach(function (k) {\n      var b = B[k];\n      if (b[4] > up) return;\n      add(L.g, 'rect', { class: 'blk' + (b[4] === up ? ' on' : ''), x: b[0], y: b[1], width: w, height: h, rx: 6 });\n      add(L.t, 'text', { class: 'tb', x: b[0] + w / 2, y: b[1] + (b[3] ? 22 : 31), 'text-anchor': 'middle' }, b[2]);\n      if (b[3]) add(L.t, 'text', { class: 'tb', x: b[0] + w / 2, y: b[1] + 41, 'text-anchor': 'middle' }, b[3]);\n    });\n    A.forEach(function (a) {\n      if (a[2] > up) return;\n      var p = B[a[0]], q = B[a[1]], on = a[2] === up, d;\n      if (p[1] === q[1]) d = 'M' + (p[0] + w) + ' ' + (p[1] + h / 2) + 'H' + (q[0] - 12);\n      else if (p[0] === q[0]) d = 'M' + (p[0] + w / 2) + ' ' + (p[1] + h) + 'V' + (q[1] - 12);\n      else d = 'M' + (p[0] + w) + ' ' + (p[1] + h / 2) + 'H' + (q[0] - 30) + 'V' + (q[1] + h / 2) + 'H' + (q[0] - 12);\n      add(L.w, 'path', { class: on ? 'w1' : 'w0', d: d });\n      var tip = p[1] === q[1] ? 'M' + q[0] + ' ' + (q[1] + h / 2) + 'l-12 -6v12z' : p[0] === q[0] ? 'M' + (q[0] + w / 2) + ' ' + q[1] + 'l-6 -12h12z' : 'M' + q[0] + ' ' + (q[1] + h / 2) + 'l-12 -6v12z';\n      add(L.g, 'path', { class: 'arr' + (on ? ' on' : ''), d: tip });\n    });\n    if (up >= 3) add(L.t, 'text', { class: 'ta', x: 222, y: 104 }, 'gates in a loop');\n    var cap = ['', 'Transistor switches make gates.', 'Gates make adders, and adders go into the ALU.', 'Gates in a loop make a flip-flop.', 'Flip-flops make registers, counters and some RAM.', 'A clock tells the flip-flops when to change.'][up];\n    add(L.t, 'text', { class: 'tb', x: 330, y: up <= 2 ? 112 : up <= 4 ? 212 : 268, 'text-anchor': 'middle' }, cap);   // just under the boxes drawn so far\n    words.push('How switches scale into a processor, ' + up + ' of 5 stages shown. ' + cap);\n    return 282;\n  }\n\n  // ================= drawing =================\n  function draw() {\n    if (!svg) return;\n    var s = S(), ask = askOf(), sc = sceneOf(s), words = [];\n    // Answered: the canvas jumps to the state the question asked about.\n    if (wasAsk && !ask) {\n      if (wasAsk === 'Q' && sc === 'timing') { fillTo(TM.now); clockStep(); }\n      if (wasAsk === 'count' && sc === 'counter') ctPulse(s);\n      if (wasAsk === 'q' && sc === 'register') regEdge(!!s.shift);\n      if (wasAsk === 'pc' && sc === 'cpu') CPU.stage = 4;\n    }\n    wasAsk = ask;\n    arrange(s);\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var root = add(svg, 'g', {}), H = 200;\n    if (sc === 'push') H = pushScene(root, s, ask, words);\n    else if (sc === 'timing') H = timingScene(root, s, ask, words);\n    else if (sc === 'register') H = registerScene(root, s, ask, words);\n    else if (sc === 'counter') H = counterScene(root, s, ask, words);\n    else if (sc === 'memory') H = memoryScene(root, s, ask, words);\n    else if (sc === 'cpu') H = cpuScene(root, s, ask, words);\n    else if (sc === 'build') H = buildScene(root, s, ask, words);\n    else H = latchScene(root, s, ask, words);\n    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Math.round(H + 8));\n    svg.setAttribute('aria-label', words.join(' '));\n  }\n\n  // ================= controls and mounting =================\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange(s) {\n    var want = s.controls || [], sc = sceneOf(s), has = function (k, scs) { return want.indexOf(k) >= 0 && scs.indexOf(sc) >= 0; };\n    vis(bPush, has('push', ['push']));\n    vis(bClock, has('clock', ['timing', 'register', 'counter']));\n    vis(cPower, has('power', ['memory']));\n    vis(cWires, has('wires', ['memory']));\n    vis(cPart, has('part', ['cpu']));\n    vis(bStep, has('step', ['cpu']));\n    vis(bNext, has('next', ['build']));\n    var shown = [bPush, bClock, cPower, cWires, cPart, bStep, bNext].filter(function (c) { return c.el.style.display !== 'none'; }).length;\n    // Not in the latch scene: its Start button sits in the drawing, and tapping a button again undoes it.\n    vis(bAgain, shown < 2 && (s.taps !== false || card.index() === 0) && sc !== 'latch');\n  }\n  function mount(c) {\n    card = c;\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 300', width: '100%', role: 'img', 'aria-label': 'Circuits that remember, and the clock' });\n    card.fig.appendChild(svg);\n    bPush = K.button({ label: 'Push', into: card.controls, press: function () { PUSH.n++; } });\n    bClock = K.button({ label: 'Clock', into: card.controls, press: function () {\n      var sc = sceneOf(S());\n      if (sc === 'timing') { fillTo(TM.now); clockStep(); }\n      else if (sc === 'register') regEdge(!!S().shift);\n      else if (sc === 'counter') ctPulse(S());\n    } });\n    cPower = K.toggle({ id: 'power', label: 'Power on', value: true, into: card.controls });\n    cWires = K.choice({ id: 'wires', label: 'Address wires', options: [{ value: 2, label: '2 wires' }, { value: 3, label: '3 wires' }, { value: 4, label: '4 wires' }], value: 2, into: card.controls });\n    cPart = K.choice({ id: 'part', label: 'Light a part', options: [{ value: 'none', label: 'None' }, { value: 'pc', label: 'PC' }, { value: 'alu', label: 'ALU' }, { value: 'memory', label: 'Memory' }, { value: 'control', label: 'Control' },\n      { value: 'address', label: 'Address bus' }, { value: 'data', label: 'Data bus' }, { value: 'cbus', label: 'Control bus' }], value: 'none', into: card.controls });\n    bStep = K.button({ label: 'Step', into: card.controls, press: function () { if (CPU.stage >= 4) { CPU.pc += 1; CPU.stage = 0; } CPU.stage++; } });\n    bNext = K.button({ label: 'Add a stage', into: card.controls, press: function () { BD.upto = BD.upto >= 5 ? 1 : BD.upto + 1; } });\n    bAgain = K.button({ label: 'Start again', secondary: true, into: card.controls, press: function () { if (snap) restore(snap); } });\n    card.readouts.style.display = 'none';\n    var lastPower = true;\n    K.update(function () {\n      if (cPower && !cPower.get() && lastPower) MM.lost = true;\n      lastPower = cPower ? !!cPower.get() : true;\n      draw();\n    });\n    anim = K.anim({ button: false, into: card.controls, step: function (dt) {\n      if (!LT.settling || card.asking()) return false;\n      LT.clock += dt;\n      if (LT.clock < 0.6) return;\n      LT.clock = 0;\n      if (!settleOnce()) { LT.settling = false; draw(); return false; }\n      draw();\n    } });\n\n    // Known answers, worked by hand.\n    K.check('D flip-flop, worked example: D is 1, 1 and 0 at three rising edges (a dip between the first two), so Q goes 0, 1, 1, 0; a D latch follows D while E is 1', function () {\n      var keep = JSON.stringify(TM);\n      TM.D = tvals('0110 0110 0000'); TM.q0 = 0;\n      var q = tQ('d', 12), ok = q[1] === 0 && q[2] === 1 && q[4] === 1 && q[6] === 1 && q[10] === 0 && q[3] === 1;\n      TM.D = tvals('0010 0110 0000');\n      var ql = tQ('latch', 8), okl = ql[2] === 1 && ql[3] === 0 && ql[6] === 1 && ql[5] === 0;\n      TM.D = tvals('0010 0000'); var q2 = tQ('d', 10); var ok2 = q2[2] === 0 && q2[6] === 0;   // D up just after an edge, down before the next: Q stays 0\n      TM = JSON.parse(keep);\n      return ok && okl && ok2;\n    });\n    K.check('JK: J = K = 1 toggles Q 0, 1, 0, 1 at three edges; J alone sets, K alone resets, both 0 hold', function () {\n      var keep = JSON.stringify(TM);\n      TM.J = [1]; TM.K = [1]; TM.q0 = 0;\n      var q = tQ('jk', 12), tog = q[1] === 0 && q[2] === 1 && q[6] === 0 && q[10] === 1;\n      TM.J = [1]; TM.K = [0]; var set = tQ('jk', 4)[2] === 1;\n      TM.J = [0]; TM.K = [1]; TM.q0 = 1; var res = tQ('jk', 4)[2] === 0;\n      TM.J = [0]; TM.K = [0]; TM.q0 = 1; var hold = tQ('jk', 8)[6] === 1;\n      TM = JSON.parse(keep);\n      return tog && set && res && hold;\n    });\n    K.check('Two NOR gates: press S and not-Q drops to 0 first, then Q rises to 1; let go and Q holds; R resets; S and R both 1 give Q = 0 and not-Q = 0', function () {\n      var keep = JSON.stringify(LT);\n      LT.S = 1; LT.R = 0; LT.Q = 0; LT.nQ = 1; LT.first = 'nQ';\n      settleOnce(); var a = LT.Q === 0 && LT.nQ === 0;\n      settleOnce(); var b = LT.Q === 1 && LT.nQ === 0;\n      LT.S = 0; settleAll(); var c = LT.Q === 1 && LT.nQ === 0;\n      LT.R = 1; LT.first = 'Q'; settleAll(); var d = LT.Q === 0 && LT.nQ === 1;\n      LT.S = 1; settleAll(); var e = LT.Q === 0 && LT.nQ === 0;\n      LT = JSON.parse(keep);\n      return a && b && c && d && e;\n    });\n    K.check('Ripple counter: 001, 010, 011, 100 after pulses 1 to 4; back to 0000 after 16; each stage halves 50 Hz to 25, 12.5, 6.25 and 3.125 Hz; mod-10 reads 1001 after 9 pulses and clears 1010 to 0000 on the 10th', function () {\n      var keep = JSON.stringify(CT), st = { stages: 4 };\n      CT = { hist: [0], glitch: {} };\n      var seq = []; for (var p = 0; p < 4; p++) { ctPulse(st); seq.push(CT.hist[CT.hist.length - 1]); }\n      for (p = 4; p < 16; p++) ctPulse(st);\n      var back = CT.hist[CT.hist.length - 1] === 0;\n      CT = { hist: [0], glitch: {} };\n      for (p = 0; p < 9; p++) ctPulse({ mod: 10 });\n      var nine = CT.hist[CT.hist.length - 1] === 9; ctPulse({ mod: 10 });\n      var ten = CT.hist[CT.hist.length - 1] === 0 && CT.glitch[10] === 10;\n      CT = JSON.parse(keep);\n      return seq.join(',') === '1,2,3,4' && back && nine && ten && fmtHz(50 / 16) === '3.125' && fmtHz(50 / 8) === '6.25';\n    });\n    K.check('Counter diagram: each pulse is a rise then a fall, and Q0 changes only where the clock falls (pulses 1 to 4); a hidden value is drawn dashed, never as a 0 wire', function () {\n      var keep = JSON.stringify(CT), ok = true;\n      CT = { hist: [0], glitch: {} };\n      for (var p = 0; p < 4; p++) ctPulse({ stages: 4 });\n      for (var sl = 1; sl <= 8; sl++) {\n        var falls = ctClk(sl - 1) === 1 && ctClk(sl) === 0, q0moves = ctQ(sl - 1, 0) !== ctQ(sl, 0);\n        if (q0moves !== falls) ok = false;\n      }\n      CT = JSON.parse(keep);\n      var g = K.svg('g', {}), L = { w: g, t: g };\n      wire(L, [0, 0, 1, 1], null); dot(L, 0, 0, null); wire(L, [0, 0, 1, 1], 0); wire(L, [0, 0, 1, 1], 1);\n      var cls = [].map.call(g.childNodes, function (e) { return e.getAttribute('class'); }).join(',');\n      return ok && cls === 'wq,jq,w0,w1';\n    });\n    K.check('A register loads 1011 (8 + 2 + 1 = 11) at one edge; a shift register moves 1000 to 0100, 0010, 0001; 2, 3 and 4 address wires reach 4, 8 and 16 places; a fetch moves PC from 0101 to 0110', function () {\n      var keep = JSON.stringify(RG), out = [];\n      RG = { d: [1, 0, 1, 1], q: [0, 0, 0, 0], sin: 0 };\n      regEdge(false); var load = num(RG.q) === 11;\n      RG = { d: [0, 0, 0, 0], q: [1, 0, 0, 0], sin: 0 };\n      for (var k = 0; k < 3; k++) { RG.q = [RG.sin].concat(RG.q.slice(0, 3)); out.push(RG.q.join('')); }\n      RG = JSON.parse(keep);\n      return load && out.join(' ') === '0100 0010 0001' && Math.pow(2, 2) === 4 && Math.pow(2, 3) === 8 && Math.pow(2, 4) === 16 && (5 + 1).toString(2) === '110';\n    });\n  }\n\n  function restore(o) {\n    PUSH = JSON.parse(JSON.stringify(o.PUSH)); LT = JSON.parse(JSON.stringify(o.LT)); TM = JSON.parse(JSON.stringify(o.TM)); CT = JSON.parse(JSON.stringify(o.CT));\n    RG = JSON.parse(JSON.stringify(o.RG)); MM = JSON.parse(JSON.stringify(o.MM)); CPU = JSON.parse(JSON.stringify(o.CPU)); BD = JSON.parse(JSON.stringify(o.BD));\n    if (cPower) cPower.set(true, true);\n    if (cWires && o.wires) cWires.set(o.wires, true);\n    if (cPart) cPart.set(o.part || 'none', true);\n  }\n  function show(state) {\n    state = state || {};\n    var sc = sceneOf(state);\n    wasAsk = '';\n    PUSH = { n: +state.pushes || 0 };\n    if (sc === 'latch') {\n      var b = typeof state.in === 'string' ? bits(state.in, 2, '00') : [state.in && state.in.S ? 1 : 0, state.in && state.in.R ? 1 : 0];\n      LT = { S: b[0], R: b[1], Q: state.q ? 1 : 0, nQ: state.q ? 0 : 1, first: 'nQ', clock: 0, settling: false };\n      settleAll();\n    }\n    if (sc === 'timing') {\n      TM = { now: +state.slots || 0, D: tvals(state.D), J: tvals(state.J), K: tvals(state.K), q0: state.q0 ? 1 : 0, cur: { D: 0, J: 0, K: 0 } };\n      ['D', 'J', 'K'].forEach(function (n) { TM.cur[n] = tAt(TM[n], TM.now); });\n    }\n    if (sc === 'counter') {\n      CT = { hist: [0], glitch: {} };\n      var cnt = +state.count || 0, guard = 0;\n      while (CT.hist[CT.hist.length - 1] !== cnt % (state.stages === 3 ? 8 : 16) && guard++ < 40) ctPulse(state);\n    }\n    if (sc === 'register') RG = { d: bits(state.d, 4, '1011'), q: bits(state.q, 4, '0000'), sin: state.in ? 1 : 0 };\n    if (sc === 'memory') {\n      var nw = +(state.wires || 2);\n      MM = { addr: bits(state.addr != null ? state.addr : '01', 4, '01'), lost: false };\n      if (cWires) cWires.set(nw, true);\n      if (cPower) cPower.set(true, true);\n    }\n    if (sc === 'cpu') { CPU = { stage: +state.stage || 0, pc: parseInt(String(state.pc || '0101').replace(/[^01]/g, ''), 2) }; if (cPart) cPart.set(state.part || 'none', true); }\n    if (sc === 'build') BD = { upto: state.upto != null ? K.clamp(+state.upto, 1, 5) : 5 };\n    snap = { PUSH: PUSH, LT: LT, TM: TM, CT: CT, RG: RG, MM: MM, CPU: CPU, BD: BD, wires: +(state.wires || 2), part: state.part };\n    snap = JSON.parse(JSON.stringify(snap));\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: clock\n// Lesson i7: Registers, counters and processors. The panel works a register loading 1011 (= 11), a shift register\n// moving 1000 to 0100, 0010, 0001, the count for pulses 1 to 4, a 50 Hz clock halved to 3.125 Hz, 2, 3 and 4 address\n// wires, and a fetch that moves PC from 0101 to 0110. So the card's own questions use other cases: 1011 shifted\n// with 0 in (0101), the count after 0111 (1000), a 60 Hz clock as an example (3.75 Hz), and PC counting on from\n// 1011 (1100). The memory scene's wire choice stops at 4 wires, all worked on the panel, so it has no question.\n// A step's still (the read-through's picture) presses a button under the drawing as Dan would.\nfunction stillPress(label, times) {\n  var b = [].slice.call(document.querySelectorAll('.kc-controls button')).filter(function (e) { return e.textContent === label; })[0];\n  for (var i = 0; b && i < times; i++) b.click();\n}\nconst STEPS = [\n  { name: 'Four bits on one clock', mode: 'explore', section: 1,\n    text: 'How do you store a whole number, not just one bit? Put four D flip-flops side by side on one clock. That row is a [[register]].\\n\\nTap the switches, then press Clock. At the rising edge, every flip-flop copies its own input. The whole number loads at once, and stays until the next edge.',\n    read: 'How do you store a whole number, not just one bit? Put four D flip-flops side by side on one clock. That row is a [[register]].\\n\\nAt the rising edge, every flip-flop copies its own input. The whole number loads at once, and stays until the next edge.',\n    state: { scene: 'register', d: '1011', q: '0000', controls: ['clock'] },\n    still: function () { stillPress('Clock', 1); },\n    foot: 'The lamps are worth 8, 4, 2 and 1, so 1011 is 8 + 2 + 1 = 11.' },\n\n  { name: 'A shift register', mode: 'explore', section: 1,\n    text: 'Now wire each output into the next flip-flop\\'s input. That is a shift register. At each rising edge, every bit moves one place to the right.\\n\\nPress Clock and watch the 1 move along. The first flip-flop takes its new bit from the switch marked in.',\n    read: 'Now wire each output into the next flip-flop\\'s input. That is a shift register. At each rising edge, every bit moves one place to the right. The first flip-flop takes its new bit from the switch marked in.',\n    state: { scene: 'register', shift: true, q: '1000', controls: ['clock'] },\n    foot: 'One clock wire feeds all four, so every bit moves at the same edge.' },\n\n  { name: 'Shift it on', mode: 'quiz', section: 1,\n    task: 'The shift register holds 1011, and the switch marked in is 0. What does it hold after one edge?',\n    state: { scene: 'register', shift: true, q: '1011', ask: 'q' },\n    options: [\n      { label: '0101', right: true, why: 'Right. Every bit moves one place to the right. The 0 from in fills the left-hand place.' },\n      { label: '0110', why: 'That moves the bits to the left. Here each output feeds the flip-flop on its right. So the bits move right, and you get 0101.' },\n      { label: '1101', why: 'That brings the right-hand 1 round to the front. Nothing feeds it back. The new left-hand bit comes from in, which is 0.' },\n    ],\n    why: 'At each edge, every bit moves one place right.\\n1. Start: 1011.\\n2. Shift right, dropping the last 1: 101.\\n3. Add the 0 from in on the left: **0101**.',\n    foot: 'Each flip-flop copies the output on its left, all at the same edge.' },\n\n  { name: 'Flip-flops that count', mode: 'explore', section: 2,\n    text: 'How can flip-flops count pulses? Hold J and K at 1, so each one toggles. These act on the falling edge, 1 to 0. The circle at C1 marks it.\\n\\nThe clock feeds the first. Each output is the next one\\'s clock. So each one toggles when the one before it falls. Press Clock to send a pulse.',\n    read: 'How can flip-flops count pulses? Hold J and K at 1, so each one toggles. These act on the falling edge, 1 to 0. The circle at C1 marks it.\\n\\nThe clock feeds the first. Each output is the next one\\'s clock. So each one toggles when the one before it falls.',\n    state: { scene: 'counter', count: 2, controls: ['clock'] },\n    foot: 'Drawn right to left, so Q0 sits on the right, where you read the smallest bit.' },\n\n  { name: 'Seven, then?', mode: 'quiz', section: 2,\n    task: 'The count is 0111, which is 7. What is it after the next pulse?',\n    state: { scene: 'counter', count: 7, ask: 'count' },\n    options: [\n      { label: '1000', right: true, why: 'Right. Each fall clocks the next flip-flop. Q0, Q1 and Q2 all fall, and Q3 rises: 7 + 1 = 8.' },\n      { label: '0110', why: 'That flips only the first flip-flop. But Q0 falls from 1 to 0, and that fall clocks Q1. The change runs along the row, so you get 1000.' },\n      { label: '1111', why: 'That raises Q3 but keeps Q0, Q1 and Q2 at 1. The pulse toggles Q0 first, so it falls to 0. Each fall clocks the next, so Q1 and Q2 fall too, and only Q3 rises.' },\n    ],\n    why: 'Each flip-flop toggles when the one before it falls.\\n1. Q0 falls: 0110.\\n2. So Q1 falls: 0100.\\n3. So Q2 falls: 0000.\\n4. So Q3 rises: **1000**, which is 8.',\n    foot: 'Each fall from 1 to 0 is a carry into the next column, as in your adder.' },\n\n  { name: 'Each stage halves', mode: 'explore', section: 3,\n    text: 'What frequency comes out of each stage? A toggling flip-flop goes up and down once for every two pulses fed in. So its output has half the frequency fed into it. Each stage halves it again.\\n\\nThe rule: n stages divide the clock by 2ⁿ, read as 2 to the power n. Four stages give 16 counts, 0 to 15. Press Clock and compare the lines.',\n    read: 'What frequency comes out of each stage? A toggling flip-flop goes up and down once for every two pulses fed in. So its output has half the frequency fed into it. Each stage halves it again.\\n\\nThe rule: n stages divide the clock by 2ⁿ, read as 2 to the power n. Four stages give 16 counts, 0 to 15.',\n    state: { scene: 'counter', count: 12, hz: 50, controls: ['clock'] },\n    foot: 'A 50 Hz clock, as an example: 50 ÷ 16 = 3.125 Hz at the last stage.' },\n\n  { name: 'Now you: a 60 Hz clock', mode: 'quiz', section: 3,\n    task: 'Now a 60 Hz clock drives the same four stages. What frequency comes out of Q3, the last stage?',\n    state: { scene: 'counter', count: 12, hz: 60, ask: 'freq' },\n    answer: { value: 3.75, unit: 'Hz', decimals: 2, slips: [\n      { value: 30, why: 'That halves once for the whole counter. Each stage halves again. So four stages halve it four times.' },\n      { value: 15, why: 'That divides by 4, the number of stages. Four stages divide by 2⁴, which is 16, not 4.' },\n      { value: 7.5, why: 'That is Q2, after three halvings. Q3 is one more stage, so halve once more.' },\n    ] },\n    hint: 'Halve 60 once for each of the four stages.',\n    why: 'Each stage halves the frequency.\\n1. Q0: 60 ÷ 2 = 30 Hz.\\n2. Q1: 30 ÷ 2 = 15 Hz.\\n3. Q2: 15 ÷ 2 = 7.5 Hz.\\n4. Q3: 7.5 ÷ 2 = **3.75 Hz**, which is 60 ÷ 16.',\n    foot: 'The 60 Hz clock is an example value.' },\n\n  { name: 'Stop at nine', mode: 'explore', section: 3,\n    text: 'What if you want one decimal digit, 0 to 9? Ten is 1010. It is the first count with Q3 and Q1 both at 1. So an AND gate on Q3 and Q1 first gives 1 at ten. It drives every flip-flop\\'s clear input, R.\\n\\nClear inputs act at once, without waiting for an edge. So 1010 shows only as a brief spike, and the count goes 1001, then 0000. Press Clock twice to see it.',\n    read: 'What if you want one decimal digit, 0 to 9? Ten is 1010. It is the first count with Q3 and Q1 both at 1. So an AND gate on Q3 and Q1 first gives 1 at ten. It drives every flip-flop\\'s clear input, R.\\n\\nClear inputs act at once, without waiting for an edge. So 1010 shows only as a brief spike, and the count goes 1001, then 0000.',\n    state: { scene: 'counter', count: 8, mod: 10, controls: ['clock'] },\n    still: function () { stillPress('Clock', 2); },\n    foot: 'A counter with 10 counts is called mod-10. On a 50 Hz clock it starts again 50 ÷ 10 = 5 times a second.' },\n\n  { name: 'Places with addresses', mode: 'explore', section: 4,\n    text: 'Where does a processor keep lots of numbers? In memory: numbered places, each reached by its address. The address [[bus]] is a set of wires that carries it, one bit on each.\\n\\nTap an address wire to light another place. Each extra wire doubles the places, as each extra binary column does. With the power off, RAM loses its contents, and ROM keeps them.',\n    read: 'Where does a processor keep lots of numbers? In memory: numbered places, each reached by its address. The address [[bus]] is a set of wires that carries it, one bit on each.\\n\\nEach extra wire doubles the places, as each extra binary column does. With the power off, RAM loses its contents, and ROM keeps them.',\n    state: { scene: 'memory', wires: 2, mem: 'both', addr: '10', controls: ['wires', 'power'] },\n    foot: 'In a basic ROM, the bits are built in, as transistors that are there or not.' },\n\n  { name: 'One fetch', mode: 'explore', section: 5,\n    text: 'What does a processor do? It fetches an instruction from memory and carries it out. Then it fetches the next. The program counter, PC, holds the next address. The [[ALU]] does the sums.\\n\\nPress Step to walk one fetch. Pick a part to light it and the parts wired to it.',\n    read: 'What does a processor do? It fetches an instruction from memory and carries it out. Then it fetches the next. The program counter, PC, holds the next address. The [[ALU]] does the sums.\\n\\nThe address goes out on the address bus, one way. The instruction comes back on the data bus, which runs both ways.',\n    state: { scene: 'cpu', controls: ['step', 'part'] },\n    still: function () { stillPress('Step', 2); },\n    foot: 'Only the parts named here are drawn. A real processor has more.' },\n\n  { name: 'From switches to a processor', mode: 'synthesise', section: 6,\n    text: 'How do on-off switches become all this? One step at a time. Switches make gates. Gates make adders, and gates in a loop make flip-flops. Flip-flops make registers and counters. A clock says when they change.\\n\\nPress Add a stage to build it up.',\n    read: 'How do on-off switches become all this? One step at a time. Switches make gates. Gates make adders, and gates in a loop make flip-flops. Flip-flops make registers and counters. A clock says when they change.',\n    state: { scene: 'build', upto: 1, controls: ['next'] },\n    still: function () { stillPress('Add a stage', 4); },\n    foot: 'Each part is built mostly from the parts before it. The clock is the main extra.' },\n\n  { name: 'Last one: count on', mode: 'quiz', section: 5,\n    task: 'PC holds 1011, and the ALU has just acted. What does PC hold when the fetch ends?',\n    state: { scene: 'cpu', pc: '1011', stage: 3, ask: 'pc' },\n    options: [\n      { label: '1100', right: true, why: 'Right. PC goes up by 1. 1011 is 11, and 11 + 1 = 12, which is 1100.' },\n      { label: '1011', why: 'That leaves PC where it was. After each instruction, PC normally goes up by 1. That way it points at the next one.' },\n      { label: '1010', why: 'That flips only the last bit and forgets the carry. The last bit falls from 1 to 0, so it carries into the next column, as in the counter.' },\n    ],\n    why: 'PC goes up by 1, carrying as the counter does.\\n1. The right-hand 1 falls and carries: 1010.\\n2. The next 1 falls and carries: 1000.\\n3. The 0 rises to 1: **1100**, which is 12.',\n    foot: 'The program counter is a register that counts: flip-flops in a row.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Flip-flops that count",
+  "brief": "The one thing you should see is each flip-flop toggling as the one before it falls from 1 to 0, so the four outputs count up in binary, when you step the clock pulse by pulse.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "D flip-flop, worked example: D is 1, 1 and 0 at three rising edges (a dip between the first two), so Q goes 0, 1, 1, 0; a D latch follows D while E is 1",
+     "ok": true
+    },
+    {
+     "label": "JK: J = K = 1 toggles Q 0, 1, 0, 1 at three edges; J alone sets, K alone resets, both 0 hold",
+     "ok": true
+    },
+    {
+     "label": "Two NOR gates: press S and not-Q drops to 0 first, then Q rises to 1; let go and Q holds; R resets; S and R both 1 give Q = 0 and not-Q = 0",
+     "ok": true
+    },
+    {
+     "label": "Ripple counter: 001, 010, 011, 100 after pulses 1 to 4; back to 0000 after 16; each stage halves 50 Hz to 25, 12.5, 6.25 and 3.125 Hz; mod-10 reads 1001 after 9 pulses and clears 1010 to 0000 on the 10th",
+     "ok": true
+    },
+    {
+     "label": "Counter diagram: each pulse is a rise then a fall, and Q0 changes only where the clock falls (pulses 1 to 4); a hidden value is drawn dashed, never as a 0 wire",
+     "ok": true
+    },
+    {
+     "label": "A register loads 1011 (8 + 2 + 1 = 11) at one edge; a shift register moves 1000 to 0100, 0010, 0001; 2, 3 and 4 address wires reach 4, 8 and 16 places; a fetch moves PC from 0101 to 0110",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "power",
+    "wires",
+    "part"
+   ],
+   "readouts": [],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Four bits on one clock",
+      "A shift register",
+      "Shift it on",
+      "Flip-flops that count",
+      "Seven, then?",
+      "Each stage halves",
+      "Now you: a 60 Hz clock",
+      "Stop at nine",
+      "Places with addresses",
+      "One fetch",
+      "From switches to a processor",
+      "Last one: count on"
+     ],
+     "value": 0
+    },
+    {
+     "id": "power",
+     "kind": "toggle",
+     "label": "Power on",
+     "options": [
+      false,
+      true
+     ],
+     "value": true,
+     "shown": false
+    },
+    {
+     "id": "wires",
+     "kind": "choice",
+     "label": "Address wires",
+     "options": [
+      2,
+      3,
+      4
+     ],
+     "labels": [
+      "2 wires",
+      "3 wires",
+      "4 wires"
+     ],
+     "value": 2,
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "part",
+     "kind": "choice",
+     "label": "Light a part",
+     "options": [
+      "none",
+      "pc",
+      "alu",
+      "memory",
+      "control",
+      "address",
+      "data",
+      "cbus"
+     ],
+     "labels": [
+      "None",
+      "PC",
+      "ALU",
+      "Memory",
+      "Control",
+      "Address bus",
+      "Data bus",
+      "Control bus"
+     ],
+     "value": "none",
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Push",
+    "Clock",
+    "Step",
+    "Add a stage",
+    "Start again",
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc7",
+     "answer": 3.75,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 3
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:48:33.990Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Three claims too general: 'each one toggles only when all before it are 1' holds for a binary up-counter, not every synchronous counter; transistors there-or-not is mask ROM only (flash and EEPROM store charge); 'nothing new appears' ignores the clock's own oscillator."
+   },
+   {
+    "path": "practice.text",
+    "problem": "The reset changes the flip-flops between clock edges, which clashes with i6's rule that Q changes only at an edge unless Dan is told why. Added one line: the gate drives the clear inputs, which act at once."
+   }
+  ],
+  "notes": [
+   {
+    "path": "explain.text",
+    "problem": "Checked: 1011 = 11; ripple count 000, 001, 010, 011, 100 on falling edges; 50 → 25, 12.5, 6.25, 3.125 Hz = 50 ÷ 16; 2, 3, 4 address wires give 4, 8, 16 places (0 to F); PC 0101 → 0110. Falling edge is said in one line. 'ROM keeps its data' is sound reasoning."
+   },
+   {
+    "path": "practice.text",
+    "problem": "Mod-N name and the reset gate are standard textbook knowledge and hedged as 'Textbooks call/add'. Mod-10 needs four flip-flops (8 too few, 16 enough), resets at 1010, counts 0000 to 1001, restarts 5 times a second at 50 Hz: all correct."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

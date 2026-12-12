@@ -1,0 +1,218 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "230 V mains peaks at 325 V; one diode averages 0.318 × 325 = 103 V, a bridge 0.637 × 325 = 207 V",
+        "ok": true
+      },
+      {
+        "label": "A three-phase bridge on 400 V averages 1.35 × 400 = 540 V (its bare bumps really do), and sits near 1.41 × 400 = 564 V smoothed at light load; thyristors at 60° give 270 V and at 90° nothing",
+        "ok": true
+      },
+      {
+        "label": "A bridge on 50 Hz ripples at 100 Hz: 2 A from 10 000 µF sags 2 ÷ (100 × 0.01) = 2 V (Q = 2 × 0.01 = 0.02 C); 1 A on 4700 µF about 2.1 V; doubling C halves it",
+        "ok": true
+      },
+      {
+        "label": "On the negative half-cycle D2 and D3 carry the current, on the positive D1 and D4; one diode passes nothing on the negative half",
+        "ok": true
+      },
+      {
+        "label": "Smoothed, the trace sags no more than the ripple rule says (it errs a little high), the diodes conduct only near the peaks, and a 230 V bridge with 2 A on 10 000 µF reads about 323 V",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "C",
+      "alpha",
+      "I",
+      "rect",
+      "cap"
+    ],
+    "readouts": [
+      "avg",
+      "peak",
+      "ripple",
+      "f",
+      "gap",
+      "Q"
+    ],
+    "outputs": [
+      "avg",
+      "peak",
+      "ripple",
+      "f",
+      "gap",
+      "Q"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "One diode",
+          "Four diodes, two at a time",
+          "Which two now?",
+          "Six diodes, six bumps",
+          "Smoothing",
+          "Near the peak",
+          "Working out the ripple",
+          "Now you: a smaller capacitor",
+          "Fire later",
+          "Fired at 30°",
+          "Put it together",
+          "Ripple at 50 Hz"
+        ],
+        "value": 0
+      },
+      {
+        "id": "C",
+        "kind": "control",
+        "label": "Capacitor C",
+        "min": 100,
+        "max": 10000,
+        "step": null,
+        "log": true,
+        "value": 1000,
+        "shown": false,
+        "snap": [
+          100,
+          220,
+          470,
+          1000,
+          2200,
+          4700,
+          10000
+        ]
+      },
+      {
+        "id": "alpha",
+        "kind": "control",
+        "label": "Firing angle α",
+        "min": 0,
+        "max": 90,
+        "step": 5,
+        "log": false,
+        "value": 0,
+        "shown": false
+      },
+      {
+        "id": "I",
+        "kind": "control",
+        "label": "Load current I",
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5,
+        "log": false,
+        "value": 2,
+        "shown": false
+      },
+      {
+        "id": "rect",
+        "kind": "choice",
+        "label": "Rectifier",
+        "options": [
+          "half",
+          "bridge",
+          "three",
+          "thyristor"
+        ],
+        "labels": [
+          "1 diode",
+          "Bridge",
+          "3-phase",
+          "Thyristors"
+        ],
+        "value": "half",
+        "index": 0,
+        "shown": true
+      },
+      {
+        "id": "cap",
+        "kind": "toggle",
+        "label": "Smoothing capacitor in",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc6",
+        "answer": 324,
+        "accept": [
+          323,
+          325
+        ],
+        "ok": true
+      },
+      {
+        "id": "kc8",
+        "answer": 10,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc10",
+        "answer": 468,
+        "accept": [
+          470
+        ],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "C = 3162.277660168379",
+    "alpha = 67.5",
+    "I = 3.875",
+    "rect = \"bridge\"",
+    "cap = true",
+    "pressed \"Play\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/power-electronics/i4.a3-1280-light.png",
+    "/home/user/Study-App/build/electrical/power-electronics/i4.a3-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/power-electronics/i4.a3-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/power-electronics/i4.a3-1280-dark.png",
+    "/home/user/Study-App/build/electrical/power-electronics/i4.a3-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/power-electronics/i4.a3-1280-dark-end.png"
+  ]
+}

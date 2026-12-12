@@ -1,0 +1,572 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:56:04.961Z",
+ "startedAt": "2026-12-12T23:56:04.961Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i6",
+  "title": "Inverters: building AC from DC",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the current turn into a near-sine when you vary the pulse widths.",
+   "title": "Building a sine from pulses",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Continue.\n\nAt the top is the circuit. The DC supply is on the left. It is taken as 540 V, the DC a three-phase bridge makes from 400 V. On some steps you see an H-bridge. It is four switches in the shape of an H, with the motor winding across the middle. The switches stand for IGBTs. On other steps you see one leg: a top switch and a bottom switch. The winding joins the point between them. Its other end goes to the middle of the DC supply, drawn as two capacitors. On one step, three legs feed a motor's U, V and W.\n\nA switch drawn closed is on. The path the current takes is drawn bold on a pale band, with an arrow for its direction. A short from plus to minus is drawn in red.\n\nBelow is a scope. On some steps it shows the two gate signals, top and bottom. A label marks the dead time between them. Real dead times are far shorter. On other steps it shows the sine the control circuit wants and a fast triangle wave. While the sine sits above the triangle, the leg's top switch is on.\n\nUnder them are the leg's pulses, marked 0, 270 and 540 V. Each pulse is as high as the DC supply, and only its width changes. On some steps a short bar shows each pulse's average, and a line joins the bars. That line traces a sine. One pulse may be shaded. Then the readouts give its duty, its average and how far it sits from the middle.\n\nOn the last steps, the motor current is drawn over the pulses. The winding is an inductor, so its current cannot jump. It follows the average, as a near-sine with a small ripple. On one step the bridge only swaps over every half-cycle, with no change of width. Then the current ramps up and down in a zigzag.",
+   "ignores": "The switches are perfect: they switch instantly and drop no voltage when on. The DC supply holds perfectly steady. The pulses are drawn far fewer and wider than real ones, so you can see each one. The scope draws 12 pulses in each 50 Hz cycle. A real drive switching at 2 kHz to 10 kHz puts 40 to 200 pulses in each 50 Hz cycle. The dead time is drawn far wider than real. The motor is drawn as a coil with some resistance. A real motor also makes a voltage of its own as it turns. Each real IGBT has a diode beside it. The diode gives the motor current a path when a switch turns off. The picture leaves the diodes out.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Switches in an H-bridge",
+     "value": 4,
+     "kind": "constant"
+    },
+    {
+     "label": "Swaps in one AC cycle",
+     "value": 2,
+     "kind": "constant"
+    },
+    {
+     "label": "Example output frequency, in hertz",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Swaps a second for 50 Hz",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "UK three-phase supply, line volts",
+     "value": 400,
+     "kind": "constant"
+    },
+    {
+     "label": "DC supply: a three-phase bridge on 400 V, in volts",
+     "value": 540,
+     "kind": "computed"
+    },
+    {
+     "label": "Duty cycle at the zero crossing, in %",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Example duty cycle at the top of the sine, in %",
+     "value": 80,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example quarter-time duty cycle",
+     "value": 0.25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Average at a quarter of the time, in volts",
+     "value": 135,
+     "kind": "computed"
+    },
+    {
+     "label": "Duty cycle at the bottom of the sine, in %",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Average at 50% duty, in volts",
+     "value": 270,
+     "kind": "computed"
+    },
+    {
+     "label": "Average at 80% duty, in volts",
+     "value": 432,
+     "kind": "computed"
+    },
+    {
+     "label": "Average at 20% duty, in volts",
+     "value": 108,
+     "kind": "computed"
+    },
+    {
+     "label": "Swing either side of the middle, in volts",
+     "value": 162,
+     "kind": "computed"
+    },
+    {
+     "label": "Now-you duty cycle, in %",
+     "value": 70,
+     "kind": "assumed"
+    },
+    {
+     "label": "Average at 70% duty, in volts",
+     "value": 378,
+     "kind": "computed"
+    },
+    {
+     "label": "Height above the middle at 70% duty, in volts",
+     "value": 108,
+     "kind": "computed"
+    },
+    {
+     "label": "Lowest industrial switching frequency, in kHz",
+     "value": 2,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Highest industrial switching frequency, in kHz",
+     "value": 10,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Example switching frequency, in kHz",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Reactance for the pulses over that for the sine",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Pulses in a 50 Hz cycle at 2 kHz",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Pulses in a 50 Hz cycle at 10 kHz",
+     "value": 200,
+     "kind": "computed"
+    },
+    {
+     "label": "Highest drive output frequency, about, in hertz",
+     "value": 100,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Switches in a three-phase inverter",
+     "value": 6,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Legs in a three-phase inverter",
+     "value": 3,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Gap between the three sines, in degrees",
+     "value": 120,
+     "kind": "constant"
+    },
+    {
+     "label": "Example duty cycle with every pulse the same width, in %",
+     "value": 75,
+     "kind": "assumed"
+    },
+    {
+     "label": "Average at 75% duty, in volts",
+     "value": 405,
+     "kind": "computed"
+    },
+    {
+     "label": "Example pulse rate, pulses a second",
+     "value": 5000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example pattern repeat rate, in hertz",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example duty at the top with a bigger swing, in %",
+     "value": 90,
+     "kind": "assumed"
+    },
+    {
+     "label": "Average at 90% duty, in volts",
+     "value": 486,
+     "kind": "computed"
+    },
+    {
+     "label": "Height above the middle at 90% duty, in volts",
+     "value": 216,
+     "kind": "computed"
+    },
+    {
+     "label": "Pulses drawn in each 50 Hz cycle",
+     "value": 12,
+     "kind": "assumed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "An inverter makes AC from a DC supply, using fast switches. The switches join the load to the DC one way round, then the other way round. So the current through the load keeps reversing. The switches also turn on and off many times in each cycle. Changing how long each one stays on shapes the average voltage into a sine.[^3] A motor smooths those pulses, so its current comes out close to a sine.[^4]\n\n**1. Swap the leads: AC from a DC supply**\nHow could you make AC from a battery by hand? Join a lamp to it, then swap the two leads over. Now the current flows the other way. Keep swapping, and you have AC. One cycle takes two swaps, so 50 Hz needs 100 swaps a second.\nAn inverter does the swapping with four switches, set out in the shape of an H. The load sits across the middle bar. This is an [[H-bridge]].[^5]\n1. Turn on top left and bottom right. Current flows left to right through the load.\n2. Turn on top right and bottom left. Current flows right to left.\nIn a drive, the switches are usually IGBTs.[^6] Unlike a thyristor, an IGBT turns off on command.[^7]\n\n**2. The one rule in each leg: never both on**\nLook at one upright of the H. It is two switches in series across the DC supply, with the load joined between them. This is a leg.\nWhat if both switches in a leg were on at once? They would short plus straight to minus.\nSo the control circuit turns one switch off, waits a moment, then turns its partner on. That short wait, with both off, is the [[dead time]].[^8]\nWith the top switch on, the leg's output sits at plus. With the bottom switch on, it sits at minus. So its output is a string of pulses, each as high as the DC supply.\n\n**3. Each pulse's width sets its average**\nSwapping in plain halves gives a square wave, not a sine. So how can on-off switches make a smooth wave?\nStart with the duty cycle from the buck converter. It is the share of each switching cycle that a switch is on. Measured from the DC minus, the average over one cycle is the duty cycle times the DC voltage.[^9]\nThe rule to remember: average = D × Vdc. Read it as \"the average equals the duty cycle times the DC supply voltage\". D goes in as a decimal, so 50% is 0.5.\nTake 540 V, the DC a three-phase bridge makes from a 400 V supply, as in lesson 4. A pulse on for a quarter of the time averages 0.25 × 540 = 135 V. A wider pulse gives a higher average.[^10]\n\n**4. Make the widths follow a sine**\nNow change the width pulse by pulse. Make the pulses wide near the top of the sine and narrow near the bottom.[^11] Then the averages rise and fall like a sine.[^12]\nHow does the control circuit pick each width? It compares the sine it wants with a fast triangle wave.[^13] While the sine sits above the triangle, the leg's top switch is on. Near the sine's top, it sits above most of each triangle. So the pulse there is wide. This is [[sinusoidal PWM]].\nHow often the pattern repeats sets the output frequency. Repeat it 50 times a second, and you get 50 Hz. How far the widths swing sets the output voltage.[^14]\n\n**5. Worked example: one leg's average**\nUse the same 540 V DC supply. Find one leg's average at three moments, measured from the DC minus.\n1. Write the rule: average = D × 540 V.\n2. Try the zero crossing. The sine sits halfway up the triangle there, so the top switch is on half the time: D = 50%. Average = 0.5 × 540 = 270 V, the middle of the supply.\n3. Try the top, say D = 80%. Average = 0.8 × 540 = 432 V, 162 V above the middle.\n4. Try the bottom, the mirror image: D = 20%. Average = 0.2 × 540 = 108 V, 162 V below the middle.\nSo the average swings 162 V either side of the middle. That swing is the AC the leg makes.\nNow you: at D = 70%, where is the average? Answer: 0.7 × 540 = 378 V, 108 V above the middle.\n\n**6. The motor smooths the current**\nThe voltage at the motor is still pulses at the full DC voltage.[^15] So why is the current smooth?\nA motor winding acts as an inductor.[^14] Its reactance rises in step with frequency, as with any coil on AC. Only that fact matters here, not the formula.\nIndustrial drives switch at about 2 kHz to 10 kHz.[^1] Say 5 kHz, beside a 50 Hz sine. The pulse rate is 5,000 ÷ 50 = 100 times the sine's. So the winding's reactance is 100 times bigger for the pulses.\nSo the fast pulsing drives only a little current. The slow sine drives most of it.[^16] The current comes out close to a sine, with a small ripple.[^4]\nA three-phase inverter has three legs and six switches.[^2] Each leg follows its own sine, and the three sines sit 120° apart.\n\n**Pulses whose widths follow a sine give a sine-shaped average, and the motor smooths its current into a near-sine.[^14]**"
+  },
+  "analogy": {
+   "text": "Think of the energy regulator on a cooker hob. It does not turn the ring down. It switches the ring fully on, then fully off, over and over. On a low setting the on-times are short. On a high setting they are long. The pan heats slowly, so it follows the average, not each burst. Turn the knob slowly up and down, and the pan's heat rises and falls with it. An inverter does the same with voltage, thousands of times a second. The motor's winding plays the part of the slow pan.",
+   "breaks": "The pan can only be heated. When the ring is off, it cools by itself. An inverter pushes the current both ways, because the bridge can reverse the voltage. And a motor makes a voltage of its own as it turns, which a pan never does."
+  },
+  "practice": {
+   "text": "**Safety first.** The DC side of an inverter can stay live after you isolate the AC. A battery feeding it must be isolated too. Capacitors can hold their charge, so wait the time marked on the equipment. Then prove it dead with a suitable meter before you touch it.\n\n**What to expect at an inverter's output**\n- The voltage at each output is a string of pulses, each as high as the DC supply.\n- The pulse rate is the switching frequency, about 2 kHz to 10 kHz on an industrial drive.[^1]\n- The pulses are widest near the sine's peaks and narrowest near its troughs.\n- The motor current is close to a sine, with a small ripple at the pulse rate.\n- How often the pattern of widths repeats is the output frequency.\n\n**Rules of thumb:** wider pulses, more volts. A faster pattern, more hertz. The pulses stay as high as the DC supply. Only their width changes.[^14]\n\n**Worked example:** a pump drive's inverter runs from 540 V DC, made from a 400 V supply. It switches at 4 kHz. At one moment a pulse is on for 100 µs. Find the average voltage there.\n1. Find the time for one switching cycle: 1 ÷ 4,000 = 0.00025 s, which is 250 µs.\n2. Find the duty cycle: D = 100 ÷ 250 = 0.4.\n3. Find the average: 0.4 × 540 = 216 V, measured from the DC minus.\n4. Compare it with the middle: 270 − 216 = 54 V below the middle.\nSo at that moment the sine is in its negative half, 54 V below the middle.\n\n**Common mistakes**\n- Expecting a sine of voltage at the output. The voltage is pulses. Only the average and the motor current are close to a sine.\n- Expecting lower pulses at a low output voltage. The pulses stay as high as the DC supply. Only their width changes.\n- Mixing up the switching frequency with the output frequency. The pulses come thousands of times a second. The sine runs from a few hertz up to about 100 Hz.[^1]\n- Treating a leg's two switches as free to be on together. That shorts the DC supply, which is why the dead time is there.\n- Forgetting that the motor does the smoothing. Without its inductance, the current would pulse like the voltage.[^14]"
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Power Analysis of PWM Motor Drives | Tektronix",
+    "url": "https://tek.com/document/application-note/power-analysis-pwm-motor-drives",
+    "quote": "As industrial drives operate with an output frequency from a few Hertz up to about 100 Hz, they use a carrier frequency in the range of 2 kHz up to about 10 kHz."
+   },
+   {
+    "n": 2,
+    "title": "Pulse width modulation inverters | IEEE Technology Navigator",
+    "url": "http://technav.ieee.org/topic/pulse-width-modulation-inverters",
+    "quote": "The three-phase voltage source inverter (VSI) consists of six semiconductor switches, typically IGBTs or silicon carbide MOSFETs, arranged in three half-bridge legs connected to a common DC bus."
+   },
+   {
+    "n": 3,
+    "title": "Pulse width modulation inverters | IEEE Technology Navigator",
+    "url": "http://technav.ieee.org/topic/pulse-width-modulation-inverters",
+    "quote": "convert a DC voltage into a controlled AC output by switching semiconductor devices on and off at high frequency and varying the duration of the on-state pulses to shape the average output voltage waveform."
+   },
+   {
+    "n": 4,
+    "title": "Power Analysis of PWM Motor Drives | Tektronix",
+    "url": "https://tek.com/document/application-note/power-analysis-pwm-motor-drives",
+    "quote": "This results in the current drawn by the motor being approximately sinusoidal in shape."
+   },
+   {
+    "n": 5,
+    "title": "Sine PWM and its Realization — Lesson 37 (DC to AC Converters) — NPTEL",
+    "url": "https://archive.nptel.ac.in/content/storage2/courses/108105066/PDF/L-37(DP)(PE)%20((EE)NPTEL).pdf",
+    "quote": "The single-phase full bridge is also called as H-bridge because of its resemblance with the letter ‘H’."
+   },
+   {
+    "n": 6,
+    "title": "Technical note What is A VFD? — ABB",
+    "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+    "quote": "Today’s inverters use Insulated Gate Bipolar Transistors (IGBTs) to switch the DC bus on and off at specific intervals."
+   },
+   {
+    "n": 7,
+    "title": "insulated-gate bipolar transistor (IGBT) | JEDEC",
+    "url": "https://www.jedec.org/standards-documents/dictionary/terms/insulated-gate-bipolar-transistor-igbt",
+    "quote": "The IGBT is similar in basic structure to an MOS-gated thyristor but exhibits a fundamental operational difference in that it maintains gate control, i.e., it does not latch, over a wide range of collector current and collector-emitter voltage."
+   },
+   {
+    "n": 8,
+    "title": "Pulse width modulation inverters | IEEE Technology Navigator",
+    "url": "http://technav.ieee.org/topic/pulse-width-modulation-inverters",
+    "quote": "dead-time intervals are inserted between the turn-off of one switch and the turn-on of its complement to prevent a shoot-through short circuit across the DC bus."
+   },
+   {
+    "n": 9,
+    "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+    "quote": "The series of square wave pulses is filtered and provides a DC output voltage that is equal to the peak pulse amplitude multiplied times the duty cycle (duty cycle is defined as the switch ON time divided by the total period)."
+   },
+   {
+    "n": 10,
+    "title": "Technical note What is A VFD? — ABB",
+    "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+    "quote": "The longer the power device remains on, the higher the output voltage. The less time the power device is on, the lower the output voltage"
+   },
+   {
+    "n": 11,
+    "title": "1 INTRODUCTION — Natural Resources Canada (Variable frequency drives)",
+    "url": "https://natural-resources.canada.ca/sites/nrcan/files/energy/pdf/energystar/variable-frequency-drives-eng.pdf",
+    "quote": "The output voltage is turned on and off at a high frequency, with the duration of on-time, or width of the pulse, controlled to approximate a sinusoidal waveform."
+   },
+   {
+    "n": 12,
+    "title": "Power Analysis of PWM Motor Drives | Tektronix",
+    "url": "https://tek.com/document/application-note/power-analysis-pwm-motor-drives",
+    "quote": "You will notice that the average voltage presented to the motor winding is approximately sinusoidal."
+   },
+   {
+    "n": 13,
+    "title": "Pulse width modulation inverters | IEEE Technology Navigator",
+    "url": "http://technav.ieee.org/topic/pulse-width-modulation-inverters",
+    "quote": "Sinusoidal PWM generates the duty cycles for each inverter leg by comparing a sinusoidal reference waveform to a triangular carrier."
+   },
+   {
+    "n": 14,
+    "title": "VFDs from the inside out - Control Engineering",
+    "url": "https://www.controleng.com/vfds-from-the-inside-out/",
+    "quote": "Varying the width of the fixed-amplitude pulses controls effective voltage. This pulse width modulation scheme works because the motor is a large inductor that does not allow current to pulse like the voltage."
+   },
+   {
+    "n": 15,
+    "title": "Siemens Standard Drives Application Handbook — Siemens",
+    "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+    "quote": "By varying the on and off time of the IGBTs the desired current can be generated, but the output voltage is still a series of square wave pulses."
+   },
+   {
+    "n": 16,
+    "title": "Power Analysis of PWM Motor Drives | Tektronix",
+    "url": "https://tek.com/document/application-note/power-analysis-pwm-motor-drives",
+    "quote": "As an inductor has higher impedances to higher frequencies, most of the current drawn by the motor is due to the lower frequency components in the PWM output waveshape"
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: converter -->\n<style>\n/* The converter bench's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ts { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 600; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 24px; font-weight: 800; fill: var(--k-ink); }\n#scene .trule { font-size: 19px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tlet { font-size: 28px; font-weight: 800; fill: var(--k-ink); }\n#scene .pill { fill: var(--k-bg); }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .wire.on { stroke: var(--k-accent2); stroke-width: 3.4; }\n#scene .lead { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .warm { fill: var(--k-fill2); }\n#scene .glow { fill: var(--k-fill2); }\n#scene .heatw { fill: none; stroke: var(--k-amber-line); stroke-width: 2.4; stroke-linecap: round; }\n#scene .lampx { stroke: var(--k-ink); stroke-width: 2.2; stroke-linecap: round; }\n#scene .solid { fill: var(--k-ink); }\n#scene .hollow { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; stroke-linejoin: round; }\n#scene .sym { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }\n#scene .sym.on { stroke: var(--k-accent2); stroke-width: 3; }\n#scene .symf { fill: var(--k-ink); }\n#scene .symf.on { fill: var(--k-accent2); }\n#scene .node { fill: var(--k-ink); }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .arr { fill: var(--k-accent); }\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .tick { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .curve { fill: none; stroke: var(--k-accent2); stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }\n#scene .curve2 { fill: none; stroke: var(--k-accent); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }\n#scene .faint { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 5 4; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n#scene .hold { stroke: var(--k-accent); stroke-width: 1.6; stroke-dasharray: 6 4; }\n#scene .opt { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .cursor { stroke: var(--k-accent2); stroke-width: 1.6; }\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .cover { fill: var(--k-accent2); }\n#scene .halo { stroke: var(--k-bg); stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }\n#scene .avg { stroke: var(--k-ink); stroke-width: 1.8; stroke-dasharray: 7 5; }\n#scene .curve3 { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-linejoin: round; }\n#scene .capp { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: butt; }\n#scene .capp.on { stroke: var(--k-accent2); }\n#scene .res.on { stroke: var(--k-accent2); stroke-width: 3; }\n#scene .coil { fill: none; stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }\n#scene .coil.on { stroke: var(--k-accent2); stroke-width: 3.2; }\n#scene .wire.bad { stroke: var(--k-warn); stroke-width: 3.4; }\n#scene .band { fill: var(--k-fill2); fill-opacity: 0.55; }\n#scene .seg { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }\n#scene .tri2 { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-linejoin: round; }\n#scene .motor { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n/* Lit parts (12 Dec): a wide pale band behind each lit wire and part, the heavier line on top. */\n#scene .lith { fill: none; stroke: var(--k-fill1); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }\n#scene .lithf { fill: var(--k-fill1); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The converter bench: Module 11's canvas for lessons i5 and i6 (Electronics and power electronics) =====\n   Switches, a coil and a scope. Five circuits, each over a scope whose playhead sweeps it; the parts carrying\n   current at the playhead's moment light up, and a switch is drawn closed while it is on.\n   DC-DC (four switching cycles on the scope, slowed right down): the buck (24 V in: switch, diode from the negative\n   line, series coil, capacitor and load; Vout = D × Vin), the boost (5 V in: the coil on the input side, the switch\n   across the line, a diode to the output; Vout = Vin ÷ (1 − D)) and the buck-boost (24 V in: the coil across the\n   line, the diode reversed, the output the other way up; Vout = −Vin × D ÷ (1 − D)). Traces: the pulses after the\n   switch (the buck's dashed average), the coil's current (its shape: up while the switch is on, down while off),\n   and the output voltage, nearly steady.\n   Inverters (two cycles at 50 Hz on the scope): an H-bridge of four IGBTs (drawn as switches) on a 540 V DC supply\n   with a motor winding across the middle, and one inverter leg (two switches, its output to the winding, which\n   returns to the middle of the DC supply through two capacitors; the return half lights with the leg). The scope\n   shows the sine the control circuit wants against a fast triangle (or a flat level for a fixed duty), the leg's pulses (each as high as the DC supply), each pulse's average\n   joined into a line, and the motor current smoothing into a near-sine with a small ripple. Optional gate traces\n   show the dead time; one leg can be shown shorted plus to minus.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file). Sliders take {min, max, step, value}:\n     D       the duty cycle in % (default 10 to 90 in 5 steps, opening on 50)\n     m       inverter: how far the pulse widths swing, in % (default 0 to 100 in 5 steps, opening on 60: widths 20 to 80 %)\n     fo      inverter: the output frequency in Hz, how often the pattern repeats (default 10 to 100 in 5 steps, opening 50)\n   and plain numbers: Vin (buck and buck-boost input, default 24 V), VinB (boost input, default 5 V), Vdc (the\n   inverter's DC supply, default 540 V: a three-phase bridge on 400 V), fc (the drawn pulse rate in Hz, default 600:\n   12 pulses each 50 Hz cycle, far fewer than a real drive's), tau (the winding's L ÷ R in ms, default 15.9).\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     topo       'buck' (default) | 'boost' | 'buckboost' | 'hbridge' | 'leg'\n     D, m, fo   set on entering the step (left out: kept as they were)\n     controls   what Dan may use (two sliders at most): any of 'D', 'm', 'fo', 'topo' (Buck / Boost / Buck-boost),\n                'pair' (H-bridge, manual: which switches are on). Defaults: DC-DC ['D']; leg ['m'] (['D'] with pwm\n                'fixed'); H-bridge ['pair'] when manual, else ['fo']. The first step must show at least one control.\n     readouts   the card's readouts (they show \"?\" while a question is open): DC-DC 'Vout' (output voltage, by the\n                rule); inverter 'Dat' (the duty of the pulse at the marked moment), 'avg' (its average, D × Vdc, from\n                the DC minus), 'swing' (that average above or below the middle, Vdc ÷ 2), 'n' (pulses in each cycle).\n                Default none. (The DC-DC traces' scales fit each duty: a round figure above the largest voltage.)\n     rule       a rule line above the scope with this step's numbers put in (its result is a readout): 'buck'\n                (Vout = D × Vin), 'boost' (Vout = Vin ÷ (1 − D)), 'buckboost' (Vout = −Vin × D ÷ (1 − D)), 'leg'\n                (average = D × Vdc, at the marked moment). While a question is open: the rule alone with \"= ?\".\n     scope      false: the circuit alone (a short picture). 'ask': the scope hides only while a question is open (so\n                the pulses' width cannot give D away), then shows. Default true.\n     hold       DC-DC: where the playhead rests while a question is open or motion is off (the still pictures):\n                'on' (default: the middle of the switch's on-time) | 'off' (the middle of its off-time, when the coil's\n                current loops round through the diode and the load)\n     still      true: the playhead stays at its resting point (DC-DC: `hold`; inverters: `at`), a frozen moment, so a\n                step can show the switch on without showing what happens when it opens. Default false: it sweeps.\n     inverter keys:\n     drive      H-bridge: 'manual' (a pair stays on, chosen by `pair`), 'square' (it swaps every half-cycle, no change\n                of width: the winding gets a square wave and its current zigzags) or 'spwm' (default: the widths follow a\n                sine, plus and minus the DC supply)\n     pair       H-bridge, manual: 'a' (top left and bottom right: current left to right through the winding, default)\n                | 'b' (top right and bottom left: right to left)\n     pwm        leg: 'sine' (default: sinusoidal PWM, sine against triangle) | 'fixed' (every pulse the same width, D:\n                a flat level against the triangle)\n     three      leg: true draws three legs (six switches) feeding a motor's U, V and W, and the three sines 120° apart\n     gates      leg: true shows the two gate signals (top, bottom) in place of the sine and triangle, with the dead time\n                after each change drawn wider than real so it can be seen; the playhead opens both switches there\n     avgs       true: each pulse's average drawn as a short bar, joined by a line (default false)\n     current    true: the motor current drawn over the pulses (shape only, no scale) (default false)\n     at         the marked moment in ms (0 to 40): the readouts read its pulse, which is shaded when `at` is set or a\n                'Dat', 'avg' or 'swing' readout or question is on the step (default 5, the top of\n                the sine at 50 Hz; 0 or 10 a zero crossing, 15 the bottom). The playhead rests there while a question\n                is open or motion is off.\n     short      true: both switches of one leg on at once, the DC supply shorted plus to minus, drawn red with a warning\n     ask        what the open question asks, shown as \"?\" (all readouts show \"?\" too): DC-DC 'Vout' (the output trace,\n                the average line and the scales' figures hide; for a boost or buck-boost the pulses hide too) | 'iL'\n                (the coil current hides) | 'pulses'; inverter 'avg' | 'Dat' | 'swing' (the averages hide; the marked\n                pulse stays shaded) | 'current' (the current hides) | 'dir' (the winding's current arrow hides) |\n                'short' (the short's path and warning hide); any slider's id hides that slider.\n   Fitting a laptop (about 650 px): the picture is about 560 × 400 with the scope (DC-DC three traces, inverters two),\n   about 560 × 180 without; with the scope show two controls and one row of readouts at most.\n   Lit parts (12 Dec, after review): in the app --k-accent2 resolves to the ink colour, so a heavier line alone shows\n   nothing. Every lit wire, coil, closed switch, conducting diode, capacitor and load gets a wide pale band in --k-fill1\n   drawn behind it (a 17-unit stroke under wires, coils and closed switch blades; a rounded box behind a diode, the\n   capacitor and the load), with the heavier --k-accent2 line on top. Only the real path lights: in the boost and the\n   buck-boost, while the switch is on, the capacitor alone feeds the load, so the run from the diode to the capacitor\n   is dark; in the buck, the run from the switch to the diode's node is dark while the coil's current loops round. The bands live in one group drawn first, so they\n   never cover a symbol. This holds for the inverters too (W, blade, coilH, capV); a shorted path stays red, unbanded.\n   The inverter traces are thinned before drawing (Ramer-Douglas-Peucker, within 0.15 units of every sample): the same\n   picture with far fewer points, so a lesson's still guide stays under the 250 KB document limit (i6, 12 Dec). The\n   DC-DC traces are drawn unthinned, as before.\n*/\nconst CANVAS = (function () {\n  var NP = 4, NDC = 400;          // DC-DC: four switching cycles, 400 samples\n  var TW = 40, DT = 0.02;         // inverters: 40 ms (two cycles at 50 Hz), sampled every 0.02 ms\n  var PLAY_DC = 8, PLAY_INV = 12; // seconds the playhead takes to cross (drawing pace only)\n  var RIP = 1.44;                 // the coil current's ripple: R × T ÷ L, so the current never falls to zero at 10 %\n  var DEAD = 0.08;                // the dead time drawn, as a share of a pulse period (far wider than real)\n\n  var cfg, card, svg, art, anim, last = null;\n  var C = {}, RO = {};\n  var tcur = 0;\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  // The circuit: the Converter choice holds the DC-DC three; an inverter comes from the step's state (or p.inv in a check:\n  // 'hbridge', 'leg', or 'dc' to read the choice alone).\n  function topoOf(p) {\n    var st = p.inv ? (p.inv === 'dc' ? '' : p.inv) : S().topo;\n    if (st === 'hbridge' || st === 'leg') return st;\n    return ['buck', 'boost', 'buckboost'].indexOf(p.topo) >= 0 ? p.topo : 'buck';\n  }\n  function isDC(t) { return t === 'buck' || t === 'boost' || t === 'buckboost'; }\n  function quiet() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('k-testing'); }\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function polyline(pts) { return pts.map(function (q, i) { return (i ? 'L' : 'M') + r1(q[0]) + ' ' + r1(q[1]); }).join(''); }\n  // The inverter traces are sampled far finer than they are drawn (2000 samples across a 410-unit scope), so each one\n  // keeps only the points it needs to stay within 0.15 units of every sample (Ramer-Douglas-Peucker): a flat run keeps\n  // its ends, a jump keeps both sides. The picture looks the same and a dossier still of a step stays small. The DC-DC\n  // traces (400 samples) are drawn as they were.\n  function thin(pts, eps) {\n    var n = pts.length;\n    if (n < 3) return pts;\n    var keep = new Array(n), stack = [[0, n - 1]];\n    keep[0] = keep[n - 1] = true;\n    while (stack.length) {\n      var s = stack.pop(), i0 = s[0], i1 = s[1], a = pts[i0], b = pts[i1];\n      var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1e-9, best = -1, at = -1;\n      for (var i = i0 + 1; i < i1; i++) {\n        var d = Math.abs(dy * (pts[i][0] - a[0]) - dx * (pts[i][1] - a[1])) / L;\n        if (d > best) { best = d; at = i; }\n      }\n      if (best > eps) { keep[at] = true; stack.push([i0, at], [at, i1]); }\n    }\n    return pts.filter(function (q, i) { return keep[i]; });\n  }\n  function invLine(pts) { return polyline(thin(pts, 0.15)); }\n  function num(v) { return String(+(+v).toPrecision(3)).replace('-', '−'); }\n  function vfmt(v) { var a = Math.abs(v) < 0.05 ? 0 : v; return K.fmt(a, { decimals: Math.abs(a) < 100 && Math.abs(a - Math.round(a)) > 0.05 ? 1 : 0 }) + ' V'; }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 36;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 8), 'text-anchor': 'middle' }, text);\n  }\n  function head(g, x, y, ang, size, cls) {\n    var c = Math.cos(ang), sn = Math.sin(ang), L = size * 1.5, Wd = size * 0.8;\n    add(g, 'path', { class: cls || 'arr', d: 'M' + r1(x) + ' ' + r1(y) + 'L' + r1(x - L * c - Wd * sn) + ' ' + r1(y - L * sn + Wd * c) + 'L' + r1(x - L * c + Wd * sn) + ' ' + r1(y - L * sn - Wd * c) + 'Z' });\n  }\n\n  // ================= the model =================\n  function nice(x) { var e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; }\n  function vout(t, D) { return t === 'boost' ? cfg.VinB / (1 - D) : t === 'buckboost' ? -cfg.Vin * D / (1 - D) : cfg.Vin * D; }\n  function atOf(p) { return p.at != null ? +p.at : S().at != null ? +S().at : 5; }\n  function pwmOf(p) { return p.pwm || S().pwm || 'sine'; }\n  // The duty of the pulse at the marked moment: the reference at the middle of that pulse period.\n  function dutyAt(p) {\n    var Tc = 1000 / cfg.fc, tc = Math.round(atOf(p) / Tc) * Tc;\n    return pwmOf(p) === 'fixed' ? +p.D / 100 : 0.5 + 0.5 * (+p.m / 100) * Math.sin(2 * Math.PI * (+p.fo) * tc / 1000);\n  }\n  function solve(p) {\n    var D = +p.D / 100, t = topoOf(p), Dat = dutyAt(p);\n    return { Vout: vout(t === 'boost' || t === 'buckboost' ? t : 'buck', D), Dat: Dat, avg: Dat * cfg.Vdc, swing: Dat * cfg.Vdc - cfg.Vdc / 2, n: cfg.fc / (+p.fo) };\n  }\n  // DC-DC over NP switching cycles: the switch, the voltage after it, the coil's current (its own scale, average 1)\n  // and the output's small ripple (its own scale, −1 to 1).\n  function simDC(t, D) {\n    var r = t === 'boost' ? RIP * D * (1 - D) * (1 - D) : t === 'buckboost' ? RIP * (1 - D) * (1 - D) : RIP * (1 - D), out = [], vo = vout(t, D), vin = t === 'boost' ? cfg.VinB : cfg.Vin;\n    var q = 0, qs = [];\n    var SP = NDC / NP, Dn = Math.round(D * SP);   // samples a cycle, and how many of them the switch is on\n    for (var k = 0; k <= NDC; k++) {\n      var x = k / SP, kk = k % SP, u = kk / SP, on = kk < Dn;\n      if (k === NDC) { u = 1; on = false; }\n      var iL = on ? 1 - r / 2 + r * u / D : 1 + r / 2 - r * (u - D) / (1 - D);\n      var ic = t === 'buck' ? iL - 1 : on ? -1 : D / (1 - D);   // what the capacitor takes, in shape\n      if (k) q += ic;\n      qs.push(q);\n      out.push({ x: x, on: on, vx: t === 'buck' ? (on ? vin : 0) : t === 'boost' ? (on ? 0 : vo) : (on ? vin : vo), iL: iL });\n    }\n    var mean = qs.reduce(function (a, b) { return a + b; }, 0) / qs.length, mx = 0;\n    qs.forEach(function (v) { mx = Math.max(mx, Math.abs(v - mean)); });\n    out.forEach(function (o, k) { o.rip = mx > 0 ? (qs[k] - mean) / mx : 0; });\n    return out;\n  }\n  // The inverter over TW ms: the reference(s), the triangle, the leg's switch states and pulses, the motor current.\n  function simInv(p, s) {\n    var hb = topoOf(p) === 'hbridge', drive = hb ? (s.drive || 'spwm') : 'leg', fixed = !hb && pwmOf(p) === 'fixed';\n    var m = +p.m / 100, fo = +p.fo, D = +p.D / 100, Tc = 1000 / cfg.fc, w = 2 * Math.PI * fo / 1000, n = Math.round(TW / DT), dl = Math.round(DEAD * Tc / DT);\n    var cmpOf = function (t) {\n      if (hb && drive === 'manual') return (s.pair || 'a') === 'a';\n      if (hb && drive === 'square') return Math.sin(w * t) >= 0;\n      var u = t / Tc - Math.round(t / Tc), tri = 4 * Math.abs(u) - 1;\n      return (fixed ? 2 * D - 1 : m * Math.sin(w * t)) > tri;\n    };\n    var i = 0, warm = 3 * n, out = [], cm = [];\n    for (var k = -warm; k <= n; k++) {\n      var t = k * DT, c = cmpOf(t), v = hb ? (c ? 1 : -1) : (c ? 0.5 : -0.5);\n      i += (v - i) * DT / cfg.tau;\n      if (k < 0) continue;\n      var u2 = t / Tc - Math.round(t / Tc);\n      cm.push(c);\n      out.push({ t: t, c: c, i: i, ref: fixed ? 2 * D - 1 : m * Math.sin(w * t), tri: 4 * Math.abs(u2) - 1 });\n    }\n    var mx = 0; out.forEach(function (q) { mx = Math.max(mx, Math.abs(q.i)); });\n    out.forEach(function (q, k) {\n      q.i = mx > 0 ? q.i / mx : 0;\n      var before = k >= dl ? cm[k - dl] : cmpOf(q.t - dl * DT);\n      q.top = q.c && before; q.bot = !q.c && !before;\n    });\n    return out;\n  }\n\n  // ================= the symbols =================\n  // Lit parts carry a wide pale band in --k-fill1 drawn behind them (the halo group HG, the picture's first child), with\n  // the heavier --k-accent2 line on top. In the app --k-accent2 is the ink colour, so the band is what shows the current.\n  var HG = null;\n  function band(d) { if (HG) add(HG, 'path', { class: 'lith', d: d }); }\n  function bandBox(x, y, w, h, rx) { if (HG) add(HG, 'rect', { class: 'lithf', x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: rx == null ? 10 : rx }); }\n  function coilH(g, x0, x1, y, lit) {   // a coil (IEC: humps) along a horizontal wire\n    var n = 4, rr = (x1 - x0) / (2 * n), d = 'M' + x0 + ' ' + y;\n    for (var k = 0; k < n; k++) d += 'a' + rr + ' ' + rr + ' 0 0 1 ' + 2 * rr + ' 0';\n    if (lit) band(d);\n    add(g, 'path', { class: 'coil' + (lit ? ' on' : ''), d: d });\n  }\n  function coilV(g, x, y0, y1, lit) {\n    var n = 4, rr = (y1 - y0) / (2 * n), d = 'M' + x + ' ' + y0;\n    for (var k = 0; k < n; k++) d += 'a' + rr + ' ' + rr + ' 0 0 1 0 ' + 2 * rr;\n    if (lit) band(d);\n    add(g, 'path', { class: 'coil' + (lit ? ' on' : ''), d: d });\n  }\n  // A switch (a make contact): pivot to contact along a line; open, the blade lifts off.\n  function blade(g, ax, ay, bx, by, closed, cls) {\n    add(g, 'circle', { class: 'term', cx: ax, cy: ay, r: 3.5 });\n    add(g, 'circle', { class: 'term', cx: bx, cy: by, r: 3.5 });\n    var L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, ang = 0.5;\n    var ex = closed ? bx : ax + L * (ux * Math.cos(ang) + uy * Math.sin(ang)), ey = closed ? by : ay + L * (uy * Math.cos(ang) - ux * Math.sin(ang));\n    if (closed && / on\\b/.test(cls || '')) band('M' + ax + ' ' + ay + 'L' + bx + ' ' + by);\n    add(g, 'line', { class: cls || 'wire', x1: ax, y1: ay, x2: r1(ex), y2: r1(ey) });\n  }\n  function diodeAt(g, x, y, ang, lit) {   // a diode whose current flows along ang (radians), centred on (x, y)\n    var c = Math.cos(ang), s = Math.sin(ang), h = 13, w = 14;\n    var P = function (a, b) { return r1(x + a * c - b * s) + ' ' + r1(y + a * s + b * c); };\n    if (lit) bandBox(x - 24, y - 24, 48, 48);\n    add(g, 'path', { class: 'symf' + (lit ? ' on' : ''), d: 'M' + P(-h, -w) + 'L' + P(-h, w) + 'L' + P(h, 0) + 'Z' });\n    add(g, 'path', { class: 'sym' + (lit ? ' on' : ''), d: 'M' + P(h, -16) + 'L' + P(h, 16) });\n  }\n  function cell(g, x, y, label) {\n    add(g, 'line', { class: 'plate', x1: x - 18, y1: y - 6, x2: x + 18, y2: y - 6, 'stroke-width': 2.4 });\n    add(g, 'line', { class: 'plate', x1: x - 9, y1: y + 6, x2: x + 9, y2: y + 6, 'stroke-width': 6 });\n    add(g, 'text', { class: 'tb', x: x + 24, y: y + 6 }, label);\n  }\n  function capV(g, x, y, lit, flip) {\n    if (lit) bandBox(x - 22, y - 13, 44, 26, 8);\n    add(g, 'line', { class: 'capp' + (lit ? ' on' : ''), x1: x - 16, y1: y - 6, x2: x + 16, y2: y - 6 });\n    add(g, 'line', { class: 'capp' + (lit ? ' on' : ''), x1: x - 16, y1: y + 6, x2: x + 16, y2: y + 6 });\n    add(g, 'text', { class: 'tb', x: x - 22, y: flip ? y + 24 : y - 8, 'text-anchor': 'end' }, '+');\n  }\n  function W(g, d, lit, bad) { if (lit && !bad) band(d); add(g, 'path', { class: 'wire' + (bad ? ' bad' : lit ? ' on' : ''), d: d }); }\n  function node(g, x, y) { add(g, 'circle', { class: 'node', cx: x, cy: y, r: 3.6 }); }\n\n  // ================= the DC-DC circuits =================\n  function drawDCcircuit(g, t, p, o, ask, on) {\n    var T = 40, B = 150, M = 95, vin = t === 'boost' ? cfg.VinB : cfg.Vin, lit = !ask || ask === 'Vout';\n    var A = lit && on, F = lit && !on;   // the switch's path, the diode's path\n    var vinL = num(vin) + ' V';\n    if (t === 'buck') {\n      cell(g, 40, M, vinL);\n      W(g, 'M40 ' + (M - 6) + 'V' + T + 'H92', A); W(g, 'M128 ' + T + 'H170', A); W(g, 'M170 ' + T + 'H200', A || F); W(g, 'M290 ' + T + 'H450V' + (M - 28), lit);\n      W(g, 'M450 ' + (M + 28) + 'V' + B + 'H170', lit); W(g, 'M170 ' + B + 'H40V' + (M + 6), A);\n      W(g, 'M170 ' + T + 'V' + (M - 13) + 'M170 ' + (M + 13) + 'V' + B, F);\n      blade(g, 92, T, 128, T, on, 'wire' + (A ? ' on' : ''));\n      diodeAt(g, 170, M, -Math.PI / 2, F);\n      coilH(g, 200, 290, T, lit);\n      W(g, 'M360 ' + T + 'V' + (M - 6) + 'M360 ' + (M + 6) + 'V' + B, lit); capV(g, 360, M, lit);\n      node(g, 170, T); node(g, 170, B); node(g, 360, T); node(g, 360, B);\n      add(g, 'text', { class: 'tm', x: 110, y: T - 20, 'text-anchor': 'middle' }, 'switch');\n      add(g, 'text', { class: 'tm', x: 184, y: M + 6 }, 'diode');\n      add(g, 'text', { class: 'tm', x: 245, y: T - 20, 'text-anchor': 'middle' }, 'coil');\n    } else if (t === 'boost') {\n      cell(g, 40, M, vinL);\n      W(g, 'M40 ' + (M - 6) + 'V' + T + 'H80', lit); W(g, 'M170 ' + T + 'H190', lit);\n      W(g, 'M190 ' + T + 'V60', A); W(g, 'M190 96V' + B, A);\n      W(g, 'M190 ' + T + 'H222', F); W(g, 'M250 ' + T + 'H340', F); W(g, 'M340 ' + T + 'H430V' + (M - 28), lit); W(g, 'M430 ' + (M + 28) + 'V' + B + 'H340', lit); W(g, 'M340 ' + B + 'H190', F); W(g, 'M190 ' + B + 'H40V' + (M + 6), lit);\n      coilH(g, 80, 170, T, lit);\n      blade(g, 190, 96, 190, 60, on, 'wire' + (A ? ' on' : ''));\n      diodeAt(g, 236, T, 0, F);\n      W(g, 'M340 ' + T + 'V' + (M - 6) + 'M340 ' + (M + 6) + 'V' + B, lit); capV(g, 340, M, lit);\n      node(g, 190, T); node(g, 190, B); node(g, 340, T); node(g, 340, B);\n      add(g, 'text', { class: 'tm', x: 125, y: T - 20, 'text-anchor': 'middle' }, 'coil');\n      add(g, 'text', { class: 'tm', x: 176, y: 84, 'text-anchor': 'end' }, 'switch');\n      add(g, 'text', { class: 'tm', x: 236, y: T + 30, 'text-anchor': 'middle' }, 'diode');\n    } else {\n      cell(g, 40, M, vinL);\n      W(g, 'M40 ' + (M - 6) + 'V' + T + 'H92', A); W(g, 'M128 ' + T + 'H170', A);\n      W(g, 'M170 ' + T + 'V' + 52, lit); W(g, 'M170 ' + 138 + 'V' + B, lit);\n      W(g, 'M170 ' + T + 'H216', F); W(g, 'M244 ' + T + 'H340', F); W(g, 'M340 ' + T + 'H430V' + (M - 28), lit); W(g, 'M430 ' + (M + 28) + 'V' + B + 'H340', lit); W(g, 'M340 ' + B + 'H170', F); W(g, 'M170 ' + B + 'H40V' + (M + 6), A);\n      blade(g, 92, T, 128, T, on, 'wire' + (A ? ' on' : ''));\n      coilV(g, 170, 52, 138, lit);\n      diodeAt(g, 230, T, Math.PI, F);\n      W(g, 'M340 ' + T + 'V' + (M - 6) + 'M340 ' + (M + 6) + 'V' + B, lit); capV(g, 340, M, lit, true);\n      node(g, 170, T); node(g, 170, B); node(g, 340, T); node(g, 340, B);\n      add(g, 'text', { class: 'tm', x: 110, y: T - 20, 'text-anchor': 'middle' }, 'switch');\n      add(g, 'text', { class: 'tm', x: 186, y: M + 6 }, 'coil');\n      add(g, 'text', { class: 'tm', x: 230, y: T + 30, 'text-anchor': 'middle' }, 'diode');\n    }\n    var xl = t === 'buck' ? 450 : 430;\n    if (lit) bandBox(xl - 17, M - 34, 34, 68, 8);\n    add(g, 'rect', { class: 'res' + (lit ? ' on' : ''), x: xl - 11, y: M - 28, width: 22, height: 56 });\n    add(g, 'text', { class: 't', x: xl + 20, y: M + 6 }, 'load');\n    add(g, 'text', { class: 't', x: (t === 'buck' ? 360 : 340) + 24, y: M + 6 }, 'C');\n    if (t === 'buckboost') { add(g, 'text', { class: 'tm', x: xl + 20, y: T + 4 }, 'out −'); }\n  }\n  function drawDCscope(g, s, t, p, o, ask, tr, y0, px) {\n    var X0 = 96, X1 = 512, sx = function (x) { return X0 + x / NP * (X1 - X0); }, D = +p.D / 100;\n    // Each trace's scale fits this duty: a round figure above the largest voltage (like a scope's volts per division).\n    var vin = t === 'boost' ? cfg.VinB : cfg.Vin, sc = nice(1.25 * Math.max(t === 'buck' ? vin : 0, Math.abs(o.Vout))), hideV = ask === 'Vout';\n    var lo = t === 'buckboost' ? -sc : 0, hi = t === 'boost' ? sc : vin;\n    var H = 56, gap = 12, y = y0;\n    // 1: the pulses after the switch\n    var sy1 = function (v) { return y + H - 4 - (v - lo) / (hi - lo) * (H - 8); };\n    add(g, 'rect', { class: 'gbox', x: X0, y: y, width: X1 - X0, height: H });\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: y + H / 2 + 6, 'text-anchor': 'end' }, 'pulses');\n    [lo, hi].forEach(function (v) { var yy = r1(sy1(v)); add(g, 'line', { class: 'tick', x1: X1, y1: yy, x2: X1 + 4, y2: yy }); if (!hideV || v === vin) add(g, 'text', { class: 'ts', x: X1 + 7, y: yy + 5 }, num(v)); });\n    if (ask === 'pulses' || (hideV && t !== 'buck')) askTag(g, (X0 + X1) / 2, y + H / 2, 52, '?', 32);\n    else {\n      add(g, 'path', { class: 'curve', d: polyline(tr.map(function (q) { return [sx(q.x), sy1(q.vx)]; })) });\n      if (t === 'buck' && ask !== 'Vout') {\n        var ya = r1(sy1(D * vin));\n        add(g, 'line', { class: 'avg', x1: X0, y1: ya, x2: X1, y2: ya });\n        add(g, 'text', { class: 'ts halo', x: X1 - 6, y: ya - 6, 'text-anchor': 'end' }, 'average');\n      }\n    }\n    var y1 = y + H; y = y1 + gap;\n    // 2: the coil's current (shape only)\n    add(g, 'rect', { class: 'gbox', x: X0, y: y, width: X1 - X0, height: H });\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: y + H / 2 - 3, 'text-anchor': 'end' }, 'coil');\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: y + H / 2 + 15, 'text-anchor': 'end' }, 'current');\n    var imax = 0; tr.forEach(function (q) { imax = Math.max(imax, q.iL); });\n    var sy2 = function (i) { return y + H - 4 - i / Math.max(imax, 1.2) * (H - 8); };\n    add(g, 'line', { class: 'axis', x1: X0, y1: r1(sy2(0)), x2: X1, y2: r1(sy2(0)) });\n    if (ask === 'iL') askTag(g, (X0 + X1) / 2, y + H / 2, 52, '?', 32);\n    else add(g, 'path', { class: 'curve2', d: polyline(tr.map(function (q) { return [sx(q.x), sy2(q.iL)]; })) });\n    var y2 = y + H; y = y2 + gap;\n    // 3: the output voltage, nearly steady\n    var olo = t === 'buckboost' ? -sc : 0, ohi = t === 'buckboost' ? 0 : t === 'buck' ? vin : sc;\n    var sy3 = function (v) { return y + H - 4 - (v - olo) / (ohi - olo) * (H - 8); };\n    add(g, 'rect', { class: 'gbox', x: X0, y: y, width: X1 - X0, height: H });\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: y + H / 2 + 6, 'text-anchor': 'end' }, 'output');\n    [olo, ohi].forEach(function (v) { var yy = r1(sy3(v)); add(g, 'line', { class: 'tick', x1: X1, y1: yy, x2: X1 + 4, y2: yy }); if (!hideV || v === 0 || v === vin) add(g, 'text', { class: 'ts', x: X1 + 7, y: yy + 5 }, num(v)); });\n    if (ask === 'Vout') askTag(g, (X0 + X1) / 2, y + H / 2, 52, '?', 32);\n    else add(g, 'path', { class: 'curve', d: polyline(tr.map(function (q) { return [sx(q.x), sy3(o.Vout) - 2.5 * q.rip]; })) });\n    var y3 = y + H;\n    if (!ask || ask === 'D') {\n      var xc = r1(sx(px));\n      add(g, 'line', { class: 'cursor', x1: xc, y1: y0, x2: xc, y2: y3 });\n    }\n    return y3;\n  }\n\n  // ================= the inverter circuits =================\n  function sw(g, x, y0, y1, closed, lit, bad) { blade(g, x, y1, x, y0, closed, 'wire' + (bad ? ' bad' : lit ? ' on' : '')); }\n  function drawInvCircuit(g, s, p, o, ask, at) {\n    var hb = topoOf(p) === 'hbridge', T = 30, B = 160, M = 95, short = !!s.short && ask !== 'short';\n    var top = at.top, bot = at.bot, manual = hb && (s.drive === 'manual');\n    var curOn = !ask || ask === 'avg' || ask === 'Dat' || ask === 'swing';\n    var dirSign = manual ? ((s.pair || 'a') === 'a' ? 1 : -1) : s.current ? (at.i >= 0 ? 1 : -1) : (at.c ? 1 : -1);\n    cell(g, 40, M, num(cfg.Vdc) + ' V');\n    if (hb) {\n      var xl = 200, xr = 360, aOn = manual ? (s.pair || 'a') === 'a' : top, bOn = manual ? (s.pair || 'a') === 'b' : bot;\n      if (short) { aOn = true; }\n      var tl = aOn, br = aOn && !short, tr2 = bOn && !short, bl = bOn || short;\n      W(g, 'M40 ' + (M - 6) + 'V' + T + 'H' + xl, curOn && (tl || tr2) && !short, false);\n      W(g, 'M' + xl + ' ' + T + 'H' + xr, curOn && tr2 && !short, false);\n      W(g, 'M40 ' + (M + 6) + 'V' + B + 'H' + xl, curOn && (br || bl) && !short, false);\n      W(g, 'M' + xl + ' ' + B + 'H' + xr, curOn && br && !short, false);\n      if (short) { W(g, 'M40 ' + (M - 6) + 'V' + T + 'H' + xl + 'V44', false, true); W(g, 'M40 ' + (M + 6) + 'V' + B + 'H' + xl + 'V146', false, true); }\n      [[xl, tl, bl], [xr, tr2, br]].forEach(function (L, k) {\n        var x = L[0];\n        W(g, 'M' + x + ' ' + T + 'V44M' + x + ' 76V' + M, curOn && L[1] && !short, short && k === 0);\n        W(g, 'M' + x + ' ' + M + 'V114M' + x + ' 146V' + B, curOn && L[2] && !short, short && k === 0);\n        sw(g, x, 44, 76, L[1], curOn && L[1], short && k === 0);\n        sw(g, x, 114, 146, L[2], curOn && L[2], short && k === 0);\n        node(g, x, M); node(g, x, T); node(g, x, B);\n      });\n      W(g, 'M' + xl + ' ' + M + 'H230M330 ' + M + 'H' + xr, curOn && !short, false);\n      coilH(g, 230, 330, M, curOn && !short);\n      add(g, 'text', { class: 'tm', x: 280, y: M + 30, 'text-anchor': 'middle' }, 'motor winding');\n      if (!short) {\n        if (ask === 'dir') askTag(g, 280, M - 32, 52, '?', 30);\n        else if (curOn) { add(g, 'line', { class: 'seg', x1: 262, y1: M - 22, x2: 298, y2: M - 22 }); head(g, dirSign > 0 ? 306 : 254, M - 22, dirSign > 0 ? 0 : Math.PI, 6, 'symf on'); }\n      }\n      add(g, 'text', { class: 'tm', x: xr + 22, y: 64 }, 'IGBTs,');\n      add(g, 'text', { class: 'tm', x: xr + 22, y: 84 }, 'drawn as');\n      add(g, 'text', { class: 'tm', x: xr + 22, y: 104 }, 'switches');\n      if (short) add(g, 'text', { class: 'tw', x: 280, y: M - 22, 'text-anchor': 'middle' }, 'short: + to −');\n      return;\n    }\n    // One leg (or three), returning to the middle of the DC supply.\n    var three = !!s.three, legs = three ? [150, 210, 270] : [170];\n    var lt = curOn && !short && !three && top, lb = curOn && !short && !three && bot;\n    // One leg's current comes back through the middle: with the top switch on, from the middle through the lower\n    // capacitor to the − rail (rT); with the bottom on, from the + rail through the upper capacitor (rB). Lit too.\n    var rT = lt, rB = lb;\n    W(g, 'M40 ' + (M - 6) + 'V' + T + 'H' + legs[0], lt || rB, short);\n    W(g, 'M' + legs[0] + ' ' + T + 'H' + (three ? legs[2] : 360), rB, false);\n    W(g, 'M40 ' + (M + 6) + 'V' + B + 'H' + legs[0], lb || rT, short);\n    W(g, 'M' + legs[0] + ' ' + B + 'H' + (three ? legs[2] : 360), rT, false);\n    legs.forEach(function (x, k) {\n      var tp = short && k === 0 ? true : top, bt = short && k === 0 ? true : bot;\n      if (three && k > 0) { tp = false; bt = false; }\n      W(g, 'M' + x + ' ' + T + 'V44M' + x + ' 76V' + M, k === 0 && lt, short && k === 0);\n      W(g, 'M' + x + ' ' + M + 'V114M' + x + ' 146V' + B, k === 0 && lb, short && k === 0);\n      sw(g, x, 44, 76, tp, curOn && tp && k === 0, short && k === 0);\n      sw(g, x, 114, 146, bt, curOn && bt && k === 0, short && k === 0);\n      node(g, x, M); if (k > 0 || !three) { node(g, x, T); node(g, x, B); }\n      if (three) {\n        add(g, 'line', { class: 'wire', x1: x, y1: M, x2: x + 18, y2: M });\n        add(g, 'circle', { class: 'term', cx: x + 22, cy: M, r: 4 });\n        add(g, 'text', { class: 'tb', x: x + 30, y: M + 6 }, 'UVW'[k]);\n      }\n    });\n    if (three) {\n      add(g, 'circle', { class: 'motor', cx: 420, cy: M, r: 36 });\n      add(g, 'text', { class: 'tb', x: 420, y: M - 2, 'text-anchor': 'middle' }, 'M');\n      add(g, 'text', { class: 'tm', x: 420, y: M + 18, 'text-anchor': 'middle' }, '3~');\n      [['U', -26], ['V', 0], ['W', 26]].forEach(function (q) { add(g, 'circle', { class: 'term', cx: 380, cy: M + q[1], r: 4 }); add(g, 'text', { class: 'tb', x: 372, y: M + q[1] + 6, 'text-anchor': 'end' }, q[0]); });\n      add(g, 'text', { class: 'tm', x: 470, y: 40, 'text-anchor': 'end' }, 'motor');\n      if (short) add(g, 'text', { class: 'tw', x: 360, y: B + 22, 'text-anchor': 'middle' }, 'short: + to −');\n      return;\n    }\n    var xm = 360;\n    W(g, 'M170 ' + M + 'H220', curOn && !short && (top || bot), false); W(g, 'M310 ' + M + 'H' + xm, curOn && !short && (top || bot), false);\n    coilH(g, 220, 310, M, curOn && !short && (top || bot));\n    W(g, 'M' + xm + ' ' + T + 'V' + (62 - 6) + 'M' + xm + ' ' + (62 + 6) + 'V' + M, rB, false);\n    W(g, 'M' + xm + ' ' + M + 'V' + (128 - 6) + 'M' + xm + ' ' + (128 + 6) + 'V' + B, rT, false);\n    capV(g, xm, 62, rB); capV(g, xm, 128, rT);\n    node(g, xm, M);\n    add(g, 'text', { class: 'tm', x: xm + 22, y: M + 6 }, 'middle');\n    add(g, 'text', { class: 'tm', x: 265, y: M + 30, 'text-anchor': 'middle' }, 'motor winding');\n    add(g, 'text', { class: 'tm', x: 156, y: 66, 'text-anchor': 'end' }, 'top');\n    add(g, 'text', { class: 'tm', x: 156, y: 136, 'text-anchor': 'end' }, 'bottom');\n    if (!short && (top || bot) && curOn) {\n      if (ask === 'dir') askTag(g, 265, M - 30, 52, '?', 30);\n      else { add(g, 'line', { class: 'seg', x1: 248, y1: M - 22, x2: 284, y2: M - 22 }); head(g, dirSign > 0 ? 292 : 240, M - 22, dirSign > 0 ? 0 : Math.PI, 6, 'symf on'); }\n    }\n    if (short) add(g, 'text', { class: 'tw', x: 258, y: M - 22, 'text-anchor': 'middle' }, 'short: + to −');\n    if (!top && !bot && !short) add(g, 'text', { class: 'ta', x: 265, y: M - 18, 'text-anchor': 'middle' }, 'both off');\n  }\n  function drawInvScope(g, s, p, o, ask, tr, y0, tp) {\n    var hb = topoOf(p) === 'hbridge', X0 = 96, X1 = 506, sx = function (t) { return X0 + t / TW * (X1 - X0); };\n    var Tc = 1000 / cfg.fc, at = atOf(p), tc = Math.round(at / Tc) * Tc, y = y0, manual = hb && s.drive === 'manual';\n    var H1 = 64, H2 = 104, gap = 12;\n    // 1: the sine against the triangle, or the two gate signals\n    if (s.gates && !hb) {\n      add(g, 'rect', { class: 'gbox', x: X0, y: y, width: X1 - X0, height: H1 });\n      add(g, 'text', { class: 'ta', x: X0 - 10, y: y + 20, 'text-anchor': 'end' }, 'top gate');\n      add(g, 'text', { class: 'ta', x: X0 - 10, y: y + 52, 'text-anchor': 'end' }, 'bottom');\n      add(g, 'path', { class: 'curve', d: invLine(tr.filter(function (q, k) { return k % 2 === 0; }).map(function (q) { return [sx(q.t), q.top ? y + 8 : y + 26]; })) });\n      add(g, 'path', { class: 'curve2', d: invLine(tr.filter(function (q, k) { return k % 2 === 0; }).map(function (q) { return [sx(q.t), q.bot ? y + 38 : y + 56]; })) });\n      // Point at one dead time: the first fall of the top gate after the marked moment's start.\n      for (var k = Math.round((tc - Tc / 2) / DT) + 1; k < tr.length; k++) {\n        if (tr[k - 1].c && !tr[k].c) { var xd = r1(sx(tr[k].t + DEAD * Tc / 2)); add(g, 'text', { class: 'ts halo', x: xd, y: y - 6, 'text-anchor': 'middle' }, 'dead time'); add(g, 'line', { class: 'guide', x1: xd, y1: y + 2, x2: xd, y2: y + H1 - 2 }); break; }\n      }\n      y += H1 + gap;\n    } else if (!manual) {\n      add(g, 'rect', { class: 'gbox', x: X0, y: y, width: X1 - X0, height: H1 });\n      var my = y + H1 / 2, ra = H1 / 2 - 5, sq = hb && s.drive === 'square';\n      add(g, 'text', { class: 'ta', x: X0 - 10, y: my - 3, 'text-anchor': 'end' }, sq ? 'swap' : 'sine and');\n      add(g, 'text', { class: 'ta', x: X0 - 10, y: my + 15, 'text-anchor': 'end' }, sq ? 'each half' : 'triangle');\n      if (!sq) add(g, 'path', { class: 'tri2', d: invLine(tr.filter(function (q, k) { return k % 5 === 0 || Math.abs(Math.abs(q.tri) - 1) < 0.02; }).map(function (q) { return [sx(q.t), my - ra * q.tri]; })) });\n      if (s.three && !hb) [1, 2].forEach(function (k) {\n        add(g, 'path', { class: 'curve3', d: invLine(tr.filter(function (q, j) { return j % 10 === 0; }).map(function (q) { return [sx(q.t), my - ra * (+p.m / 100) * Math.sin(2 * Math.PI * (+p.fo) * q.t / 1000 - k * 2 * Math.PI / 3)]; })) });\n      });\n      add(g, 'path', { class: 'curve', d: invLine(tr.filter(function (q, k) { return k % 5 === 0; }).map(function (q) { return [sx(q.t), my - ra * (sq ? (Math.sin(2 * Math.PI * (+p.fo) * q.t / 1000) >= 0 ? 0.8 : -0.8) : q.ref)]; })) });\n      if (s.three && !hb) add(g, 'text', { class: 'tn halo', x: X0 + 6, y: y + 16 }, 'U');\n      y += H1 + gap;\n    }\n    // 2: the leg's pulses (or the winding's volts), their averages and the motor current\n    var lo = hb ? -cfg.Vdc : 0, hi = cfg.Vdc, Y0 = y, Y1 = y + H2;\n    var sy = function (v) { return Y1 - 5 - (v - lo) / (hi - lo) * (H2 - 10); };\n    var marked = S().at != null || ['avg', 'Dat', 'swing'].some(function (k) { return ask === k || (s.readouts || []).indexOf(k) >= 0; });\n    if (!manual && ask !== 'current' && marked) {   // the marked pulse\n      add(g, 'rect', { class: 'band', x: r1(sx(Math.max(0, tc - Tc / 2))), y: Y0, width: r1(sx(Math.min(TW, tc + Tc / 2)) - sx(Math.max(0, tc - Tc / 2))), height: H2 });\n    }\n    add(g, 'rect', { class: 'gbox', x: X0, y: Y0, width: X1 - X0, height: H2 });\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: (Y0 + Y1) / 2 - 3, 'text-anchor': 'end' }, hb ? 'winding' : 'leg');\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: (Y0 + Y1) / 2 + 15, 'text-anchor': 'end' }, 'volts');\n    (hb ? [-cfg.Vdc, 0, cfg.Vdc] : [0, cfg.Vdc / 2, cfg.Vdc]).forEach(function (v) { var yy = r1(sy(v)); add(g, 'line', { class: 'tick', x1: X1, y1: yy, x2: X1 + 4, y2: yy }); add(g, 'text', { class: 'ts', x: X1 + 7, y: yy + 5 }, num(v)); });\n    var mid = hb ? 0 : cfg.Vdc / 2;\n    add(g, 'line', { class: 'guide', x1: X0, y1: r1(sy(mid)), x2: X1, y2: r1(sy(mid)) });\n    if (ask === 'pulses') askTag(g, (X0 + X1) / 2, (Y0 + Y1) / 2, 52, '?', 32);\n    else add(g, 'path', { class: 'curve', d: invLine(tr.map(function (q) { return [sx(q.t), sy(hb ? (q.c ? cfg.Vdc : -cfg.Vdc) : (q.c ? cfg.Vdc : 0))]; })) });\n    var hideAvg = ask === 'avg' || ask === 'Dat' || ask === 'swing';\n    if (s.avgs && !hideAvg) {\n      var pts = [];\n      for (var c = 0; c <= TW + 1e-9; c += Tc) {\n        var a0 = Math.max(0, c - Tc / 2), a1 = Math.min(TW, c + Tc / 2), sum = 0, nn = 0;\n        tr.forEach(function (q) { if (q.t >= a0 && q.t < a1) { sum += hb ? (q.c ? 1 : -1) : (q.c ? 1 : 0); nn++; } });\n        if (!nn) continue;\n        var v = sum / nn * cfg.Vdc;\n        add(g, 'line', { class: 'seg', x1: r1(sx(a0) + 2), y1: r1(sy(v)), x2: r1(sx(a1) - 2), y2: r1(sy(v)) });\n        pts.push([sx(c), sy(v)]);\n      }\n      add(g, 'path', { class: 'avg', d: invLine(pts), fill: 'none' });\n    }\n    if (s.current) {\n      if (ask === 'current') askTag(g, (X0 + X1) / 2, (Y0 + Y1) / 2, 144, 'current ?', 32);   // says what is asked\n      else add(g, 'path', { class: 'curve2', d: invLine(tr.filter(function (q, k) { return k % 2 === 0; }).map(function (q) { return [sx(q.t), (Y0 + Y1) / 2 - q.i * (H2 / 2 - 12)]; })) });\n    }\n    if (hideAvg) askTag(g, r1(sx(K.clamp(tc, Tc, TW - Tc))), Y0 - 2, 44, '?', 30);\n    var labs = [];\n    if (s.avgs && !hideAvg) labs.push(['averages', 'seg']);\n    if (s.current && ask !== 'current') labs.push(['motor current', 'curve2']);\n    labs.forEach(function (L, k) {   // a key under the panel\n      var x = X0 + 10 + k * 180, yy = Y1 + 20;\n      add(g, 'line', { class: L[1], x1: x, y1: yy - 5, x2: x + 26, y2: yy - 5 });\n      add(g, 'text', { class: 'ts', x: x + 34, y: yy }, L[0]);\n    });\n    if (!ask) {\n      var xc = r1(sx(K.clamp(tp, 0, TW)));\n      add(g, 'line', { class: 'cursor', x1: xc, y1: y0, x2: xc, y2: Y1 });\n    }\n    return Y1 + (labs.length ? 26 : 0);\n  }\n\n  // ================= draw =================\n  var RULES = {\n    buck: function (o, p) { return ['Vout = D × Vin', ' = ' + num(p.D / 100) + ' × ' + num(cfg.Vin)]; },\n    boost: function (o, p) { return ['Vout = Vin ÷ (1 − D)', ' = ' + num(cfg.VinB) + ' ÷ (1 − ' + num(p.D / 100) + ')']; },\n    buckboost: function (o, p) { return ['Vout = −Vin × D ÷ (1 − D)', ' = −' + num(cfg.Vin) + ' × ' + num(p.D / 100) + ' ÷ ' + num(1 - p.D / 100)]; },\n    leg: function (o, p) { return ['average = D × Vdc', ' = ' + num(Math.round(o.Dat * 100) / 100) + ' × ' + num(cfg.Vdc)]; },\n  };\n  function draw() {\n    if (!svg || !last) return;\n    var s = S(), ask = askOf(), p = last.p, o = last.o, t = topoOf(p), dc = isDC(t);\n    var held = card.asking() || quiet() || !!s.still, y = 176, bottom = 176;\n    while (art.firstChild) art.removeChild(art.firstChild);\n    var g = add(art, 'g', {});\n    HG = add(g, 'g', {});\n    var showScope = s.scope !== false && !(s.scope === 'ask' && ask);\n    if (dc) {\n      var Dd = +p.D / 100, tr = simDC(t, Dd), px = held ? (s.hold === 'off' ? Dd + (1 - Dd) / 2 : 0.5 * Dd) : tcur, q = tr[Math.round(K.clamp(px, 0, NP) / NP * NDC)];\n      drawDCcircuit(g, t, p, o, ask, q.on);\n      bottom = 170;\n      if (s.rule && RULES[s.rule]) { var rl = RULES[s.rule](o, p); add(g, 'text', { class: 'trule', x: 290, y: 196, 'text-anchor': 'middle' }, rl[0] + (ask ? ' = ?' : rl[1])); y = 214; bottom = 204; }\n      if (showScope) bottom = drawDCscope(g, s, t, p, o, ask, tr, y, px);\n    } else {\n      var tri = simInv(p, s), tp = held ? atOf(p) : tcur, qi = tri[Math.round(K.clamp(tp, 0, TW) / DT)];\n      drawInvCircuit(g, s, p, o, ask, qi);\n      bottom = 178;\n      if (s.rule && RULES[s.rule]) { var rl2 = RULES[s.rule](o, p); add(g, 'text', { class: 'trule', x: 290, y: 200, 'text-anchor': 'middle' }, rl2[0] + (ask ? ' = ?' : rl2[1])); y = 216; bottom = 208; }\n      else y = 190;\n      if (showScope) bottom = drawInvScope(g, s, p, o, ask, tri, y, tp);\n    }\n    var top = dc ? 2 : 12;\n    svg.setAttribute('viewBox', '0 ' + top + ' 560 ' + Math.ceil(bottom + 6 - top));\n    var names = { buck: 'a buck converter: a ' + num(cfg.Vin) + ' V supply, a switch, a diode, a coil, a capacitor and a load', boost: 'a boost converter: a ' + num(cfg.VinB) + ' V supply, a coil, a switch across the line, a diode, a capacitor and a load',\n      buckboost: 'a buck-boost converter: a ' + num(cfg.Vin) + ' V supply, a switch, a coil across the line, a reversed diode, a capacitor and a load', hbridge: 'an H-bridge of four switches on a ' + num(cfg.Vdc) + ' V DC supply with a motor winding across the middle',\n      leg: (s.three ? 'three inverter legs feeding a motor' : 'one inverter leg feeding a motor winding that returns to the middle of the DC supply') + ', on ' + num(cfg.Vdc) + ' V DC' };\n    svg.setAttribute('aria-label', 'The circuit is ' + names[t] + '. ' + (!showScope ? '' : dc ? 'Below, a scope shows the pulses after the switch, the coil\\'s current and the output over four switching cycles.' :\n      'Below, a scope shows the sine the control circuit wants against a fast triangle, and the pulses it makes' + (s.current ? ', with the motor current drawn over them.' : '.')) + (ask ? ' Part of it is the question.' : ''));\n  }\n\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange(p) {\n    var s = S(), ask = askOf(), t = topoOf(p);\n    var def = isDC(t) ? ['D'] : t === 'leg' ? (pwmOf(p) === 'fixed' ? ['D'] : ['m']) : (s.drive === 'manual' ? ['pair'] : ['fo']);\n    var want = s.controls || def;\n    Object.keys(C).forEach(function (k) { vis(C[k], want.indexOf(k) >= 0 && k !== ask); });\n    var rs = s.readouts || [], any = false;\n    Object.keys(RO).forEach(function (k) { var on = rs.indexOf(k) >= 0; RO[k].el.style.display = on ? '' : 'none'; any = any || on; });\n    card.readouts.style.display = any ? '' : 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      D: deep({ min: 10, max: 90, step: 5, value: 50 }, lesson.D),\n      m: deep({ min: 0, max: 100, step: 5, value: 60 }, lesson.m),\n      fo: deep({ min: 10, max: 100, step: 5, value: 50 }, lesson.fo),\n      Vin: lesson.Vin || 24, VinB: lesson.VinB || 5, Vdc: lesson.Vdc || 540, fc: lesson.fc || 600, tau: lesson.tau || 15.9,\n    };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 12 560 390', width: '100%', role: 'img', 'aria-label': 'A converter' });\n    art = add(svg, 'g', {});\n    card.fig.appendChild(svg);\n    var pct = function (v) { return K.fmt(v, { decimals: 0 }) + '%'; };\n    C.D = K.control({ id: 'D', label: 'Duty cycle D', min: cfg.D.min, max: cfg.D.max, step: cfg.D.step, value: cfg.D.value, fmt: pct, into: card.controls });\n    C.m = K.control({ id: 'm', label: 'Width swing', min: cfg.m.min, max: cfg.m.max, step: cfg.m.step, value: cfg.m.value, fmt: pct, into: card.controls });\n    C.fo = K.control({ id: 'fo', label: 'Pattern repeats', min: cfg.fo.min, max: cfg.fo.max, step: cfg.fo.step, value: cfg.fo.value, fmt: function (v) { return K.fmt(v, { decimals: 0 }) + ' Hz'; }, into: card.controls });\n    C.topo = K.choice({ id: 'topo', label: 'Converter', options: [{ value: 'buck', label: 'Buck' }, { value: 'boost', label: 'Boost' }, { value: 'buckboost', label: 'Buck-boost' }], value: 'buck', into: card.controls });\n    C.pair = K.choice({ id: 'pair', label: 'Switches on', options: [{ value: 'a', label: 'Top left, bottom right' }, { value: 'b', label: 'Top right, bottom left' }], value: 'a', into: card.controls });\n    [['Vout', 'Output voltage', vfmt], ['Dat', 'Duty of this pulse', function (v) { return K.fmt(v * 100, { decimals: 0 }) + '%'; }], ['avg', 'Its average', vfmt],\n      ['swing', 'From the middle', function (v) { return (v > 0.05 ? '+' : '') + vfmt(v); }], ['n', 'Pulses each cycle', function (v) { return K.fmt(v, { decimals: 0 }); }]].forEach(function (x) {\n      RO[x[0]] = K.readout({ id: x[0], label: x[1], fmt: x[2], into: card.readouts });\n    });\n    K.model(solve);\n    anim = K.anim({\n      button: false, into: card.controls,\n      step: function (dt) {\n        if (!last || card.asking() || S().still) return false;\n        var dc = isDC(topoOf(last.p)), span = dc ? NP : TW;\n        tcur += dt * span / (dc ? PLAY_DC : PLAY_INV);\n        if (tcur > span) tcur -= span;\n        draw();\n      },\n    });\n    K.update(function (p, o) {\n      last = { p: p, o: o };\n      arrange(p);\n      draw();\n      if (!card.asking() && !S().still && !quiet() && !anim.playing()) anim.play();\n    });\n\n    // Known answers, worked by hand.\n    var base = { topo: 'buck', inv: 'dc', D: 50, m: 60, fo: 50, pair: 'a', at: 5, pwm: 'sine' };\n    var at2 = function (x) { var q = {}; Object.keys(base).forEach(function (k) { q[k] = base[k]; }); Object.keys(x || {}).forEach(function (k) { q[k] = x[k]; }); return K.at(q); };\n    K.check('A buck from 24 V gives D × Vin: 6 V at 25 %, 12 V at 50 %; 5 V needs D = 5 ÷ 24 = 0.21, 18 V needs 0.75', function () {\n      return K.near(at2({ D: 25 }).Vout, 6, 1e-9) && K.near(at2().Vout, 12, 1e-9) && Math.abs(5 / cfg.Vin - 0.21) < 0.005 && K.near(at2({ D: 75 }).Vout, 18, 1e-9);\n    });\n    K.check('A boost from 5 V gives Vin ÷ (1 − D): 10 V at 50 %, 25 V at 80 %; a buck-boost from 24 V at 25 % gives −8 V, at 50 % −24 V', function () {\n      return K.near(at2({ topo: 'boost' }).Vout, 10, 1e-9) && K.near(at2({ topo: 'boost', D: 80 }).Vout, 25, 1e-9) && K.near(at2({ topo: 'buckboost', D: 25 }).Vout, -8, 1e-9) && K.near(at2({ topo: 'buckboost' }).Vout, -24, 1e-9);\n    });\n    K.check('The buck\\'s pulses average D × 24 V, and its coil current rises while the switch is on, falls while it is off, and never reaches zero (10 % to 90 %)', function () {\n      var ok = true;\n      [10, 50, 90].forEach(function (d) {\n        var tr = simDC('buck', d / 100), sum = 0, lo = Infinity;\n        tr.slice(0, NDC).forEach(function (q) { sum += q.vx; lo = Math.min(lo, q.iL); });\n        ok = ok && Math.abs(sum / NDC - d / 100 * cfg.Vin) < 0.1 && lo > 0 && tr[5].iL > tr[1].iL === (d / 100 > 5 / NDC * NP);\n      });\n      return ok;\n    });\n    K.check('On 540 V the leg averages D × 540: 50 % at a zero crossing gives 270 V (the middle), 80 % at the top 432 V (162 V above), 20 % at the bottom 108 V; a quarter of the time gives 135 V; 70 % gives 378 V', function () {\n      var z = at2({ inv: 'leg', at: 0 }), tp = at2({ inv: 'leg', at: 5 }), bt = at2({ inv: 'leg', at: 15 });\n      return K.near(z.Dat, 0.5, 1e-9) && K.near(z.avg, 270, 1e-9) && K.near(tp.Dat, 0.8, 1e-9) && K.near(tp.avg, 432, 1e-9) && K.near(tp.swing, 162, 1e-9) && K.near(bt.avg, 108, 1e-9) &&\n        K.near(at2({ inv: 'leg', pwm: 'fixed', D: 25 }).avg, 135, 1e-9) && K.near(at2({ inv: 'leg', pwm: 'fixed', D: 70 }).avg, 378, 1e-9) && K.near(at2().n, 12, 1e-9);\n    });\n    K.check('Sine-shaped widths give the winding a near-sine current (a lagging 50 Hz sine fits it, leaving only a small ripple), while swapping each half-cycle gives a zigzag that turns at each swap; the two switches in a leg are never on together', function () {\n      var sp = simInv({ inv: 'hbridge', m: 60, fo: 50, D: 50 }, { drive: 'spwm' }), sq = simInv({ inv: 'hbridge', m: 60, fo: 50, D: 50 }, { drive: 'square' }), lg = simInv({ inv: 'leg', m: 60, fo: 50, D: 50, pwm: 'sine' }, {});\n      // The best-fitting 50 Hz sine (least squares): what is left over is the small ripple.\n      var a = 0, b = 0, ss = 0, rr = 0, n = sp.length;\n      sp.forEach(function (q) { var w = 2 * Math.PI * 50 * q.t / 1000; a += q.i * Math.sin(w); b += q.i * Math.cos(w); ss += q.i * q.i; });\n      a *= 2 / n; b *= 2 / n;\n      sp.forEach(function (q) { var w = 2 * Math.PI * 50 * q.t / 1000, e = q.i - a * Math.sin(w) - b * Math.cos(w); rr += e * e; });\n      var turns = []; for (var k = 2; k < sq.length; k++) if ((sq[k].i - sq[k - 1].i) * (sq[k - 1].i - sq[k - 2].i) < 0) turns.push(sq[k - 1].t);\n      var onSwaps = turns.every(function (t) { return Math.abs(t / 10 - Math.round(t / 10)) < 0.05; });\n      return Math.sqrt(rr / ss) < 0.2 && b < 0 && turns.length >= 3 && turns.length <= 5 && onSwaps && lg.every(function (q) { return !(q.top && q.bot); });\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.D) return;\n    ['D', 'm', 'fo'].forEach(function (k) { if (state[k] != null) C[k].set(state[k], true); });\n    var t = state.topo || 'buck';\n    C.topo.set(isDC(t) ? t : 'buck', true);\n    C.pair.set(state.pair === 'b' ? 'b' : 'a', true);\n    tcur = isDC(t) ? 0 : state.at != null ? +state.at : 5;\n    if (!quiet() && !state.still && !(card && card.asking())) Promise.resolve().then(function () { if (anim && !anim.playing()) anim.play(); });\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: converter\n// Lesson i6: Inverters, building AC from DC. Drawn on the lesson's 540 V DC supply (a three-phase bridge on 400 V):\n// 50 % gives 270 V, 80 % 432 V, 20 % 108 V, 70 % 378 V. The card's own questions use other figures: 75 % (405 V)\n// with fixed widths, 90 % at the sine's top (486 V, from a width swing of 80 %) and a 30 Hz pattern. The scope draws\n// 12 pulses each 50 Hz cycle, so the 100 times reactance figure is told, not drawn. Each IGBT's diode is left out.\nconst STEPS = [\n  { name: 'Swap the leads', mode: 'explore', section: 1,\n    text: 'How could you make AC from a battery by hand? Join a lamp to it, then swap the two leads over. Keep swapping, and you have AC.\\n\\nAn inverter does the swapping with four switches, set out like an H. This is an [[H-bridge]]. Top left and bottom right send current one way through the motor winding. Top right and bottom left send it back. Swap the pairs and watch the arrow turn round.',\n    read: 'How could you make AC from a battery by hand? Join a lamp to it, then swap the two leads over. Keep swapping, and you have AC.\\n\\nAn inverter does the swapping with four switches, set out like an H. This is an [[H-bridge]]. Top left and bottom right send current one way through the motor winding. Top right and bottom left send it back.',\n    state: { topo: 'hbridge', drive: 'manual', pair: 'a', scope: false, controls: ['pair'] },\n    still: { pair: 'b' },\n    foot: 'In a drive, the switches are usually IGBTs. Unlike a thyristor, an IGBT turns off on command.' },\n\n  { name: 'Predict: both on at once', mode: 'quiz', section: 1,\n    task: 'Here is one upright of the H on its own. It is two switches in series across the 540 V supply. The top switch is on. What if the bottom one turned on too?',\n    state: { topo: 'leg', pwm: 'fixed', D: 50, at: 5, short: true, scope: false, ask: 'short', controls: [] },\n    options: [\n      { label: 'Plus is shorted straight to minus', right: true, why: 'Right. Two closed switches join plus to minus with nothing in between. That is a short across the DC supply.' },\n      { label: 'The winding gets the full 540 V', why: 'The two closed switches make their own path from plus to minus. Nothing in that path limits the current. So the supply is shorted, and the winding is left out.' },\n      { label: 'The output sits halfway, at 270 V', why: 'That treats the switches like two resistors sharing the voltage. A closed switch drops almost nothing. So two closed switches make a short across the supply.' },\n    ],\n    why: 'A closed switch drops almost nothing. So two closed switches join plus straight to minus: **the DC supply is shorted**.',\n    foot: 'Before you touch it, isolate the AC and any battery. The capacitors stay charged, so wait the discharge time marked on the drive. Then prove the DC side dead.' },\n\n  { name: 'Never both on', mode: 'explore', section: 2,\n    text: 'So the control never lets both switches in a leg be on. It turns one off, waits a moment, then turns its partner on. That short wait, with both off, is the [[dead time]].\\n\\nWith the top switch on, the leg\\'s output sits at plus. With the bottom one on, it sits at minus. So the output is a string of pulses, each 540 V high.',\n    state: { topo: 'leg', pwm: 'fixed', D: 50, gates: true, controls: [] },\n    foot: 'Real dead times are far shorter. Watch the switches: for a moment, both are off.' },\n\n  { name: 'Each pulse\\'s width sets its average', mode: 'explore', section: 3,\n    text: 'Swapping in plain halves gives a square wave. So how can on-off switches make a smooth wave? Start with the duty cycle: the share of each switching cycle the switch is on.\\n\\nThe rule: `average = D × Vdc`. Read it as \"the average equals the duty cycle times the DC voltage\". The DC here is 540 V, from a three-phase bridge on 400 V: 1.35 × 400. With the switch on a quarter of the time, the average is 0.25 × 540 = **135 V**.',\n    state: { topo: 'leg', pwm: 'fixed', D: 25, gates: true, avgs: true, readouts: ['avg'], controls: ['D'] },\n    foot: 'The average is measured from the DC minus. D goes in as a decimal: a quarter is 0.25.' },\n\n  { name: 'Now you: on 75% of the time', mode: 'quiz', section: 3,\n    task: 'Now you. Every pulse is on 75% of the time. What is the average, measured from the DC minus?',\n    state: { topo: 'leg', pwm: 'fixed', D: 75, gates: true, avgs: true, readouts: ['avg'], ask: 'avg', controls: [] },\n    answer: { value: 405, unit: 'V', decimals: 0, slips: [\n      { value: 300, why: 'That uses 400 V, the AC supply. The leg switches the DC, which is 540 V. So multiply 0.75 by 540.' },\n      { value: 135, why: 'That is the share of time the pulse is off, 0.25 × 540. Use the share it is on, 0.75.' },\n      { value: 540, why: 'That is the height of each pulse. The average counts the off time too. So it is 0.75 × 540.' },\n      { value: 40500, why: 'That puts in 75 as it stands. D goes in as a decimal, so 75% is 0.75.' },\n    ] },\n    hint: 'average = D × 540 V, with D = 0.75.',\n    why: '1. Write the rule: average = D × Vdc.\\n2. Put in the numbers: average = 0.75 × 540 V.\\n3. Multiply: average = **405 V**.',\n    foot: 'The duty cycle here is an example.' },\n\n  { name: 'Make the widths follow a sine', mode: 'explore', section: 4,\n    text: 'Now change the width pulse by pulse. The control compares the sine it wants with a fast triangle. While the sine sits above the triangle, the top switch is on. Near the sine\\'s top, it sits above most of each triangle. So the pulse there is wide. Near its bottom, the pulse is narrow. This is [[sinusoidal PWM]].\\n\\nHow far the widths swing sets the output voltage. Change the swing and watch the line of averages.',\n    read: 'Now change the width pulse by pulse. The control compares the sine it wants with a fast triangle. While the sine sits above the triangle, the top switch is on. Near the sine\\'s top, it sits above most of each triangle. So the pulse there is wide. Near its bottom, the pulse is narrow. This is [[sinusoidal PWM]].\\n\\nHow far the widths swing sets the output voltage. The line joining the averages traces a sine.',\n    state: { topo: 'leg', pwm: 'sine', m: 60, fo: 50, avgs: true, controls: ['m'] },\n    foot: 'The scope draws far fewer, wider pulses than a real drive makes.' },\n\n  { name: 'Which frequency reaches the motor?', mode: 'quiz', section: 4,\n    task: 'Say the pulses come 5,000 times a second. The pattern of widths repeats 30 times a second. What frequency does the motor get?',\n    state: { topo: 'leg', pwm: 'sine', m: 60, fo: 30, avgs: true, ask: 'fo', controls: ['fo'] },\n    options: [\n      { label: '30 Hz', right: true, why: 'Right. The pattern of widths makes the sine. It repeats 30 times a second, so the motor gets 30 Hz.' },\n      { label: '50 Hz', why: '50 Hz is the mains frequency. The inverter builds its own AC from the DC, so the mains frequency does not reach the motor. Here the pattern repeats 30 times a second.' },\n      { label: '5,000 Hz', why: 'That is the pulse rate, the switching frequency. The pulses only carve out the shape. The shape repeats 30 times a second.' },\n    ],\n    why: 'The pattern repeats 30 times a second, so the motor gets **30 Hz**. The pulse rate only carves out the shape.',\n    foot: '5,000 a second is an example. Real drives switch thousands of times a second.' },\n\n  { name: 'Worked: one leg at the top', mode: 'explore', section: 5,\n    text: 'Where is one leg\\'s average at the top of the sine? Say the pulse there is on 80% of the time.\\n1. Write the rule: average = D × 540 V.\\n2. Put in D: average = 0.8 × 540 V.\\n3. Multiply: average = **432 V**.\\n4. The winding\\'s other end is joined to the middle, 270 V. So take that off: 432 − 270 = **162 V**.\\nAt the bottom it gets 162 V the other way. That swing is the AC the leg makes.',\n    state: { topo: 'leg', pwm: 'sine', m: 60, fo: 50, at: 5, avgs: true, rule: 'leg', readouts: ['Dat', 'avg', 'swing'], controls: [] },\n    foot: 'The middle is half of 540 V. The duty at the top is an example.' },\n\n  { name: 'Now you: on 90% at the top', mode: 'quiz', section: 5,\n    task: 'Now you. The widths swing further, so the top pulse is on 90% of the time. What is its average, measured from the DC minus?',\n    state: { topo: 'leg', pwm: 'sine', m: 80, fo: 50, at: 5, avgs: true, rule: 'leg', readouts: ['avg', 'swing'], ask: 'avg', controls: [] },\n    answer: { value: 486, unit: 'V', decimals: 0, slips: [\n      { value: 216, why: 'That is how far above the middle it sits, 486 − 270. Measured from the DC minus, it is 0.9 × 540.' },\n      { value: 360, why: 'That uses 400 V, the AC supply. The leg switches the DC, so use 540 V.' },\n      { value: 432, why: 'That is the 80% pulse from before. This one is on 90% of the time, so it is 0.9 × 540.' },\n      { value: 54, why: 'That is the share of time it is off, 0.1 × 540. Use the share it is on, 0.9.' },\n    ] },\n    hint: 'average = D × 540 V, with D = 0.9.',\n    why: '1. Write the rule: average = D × 540 V.\\n2. Put in D: average = 0.9 × 540 V.\\n3. Multiply: average = **486 V**.\\nThat is 216 V above the middle.',\n    foot: 'The duty here is an example. A bigger swing gives a bigger output voltage.' },\n\n  { name: 'The motor smooths the current', mode: 'explore', section: 6,\n    text: 'The voltage at the motor is still pulses at the full DC voltage. So why is its current smooth? The winding is an inductor. Its reactance rises with frequency.\\n\\nSay the pulses come at 5 kHz, and the sine at 50 Hz. 5,000 ÷ 50 = 100, so the reactance is 100 times bigger for the pulses. So the fast pulses drive only a little current. The slow sine drives most of it.',\n    state: { topo: 'hbridge', drive: 'spwm', m: 60, fo: 50, current: true, controls: ['m'] },\n    foot: 'At 5 kHz, each 50 Hz cycle would hold 100 pulses.' },\n\n  { name: 'Put it together: three legs', mode: 'synthesise', section: 6,\n    text: 'A three-phase inverter has three legs and six switches. Each leg follows its own sine, and the three sines sit 120° apart.\\n\\nThe width swing sets the voltage. How often the pattern repeats sets the frequency. The winding smooths each leg\\'s pulses into a near-sine current. Change both and watch the current follow.',\n    read: 'A three-phase inverter has three legs and six switches. Each leg follows its own sine, and the three sines sit 120° apart.\\n\\nThe width swing sets the voltage. How often the pattern repeats sets the frequency. The winding smooths each leg\\'s pulses into a near-sine current.',\n    state: { topo: 'leg', three: true, pwm: 'sine', m: 60, fo: 50, current: true, controls: ['m', 'fo'] },\n    foot: 'Each real IGBT has a diode beside it. The picture leaves the diodes out.' },\n\n  { name: 'Predict: swap each half-cycle', mode: 'quiz', section: 6,\n    task: 'Now the bridge just swaps over once each half-cycle. Each half-cycle, the winding gets one solid block of 540 V. What does the motor current do?',\n    state: { topo: 'hbridge', drive: 'square', m: 60, fo: 50, current: true, ask: 'current', controls: [] },\n    options: [\n      { label: 'Ramps up and down in a zigzag', right: true, why: 'Right. Each half-cycle the winding sees the full 540 V one way. Its current cannot jump, so it ramps, then turns at each swap.' },\n      { label: 'Follows a smooth sine', why: 'A sine needs widths that follow a sine. Here each half-cycle is one solid block of voltage. So the current ramps one way, then the other.' },\n      { label: 'Jumps between two levels', why: 'That is what the voltage does. The winding is an inductor, so its current cannot jump. It ramps up and down instead.' },\n    ],\n    why: 'Each half-cycle, the winding sees the full 540 V one way. Its current cannot jump, so it ramps, then turns at each swap: **a zigzag**.',\n    foot: 'The winding is drawn as a coil with some resistance.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Building a sine from pulses",
+  "brief": "The one thing you should see is the current turn into a near-sine when you vary the pulse widths.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "A buck from 24 V gives D × Vin: 6 V at 25 %, 12 V at 50 %; 5 V needs D = 5 ÷ 24 = 0.21, 18 V needs 0.75",
+     "ok": true
+    },
+    {
+     "label": "A boost from 5 V gives Vin ÷ (1 − D): 10 V at 50 %, 25 V at 80 %; a buck-boost from 24 V at 25 % gives −8 V, at 50 % −24 V",
+     "ok": true
+    },
+    {
+     "label": "The buck's pulses average D × 24 V, and its coil current rises while the switch is on, falls while it is off, and never reaches zero (10 % to 90 %)",
+     "ok": true
+    },
+    {
+     "label": "On 540 V the leg averages D × 540: 50 % at a zero crossing gives 270 V (the middle), 80 % at the top 432 V (162 V above), 20 % at the bottom 108 V; a quarter of the time gives 135 V; 70 % gives 378 V",
+     "ok": true
+    },
+    {
+     "label": "Sine-shaped widths give the winding a near-sine current (a lagging 50 Hz sine fits it, leaving only a small ripple), while swapping each half-cycle gives a zigzag that turns at each swap; the two switches in a leg are never on together",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "D",
+    "m",
+    "fo",
+    "topo",
+    "pair"
+   ],
+   "readouts": [
+    "Vout",
+    "Dat",
+    "avg",
+    "swing",
+    "n"
+   ],
+   "outputs": [
+    "Vout",
+    "Dat",
+    "avg",
+    "swing",
+    "n"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Swap the leads",
+      "Predict: both on at once",
+      "Never both on",
+      "Each pulse's width sets its average",
+      "Now you: on 75% of the time",
+      "Make the widths follow a sine",
+      "Which frequency reaches the motor?",
+      "Worked: one leg at the top",
+      "Now you: on 90% at the top",
+      "The motor smooths the current",
+      "Put it together: three legs",
+      "Predict: swap each half-cycle"
+     ],
+     "value": 0
+    },
+    {
+     "id": "D",
+     "kind": "control",
+     "label": "Duty cycle D",
+     "min": 10,
+     "max": 90,
+     "step": 5,
+     "log": false,
+     "value": 50,
+     "shown": false
+    },
+    {
+     "id": "m",
+     "kind": "control",
+     "label": "Width swing",
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "log": false,
+     "value": 60,
+     "shown": false
+    },
+    {
+     "id": "fo",
+     "kind": "control",
+     "label": "Pattern repeats",
+     "min": 10,
+     "max": 100,
+     "step": 5,
+     "log": false,
+     "value": 50,
+     "shown": false
+    },
+    {
+     "id": "topo",
+     "kind": "choice",
+     "label": "Converter",
+     "options": [
+      "buck",
+      "boost",
+      "buckboost"
+     ],
+     "labels": [
+      "Buck",
+      "Boost",
+      "Buck-boost"
+     ],
+     "value": "buck",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "pair",
+     "kind": "choice",
+     "label": "Switches on",
+     "options": [
+      "a",
+      "b"
+     ],
+     "labels": [
+      "Top left, bottom right",
+      "Top right, bottom left"
+     ],
+     "value": "a",
+     "index": 0,
+     "shown": true
+    }
+   ],
+   "actions": [
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc5",
+     "answer": 405,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc9",
+     "answer": 486,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 6
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:56:04.961Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "The 600 V example supply jumps from the 540 V that lesson 4 computes for a 400 V supply (1.35 × 400), and 'the switches are IGBTs' is absolute where the source says typically IGBTs or SiC MOSFETs. Figures redone on 540 V."
+   },
+   {
+    "path": "practice.text",
+    "problem": "The safety line skipped isolating a battery, the marked discharge wait and a suitable meter; the worked example used 600 V, now 540 V as in lesson 4: 0.4 × 540 = 216 V, 54 V below the 270 V middle."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "The picture's DC supply value was not stated; it now names the 540 V the worked examples use, so the panel, text and numbers agree."
+   },
+   {
+    "path": "interactive.numbers",
+    "problem": "Patched by hand after apply, at the coordinator's request (numbers are frozen to verify edits, and no interactive is built yet): 600 V assumed becomes 540 V computed (three-phase bridge on 400 V, as in lesson 4), 400 V added as a constant; results 135, 270, 432, 108, 162, 378 and 108 V."
+   }
+  ],
+  "notes": [
+   {
+    "path": "interactive.numbers",
+    "problem": "Numbers still list a 600 V assumed supply and its 150/300/480/120/180/420/120 V results; they must become 540 V (computed from 400 V, lesson 4) and 135/270/432/108/162/378/108 V. Patched by hand after apply."
+   },
+   {
+    "path": "explain.text",
+    "problem": "Writer's flags decided as textbook knowledge, kept unsourced and said plainly: top switch on while the sine is above the triangle (sine-triangle comparison), 120° between the three sines, reactance rising in step with frequency (100 times at 5 kHz against 50 Hz). Unipolar against bipolar PWM rightly left out."
+   },
+   {
+    "path": "explain.text",
+    "problem": "The 540 V is described as 'the DC a three-phase bridge makes from a 400 V supply', not 'the DC link': that term is first taught in lesson 7 and lesson 4 does not use it."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

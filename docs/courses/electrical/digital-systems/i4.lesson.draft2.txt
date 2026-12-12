@@ -1,0 +1,218 @@
+{
+  "iid": "i4",
+  "title": "Karnaugh maps",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the term lose one letter each time a group of 1s doubles, from one cell to two to four, when you switch touching cells to 1.",
+    "title": "Grouping 1s on a Karnaugh map",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A Karnaugh map, drawn as a grid of square cells. Each cell is one row of the truth table and shows that row's output, 0 or 1. The 3-input map has two rows, for A = 0 and A = 1. Its four columns are the mixes of B and C. The 4-input map has four rows for A and B, and four columns for C and D. The labels run 00, 01, 11, 10, so touching cells differ in one input. Beside the map is the truth table, and each of its rows lights up with its cell.\n\nOn some steps you can tap a cell to switch it between 0 and 1. The map then finds the groups for you. It loops the biggest rectangles of touching 1s, of 1, 2, 4 or 8 cells. It stops when every 1 is in a loop. A loop can wrap round an edge, because the end columns differ in one input. Each loop is labelled with its term: the inputs that stay the same inside it. Under the map, the expression joins the terms with +, which means OR.\n\nMake one cell a 1, and its term keeps all three letters. Make a touching cell a 1 too, and the pair drops the input that changes between them. Make two more touching cells 1 to finish a square, and the group of four drops two inputs.\n\nThe vote steps add a gate drawing. Three sensors, A, B and C, are switches, each 1 when it calls for a trip. They feed three AND gates, AB, BC and AC, and one OR gate gives T, the trip. A line carrying a 1 is lit. T is 1 whenever two or three sensors are 1. That is three 2-input AND gates and an OR gate. The long form has one AND gate for each row with a 1. It needs four 3-input AND gates, three NOT gates and an OR gate.",
+    "ignores": "The lit lines change at once, but real gates take a tiny time to switch. Every input is a clean 0 or 1. The sensors are ideal: each either calls for a trip or does not. The map finds the shortest answer as AND terms joined by OR. Sometimes two answers are equally short. Taking out a common factor, or using NAND gates, can save more parts.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Inputs on the small map",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Cells on the 3-input map, 2 × 2 × 2",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Inputs on the large map",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Cells on the 4-input map, 2 × 2 × 2 × 2",
+        "value": 16,
+        "kind": "computed"
+      },
+      {
+        "label": "Label order, one input changing at each step",
+        "value": "00, 01, 11, 10",
+        "kind": "computed"
+      },
+      {
+        "label": "Allowed group sizes, in cells",
+        "value": "1, 2, 4, 8 or 16",
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Sensors in the vote",
+        "value": 3,
+        "kind": "constant",
+        "source": 12
+      },
+      {
+        "label": "Sensors that must call to trip",
+        "value": 2,
+        "kind": "constant",
+        "source": 13
+      },
+      {
+        "label": "Rows where the vote trips",
+        "value": "011, 101, 110, 111",
+        "kind": "computed"
+      },
+      {
+        "label": "Gates in the short form",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Inputs on each AND gate in the short form",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Gates in the long form",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Inputs on each AND gate in the long form",
+        "value": 3,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A truth table can be drawn as a grid, laid out so that cells that touch differ in one input only.[^1] That grid is a [[Karnaugh map]]. You circle touching 1s in groups, and each group becomes one short term. So you can see the simplest circuit, instead of working it out with algebra.\n\n**1. What a Karnaugh map is**\nHow do you find the fewest gates or contacts for a rule? Boolean algebra can do it, but you have to spot which rule to use next. A Karnaugh map lets you see the answer, using only the truth table.\nThe truth table has one row for every mix of inputs.[^34] Three inputs give 2 × 2 × 2 = 8 rows. So the map has 8 cells, one for each row.\nDraw two rows of four cells. The top row is for A = 0, the bottom row for A = 1. Each column is one mix of B and C. Name each cell by its three digits, A then B then C. Cell 011 is A = 0, B = 1 and C = 1. Copy each row's output, 1 or 0, into its cell.\n\n**2. Why the columns go 00, 01, 11, 10**\nRead the column labels from left to right: 00, 01, 11, 10. That is not counting order. From one column to the next, only one input changes.[^3] This order is called [[Gray code]].\nWhy bother? It means touching cells differ in one input only. That is what lets two touching 1s merge into one term. Counting order would put 01 next to 10, where B and C both change. So the labels must go in this order, or the map does not work.[^4]\nThe two end columns touch as well. Column 00 and column 10 differ only in B. So a group can wrap round from one side to the other.[^8] Picture the map rolled into a tube, so the two ends meet.[^9]\n\n**3. The rule: circle touching 1s in groups of 1, 2, 4 or 8**\nWhy can two touching 1s share one term? Take cells 011 and 111, both 1. They differ only in A. The output is 1 whether A is 0 or 1. So A makes no difference there, and you can drop it.\nThe rule to remember: circle touching 1s in groups of 1, 2, 4 or 8, as big as you can.[^5]\nA term with all three letters covers one cell. Each letter you drop doubles that, to 2, then 4, then 8. So a group of 3 can never be one term. Each group must be a rectangle. Cells on a diagonal do not count as touching.[^6] Bigger groups drop more letters, so they need fewer gates.[^7] Every 1 goes in a group, and a 0 never does.\n\n**4. Read each group: keep what stays the same**\nFirst, the shorthand. AB means A AND B. A + B means A OR B. A′, read \"not A\", is 1 when A is 0.\nThe rule to remember: in a group, drop every input that changes, and keep the ones that stay the same.[^10]\nAn input that stays 1 is written plain. An input that stays 0 gets a dash, like A′. The letters you keep make one AND term. Then join the terms with OR.\nBack to cells 011 and 111. A changes, so drop it. B and C both stay 1. So the pair reads BC.\n\n**5. Worked example: the two-out-of-three vote**\nProcess plants use this vote on trip sensors, such as a compressor's.[^11] Three sensors, A, B and C, watch the same hazard. Each gives a 1 when it calls for a trip. Any two of them trip the plant.[^13] Find T, the trip output.\n1. Write one term for each row with a 1: T = A′BC + AB′C + ABC′ + ABC.\n2. Put the 1s on the map: column 11 in the top row, and columns 01, 11 and 10 in the bottom row.\n3. Look for a group of four. There is none, so use pairs.\n4. Circle the pair in column 11. A changes, so A′BC + ABC becomes BC: T = BC + AB′C + ABC′.\n5. Circle 01 and 11 in the bottom row, using cell 111 again. B changes: T = BC + AC + ABC′.\n6. Circle 11 and 10 in the bottom row. C changes: T = BC + AC + AB.\nUsing a cell twice is fine, because OR gives 1 when either or both inputs are 1.[^37] In contacts, T is three pairs of series contacts, wired in parallel.[^24]\nNow you: A trips the plant alone, or B and C together. You should get T = A + BC.\n\n**6. Four inputs: a 4 × 4 map**\nFour inputs give 2 × 2 × 2 × 2 = 16 rows. So the map is a 4 × 4 grid. The rows are AB and the columns are CD. Both go 00, 01, 11, 10, and the rules stay the same. Groups can be 1, 2, 4, 8 or 16 cells.[^5]\nThe map now wraps both ways. The top row touches the bottom row, just as the end columns touch.[^8] So the four corners make one group of four.\nRead the corners. Their rows are 00 and 10, so A changes and B stays 0. Their columns are 00 and 10, so C changes and D stays 0. The group reads B′D′.\n\n**Circle touching 1s in the biggest groups of 1, 2, 4 or 8, and each group is one term.[^5]**"
+  },
+  "analogy": {
+    "text": "Picture two branches of a control rung, wired in parallel. Each branch has three contacts in series: one from switch A, one from B and one from C. The only difference is A. One branch uses A's normally-open contact, the other its normally-closed one. Whichever way A sits, one of those two contacts is closed. So A does nothing, and the pair is just B and C in series. A pair on a Karnaugh map is that same merge.",
+    "breaks": "On a drawing, two such branches can sit far apart and be easy to miss. The map puts them side by side, or at opposite edges that count as touching. It also shows groups of four and eight, which are hard to spot in a rung."
+  },
+  "practice": {
+    "text": "- Write the rule in words first. Say what each input means when it is 1.\n- Write the truth table, with one row for every mix of inputs. Three inputs give 8 rows, four give 16.\n- Draw the map. Label the rows and columns in the order 00, 01, 11, 10.\n- Copy each row's output into its cell. Check the cell's labels match the row.\n- Circle the biggest groups first: 8, then 4, then 2, then any lone 1. Remember the edges wrap round.\n- Stop when every 1 is in a group. Use as few groups as you can.\n- Read each group: keep the inputs that stay the same. Join the terms with OR.\n- Check two or three rows of the truth table against your answer.\n\n**Rules of thumb:** A pair drops one letter. A group of four drops two, and a group of eight drops three. A lone 1 with no touching 1 keeps every letter, so that term is already as short as it gets. If the 1s sit like a chessboard, no group is bigger than one cell. Then the map cannot shorten it.\n\n**Reading the vote back:** the short form, T = AB + BC + AC, shows what a faulty sensor does. One sensor failing alone cannot cause a false trip. Two must fail at the same time.[^12] If sensor C dies and stays at 0, T = AB, so A and B must both trip. Gas detection can run two sensors side by side for a similar reason. Then one can fail and the safety job still gets done.[^14]\n\n**Worked example:** here is an example of my own, the forward coil of a reversing starter. It has four inputs. F = 1 while the forward start button is pressed. H = 1 while the forward contactor is in, so its seal-in contact is closed. S = 1 while the stop button is not pressed. R = 1 while the reverse contactor is in. The coil K gets power when S = 1 and R = 0, and either F or H is 1.\n1. Write one term for each row with a 1: K = F′HSR′ + FHSR′ + FH′SR′. The first term reads: F is 0, H is 1, S is 1 and R is 0.\n2. Draw the map with rows FH and columns SR. The three 1s sit in column 10, in rows 01, 11 and 10.\n3. Circle rows 01 and 11. F changes, so: K = HSR′ + FH′SR′.\n4. Circle rows 11 and 10. H changes, so: K = HSR′ + FSR′.\n5. Take out SR′, which both terms share. It works like 3x + 3y = 3(x + y). K = (F + H)SR′.\nThat is the rung you already wire. Start and seal-in are in parallel, then stop and an NC contact of the reverse contactor in series. That NC contact is the interlock: one contactor in stops the other.[^15] The seal-in feeds the contactor's own contact back to its coil. A later lesson shows how that loop gives memory.\n\n**Common mistakes**\n- Labelling in counting order, 00, 01, 10, 11. Touching cells then differ in two inputs.\n- Forgetting the wrap. The end columns touch, and on a 4 × 4 map so do the top and bottom rows.\n- Circling 3 or 6 cells. A group must be 1, 2, 4, 8 or 16 cells.\n- Circling cells on a diagonal. They differ in two inputs.\n- Stopping at pairs when a group of four is there. A bigger group gives a shorter term.\n- Keeping an input that changes inside a group. Drop it.\n- Putting a 0 inside a group."
+  },
+  "practiceSkills": [],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Logic Simplification With Karnaugh Maps | Karnaugh Mapping | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-8/logic-simplification-karnaugh-maps",
+      "quote": "That means that adjacent cells will only vary by one bit, or Boolean variable."
+    },
+    {
+      "n": 3,
+      "title": "Logic Simplification With Karnaugh Maps | Karnaugh Mapping | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-8/logic-simplification-karnaugh-maps",
+      "quote": "Gray code sequence only changes one binary bit as we go from one number to the next in the sequence, unlike binary."
+    },
+    {
+      "n": 4,
+      "title": "Logic Simplification With Karnaugh Maps | Karnaugh Mapping | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-8/logic-simplification-karnaugh-maps",
+      "quote": "Moreover, the column and row headings must be in Gray code order, or the map will not work as a Karnaugh map."
+    },
+    {
+      "n": 5,
+      "title": "CHAPTER SEVEN - Karnaugh Maps — East Tennessee State University",
+      "url": "https://faculty.etsu.edu/tarnoff/ntes2150/Ch7_v02.pdf",
+      "quote": "The number of cells in the grouping must equal a power of two, i.e., only groups of 1, 2, 4, 8, or 16 are allowed."
+    },
+    {
+      "n": 6,
+      "title": "CHAPTER SEVEN - Karnaugh Maps — East Tennessee State University",
+      "url": "https://faculty.etsu.edu/tarnoff/ntes2150/Ch7_v02.pdf",
+      "quote": "The grouping must be in the shape of a rectangle. There are no diagonal adjacencies allowed."
+    },
+    {
+      "n": 7,
+      "title": "CHAPTER SEVEN - Karnaugh Maps — East Tennessee State University",
+      "url": "https://faculty.etsu.edu/tarnoff/ntes2150/Ch7_v02.pdf",
+      "quote": "The larger the group, the fewer products and inputs will be needed to create the boolean expression that produces the truth table."
+    },
+    {
+      "n": 8,
+      "title": "CHAPTER SEVEN - Karnaugh Maps — East Tennessee State University",
+      "url": "https://faculty.etsu.edu/tarnoff/ntes2150/Ch7_v02.pdf",
+      "quote": "Outside edges of Karnaugh maps are considered adjacent, so rectangles may wrap from left to right or from top to bottom."
+    },
+    {
+      "n": 9,
+      "title": "Logic Simplification With Karnaugh Maps | Karnaugh Mapping | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-8/logic-simplification-karnaugh-maps",
+      "quote": "Visualize the group of four by rolling up the ends of the map to form a cylinder, then the cells are adjacent."
+    },
+    {
+      "n": 10,
+      "title": "The Karnaugh Map Boolean Algebraic Simplification Technique - Technical Articles — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/technical-articles/karnaugh-map-boolean-algebraic-simplification-technique",
+      "quote": "Another way to describe the process of obtaining the simplified logical expression for a group is to eliminate the variable(s) for which the corresponding bits appear within the group as both 0 and 1."
+    },
+    {
+      "n": 11,
+      "title": "Avoiding nuisance trips from SIFs - Control Engineering",
+      "url": "https://www.controleng.com/avoiding-nuisance-trips-from-sifs",
+      "quote": "If one of the sensors malfunctions and opens, there is still a path for power to reach the compressor. If any two or all three sensors open, power is cut off."
+    },
+    {
+      "n": 12,
+      "title": "Avoiding nuisance trips from SIFs - Control Engineering",
+      "url": "https://www.controleng.com/avoiding-nuisance-trips-from-sifs",
+      "quote": "This is called a 2oo3 (two out of three) scheme, and it reduces the likelihood of a nuisance trip because two devices have to fail at the same time to cause a trip."
+    },
+    {
+      "n": 13,
+      "title": "Comparison of Voting Arrangements in SIS — Kenexis",
+      "url": "https://www.kenexis.com/wp-content/uploads/2018/11/Comparison-of-2oo3-voting-and-2oo2-voting.pdf",
+      "quote": "In this arrangement, if any two switches vote to cause a shutdown, a shutdown will occur."
+    },
+    {
+      "n": 14,
+      "title": "Functional Safety and Gas Detection Systems ... — Dräger",
+      "url": "https://www.draeger.com/Content/Documents/Products/functional_safety_sil_br_9046256_en.pdf",
+      "quote": "If two sensing elements are operated redundantly, one may fail without affecting the performance of the safety function."
+    },
+    {
+      "n": 15,
+      "title": "Permissive and Interlock Circuits | Ladder Logic | Electronics Textbook — All About Circuits",
+      "url": "http://www.allaboutcircuits.com/textbook/digital/chpt-6/permissive-interlock-circuits",
+      "quote": "To prevent this occurrence from happening, we can design the circuit so that the energization of one contactor prevents the energization of the other."
+    },
+    {
+      "n": 24,
+      "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+      "quote": "Parallel contacts are equivalent to an OR gate."
+    },
+    {
+      "n": 34,
+      "title": "Gates & Logic - CS 3410 - Cornell: Computer Science",
+      "url": "https://www.cs.cornell.edu/courses/cs3410/2025sp/notes/logic.html",
+      "quote": "Truth tables have one column per input, and they have one row for every combination of input values."
+    },
+    {
+      "n": 37,
+      "title": "Common Gates - Dr. Mike Murphy",
+      "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+      "quote": "An OR gate outputs a 1 whenever either, or both, of its inputs are 1."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

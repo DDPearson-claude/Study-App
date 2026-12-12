@@ -1,0 +1,52 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 7 (STEPS[6], 'What the supply sees'), text",
+   "problem": "The why of the square skips its middle link. 'The ratio acts twice: the volts are 3.83 times up and the amps 3.83 times down. That is the reflected impedance, the load times the turns ratio squared.' Why do 'volts up' and 'amps down' multiply into a square? Because ohms are volts over amps, so both changes push the ohms the same way. The panel's part 4 says it ('Ohms are volts over amps, so they go up by 3.83 × 3.83.'); the card drops it. 'The ratio acts twice' is also an abstract phrase doing the work.",
+   "fix": "text: 'How big does the 5 Ω heater look from the 440 V side? The supply sees 440 V driving 6.01 A. Cover R on the VIR triangle: 440 ÷ 6.01 = 73.2 Ω.\\n\\nThe ratio works on the ohms twice. The volts are 3.83 times higher, and the amps 3.83 times lower. Ohms are volts over amps, so they rise 3.83 × 3.83 times. That is the [[reflected impedance]], the load times the turns ratio squared: `Z1 = Z2 × (N1 ÷ N2)²`.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas (core.js, 'ratio' view, reflect panel), seen on card steps 7 to 10 (STEPS[6] to [9])",
+   "problem": "The panel prints '5 Ω × 3.83² = 73.2 Ω'. On a calculator 5 × 3.83² is 73.3: the canvas squares the unrounded 3.826. The same happens across the slider: '2.5 Ω × 3.83² = 36.6 Ω' (36.7 by hand), '50 Ω × 3.83² = 732 Ω' (733 by hand). A careful reader who checks the sum on screen finds it wrong and stops trusting the panel. The card's words (440 ÷ 6.01 = 73.2 Ω; (440 ÷ 115)² ≈ 14.64) and interactive.whatAmILookingAt ('5 × 14.64 ≈ 73.2 Ω') already use the square as 14.64.",
+   "fix": "In canvas/core.js, the reflect panel's text: replace `' Ω × ' + K.fmt(o.a, { decimals: 2 }) + '² = '` with `' Ω × ' + K.fmt(o.a * o.a, { decimals: 2 }) + ' = '`, so it reads '5 Ω × 14.64 = 73.2 Ω'. Every product then checks by hand (20 × 14.64 = 292.8, shown 293; 2.5 × 14.64 = 36.6; 50 × 14.64 = 732). Update the header comment's example ('5 Ω × 3.83² = 73.2 Ω') and the i3.card.js comment to match."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4], 'The 5 Ω heater, worked'), text",
+   "problem": "Step 1 finds the turns ratio, 3.83, and no later step uses it: step 3 scales by 115 ÷ 440 instead. A worked example with a step that leads nowhere is a detour.",
+   "fix": "text: 'A 5 Ω heater sits on the 115 V side. What current comes from the 440 V supply?\\n1. Cover I on the VIR triangle: I2 = 115 ÷ 5 = 23 A.\\n2. Amps go the other way, smaller on the high side: I1 = 23 × 115 ÷ 440 = **6.01 A**.\\n3. Check: 440 × 6.01 and 115 × 23 both come to about 2.65 kVA.' The foot (the gearbox, 3.83 times) stays."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 6 and 8 (STEPS[5] 'Now you: a 20 Ω heater', STEPS[7] 'Now you: seen from the supply'), answer.accept",
+   "problem": "Step 2 accepts 3.8 as the turns ratio, and its why says 'about 3.8 to 1'; the panel says 'Say the volts drop 3.8 times'. If Dan works on with his 3.8, he gets 5.75 ÷ 3.8 = 1.51 A and 20 × 3.8² = 289 Ω. The card marks both wrong, with no slip message, though he used the card's own rounding. The brief's rule: where the lesson rounds, typed answers accept both.",
+   "fix": "STEPS[5] answer: add accept: [1.51]. STEPS[7] answer: accept: [292, 289]. Neither is near a listed slip."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 4, 6 and 9 (STEPS[3], [5], [8]): plain words",
+   "problem": "Sentences a tired reader has to read twice. STEPS[3], option 'It halves' why: 'Amps go the other way across the turns, not against the load.' (what is 'against the load'?). STEPS[3], option 'It rises to 46 A' why, and STEPS[5] slip 5.75: '3.83 times fewer amps' (awkward). STEPS[8] text: 'the supply's rises in step, 3.83 times smaller' (the noun is missing and 'in step' is an idiom).",
+   "fix": "STEPS[3] 'It halves, to about 3 A' why: 'That mixes up the turns rule with the load. The turns ratio has not changed. The heater takes more current, so the supply gives more too.'\nSTEPS[3] 'It rises to 46 A, like the heater' why: 'The two sides do not carry the same current. The primary has 3.83 times the volts, so its current is 3.83 times smaller.'\nSTEPS[5] slip 5.75 why: 'That is the heater\\'s current. The supply side has 3.83 times the volts, so its current is 3.83 times smaller.'\nSTEPS[8] text: 'Put it together. Slide the heater\\'s resistance. Lower ohms mean more load.\\n\\nThe heater\\'s current rises. The supply\\'s current rises with it, always 3.83 times smaller. The power bars stay level. The ohms the supply sees follow the heater, always about 14.6 times bigger.' (read: the same without 'Slide the heater\\'s resistance. ')"
+  },
+  {
+   "severity": "polish",
+   "where": "practice (Practice problems: drills ee-tx-reflect and tx-ratio in app/src/js/56-drill.js)",
+   "problem": "The lesson writes V1, V2, N1, N2, I1, I2 and Z1 = Z2 × (N1 ÷ N2)². The drills write V_p, V_s, I_p, I_s, Z_p and Z_s, and the reflect hint mixes both ('Z_p = Z_s × (N_1 ÷ N_2)²'). Two notations for one rule on the same page. This file is outside the card fixer's edit list: report it.",
+   "fix": "In skill 'ee-tx-reflect' (used only by this module), write Z1, Z2, I1 and I2 in the hint and working lines, as the lesson does: 'Z1 = Z2 × (N1 ÷ N2)²', 'I1 = I2 × V2 ÷ V1'. tx-ratio is shared with another module; leave it, or change it the same way across both."
+  }
+ ],
+ "summary": "A strong lesson. It starts from what i2 built (every turn gets the same volts), states V1 ÷ V2 = N1 ÷ N2 in one line, then 'volts go with the turns, amps go the other way' as the shortcut, with power bars that stay level as the proof. The worked 5 Ω heater (23 A, 6.01 A, 2.65 kVA) and the 20 Ω 'now you' are honest sums, the gearbox comparison is fair, and the reflected load is a rule, never a triangle; the VIR triangle does the currents and ohms. Meters read to three figures (6.01 A, 2.65 kVA, 73.2 Ω) while the panel rounds (6.0 A, 2.6 kVA, 73 Ω): the typed answers accept both. It stays a plain single-phase 440 V to 115 V example and says nothing about how any ship or boat is wired. One blocking gap: the card's 'why squared' drops 'ohms are volts over amps', the one link that makes the square make sense. Polish: the canvas's '5 Ω × 3.83² = 73.2 Ω' does not check by hand (it confuses a careful reader; print × 14.64 instead), an unused step in the worked example, accept the answers his own 3.8 gives, a few stiff whys, and the drills' p/s notation. Every step is under 650 px (tallest 639 px)."
+}

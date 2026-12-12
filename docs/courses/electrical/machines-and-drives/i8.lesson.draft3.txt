@@ -1,0 +1,555 @@
+{
+  "iid": "i8",
+  "title": "Protection, duty and thermal limits",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the hot spot crossing 155 °C when you raise the load.",
+    "title": "How hot is the winding?",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nThe picture shows a motor's winding as a tall thermometer. It reads the hot spot, the hottest point inside the winding. Lines across it mark 130 °C, the class B limit, and 155 °C, the class F limit. A label beside it names the zone the hot spot is in. The zones are within class B, into the margin, and over the class F limit.\n\nA Load slider sets the motor current, from 0 to 130% of full-load current. It opens at 100%. An Air temperature slider runs from 20 °C to 60 °C. It opens at 40 °C.\n\nThe motor is drawn with class F insulation and a class B rise. At full load its winding rises 80 K above the air, and the hot spot sits 10 K above that. The heat goes with the current squared. So the rise at the balance temperature goes with the current squared too. The rule is: hot spot = air + 80 × (load ÷ 100%)² + 10.\n\nAt 100% load in 40 °C air, that is 40 + 80 + 10 = 130 °C. The label reads within class B, with 25 °C to spare. At 110%, the rise is 80 × 1.1² = 80 × 1.21 = 96.8 K, so the hot spot is near 147 °C. Near 115%, it crosses 155 °C. At 120%, the rise is 80 × 1.2² = 80 × 1.44 = 115.2 K, and the hot spot is near 165 °C. In 50 °C air at full load, the hot spot is 140 °C, with 15 °C to spare.\n\nA Duty choice sets S1, S2 or S3. A plot shows the hot spot against time over three hours. The winding warms along a curve that flattens as it nears its balance temperature. The time scale is an example: the curve gets about two thirds of the way in 30 minutes. S1 runs at the set load all the time and levels off at the balance temperature. S2 runs for 20 minutes, then stops and cools back towards the air. S3 runs for 2 minutes in every 10, over and over. These run times are examples. The thermometer shows the highest point on the plot. On S2 and S3 that peak is lower. So the same motor can take more load before the peak reaches 155 °C.\n\nA Start button adds a direct-on-line start at 6 times full-load current, lasting an example 5 seconds. While it starts, the winding makes heat 6² = 36 times as fast as at full load. With this time scale, full load from cold first warms the winding about 0.044 K a second. Thirty-six times that is about 1.6 K a second. So 5 seconds of starting adds about 8 K. Pressing it again and again stacks the jumps, because each start adds heat before the last has gone.",
+    "ignores": "The rise is drawn going with the current squared, as if all the heat came from the copper. A real motor also makes heat in its iron and its bearings, which changes less with load. The hot-spot margin is drawn as a fixed 10 K at every load. The rise is drawn the same whatever the air temperature, though a warmer winding has a little more resistance. The time scale and the S2 and S3 run times are examples. During a start, the rotor also heats up, and a stopped fan gives no cooling. Neither is drawn. The thermometer gives one temperature for a winding that is hotter in some places than others.",
+    "numbers": [
+      {
+        "label": "Step (the stepper), opening setting",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Steps in the lesson",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Breakdown torque, times full-load torque, low end",
+        "value": 2,
+        "kind": "constant",
+        "source": 37
+      },
+      {
+        "label": "Breakdown torque, times full-load torque, high end",
+        "value": 3,
+        "kind": "constant",
+        "source": 37
+      },
+      {
+        "label": "Ten degrees cooler matters, in K",
+        "value": 10,
+        "kind": "constant",
+        "source": 11
+      },
+      {
+        "label": "Class F insulation rating, in °C",
+        "value": 155,
+        "kind": "constant",
+        "source": 19
+      },
+      {
+        "label": "Class B limit, thermal class 130, in °C",
+        "value": 130,
+        "kind": "constant",
+        "source": 10
+      },
+      {
+        "label": "Class B rise allowed, in K",
+        "value": 80,
+        "kind": "constant",
+        "source": 10
+      },
+      {
+        "label": "Air temperature for the class B rise, in °C",
+        "value": 40,
+        "kind": "constant",
+        "source": 10
+      },
+      {
+        "label": "Hot-spot margin, in K",
+        "value": 10,
+        "kind": "constant",
+        "source": 10
+      },
+      {
+        "label": "Margin, class F with class B rise, in °C",
+        "value": 25,
+        "kind": "constant",
+        "source": 9
+      },
+      {
+        "label": "Now you: plant room air, in °C",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: hot spot in 50 °C air, in °C",
+        "value": 140,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: margin in 50 °C air, in °C",
+        "value": 15,
+        "kind": "computed"
+      },
+      {
+        "label": "Duty types named, S1 to S10",
+        "value": 10,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Starting current, times full-load, low end",
+        "value": 5,
+        "kind": "constant",
+        "source": 42
+      },
+      {
+        "label": "Starting current, times full-load, high end",
+        "value": 8,
+        "kind": "constant",
+        "source": 42
+      },
+      {
+        "label": "Worked example: starting current, times full-load",
+        "value": 6,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: heating ratio during the start",
+        "value": 36,
+        "kind": "computed"
+      },
+      {
+        "label": "Star-delta starting current, share of direct",
+        "value": "1/3",
+        "kind": "constant",
+        "source": 47
+      },
+      {
+        "label": "Now you: star-delta start, times full-load current",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: heating ratio with star-delta",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Hot spot allowance below the class F rating, in °C",
+        "value": 10,
+        "kind": "constant",
+        "source": 19
+      },
+      {
+        "label": "Highest RTD trip for class F, in °C",
+        "value": 145,
+        "kind": "constant",
+        "source": 19
+      },
+      {
+        "label": "Lowest RTD trip given for class F, in °C",
+        "value": 140,
+        "kind": "constant",
+        "source": 19
+      },
+      {
+        "label": "Insulation resistance check value, in MΩ",
+        "value": 10,
+        "kind": "constant",
+        "source": 20
+      },
+      {
+        "label": "Test voltages, in volts DC",
+        "value": "500 or 1000",
+        "kind": "constant",
+        "source": 20
+      },
+      {
+        "label": "Temperature readings are corrected to, in °C",
+        "value": 25,
+        "kind": "constant",
+        "source": 20
+      },
+      {
+        "label": "Insulation resistance halves for each rise of, in °C",
+        "value": 20,
+        "kind": "constant",
+        "source": 20
+      },
+      {
+        "label": "Satisfactory polarisation index, at least",
+        "value": 2,
+        "kind": "constant",
+        "source": 23
+      },
+      {
+        "label": "Share of motor faults that are mechanical, about, in %",
+        "value": 50,
+        "kind": "constant",
+        "source": 24
+      },
+      {
+        "label": "Polarisation index: longer reading, in minutes",
+        "value": 10,
+        "kind": "constant"
+      },
+      {
+        "label": "Polarisation index: shorter reading, in minutes",
+        "value": 1,
+        "kind": "constant"
+      },
+      {
+        "label": "Ageing rule recalled: life halves per, in °C",
+        "value": "8 to 10",
+        "kind": "constant"
+      },
+      {
+        "label": "Analogy: PVC cable insulation limit, in °C",
+        "value": 70,
+        "kind": "constant"
+      },
+      {
+        "label": "Load slider, lowest, in % of full-load current",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load slider, highest, in % of full-load current",
+        "value": 130,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load, opening setting, in % of full-load current",
+        "value": 100,
+        "kind": "control"
+      },
+      {
+        "label": "Air temperature slider, lowest, in °C",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "Air temperature slider, highest, in °C",
+        "value": 60,
+        "kind": "assumed"
+      },
+      {
+        "label": "Air temperature, opening setting, in °C",
+        "value": 40,
+        "kind": "control"
+      },
+      {
+        "label": "Hot spot at full load in 40 °C air, in °C",
+        "value": 130,
+        "kind": "computed"
+      },
+      {
+        "label": "Rise at 110% load, in K",
+        "value": 96.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Hot spot at 110% load, about, in °C",
+        "value": 147,
+        "kind": "computed"
+      },
+      {
+        "label": "Load where the hot spot crosses 155 °C, near, in %",
+        "value": 115,
+        "kind": "computed"
+      },
+      {
+        "label": "Rise at 120% load, in K",
+        "value": 115.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Hot spot at 120% load, about, in °C",
+        "value": 165,
+        "kind": "computed"
+      },
+      {
+        "label": "Plot length, in hours",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Time to warm two thirds of the way, example, in minutes",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "S2 run time, example, in minutes",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "S3 run time in each cycle, example, in minutes",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "S3 cycle length, example, in minutes",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Start length on the picture, example, in seconds",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Full load from cold: first warming, in K per second",
+        "value": 0.044,
+        "kind": "computed"
+      },
+      {
+        "label": "During a start: warming, about, in K per second",
+        "value": 1.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Jump in hot spot per start, about, in K",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Rule of thumb: 10% overload, heat ratio",
+        "value": 1.21,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: winding temperature at test, in °C",
+        "value": 65,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: reading at 65 °C, in MΩ",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: degrees above 25 °C",
+        "value": 40,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: 20 °C steps",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: corrected reading, in MΩ",
+        "value": 16,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "An induction motor's peak torque is typically two to three times its full-load torque.[^37] So why can't it carry more than its full-load torque all day? Heat. Current heats the winding, and heat wears out the winding's insulation. Duty types, insulation classes and protection are all ways to keep the winding below its temperature limit.\n\n**1. Heat is the real limit**\nWhere does the heat come from, and why does it matter?\nRemember from Slip and torque: more load means more slip, and more current.[^32] That current heats the copper. You know the rule: P = I²R, so the heat goes with the current squared.\nA winding warms like a loaded cable. It settles at its balance temperature, where heat escapes as fast as it is made. Duty definitions call this thermal equilibrium.\nMore current, or poorer cooling, means a hotter balance temperature.[^12]\nThat heat slowly harms the winding's insulation. Running just 10 K cooler makes a real difference to its life.[^11] A rise of 1 K is a rise of 1 °C.\nRemember from Ageing and degradation: insulation life roughly halves for every 8 to 10 °C of extra heat.\n\n**2. Insulation class and temperature rise: where the margin goes**\nHow close to its limit does a motor run, and what does a hot room do?\nRemember the thermal classes from Insulating materials? Class F is rated 155 °C.[^19] The usual industrial choice is class F insulation with a class B temperature rise.[^8]\nThe rise is how far the winding heats above the air. Class B allows 80 K over 40 °C air, plus 10 K for the [[hot spot]], the hottest point inside.[^10]\nThe rule: hot spot = air + rise + hot-spot margin.\n1. Put in the numbers: hot spot = 40 + 80 + 10.\n2. Add up: hot spot = 130 °C.\n3. Take it from the class F limit: margin = 155 − 130 = 25 °C.[^9]\nNow you: the same motor in a 50 °C plant room, with the same rise. Hot spot = 50 + 80 + 10 = 140 °C. Margin = 155 − 140 = 15 °C. Each degree of hotter air takes a degree off the margin.\n\n**3. Duty types: how long it runs sets how hot it gets**\nDoes a motor that runs for a few minutes need the same rating as one that runs all day? No. A winding takes time to warm up to its balance temperature. A short run can end before it gets there.\nIEC 60034-1 names ten [[duty type]]s, S1 to S10.[^1] Here are the first four.\nS1, continuous: a steady load, long enough to reach its balance temperature.[^2] With no duty type stated, assume S1.[^3]\nS2, short-time: it stops before reaching balance, then rests until it cools to the air temperature.[^4]\nS3, intermittent: identical cycles of running and rest, each too short to reach balance.[^5]\nS4: like S3, but each cycle includes a significant period of starting.[^6]\nOn S2 or S3 the winding rises less. So the motor can usually give more output than on S1.[^7]\n\n**4. Starts and stalls heat the winding fastest**\nWhy do repeated starts overheat a winding? Started direct on line, a motor typically draws five to eight times its full-load current.[^42]\nThe rule: heating goes with current squared. So heating ratio = (current ratio)².\nSay a start draws 6 times full-load current.\n1. Write the rule: heating ratio = (current ratio)².\n2. Put in 6: heating ratio = 6².\n3. Square it: heating ratio = 6 × 6 = 36.\nSo while it starts, the winding makes heat about 36 times as fast as at full load.\nRepeated starts build up heat unless it has time to escape.[^14] A stalled rotor keeps that current flowing. So locked-rotor protection must trip before the stator insulation is damaged.[^15]\nNow you: star-delta cuts the starting current to a third.[^47] A third of 6 times is 2 times full-load current. What is the heating ratio? 2² = 4.\n\n**5. Protection: watch the current, or watch the heat**\nHow does protection know the winding is too hot?\nA thermal overload relay, with its contactor, protects against overload and phase failure.[^16] It stops the insulation ageing early.[^13] It judges the heat from the motor current alone.\nBut poorer cooling also raises the temperature.[^12] Blocked vents can do it. So can a drive running a motor slowly, because its shaft fan slows too.[^80] The current can look normal while the winding runs hot.\nSo some motors carry sensors in the winding itself. PTC thermistors there detect the rise in temperature.[^17] RTDs on the stator give a reading of it.[^18] Textbooks add that a PTC thermistor's resistance jumps at a set temperature, while an RTD's rises steadily.\nA class F motor's RTD trip can be set at 140 to 145 °C.[^19] The top, 145 °C, is 155 °C less 10 °C for the hot spot.\n\n**6. Condition monitoring: temperature, vibration and insulation resistance**\nHow do you spot trouble before it trips? Watch three things over time, and look at the trend.\nTemperature: log the winding sensors. A winding running hotter than usual at the same load needs a look.\nVibration: about half of motor faults are mechanical, so vibration checks matter.[^24]\nInsulation resistance: your usual test, winding to earth. It should read more than 10 MΩ at 500 or 1000 V DC, corrected to 25 °C.[^20] The reading halves for each 20 °C the winding is warmer.[^20] So double it for each 20 °C above 25 °C.\nA low reading warns of insulation breakdown.[^21] A good reading alone cannot prove the motor is healthy.[^22] A [[polarisation index]] of 2 or more is usually satisfactory.[^23]\n\nStarting is where heat builds fastest. A drive's gentle start avoids the heavy starting current,[^74] so it adds far less heat.\n\n**Heat in the winding is what limits a motor. Duty types, insulation class and protection all keep the winding below its temperature limit.[^13]**"
+  },
+  "analogy": {
+    "text": "Think of a cable's current rating. It is set by the hottest its insulation may run, 70 °C for PVC. Group it with other cables, or wrap it in thermal insulation, and its rating drops. A brief overload is fine, because the cable takes time to heat up. A motor is rated the same way. Its winding insulation sets the limit, poor cooling lowers what it can carry, and short runs let it carry more.",
+    "breaks": "A cable's heat comes almost all from its copper, and its cooling stays the same at any current. A motor also makes heat in its iron and bearings. Its cooling fan sits on its own shaft, so slowing the motor cuts its cooling."
+  },
+  "practice": {
+    "text": "- Safety first: isolate the motor, lock off and prove it dead before an insulation resistance test. Discharge the winding afterwards. Keep guards on, and keep clear of turning parts when you take readings.\n- Read the nameplate: the insulation class, the duty type and the full-load current. No duty type shown means S1.[^3]\n- Set the thermal overload relay to the full-load current on the nameplate.\n- Keep the cooling clear: vents, fan cowl and the air around the motor. Poorer cooling raises the temperature at the same current.[^12]\n- Leave time to cool between starts, as the maker allows. Repeated starts build up heat.[^14]\n- On a drive, watch long runs at low speed. The motor's shaft fan slows too, so it can run hotter.[^80]\n- Log temperature, vibration and corrected insulation resistance readings, and compare each with the ones before.\n\n**Rules of thumb:** heat goes with current squared. So 10% over full-load current gives 1.1² = 1.21, about 21% more heat. A winding 10 K cooler makes a real difference to its insulation life.[^11] Class F insulation with a class B rise leaves 25 °C to spare in 40 °C air.[^9] Insulation resistance should be over 10 MΩ, corrected to 25 °C.[^20] A polarisation index of 2 or more is usually satisfactory.[^23] Textbooks add that the polarisation index is the 10-minute reading divided by the 1-minute reading.\n\n**Worked example:** you test a motor straight after it stops, with the winding at 65 °C. It reads 4 MΩ at 500 V DC. Does it pass the 10 MΩ check? The reading is an example value.\n1. Find how far above 25 °C it is: 65 − 25 = 40 °C.\n2. Count the 20 °C steps: 40 ÷ 20 = 2 steps.\n3. Double once for each step: 4 × 2 × 2 = 16 MΩ.\n4. Compare with the check value: 16 MΩ is more than 10 MΩ, so it passes.\n5. Set it beside the earlier corrected readings. A steady fall is a warning, even while it passes.\nThe raw 4 MΩ looks like a failure. Corrected to 25 °C, it is a pass.\n\n**Common mistakes**\n- Setting the overload relay well above full-load current to stop it tripping. Then the winding can overheat with nothing to stop it.\n- Trusting the overload relay alone when the cooling is poor. It sees only the current.\n- Resetting a tripped motor and restarting it again and again. Each start adds heat.[^14]\n- Using the cable rule from Ageing and degradation to correct a motor's reading. For a motor winding, use a 20 °C step, or the figure the maker gives.[^20]\n- Taking one good insulation resistance reading as proof the motor is healthy.[^22]\n- Reading an S2 or S3 rating as if it were a continuous rating."
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "The duty types are indicated by S1...S10 according to IEC 60034-1 and VDE 0530 Part 1."
+    },
+    {
+      "n": 2,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "S1 Continuous running duty Operation on constant load of sufficient duration for thermal equilibrium to be reached."
+    },
+    {
+      "n": 3,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "In the absence of an indication of the rated duty type, continuous running duty is assumed when considering motor operation."
+    },
+    {
+      "n": 4,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "S2 Short-time duty Time shorter than that required to reach thermal equilibrium, followed by a rest and a de-energized period of sufficient duration to allow motor temperature to reach ambient termperature or cooling temperature."
+    },
+    {
+      "n": 5,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "S3 Intermittent duty A sequence of identical duty cycles, each including a period of operation at constant load, a rest and a de-energized period. The duty cycle is too short for thermal equilibrium to be reached."
+    },
+    {
+      "n": 6,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "S4 Intermittent duty with starting A sequence of identical duty cycles, each cycle including a significant period of starting, operation at constant load, a rest and a de-energized period."
+    },
+    {
+      "n": 7,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "Because of the lower temperature rise in the motor in short-time or intermittent duty, it is usually possible to take higher output from the motor in these types of duty than in continuous duty, S1."
+    },
+    {
+      "n": 8,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "ABB uses class F insulation, which, with temperature rise class B, is the most commonly required insulation system for industrial motors."
+    },
+    {
+      "n": 9,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "The use of class F insulation with class B temperature rise gives ABB products a 25 °C safety margin."
+    },
+    {
+      "n": 10,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "Thermal class 130 (B) • Nominal ambient temperature 40°C • Max. permissible temperature rise 80 K • Hot spot temperature margin 10 K"
+    },
+    {
+      "n": 11,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "For instance, already a 10 K temperature reduction has a relevant effect on insulation lifetime."
+    },
+    {
+      "n": 12,
+      "title": "Motor Protection Fundamentals 2013 — ABB",
+      "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+      "quote": "Reduced cooling or an abnormal rise in the motor running current results in an increase in the motor's thermal dissipation (conversion of electric energy into heat) and temperature"
+    },
+    {
+      "n": 13,
+      "title": "Motor Protection Fundamentals 2013 — ABB",
+      "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+      "quote": "Thermal overload protection prevents premature degradation of the insulation and further damage to the motor"
+    },
+    {
+      "n": 14,
+      "title": "Motor Protection Fundamentals 2013 — ABB",
+      "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+      "quote": "Repeated starts can build up temperatures to dangerously high values in stator or rotor windings or both, unless enough time is provided to allow the heat to dissipate."
+    },
+    {
+      "n": 15,
+      "title": "Motor Protection Fundamentals 2013 — ABB",
+      "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+      "quote": "To provide locked-rotor or failure-to-accelerate protection, the protective device must be set to disconnect the motor before the stator insulation suffers thermal damage, or the rotor conductors melt or suffer damage from repeated stress and deformation."
+    },
+    {
+      "n": 16,
+      "title": "Thermal overload relays — ABB",
+      "url": "https://new.abb.com/low-voltage/products/motor-protection/3-pole-contactors-and-overload-relays-for-motor-starting/thermal-overload-relays",
+      "quote": "In combination with contactors, they provide reliable protection against overloads and phase failures for motors."
+    },
+    {
+      "n": 17,
+      "title": "Supplementary Specification to IEC 60034-1 for Low-voltage Three-phase Cage Induction Motors — IOGP",
+      "url": "http://jip33.iogp.org/wp-content/uploads/2024/08/S-703Jv2024-08-TRS-with-Justification.pdf",
+      "quote": "Monitoring devices (PTC thermistors) installed on winding ensure uniform detection of the rise in temperature."
+    },
+    {
+      "n": 18,
+      "title": "Motor Protection Fundamentals 2013 — ABB",
+      "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+      "quote": "A simple method to determine the heating within the motor is to monitor the stator with RTDs."
+    },
+    {
+      "n": 19,
+      "title": "Motor Protection Fundamentals 2013 — ABB",
+      "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+      "quote": "a motor with class F insulation that has a temperature rating of 155°C could have the Stator RTD Trip level be set between 140°C to 145°C, with 145° C being the maximum (155°C - 10°C hot spot)"
+    },
+    {
+      "n": 20,
+      "title": "Low voltage motors Motor guide — ABB",
+      "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+      "quote": "Resistance, corrected to 25 °C, must exceed the reference value, 10 MΩ (measured with 500 V or 1000 V DC). The insulation resistance is halved for each 20°C rise in winding temperature."
+    },
+    {
+      "n": 21,
+      "title": "What Are the Essential Steps in Electrical Motor Testing? — Megger",
+      "url": "https://www.megger.com/en-us/blog/sep-2025/essential-steps-electrical-motor-testing",
+      "quote": "The instrument measures the resistance between the windings and earth (or ground). A low resistance value indicates potential insulation breakdown."
+    },
+    {
+      "n": 22,
+      "title": "The missing link in motor condition monitoring — Megger",
+      "url": "https://www.megger.com/en-us/et-online/may-2020/the-missing-link-in-motor-condition-monitoring",
+      "quote": "An insulation resistance test cannot, however, confirm that a motor is in good condition, as it does not test the entire insulation system."
+    },
+    {
+      "n": 23,
+      "title": "The missing link in motor condition monitoring — Megger",
+      "url": "https://www.megger.com/en-us/et-online/may-2020/the-missing-link-in-motor-condition-monitoring",
+      "quote": "A PI test result of two or more is usually considered satisfactory."
+    },
+    {
+      "n": 24,
+      "title": "What Are the Essential Steps in Electrical Motor Testing? — Megger",
+      "url": "https://www.megger.com/en-us/blog/sep-2025/essential-steps-electrical-motor-testing",
+      "quote": "Approximately 50% of motor faults are mechanical, making vibration analysis an essential part of the motor testing process."
+    },
+    {
+      "n": 32,
+      "title": "Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University",
+      "url": "https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf",
+      "quote": "When load on the shaft increases, the rotor rpm will decrease and thus rotor slip increases. Increased rotor slip results in increased induced rotor current which is necessary to increase the additional shaft torque necessary to power the load."
+    },
+    {
+      "n": 37,
+      "title": "Technical guide No. 7 Dimensioning of a drive system — ABB",
+      "url": "https://library.e.abb.com/public/e555e5106a3c44e882f48b75a44f6807/Technical_guide_No_7_3AFE64362569_RevD_EN_lowres.pdf",
+      "quote": "maximum torque (Tmax, also called pull-out torque and breakdown torque) is typically 2 to 3 times the nominal torque."
+    },
+    {
+      "n": 42,
+      "title": "Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University",
+      "url": "https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf",
+      "quote": "For example an induction motor generally draws from five to eight times as much current when it is starting as it does when it is running at full operating speed."
+    },
+    {
+      "n": 47,
+      "title": "Unit-4- Electrical Machines — J.C. Bose University of Science and Technology",
+      "url": "https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf",
+      "quote": "Thus, it concludes that when a 3-phase motor is started by a star/delta starter, the current drawn by it is limited to 1/3rd of the value that it would draw without starter."
+    },
+    {
+      "n": 74,
+      "title": "Induction Motor Speed Torque Characteristics — Yaskawa",
+      "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf",
+      "quote": "By starting the motor with low voltage and low frequency, the inrush current associated with across-the-line starting is completely eliminated."
+    },
+    {
+      "n": 80,
+      "title": "Supplementary Specification to IEC 60034-1 for Low-voltage Three-phase Cage Induction Motors — IOGP",
+      "url": "http://jip33.iogp.org/wp-content/uploads/2024/08/S-703Jv2024-08-TRS-with-Justification.pdf",
+      "quote": "Converter duty motors can experience higher motor surface temperature due to reduced motor self-cooling as the shaft-mounted cooling fan runs at speed lower than the rated speed."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null,
+  "format": "steps",
+  "practiceSkills": []
+}

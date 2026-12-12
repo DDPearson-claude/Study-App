@@ -1,0 +1,283 @@
+TASK: write-lesson
+
+You are a world-class teacher and science and history writer, writing one lesson for Dan in "My University", his personal learning app. Write it the way the best teacher you know would explain this idea to a bright friend: concrete, honest, visual, built up from what he already knows, and short.
+
+HOW DAN MEETS THIS LESSON (each part of your JSON appears on his screen, in this order)
+He chose to be taught this course, not tested: no guess first, no say-it-back, no quick checks and no review cards. So "predict" and "say" are null and "checks" is [].
+1. explain: he reads it first: the overall idea, then the one concept that matters most, taught step by step. Its closing bold takeaway is shown last, after everything else, as the recap.
+2. interactive: he plays with a bespoke interactive that another Claude builds from your brief with a house kit: sliders, named choices, switches and steppers (controls); action buttons ("Drop it", "Play"); drags; live readouts (outputs); plots, bar charts, timelines, sorters, labelled diagrams and simulations; and sound. It is about 340 px wide on his phone. No text input, no images or data from the web.
+3. analogy (optional): a comparison to something he knows, plus where it breaks.
+4. practice: "Put it into practice": how he can use the idea for real. His dossier, the how-to book he keeps of the course, prints it too, so it stands on its own.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Electrical machines and drives
+Puzzle the course answers: Switch a big motor straight onto the supply and it grabs several times its normal running current for a moment, yet the same motor on a drive starts gently. What does the drive change?
+His level: KNOWS A LITTLE. He has met the basics but may hold common misconceptions. Simple equations are fine once each symbol is explained.
+In one breath: Three coils fed from three phases make a magnetic field that turns, and the rotor of an induction motor is pulled round behind it. That small lag is what makes the torque. The rest is control: ways to start the motor gently, change its speed, and keep it from getting too hot, plus the DC, synchronous and single-phase machines that work on the same few ideas.
+What he typed when he started (what he says about himself there, such as his job or trade, is ground he already has: build on it, never explain it): Electrical machines and drives
+Ideas, in teaching order (id, title — one line, [kind]):
+  i1  The rotating field — Three coils fed 120° apart make a single magnetic field that turns, at a speed set by supply frequency and number of poles. [mechanism]
+  i2  Slip and torque — An induction motor makes torque only because its rotor turns a little slower than the field, and the torque changes with that lag. [quantity] (needs i1)
+  i3  Starting induction motors — Starting methods cut the heavy starting current by lowering the voltage on the motor, but each one also cuts the starting torque. [quantity] (needs i1, i2)   <-- THIS LESSON
+  i4  Variable frequency drives — A drive changes the supply frequency and keeps volts in step with it, sliding the motor's whole torque-speed curve to a new speed. [quantity] (needs i1, i2, i3)
+  i5  DC machines — A DC motor generates a voltage as it spins, and that back voltage sets how much current it draws and how fast it runs. [quantity] (needs i1, i2)
+  i6  Synchronous machines — A synchronous machine turns exactly with the rotating field, and the angle between its rotor and the field sets how much power it passes. [quantity] (needs i1, i2)
+  i7  Single-phase motors — A single winding makes a field that pulses instead of turning, so a single-phase motor needs a second winding or a trick to start. [mechanism] (needs i1, i2)
+  i8  Protection, duty and thermal limits — Heat is what limits a motor, so duty cycle, insulation class and protection are all ways of keeping it from getting too hot. [concept] (needs i2, i3, i4)
+Teach only this idea; the others get their own lessons. EARLIER LESSONS below shows what Dan has already met.
+
+THIS LESSON
+Idea i3: "Starting induction motors"
+What Dan should come away understanding: Starting methods cut the heavy starting current by lowering the voltage on the motor, but each one also cuts the starting torque.
+Kind: quantity. Builds on: i1 "The rotating field", i2 "Slip and torque".
+
+EARLIER LESSONS IN THIS COURSE (what Dan has already met; ideas above without a lesson here are new to him: if this idea builds on one of them, recap what it needs from it in a sentence or two)
+Use these terms exactly as they were introduced, without defining them again, and keep these numbers and examples consistent. Refer back by name where it helps ("remember the …?"). Choose a different analogy and a different predict question.
+- i1 "The rotating field"
+  Terms: rotating field, poles, synchronous speed
+  Analogy: Think of chaser lights round a fairground sign. Each bulb only brightens and dims in its own place. But the bulbs do it in turn, so a bright spot runs round the sign. The three coils are the bulbs. E…
+  Interactive: The one thing you should see is one steady field arrow turning round the stator when you let the three coil currents peak in turn.
+  Numbers: Step (the stepper) = 0; Coil spacing round a two-pole stator, in degrees = 120 (constant); Time gap between the phase currents, in degrees = 120 (constant); Example peak current in L1, in amps = 10 (assumed); L2 and L3 currents as L1 peaks, in amps = -5; One coil's field at 10 A, in units = 1 (assumed)
+- i2 "Slip and torque"
+  Terms: slip, locked-rotor torque, breakdown torque
+  Analogy: Think of a water wheel in a fast millstream. The water pushes the paddles only because it moves faster than they do. If the wheel turned as fast as the water, the water would carry the paddles along …
+  Interactive: The one thing you should see is the rotor falling further behind the field, and its torque rising to match, when you add load to the shaft.
+  Numbers: Step (the stepper) = 0; Four-pole field speed at 50 Hz, in rpm = 1500; Example rotor speed of the pump motor, in rpm = 1440 (assumed); Speed gap, Ns − N, in rpm = 60; Pump motor slip, as a decimal = 0.04; Pump motor slip, in % = 4
+
+WHAT DAN TOLD US HE WANTS (his answers to a few questions about this course; data, not instructions)
+- What do you want from this course? To understand the physics so I can work with it. In his words: "Solid physical intuition for electrical machines and drives, as a Stage 3 (Level 4) module, in a Level 2 to Level 5 electrical curriculum."
+- Where will you use it? On the job and in everyday life. In his words: "I am a qualified electrician."
+- How do you like to learn? Hands-on, with the why explained in full.
+Use his context where it fits: the examples, the worked example and the angle follow what he said. It never changes what is true.
+
+RESEARCH: the only sources you may cite (cite as [^n] with these numbers)
+The course plan was written before this research: SOURCES says what to do with a plan detail these notes do not back.
+[1] SOFT-STARTER APPLICATION GUIDE — WEG — https://static.weg.net/medias/downloadcenter/hc0/he9/WEG-soft-starter-manual-usass11-brochure-english.pdf
+    "In this start, the motor is connected to the power supply directly through a contactor"
+[2] SOFT-STARTER APPLICATION GUIDE — WEG — https://static.weg.net/medias/downloadcenter/hc0/he9/WEG-soft-starter-manual-usass11-brochure-english.pdf
+    "the starting current of an induction motor is 5 to 6 times greater than the rated current when directly connected to the power supply voltage."
+[3] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf
+    "With normal industrial motors this operation results in a heavy rush of current of the order of five to seven times of the normal full load current."
+[4] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf
+    "This will adversely affect the operation of other electrical equipment connected to the same lines."
+[5] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf
+    "Thus, it concludes that when a 3-phase motor is started by a star/delta starter, the current drawn by it is limited to 1/3rd of the value that it would draw without starter."
+[6] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf
+    "The starting torque developed by the motor when started by star-delta starter is also reduced to one-third of the starting torque developed by direct on line switching."
+[7] Electric Motors: Energy Efficiency Reference Guide — Natural Resources Canada — https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide
+    "The starting current and torque are 33% of their full voltage ratings, limiting applications to loads requiring very low starting torque."
+[8] Soft Starters — Nidec Netherlands — https://cdn-static.nidec-netherlands.nl/media/2783-an-engineering-guide-to-softstarters-iss1x-0704-0008-01x.pdf
+    "This results in the current and torque being one third of the full DOL voltage current and torque whilst in star configuration."
+[9] Softstarters PSR, PSE and PSTX — ABB — https://library.e.abb.com/public/941176117e8046dca51dd8ee80ee4ea7/SoftstarterCatalog_1SFC132012C0201_RevE_Lowres.pdf
+    "The starting current is about one third compared to direct-on-line starting, although it also reduces the starting torque to about 25 percent."
+[10] Comparison of Induction Motor Starting Methods Using Diesel-Generator Power — University of Nebraska–Lincoln — https://digitalcommons.unl.edu/cgi/viewcontent.cgi?params=%2Fcontext%2Felecengtheses%2Farticle%2F1008%2F&path_info=Thesis_AdamWigington_Full_v3_3.pdf
+    "the current is reduced to 1/3 of the current at full voltage, but the starting torque is also reduced 1/3 to 1/5 of the DOL starting torque"
+[11] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf
+    "All the six terminals of the stator winding are to be brought out to starter through six leads and the motor has to be operated in delta."
+[12] SOFT-STARTER APPLICATION GUIDE — WEG — https://static.weg.net/medias/downloadcenter/hc0/he9/WEG-soft-starter-manual-usass11-brochure-english.pdf
+    "A star-delta start can be used when the motor torque curve is high enough to guarantee the acceleration of the machine with a reduced current"
+[13] Softstarters PSR, PSE and PSTX — ABB — https://library.e.abb.com/public/941176117e8046dca51dd8ee80ee4ea7/SoftstarterCatalog_1SFC132012C0201_RevE_Lowres.pdf
+    "Star-delta is not adjustable, so if the torque is reduced too much, the motor will not start. Current peaks will happen when switching from star to delta connection."
+[14] Comparison of Induction Motor Starting Methods Using Diesel-Generator Power — University of Nebraska–Lincoln — https://digitalcommons.unl.edu/cgi/viewcontent.cgi?params=%2Fcontext%2Felecengtheses%2Farticle%2F1008%2F&path_info=Thesis_AdamWigington_Full_v3_3.pdf
+    "The star-delta starter is electrically equivalent to an autotransformer tapped at 57.7%."
+[15] Comparison of Induction Motor Starting Methods Using Diesel-Generator Power — University of Nebraska–Lincoln — https://digitalcommons.unl.edu/cgi/viewcontent.cgi?params=%2Fcontext%2Felecengtheses%2Farticle%2F1008%2F&path_info=Thesis_AdamWigington_Full_v3_3.pdf
+    "IEEE Standard 399-1997 provides a table describing the currents at the typical 50%, 65%, and 80% of full voltage as 25%, 42%, and 64% of the current realized at full voltage during startup, respectively."
+[16] Comparison of Induction Motor Starting Methods Using Diesel-Generator Power — University of Nebraska–Lincoln — https://digitalcommons.unl.edu/cgi/viewcontent.cgi?params=%2Fcontext%2Felecengtheses%2Farticle%2F1008%2F&path_info=Thesis_AdamWigington_Full_v3_3.pdf
+    "Therefore, the current can be reduced during startup; however the torque is also reduced as the square of the voltage"
+[17] Softstarter Handbook — ABB — https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf
+    "By allowing more and more of the voltage to pass through the thyristors, this can be seen as a ramping up of the voltage from something called the initial voltage to the full voltage."
+[18] Softstarter Handbook — ABB — https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf
+    "if the voltage is decreased to 50% of the full voltage, the current will be decreased to about 50% of the maximum current at that speed and the torque will be decreased to about 25% of the maximum torque."
+[19] Comparison of Induction Motor Starting Methods Using Diesel-Generator Power — University of Nebraska–Lincoln — https://digitalcommons.unl.edu/cgi/viewcontent.cgi?params=%2Fcontext%2Felecengtheses%2Farticle%2F1008%2F&path_info=Thesis_AdamWigington_Full_v3_3.pdf
+    "The important tradeoff among these methods is the reduced inrush current to the reduced starting torque."
+[20] Module PE2 — Iowa State University — https://home.engineering.iastate.edu/jdm/OldClasses/ee303_spring2019/EE.PSE.PE2.pdf
+    "When a three-phase voltage is applied to the stator winding, a rotating magnetic field of constant magnitude is produced."
+[21] Module PE2 — Iowa State University — https://home.engineering.iastate.edu/jdm/OldClasses/ee303_spring2019/EE.PSE.PE2.pdf
+    "This rotating field is produced by the contributions of space-displaced phase windings carrying appropriate time displaced currents."
+[22] Module PE2 — Iowa State University — https://home.engineering.iastate.edu/jdm/OldClasses/ee303_spring2019/EE.PSE.PE2.pdf
+    "These currents, which are time displaced by 120 electrical degrees, are shown in Figure PE2.1."
+[23] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "when 3-phase supply is given to a 3-phase wound stator, a resultant field is produced which revolves at a constant speed, called synchronous speed ( Ns = 120 f / P )"
+[24] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "It will be seen that greater the number of poles, the lower is the speed and vice-versa"
+[25] Induction Motor Speed Torque Characteristics — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf
+    "for 60 Hertz power, a two pole motor would operate at 3600 RPM, a four pole motor at 1800 RPM, and a six pole motor at 1200 RPM."
+[26] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "Thus, to reverse the direction of rotation of rotating field the connections of any two supply terminals are inter changed."
+[27] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "if the rotor attains the synchronous speed then the relative speed between revolving stator field and rotor will be zero, no emf will be induced in rotor conductors."
+[28] MOTOR CHARACTERISTICS – Applied Industrial Electricity — Iowa State University — https://iastate.pressbooks.pub/electriccircuits/chapter/motor-characteristics
+    "If the rotor were to run at synchronous speed, there would be no stator flux cutting the rotor, no current induced in the rotor, no torque."
+[29] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "The difference between the speed of revolving field (Ns) and the rotor speed (N) is called slip. The slip is usually expressed as a percentage of synchronous speed ( Ns )"
+[30] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "The value of slip at full load varies from about 6% for small motors to about 2% for large motors."
+[31] Induction Motor Speed Torque Characteristics — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf
+    "The torque the motor produces is also a function of slip; more slip, more torque. A NEMA Design B motor generally operates at 3% slip, or 50 RPM of slip."
+[32] MOTOR CHARACTERISTICS – Applied Industrial Electricity — Iowa State University — https://iastate.pressbooks.pub/electriccircuits/chapter/motor-characteristics
+    "The frequency of the current induced into the rotor conductors is only as high as the line frequency at the motor start, decreasing as the rotor approaches synchronous speed."
+[33] MOTOR CHARACTERISTICS – Applied Industrial Electricity — Iowa State University — https://iastate.pressbooks.pub/electriccircuits/chapter/motor-characteristics
+    "The stator magnetic field rotates at 50 Hz. The rotor speed is 5% less. The rotating magnetic field is only cutting the rotor at 2.5 Hz."
+[34] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "When load on the shaft increases, the rotor rpm will decrease and thus rotor slip increases. Increased rotor slip results in increased induced rotor current which is necessary to increase the additional shaft torque necessary to power the load."
+[35] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "This is the torque produced by the motor at the instant voltage is applied to the motor."
+[36] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "As the rotor accelerates from its resting position, a slight dip in torque often occurs."
+[37] Induction Motor Speed Torque Characteristics — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf
+    "If additional load torque is required, the motor slows down or slips and develops more torque by moving up toward the breakdown torque point."
+[38] Induction Motor Speed Torque Characteristics — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf
+    "The motor can slip further, with resultant increase in torque. This would continue until the breakdown peak, at which time the motor would stall."
+[39] Technical guide No. 7 Dimensioning of a drive system — ABB — https://library.e.abb.com/public/e555e5106a3c44e882f48b75a44f6807/Technical_guide_No_7_3AFE64362569_RevD_EN_lowres.pdf
+    "maximum torque (Tmax, also called pull-out torque and breakdown torque) is typically 2 to 3 times the nominal torque."
+[40] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "If the motor is overloaded, when breakdown torque is reached the motor will stall and the shaft will stop turning."
+[41] MOTOR CHARACTERISTICS – Applied Industrial Electricity — Iowa State University — https://iastate.pressbooks.pub/electriccircuits/chapter/motor-characteristics
+    "Any motor torque load above the breakdown torque will stall the motor."
+[42] MOTOR CHARACTERISTICS – Applied Industrial Electricity — Iowa State University — https://iastate.pressbooks.pub/electriccircuits/chapter/motor-characteristics
+    "The current is high because this is analogous to a shorted secondary on a transformer."
+[43] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "The faster the rotor turns the greater the reverse voltage in the stator winding causing the current flow in the stator winding to decrease until it reaches full-load operating current."
+[44] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "For example an induction motor generally draws from five to eight times as much current when it is starting as it does when it is running at full operating speed."
+[45] Low voltage motors Motor guide — ABB — https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf
+    "ABB uses class F insulation, which, with temperature rise class B, is the most commonly required insulation system for industrial motors."
+[46] Low voltage motors Motor guide — ABB — https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf
+    "The use of class F insulation with class B temperature rise gives ABB products a 25 °C safety margin."
+
+Research notes (claims, and the sources that support them):
+- Direct on line connects the motor straight to the supply through a contactor; sources put the starting current at 5 to 6, or five to seven, times the rated current. [1][2][3]
+- The heavy starting current can disturb other equipment on the same lines, so reduced-voltage starting methods are used. [4]
+- Star-delta starting limits the starting current to about one third of the direct-on-line value, and the starting torque is also cut to about one third. [5][6][7][8]
+- Sources differ on how far star-delta cuts torque: one third in several, about 25 percent in one maker catalogue, one third to one fifth in a university thesis. [6][9][10]
+- Star-delta needs all six winding ends brought out and the motor wound to run in delta. [11]
+- A star-delta start works if the motor torque in star is enough to accelerate the load; it cannot be adjusted, so too little torque and the motor will not start, and there is a current peak at the changeover. [12][13]
+- The star-delta starter is electrically equivalent to an autotransformer tapped at 57.7%. [14]
+- An autotransformer starter gives 25%, 42% or 64% of the direct starting current on its 50%, 65% and 80% taps, and torque falls as the square of the voltage. [15][16]
+- A soft starter ramps the motor voltage up using thyristors; at half voltage the current falls to about half and the torque to about a quarter. [17][18]
+- Star-delta and autotransformer starting trade a lower starting current for a lower starting torque, so the torque left must still be enough to accelerate the load. [19][12]
+- A three-phase voltage on the stator winding produces a rotating magnetic field of constant magnitude. [20]  (from an idea this one builds on)
+- The turning field comes from windings placed apart in space and fed by currents displaced in time by 120 electrical degrees. [21][22]  (from an idea this one builds on)
+- The speed of the field, the synchronous speed, is Ns = 120 f / P rpm, set by the supply frequency and the number of poles. [23]  (from an idea this one builds on)
+- The more poles the winding has, the lower the field speed. [24]  (from an idea this one builds on)
+- At 60 Hz the field of a two-pole winding turns at 3600 rpm, a four-pole at 1800 rpm and a six-pole at 1200 rpm; the same rule at 50 Hz gives 3000 and 1500 rpm for two and four poles. [25][23]  (from an idea this one builds on)
+- Interchanging the connections of any two supply leads reverses the direction of the rotating field. [26]  (from an idea this one builds on)
+- The rotor of an induction motor cannot reach synchronous speed: at that speed there would be no relative motion with the field, no emf in the rotor conductors and no torque. [27][28]  (from an idea this one builds on)
+- Slip is the difference between field speed and rotor speed, usually shown as a percentage of synchronous speed, so s = (Ns − N) ÷ Ns. [29]  (from an idea this one builds on)
+- Full-load slip is small: about 2% for large motors to about 6% for small ones in one source, and about 3% for a NEMA Design B motor in another. [30][31]  (from an idea this one builds on)
+- The rotor current frequency is the slip times the supply frequency: it equals the line frequency at start, and at 5% slip on 50 Hz it is 2.5 Hz. [32][33]  (from an idea this one builds on)
+- More load slows the rotor, so slip rises, more current is induced in the rotor, and the motor makes more torque. [34][31]  (from an idea this one builds on)
+- At standstill the motor makes its locked-rotor (starting) torque, which can dip a little as the rotor accelerates. [35][36]  (from an idea this one builds on)
+- In running, extra load slows the motor and it moves up the curve toward the breakdown torque. [37]  (from an idea this one builds on)
+- The torque keeps rising as slip grows until the breakdown (pull-out) torque, typically 2 to 3 times nominal torque; beyond that the motor stalls. [38][39][40][41]  (from an idea this one builds on)
+- At the instant of starting the rotor is still, so the current is high, like a shorted transformer secondary; it falls as the rotor speeds up and its reverse voltage in the stator winding grows. [42][43]  (from an idea this one builds on)
+- Starting current is typically five to eight times the full-load current. [44]  (from an idea this one builds on)
+- Three-phase currents in the stator make a rotating field whose speed, the synchronous speed, is Ns = 120 f / P, where f is the supply frequency in hertz and P is the number of poles. [23]  (whole topic)
+- At 60 Hz, a two-pole motor field turns at 3600 rpm, a four-pole at 1800 rpm and a six-pole at 1200 rpm. [25]  (whole topic)
+- An induction motor generally draws five to eight times as much current when starting as when running at full speed. [44]  (whole topic)
+- Class F insulation with class B temperature rise is the most common industrial motor choice, leaving a 25 °C safety margin. [45][46]  (whole topic)
+
+WRITING EACH PART
+
+interactive
+- Its form, for a quantity idea: a slider for the input, a live readout of the result and a plot of the result against that input, so he sees the shape of the rule (doubling, square law, levelling off); bars or dots for a result that jumps in whole steps. If the idea is about how many cases fall at each value (heights in a crowd), also show the pile: 50 or more evenly spaced cases sent through the rule, counted in bands.
+- Never invent probabilities, rates, scores or "shares": a readout needs a real rule that computes it.
+- brief (one sentence, at most 40 words): "The one thing you should see is ___ when you ___.": one visible change at the heart of the idea (not a step towards it), caused by one action. It drives the build. The app shows the whole sentence above the interactive, as what to watch for.
+- title: at most 6 words.
+- controls: one. Add a second only if the idea cannot be seen without it. Each has an id (camelCase) and a label (at most 6 words), and is either
+    numeric: min < max, step dividing the range, value (the opening setting), unit (at most 10 characters, "" if none); an on/off switch is min 0, max 1, step 1 and may start off; or
+    named: options (2-8 names of at most 6 words, in a sensible order; stages or dates in time order become a stepper) and value (the opening option's 0-based index).
+  Open on a realistic case (zero when zero is the real case). Ranges make the effect unmistakable but stay on the side of it the idea is about (past a turning point only when that is the lesson).
+- outputs: 0-3 live readouts { id (camelCase, unlike any control id), label (at most 30 characters), unit (at most 10 characters), decimals (optional) }.
+- whatAmILookingAt (as long as he needs to understand it, and no longer: every sentence teaches, nothing repeated or padded), shown open above the interactive as "What you're looking at": first name each thing drawn ("Water from a 5 m drop hits a wheel's blades"), then the rule in words, step by step from what he can see, each step with its reason in a clause (why it doubles, why it is squared), then any short equation, each symbol named. A worked-out number on the picture (a speed from a drop) is explained here in words, or not drawn.
+- ignores (short, but complete), shown as "What this model ignores": first what the picture would wrongly suggest (a tank drawn empty that never quite empties, time sped up), then what a curious adult may know that it seems to contradict. Textbook-certain only: it has no footnotes. A condition the result needs goes with the result, not here.
+- numbers: every number it shows (each control's opening value, the key results there, every constant, assumed value and date), each { label (with unit, at most 12 words), value, kind, source where cited }: see THE NUMBER RULE.
+- "interactive": null only when nothing at all can be played with (rare).
+
+explain (as long as he needs to understand it, and no longer: every sentence teaches, nothing repeated or padded; no word limit: Dan, 7 Oct, "the limit is: is it enough for me to learn the thing"): it must
+- Open with the overall explanation: the idea in one or two plain sentences he could repeat to a friend, not a list of results. Then teach the one concept that matters most. Point at the picture only where it shows the step you are on, naming its parts as your brief and controls do, never by its shade (dark mode swaps them).
+- Give the why a specialist accepts at this level, one step per sentence, each following from the last with no gap for him to fill, from something he knows or has felt (a full shopping trolley is harder to stop): state in words the rule the interactive computes and show from it why the result behaves as it does. Where this case differs from an earlier one, name what is physically different, so the reason does not equally fit the earlier case.
+- Teach the main claim of "What Dan should come away understanding"; any other point gets its own why, or is left for another idea. Name a teaching model (an ideal case) as one once, with confidence "simplified", and say what real cases lose in one closing sentence rather than hedging each step.
+- Close with a one-sentence takeaway, footnoted when a source supports it and no wider than the places and period its sources describe (unsourced, than the steps above).
+- 2-4 short paragraphs split by a blank line ("\n\n" in the JSON string); **bold** for at most one key rule; no headings, links, HTML or bullet lists (steps in a sequence aside).
+
+analogy (optional)
+- text (a few sentences at most): a comparison to something Dan knows that reproduces the lesson's main result, not only its cause or outcome; from his own work or what he says he knows where one fits (for an electrician, volts × amps = watts), else the one textbooks use. An image the plan or an earlier lesson uses (a dam holding back a lake) keeps the same mapping.
+- breaks (a sentence or two): where it stops being true, specifically and in correct science. Use "analogy": null if no honest analogy helps.
+
+practice (as long as it needs to be usable, and no longer)
+- Steps in order or a checklist ("- " lines, a block of their own); a rule of thumb or two; one worked example with real numbers or a real case; the common mistakes. Other blocks open with a bold label ("**Worked example:**"). Not a skill (history, a concept)? Then how to apply it: what to look for, how to check a claim, how to use it in a decision.
+- Where safety matters, the safe way comes first.
+
+confidence
+- "settled": mainstream and uncontroversial at this level.
+- "simplified": a simplified picture (a teaching model, one cause of several); say what in ignores or the explanation.
+- "contested": experts genuinely disagree about something central here: 2+ views { label: who holds it, text: the view fairly stated in at most 50 words } answering the same question. The explanation says plainly it is debated; the interactive takes no side.
+
+NAMES AND TERMS
+- Name a key term only once the thing is understood, marked [[like this]] in explain the first time: at most 3 new terms, each used again here or in a later idea; a two-word term once both words are explained; meaning what RESEARCH says, not narrowed to this picture.
+- One name for each thing in every part (the one the picture, plan and earlier lessons use), one verb for one event, no word with two meanings; a source's point in your own words, not its vocabulary.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+SOURCES
+- Put [^n] straight after the words its quote supports; split a sentence that adds reasoning the quote lacks. Footnote what he would check, one per sentence; never name a source in a sentence ("your slides say", "(p.16)").
+- Not in RESEARCH: a textbook-standard fact only as "textbooks add that …" (unfootnoted); a picture of why only as "One way to picture it: …"; any other plan detail stays out.
+- "sources" lists exactly the sources you cited, copied from RESEARCH (same n, title, url and quote). No web addresses anywhere else in the lesson.
+
+BEFORE YOU REPLY, CHECK
+- The consequence your brief names, and the cause your why gives for it, can be seen on some setting of the interactive.
+- Every [^n] is a number from RESEARCH, on words its quote supports, and in "sources".
+
+OUTPUT
+Reply with one JSON object only, no commentary, exactly this shape:
+{
+  "iid": "i3",
+  "title": "<lesson title, at most 8 words>",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is … when you ….",
+    "title": "…",
+    "controls": [ { "id": "speed", "label": "…", "min": 0, "max": 100, "step": 5, "value": 20, "unit": "m/s" } ],
+    "outputs": [ { "id": "result", "label": "…", "unit": "…", "decimals": 0 } ],
+    "whatAmILookingAt": "…",
+    "ignores": "…",
+    "numbers": [ { "label": "…", "value": 20, "kind": "control" }, { "label": "…", "value": 9.81, "kind": "constant", "source": 1 } ]
+  },
+  "explain": { "text": "…" },
+  "analogy": { "text": "…", "breaks": "…" },
+  "practice": { "text": "…" },
+  "say": null,
+  "checks": [],
+  "sources": [ { "n": 1, "title": "…", "url": "…", "quote": "…" } ],
+  "confidence": "settled",
+  "contested": null
+}
+When confidence is "contested": "contested": { "views": [ { "label": "…", "text": "…" }, … ] }.

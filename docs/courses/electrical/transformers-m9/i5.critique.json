@@ -1,0 +1,100 @@
+{
+  "lesson": "i5",
+  "draft": 1,
+  "checkedAgainst": [
+    "WRITE.md 'Plain words: the first rule' (Dan, 12 Dec): one idea per sentence, most 8 to 15 words and none over 20, every technical word explained the first time, cause before effect with no missing link, no twists, every number says what it is",
+    "the seven faults (RUNBOOK section 3) and the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+    "brief.md lesson 5: iron loss fixed with voltage, copper loss growing with load squared; the open-circuit test measures iron loss, the short-circuit test copper loss; efficiency and its peak where iron loss equals copper loss; voltage regulation",
+    "WRITE.md: format steps, 3 to 6 numbered parts with bold headings of about 120 words, practiceSkills [\"ee-tx-eff\"], the module canvas (not yet built: described from brief.md section 3: OC and SC benches with a ? on which loss is measured, an efficiency-against-load curve)",
+    "CLAUDE.md How to explain and the easiest method: the best load found by scaling a ratio (what share of the copper loss equals the iron loss, then its square root), never an equation solved by algebra",
+    "the caller's notes: x = √(iron loss ÷ full-load copper loss) computed in the lesson from the two quoted facts (copper loss with load squared; peak where iron loss equals copper loss); voltage regulation's two definitions said plainly as two in use; the OC test measures iron loss, the SC test copper loss",
+    "earlier lessons: i1 (MMF, reluctance) and i4 (equivalent circuit, series R and X, core branch with Rc, the no-load current's spread, the 440 V to 115 V example), kept consistent; i2 and i3 not yet finalised, so their rules are used with a reminder",
+    "validator: ok, no problems, no warnings"
+  ],
+  "faults": [
+    {
+      "fault": "skipped causal step",
+      "where": "explain parts 2 and 3, the tests",
+      "finding": "Neither test says why the wattmeter reading is a loss at all: with the secondary open, or shorted, no power comes out, so every watt going in is lost as heat. That is the first link in both arguments.",
+      "fix": "Add 'Nothing comes out of the open winding, so every watt going in is lost as heat' and the same for the short."
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 1, why the iron loss is fixed",
+      "finding": "'The supply voltage sets the flux ... So the iron loss stays practically the same' leaves out that the iron loss depends on the flux swinging to and fro.",
+      "fix": "'It depends on the flux swinging to and fro. The supply voltage sets that flux, and the load hardly changes it.'"
+    },
+    {
+      "fault": "false absolute",
+      "where": "takeaway",
+      "finding": "'Iron loss stays fixed' is stronger than the quote's 'practically independent of the degree of loading'.",
+      "fix": "'Iron loss stays about the same'."
+    },
+    {
+      "fault": "symbols not read out",
+      "where": "part 1",
+      "finding": "'I² × R' and 'x² × full-load copper loss' are given as symbols only.",
+      "fix": "'the current squared times the resistance'; 'Read it as the load share, squared, times the full-load copper loss'."
+    },
+    {
+      "fault": "not tied to what he knows",
+      "where": "part 3",
+      "finding": "The short-circuit reading is not linked to the equivalent circuit he has just met.",
+      "fix": "'It is I² × R for the series resistance, R, in the equivalent circuit.'"
+    },
+    {
+      "fault": "plain words: jargon",
+      "where": "part 6 and the mistakes",
+      "finding": "'No-load basis' and 'full-load basis' are book words he has to decode.",
+      "fix": "'Divide by the no-load voltage' and 'Divide by the full-load voltage'; the mistake becomes 'figures that divide by different voltages'."
+    },
+    {
+      "fault": "plain words: wording",
+      "where": "part 4, the picture of why",
+      "finding": "'share the losses out over each watt delivered' is roundabout.",
+      "fix": "'work out the loss for each watt delivered'."
+    },
+    {
+      "fault": "safety first",
+      "where": "practice",
+      "finding": "'disconnected from its normal supply' is not quite right for the open-circuit test, which needs rated voltage, and it misses the real hazard: the open winding is live at full voltage.",
+      "fix": "Name the two hazards: the open winding is live in the open-circuit test; the short-circuit test is fed only from a variable low voltage turned up from zero; full voltage could drive up to about 20 times rated current at a 5% test voltage."
+    },
+    {
+      "fault": "sentences over 20 words",
+      "where": "part 5 'Now you' (28), analogy breaks (24), whatAmILookingAt (21), ignores (21)",
+      "finding": "Four sentences break the 20-word ceiling.",
+      "fix": "Split each in two."
+    },
+    {
+      "fault": "one name for one thing",
+      "where": "parts 3 and 5",
+      "finding": "'rated current' and 'full-load current' both appear; i4 used 'full-load current'.",
+      "fix": "Tie them once: 'Stop when rated current flows, its full-load current.'"
+    }
+  ],
+  "kept": [
+    "The one idea everything hangs on comes first: one loss is fixed, one grows with the load squared. Both tests and the peak follow from it.",
+    "Each test's why is computed from the square laws (5% of current or of voltage squared is 0.0025), so 'practically' is shown, not asserted.",
+    "x = √(iron loss ÷ full-load copper loss) is worked out from the two quoted facts by the simplest route, and checked on the example (60 W = 60 W).",
+    "Voltage regulation's two definitions are taught as two in use, both computed on the same numbers (2.6% and 2.7%), with 'compare like with like'.",
+    "Numbers sit inside the quoted ranges: 5% no-load current inside the few per cent of i4, 5% test voltage inside 4 to 7%, 300 W of losses on 10 kW inside 1 to 3%."
+  ],
+  "rounds": [
+    {
+      "draft": 2,
+      "applied": "every draft-1 finding: why each wattmeter reading is all loss (nothing comes out); the iron loss tied to the flux swing; the takeaway softened; I² × R and the x² rule read out in words; the short-circuit reading tied to the equivalent circuit’s series R; regulation as \"divide by the no-load voltage\" and \"divide by the full-load voltage\"; the safety line naming the live open winding and the low-voltage feed; long sentences split; rated current tied to full-load current."
+    },
+    {
+      "draft": 3,
+      "finding": "\"fixed\" was still used of the iron loss in the overview, the part 1 heading and the picture of why, though the quote says practically independent of load; the half-load check used 5000 W without saying where it came from; \"would swamp that gap\" is a metaphor.",
+      "applied": "\"about the same\" and \"steady\" throughout (the analogy keeps \"fixed\" for the van, which really is); \"Half load gives 5000 W out\"; \"A small error in either meter would be as big as the gap.\""
+    },
+    {
+      "draft": 3,
+      "finding": "i2 and i3 were finalised after i5 was drafted; i4 was revised to draft 5.",
+      "applied": "The prompt was regenerated with --prior i1 to i4 (sources identical) and draft 3 re-validated against it: ok. Nothing in i5 re-teaches i2 or i3; part 1 recalls \"the supply voltage sets that flux\" from i2 and i4 in one line, and the 440 V to 115 V transformers here are separate examples from i3’s 5 Ω heater and i4’s 25 A one."
+    }
+  ],
+  "final": "draft 3: validator ok, no problems, no warnings; no sentence over 20 words. Every sum rechecked: 97.1%, 97.7%, x = 0.5 and 0.6, 2.6% and 2.7%, 97.2%, 98.0%."
+}

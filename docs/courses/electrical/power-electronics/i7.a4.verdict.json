@@ -1,0 +1,151 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "A 400 V supply gives a bare DC link of 1.35 × 400 = 540 V (the drawn bumps really average that), and about 1.41 × 400 = 564 V smoothed at light load",
+        "ok": true
+      },
+      {
+        "label": "A 400 V 50 Hz motor takes 400 ÷ 50 = 8 V for each hertz: 240 V at 30 Hz, 320 V at 40 Hz, 400 V at 50 Hz",
+        "ok": true
+      },
+      {
+        "label": "A six-pulse rectifier makes the 5th, 7th, 11th and 13th harmonics; the 5th on 50 Hz is 250 Hz; its supply current comes in two gulps each half-cycle",
+        "ok": true
+      },
+      {
+        "label": "Mains cut: a UPS keeps its DC link up on the battery and its output runs on with no dip; a drive's DC link sags below a tenth within 25 ms and its output stops",
+        "ok": true
+      },
+      {
+        "label": "A rectifier fault leaves the supply there but the DC link near 0 V and no output, so the fault sits between the input and the DC link",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "fout",
+      "kind",
+      "mains"
+    ],
+    "readouts": [
+      "vhz",
+      "h5"
+    ],
+    "outputs": [
+      "vhz",
+      "h5",
+      "Vout",
+      "link",
+      "peak"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Why AC to DC and back?",
+          "The volts at each block",
+          "Predict: half the frequency",
+          "Worked: a pump at 30 Hz",
+          "Now you: 280 V at the motor",
+          "A drive loses its mains",
+          "An online UPS rides through",
+          "The static bypass",
+          "Where faults show",
+          "Find the fault",
+          "Harmonics: the rectifier's side effect",
+          "Now you: the 7th"
+        ],
+        "value": 0
+      },
+      {
+        "id": "fout",
+        "kind": "control",
+        "label": "Output frequency",
+        "min": 5,
+        "max": 50,
+        "step": 5,
+        "log": false,
+        "value": 50,
+        "shown": true
+      },
+      {
+        "id": "kind",
+        "kind": "choice",
+        "label": "Show",
+        "options": [
+          "drive",
+          "ups"
+        ],
+        "labels": [
+          "Drive",
+          "UPS"
+        ],
+        "value": "drive",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "mains",
+        "kind": "toggle",
+        "label": "Mains on",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      }
+    ],
+    "actions": [],
+    "answers": [
+      {
+        "id": "kc5",
+        "answer": 35,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc12",
+        "answer": 350,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

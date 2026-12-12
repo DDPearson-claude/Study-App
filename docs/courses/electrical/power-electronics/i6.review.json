@@ -1,0 +1,82 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 6 (STEPS[5] 'Make the widths follow a sine'), text and read",
+   "problem": "'While the sine sits above the triangle, the top switch is on. So the pulses are wide near the sine's top, and narrow near its bottom.' The 'so' rests on a link the card leaves out: near its top, the sine sits above most of each triangle. Explain part 4 has that sentence; the card dropped it. This is the whole mechanism of sinusoidal PWM, so Dan is left to work it out from the small sine-and-triangle trace.",
+   "fix": "text: 'Now change the width pulse by pulse. The control compares the sine it wants with a fast triangle. While the sine sits above the triangle, the top switch is on. Near the sine\\'s top, it sits above most of each triangle. So the pulse there is wide. Near its bottom, the pulse is narrow. This is [[sinusoidal PWM]].\\n\\nHow far the widths swing sets the output voltage. Change the swing and watch the line of averages.' read: the same first paragraph, then 'How far the widths swing sets the output voltage. The line joining the averages traces a sine.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 8 (STEPS[7] 'Worked: one leg at the top'), text",
+   "problem": "Step 4, 'Take off the middle, 270 V', has no reason. No card step says that the winding's other end is joined to the middle of the DC supply, so Dan cannot see why 270 V comes off, or why the AC is counted from there. Explain part 5 at least reaches the middle through the zero crossing (D = 50 %); the card skips both. A worked example with an unexplained step.",
+   "fix": "text: 'Where is one leg\\'s average at the top of the sine? Say the pulse there is on 80% of the time.\\n1. Write the rule: average = D × 540 V.\\n2. Put in D: average = 0.8 × 540 V.\\n3. Multiply: average = **432 V**.\\n4. The winding\\'s other end sits at the middle, 270 V. Take that off: 432 − 270 = **162 V**.\\nAt the bottom it gets 162 V the other way. That swing is the AC the leg makes.' (foot unchanged). The step is 571 px now; measure with heights.mjs after the change and keep it under 650."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 2 (STEPS[1] 'Predict: both on at once'), foot",
+   "problem": "The safety line 'Isolate the AC and any battery. Wait the marked time. Prove the DC dead.' leaves out its reason: the capacitors on the DC side stay charged after the AC is off. 'The marked time' is never explained, and 'the DC' is not something you prove dead. The practice tab says it fully and plainly; the card is the only safety line Dan sees beside the lesson.",
+   "fix": "foot: 'Before you touch it, isolate the AC and any battery. The capacitors stay charged, so wait the time marked on the drive. Then prove the DC side dead.' (two lines; the step stays under 650 px: 587 px after Why now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'Swap the leads'), text and foot",
+   "problem": "'Turn on the other pair of switches, and the current through the winding reverses.' The words never say which switches pair up (only the buttons do), and 'the winding' arrives without being named as the load. The still guide's read version already names the diagonals. The foot says flatly 'The switches are IGBTs'; explain part 1 says 'usually'.",
+   "fix": "text: 'How could you make AC from a battery by hand? Join a lamp to it, then swap the two leads over. Keep swapping, and you have AC.\\n\\nAn inverter does the swapping with four switches, set out like an H. This is an [[H-bridge]]. Top left and bottom right send current one way through the motor winding. Top right and bottom left send it back. Swap the pairs and watch the arrow turn round.' foot: 'In a drive, the switches are usually IGBTs. Unlike a thyristor, an IGBT turns off on command.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (STEPS[3] 'Each pulse’s width sets its average'), text",
+   "problem": "The card uses 540 V from step 2 on, and two slips ('That uses 400 V, the AC supply. The leg switches the DC, which is 540 V.') rely on Dan knowing where 540 V comes from. No card step says it (explain part 3 does). 'On a quarter of the time, the average is' is also stiff.",
+   "fix": "Replace the last sentence of the second paragraph with: 'Take 540 V, the DC a three-phase bridge makes from 400 V. With the switch on a quarter of the time, the average is 0.25 × 540 = **135 V**.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2] 'Never both on'), state.controls",
+   "problem": "A 'Duty cycle D' slider shows here, one step before the duty cycle is explained (step 4), and the words never use it. A term on screen before it is earned.",
+   "fix": "state: controls: [] (the gate signals still play at 50 %). The slider first appears on step 4, where the duty cycle is defined."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2] 'Never both on'), canvas/converter.js gates view, and foot",
+   "problem": "The foot says 'The dead time is drawn far wider than real, so you can see it.' On the sheet it cannot be seen: the gates trace draws about 30 switching periods across the scope, and DEAD = 0.08 of a period is one or two pixels. Only the 'dead time' label and a dashed guide mark it; the moment when both gates are low is invisible. (The circuit's brief 'both off' label does show it as the playhead passes.)",
+   "fix": "canvas/converter.js: on steps with `gates: true`, draw 4 to 6 switching periods across the scope (as the DC-DC view does with NP = 4), with the dead time about 0.15 of a period, and shade each both-off gap pale (--k-fill2) across both gate traces, the 'dead time' label pointing at one shaded gap. If the canvas is left as it is, change the foot to: 'Real dead times are far shorter. Watch the switches: for a moment, both are off.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6] 'Which frequency reaches the motor?'), option '50 Hz' why",
+   "problem": "'50 Hz is only an example.' An example of what? It does not name the mistake, which is thinking the mains frequency passes through to the motor.",
+   "fix": "why: '50 Hz is the mains frequency. The inverter builds its own AC from the DC, so the mains frequency does not reach the motor. Here the pattern repeats 30 times a second.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9] 'The motor smooths the current'), text",
+   "problem": "'Say the pulses come at 5 kHz, beside a 50 Hz sine. That is 100 times faster' — the 100 is named as an example's result but not shown worked (explain part 6 shows 5,000 ÷ 50 = 100), and 'beside a 50 Hz sine' is an odd way to say 'and the sine at 50 Hz'.",
+   "fix": "second paragraph: 'Say the pulses come at 5 kHz, and the sine at 50 Hz. 5,000 ÷ 50 = 100, so the reactance is 100 times bigger for the pulses. So the fast pulses drive only a little current. The slow sine drives most of it.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11] 'Predict: swap each half-cycle'), task; canvas ask 'current'",
+   "problem": "'with no change of width' describes the drive by what it lacks; a tired reader has to rebuild what the winding actually gets. The ? sits on the trace labelled 'winding volts', so it can read as asking about the volts, while the question asks about the current.",
+   "fix": "task: 'Now the bridge just swaps over once each half-cycle. Each half-cycle, the winding gets one solid block of 540 V. What does the motor current do?' canvas/converter.js: while ask === 'current', write the tag as 'current ?' (or show the 'motor current' key beside the ?)."
+  },
+  {
+   "severity": "polish",
+   "where": "canvas/converter.js lit state (decided fix); card steps 1, 2, 3-9, 10-12",
+   "problem": "The lit path (--k-accent2, almost the ink colour) differs from an unlit wire only by width, so the loop that carries current does not stand out. Step by step: step 1 (swap the leads) relies on it, but Dan can still tell which pair is on from the closed blades, the arrow over the winding and the chosen button; the loop itself is invisible. Steps 3 to 9 (one leg): the closed blade and the arrow show which switch carries the current; the words do not rely on the loop. Step 2 after Why: the short is red, which is clear. Steps 10 to 12: the words do not rely on it. So no i6 step fails for want of it, but step 1 would teach better with the loop visible.",
+   "fix": "As decided by the main session: lit parts get a pale --k-fill1 halo under a heavier --k-accent2 line. No card change needed."
+  }
+ ],
+ "summary": "A clear, well-ordered inverter lesson: swap the leads, one leg and its short, dead time, average = D × Vdc, widths following a sine, the pattern rate against the pulse rate, a worked leg average, the motor's smoothing, three legs, then the square-wave zigzag. Numbers check: 0.25 × 540 = 135 V; 0.75 × 540 = 405 V (DC link 540 V, the bare average a three-phase bridge gives on 400 V, 1.35 × 400, used throughout; slips 300, 135, 540 and 40500 each named); 0.8 × 540 = 432 V, 432 − 270 = 162 V; 0.9 × 540 = 486 V, 216 V above the middle (width swing 60 % gives 20 to 80 %, 80 % gives 10 to 90 %, matching the steps); 5,000 ÷ 50 = 100 for the reactance, named as an example (5 kHz, inside the cited 2 to 10 kHz) and worked in explain part 6, but only implied on the card; 30 Hz answer with 5,000 Hz and 50 Hz as named slips. The 'short' question (step 2) is clear without a ?: the picture shows the top switch closed and the bottom open, both labelled, and the red short appears only after the answer. No answer is given away: the averages, the rule's result and the 'Pattern repeats' slider all hide while asking. Every step fits (largest 614 px, step 7 after Why). No triangle is needed: average = D × Vdc is only ever multiplied, and the converter canvas draws none. Blocking: two skipped links in the chain of cause (why the pulses are wide near the sine's top; why 270 V is taken off in the worked example) and the safety foot that never says the capacitors stay charged. Polish: name the H-bridge's pairs in words, say once where 540 V comes from, drop the duty slider before duty is defined, make the dead time visible, and tidy four whys and wordings."
+}

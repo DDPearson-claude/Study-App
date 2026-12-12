@@ -1,0 +1,103 @@
+{
+ "scores": {
+  "idea_lands": 4,
+  "why_complete": 3,
+  "canvas_shows_cause": 3,
+  "trade_comparison_honest": 5,
+  "nothing_invented_or_absolute": 4,
+  "reads_as_a_pleasure": 4,
+  "broken_down_the_claude_md_way": 4,
+  "intuition_before_algebra": 5,
+  "wrong_options_name_misconceptions": 5,
+  "footnotes_ground_numbers": 4,
+  "steps_follow_explanation_parts": 5,
+  "plain_words": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 3",
+   "problem": "Plain words, missing link. 'Q stays at 1, because the line from Q back into the bottom gate holds it.' Q is the TOP gate's output, so a reader asks how a line into the bottom gate holds it. The step that matters is skipped: Q = 1 keeps not-Q at 0, and not-Q at 0 (with R at 0) keeps Q at 1. This is the step whose whole job is 'how can gates hold a bit?'.",
+   "fix": "text: 'How can gates hold a bit? A NOR gate gives 1 only when both its inputs are 0. Each gate\\'s output feeds back into the other gate.\\n\\nTap S and watch. Not-Q drops to 0 first, then Q rises to 1. Tap S again to let go. Q = 1 still feeds the bottom gate, so not-Q stays at 0. Then the top gate still sees two 0s, so Q stays at 1.' read: same, with 'Tap S and watch' -> 'When S is pressed,' and 'Tap S again to let go' -> 'Let go of S', ending 'That loop is your seal-in.' (about 65 words; the card is 353 px tall, so height is no issue)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 2",
+   "problem": "Plain words, symbols used before they are read out. 'The rule: S sets, R resets, neither holds.' The words never say what S, R or Q are, or what is set (only the footnote does). CLAUDE.md asks for each symbol read out in words before the rule. Also 'Tap Start' sits beside a big 'Start again' button, which a tired reader may press instead of the Start button in the drawing.",
+   "fix": "text: 'Why does a contactor stay in when you let go of Start? Its own contact K, in parallel with Start, keeps the coil fed. That loop is a memory, called a [[latch]].\\n\\nThe gates on the right do the same. S is Start: it sets Q to 1, coil in. R is Stop: it resets Q to 0. The rule: S sets, R resets, neither holds. Tap Start in the drawing, then tap it again to let go.' read: the same without the last sentence. foot (now redundant): 'The rung is drawn as logic only: no contact bounce or pull-in time.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "explain part 3",
+   "problem": "Plain words. 'Start reset: Q = 0, not-Q = 1.' In this lesson Start is the name of the S button, so the line reads as 'the Start button resets', the opposite of what it means. A tired reader reads it twice.",
+   "fix": "'Begin with the latch reset: Q = 0, not-Q = 1.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card steps 4, 8 and 12 (canvas)",
+   "problem": "On a quiz step the hidden value is drawn as a 0. In clock.js, wire() and dot() give any value that is not 1 the thin grey 'w0' / 'j0' style, and a hidden value is null. So on step 4 ('The latch is set: Q = 1') the Q and not-Q wires and both feedback lines are drawn thin, which reads as Q = 0, not-Q = 0: exactly the wrong option. On step 12 the Q wire to the lamp is thin (0) although Q was 1 before edge 4 and is 1 after. On step 8 the Q wire is thin too, against the right answer 1. Words and picture disagree.",
+   "fix": "canvas/clock.js: in wire() use class v === 1 ? 'w1' : v == null ? 'wq' : 'w0', and in dot() v === 1 ? 'j1' : v == null ? 'jq' : 'j0'; add CSS .wq { fill: none; stroke: var(--k-strong); stroke-width: 1.8; stroke-dasharray: 4 4; opacity: .55; } and .jq { fill: none; stroke: var(--k-strong); opacity: .55; }. Also pass null, not 0, from the rung's lt() when hidden. Re-shoot the sheet and check no wire outside a quiz turns dashed. Add to interactive.whatAmILookingAt: 'On a quiz step, the hidden wires are dashed.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 2 (canvas)",
+   "problem": "Confirmed: with the rung and the latch both shown, pressing Start and Stop together draws the red note 'not allowed: Q and not-Q should be opposites' centred under the latch; measured, it ends 24 px past the drawing's right edge and is cut to '...should be oppos'. Dan reaches this by tapping both buttons.",
+   "fix": "Apply the builder's tested patch /tmp/claude-0/-home-user-Study-App/7fcf2d98-963e-5c31-9e09-08bbf5a61c3a/scratchpad/cards-m12-c/clock-canvas.patch (in latchScene, x: both ? 276 : 140 and text-anchor both ? 'end' : 'middle')."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5",
+   "problem": "'Stop is a normally closed contact in series with the coil. So on the rung, Stop just wins.' The link between the two is left for him to fill in.",
+   "fix": "'Stop is a normally closed contact in series with the coil. Pressing it breaks the coil\\'s feed, whatever Start does. So on the rung, Stop just wins.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 6 and 7",
+   "problem": "The why of a flip-flop is not said on the card. Step 6 shows Q copying D's short blip during the last E pulse but never points at it, and step 7 says a flip-flop acts only at the edge without saying why that is better (part 4: 'at most once each clock cycle, at a moment you know').",
+   "fix": "Step 6, after 'While E is 0, Q holds.': 'Look at the last E pulse: Q copies D\\'s quick blip too.' Step 7, after 'A [[flip-flop]] is a latch that acts only at that edge.': 'So Q changes at most once a cycle, at a moment you know.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8",
+   "problem": "The question turns on D changing just before the edge, but the card never says a real flip-flop needs D steady for a moment before the edge (the lesson's ignores says so). Also the wrong option's why 'That weighs up the whole cycle.' is idiom.",
+   "fix": "foot: 'Real flip-flops need D steady for a moment before the edge. Here D gets there in time.' Option '0, because D was mostly 0' why: 'That looks at D over the whole cycle. The flip-flop doesn\\'t. It reads D once, at the rising edge, and there D is 1.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9",
+   "problem": "'2. The dip falls between edges, so Q holds.' The card never says D dips; 'the dip' arrives unexplained.",
+   "fix": "'2. D dips to 0 between edges 1 and 2, so Q holds. Q so far: 0, 1.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11",
+   "problem": "'both toggle' uses toggle before it is explained, then explains it by analogy only. 'forbidden' here and in the foot is a new word for step 5's 'not allowed', and the foot's 'clocked SR flip-flop' is never introduced on the card.",
+   "fix": "text: 'What if you want set and reset, and no input that is not allowed? Use a JK flip-flop. J works like S, and K like R, at each rising edge.\\n\\nWith both at 1, Q flips over at each edge. That is a toggle, like your push-button light. The rule: J sets, K resets, neither holds, both toggle. Tap J or K, then press Clock.' foot: 'A JK flip-flop is an SR latch that acts at the clock edge, changed so every input is allowed.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12",
+   "problem": "The right option '1, because neither input is 1' reads like a riddle (1 because nothing is 1).",
+   "fix": "label: '1, because J and K are both 0, so Q holds'."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 3",
+   "problem": "'Textbooks use two NOR gates' narrates where it comes from (CLAUDE.md: explain in your own words).",
+   "fix": "'The usual circuit is two NOR gates, each one feeding an input of the other.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 6",
+   "problem": "'changed so it has no invalid state' brings in new jargon for what part 3 called 'not allowed'.",
+   "fix": "'A JK flip-flop is that, changed so every input is allowed.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "Two example inputs the card shows are not listed: the D latch step's D (0011 0100 1010 over 12 quarter cycles) and step 7's D rising between edges 1 and 2.",
+   "fix": "Add {label: 'D latch step: D over 12 quarter cycles', value: '0011 0100 1010', kind: 'assumed'} and {label: 'Only at the edge: D rises between edges 1 and 2', value: '0, then 1', kind: 'assumed'}."
+  }
+ ],
+ "summary": "A strong lesson: the push-button light, then Dan's own start-stop rung beside the two-NOR latch, then D latch against D flip-flop on a timing diagram with read dots, and JK toggle as the push-button light again. Every fact checks: NOR latch order (not-Q falls first, then Q rises), S = R = 1 gives both outputs 0, the rung lets Stop win, D rising just before edge 3 gives Q = 1, D 1, 0, 1, 0 gives Q = 0 at edge 4, and toggle, toggle, set, hold gives Q = 1. Wrong options each name their misconception. Cards are 353 to 631 px tall, and no sentence runs over 17 words; the 63- and 70-word texts read fine and fit easily, apart from step 3's missing link. Blocking: step 3 skips how the loop holds Q; step 2 states 'S sets, R resets' before saying what S, R and Q are; part 3's 'Start reset' reads as the Start button; the canvas draws hidden quiz values as 0-wires (step 4's picture matches the wrong option Q = 0, not-Q = 0); and the confirmed red-note overflow on step 2 (24 px past the edge), fixed by the builder's patch."
+}

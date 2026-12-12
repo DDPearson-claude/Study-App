@@ -1,0 +1,611 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:48:33.875Z",
+ "startedAt": "2026-12-12T23:48:33.875Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i7",
+  "title": "Special transformers",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the CT's voltage shoot up when you open its secondary on a live line.",
+   "title": "Autotransformer, CT and VT bench",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Continue.\n\nThe first steps show an autotransformer. One 200 V winding sits on a core, with a tap that a slider can move. The supply feeds the whole winding. A load hangs between the tap and the bottom end, and a second slider sets it in VA. Arrows show the current in each part, with its value. With the tap halfway, at 100 V, and a 2,000 VA load, 10 A comes from the supply into the top half. 20 A goes out to the load. The bottom half, shared by input and output, carries the 10 A difference, because current in equals current out at the tap. Lines of working under it give the VA each part handles, and the current an ordinary transformer's winding would carry.\n\nThe middle steps show a current transformer, a 200/5 CT. A line passes once through a ring-shaped core. A secondary of 40 turns is wound on the ring. Its ends, S1 and S2, run past a shorting link to an ammeter. A slider sets the line current, and the ammeter reads it divided by 40. So 200 A in the line gives 5 A. Arrows in the core show the line's flux and the secondary's flux, which opposes it. A bar shows the flux left in the core. A trace shows the secondary voltage.\n\nTwo switches work the secondary circuit: the shorting link, and the ammeter on or off. While the ammeter is on or the link is closed, the secondary circuit is closed. The two fluxes nearly cancel, so the core flux stays small, and so does the voltage. With the link open and the ammeter off on a live line, the secondary current stops. Nothing opposes the line's flux, so the core saturates. Each time the line current passes through zero, the flux flips over fast. So the voltage trace jumps to tall, sharp peaks, drawn in red with a red warning. That is the dangerous mistake. Close the shorting link first, and the ammeter can come off with the voltage still small. With no line current, there is no flux, so opening the secondary then makes no voltage.\n\nThe last steps show a voltage transformer across two lines, L1 and L2. It steps the line voltage down to 115 V for a voltmeter. A fuse sits in each secondary lead. A switch puts a short on the secondary: a fuse blows, drawn in red, and the voltmeter reads 0 V.",
+   "ignores": "The open-circuit voltage trace is a sketch. Its peaks are drawn tall, but their real height depends on the CT and the line current. The flux arrows are a sketch too. The CT is drawn as ideal. A real one needs a little magnetising current, so its secondary current is a little below the ratio. The autotransformer is drawn with no losses, so power in equals power out exactly. The line current is drawn as a pure sine wave. The VT's line voltage is left without a value. A short on its secondary is drawn as blowing one fuse at once.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Autotransformer supply voltage, in volts",
+     "value": 200,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Autotransformer tap voltage, in volts",
+     "value": 100,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Example load, in VA",
+     "value": 2000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load current, in amps",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply current, in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Current in the top half, in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Current in the bottom half, in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "VA handled by each half",
+     "value": 1000,
+     "kind": "computed"
+    },
+    {
+     "label": "VA in each winding of an ordinary transformer",
+     "value": 2000,
+     "kind": "computed"
+    },
+    {
+     "label": "Example tap on the card, in volts",
+     "value": 160,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load current at that tap, in amps",
+     "value": 12.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Shared part current at that tap, in amps",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Example CT ratio, primary amps",
+     "value": 200,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example CT ratio, secondary amps",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example CT ratio",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "CT primary turns, the line passing once",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "CT secondary turns",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Line current on the card, in amps (the slider)",
+     "value": 200,
+     "kind": "control"
+    },
+    {
+     "label": "Example line current, in amps",
+     "value": 120,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ammeter reading for it, in amps",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Example ammeter reading on the card, in amps",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Line current from that reading, in amps",
+     "value": 160,
+     "kind": "computed"
+    },
+    {
+     "label": "Example ammeter reading in the practice, in amps",
+     "value": 3.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Line current from the practice reading, in amps",
+     "value": 140,
+     "kind": "computed"
+    },
+    {
+     "label": "Panel example line current, in amps",
+     "value": 1000,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Panel example secondary turns",
+     "value": 1000,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Panel example secondary current, in amps",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Standard CT secondary currents, in amps",
+     "value": "1 or 5",
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "VT secondary voltage, in volts",
+     "value": "115 or 120",
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "VT voltage drawn on the bench, in volts",
+     "value": 115,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Time a VT must survive a short, in seconds",
+     "value": 1,
+     "kind": "constant",
+     "source": 5
+    }
+   ]
+  },
+  "explain": {
+   "text": "Special transformers are the transformer you already know, built for one job. An autotransformer uses one winding for both sides. It saves copper, but its output is not isolated from its supply. A current transformer makes a small copy of a line's current. A voltage transformer makes a small copy of its voltage. Meters and relays read those copies. One rule matters above the rest: never open the secondary of a current transformer while its line is live.\n\n**1. The autotransformer: one winding for both sides**\nWhat if the two windings shared some of their turns? In an ordinary transformer, the windings are linked only by flux, not by wire.[^6] So the output is isolated from the supply. That is called an isolation transformer.[^7] The control transformer in a starter panel is one. It is built to hold its output steady through a brief overload.[^8]\nAn [[autotransformer]] has just one winding. Part of it belongs to both the input and the output.[^9] Take a 200 V winding with a tap halfway. Feed 200 V across the whole winding. Take the output between the tap and the bottom end. It works as a 200 V to 100 V step-down.[^1] Every turn has the same voltage, so half the turns give half the voltage.[^10]\nThe cost: the shared turns wire the output straight to the supply. So there is no isolation.[^11] That limits where you can use one.[^12]\n\n**2. Why it needs less copper: a worked example**\nWhy bother? Because part of the winding carries less current. Say the autotransformer feeds a 2,000 VA load. Use the P = IV triangle, with VA for P. Cover I: P sits over V, so I = P ÷ V.\n1. Find the load current: I = 2,000 ÷ 100 = 20 A.\n2. Find the supply current. Power in equals power out.[^13] So I = 2,000 ÷ 200 = 10 A.\n3. Find the top half's current. Only the supply current flows there: 10 A.\n4. Find the shared half's current. At the tap, 20 A leaves and 10 A arrives from the top. Current in equals current out, so the shared half gives 20 − 10 = 10 A.[^14]\nAn ordinary transformer's 100 V winding would carry the full 20 A. Wire size follows current, so the shared turns can be thinner. Each half handles 100 V × 10 A = 1,000 VA, like each winding of a 1,000 VA transformer. So only half the load's 2,000 VA is transformed.[^15] The other half flows straight through the wire. The closer the ratio is to 1 to 1, the bigger the saving.[^16]\n\n**3. The current transformer: a big current made small**\nHow does a meter read 1,000 A without 1,000 A going through it? It uses a [[current transformer]], or CT. Its primary sits in series with the line.[^17] Say the primary is the line itself, passing once through a ring-shaped core. The secondary has 1,000 turns. More turns means less current.[^18]\n1. Write the rule: secondary current = line current × primary turns ÷ secondary turns.\n2. Put in the numbers: secondary current = 1,000 × 1 ÷ 1,000.\n3. Work it out: secondary current = 1 A.[^2]\nCTs usually give 1 A or 5 A out, for the meter or relay.[^3]\nHere is the key difference from a power transformer. A power transformer gets a fixed voltage, and its load sets the current. A CT's primary has a tiny impedance compared with the circuit it sits in.[^19] So the load out on the line sets the current. The CT hardly changes it. The secondary current's flux opposes the line's flux.[^20] So the core flux stays small, and so does the secondary voltage.\n\n**4. Never open a live CT secondary**\nWhat happens if the secondary circuit opens while the line is live?\n1. The line current carries on. The load sets it, not the CT.[^19]\n2. The secondary current stops. So nothing opposes the line's flux.[^20]\n3. The whole line current now magnetises the core. It saturates, even at a fairly low line current.[^20]\n4. The core stays saturated for most of each half cycle. Near each zero of the line current, the flux flips over in a rush.\n5. From induction, a fast change of flux makes a big voltage in each turn. The secondary has many turns, so it makes very high voltage peaks.[^21]\nThose peaks may not show on an ordinary voltmeter. But they can break down insulation, and they are dangerous to people.[^22] Treat an open secondary as a serious accident.[^23]\n**The rule: never open-circuit a CT secondary while its line carries current.** To take a meter off, short the secondary first. Then disconnect the meter.[^24]\n\n**5. The voltage transformer: the opposite rule**\nHow does a relay read the voltage of a high-voltage line? It uses a [[voltage transformer]], or VT. A VT sits across the line, in parallel, like a voltmeter. It steps the line voltage down to a standard low voltage, such as 115 or 120 V.[^4] The meter or relay reads that. Like any power transformer, its volts scale with its turns.[^10]\nIts danger is the opposite of a CT's. A VT gets a fixed voltage, so a short on its secondary could drive a dangerous current.[^25] So a VT secondary is protected by fuses or an MCB.[^26] A VT must also survive an accidental short for one second.[^5]\nRemember the pair. A CT goes in series: never open its secondary. A VT goes in parallel: never short its secondary, and keep its fuses in.\n\nEach of these still works by a changing flux, so each one needs AC to do its job.\n\n**An autotransformer saves copper but does not isolate, and a live CT secondary must never be opened.[^23]**"
+  },
+  "analogy": {
+   "text": "Think of a piston pump that always pushes the same flow, whatever is in its way. Normally the water runs out through a wide pipe, so the pressure stays low. Shut a valve on that pipe, and the flow has nowhere to go. The pressure climbs until a pipe or seal bursts. A CT's line current is that forced flow. The meter is the wide pipe. Open the secondary, and the voltage climbs until insulation breaks down.",
+   "breaks": "The pump's pressure would keep climbing until something gives. A CT's voltage does not climb steadily. The core saturates, and the voltage comes as sharp peaks each time the current reverses. And the line current flows on in the line. Only the secondary current stops."
+  },
+  "practice": {
+   "text": "**Working on CT circuits: the safe way first**\n- Treat every CT secondary as live while its line carries current.\n- To take a meter or relay off, short the CT secondary first, with its shorting switch or link. Then disconnect the meter.[^24]\n- To put a meter back, connect it first. Then remove the short.\n- Never leave a CT secondary open, even for a moment. The voltage peaks can break down insulation and are dangerous to people.[^22]\n- A CT secondary is never fused, because a blown fuse would open it.\n- A VT's rule is the opposite. Keep its fuses or MCB in place.[^26] Never short its secondary.\n\n**Rules of thumb:** a CT scales the current by its ratio. A 1,000 to 1 CT turns 1,000 A into 1 A. A VT scales the voltage by its ratio. An autotransformer saves the most when its ratio is close to 1 to 1. So it suits small voltage changes.[^27]\n\n**Worked example:** a motor feeder has a 200/5 CT. That means 200 A in the line gives 5 A out. Its ammeter reads 3.5 A. What is the line current?\n1. Find the CT's ratio: 200 ÷ 5 = 40.\n2. Scale the reading up by the ratio: line current = 3.5 × 40.\n3. Work it out: line current = 140 A.\nThe line current is the bigger one, so it is 40 times the meter's current.\n\n**Common mistakes**\n- Opening a CT secondary to move a meter while the line is live. Short it first.\n- Thinking an open CT is safe because a voltmeter shows little. The peaks may not register, but they are there.[^22]\n- Using an autotransformer where the output must be isolated from the supply. Its shared turns join the two.[^11]\n- Thinking a CT is fine once its circuit is closed again. The core may stay magnetised.[^28]\n- Dividing a CT reading by the ratio. The line current is the bigger one, so multiply."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-ct"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "The Basics of Autotransformers | EC&M",
+    "url": "https://www.ecmweb.com/content/article/20896804/the-basics-of-autotransformers",
+    "quote": "The winding is tapped at 100V so that the autotransformer functions as a 200V-to-100V stepdown transformer."
+   },
+   {
+    "n": 2,
+    "title": "Current transformers | Megger",
+    "url": "https://www.megger.com/en-gb/et-online/july-2009/current-transformers",
+    "quote": "if the input current is 1000 A, and the secondary coil has 1000 turns, then the output current will be 1 A"
+   },
+   {
+    "n": 3,
+    "title": "Technical Information and Application Guide",
+    "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+    "quote": "Typical output levels of instrument transformers are 1-5 amperes and 115-120 volts for CTs and VTs, respectively."
+   },
+   {
+    "n": 4,
+    "title": "Technical Information and Application Guide",
+    "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+    "quote": "The voltage transformer is designed to connect in parallel with the line to transform the line voltage to 115 or 120 volts suitable for the meter or relay."
+   },
+   {
+    "n": 5,
+    "title": "Technical Information and Application Guide",
+    "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+    "quote": "Voltage transformers must be able to withstand an accidental short circuit for one second."
+   },
+   {
+    "n": 6,
+    "title": "Transformer Basics and Transformer Principles",
+    "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html",
+    "quote": "Notice that the two coil windings are not electrically connected but are only linked magnetically."
+   },
+   {
+    "n": 7,
+    "title": "Transformer Product Catalog",
+    "url": "https://documents.hammondpowersolutions.com/documents/Literature/Catalog_and_HPS_Info/HPS-Standard-Product-Catalog-(HTP-16).pdf",
+    "quote": "A transformer which insulates the primary circuit from the secondary circuit."
+   },
+   {
+    "n": 8,
+    "title": "Transformer Product Catalog",
+    "url": "https://documents.hammondpowersolutions.com/documents/Literature/Catalog_and_HPS_Info/HPS-Standard-Product-Catalog-(HTP-16).pdf",
+    "quote": "A control transformer is an isolation transformer designed to provide a high degree of secondary voltage stability (regulation) during a brief period of overload condition"
+   },
+   {
+    "n": 9,
+    "title": "The Basics of Autotransformers | EC&M",
+    "url": "https://www.ecmweb.com/content/article/20896804/the-basics-of-autotransformers",
+    "quote": "An autotransformer is a transformer having part of its winding included in both the input and output circuit."
+   },
+   {
+    "n": 10,
+    "title": "Chapter 5",
+    "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+    "quote": "in an ideal transformer, the ratio of the primary and secondary voltages is equal to the ratio of the number of turns in their windings, or alternatively, the voltage per turn is the same for both windings"
+   },
+   {
+    "n": 11,
+    "title": "The Basics of Autotransformers | EC&M",
+    "url": "https://www.ecmweb.com/content/article/20896804/the-basics-of-autotransformers",
+    "quote": "Note that because there is a common portion of the winding (Section 1-2), there is no isolation between the input and output circuits."
+   },
+   {
+    "n": 12,
+    "title": "The Basics of Autotransformers | EC&M",
+    "url": "https://www.ecmweb.com/content/article/20896804/the-basics-of-autotransformers",
+    "quote": "While this is an acceptable transformer connection, its application is rather limited because of the absence of isolation between input and output circuits."
+   },
+   {
+    "n": 13,
+    "title": "Chapter 5",
+    "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+    "quote": "Because the losses are zero in the ideal transformer, the apparent power in and out of the transformer must be the same"
+   },
+   {
+    "n": 14,
+    "title": "Transformer Modelling Guide",
+    "url": "https://www.aeso.ca/assets/linkfiles/4040.002-Rev02-Transformer-Modelling-Guide.pdf",
+    "quote": "An autotransformer has smaller iron losses than a conventional transformer, and it has less copper loss because the common winding only carries the difference between the low-voltage and high-voltage windings."
+   },
+   {
+    "n": 15,
+    "title": "The Basics of Autotransformers | EC&M",
+    "url": "https://www.ecmweb.com/content/article/20896804/the-basics-of-autotransformers",
+    "quote": "The transformation noted here is, in reality, only half of the load kVA rather than all of it, as it would be with an isolated transformer."
+   },
+   {
+    "n": 16,
+    "title": "Transformer Modelling Guide",
+    "url": "https://www.aeso.ca/assets/linkfiles/4040.002-Rev02-Transformer-Modelling-Guide.pdf",
+    "quote": "autotransformers become more economical as the ratio of secondary voltage to primary voltage approaches unity"
+   },
+   {
+    "n": 17,
+    "title": "Technical Information and Application Guide",
+    "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+    "quote": "The current transformer is designed to connect in series with the line to transform the line current to the standard 5 amperes suitable for the meter or relay."
+   },
+   {
+    "n": 18,
+    "title": "Chapter 5",
+    "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+    "quote": "Ratio of the currents is inverse of the voltage ratio or the inverse of the turns ratio."
+   },
+   {
+    "n": 19,
+    "title": "https://www.se.com/ww/en/tools/npag-online/pdf/B2-Current_and_Voltage_Transformers.pdf",
+    "url": "https://www.se.com/ww/en/tools/npag-online/pdf/B2-Current_and_Voltage_Transformers.pdf",
+    "quote": "The primary winding of a current transformer is connected in series with the power circuit and the impedance is negligible compared with that of the power circuit."
+   },
+   {
+    "n": 20,
+    "title": "Current transformers | Megger",
+    "url": "https://www.megger.com/en-gb/et-online/july-2009/current-transformers",
+    "quote": "However, if the secondary winding were to be left open, then without the secondary current there would be nothing to oppose the primary magnetic flux. This would lead to saturation of the magnetic core with relatively low values of the primary current."
+   },
+   {
+    "n": 21,
+    "title": "Current transformers | Megger",
+    "url": "https://www.megger.com/en-gb/et-online/july-2009/current-transformers",
+    "quote": "Moreover, the saturation would result in a very high voltage generated in the secondary winding."
+   },
+   {
+    "n": 22,
+    "title": "Technical Information and Application Guide",
+    "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+    "quote": "These high peaks of voltage may not register on the conventional voltmeter, but they can break down insulation and are dangerous to personnel."
+   },
+   {
+    "n": 23,
+    "title": "Technical Information and Application Guide",
+    "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+    "quote": "In general, open-circuit of the secondary terminals should be considered as a serious accident."
+   },
+   {
+    "n": 24,
+    "title": "Current transformers | Megger",
+    "url": "https://www.megger.com/en-gb/et-online/july-2009/current-transformers",
+    "quote": "When disconnecting the meter the actions are reversed – first the switch is closed to short-circuit the CT, and then the meter/load is disconnected."
+   },
+   {
+    "n": 25,
+    "title": "Current transformers | Megger",
+    "url": "https://www.megger.com/en-gb/et-online/july-2009/current-transformers",
+    "quote": "transformers that are used primarily to step voltages up or down (voltage transformers) should be protected against short circuiting of the output, as this could create dangerous currents in the secondary winding."
+   },
+   {
+    "n": 26,
+    "title": "https://www.se.com/ww/en/tools/npag-online/pdf/B2-Current_and_Voltage_Transformers.pdf",
+    "url": "https://www.se.com/ww/en/tools/npag-online/pdf/B2-Current_and_Voltage_Transformers.pdf",
+    "quote": "The secondary of a Voltage Transformer should always be protected by fuses or a miniature circuit breaker (MCB)."
+   },
+   {
+    "n": 27,
+    "title": "Chapter 5",
+    "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+    "quote": "Most useful for relatively small voltage changes"
+   },
+   {
+    "n": 28,
+    "title": "Technical Information and Application Guide",
+    "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+    "quote": "If the secondary circuit of the current transformer is accidentally opened, the flux density will become very high and even if the circuit is immediately closed again, the core may be left with permanent magnetization."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: special -->\n<style>\n/* The transformer core's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .let { font-size: 18px; font-weight: 700; fill: var(--k-accent2); }\n#scene .rd { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .rdw { font-size: 17px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .big { font-size: 20px; font-weight: 800; fill: var(--k-accent2); }\n/* The core: laminated steel, drawn as a frame with its plates' edges. */\n#scene .core { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 2; }\n#scene .lam { stroke: var(--k-line); stroke-width: 1.2; }\n/* Flux, the main thing (navy), with its arrowheads. */\n#scene .fl { fill: none; stroke: var(--k-accent2); stroke-width: 2; stroke-linejoin: round; }\n#scene .ah { fill: var(--k-accent2); }\n/* Windings, wires, parts. */\n#scene .turn { stroke: var(--k-ink); stroke-width: 3.2; stroke-linecap: round; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .sine { fill: none; stroke: var(--k-ink); stroke-width: 2; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .warm { fill: var(--k-fill2); }\n#scene .meter { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2.4; }\n#scene .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .node { fill: var(--k-ink); }\n#scene .cur { fill: var(--k-accent); }\n/* The flux trace. */\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .curve { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n#scene .pen { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n/* Power bars. */\n#scene .hbox { fill: none; stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .hfill { fill: var(--k-fill1); }\n/* The rule's triangle. */\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .tlet { font-size: 26px; font-weight: 800; fill: var(--k-ink); }\n#scene .tlet2 { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .cover { fill: var(--k-accent2); }\n#scene .trule { font-size: 20px; font-weight: 700; fill: var(--k-accent2); font-family: var(--k-mono); }\n#scene .panel { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.5; }\n/* Autotransformer, CT and VT. */\n#scene .ind { fill: none; stroke: var(--k-ink); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .corel { stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .bus { stroke: var(--k-ink); stroke-width: 6; stroke-linecap: round; }\n#scene .ring { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 2; }\n#scene .cond { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .dotc { fill: var(--k-ink); }\n#scene .fl2 { fill: none; stroke: var(--k-accent); stroke-width: 2.4; }\n#scene .ah2 { fill: var(--k-accent); }\n#scene .flw { fill: none; stroke: var(--k-warn); stroke-width: 3; }\n#scene .ahw { fill: var(--k-warn); }\n#scene .cura { stroke: var(--k-accent); stroke-width: 2.4; stroke-linecap: round; }\n#scene .curah { fill: var(--k-accent); }\n#scene .link { stroke: var(--k-ink); stroke-width: 5; stroke-linecap: round; }\n#scene .term2 { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .fuse { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }\n#scene .fuse.blown { stroke: var(--k-warn); stroke-width: 2.4; }\n#scene .short { fill: none; stroke: var(--k-warn); stroke-width: 3; stroke-linejoin: round; }\n#scene .tracew { fill: none; stroke: var(--k-warn); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .hfillw { fill: var(--k-warn); fill-opacity: 0.35; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The special transformers bench: Module 9's fourth canvas (Transformers and magnetism), lesson i7 =====\n   Three views.\n     'auto': an autotransformer. One winding on an iron core (two lines beside it), fed 200 V across its whole length,\n       a tap partway down (halfway, 100 V, by default) and a load between the tap and the bottom end. Teal arrows show\n       the current in each part with its value: the supply's current in and out, the top part's (the supply current),\n       the load's, and the shared part's, which is the difference (load current − supply current) and flows up towards\n       the tap. Optionally a line of working: the VA each part handles, and an ordinary transformer's for comparison.\n     'ct': a current transformer. The line, seen end-on (a dot), passes once through a ring-shaped core; a 1000-turn\n       secondary is wound on the ring, its ends S1 and S2 to a shorting link and on to an ammeter. In the ring, the\n       line's flux (navy) and the secondary's flux (teal) run opposite ways. A bar shows the flux left in the core and a\n       trace under it the secondary voltage (a sketch, no scale). With the secondary closed, through the ammeter or the\n       link, the two fluxes nearly cancel: little flux, a small voltage. With it open (link open and the ammeter off) on\n       a live line, the teal flux is gone, the core saturates and the trace jumps to tall sharp peaks, in red with a red\n       warning: the only red on this view. With no line current, opening it does nothing.\n     'vt': a voltage transformer across two lines, L1 and L2, stepping the line voltage down to 115 V for a voltmeter,\n       with a fuse in each secondary lead. A fault switch puts a short on the secondary: its fuse blows (red) and the\n       voltmeter reads 0 V.\n   Rules, not triangles: secondary current = line current × primary turns ÷ secondary turns; I = P ÷ V is the P = IV\n   triangle (three single values), which the lesson's words may use.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file; a slider's range is fixed when it is made):\n     V: the autotransformer's supply in V (default 200)\n     tap: {min, max, step, value}   the tap slider, the output voltage in V (default 40 to 180 V in 10 V steps, opening\n                                    on 100 V, halfway; it snaps to 100)\n     S: {min, max, step, value}     the load slider in VA (default 0 to 3000 VA in 100 VA steps, opening on 2000)\n     N2                             the CT's secondary turns, the line passing once (default 1000)\n     rated                          the CT's ratio as written, [primary A, secondary A] (default [1000, 1]; [200, 5]\n                                    with N2 = 40 for a 200/5 CT)\n     I: {min, max, step, value}     the line current slider in A (default 0 to 1000 A in 50 A steps, opening on 1000)\n     V2                             the VT's secondary voltage (default 115); V1: its line voltage label (default none:\n                                    written \"line voltage\")\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     view       'auto' (default) | 'ct' | 'vt'\n     tap, S     'auto': the tap and the load on entering (left out: kept)\n     va         'auto': true writes the working under it: \"top part: 100 V × 10 A = 1,000 VA\", \"shared part: 100 V ×\n                10 A = 1,000 VA\" and \"an ordinary transformer's 100 V winding carries 20 A\" (the shared part carries\n                less, so it can be thinner)\n     I          'ct': the line current on entering (left out: kept)\n     link       'ct': true closes the shorting link on entering (default false: open)\n     meter      'ct': false takes the ammeter off on entering (default true: connected)\n     trace      'ct': false hides the voltage trace and the flux bar (default shown)\n     short      'vt': true puts the short on the secondary on entering (default false)\n     controls   what Dan may use: 'tap', 'S' (auto); 'I', 'link', 'meter' (ct); 'short' (vt). Defaults: auto ['S'],\n                ct ['I', 'link', 'meter'], vt ['short']. Two sliders at most.\n     ask        what the open question asks; its place shows \"?\" and nothing that gives it away shows:\n                auto: 'Isup' | 'Iload' | 'Itop' | 'Ishared' (that arrow's value) | 'VA' (the working). While 'Ishared'\n                  is asked, the supply, top-part and load arrows show no values either, so he works both currents out\n                ct: 'I2' (the ammeter's reading; the line current slider stays, a given) | 'Iline' (the line current: its\n                  slider hides, the line shows \"?\") |\n                  'open' (what opening does: the trace, the flux bar, the warning and the fluxes hide)\n                vt: 'V2' (the voltmeter) | 'fuse' (whether the fuse blows: it and the voltmeter show \"?\")\n*/\nconst CANVAS = (function () {\n  var cfg, card, svg, cTap, cS, cI, cLink, cMeter, cShort;\n  var last = null;\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function viewOf(s) { return s.view === 'ct' || s.view === 'vt' ? s.view : 'auto'; }\n\n  var PRE = [[1e3, 'k'], [1, ''], [1e-3, 'm']];\n  function si(v, unit) {\n    if (!isFinite(v)) return '—';\n    if (Math.abs(v) < 1e-9) return '0 ' + unit;\n    var a = Math.abs(v), k = PRE[PRE.length - 1];\n    for (var i = 0; i < PRE.length; i++) if (a >= PRE[i][0] * 0.9995) { k = PRE[i]; break; }\n    return (v < 0 ? '−' : '') + String(+(a / k[0] * (1 + 1e-9)).toPrecision(3)) + ' ' + k[1] + unit;   // 10 A, 6.67 A, 1 A\n  }\n  function amps(v) { return Math.abs(v) < 1e-9 ? '0 A' : String(+(+v * (1 + 1e-9)).toPrecision(3)).replace('-', '−') + ' A'; }   // 0.6 A, 10 A, 6.67 A: always in amps\n\n  // ---- the model ----\n  function solve(p) {\n    var Vs = cfg.V, Vo = +p.tap, Sva = +p.S;\n    var Iload = Vo > 0 ? Sva / Vo : 0, Isup = Sva / Vs;\n    var Il = +p.I, open = !p.link && !p.meter;\n    return {\n      Iload: Iload, Isup: Isup, Itop: Isup, Ishared: Iload - Isup, VApart: (Vs - Vo) * Isup,\n      I2: Il / cfg.N2, Imeter: p.meter && !p.link ? Il / cfg.N2 : 0, open: open ? 1 : 0, danger: open && Il > 0 ? 1 : 0,\n      coreFlux: Il <= 0 ? 0 : open ? 1 : 0.06, blown: p.short ? 1 : 0, V2: p.short ? 0 : cfg.V2,\n    };\n  }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 30;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 8), 'text-anchor': 'middle' }, text);\n  }\n  function display(g, x, y, w, text, warn) {\n    add(g, 'rect', { class: 'disp', x: r1(x - w / 2), y: r1(y - 17), width: w, height: 34, rx: 6 });\n    add(g, 'text', { class: warn ? 'rdw' : 'rd', x: r1(x), y: r1(y + 6), 'text-anchor': 'middle' }, text);\n  }\n  function meter(g, x, y, letter) {\n    add(g, 'circle', { class: 'meter', cx: x, cy: y, r: 16 });\n    add(g, 'text', { class: 'let', x: x, y: y + 6.5, 'text-anchor': 'middle' }, letter);\n  }\n  function head(g, x, y, ang, size, cls) {\n    var c = Math.cos(ang), s = Math.sin(ang), L = size * 1.5, Wd = size * 0.85;\n    add(g, 'path', { class: cls, d: 'M' + r1(x + L * 0.5 * c) + ' ' + r1(y + L * 0.5 * s) + 'L' + r1(x - L * 0.5 * c - Wd * s) + ' ' + r1(y - L * 0.5 * s + Wd * c) + 'L' + r1(x - L * 0.5 * c + Wd * s) + ' ' + r1(y - L * 0.5 * s - Wd * c) + 'Z' });\n  }\n  function curArrow(g, x1, y1, x2, y2) {   // a teal current arrow, shaft and head\n    var a = Math.atan2(y2 - y1, x2 - x1);\n    add(g, 'line', { class: 'cura', x1: r1(x1), y1: r1(y1), x2: r1(x2 - 8 * Math.cos(a)), y2: r1(y2 - 8 * Math.sin(a)) });\n    head(g, x2 - 5 * Math.cos(a), y2 - 5 * Math.sin(a), a, 6, 'curah');\n  }\n  function acSource(g, x, y) {\n    add(g, 'circle', { class: 'src', cx: x, cy: y, r: 18 });\n    add(g, 'path', { class: 'sine', d: 'M' + (x - 10) + ' ' + y + 'c3 -11 7 -11 10 0s7 11 10 0' });\n  }\n  function indV(g, x, y0, y1, n, side) {   // an upright winding from y0 to y1, n humps to the right (side 1) or left\n    var s = (y1 - y0) / n, d = 'M' + x + ' ' + r1(y0);\n    for (var i = 0; i < n; i++) d += 'a' + r1(s / 2) + ' ' + r1(s / 2) + ' 0 0 ' + (side > 0 ? 1 : 0) + ' 0 ' + r1(s);\n    add(g, 'path', { class: 'ind', d: d });\n  }\n  function node(g, x, y) { add(g, 'circle', { class: 'node', cx: r1(x), cy: r1(y), r: 3.6 }); }\n  function value(g, ask, id, x, y, v, anchor) {\n    if (ask === id) askTag(g, x + (anchor === 'start' ? 26 : anchor === 'end' ? -26 : 0), y - 6, 52, '?', 26);\n    else add(g, 'text', { class: 'ta', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, amps(v));\n  }\n\n  // ================= the autotransformer =================\n  // A part of the winding from ya down to yb: an arrow beside it (down for dir 1, up for −1) and its current. A short\n  // part gets its value only, kept clear of the tap's lead.\n  function partArrow(g, ask, id, ya, yb, dir, v, bare) {   // bare: the arrow without its value\n    var x = 204, len = yb - ya, mid = (ya + yb) / 2;\n    if (len >= 44) {\n      var h = Math.min(40, len - 18);\n      curArrow(g, x, r1(mid - dir * h / 2), x, r1(mid + dir * h / 2));\n      if (!bare) value(g, ask, id, x + 12, r1(mid + 6), v, 'start');\n    } else if (!bare) value(g, ask, id, x - 4, r1(dir > 0 ? yb - 10 : ya + 22), v, 'start');\n  }\n  function drawAuto(g, s, p, o, ask) {\n    var wires = add(g, 'g', {}), parts = add(g, 'g', {}), labels = add(g, 'g', {});\n    var xs = 44, xw = 170, yT = 56, yB = 286, xL = 380;\n    var yTap = yB - (yB - yT) * (+p.tap / cfg.V), ym = (yT + yB) / 2;\n    // The supply, the winding on its core, the tap and the load.\n    acSource(parts, xs, ym);\n    add(labels, 'text', { class: 'tb', x: xs, y: yT - 12, 'text-anchor': 'middle' }, si(cfg.V, 'V'));\n    indV(parts, xw, yT, yB, 12, 1);\n    add(parts, 'line', { class: 'corel', x1: xw - 26, y1: yT + 14, x2: xw - 26, y2: yB - 14 });\n    add(parts, 'line', { class: 'corel', x1: xw - 18, y1: yT + 14, x2: xw - 18, y2: yB - 14 });\n    add(wires, 'path', { class: 'wire', d: 'M' + xs + ' ' + (ym - 18) + 'V' + yT + 'H' + xw + 'M' + xs + ' ' + (ym + 18) + 'V' + yB + 'H' + xL + 'V' + (ym + 70 > yB - 10 ? yB - 10 : ym + 70) });\n    var lt = Math.min(yTap + 22, yB - 52), lb = yB - 14;\n    add(wires, 'path', { class: 'wire', d: 'M' + (xw + 6) + ' ' + r1(yTap) + 'H' + xL + 'V' + r1(lt) });\n    add(wires, 'path', { class: 'wire', d: 'M' + xL + ' ' + r1(lt + 36) + 'V' + yB });\n    add(parts, 'rect', { class: 'res', x: xL - 11, y: r1(lt), width: 22, height: 36 });\n    node(parts, xw + 6, yTap); node(parts, xw, yB);\n    add(labels, 'text', { class: 't', x: xL + 18, y: r1(lt + 24) }, 'load');\n    add(labels, 'text', { class: 'tb', x: xL + 18, y: r1(lt + 46) }, si(+p.tap, 'V') + ' out');\n    add(labels, 'text', { class: 'tm', x: xw - 34, y: r1(yTap + 6), 'text-anchor': 'end' }, 'tap');\n    // Currents: in at the top, down the top part, out at the tap to the load, back along the bottom; the shared part\n    // carries the difference, upwards. While the shared part's current is asked, the others show no values (bare):\n    // reading them off would turn the sum into one subtraction.\n    var bare = ask === 'Ishared';\n    if (o.Isup > 0) {\n      curArrow(labels, 78, yT, 118, yT); if (!bare) value(labels, ask, 'Isup', 98, yT - 12, o.Isup);\n      partArrow(labels, ask, 'Itop', yT, yTap, 1, o.Itop, bare);\n      curArrow(labels, 118, yB, 78, yB); add(labels, 'text', { class: 'ta', x: 98, y: yB + 24, 'text-anchor': 'middle' }, ask === 'Isup' || bare ? '' : amps(o.Isup));\n    }\n    if (o.Iload > 0) {\n      curArrow(labels, 270, r1(yTap), 316, r1(yTap)); if (!bare) value(labels, ask, 'Iload', 293, r1(yTap) - 12, o.Iload);\n      curArrow(labels, 330, yB, 284, yB); add(labels, 'text', { class: 'ta', x: 307, y: yB + 24, 'text-anchor': 'middle' }, ask === 'Iload' || bare ? '' : amps(o.Iload));\n    }\n    if (o.Ishared > 0) partArrow(labels, ask, 'Ishared', yTap, yB, -1, o.Ishared);\n    var bottom = yB + 34;\n    if (s.va) {\n      var y = bottom + 14, Vo = +p.tap, top = cfg.V - Vo;\n      if (ask === 'VA') { askTag(labels, 280, y - 6, 60, '?', 28); bottom = y + 16; }\n      else {\n        add(labels, 'text', { class: 'tn', x: 280, y: y, 'text-anchor': 'middle' }, 'top part: ' + K.fmt(top) + ' V × ' + amps(o.Itop) + ' = ' + K.fmt(Math.round(top * o.Itop)) + ' VA');\n        add(labels, 'text', { class: 'tn', x: 280, y: y + 24, 'text-anchor': 'middle' }, 'shared part: ' + K.fmt(Vo) + ' V × ' + amps(o.Ishared) + ' = ' + K.fmt(Math.round(Vo * o.Ishared)) + ' VA');\n        add(labels, 'text', { class: 'tm', x: 280, y: y + 48, 'text-anchor': 'middle' }, 'an ordinary transformer\\'s ' + K.fmt(Vo) + ' V winding carries ' + amps(o.Iload));\n        bottom = y + 56;\n      }\n    }\n    return { bottom: bottom, words: 'An autotransformer: one winding fed ' + si(cfg.V, 'V') + ', a tap at ' + si(+p.tap, 'V') + ' feeding a load. The shared part of the winding carries only the difference between the load current and the supply current.' };\n  }\n\n  // ================= the current transformer =================\n  function arcPath(cx, cy, r, a0, a1) {   // degrees, screen angles (0 right, 90 down)\n    var p0 = [cx + r * Math.cos(a0 * Math.PI / 180), cy + r * Math.sin(a0 * Math.PI / 180)], p1 = [cx + r * Math.cos(a1 * Math.PI / 180), cy + r * Math.sin(a1 * Math.PI / 180)];\n    return 'M' + r1(p0[0]) + ' ' + r1(p0[1]) + 'A' + r + ' ' + r + ' 0 ' + (Math.abs(a1 - a0) > 180 ? 1 : 0) + ' ' + (a1 > a0 ? 1 : 0) + ' ' + r1(p1[0]) + ' ' + r1(p1[1]);\n  }\n  function arcHead(g, cx, cy, r, a, dir, cls) {   // an arrowhead on a circle at angle a, pointing clockwise (dir 1) or not\n    var t = a * Math.PI / 180, x = cx + r * Math.cos(t), y = cy + r * Math.sin(t);\n    head(g, x, y, t + dir * Math.PI / 2, 6.5, cls);\n  }\n  function drawCT(g, s, p, o, ask) {\n    var wires = add(g, 'g', {}), parts = add(g, 'g', {}), flux = add(g, 'g', {}), labels = add(g, 'g', {});\n    var cx = 120, cy = 130, Ro = 78, Ri = 44, Il = +p.I, hideOpen = ask === 'open';\n    add(parts, 'path', { class: 'ring', 'fill-rule': 'evenodd', d: 'M' + (cx + Ro) + ' ' + cy + 'A' + Ro + ' ' + Ro + ' 0 1 0 ' + (cx - Ro) + ' ' + cy + 'A' + Ro + ' ' + Ro + ' 0 1 0 ' + (cx + Ro) + ' ' + cy + 'Z' +\n      'M' + (cx + Ri) + ' ' + cy + 'A' + Ri + ' ' + Ri + ' 0 1 1 ' + (cx - Ri) + ' ' + cy + 'A' + Ri + ' ' + Ri + ' 0 1 1 ' + (cx + Ri) + ' ' + cy + 'Z' });\n    // The line through the ring, end-on: its current comes out of the page.\n    add(parts, 'circle', { class: 'cond', cx: cx, cy: cy, r: 16 });\n    add(parts, 'circle', { class: 'dotc', cx: cx, cy: cy, r: 5 });\n    add(labels, 'text', { class: 't', x: cx, y: cy + Ro + 24, 'text-anchor': 'middle' }, 'the line, through once');\n    if (ask === 'Iline') askTag(labels, cx, cy + Ro + 50, 60, '?', 28);\n    // The secondary: strokes across the ring on its right, leads to S1 and S2.\n    for (var k = 0; k < 11; k++) {\n      var a = (-50 + k * 10) * Math.PI / 180;\n      add(parts, 'line', { class: 'turn', x1: r1(cx + (Ri - 6) * Math.cos(a)), y1: r1(cy + (Ri - 6) * Math.sin(a)), x2: r1(cx + (Ro + 6) * Math.cos(a)), y2: r1(cy + (Ro + 6) * Math.sin(a)) });\n    }\n    add(labels, 'text', { class: 'tm', x: cx + 36, y: cy - Ro - 18 }, K.fmt(cfg.N2) + ' turns');\n    var a0 = -50 * Math.PI / 180, a1 = 50 * Math.PI / 180, xS = 258, y1 = 70, y2 = 190;\n    var e0 = [cx + (Ro + 6) * Math.cos(a0), cy + (Ro + 6) * Math.sin(a0)], e1 = [cx + (Ro + 6) * Math.cos(a1), cy + (Ro + 6) * Math.sin(a1)];\n    var xM = 370, link = !!p.link, met = !!p.meter;\n    add(wires, 'path', { class: 'wire', d: 'M' + r1(e0[0]) + ' ' + r1(e0[1]) + 'L' + r1(e0[0]) + ' ' + y1 + 'H' + (xS - 4) + 'M' + (xS + 4) + ' ' + y1 + 'H' + (met ? xM : 330) + (met ? 'V' + (130 - 16) : '') });\n    add(wires, 'path', { class: 'wire', d: 'M' + r1(e1[0]) + ' ' + r1(e1[1]) + 'L' + r1(e1[0]) + ' ' + y2 + 'H' + (xS - 4) + 'M' + (xS + 4) + ' ' + y2 + 'H' + (met ? xM : 330) + (met ? 'V' + (130 + 16) : '') });\n    add(parts, 'circle', { class: 'term2', cx: xS, cy: y1, r: 4 }); add(parts, 'circle', { class: 'term2', cx: xS, cy: y2, r: 4 });\n    add(labels, 'text', { class: 'tb', x: xS - 8, y: y1 - 10, 'text-anchor': 'end' }, 'S1');\n    add(labels, 'text', { class: 'tb', x: xS - 8, y: y2 + 24, 'text-anchor': 'end' }, 'S2');\n    // The shorting link, just past the terminals: closed, a bar from S1's lead to S2's; open, swung aside.\n    var xk = 304;\n    node(parts, xk, y1); node(parts, xk, y2);\n    add(parts, 'line', { class: 'link', x1: xk, y1: y2, x2: link ? xk : xk + 30, y2: link ? y1 + 4 : y2 - 56 });\n    add(labels, 'text', { class: 't', x: xk + 4, y: y2 + 26, 'text-anchor': 'middle' }, link ? 'link closed' : 'link open');\n    // The ammeter, or its empty terminals.\n    if (met) {\n      meter(parts, xM, 130, 'A');\n      if (ask === 'I2') askTag(labels, xM + 78, 130, 90, '?');\n      else display(labels, xM + 78, 130, 104, amps(o.Imeter));\n    } else {\n      add(parts, 'circle', { class: 'term2', cx: 334, cy: y1, r: 4 }); add(parts, 'circle', { class: 'term2', cx: 334, cy: y2, r: 4 });\n      add(labels, 'text', { class: 'tm', x: 346, y: 136 }, 'ammeter off');\n    }\n    add(labels, 'text', { class: 'ta', x: 540, y: 26, 'text-anchor': 'end' }, 'CT ' + K.fmt(cfg.rated[0]) + '/' + K.fmt(cfg.rated[1]));\n    // Fluxes in the ring: the line's (navy, anticlockwise on screen for current out of the page) and the secondary's\n    // (teal, the other way) while its circuit is closed.\n    var showFlux = !hideOpen && Il > 0;\n    if (showFlux) {\n      var rL = (Ri + Ro) / 2 - 8, rS = (Ri + Ro) / 2 + 8;\n      add(flux, 'path', { class: o.open ? 'flw' : 'fl', d: arcPath(cx, cy, rL, 64, 296) });\n      arcHead(flux, cx, cy, rL, 180, -1, o.open ? 'ahw' : 'ah');\n      arcHead(flux, cx, cy, rL, 96, -1, o.open ? 'ahw' : 'ah');\n      if (!o.open) {\n        add(flux, 'path', { class: 'fl2', d: arcPath(cx, cy, rS, 110, 250) });\n        arcHead(flux, cx, cy, rS, 180, 1, 'ah2');\n      }\n    }\n    // The flux bar and the voltage trace.\n    var bottom = cy + Ro + (ask === 'Iline' ? 70 : 36);\n    if (s.trace !== false) {\n      var bx = 30, bw = 220, by = bottom + 30;\n      add(labels, 'text', { class: 'ta', x: bx, y: by - 10 }, 'flux left in the core');\n      add(labels, 'rect', { class: 'hbox', x: bx, y: by, width: bw, height: 18, rx: 4 });\n      if (hideOpen) askTag(labels, bx + bw / 2, by + 9, 52, '?', 26);\n      else if (o.coreFlux > 0) add(labels, 'rect', { class: o.open ? 'hfillw' : 'hfill', x: bx + 1, y: by + 1, width: r1((bw - 2) * o.coreFlux), height: 16, rx: 3 });\n      if (!hideOpen) add(labels, 'text', { class: o.open && o.coreFlux ? 'tw' : 'tm', x: bx, y: by + 40 }, o.coreFlux === 0 ? 'none: no line current' : o.open ? 'saturated' : 'small: the fluxes nearly cancel');\n      // The trace.\n      var X0 = 290, X1 = 540, ty = bottom + 6, TH = 104, mid = ty + 26 + TH / 2;\n      add(labels, 'text', { class: 'ta', x: X0, y: ty + 14 }, 'secondary voltage');\n      add(labels, 'line', { class: 'axis', x1: X0, y1: ty + 26, x2: X0, y2: ty + 26 + TH });\n      add(labels, 'line', { class: 'axis', x1: X0, y1: mid, x2: X1, y2: mid });\n      if (hideOpen) askTag(labels, (X0 + X1) / 2, mid - 24, 52, '?', 26);\n      else {\n        var pts = [], n = 200, cyc = 2;\n        for (var i = 0; i <= n; i++) {\n          var u = i / n, t = u * cyc, v = 0;\n          if (o.danger) {   // a sharp peak each time the line current passes through zero, alternating\n            for (var z = 0; z <= 2 * cyc; z++) { var dz = (t - z / 2) * 40; v += (z % 2 ? -1 : 1) * Math.exp(-dz * dz); }\n            v *= TH / 2 - 4;\n          } else if (Il > 0) v = 6 * Math.sin(2 * Math.PI * t + Math.PI / 2);\n          pts.push(r1(X0 + u * (X1 - X0)) + ' ' + r1(mid - v));\n        }\n        add(labels, 'path', { class: o.danger ? 'tracew' : 'curve', d: 'M' + pts.join('L') });\n        add(labels, 'text', { class: 'tm', x: X1, y: ty + TH + 48, 'text-anchor': 'end' }, 'a sketch, not to scale');\n      }\n      bottom = Math.max(by + 46, ty + TH + 54);\n    }\n    if (o.danger && !hideOpen) {\n      add(labels, 'text', { class: 'tw', x: 280, y: bottom + 18, 'text-anchor': 'middle' }, 'Open secondary on a live line: dangerous voltage peaks');\n      bottom += 26;\n    }\n    return { bottom: bottom, words: 'A current transformer: the line passes once through a ring core with a ' + K.fmt(cfg.N2) + '-turn secondary, a shorting link ' + (link ? 'closed' : 'open') + ' and the ammeter ' + (met ? 'connected' : 'off') + '. ' + (hideOpen ? '' : o.danger ? 'The secondary is open on a live line: the core saturates and the voltage jumps to sharp peaks.' : 'The core flux stays small.') };\n  }\n\n  // ================= the voltage transformer =================\n  function drawVT(g, s, p, o, ask) {\n    var wires = add(g, 'g', {}), parts = add(g, 'g', {}), labels = add(g, 'g', {});\n    var yL1 = 40, yL2 = 76, xp = 180, xq = 230, y0 = 120, y1 = 210;\n    add(parts, 'line', { class: 'bus', x1: 20, y1: yL1, x2: 540, y2: yL1 }); add(parts, 'line', { class: 'bus', x1: 20, y1: yL2, x2: 540, y2: yL2 });\n    add(labels, 'text', { class: 'tb', x: 540, y: yL1 - 12, 'text-anchor': 'end' }, 'L1');\n    add(labels, 'text', { class: 'tb', x: 540, y: yL2 + 26, 'text-anchor': 'end' }, 'L2');\n    // Primary across the two lines.\n    add(wires, 'path', { class: 'wire', d: 'M' + xp + ' ' + yL2 + 'V' + y0 + 'M' + xp + ' ' + y1 + 'V' + (y1 + 16) + 'H' + 120 + 'V' + yL1 });\n    node(parts, xp, yL2); node(parts, 120, yL1);\n    indV(parts, xp, y0, y1, 4, 1); indV(parts, xq, y0, y1, 4, -1);\n    add(parts, 'line', { class: 'corel', x1: (xp + xq) / 2 - 4, y1: y0, x2: (xp + xq) / 2 - 4, y2: y1 });\n    add(parts, 'line', { class: 'corel', x1: (xp + xq) / 2 + 4, y1: y0, x2: (xp + xq) / 2 + 4, y2: y1 });\n    add(labels, 'text', { class: 't', x: 108, y: (y0 + y1) / 2 + 6, 'text-anchor': 'end' }, cfg.V1 ? si(cfg.V1, 'V') : 'line');\n    add(labels, 'text', { class: 'tm', x: 108, y: (y0 + y1) / 2 + 26, 'text-anchor': 'end' }, cfg.V1 ? '' : 'voltage');\n    add(labels, 'text', { class: 'ta', x: (xp + xq) / 2, y: y1 + 44, 'text-anchor': 'middle' }, 'VT');\n    // Secondary: a fuse in each lead, then the voltmeter.\n    var xf = 300, xv = 430, blown = !!o.blown && ask !== 'fuse';\n    add(wires, 'path', { class: 'wire', d: 'M' + xq + ' ' + y0 + 'H' + (xf - 18) + (blown ? 'M' + (xf + 18) + ' ' + y0 : 'H' + (xf + 18)) + 'H' + xv + 'V' + ((y0 + y1) / 2 - 16) });\n    add(wires, 'path', { class: 'wire', d: 'M' + xq + ' ' + y1 + 'H' + (xf - 18) + 'M' + (xf + 18) + ' ' + y1 + 'H' + xv + 'V' + ((y0 + y1) / 2 + 16) });\n    [[y0, blown], [y1, false]].forEach(function (f) {\n      add(parts, 'rect', { class: 'fuse' + (f[1] ? ' blown' : ''), x: xf - 18, y: f[0] - 8, width: 36, height: 16, rx: 1 });\n      if (!f[1]) add(parts, 'line', { class: 'wire', x1: xf - 18, y1: f[0], x2: xf + 18, y2: f[0] });\n      else { add(parts, 'line', { class: 'wire', x1: xf - 18, y1: f[0], x2: xf - 5, y2: f[0] }); add(parts, 'line', { class: 'wire', x1: xf + 5, y1: f[0], x2: xf + 18, y2: f[0] }); }\n    });\n    add(labels, 'text', { class: 'tm', x: xf, y: y1 + 30, 'text-anchor': 'middle' }, 'fuses');\n    meter(parts, xv, (y0 + y1) / 2, 'V');\n    if (ask === 'V2' || ask === 'fuse') askTag(labels, xv + 70, (y0 + y1) / 2, 90, '?');\n    else display(labels, xv + 70, (y0 + y1) / 2, 92, si(o.V2, 'V'));\n    // The fault: a short across the secondary, past the fuses.\n    if (p.short) {\n      var xsh = 370;\n      add(parts, 'path', { class: 'short', d: 'M' + xsh + ' ' + y0 + 'l-8 18l16 12l-16 12l16 12l-16 12l16 12l-8 12V' + y1 });\n      add(labels, 'text', { class: 'tw', x: xsh, y: y1 + 30, 'text-anchor': 'middle' }, 'short');\n      if (blown) add(labels, 'text', { class: 'tw', x: xf, y: y0 - 18, 'text-anchor': 'middle' }, 'fuse blown');\n    }\n    return { bottom: y1 + 52, words: 'A voltage transformer across lines L1 and L2, its secondary through two fuses to a voltmeter' + (p.short ? ', with a short across its secondary' + (blown ? ' that has blown a fuse.' : '.') : '.') };\n  }\n\n  // ---- the redraw ----\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, o = last.o, s = S(), ask = askOf(), view = viewOf(s);\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var g = add(svg, 'g', {});\n    var r = view === 'auto' ? drawAuto(g, s, p, o, ask) : view === 'ct' ? drawCT(g, s, p, o, ask) : drawVT(g, s, p, o, ask);\n    svg.setAttribute('viewBox', '0 0 560 ' + Math.ceil(r.bottom + 4));\n    svg.setAttribute('aria-label', r.words);\n  }\n\n  var DEF = { auto: ['S'], ct: ['I', 'link', 'meter'], vt: ['short'] };\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), view = viewOf(s), want = s.controls || DEF[view];\n    var on = function (id, v) { return want.indexOf(id) >= 0 && view === v; };\n    vis(cTap, on('tap', 'auto') && ask !== 'VA'); vis(cS, on('S', 'auto'));\n    vis(cI, on('I', 'ct') && ask !== 'Iline'); vis(cLink, on('link', 'ct') && ask !== 'open'); vis(cMeter, on('meter', 'ct') && ask !== 'open');\n    vis(cShort, on('short', 'vt') && ask !== 'fuse');\n    card.controls.style.display = [cTap, cS, cI, cLink, cMeter, cShort].some(function (c) { return c.el.style.display !== 'none'; }) ? '' : 'none';\n    card.readouts.style.display = 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      V: lesson.V || 200,\n      tap: deep({ min: 40, max: 180, step: 10, value: 100 }, lesson.tap),\n      S: deep({ min: 0, max: 3000, step: 100, value: 2000 }, lesson.S),\n      N2: lesson.N2 || 1000, rated: lesson.rated || [1000, 1],\n      I: deep({ min: 0, max: 1000, step: 50, value: 1000 }, lesson.I),\n      V2: lesson.V2 || 115, V1: lesson.V1 || 0,\n    };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 400', width: '100%', role: 'img', 'aria-label': 'Special transformers' });\n    card.fig.appendChild(svg);\n    cS = K.control({ id: 'S', label: 'Load', min: cfg.S.min, max: cfg.S.max, step: cfg.S.step, value: cfg.S.value, unit: 'VA', into: card.controls });\n    cTap = K.control({ id: 'tap', label: 'Tap: output voltage', min: cfg.tap.min, max: cfg.tap.max, step: cfg.tap.step, value: cfg.tap.value, unit: 'V', snap: [cfg.V / 2], into: card.controls });\n    cI = K.control({ id: 'I', label: 'Line current', min: cfg.I.min, max: cfg.I.max, step: cfg.I.step, value: cfg.I.value, unit: 'A', into: card.controls });\n    cLink = K.toggle({ id: 'link', label: 'Shorting link closed', value: false, into: card.controls });\n    cMeter = K.toggle({ id: 'meter', label: 'Ammeter connected', value: true, into: card.controls });\n    cShort = K.toggle({ id: 'short', label: 'Short on the secondary', value: false, into: card.controls });\n    K.model(solve);\n    K.update(function (p, o) { last = { p: p, o: o }; arrange(); draw(); });\n\n    var base = { tap: 100, S: 2000, I: 1000, link: false, meter: true, short: false };\n    var at2 = function (q) { var r = {}; Object.keys(base).forEach(function (k) { r[k] = base[k]; }); Object.keys(q || {}).forEach(function (k) { r[k] = q[k]; }); return K.at(r); };\n    K.check('200 V to 100 V at 2,000 VA: the load takes 20 A, the supply gives 10 A, and the shared part carries 20 − 10 = 10 A', function () {\n      var o = at2(); return K.near(o.Iload, 20, 1e-9) && K.near(o.Isup, 10, 1e-9) && K.near(o.Ishared, 10, 1e-9) && K.near(o.Itop, 10, 1e-9);\n    });\n    K.check('The closer the ratio to 1 : 1, the less the shared part carries: at 180 V out it carries 1.1 A, against 11.1 A for the load', function () {\n      var o = at2({ tap: 180 }); return o.Ishared < at2().Ishared && K.near(o.Ishared, 2000 / 180 - 10, 1e-9);\n    });\n    // The meter reads the line current ÷ the secondary turns, the line passing once (a 1000-turn CT on 1,000 A gives 1 A;\n    // a 200/5 CT, 40 turns, gives 5 A on 200 A), whatever N2 the lesson sets. The label is general for that reason.\n    K.check('A CT reads the line current × 1 ÷ its secondary turns, so its rated line current gives its rated output; the shorting link takes it all, so the meter then reads 0', function () {\n      return K.near(at2().Imeter, 1000 / cfg.N2, 1e-12) && at2({ link: true }).Imeter === 0 && K.near(at2({ I: 200 }).Imeter, 200 / cfg.N2, 1e-12) &&\n        K.near(cfg.rated[0] / cfg.N2, cfg.rated[1], 1e-9);\n    });\n    K.check('Only an open secondary on a live line is dangerous: link open and ammeter off, with line current', function () {\n      return at2({ meter: false }).danger === 1 && at2({ meter: false, link: true }).danger === 0 && at2({ meter: false, I: 0 }).danger === 0 && at2().danger === 0;\n    });\n    K.check('A short on the VT secondary blows its fuse and the voltmeter reads 0; otherwise it reads 115 V', function () {\n      return at2().V2 === 115 && at2({ short: true }).V2 === 0 && at2({ short: true }).blown === 1;\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!cS) return;\n    if (state.tap != null) cTap.set(state.tap, true);\n    if (state.S != null) cS.set(state.S, true);\n    if (state.I != null) cI.set(state.I, true);\n    cLink.set(!!state.link, true);\n    cMeter.set(state.meter !== false, true);\n    cShort.set(!!state.short, true);\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: special\n// Lesson i7: Special transformers. The autotransformer is the lesson's 200 V winding with its tap at 100 V and a\n// 2,000 VA example load. The CT is the 200/5 CT from the lesson's practice: the line passes once, so 200 A in gives\n// 5 A out from 200 × 1 ÷ 40, a 40-turn secondary. The VT gives 115 V, the lesson's standard low voltage.\nconst LESSON = { V: 200, N2: 40, rated: [200, 5], I: { min: 0, max: 200, step: 10, value: 200 }, V2: 115 };\nconst STEPS = [\n  { name: 'One winding, tapped', mode: 'explore', section: 1,\n    text: 'What if the two windings shared some turns? An [[autotransformer]] has just one winding. 200 V feeds all of it, and the output comes off a tap. Every turn has the same voltage, so half the turns give half the voltage. Slide the tap to see it.\\n\\nThe cost: the shared turns wire the output straight to the supply. So the output is not isolated.',\n    read: 'What if the two windings shared some turns? An [[autotransformer]] has just one winding. 200 V feeds all of it, and the output comes off a tap. Every turn has the same voltage, so half the turns give half the voltage.\\n\\nThe cost: the shared turns wire the output straight to the supply. So the output is not isolated.',\n    state: { view: 'auto', tap: 100, S: 0, controls: ['tap'] },\n    foot: 'An ordinary transformer\\'s windings are linked only by flux, so its output is isolated.' },\n\n  { name: 'Put a load on', mode: 'explore', section: 2,\n    text: 'Why bother? Part of the winding carries less current. Hang a 2,000 VA load on the 100 V tap. Cover I in the P = IV triangle: I = P ÷ V.\\n1. Load: I = 2,000 ÷ 100 = 20 A.\\n2. Power in equals power out: supply I = 2,000 ÷ 200 = 10 A.\\n3. Current in equals current out at the tap: shared part 20 − 10 = **10 A**.\\nAn ordinary transformer\\'s 100 V winding would carry all 20 A. So the shared turns can be thinner wire.',\n    state: { view: 'auto', tap: 100, S: 2000, va: true, controls: ['S'] },\n    foot: 'Each part handles 100 V × 10 A = 1,000 VA. So only half the 2,000 VA is transformed.' },\n\n  { name: 'Now you: a tap at 160 V', mode: 'quiz', section: 2,\n    task: 'Now you: the tap moves up to 160 V, with the same 2,000 VA load. What current flows in the shared part?',\n    state: { view: 'auto', tap: 160, S: 2000, ask: 'Ishared', controls: [] },\n    answer: { value: 2.5, unit: 'A', decimals: 1, slips: [\n      { value: 12.5, why: 'That is the load current, 2,000 ÷ 160. The shared part carries only the difference. Take away the 10 A that comes in from the top.' },\n      { value: 10, why: 'That is the supply current, 2,000 ÷ 200. It flows in the top part. The shared part carries what is left: 12.5 − 10.' },\n      { value: 22.5, why: 'That adds the two currents. At the tap, current in equals current out. 12.5 A leaves for the load, and 10 A comes in from the top. So take one from the other.' },\n    ] },\n    hint: 'Load current: 2,000 ÷ 160. Supply current: 2,000 ÷ 200. The shared part carries the difference.',\n    why: '1. Load: I = 2,000 ÷ 160 = 12.5 A.\\n2. Supply: I = 2,000 ÷ 200 = 10 A.\\n3. Shared part: 12.5 − 10 = **2.5 A**.\\nThe closer the ratio is to 1 to 1, the less the shared part carries.',\n    foot: '160 V is an example tap. The supply is still 200 V.' },\n\n  { name: 'A big current made small', mode: 'explore', section: 3,\n    text: 'How does a meter read 200 A without 200 A going through it? A [[current transformer]], or CT, sits in series with the line. Here the line passes once through a ring, and the secondary has 40 turns. More turns means less current: 40 turns give a fortieth of the line current.\\n1. Secondary current = line current × primary turns ÷ secondary turns.\\n2. Secondary current = 200 × 1 ÷ 40.\\n3. Secondary current = **5 A**.',\n    state: { view: 'ct', I: 200, link: false, meter: true, trace: false, controls: [] },\n    foot: 'This is a 200/5 CT: 200 A in the line gives 5 A out. CTs usually give 1 A or 5 A.' },\n\n  { name: 'Now you: 120 A in the line', mode: 'quiz', section: 3,\n    task: 'Now you: the line carries 120 A through the same 200/5 CT. What does the ammeter read?',\n    state: { view: 'ct', I: 120, link: false, meter: true, trace: false, ask: 'I2', controls: [] },\n    answer: { value: 3, unit: 'A', decimals: 0, slips: [\n      { value: 4800, why: 'That multiplies by the 40 turns. More turns means less current, so the secondary current is the smaller one. Divide by 40.' },\n      { value: 24, why: 'That divides by 5, the CT\\'s output. Divide by the secondary turns instead: 120 × 1 ÷ 40.' },\n      { value: 0.12, why: 'That divides by 1,000, as for a CT with 1,000 turns. This one has 40 turns, so divide by 40.' },\n    ] },\n    hint: 'Secondary current = line current × 1 ÷ 40.',\n    why: '1. Write the rule: secondary current = line current × primary turns ÷ secondary turns.\\n2. Put in the numbers: secondary current = 120 × 1 ÷ 40.\\n3. Divide: secondary current = **3 A**.',\n    foot: 'The CT is drawn ideal. A real one needs a little magnetising current, so it reads a little low.' },\n\n  { name: 'Why the core stays calm', mode: 'explore', section: 3,\n    text: 'A power transformer gets a fixed voltage, and its load sets the current. A CT gets a fixed current instead. Its primary has a tiny impedance compared with the circuit. So the load out on the line sets the current.\\n\\nIn the ring, the secondary\\'s flux runs against the line\\'s flux. So the core flux stays small, and so does the secondary voltage. Slide the line current.',\n    read: 'A power transformer gets a fixed voltage, and its load sets the current. A CT gets a fixed current instead. Its primary has a tiny impedance compared with the circuit. So the load out on the line sets the current.\\n\\nIn the ring, the secondary\\'s flux runs against the line\\'s flux. So the core flux stays small, and so does the secondary voltage.',\n    state: { view: 'ct', I: 200, link: false, meter: true, controls: ['I'] },\n    foot: 'The flux arrows and the voltage trace are a sketch, not to scale.' },\n\n  { name: 'Predict: the meter comes off', mode: 'quiz', section: 3,\n    task: 'The line carries 200 A and the link is open. Now the ammeter comes off. What happens?',\n    state: { view: 'ct', I: 200, link: false, meter: false, ask: 'open', controls: [] },\n    options: [\n      { label: 'Tall, sharp voltage peaks', right: true, why: 'Right. Nothing opposes the line\\'s flux now, so the core saturates. Each time the flux flips over, the secondary makes a big voltage peak.' },\n      { label: 'The voltage falls to zero', why: 'That treats it like a power transformer with no load. But the line current carries on, and now it magnetises the core alone. Its flux flips each half cycle and makes big voltage peaks.' },\n      { label: 'The line current stops too', why: 'The load out on the line sets the line current, not the CT. So the line current carries on. Only the secondary current stops.' },\n    ],\n    why: '1. The line current carries on, but the secondary current stops.\\n2. Nothing opposes the line\\'s flux, so the core saturates.\\n3. Near each zero of the line current, the flux flips fast: **tall, sharp voltage peaks**.',\n    foot: '200 A is the CT\\'s full rated current.' },\n\n  { name: 'The safe way: short it first', mode: 'explore', section: 4,\n    text: 'So never open a CT secondary while its line is live. The peaks can break down insulation, and they are dangerous to people.\\n\\nTo take a meter off, short the secondary first: close the link. The current now flows through the link, so the core stays calm. Then take the meter off. Try it in that order.',\n    read: 'So never open a CT secondary while its line is live. The peaks can break down insulation, and they are dangerous to people.\\n\\nTo take a meter off, short the secondary first: close the link. The current now flows through the link, so the core stays calm. Then take the meter off.',\n    state: { view: 'ct', I: 200, link: false, meter: true, controls: ['link', 'meter'] },\n    still: { link: true, meter: false },\n    foot: 'To put a meter back, connect it first. Then remove the short.' },\n\n  { name: 'Predict: a short on a VT', mode: 'quiz', section: 4,\n    task: 'Now a voltage transformer, or VT, across two lines. A short lands across its secondary. What happens?',\n    state: { view: 'vt', short: true, ask: 'fuse', controls: [] },\n    options: [\n      { label: 'A fuse blows, and the meter reads 0 V', right: true, why: 'Right. A VT gets a fixed voltage, so a short draws a big current. The fuse in its secondary blows and clears it.' },\n      { label: 'Nothing: a short makes a CT safe', why: 'That carries the CT\\'s habit across. A CT gets a fixed current, so a short is safe. A VT gets a fixed voltage, and that drives a big current into a short.' },\n      { label: 'The voltage jumps to tall peaks', why: 'That is an open CT, where nothing opposes the line\\'s flux. Here the secondary is shorted, not opened. The trouble is a big current, not a big voltage.' },\n    ],\n    why: '1. A VT gets a fixed voltage, so a short draws a big current.\\n2. A fuse blows, and the voltmeter reads **0 V**.',\n    foot: 'The VT here steps the line voltage down to 115 V.' },\n\n  { name: 'The VT: the opposite rule', mode: 'explore', section: 5,\n    text: 'How does a relay read the voltage of a high-voltage line? A [[voltage transformer]], or VT, sits across the line, in parallel, like a voltmeter. It steps the voltage down to a standard low voltage, here 115 V.\\n\\nIt gets a fixed voltage, so a short draws a big current. So its secondary has fuses. Keep them in, and never short it.',\n    state: { view: 'vt', short: false, controls: ['short'] },\n    foot: '115 V and 120 V are standard VT outputs. A VT must survive an accidental short for one second.' },\n\n  { name: 'Two rules, opposite ways', mode: 'synthesise', section: 5,\n    text: 'Put the two rules side by side. A CT gets a fixed current, so its secondary must stay closed: through the meter, or the link. A VT gets a fixed voltage, so its secondary must never be shorted.\\n\\nEach one works by a changing flux, so each needs AC to do its job.',\n    state: { view: 'ct', I: 200, link: false, meter: true, controls: ['I', 'link', 'meter'] },\n    foot: 'A CT opened on a live line may stay magnetised, even if closed again at once.' },\n\n  { name: 'Read the CT backwards', mode: 'quiz', section: 5,\n    task: 'A motor feeder has the same 200/5 CT. Its ammeter reads 4 A. What current flows in the line?',\n    state: { view: 'ct', I: 160, link: false, meter: true, trace: false, ask: 'Iline', controls: [] },\n    answer: { value: 160, unit: 'A', decimals: 0, slips: [\n      { value: 0.1, why: 'That divides the reading by the ratio. The line carries the bigger current, so multiply: 4 × 40.' },\n      { value: 800, why: 'That multiplies by 200, the CT\\'s rated line current. The ratio is 200 ÷ 5 = 40, so multiply by 40.' },\n      { value: 20, why: 'That multiplies by 5, the rated output. The ratio is 200 ÷ 5 = 40, so the line carries 40 times the reading.' },\n    ] },\n    hint: 'Find the ratio: 200 ÷ 5 = 40. The line carries 40 times the meter\\'s current.',\n    why: '1. Find the CT\\'s ratio: 200 ÷ 5 = 40.\\n2. Scale the reading up: line current = 4 × 40.\\n3. Multiply: line current = **160 A**.',\n    foot: 'The line is 1 turn and the secondary 40, so the line always carries the bigger current.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Autotransformer, CT and VT bench",
+  "brief": "The one thing you should see is the CT's voltage shoot up when you open its secondary on a live line.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "200 V to 100 V at 2,000 VA: the load takes 20 A, the supply gives 10 A, and the shared part carries 20 − 10 = 10 A",
+     "ok": true
+    },
+    {
+     "label": "The closer the ratio to 1 : 1, the less the shared part carries: at 180 V out it carries 1.1 A, against 11.1 A for the load",
+     "ok": true
+    },
+    {
+     "label": "A CT reads the line current × 1 ÷ its secondary turns, so its rated line current gives its rated output; the shorting link takes it all, so the meter then reads 0",
+     "ok": true
+    },
+    {
+     "label": "Only an open secondary on a live line is dangerous: link open and ammeter off, with line current",
+     "ok": true
+    },
+    {
+     "label": "A short on the VT secondary blows its fuse and the voltmeter reads 0; otherwise it reads 115 V",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "S",
+    "tap",
+    "I",
+    "link",
+    "meter",
+    "short"
+   ],
+   "readouts": [],
+   "outputs": [
+    "Iload",
+    "Isup",
+    "Itop",
+    "Ishared",
+    "VApart",
+    "I2",
+    "Imeter",
+    "open",
+    "danger",
+    "coreFlux",
+    "blown",
+    "V2"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "One winding, tapped",
+      "Put a load on",
+      "Now you: a tap at 160 V",
+      "A big current made small",
+      "Now you: 120 A in the line",
+      "Why the core stays calm",
+      "Predict: the meter comes off",
+      "The safe way: short it first",
+      "Predict: a short on a VT",
+      "The VT: the opposite rule",
+      "Two rules, opposite ways",
+      "Read the CT backwards"
+     ],
+     "value": 0
+    },
+    {
+     "id": "S",
+     "kind": "control",
+     "label": "Load",
+     "min": 0,
+     "max": 3000,
+     "step": 100,
+     "log": false,
+     "value": 0,
+     "shown": false
+    },
+    {
+     "id": "tap",
+     "kind": "control",
+     "label": "Tap: output voltage",
+     "min": 40,
+     "max": 180,
+     "step": 10,
+     "log": false,
+     "value": 100,
+     "shown": true,
+     "snap": [
+      100
+     ]
+    },
+    {
+     "id": "I",
+     "kind": "control",
+     "label": "Line current",
+     "min": 0,
+     "max": 200,
+     "step": 10,
+     "log": false,
+     "value": 200,
+     "shown": false
+    },
+    {
+     "id": "link",
+     "kind": "toggle",
+     "label": "Shorting link closed",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "meter",
+     "kind": "toggle",
+     "label": "Ammeter connected",
+     "options": [
+      false,
+      true
+     ],
+     "value": true,
+     "shown": false
+    },
+    {
+     "id": "short",
+     "kind": "toggle",
+     "label": "Short on the secondary",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    }
+   ],
+   "actions": [],
+   "answers": [
+    {
+     "id": "kc3",
+     "answer": 2.5,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc5",
+     "answer": 3,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc12",
+     "answer": 160,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 4
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:48:33.875Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Three fixes: the jump from each half handling 1,000 VA to half the load being transformed skips a link; 'the CT cannot change it' is too absolute and 'next to' reads as place; 115 or 120 V is one standard among several (110 V is usual in the UK)."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "\"There is no flux to drive\" gets the chain backwards: the line current makes the flux, and the changing flux makes the voltage."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

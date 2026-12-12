@@ -1,0 +1,239 @@
+{
+  "iid": "i3",
+  "title": "Thyristors, TRIACs and IGBTs",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the thyristor staying on after its gate pulse ends when you press Fire.",
+    "title": "Latch or switch off?",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A supply feeds a lamp through a power switch. A choice picks the switch: thyristor, TRIAC or IGBT. Another choice picks the supply: off, 24 V DC, or 230 V AC at 50 Hz. Press and hold the Fire button to send a signal to the gate. Let go to stop it.\n\nBelow the circuit, two traces run across together. The top trace is the gate signal. The bottom trace is the current through the lamp. On AC, a faint line behind it shows the supply's wave.\n\nThe thyristor on DC: press Fire briefly. The current jumps up, and it stays up after you let go. The thyristor has latched. Pressing Fire again changes nothing. Here, turning the supply off is the only way to stop it.\n\nThe thyristor on AC: fire during a positive half-cycle. The lamp's current follows the wave from that moment. Just before the wave reaches zero, the current falls below the holding current, and the thyristor turns off. In the negative half it blocks, even if you press Fire. It stays off until you fire it again.\n\nThe TRIAC on AC works the same way, but in both halves. Fire in a negative half, and the current flows the other way until the next zero.\n\nThe IGBT runs on the DC supply. The current flows only while you hold Fire. Let go, and it stops.",
+    "ignores": "Time on AC is slowed right down, so you can watch each half-cycle. Real 50 Hz has 100 half-cycles a second. The holding current is drawn as a small example level near zero. Each real part has its own. Any press of Fire latches the thyristor here. A real pulse that ends before the current passes the latching current does not latch it. The switches turn on and off instantly here, and drop no voltage when on. Real ones take a short time and drop a little. The lamp keeps one resistance, and the IGBT's diode is left out.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Example DC supply, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "UK mains voltage, in volts",
+        "value": 230,
+        "kind": "constant"
+      },
+      {
+        "label": "UK mains frequency, in hertz",
+        "value": 50,
+        "kind": "constant"
+      },
+      {
+        "label": "Half-cycles a second at 50 Hz",
+        "value": 100,
+        "kind": "computed"
+      },
+      {
+        "label": "Cycle time at 50 Hz, in milliseconds",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Half-cycle at 50 Hz, in milliseconds",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: firing time, the top of the wave, in ms",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: next firing, in ms",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: current time per cycle, in ms",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: firing time, in ms",
+        "value": 2.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: current time per cycle, in ms",
+        "value": 7.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Voltage above which IGBTs dominate, in volts",
+        "value": 600,
+        "kind": "constant",
+        "source": 17
+      },
+      {
+        "label": "Practice: dimmer firing time, in ms",
+        "value": 7.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: lamp current time per half, in ms",
+        "value": 2.5,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A thyristor is a switch that latches. One short pulse turns it on, and it stays on until its current falls to almost zero. An IGBT is different: its gate turns it on and off whenever you choose.\n\n**1. The thyristor latches on**\nWhat if a switch stayed on after you let go of the button? A thyristor does just that. Datasheets also call it an SCR.\nIt is like a diode with an extra lead, called the gate. Like a diode, it passes current only one way. Its current flows from anode to cathode.[^1] Until its gate gets a pulse, it blocks both ways.\nA short pulse into the gate turns it on. Once its current has risen past the [[latching current]], the pulse can stop. The thyristor stays on.[^2]\nWhy does it stay on? Remember the bipolar transistor: a small current controls a bigger one. Inside, a thyristor acts like two transistors that keep each other switched on.[^6] Once started, it holds itself on.\nSo the gate cannot turn a basic thyristor off again.[^7]\n\n**2. It turns off when its current falls**\nSo what does turn a thyristor off? Its own current falling. It stays on until the current drops below the [[holding current]].[^3] That is the smallest current that keeps it on.[^4] It is always less than the latching current.[^5]\nOn a DC supply, the current does not fall by itself. So the thyristor stays on until something cuts the current.\nOn AC, the current falls to zero every half-cycle. Just before each zero, the current drops too low, and the thyristor turns off. It must be fired again on the next cycle.[^8]\nOn AC, that lets you control the power. You choose the moment you fire it.[^9] Fire it later in the half-cycle, and less of the wave reaches the load.\n\n**3. Worked example: one cycle on 50 Hz**\nSay a thyristor feeds a heater from a 50 Hz supply. You fire it at the top of each positive half-cycle. When does the heater get current?\n1. Find the cycle time: T = 1 ÷ f = 1 ÷ 50 = 0.02 s = 20 ms.\n2. Halve it: each half-cycle lasts 10 ms.\n3. Fire at the top, 5 ms in. It latches, so current flows from 5 ms.\n4. Let the pulse end. It stays on, so current still flows.\n5. Let the current fall. Just before 10 ms it drops below the holding current. The thyristor turns off: current from 5 to 10 ms.\n6. Wait out the negative half. The supply pushes the reverse way, so it blocks until 20 ms.\n7. Fire again at the next top, 25 ms.\nSo the heater gets current for 5 ms in every 20 ms. That is the back half of each positive half-cycle.\nNow you: fire 2.5 ms into each positive half. You should get 7.5 ms in every 20 ms.\n\n**4. The TRIAC: both halves of the AC**\nWhat if you want both halves of the AC? A TRIAC acts like two thyristors joined back to back, sharing one gate.[^10] One of the two always faces the forward way.[^11] So you can fire it in either half-cycle.\nIt latches too. Once fired, it carries on until its current falls below the holding current, close to zero.[^12]\nSo it also turns off near every zero, and needs firing again each half-cycle. TRIACs work at low power, in light dimmers and single-phase fan speed controls.[^14]\n\n**5. The IGBT: a switch that turns off on command**\nWhat if you need to switch off at any moment, not only at a current zero? A thyristor cannot. The switch for that job is the [[IGBT]], the insulated-gate bipolar transistor.\nIt mixes the two kinds of transistor. It carries big currents and blocks high voltages, like a bipolar transistor. It is worked by a gate that takes almost no power, like a MOSFET.[^15]\nIt does not latch. Its gate keeps control: gate on, it conducts; gate off, it stops.[^16]\nIGBTs suit high voltage and high current.[^18] MOSFETs switch faster.[^19] Above 600 V, IGBTs are now the usual choice.[^17] They are a central part of the inverters in drives and battery chargers.[^20]\nAn IGBT has no diode built in. So a diode is added across it, to protect it and give reverse current a path.[^21]\n\nThis is a simplified picture. Real switches drop a little voltage when on, and take a short time to turn on and off.\n\n**A thyristor stays on until its current falls near zero, while an IGBT turns off on command.[^16]**"
+  },
+  "analogy": {
+    "text": "Think of a direct-on-line starter. You press Start, and the contactor pulls in. Its hold-in contact, an auxiliary contact, then keeps its own coil fed. So you can let go of Start, and the motor keeps running. The thyristor's gate pulse is the Start button. Inside, its two transistors keep each other on, like that hold-in contact. If the supply dips too low, the contactor drops out. A thyristor drops out the same way, when its current falls below the holding current.",
+    "breaks": "A starter has a Stop button that breaks the coil circuit. A basic thyristor has nothing like it: its gate cannot turn it off. Only its main current falling near zero does that. The IGBT is the switch with a working Stop."
+  },
+  "practice": {
+    "text": "- Never treat a dimmer, a TRIAC or a drive's switches as isolation. Isolate upstream and prove dead.\n- Name the switch from the job. A dimmer or a single-phase fan speed control is usually a TRIAC.[^14]\n- A drive's inverter or a battery charger usually uses IGBTs.[^20]\n- Ask how it turns off. A thyristor or TRIAC turns off when its current falls near zero. An IGBT or MOSFET turns off when its gate tells it to.\n- Look for the diode across each IGBT. It protects the switch and gives reverse current a path.[^21]\n\n**Rules of thumb:** a thyristor or TRIAC needs one pulse to turn on, then stays on till a current zero. An IGBT or MOSFET does what its gate says. For high voltage and high current, think IGBT. For fast switching, think MOSFET.[^18]\n\n**Worked example:** a TRIAC dimmer on a 50 Hz lighting circuit is turned down low. It fires 7.5 ms into each half-cycle. How long does the lamp get current in each half?\n1. Find the half-cycle: 20 ms ÷ 2 = 10 ms.\n2. Note when it fires: 7.5 ms in.\n3. Note when it turns off: just before the zero, at 10 ms.\n4. Take one from the other: 10 − 7.5 = 2.5 ms.\nSo the lamp gets current for about 2.5 ms of each 10 ms half, in both halves. That is why it looks dim.\n\n**Common mistakes**\n- Expecting the gate to turn a thyristor off. Once it has latched, the gate cannot.[^7]\n- Expecting a thyristor on DC to go off by itself. Nothing brings its current near zero, so it stays on.\n- Thinking a TRIAC is two parts. It acts like two thyristors, but it is one part with one gate.[^10]\n- Expecting an IGBT to latch like a thyristor. Its gate keeps control.[^16]\n- Treating an IGBT's missing diode as optional. It needs one beside it.[^21]"
+  },
+  "practiceSkills": [],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Gating Latching and Holding of SCRs and Triacs Application Note — Littelfuse",
+      "url": "https://www.littelfuse.com/assetdocs/gating-latching-and-holding-of-scrs-and-triacs-application-note?assetguid=0a78b99f-fe06-4a32-b2aa-4d45f60ca536",
+      "quote": "In order for the SCR to latch on, the anode-to-cathode current (IT) must exceed the latching current (IL) requirement. Once latched on, the SCR remains on until it is turned off when anode-to-cathode current drops below holding current (IH) requirement."
+    },
+    {
+      "n": 2,
+      "title": "Application note - AN4607 - Basics on the thyristor (SCR) structure and its application — STMicroelectronics",
+      "url": "https://www.st.com/resource/en/application_note/an4607-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf",
+      "quote": "The gate current pulse is removed after the SCR current has become higher than the latching current (IL). The SCR remains ON."
+    },
+    {
+      "n": 3,
+      "title": "Application note - AN4607 - Basics on the thyristor (SCR) structure and its application — STMicroelectronics",
+      "url": "https://www.st.com/resource/en/application_note/an4607-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf",
+      "quote": "Once latched, the device remains on up to the moment its current becomes lower than the holding current (IH)."
+    },
+    {
+      "n": 4,
+      "title": "Gating Latching and Holding of SCRs and Triacs Application Note — Littelfuse",
+      "url": "https://www.littelfuse.com/assetdocs/gating-latching-and-holding-of-scrs-and-triacs-application-note?assetguid=0a78b99f-fe06-4a32-b2aa-4d45f60ca536",
+      "quote": "Holding current (IH) is the minimum principal current required to maintain the Thyristor in the on state."
+    },
+    {
+      "n": 5,
+      "title": "Gating Latching and Holding of SCRs and Triacs Application Note — Littelfuse",
+      "url": "https://www.littelfuse.com/assetdocs/gating-latching-and-holding-of-scrs-and-triacs-application-note?assetguid=0a78b99f-fe06-4a32-b2aa-4d45f60ca536",
+      "quote": "Holding current will always be less than latching."
+    },
+    {
+      "n": 6,
+      "title": "Application note - AN4607 - Basics on the thyristor (SCR) structure and its application — STMicroelectronics",
+      "url": "https://www.st.com/resource/en/application_note/an4607-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf",
+      "quote": "This regeneration phenomenon makes the thyristor be latched (and the gate current can be removed) when the “βNPN x βPNP” product reaches one."
+    },
+    {
+      "n": 7,
+      "title": "Chapter 8: High power switching systems — WJEC",
+      "url": "https://resource.download.wjec.co.uk/vtc/2017-18/17-18_3-3/eng/gce-electronics-book-chapter-8.pdf",
+      "quote": "Once triggered into the conducting state, the basic thyristor cannot be turned off by signals applied to the gate."
+    },
+    {
+      "n": 8,
+      "title": "The Silicon-Controlled Rectifier (SCR) | Thyristors | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-7/silicon-controlled-rectifier-scr",
+      "quote": "Just prior to the zero-crossover point of the current waveform, the thyristor will turn off due to insufficient current (this behavior is also known as natural commutation) and must be fired again during the next cycle."
+    },
+    {
+      "n": 9,
+      "title": "The Silicon-Controlled Rectifier (SCR) | Thyristors | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-7/silicon-controlled-rectifier-scr",
+      "quote": "With the SCR, we have control over exactly when the device becomes latched by triggering the gate at any point in time along the waveform."
+    },
+    {
+      "n": 10,
+      "title": "Triac Circuits — Learnabout Electronics",
+      "url": "https://learnabout-electronics.org/Semiconductors/thyristors_63.php",
+      "quote": "The triac is a bi-directional thyristor, similar in operation to two SCRs connected in reverse parallel but using a common gate connection."
+    },
+    {
+      "n": 11,
+      "title": "Chapter 8: High power switching systems — WJEC",
+      "url": "https://resource.download.wjec.co.uk/vtc/2017-18/17-18_3-3/eng/gce-electronics-book-chapter-8.pdf",
+      "quote": "It behaves like two thyristors connected in inverse parallel, meaning that one of them is always forward biased."
+    },
+    {
+      "n": 12,
+      "title": "Triac Circuits — Learnabout Electronics",
+      "url": "https://learnabout-electronics.org/Semiconductors/thyristors_63.php",
+      "quote": "Once triggered the triac will continue to conduct until the main current reduces below the current holding threshold close to zero."
+    },
+    {
+      "n": 14,
+      "title": "Phase Angle Control in Triac-based Single-phase AC Regulators — Module 4 Lesson 28 — NPTEL",
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/108105066/PDF/L-28(NKD)(PE)%20((EE)NPTEL)%20.pdf",
+      "quote": "The triac is a low power device, used in voltage control circuits, used as light dimmers, speed control for fan motors (single-phase), etc."
+    },
+    {
+      "n": 15,
+      "title": "IGBTs – Insulated gate bipolar transistors | Infineon Technologies",
+      "url": "https://www.infineon.com/products/power/igbt?intc=blog",
+      "quote": "IGBTs combine the high current-carrying capabilities and high blocking voltages of a bipolar transistor with the capacitive, almost zero-power control of a MOSFET."
+    },
+    {
+      "n": 16,
+      "title": "insulated-gate bipolar transistor (IGBT) | JEDEC",
+      "url": "https://www.jedec.org/standards-documents/dictionary/terms/insulated-gate-bipolar-transistor-igbt",
+      "quote": "The IGBT is similar in basic structure to an MOS-gated thyristor but exhibits a fundamental operational difference in that it maintains gate control, i.e., it does not latch, over a wide range of collector current and collector-emitter voltage."
+    },
+    {
+      "n": 17,
+      "title": "IGBT modules | Infineon Technologies",
+      "url": "https://www.infineon.com/products/power/igbt/igbt-modules",
+      "quote": "IGBTs can be built to withstand very high voltages, and applications with more than 600 V are dominated by IGBTs today."
+    },
+    {
+      "n": 18,
+      "title": "Please give some application examples for IGBTs. | Toshiba Electronic Devices & Storage Corporation | Asia-English",
+      "url": "https://toshiba.semicon-storage.com/ap-en/semiconductor/knowledge/faq/mosfet_igbt/igbt-011.html",
+      "quote": "IGBTs are used for high voltage and high current applications, and MOSFETs are used for high-speed switching applications."
+    },
+    {
+      "n": 19,
+      "title": "Please give some application examples for IGBTs. | Toshiba Electronic Devices & Storage Corporation | Asia-English",
+      "url": "https://toshiba.semicon-storage.com/ap-en/semiconductor/knowledge/faq/mosfet_igbt/igbt-011.html",
+      "quote": "In terms of switching speed, IGBTs are inferior to MOSFETs."
+    },
+    {
+      "n": 20,
+      "title": "IGBT modules | Infineon Technologies",
+      "url": "https://www.infineon.com/products/power/igbt/igbt-modules",
+      "quote": "IGBT modules are now a central component in inverters for all types of electric drives, battery chargers, solar systems, and wind turbines."
+    },
+    {
+      "n": 21,
+      "title": "IGBT modules | Infineon Technologies",
+      "url": "https://www.infineon.com/products/power/igbt/igbt-modules",
+      "quote": "An IGBT does not inherently contain a freewheeling or body diode by design. This component, however, is needed to protect the switch and provide a freewheeling path to prevent reverse current."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

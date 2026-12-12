@@ -1,0 +1,363 @@
+TASK: repair-interactive
+
+The interactive below, written for Dan's learning app, failed its automatic checks. Fix every problem listed and return the complete corrected body. Keep what already works.
+
+## The idea
+Topic: Electrical machines and drives
+Idea: Single-phase motors (A single winding makes a field that pulses instead of turning, so a single-phase motor needs a second winding or a trick to start.)
+Kind: mechanism
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the field turn and the rotor start when you add the start winding.
+Title (the app shows it above the frame, so do not repeat it): Making a single-phase field turn
+The rule (the app shows it just above the frame, under "What you're looking at"): A short lesson in twelve steps on one picture, with Back and Continue.
+
+The picture is an end-on view of a small single-phase induction motor on a 230 V, 50 Hz supply. It is drawn with 2 poles, so its synchronous speed is 120 × 50 ÷ 2 = 3000 rpm. The stator is a ring. The main winding's poles sit top and bottom. The start winding's poles sit left and right, halfway between them. On a 2-pole motor that is at right angles. A squirrel-cage rotor with a mark sits in the middle. A caption under it says whether the rotor is still, or which way it turns.
+
+An arrow from the centre shows the field. Its tip leaves a fading trail, so you see the path it traces. The field's turning is slowed 100 times, so one supply cycle takes 2 seconds.
+
+Beside the motor is one of two panels. A wiring sketch shows the 230 V supply and the main winding. With a start winding, it adds the start winding in series with the centrifugal switch and, for capacitor-start, the capacitor. Or a plot shows the torque from each field against rotor speed, from 3000 rpm one way to 3000 rpm the other. The plot is a sketch of the shape only, with no values. Each field's curve has the plain torque-slip shape, a smooth hump with no dip, scaled by the square of that field's size. The total curve adds them up, and a dot shows where the rotor is on it.
+
+The start winding is Off, Split-phase or Capacitor-start, and one step lets you pick it. Each winding's field grows and shrinks with its own current. The field arrow is the two fields added together as arrows. With the start winding off, there is only the main field. So the arrow swings up and down along one line. With Split-phase, the start current peaks 30° ahead of the main current. The arrow turns, but it grows and shrinks as it goes, so its tip traces a narrow oval. With Capacitor-start, the start current peaks 90° ahead. Two fields at right angles, peaking a quarter-cycle apart, add to an arrow of steady length. Its tip traces a circle.
+
+On some steps the field is drawn as its two turning halves: two thinner arrows turning opposite ways at synchronous speed, added tip to tail. Forward is always the one turning anticlockwise. Backward is the one turning clockwise. A key under the motor gives their sizes, as shares of the main field's peak. With the start winding off, they are equal, 0.5 each. With Split-phase, forward is 0.87 and backward 0.5. With Capacitor-start, the backward one shrinks to nothing.
+
+A Switch on and Switch off button runs the motor. With the start winding off, the rotor stays still. Two Push buttons then give it a spin of 600 rpm, one each way. Once spun, it speeds up the way it was pushed, to its full speed of 2880 rpm. With a start winding, the rotor starts by itself. At 75% of full speed, 2160 rpm, the centrifugal switch opens. The start winding is cut out, and the rotor runs on with the main winding alone. On the picture, the run-up is slowed while the start winding is in. The capacitor-start circle shows for about 5 seconds, and the split-phase oval for about 8. Picking another start winding starts the motor again from rest.
+
+Readouts show the rotor speed in rpm and its slip to each of the two fields. The rule is s = (Ns − N) ÷ Ns, with Ns the synchronous speed and N the rotor speed. For the backward field, the two speeds add, because they go opposite ways. At standstill both slips are 1. At 2880 rpm anticlockwise, the forward slip is 0.04 and the backward slip is 1.96. Pushed clockwise, the rotor runs with the backward field, so the two readouts swap: 1.96 forward and 0.04 backward. Part way up, at 1200 rpm anticlockwise, the backward field passes the rotor at 3000 + 1200 = 4200 rpm. So the slips are 0.6 forward and 4200 ÷ 3000 = 1.4 backward.
+
+A last view shows one pole of a shaded-pole motor. The main coil sits on the pole, and a copper shading ring goes round a small part of its face. Two bars show the field in the plain part and in the ringed part. Beside them, the two parts' fields are drawn over one cycle, the ringed part's 40° late, an example value. A marker under the face shows where the field is strongest. It moves from the plain part towards the ring each half cycle. A Pause button stops it.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The two windings are drawn making fields of equal strength. In a real motor they differ, so even at 90° the tip traces a slight oval. Each winding's field is drawn as one smooth arrow from a 2-pole winding. The field's turning is slowed 100 times, but the run-up is not drawn to that scale: it takes several seconds. The torque curves are a sketch of the shape, with no values. In the picture the rotor speeds up smoothly. On a real single-phase motor the torque pulses twice in every supply cycle. The shaded pole's delay is an example, not a measured value.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Step, from 0 to 11 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Step (the stepper), opening setting: 0 (control)
+- Steps in the lesson: 12 (assumed)
+- Supply voltage, in volts: 230 (constant)
+- Supply frequency, in hertz: 50 (constant)
+- The 120 in the synchronous speed rule: 120 (constant, source [1])
+- Poles of the motor drawn: 2 (assumed)
+- Synchronous speed of the motor drawn, in rpm: 3000 (computed)
+- Full speed of the motor drawn, in rpm: 2880 (assumed)
+- The field's turning slowed by, times: 100 (assumed)
+- One supply cycle on the picture, in seconds: 2 (computed)
+- Split-phase: start current ahead of main, in degrees: 30 (constant, source [2])
+- Capacitor-start: start current ahead of main, in degrees: 90 (constant, source [3])
+- Centrifugal switch opens, share of full speed, in %: 75 (constant, source [4])
+- Centrifugal switch opens on the picture, in rpm: 2160 (computed)
+- Slip to each field at standstill: 1 (constant, source [5])
+- Worked example: Ns minus rotor speed, in rpm: 120 (computed)
+- Worked example: forward slip: 0.04 (computed)
+- Worked example: backward field past the rotor, in rpm: 5880 (computed)
+- Worked example: backward slip: 1.96 (computed)
+- Now you: poles: 4 (assumed)
+- Now you: rotor speed, in rpm: 1425 (assumed)
+- Now you: synchronous speed, in rpm: 1500 (computed)
+- Now you: Ns minus rotor speed, in rpm: 75 (computed)
+- Now you: forward slip: 0.05 (computed)
+- Now you: backward field past the rotor, in rpm: 2925 (computed)
+- Now you: backward slip: 1.95 (computed)
+- Split-phase starting torque, low end, % of full-load: 100 (constant, source [6])
+- Split-phase starting torque, high end, % of full-load: 175 (constant, source [6])
+- Split-phase starting torque, other range, low, %: 150 (constant, source [7])
+- Split-phase starting torque, other range, high, %: 200 (constant, source [7])
+- Capacitor-start starting torque, low end, %: 200 (constant, source [8])
+- Capacitor-start starting torque, high end, %: 400 (constant, source [8])
+- Shaded-pole starting torque, low end, %: 25 (constant, source [9])
+- Shaded-pole starting torque, high end, %: 75 (constant, source [9])
+- Split-phase starting current, times rated, low end: 7 (constant, source [6])
+- Split-phase starting current, times rated, high end: 10 (constant, source [6])
+- Shading ring delay drawn, an example, in degrees: 40 (assumed)
+- Practice: compressor starting torque needed, in N·m: 3 (assumed)
+- Practice: full-load torque of each motor, in N·m: 2 (assumed)
+- Practice: shaded-pole starting torque, in N·m: 0.5 to 1.5 (computed)
+- Practice: split-phase starting torque, in N·m: 2 to 3.5 (computed)
+- Practice: capacitor-start starting torque, in N·m: 4 to 8 (computed)
+- Size of each turning half, start winding off, share of the main field's peak: 0.5 (computed)
+- Split-phase: forward half's size, share of the main field's peak: 0.87 (computed)
+- Capacitor-start: backward half's size: 0 (computed)
+- Spin each Push button gives, in rpm: 600 (assumed)
+- Card question: rotor speed part way up, in rpm: 1200 (assumed)
+- Card question: backward field past the rotor, in rpm: 4200 (computed)
+- Card question: forward slip: 0.6 (computed)
+- Card question: backward slip: 1.4 (computed)
+
+## What the checks found (at 340, 720 and 1040 px wide)
+- Error: Uncaught SyntaxError: Unexpected identifier 's' (body line 622)
+- Error: K.ready() was never called: call it once at the end of the script.
+- Error: There are no K.check(...) assertions: add 3-5 known-answer checks.
+- Advice: No K.control / K.choice / K.toggle / K.stepper / K.button: the self-test could not exercise the model.
+
+## How to fix the usual problems
+- A thrown error (also from a K.button press or a K.anim step): go to the body line it names; check element ids, variable names and the kit call signatures.
+- NaN or Infinity: guard the maths at the ends of every control's range (division by zero, log of 0, square root of a negative), or start the range where the rule makes sense.
+- A model output that is a list or object: K.model returns single numbers or short strings; keep lists in your own variables.
+- Too wide at 340 px: let rows wrap (flex-wrap), use width:100% and max-width:100%, give SVG a viewBox with width 100%, no fixed widths over 300 px, shorter labels.
+- Text cut off: shorten it or let it wrap, or give it room (a wider box, a bigger viewBox); never cut it off or hide the overflow. SVG labels printed over each other, even by a letter or two: move one, or place them with K.labels. A plot's axis title too long for a phone: shorten it (about 30 characters). A word split across two lines (often at Text size XL): size its grid columns or tiles in rem, not px (minmax(6rem, 1fr)), so they reflow to fewer, wider columns; or use a shorter word.
+- SVG text too small on a phone: font-size 13-16 in a drawing about 340 wide. A line or arrowhead through a label: place the label with K.labels and pass that line in avoid, or stop the line short of it. More labels than room (K.labels says avoid cannot be honoured): label fewer things, or move the names into a key under the drawing or a list beside it.
+- A readout's value printed elsewhere (a label, an aria-label or a plot label that follows it): while Dan answers a check the app hides only the readout and the .say line, so show the number in the readout alone and name the thing elsewhere.
+- Text hard to read (contrast) or a colour name: ink, muted, accent2, accent, warn or good (on-accent2 on navy), as var(--k-…) or K.color set in K.update, so it follows the theme.
+- A blank hole before Dan moves: hide only the answer (a line, a mark, a sentence), never a whole figure.
+- The first control far below the main figure (phone layout): put the visual and its controls together with K.stage(visual, controls), secondary figures below.
+- K.sound: frequencies 20 to 20,000 Hz (200 to 2,000 for anything Dan must hear on a phone), dur above 0 and at most 10 s, gain 0 to 1, a listed type; play it from a K.button press.
+- Navigation, links out, connections or frames: everything stays on this page (no <a href> or forms, no location changes, no WebSocket, XMLHttpRequest or iframes); name sources in words.
+- A failing check: work the expected value out again by hand. Fix whichever is wrong, the model or the check. Never delete a correct check or change its expected answer to pass. A tolerance that was unrealistically tight (a millionth, where square roots or small steps meet rounding) may be widened to a sensible one (a thousandth of the size).
+- Slow updates: sample curves less densely and do not rebuild large parts of the page on every change.
+- Missing ids: use exactly the ids listed; an output must be a key of the object K.model returns.
+- An unlisted web address: delete it, and the {source} that held it.
+- A target out of reach: make the model follow the lesson's rule with the lesson's ranges and opening values, so moving that one control brings the output to the target.
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Unit- Electrical Machines — J.C. Bose University of Science and Technology (https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf): "when 3-phase supply is given to a 3-phase wound stator, a resultant field is produced which revolves at a constant speed, called synchronous speed ( Ns = 120 f / P )"
+[2] Single Phase Motors Review — SUNY Maritime College (https://weh.maritime.edu/EN-3111/images/SinglePhaseMotorReview.pdf): "This causes the auxiliary current to lead the main winding current by approximately 30°, creating the phase shift needed to produce a rotating magnetic field and generate starting torque."
+[3] Single Phase Motors Review — SUNY Maritime College (https://weh.maritime.edu/EN-3111/images/SinglePhaseMotorReview.pdf): "the capacitor causes the auxiliary current to lead the main winding current about 90°. This produces high starting torque and a more effective rotating magnetic field."
+[4] Single Phase Motors Review — SUNY Maritime College (https://weh.maritime.edu/EN-3111/images/SinglePhaseMotorReview.pdf): "The auxiliary winding is cut out by the centrifugal switch when the rotor reaches about 75% of nominal speed. This prevents the fine wire from overheating since it only carries current for a short time, not continuously."
+[5] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology (https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf): "At stand still, slip for both fields is one."
+[6] Single-phase electric motors: characteristics & applications — Machine Design (https://www.machinedesign.com/motors-drives/article/21834664/single-phase-electric-motors-characteristics-applications): "Starting torque is low, typically 100 to 175% of rated load. Also, the motor develops high starting current, approximately 700 to 1,000% of rated."
+[7] Electric motor - Capacitor, Induction, Rotor — Britannica (https://www.britannica.com/technology/electric-motor/Capacitor-induction-motor): "While the field is largely pulsating, it contains enough rotating component to provide a starting torque of 1.5 to 2.0 times rated value."
+[8] Single-phase electric motors: characteristics & applications — Machine Design (https://www.machinedesign.com/motors-drives/article/21834664/single-phase-electric-motors-characteristics-applications): "The capacitor is in series with the start circuit, so it creates more starting torque, typically 200 to 400% of rated load."
+[9] Single-phase electric motors: characteristics & applications — Machine Design (https://www.machinedesign.com/motors-drives/article/21834664/single-phase-electric-motors-characteristics-applications): "Its low starting torque is typically 25 to 75% of full-load torque."
+[10] Single Phase Motors Review — SUNY Maritime College (https://weh.maritime.edu/EN-3111/images/SinglePhaseMotorReview.pdf): "This field does not rotate, as in the case of a three-phase induction motor, but just oscillates back and forth. The main winding alone is not capable of generating a starting torque."
+[11] Module PE2 — Iowa State University (https://home.engineering.iastate.edu/jdm/OldClasses/ee303_spring2019/EE.PSE.PE2.pdf): "This rotating field is produced by the contributions of space-displaced phase windings carrying appropriate time displaced currents."
+[12] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology (https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf): "The field produced in a single-phase induction motor can be explained by double revolving field theory."
+[13] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology (https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf): "The clockwise field produces torque in clockwise direction, whereas, the anticlockwise field produces torque in anticlockwise direction."
+[14] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology (https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf): "single phase induction motor with single winding develops no starting torque but if the rotor is rotated in any direction by some auxiliary means in will develop torque in the same direction"
+[15] Single-phase electric motors: characteristics & applications — Machine Design (https://www.machinedesign.com/motors-drives/article/21834664/single-phase-electric-motors-characteristics-applications): "Starting is by means of a design that rings a continuous copper loop around a small portion of each motor pole."
+[16] Electric motor - Capacitor, Induction, Rotor — Britannica (https://www.britannica.com/technology/electric-motor/Capacitor-induction-motor): "The shading coil delays the establishment of magnetic flux in the region that it encircles and thus produces a small component of rotating field at standstill."
+[17] Electric motor - Capacitor, Induction, Rotor — Britannica (https://www.britannica.com/technology/electric-motor/Capacitor-induction-motor): "Thus, the rotating field and the starting torque are provided."
+[18] Single-phase electric motors: characteristics & applications — Machine Design (https://www.machinedesign.com/motors-drives/article/21834664/single-phase-electric-motors-characteristics-applications): "Good applications for split-phase motors include small grinders, small fans and blowers, and other low startingtorque applications with power needs from 1/20 to 1/3 hp."
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+Wide mode: in a frame 700 px or wider, a steps lesson's drawings, `.k-controls`, `.k-readouts`
+and a drawing's `.key` or `.replay` row, as direct children of `#stepbox`, move to a phone-wide
+column right of the words; a screen showing no drawing keeps one column, 46rem wide.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## The body that failed
+The body you just wrote (/home/user/Study-App/build/electrical/machines-and-drives/i7.body4.x.html). You already have it; it is not repeated here. Return the complete corrected body.
+
+## Output
+Return ONLY the complete corrected body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

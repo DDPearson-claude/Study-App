@@ -1,0 +1,718 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:56:04.961Z",
+ "startedAt": "2026-12-12T23:56:04.961Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i4",
+  "title": "Rectifiers and smoothing",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the dips fill in when you make the smoothing capacitor bigger.",
+   "title": "Bridge rectifier and smoothing",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Next.\n\nAt the top is the circuit. An AC supply feeds a rectifier, and the rectifier feeds a load. On some steps a smoothing capacitor sits across the load. The rectifier changes as the steps go on. It starts as one diode. Then it becomes a bridge of four diodes, D1 to D4, then a three-phase bridge of six. Last, the six diodes become thyristors. The wires and diodes carrying current at that moment are drawn heavier, on a pale band.\n\nBelow the circuit, a scope draws two traces over two cycles. The top trace is the AC going in. The bottom trace is the voltage across the load. A dashed line marks its average. A thin line sweeps across the scope to mark the moment shown.\n\nWith one diode, only the positive halves reach the load. So the bottom trace shows bumps with gaps. With the bridge, both halves come out the same way up, so the gaps fill. With six diodes, the output rides along the tops of the three-phase waves, six bumps each cycle. On some steps, a line above the scope puts the step's numbers into its rule. The readouts under the picture give the result.\n\nOn the smoothing step, sliders set the capacitor's size and the load current. A faint dashed trace shows the bare bumps. The solid trace is the smoothed voltage. Between peaks it sags, as the load drains the capacitor. Beside the scope, the Q = CV triangle has V covered: the sag is the charge taken, divided by C. So a bigger capacitor sags less. The worked step uses ripple ≈ I ÷ (f × C). The bridge runs on 50 Hz mains. The load takes 2 A from a 10 000 µF capacitor. That gives 2 V of ripple. It is too small to see on a 325 V scale, so the readout shows it.\n\nOn steps 9 and 10, a slider sets the firing angle, α, from 0° to 90°. Each thyristor waits α degrees before it conducts. So each bump starts later, and the average line falls. The working uses Vdc = 1.35 × 400 × cos α. That gives 540 V at 0°, 270 V at 60° and zero at 90°.\n\nStep 11 puts it together: choose the rectifier, and put the capacitor in or out. Step 12 asks why a bridge ripples at 50 Hz, then shows one diode open.",
+   "ignores": "The scope is slowed right down, so you can see each bump. The diodes are ideal apart from their 0.7 V drop. The supply is a pure sine wave that can give any current. So the capacitor charges right up to each peak. In a real supply, the charging current comes in short, tall pulses near each peak. The transformer that usually steps the mains down first is left out.\nThe sag is drawn as a straight slope. With a resistor load it is a gentle curve, a little smaller, so the ripple rule slightly overstates it. The thyristor bridge assumes the load holds its current steady. With a plain resistor load, the output is not exactly 1.35 × VL × cos α above 60°.",
+   "numbers": [
+    {
+     "label": "Step (the stepper), opening setting",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Silicon diode drop, in volts",
+     "value": 0.7,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Mains supply, RMS volts",
+     "value": 230,
+     "kind": "constant"
+    },
+    {
+     "label": "Mains peak, in volts",
+     "value": 325,
+     "kind": "constant"
+    },
+    {
+     "label": "Half-cycle average of a sine, share of peak",
+     "value": 0.637,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Half-wave average, share of peak",
+     "value": 0.318,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Half-wave average on mains, in volts",
+     "value": 103,
+     "kind": "computed"
+    },
+    {
+     "label": "Two diode drops in a bridge, in volts",
+     "value": 1.4,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Mains frequency, in hertz",
+     "value": 50,
+     "kind": "constant"
+    },
+    {
+     "label": "Bridge ripple frequency on 50 Hz, in hertz",
+     "value": 100,
+     "kind": "constant",
+     "source": 5
+    },
+    {
+     "label": "Bumps per cycle, three-phase bridge",
+     "value": 6,
+     "kind": "constant",
+     "source": 6
+    },
+    {
+     "label": "Three-phase bridge average over line voltage",
+     "value": 1.35,
+     "kind": "constant",
+     "source": 7
+    },
+    {
+     "label": "Three-phase line voltage, in volts",
+     "value": 400,
+     "kind": "constant",
+     "source": 8
+    },
+    {
+     "label": "Three-phase bridge average on 400 V, in volts",
+     "value": 540,
+     "kind": "computed"
+    },
+    {
+     "label": "Peak over RMS voltage",
+     "value": 1.41,
+     "kind": "constant",
+     "source": 9
+    },
+    {
+     "label": "Smoothed, lightly loaded DC on 400 V, in volts",
+     "value": 564,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: load current, in amps",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: capacitor, in microfarads",
+     "value": 10000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: capacitor, in farads",
+     "value": 0.01,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: ripple, in volts",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: load current, in amps",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: capacitor, in microfarads",
+     "value": 4700,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: ripple, in volts",
+     "value": 2.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Firing angle slider range, in degrees",
+     "value": "0 to 90",
+     "kind": "control"
+    },
+    {
+     "label": "cos 0°",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "cos 60°",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "cos 90°",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Controlled bridge at 60°, in volts",
+     "value": 270,
+     "kind": "computed"
+    },
+    {
+     "label": "Controlled bridge at 90°, in volts",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Good diode on a meter's diode test, in volts",
+     "value": 0.5,
+     "kind": "constant",
+     "source": 10
+    },
+    {
+     "label": "Ripple frequency on a 60 Hz bridge, in hertz",
+     "value": 120,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: load current, in amps",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: largest ripple allowed, in volts",
+     "value": 1.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: capacitor needed, in farads",
+     "value": 0.02,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: capacitor needed, in microfarads",
+     "value": 20000,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: 24 V AC peak, in volts",
+     "value": 33.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: smoothed DC from 24 V AC, in volts",
+     "value": 32,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: light load, in amps",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: smoothed 230 V bridge at light load, 325 less 1.4, in volts",
+     "value": 324,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: capacitor, in microfarads",
+     "value": 1000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: load current, in amps",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: ripple, 1 ÷ (100 × 0.001), in volts",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: firing angle, in degrees",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "cos 30°",
+     "value": 0.866,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: controlled bridge at 30°, 540 × 0.866, in volts",
+     "value": 468,
+     "kind": "computed"
+    },
+    {
+     "label": "Bumps a second from a three-phase bridge on 50 Hz, 6 × 50",
+     "value": 300,
+     "kind": "computed"
+    },
+    {
+     "label": "Half-wave ripple frequency on 50 Hz, in hertz",
+     "value": 50,
+     "kind": "constant",
+     "source": 5
+    },
+    {
+     "label": "Smoothing step: opening capacitor, in microfarads",
+     "value": 470,
+     "kind": "assumed"
+    },
+    {
+     "label": "Last steps: example capacitor, in microfarads",
+     "value": 2200,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card slip: cos 30 taken in radians, 540 × 0.154, in volts",
+     "value": 83,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A rectifier turns AC into DC. Its diodes steer the current so it always flows the same way through the load. The DC comes out in bumps. A capacitor across the load fills up at each peak and feeds the load between them. What is left is a small, regular dip.\n\n**1. One diode: half the wave gets through**\nHow do you get DC from AC? Start with one diode in series with the load. A diode lets current through one way only. On the positive half of each cycle, it conducts. On the negative half, it blocks. So the load gets a bump, then a gap, then a bump.[^11] This is a half-wave rectifier.\nEach bump peaks about 0.7 V below the supply's peak. That 0.7 V is the diode's forward voltage.[^1]\nYou know a sine wave averages 0.637 of its peak over half a cycle. Here every other half is missing, so the average halves to 0.318 of the peak.[^3] On 230 V mains, which peaks at 325 V, that is an average of about 0.318 × 325 = 103 V.\n\n**2. The bridge: four diodes, two at a time**\nHow do you use the negative half too? Use four diodes in a square, called a [[bridge rectifier]]. On each half-cycle, two of them carry the current. One carries it from whichever supply terminal is positive to the + side of the load. The other brings it back from the − side to the other terminal. The other two face the wrong way, so they block. On the next half, the pairs swap.\nSo the current flows the same way through the load on both halves.[^12] The bumps follow each other with no gaps.[^13]\nEach path goes through two diodes in series.[^14] So you lose two diode drops, about 1.4 V.[^4] The average doubles to 0.637 of the peak.[^2]\n\n**3. Three phases: six diodes, six bumps**\nA three-phase bridge uses six diodes, a pair on each line. One of each pair feeds the + side of the load, the other the − side.[^15]\nWhich two conduct? At any moment, the diode on the most positive line feeds the + side.[^16] The diode on the most negative line takes the current back from the − side. Only those two conduct, so the load sits across the two lines with the most voltage between them.[^17]\nEach line takes a turn as most positive and as most negative. So the job passes to the next pair before each wave falls far. So you get six bumps each cycle, each just the top of a wave.[^6] Shallow dips need less smoothing.[^18]\nThe rule to remember: the average DC is 1.35 times the line voltage.[^7] So a 400 V supply gives 1.35 × 400 = 540 V DC.[^8]\n\n**4. Smoothing: a capacitor fills the dips**\nHow do you turn bumps into steady DC? Put a capacitor across the load.[^19] Near each peak, the supply charges it up. After the peak, the supply falls below the capacitor's voltage. The diodes stop, and the capacitor feeds the load alone. Its voltage sags until the next peak tops it up. That sag is the [[ripple]].[^20]\nMore load current drains the capacitor faster, so it sags more. A bigger capacitor sags less. More peaks a second leave less time to sag.[^21]\nThe capacitor also lifts the DC. On 400 V, a three-phase bridge's bare bumps average 540 V, because they dip. The capacitor fills the dips. With a light load, the DC then sits near the peak: 1.41 times the RMS line voltage.[^9] That is 1.41 × 400 = 564 V.\n\n**5. Working out the ripple**\nHow big is the sag? One rule gives it.\nThe rule to remember: ripple ≈ I ÷ (f × C). Read it as: ripple volts are about the load amps, divided by the ripple frequency times the farads.[^22]\nSay a bridge on 50 Hz mains feeds a 2 A load from a 10 000 µF capacitor.\n1. Change C to farads: C = 0.01 F.\n2. A bridge on 50 Hz ripples at 100 Hz:[^5] ripple ≈ 2 ÷ (100 × 0.01).\n3. Multiply the bottom: ripple ≈ 2 ÷ 1.\n4. Divide: ripple ≈ 2 V.\nWhy it works: between peaks, the load takes a charge of I ÷ f. Cover V in Q = CV, and the sag is that charge over C.\nNow you: try a 1 A load on 4700 µF. You should get about 2.1 V of ripple.\n\n**6. Controlled rectifiers: fire later, get less DC**\nHow do you turn the DC up and down? Swap the diodes for thyristors.[^23] A thyristor blocks until a pulse on its gate fires it.\nThe [[firing angle]], α, is how long you wait before firing, in degrees. You count from the moment the thyristor could first conduct.[^24] Fire later, and each bump starts later. The load then gets more of the low part of the waves, so the average DC falls.[^25]\nThe rule to remember, for a three-phase bridge: Vdc = 1.35 × VL × cos α.[^26] Read it as: DC volts equal 1.35, times the line voltage, times cos alpha. It holds when the load keeps its current steady, as a big coil in the load does.\nAt 0°, cos α = 1, so 400 V gives the full 540 V. At 60°, cos α = 0.5, so the DC halves to 270 V. At 90°, cos α = 0, so the average is zero.[^27]\n\n**A diode bridge turns AC into bumps of DC, and a capacitor smooths them into nearly steady DC.[^19]**"
+  },
+  "analogy": {
+   "text": "Picture a hand pump topping up a header tank, with a tap below letting water out. Each stroke of the pump refills the tank. Between strokes, the tap keeps running, so the level drops a little. A wider tank drops less for the same water drawn. A bigger draw drops it faster. Quicker strokes leave less time for it to drop. The tank is the capacitor, each stroke is a peak, and the dip in level is the ripple.",
+   "breaks": "A pump only ever pushes. AC pushes and pulls in turn, and the bridge is what turns each pull into a push. A tank also fills whenever you make a stroke. A capacitor only takes charge near each peak, when the supply climbs above its voltage."
+  },
+  "practice": {
+   "text": "**Safety first:** a smoothing capacitor can stay charged after the supply is off. Isolate the supply. Give the capacitor time to discharge, or discharge it safely. Then prove it dead with a meter across it before you touch anything.\n\n- Know what the DC should read. A single-phase bridge with a capacitor and a light load sits near the peak. That is 1.41 × the RMS voltage, less about 1.4 V for the two diodes.\n- A three-phase bridge averages 1.35 × the line voltage without smoothing.[^7] With a capacitor and a light load, it sits nearer 1.41 × the line voltage.[^9]\n- Look at the ripple on a scope. On 50 Hz mains, a healthy single-phase bridge ripples at 100 Hz.[^5]\n- Ripple at 50 Hz from a single-phase bridge means one bump in each cycle is missing. One half's path is broken, most likely by an open diode. The bridge then works as half-wave.\n- To test the diodes, isolate and discharge first. On the meter's diode test, a good diode reads about 0.5 V one way.[^10] The other way it reads open circuit.\n- To size a capacitor, turn the ripple rule round: C = I ÷ (f × ripple).\n\n**Rules of thumb:** double the capacitor and you halve the ripple. Double the load current and you double it. On a single-phase bridge, f is twice the supply frequency. That is 100 Hz on 50 Hz, and 120 Hz on the 60 Hz many ships use. For a thyristor bridge, 60° halves the DC and 90° takes it to zero. The ripple rule errs a little high, which is the safe side when you size a capacitor.\n\n**Worked example:** a transformer and bridge on 50 Hz mains must feed a 3 A control-panel load. The ripple must stay under 1.5 V. What capacitor do you need?\n1. Write the rule turned round: C = I ÷ (f × ripple).\n2. Put in the numbers. A bridge on 50 Hz ripples at 100 Hz: C = 3 ÷ (100 × 1.5).\n3. Multiply out the bottom: C = 3 ÷ 150.\n4. Divide: C = 0.02 F.\n5. Change to microfarads: C = 20 000 µF. Pick the next size up.\n\n**Worked example:** what should a bridge on a 24 V AC control transformer read, with a capacitor and a light load? The peak is 1.41 × 24 = 33.8 V. Take off 1.4 V for the two diodes. So expect about 32 V DC. Here the diode drops matter.\n\n**Common mistakes**\n- Using the supply frequency for a single-phase bridge. On 50 Hz mains, f is 100 Hz.\n- Leaving C in microfarads. 10 000 µF is 0.01 F.\n- Expecting 540 V on a smoothed 400 V supply at light load. Near 564 V is normal, because the capacitor holds the peaks.\n- Forgetting the diode drops on a low-voltage supply. 1.4 V matters on 12 V, but hardly on 400 V.\n- Thinking the DC falls in step with the firing angle. It follows cos α: 60° halves it, and 90° takes it to zero."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-rectifier"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Lecture 2 Half-wave Rectifier — Tishk International University",
+    "url": "https://lecture-notes.tiu.edu.iq/wp-content/uploads/2025/10/Lecture-2-Half-wave-Rectifier.pdf",
+    "quote": "The half-wave output with a peak value that is 0.7 V less than the peak value of the input"
+   },
+   {
+    "n": 2,
+    "title": "Full Wave Rectifier and Bridge Rectifier Theory — Electronics Tutorials",
+    "url": "https://www.electronics-tutorials.ws/diode/diode_6.html",
+    "quote": "The full-wave bridge rectifier however, gives us a greater mean DC value (0.637 Vmax) with less superimposed ripple while the output waveform is twice that of the frequency of the input supply frequency."
+   },
+   {
+    "n": 3,
+    "title": "Lecture 2 Half-wave Rectifier — Tishk International University",
+    "url": "https://lecture-notes.tiu.edu.iq/wp-content/uploads/2025/10/Lecture-2-Half-wave-Rectifier.pdf",
+    "quote": "This equation shows that VAVG is approximately 31.8% of Vp for a half-wave rectified voltage."
+   },
+   {
+    "n": 4,
+    "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+    "quote": "Thus, two diode drops of the source voltage are lost (0.7·2=1.4 V for Si) in the diodes."
+   },
+   {
+    "n": 5,
+    "title": "Chapter 7: Mains Power Supply Systems — WJEC",
+    "url": "https://resource.download.wjec.co.uk/vtc/2016-17/16-17_1-9/gce-electronics-book-chapter-7.pdf",
+    "quote": "The ripple frequency, fr, is 50 Hz for half-wave rectification and 100 Hz for full-wave rectification."
+   },
+   {
+    "n": 6,
+    "title": "Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki]",
+    "url": "http://wiki.analog.com/university/courses/electronics/text/chapter-6",
+    "quote": "For three-phase inputs a three-phase bridge will give six peaks per cycle"
+   },
+   {
+    "n": 7,
+    "title": "VACON NX AFE ARFIFF02 Appl. Manual — Danfoss",
+    "url": "https://assets.danfoss.com/documents/272949/AB361177485746en-000201.pdf",
+    "quote": "Nominal DC voltage = 1.35 * Supply voltage"
+   },
+   {
+    "n": 8,
+    "title": "Three Phase Bridge Rectifier - an overview | ScienceDirect Topics — Elsevier",
+    "url": "https://www.sciencedirect.com/topics/engineering/three-phase-bridge-rectifier",
+    "quote": "If the line voltage is 3 x 230 V then we find V di = 310 V. At 3 x 400 V becomes V di = 540 V."
+   },
+   {
+    "n": 9,
+    "title": "Troubleshooting Your VFDs | EC&M",
+    "url": "https://www.ecmweb.com/maintenance-repair-operations/article/20885768/troubleshooting-your-vfds",
+    "quote": "The first is the actual DC bus voltage, which should be equal to the line-side peak voltage (rms voltage x 1.41)."
+   },
+   {
+    "n": 10,
+    "title": "Troubleshooting VFDs 101 — with no-power checks — Design World",
+    "url": "https://www.designworldonline.com/troubleshooting-vfds-101-no-power-checks",
+    "quote": "A good diode should read around 0.5 Vdc in the forward-bias direction."
+   },
+   {
+    "n": 11,
+    "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+    "quote": "The simplest kind of rectifier circuit is the half-wave rectifier. It only allows one half of an AC waveform to pass through to the load."
+   },
+   {
+    "n": 12,
+    "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+    "quote": "Note that regardless of the polarity of the input, the current flows in the same direction through the load. That is, the negative half-cycle of source is a positive half-cycle at the load."
+   },
+   {
+    "n": 13,
+    "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+    "quote": "A full-wave rectifier is a circuit that converts both half-cycles of the AC voltage waveform to an unbroken series of voltage pulses of the same polarity."
+   },
+   {
+    "n": 14,
+    "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+    "quote": "The current flow is through two diodes in series for both polarities."
+   },
+   {
+    "n": 15,
+    "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+    "quote": "Each three-phase line connects between a pair of diodes: one to route power to the positive (+) side of the load, and the other to route power to the negative (-) side of the load."
+   },
+   {
+    "n": 16,
+    "title": "Three Phase Rectification of a 3-phase Supply Using Diodes — Electronics Tutorials",
+    "url": "https://www.electronics-tutorials.ws/power/three-phase-rectification.html",
+    "quote": "In 3-phase power rectifiers, conduction always occurs in the most positive diode and the corresponding most negative diode."
+   },
+   {
+    "n": 17,
+    "title": "ALC Template — Glasgow Caledonian University",
+    "url": "https://edshare.gcu.ac.uk/4217/2/wk_5/index.html",
+    "quote": "The circuit operates such that only two diodes are conducting at any given instant, the ones connected to the two lines with the highest voltage between them."
+   },
+   {
+    "n": 18,
+    "title": "Three Phase Bridge Rectifier - an overview | ScienceDirect Topics — Elsevier",
+    "url": "https://www.sciencedirect.com/topics/engineering/three-phase-bridge-rectifier",
+    "quote": "Furthermore, as the load voltage waveform shows six pulses per source cycle, this rectifier needs smaller filter size."
+   },
+   {
+    "n": 19,
+    "title": "Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki]",
+    "url": "http://wiki.analog.com/university/courses/electronics/text/chapter-6",
+    "quote": "In order to produce a steady DC voltage from a rectified AC source, a filter or smoothing circuit is needed. In the simplest form this can be just a capacitor placed across the DC output of the rectifier."
+   },
+   {
+    "n": 20,
+    "title": "Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki]",
+    "url": "http://wiki.analog.com/university/courses/electronics/text/chapter-6",
+    "quote": "The amplitude of the remaining ripple depends on how much the load discharges the capacitor between the peaks of the waveform."
+   },
+   {
+    "n": 21,
+    "title": "64.58 -- Full-wave rectifier — UC Santa Barbara Physics Lecture Demonstrations",
+    "url": "https://www.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/64.58.html",
+    "quote": "for a given frequency, increasing the capacitance reduces the magnitude of the ripple, and whatever the capacitance, increasing the frequency of oscillation of the input voltage also decreases the size of the ripple."
+   },
+   {
+    "n": 22,
+    "title": "Full Wave Rectifier and Bridge Rectifier Theory — Electronics Tutorials",
+    "url": "https://www.electronics-tutorials.ws/diode/diode_6.html",
+    "quote": "Where: I is the DC load current in amps. ƒ is the frequency of the ripple or twice the input frequency in Hertz. And C is the capacitance in Farads."
+   },
+   {
+    "n": 23,
+    "title": "Lesson – 10: Operation and Analysis of single phase fully controlled converter — NPTEL",
+    "url": "https://archive.nptel.ac.in/content/storage2/courses/108105066/PDF/L-10(DK)(PE)%20((EE)NPTEL).pdf",
+    "quote": "Single phase fully controlled converters are obtained by replacing the diodes of an uncontrolled converter with thyristors."
+   },
+   {
+    "n": 24,
+    "title": "EN 206 - Power Electronics and Machines — IIT Bombay",
+    "url": "https://www.ese.iitb.ac.in/~suryad/lectures/EN206/actodcconverter-2.pdf",
+    "quote": "It is also defined as the angle measured from the instant SCR is forward biased to the instant it is triggered."
+   },
+   {
+    "n": 25,
+    "title": "DESIGN A THREE PHASE CONTROLLED RECTIFIER FOR USE IN THE LABORATORY — University of Nairobi",
+    "url": "https://eie.uonbi.ac.ke/sites/default/files/cae/engineering/eie/DESIGN%20A%20THREE%20PHASE%20CONTROLLED%20RECTIFIER%20FOR%20USE%20IN%20THE%20LABORATORY.pdf",
+    "quote": "Equation (2.4) shows that the average output voltage is reduced as the delay angle increases."
+   },
+   {
+    "n": 26,
+    "title": "DESIGN A THREE PHASE CONTROLLED RECTIFIER FOR USE IN THE LABORATORY — University of Nairobi",
+    "url": "https://eie.uonbi.ac.ke/sites/default/files/cae/engineering/eie/DESIGN%20A%20THREE%20PHASE%20CONTROLLED%20RECTIFIER%20FOR%20USE%20IN%20THE%20LABORATORY.pdf",
+    "quote": "Compared to Vo of the three-phase diode rectifier the factor cosα is present here."
+   },
+   {
+    "n": 27,
+    "title": "UNIT II PHASE-CONTROLLED CONVERTERS — St. Anne's College of Engineering",
+    "url": "https://www.stannescet.ac.in/cms/staff/qbank/EEE/Notes/300691213.POWER%20ELECTRONICS%20UNIT%20II.pdf",
+    "quote": "Therefore as the firing angle is increased the average DC output voltage is zero when α=90º."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: rectifier -->\n<style>\n/* The rectifier bench's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ts { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 600; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 24px; font-weight: 800; fill: var(--k-ink); }\n#scene .trule { font-size: 19px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tlet { font-size: 28px; font-weight: 800; fill: var(--k-ink); }\n#scene .pill { fill: var(--k-bg); }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .wire.on { stroke: var(--k-accent2); stroke-width: 3.4; }\n#scene .lead { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .warm { fill: var(--k-fill2); }\n#scene .glow { fill: var(--k-fill2); }\n#scene .heatw { fill: none; stroke: var(--k-amber-line); stroke-width: 2.4; stroke-linecap: round; }\n#scene .lampx { stroke: var(--k-ink); stroke-width: 2.2; stroke-linecap: round; }\n#scene .solid { fill: var(--k-ink); }\n#scene .hollow { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; stroke-linejoin: round; }\n#scene .sym { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }\n#scene .sym.on { stroke: var(--k-accent2); stroke-width: 3; }\n#scene .symf { fill: var(--k-ink); }\n#scene .symf.on { fill: var(--k-accent2); }\n#scene .node { fill: var(--k-ink); }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .arr { fill: var(--k-accent); }\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .tick { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .curve { fill: none; stroke: var(--k-accent2); stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }\n#scene .curve2 { fill: none; stroke: var(--k-accent); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }\n#scene .faint { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 5 4; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n#scene .hold { stroke: var(--k-accent); stroke-width: 1.6; stroke-dasharray: 6 4; }\n#scene .opt { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .cursor { stroke: var(--k-accent2); stroke-width: 1.6; }\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .cover { fill: var(--k-accent2); }\n#scene .halo { stroke: var(--k-bg); stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }\n#scene .avg { stroke: var(--k-ink); stroke-width: 1.8; stroke-dasharray: 7 5; }\n#scene .curve3 { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-linejoin: round; }\n#scene .capp { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: butt; }\n#scene .capp.on { stroke: var(--k-accent2); }\n#scene .res.on { stroke: var(--k-accent2); stroke-width: 3; }\n/* Lit parts (12 Dec): a wide pale band behind each lit wire and part, the heavier line on top. */\n#scene .lith { fill: none; stroke: var(--k-fill1); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }\n#scene .lithf { fill: var(--k-fill1); }\n#scene .brk { stroke: var(--k-warn); stroke-width: 3.4; stroke-linecap: round; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The rectifier bench: Module 11's canvas for lesson i4 (Electronics and power electronics) =====\n   An AC supply, a rectifier, an optional smoothing capacitor and a load, over a two-trace scope (the AC going in;\n   the voltage across the load) covering two cycles at 50 Hz. The rectifier is one diode (half-wave), a bridge of\n   four diodes D1 to D4 (single-phase, 230 V), a three-phase bridge of six diodes (400 V) or six thyristors fired\n   α degrees late. The diodes carrying current light up at the playhead's moment, which sweeps the scope; with a\n   capacitor they conduct only near each peak, while the supply climbs above the capacitor's voltage. The load draws\n   a steady current, so between peaks the capacitor sags in a straight slope (the ripple). A dashed line marks the\n   average DC. A rule line above the scope works the step's rule with its numbers.\n\n   Bridge numbering (the two legs, the supply between them, + rail on top): D1 top left and D3 bottom left on the left\n   leg, D2 top right and D4 bottom right on the right leg. Left terminal positive: D1 and D4 conduct. Right terminal\n   positive (the negative half-cycle): D2 and D3 conduct.\n\n   Lit parts (12 Dec, after review): in the app --k-accent2 resolves to the ink colour, so a heavier line alone shows\n   nothing. Every lit wire, the load, the capacitor and each conducting diode or thyristor get a wide pale band in\n   --k-fill1 drawn behind them (a 17-unit stroke under wires; a rounded box behind a diode, the load and the capacitor),\n   with the heavier --k-accent2 line on top. Only the real path lights: a conducting diode's own leg from its mid node\n   to its rail, the rails from that leg to the load, and (diodes off, the capacitor feeding the load) the capacitor and\n   the rails from it to the load. Nothing lights while a question asks which diodes conduct ('pair').\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file). Sliders take {min, max, step?, value}:\n     C       the smoothing capacitor in µF (default 100 to 10 000 µF on a log slider landing on 100, 220, 470, 1000,\n             2200, 4700, 10 000; opening on 1000)\n     alpha   the firing angle in degrees (default 0 to 90 in 5° steps, opening on 0)\n     I       the load current in A (default 0.5 to 5 A in 0.5 A steps, opening on 2)\n   and plain numbers: V1 the single-phase supply in V RMS (default 230), VL the three-phase line voltage (default 400),\n   f the supply frequency (default 50), Vd one diode's forward drop on the single-phase traces (default 0.7).\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     rect       'half' | 'bridge' (default) | 'three' | 'thyristor' (the three-phase bridge of thyristors)\n     cap        true: the smoothing capacitor is in, across the load (not with thyristors). Default false.\n     C, alpha, I   set on entering the step (left out: kept as they were)\n     controls   what Dan may use (two sliders at most): any of 'C', 'alpha', 'I', 'rect' (1 diode / Bridge /\n                3-phase / Thyristors), 'cap' (the capacitor in or out). Default: ['C'] with a capacitor,\n                ['alpha'] with thyristors, else ['cap']. A slider the open question asks about is hidden until answered.\n                The first step must show at least one control (the self-test needs one in view when the page opens).\n     readouts   the card's readouts (they show \"?\" while a question is open): 'avg' (average DC, by the mode's rule:\n                0.318 × peak, 0.637 × peak, 1.35 × VL, or 1.35 × VL × cos α; with a capacitor, the smoothed trace's\n                own mean, about 323 V for 2 A on 10 000 µF), 'peak' (smoothed DC at light load: single-phase, the\n                325 V peak less two 0.7 V diode drops, 324 V; three-phase, 1.41 × 400 = 564 V), 'ripple' (≈ I ÷ (f × C)), 'f' (the ripple frequency: 50, 100\n                or 300 Hz), 'gap' (time between peaks, 1 ÷ f), 'Q' (charge the load takes between peaks, I × gap).\n                Default none. The rule line's result lives here: show its readout with it.\n     rule       a rule line above the scope, with this step's numbers put in (its result is a readout): 'half'\n                (average = 0.318 × peak), 'full' (average = 0.637 × peak), 'avg3' (Vdc = 1.35 × VL), 'alpha' (Vdc = 1.35 × VL × cos α, cos α to three decimals: 1.000, 0.866, 0.500),\n                'peak' (light load: single-phase DC ≈ peak − 2 diode drops = 325 − 1.4; three-phase DC ≈ 1.41 × VL),\n                'ripple' (ripple ≈ I ÷ (f × C)), 'Q' (Q = I × t),\n                'V' (ripple = Q ÷ C). While a question is open it shows the rule alone with \"= ?\", no numbers.\n     triangle   'QIt' or 'QCV': the three-letter triangle on the right of the scope (the AC trace is then left out);\n                cover: the letter he wants\n     input      false leaves out the AC trace (a shorter picture). Default true.\n     labels     false leaves out the bridge's D1 to D4 labels. Default true.\n     open       a diode number, 1 to 4 (bridge only): that diode has gone open, so it never conducts. An open D1 or D4\n                loses the positive half (only D2 and D3 conduct, on the negative half); an open D2 or D3 the negative\n                half. The bridge then works as half-wave: the average is 0.318 of the peak, and with a capacitor it tops\n                up once a cycle, so the ripple frequency is the supply's (50 Hz). While a question is open the bridge\n                looks healthy; once answered, the open diode's leg is drawn broken with a gap, labelled \"D4 open\" in red.\n     at         where the playhead rests in ms (0 to 40) while a question is open or motion is off (default 5, the\n                first positive peak; 15 is the first negative peak)\n     still      true: the playhead stays at `at` (a frozen moment). Default false: it sweeps.\n     ask        what the open question asks, shown as \"?\" (all readouts show \"?\" too):\n                'pair' (which diodes conduct: none lights, a \"?\" sits on the bridge; the playhead holds at `at`) |\n                'avg' (the average line hides) | 'out' (the whole output trace hides) | 'ripple' | 'peak' | 'f' |\n                'gap' | 'Q' (the rule line's result hides) | 'C' | 'alpha' | 'I' (that slider hides)\n   Fitting a laptop (about 650 px): the picture is about 560 × 398 (less without the AC trace); with it show two\n   controls and one row of readouts at most.\n*/\nconst CANVAS = (function () {\n  var PLAY = 10, TW = 40, DT = 0.05;   // the playhead crosses the 40 ms window in 10 s (drawing pace); samples every 0.05 ms\n  var cfg, card, svg, art, anim, last = null;\n  var C = {}, RO = {};\n  var tcur = 5;\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function quiet() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('k-testing'); }\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function polyline(pts) { return pts.map(function (q, i) { return (i ? 'L' : 'M') + r1(q[0]) + ' ' + r1(q[1]); }).join(''); }\n  function num(v) { return String(+(+v).toPrecision(3)).replace('-', '−'); }\n  function vfmt(v) { var a = Math.abs(v) < 0.5 ? 0 : v; return K.fmt(a, { decimals: 0 }) + ' V'; }\n  function rfmt(v) { return K.fmt(v, { decimals: v < 10 ? 1 : 0 }) + ' V'; }\n  function ufmt(uF) { return K.fmt(uF, { decimals: 0 }).replace(',', ' ') + ' µF'; }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 36;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 8), 'text-anchor': 'middle' }, text);\n  }\n  function drawTriangle(g, s, cx, ty) {\n    var L3 = Array.from(String(s.triangle)).filter(function (ch) { return /\\S/.test(ch); });\n    if (L3.length !== 3) return;\n    var top = L3[0], lf = L3[1], rt = L3[2], cov = s.cover && L3.indexOf(s.cover) >= 0 ? s.cover : '';\n    var w = 146, h = 126, mid = ty + h * 0.52, bot = ty + h;\n    add(g, 'path', { class: 'tri', d: 'M' + cx + ' ' + ty + 'L' + (cx + w / 2) + ' ' + bot + 'L' + (cx - w / 2) + ' ' + bot + 'Z' });\n    add(g, 'line', { class: 'tri', x1: r1(cx - w * 0.27), y1: r1(mid), x2: r1(cx + w * 0.27), y2: r1(mid) });\n    add(g, 'line', { class: 'tri', x1: cx, y1: r1(mid), x2: cx, y2: bot });\n    var spots = {}; spots[top] = [cx, mid - 14]; spots[lf] = [cx - w * 0.2, bot - 18]; spots[rt] = [cx + w * 0.2, bot - 18];\n    [top, lf, rt].forEach(function (k) {\n      var q = spots[k];\n      if (k === cov) add(g, 'rect', { class: 'cover', x: r1(q[0] - 17), y: r1(q[1] - 24), width: 34, height: 32, rx: 6 });\n      else add(g, 'text', { class: 'tlet', x: r1(q[0]), y: r1(q[1]), 'text-anchor': 'middle' }, k);\n    });\n    var rule = !cov || cov === top ? top + ' = ' + lf + ' × ' + rt : cov === lf ? lf + ' = ' + top + ' ÷ ' + rt : rt + ' = ' + top + ' ÷ ' + lf;\n    add(g, 'text', { class: 'ta', x: cx, y: ty - 14, 'text-anchor': 'middle' }, cov ? 'cover ' + cov : 'the triangle');\n    add(g, 'text', { class: 'trule', x: cx, y: bot + 32, 'text-anchor': 'middle' }, rule);\n    if (cov) add(g, 'text', { class: 'tm', x: cx, y: bot + 54, 'text-anchor': 'middle' }, cov === top ? 'side by side: multiply' : 'one over: divide');\n  }\n\n  // ================= the model =================\n  function three(r) { return r === 'three' || r === 'thyristor'; }\n  // The open diode (bridge only): the model's own key in a check, else the step's `open` key.\n  function openOf(p) { var v = p.open != null ? +p.open : +(S().open || 0); return p.rect === 'bridge' && v >= 1 && v <= 4 ? v : 0; }\n  function rippleF(r, op) { return r === 'half' || (r === 'bridge' && op) ? cfg.f : r === 'bridge' ? 2 * cfg.f : 6 * cfg.f; }\n  function solve(p) {\n    var r = p.rect, op = openOf(p), Vpk1 = cfg.V1 * Math.SQRT2, a = (+p.alpha) * Math.PI / 180, f = rippleF(r, op), Cf = (+p.C) * 1e-6, I = +p.I;\n    var avg = r === 'half' || op ? 0.318 * Vpk1 : r === 'bridge' ? 0.637 * Vpk1 : r === 'three' ? 1.35 * cfg.VL : 1.35 * cfg.VL * Math.cos(a);\n    if (p.cap && r !== 'thyristor') { var tr = traces(p), m = 0; tr.forEach(function (q) { m += q.v; }); avg = m / tr.length; }   // smoothed: the trace's own mean\n    if (Math.abs(avg) < 1e-9) avg = 0;\n    // Smoothed DC at light load: single-phase, the 325 V peak less the two diode drops (324 V); three-phase, 1.41 × VL (564 V).\n    var peak = three(r) ? 1.41 * cfg.VL : Vpk1 - 2 * cfg.Vd;\n    return { avg: avg, peak: peak, ripple: I / (f * Cf), f: f, gap: 1000 / f, Q: I / f };\n  }\n  // The phases (three-phase: line-to-neutral, peak VL × √2 ÷ √3) at t ms.\n  function phases(t) {\n    var w = 2 * Math.PI * cfg.f * t / 1000, pk = cfg.VL * Math.SQRT2 / Math.sqrt(3);\n    return [pk * Math.sin(w), pk * Math.sin(w - 2 * Math.PI / 3), pk * Math.sin(w + 2 * Math.PI / 3)];\n  }\n  function hiLo(v) { var hi = 0, lo = 0; for (var k = 1; k < 3; k++) { if (v[k] > v[hi]) hi = k; if (v[k] < v[lo]) lo = k; } return [hi, lo]; }\n  // The traces over the window: the rectifier's bare output, the load voltage and which switches conduct\n  // (single-phase: D1..D4 as 1..4; three-phase: the top switch on line hi and the bottom one on line lo).\n  function traces(p) {\n    var r = p.rect, cap = !!p.cap && r !== 'thyristor', Cf = (+p.C) * 1e-6, I = +p.I, a = (+p.alpha) / 360 * 1000 / cfg.f, op = openOf(p);\n    var Vpk1 = cfg.V1 * Math.SQRT2, w = 2 * Math.PI * cfg.f / 1000, out = [], vc = null, n0 = Math.round(1000 / cfg.f / DT);\n    for (var k = -n0; k <= Math.round(TW / DT); k++) {\n      var t = k * DT, bare, on = null;\n      if (r === 'half' || r === 'bridge') {\n        var vs = Vpk1 * Math.sin(w * t);\n        if (r === 'half') { bare = Math.max(vs - cfg.Vd, 0); on = bare > 0 ? [1] : []; }\n        else {\n          bare = Math.max(Math.abs(vs) - 2 * cfg.Vd, 0);\n          // An open D1 or D4 loses the positive half; an open D2 or D3 the negative half.\n          if (op && (vs > 0) === (op === 1 || op === 4)) bare = 0;\n          on = bare > 0 ? (vs > 0 ? [1, 4] : [2, 3]) : [];\n        }\n      } else {\n        var hl = hiLo(phases(r === 'thyristor' ? t - a : t)), v = phases(t);\n        bare = v[hl[0]] - v[hl[1]]; on = [hl[0], hl[1]];\n      }\n      var vout = bare;\n      if (cap) {\n        if (vc == null) vc = bare;\n        vc = Math.max(0, vc - I / Cf * DT / 1000);\n        if (bare >= vc) vc = bare; else on = [];\n        vout = vc;\n      }\n      if (k >= 0) out.push({ t: t, bare: bare, v: vout, on: on, vs: r === 'half' || r === 'bridge' ? Vpk1 * Math.sin(w * t) : null });\n    }\n    return out;\n  }\n\n  // ================= the symbols =================\n  // Lit parts carry a wide pale band in --k-fill1 drawn behind them (the halo group HG, the circuit's first child), with\n  // the heavier --k-accent2 line on top. In the app --k-accent2 is the ink colour, so the band is what shows the current.\n  var HG = null;\n  function band(d) { if (HG) add(HG, 'path', { class: 'lith', d: d }); }\n  function bandBox(x, y, w, h, rx) { if (HG) add(HG, 'rect', { class: 'lithf', x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: rx == null ? 10 : rx }); }\n  function wire(g, d, lit) { add(g, 'path', { class: 'wire' + (lit ? ' on' : ''), d: d }); if (lit) band(d); }\n  // A diode (or thyristor) on a vertical leg at x, centred on yc, pointing up (its cathode bar at the top).\n  function diodeUp(g, x, yc, lit, thy) {\n    var c = lit ? ' on' : '', h = 26, w = 28, yA = yc + h / 2, yK = yc - h / 2;\n    if (lit) bandBox(x - 25, yc - 22, 50, 44);\n    add(g, 'path', { class: 'symf' + c, d: 'M' + (x - w / 2) + ' ' + yA + 'L' + (x + w / 2) + ' ' + yA + 'L' + x + ' ' + yK + 'Z' });\n    add(g, 'line', { class: 'sym' + c, x1: x - 16, y1: yK, x2: x + 16, y2: yK });\n    if (thy) add(g, 'path', { class: 'lead', d: 'M' + (x + 6) + ' ' + (yK + 4) + 'L' + (x + 15) + ' ' + (yK - 6) + 'H' + (x + 22) });\n  }\n\n  // ================= drawing =================\n  function drawCircuit(g, s, p, o, ask, at) {\n    var r = p.rect, cap = !!p.cap && r !== 'thyristor', TOP = 36, BOT = 150, MID = 93, XR = 480, XC = 350;\n    HG = add(g, 'g', {});\n    var on = ask === 'pair' ? [] : at.on, legs = three(r) ? [120, 190, 260] : [120, 250];\n    var dTop = (TOP + MID) / 2, dBot = (MID + BOT) / 2;\n    // Where the current joins the + rail and leaves the − rail: the conducting diodes' legs, or (diodes off, the\n    // capacitor feeding the load) the capacitor itself. Nothing lights while the question asks which diodes conduct.\n    var xTop = null, xBot = null;\n    if (on.length) {\n      if (three(r)) { xTop = legs[on[0]]; xBot = legs[on[1]]; }\n      else if (r === 'half') { xTop = legs[0]; xBot = legs[1]; }\n      else { xTop = on.indexOf(1) >= 0 ? legs[0] : legs[1]; xBot = on.indexOf(3) >= 0 ? legs[0] : legs[1]; }\n    } else if (cap && at.v > 1 && ask !== 'pair') { xTop = XC; xBot = XC; }\n    var load = xTop != null, lit = load ? ' on' : '';\n    // Rails and the load.\n    var x0 = legs[0], xEnd = r === 'half' ? legs[1] : x0;\n    if (load) {\n      if (xTop > x0) wire(g, 'M' + x0 + ' ' + TOP + 'H' + xTop, false);\n      wire(g, 'M' + xTop + ' ' + TOP + 'H' + XR + 'V' + (MID - 28), true);\n      wire(g, 'M' + XR + ' ' + (MID + 28) + 'V' + BOT + 'H' + xBot, true);\n      if (xBot > xEnd) wire(g, 'M' + xBot + ' ' + BOT + 'H' + xEnd, false);\n    } else wire(g, 'M' + x0 + ' ' + TOP + 'H' + XR + 'V' + (MID - 28) + 'M' + XR + ' ' + (MID + 28) + 'V' + BOT + 'H' + xEnd, false);\n    if (load) bandBox(XR - 17, MID - 34, 34, 68, 8);\n    add(g, 'rect', { class: 'res' + lit, x: XR - 11, y: MID - 28, width: 22, height: 56 });\n    add(g, 'text', { class: 't', x: XR + 20, y: MID - 2 }, 'load');\n    add(g, 'text', { class: 'tm', x: XR + 20, y: MID + 18 }, num(p.I) + ' A');\n    if (cap) {\n      wire(g, 'M' + XC + ' ' + TOP + 'V' + (MID - 6) + 'M' + XC + ' ' + (MID + 6) + 'V' + BOT, load);\n      if (load) bandBox(XC - 24, MID - 13, 48, 26, 8);\n      add(g, 'line', { class: 'capp' + lit, x1: XC - 18, y1: MID - 6, x2: XC + 18, y2: MID - 6 });\n      add(g, 'line', { class: 'capp' + lit, x1: XC - 18, y1: MID + 6, x2: XC + 18, y2: MID + 6 });\n      add(g, 'text', { class: 'tb', x: XC - 24, y: MID - 8, 'text-anchor': 'end' }, '+');\n      add(g, 'text', { class: 't', x: XC + 26, y: MID - 4 }, 'C');\n      add(g, 'text', { class: 'tm', x: XC + 26, y: MID + 18 }, ufmt(p.C));\n      add(g, 'circle', { class: 'node', cx: XC, cy: TOP, r: 3.6 });\n      add(g, 'circle', { class: 'node', cx: XC, cy: BOT, r: 3.6 });\n    }\n    // The open diode, once the question is answered: its leg broken, with a gap and the label in red.\n    var op = openOf(p), shown = op && !(card && card.asking()) ? op : 0;\n    // The legs: a switch above and below each mid node (half-wave: the right leg is a plain wire to the − rail).\n    // A conducting diode lights its own leg: from the mid node, through it, to its rail.\n    legs.forEach(function (x, k) {\n      var top = three(r) ? on.length && on[0] === k : on.indexOf(k === 0 ? 1 : 2) >= 0;\n      var bot = three(r) ? on.length && on[1] === k : on.indexOf(k === 0 ? 3 : 4) >= 0;\n      if (r === 'half' && k === 0) {\n        wire(g, 'M' + x + ' ' + TOP + 'V' + (dTop - 13) + 'M' + x + ' ' + (dTop + 13) + 'V' + MID, top);\n        diodeUp(g, x, dTop, top, false);\n        return;\n      }\n      if (r === 'half' && k === 1) { wire(g, 'M' + x + ' ' + MID + 'V' + BOT, on.length > 0); add(g, 'circle', { class: 'node', cx: x, cy: BOT, r: 3.6 }); return; }\n      var brTop = shown && (shown === 1 || shown === 2) && k === (shown === 1 ? 0 : 1), brBot = shown && (shown === 3 || shown === 4) && k === (shown === 3 ? 0 : 1);\n      var outer = function (y0, y1, lt, broken) {   // the run from a diode to its rail, broken with a gap when that diode is open\n        if (!broken) { wire(g, 'M' + x + ' ' + y0 + 'V' + y1, lt); return; }\n        var ym = (y0 + y1) / 2, sg = y1 > y0 ? 1 : -1;\n        wire(g, 'M' + x + ' ' + y0 + 'V' + r1(ym - 5 * sg) + 'M' + x + ' ' + r1(ym + 5 * sg) + 'V' + y1, false);\n        add(g, 'line', { class: 'brk', x1: x - 10, y1: r1(ym - 5 * sg), x2: x + 10, y2: r1(ym - 5 * sg) });\n        add(g, 'line', { class: 'brk', x1: x - 10, y1: r1(ym + 5 * sg), x2: x + 10, y2: r1(ym + 5 * sg) });\n      };\n      outer(dTop - 13, TOP, top, brTop);\n      wire(g, 'M' + x + ' ' + (dTop + 13) + 'V' + MID, top);\n      wire(g, 'M' + x + ' ' + MID + 'V' + (dBot - 13), bot);\n      outer(dBot + 13, BOT, bot, brBot);\n      diodeUp(g, x, dTop, top, r === 'thyristor');\n      diodeUp(g, x, dBot, bot, r === 'thyristor');\n      add(g, 'circle', { class: 'node', cx: x, cy: MID, r: 3.6 });\n      if (k > 0) { add(g, 'circle', { class: 'node', cx: x, cy: TOP, r: 3.6 }); add(g, 'circle', { class: 'node', cx: x, cy: BOT, r: 3.6 }); }\n    });\n    // The supply.\n    if (three(r)) {\n      legs.forEach(function (x, k) {\n        wire(g, 'M' + (x - 24) + ' ' + MID + 'H' + x, !!(on.length && (on[0] === k || on[1] === k)));\n        add(g, 'circle', { class: 'term', cx: x - 26, cy: MID, r: 4 });\n        add(g, 'text', { class: 'tb', x: x - 34, y: MID + 6, 'text-anchor': 'end' }, 'L' + (k + 1));\n      });\n      add(g, 'text', { class: 'tb', x: 14, y: 50 }, num(cfg.VL) + ' V');\n      add(g, 'text', { class: 'tm', x: 14, y: 70 }, num(cfg.f) + ' Hz');\n    } else {\n      var sx = (legs[0] + legs[1]) / 2;\n      wire(g, 'M' + legs[0] + ' ' + MID + 'H' + (sx - 17) + 'M' + (sx + 17) + ' ' + MID + 'H' + legs[1], on.length > 0);\n      add(g, 'circle', { class: 'src', cx: sx, cy: MID, r: 17 });\n      add(g, 'path', { class: 'sym', d: 'M' + (sx - 9) + ' ' + MID + 'c3 -9 6 -9 9 0s6 9 9 0' });\n      if (ask === 'pair') askTag(g, sx, MID - 36, 52, '?', 32);\n      else add(g, 'text', { class: 'tb', x: sx, y: MID - 34, 'text-anchor': 'middle' }, num(cfg.V1) + ' V');\n      add(g, 'text', { class: 'tm', x: sx, y: MID + 42, 'text-anchor': 'middle' }, num(cfg.f) + ' Hz');\n      if (s.labels !== false && r === 'bridge') {\n        [['D1', legs[0], dTop, 'end', 1], ['D3', legs[0], dBot, 'end', 3], ['D2', legs[1], dTop, 'start', 2], ['D4', legs[1], dBot, 'start', 4]].forEach(function (d) {\n          var bad = shown === d[4];\n          add(g, 'text', { class: bad ? 'tw' : 'tn', x: d[1] + (d[3] === 'end' ? -20 : 20), y: d[2] + 6, 'text-anchor': d[3] }, d[0] + (bad ? ' open' : ''));\n        });\n      } else if (s.labels !== false && r === 'half') add(g, 'text', { class: 'tn', x: legs[0] - 20, y: dTop + 6, 'text-anchor': 'end' }, 'D1');\n    }\n  }\n  function drawScope(g, s, p, o, ask, tr, y0) {\n    var r = p.rect, thy = r === 'thyristor', tri = !!s.triangle, input = s.input !== false && !tri;\n    var X0 = 80, X1 = tri ? 330 : 512, sx = function (t) { return X0 + t / TW * (X1 - X0); }, y = y0;\n    var ac = function (q) { return q.vs != null ? [q.vs] : phases(q.t); };\n    if (input) {   // the AC going in\n      var IY0 = y, IY1 = y + 70, IZ = (IY0 + IY1) / 2, ia = 31, pk = three(r) ? cfg.VL * Math.SQRT2 / Math.sqrt(3) : cfg.V1 * Math.SQRT2;\n      add(g, 'rect', { class: 'gbox', x: X0, y: IY0, width: X1 - X0, height: IY1 - IY0 });\n      add(g, 'line', { class: 'axis', x1: X0, y1: IZ, x2: X1, y2: IZ });\n      add(g, 'text', { class: 'ta', x: X0 - 10, y: IZ + 6, 'text-anchor': 'end' }, 'AC in');\n      var n = three(r) ? 3 : 1;\n      for (var k = 0; k < n; k++) {\n        add(g, 'path', { class: k === 0 ? 'curve' : 'curve3', d: polyline(tr.filter(function (q, j) { return j % 4 === 0; }).map(function (q) { return [sx(q.t), IZ - ia * ac(q)[k] / pk]; })) });\n      }\n      if (n === 3) add(g, 'text', { class: 'tn halo', x: sx(2.2), y: IY0 + 18 }, 'L1');\n      y = IY1 + 14;\n    }\n    // The load's voltage.\n    var vmax = three(r) ? 600 : 350, OY0 = y, OY1 = y + (thy ? 120 : 100), OZ = thy ? (OY0 + OY1) / 2 : OY1 - 4;\n    var sy = function (v) { return OZ - v / vmax * (thy ? (OY1 - OY0) / 2 - 4 : OY1 - OY0 - 8); };\n    add(g, 'rect', { class: 'gbox', x: X0, y: OY0, width: X1 - X0, height: OY1 - OY0 });\n    add(g, 'line', { class: 'axis', x1: X0, y1: OZ, x2: X1, y2: OZ });\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: (OY0 + OY1) / 2 - 4, 'text-anchor': 'end' }, 'load');\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: (OY0 + OY1) / 2 + 14, 'text-anchor': 'end' }, 'volts');\n    var ticks = thy ? [-500, 0, 500] : three(r) ? [0, 300, 600] : [0, 300];\n    ticks.forEach(function (v) {\n      var yy = r1(sy(v));\n      add(g, 'line', { class: 'tick', x1: X1, y1: yy, x2: X1 + 4, y2: yy });\n      add(g, 'text', { class: 'ts', x: X1 + 7, y: yy + 5 }, num(v));\n    });\n    if (ask === 'out') askTag(g, (X0 + X1) / 2, (OY0 + OY1) / 2, 56, '?');\n    else {\n      if (p.cap && !thy) add(g, 'path', { class: 'faint', d: polyline(tr.filter(function (q, j) { return j % 4 === 0; }).map(function (q) { return [sx(q.t), sy(q.bare)]; })) });\n      add(g, 'path', { class: 'curve2', d: polyline(tr.filter(function (q, j) { return j % 2 === 0; }).map(function (q) { return [sx(q.t), sy(q.v)]; })) });\n    }\n    // The average: by the mode's rule, or the trace's own mean with a capacitor.\n    var avg = o.avg;\n    if (ask !== 'avg' && ask !== 'out' && ask !== 'peak') {\n      var ya = r1(sy(avg));\n      add(g, 'line', { class: 'avg', x1: X0, y1: ya, x2: X1, y2: ya });\n      add(g, 'text', { class: 'ts halo', x: X0 + 6, y: r1(ya + (avg > vmax * 0.8 ? 20 : -8)) }, 'average');\n    } else if (ask === 'avg' || ask === 'peak') askTag(g, X0 + 40, OY0 + 24, 52, '?', 32);\n    // The playhead.\n    var held = !!card.asking() || !!s.still || quiet(), tp = held && s.at != null ? +s.at : tcur;\n    if (ask !== 'out') {\n      var xc = r1(sx(K.clamp(tp, 0, TW))), at = tr[Math.round(K.clamp(tp, 0, TW) / DT)];\n      add(g, 'line', { class: 'cursor', x1: xc, y1: y0 - 2, x2: xc, y2: OY1 });\n      add(g, 'circle', { class: 'opt', cx: xc, cy: r1(sy(at.v)), r: 5.5 });\n    }\n    if (tri) { drawTriangle(g, s, 450, y0 + 34); return Math.max(OY1, y0 + 34 + 126 + (s.cover ? 60 : 36)); }\n    return OY1;\n  }\n  // Each rule with this step's numbers put in; its result lives in a readout (each number in one place).\n  var RULES = {\n    half: function (o, p) { return ['average = 0.318 × peak', ' = 0.318 × ' + num(cfg.V1 * Math.SQRT2)]; },\n    full: function (o, p) { return ['average = 0.637 × peak', ' = 0.637 × ' + num(cfg.V1 * Math.SQRT2)]; },\n    avg3: function (o, p) { return ['Vdc = 1.35 × VL', ' = 1.35 × ' + num(cfg.VL)]; },\n    alpha: function (o, p) { return ['Vdc = 1.35 × VL × cos α', ' = 1.35 × ' + num(cfg.VL) + ' × ' + K.fmt(Math.cos(p.alpha * Math.PI / 180), { decimals: 3 })]; },\n    peak: function (o, p) { return three(p.rect) ? ['DC ≈ 1.41 × V', ' = 1.41 × ' + num(cfg.VL)] : ['DC ≈ peak − 2 diode drops', ' = ' + num(cfg.V1 * Math.SQRT2) + ' − ' + num(2 * cfg.Vd)]; },\n    ripple: function (o, p) { return ['ripple ≈ I ÷ (f × C)', ' = ' + num(p.I) + ' ÷ (' + num(o.f) + ' × ' + num(p.C * 1e-6) + ')']; },\n    Q: function (o, p) { return ['Q = I × t', ' = ' + num(p.I) + ' × ' + num(o.gap / 1000)]; },\n    V: function (o, p) { return ['ripple = Q ÷ C', ' = ' + num(o.Q) + ' ÷ ' + num(p.C * 1e-6)]; },\n  };\n  function draw() {\n    if (!svg || !last) return;\n    var s = S(), ask = askOf(), p = last.p, o = last.o, tr = traces(p);\n    var held = card.asking() || !!s.still || quiet(), tp = held && s.at != null ? +s.at : tcur;\n    var at = tr[Math.round(K.clamp(tp, 0, TW) / DT)];\n    while (art.firstChild) art.removeChild(art.firstChild);\n    var g = add(art, 'g', {});\n    drawCircuit(g, s, p, o, ask, at);\n    var y = 176;\n    if (s.rule && RULES[s.rule]) {\n      var rl = RULES[s.rule](o, p), hide = !!ask;\n      add(g, 'text', { class: 'trule', x: 280, y: 190, 'text-anchor': 'middle' }, rl[0] + (hide ? ' = ?' : rl[1]));\n      y = 208;\n    }\n    var bottom = drawScope(g, s, p, o, ask, tr, y);\n    svg.setAttribute('viewBox', '0 8 560 ' + Math.ceil(bottom + 6 - 8));\n    var names = { half: 'one diode, a half-wave rectifier', bridge: 'a bridge of four diodes', three: 'a three-phase bridge of six diodes', thyristor: 'a three-phase bridge of six thyristors fired ' + num(p.alpha) + '° late' };\n    svg.setAttribute('aria-label', 'An AC supply feeds a load through ' + names[p.rect] + (p.cap && p.rect !== 'thyristor' ? ', with a smoothing capacitor across the load' : '') +\n      '. Below, a scope shows the AC going in and the voltage across the load over two cycles' + (ask ? '; part of it is the question.' : ', with a dashed line at its average.'));\n  }\n\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange(p) {\n    var s = S(), ask = askOf();\n    var want = s.controls || (p.rect === 'thyristor' ? ['alpha'] : p.cap ? ['C'] : ['cap']);\n    Object.keys(C).forEach(function (k) { vis(C[k], want.indexOf(k) >= 0 && k !== ask); });\n    var rs = s.readouts || [], any = false;\n    Object.keys(RO).forEach(function (k) { var on = rs.indexOf(k) >= 0; RO[k].el.style.display = on ? '' : 'none'; any = any || on; });\n    card.readouts.style.display = any ? '' : 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      C: deep({ min: 100, max: 10000, value: 1000 }, lesson.C),\n      alpha: deep({ min: 0, max: 90, step: 5, value: 0 }, lesson.alpha),\n      I: deep({ min: 0.5, max: 5, step: 0.5, value: 2 }, lesson.I),\n      V1: lesson.V1 || 230, VL: lesson.VL || 400, f: lesson.f || 50, Vd: lesson.Vd != null ? lesson.Vd : 0.7,\n    };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 8 560 392', width: '100%', role: 'img', 'aria-label': 'A rectifier' });\n    art = add(svg, 'g', {});\n    card.fig.appendChild(svg);\n    var E = [1, 2.2, 4.7], snaps = [];\n    for (var d = 100; d <= 1e5; d *= 10) E.forEach(function (m) { var v = Math.round(m * d); if (v >= cfg.C.min && v <= cfg.C.max) snaps.push(v); });\n    C.C = cfg.C.step ? K.control({ id: 'C', label: 'Capacitor C', min: cfg.C.min, max: cfg.C.max, step: cfg.C.step, value: cfg.C.value, fmt: ufmt, into: card.controls })\n      : K.control({ id: 'C', label: 'Capacitor C', min: cfg.C.min, max: cfg.C.max, value: cfg.C.value, log: true, snap: snaps, fmt: ufmt, into: card.controls });\n    C.alpha = K.control({ id: 'alpha', label: 'Firing angle α', min: cfg.alpha.min, max: cfg.alpha.max, step: cfg.alpha.step, value: cfg.alpha.value, fmt: function (v) { return K.fmt(v, { decimals: 0 }) + '°'; }, into: card.controls });\n    C.I = K.control({ id: 'I', label: 'Load current I', min: cfg.I.min, max: cfg.I.max, step: cfg.I.step, value: cfg.I.value, fmt: function (v) { return K.fmt(v, { decimals: 1 }) + ' A'; }, into: card.controls });\n    C.rect = K.choice({ id: 'rect', label: 'Rectifier', options: [{ value: 'half', label: '1 diode' }, { value: 'bridge', label: 'Bridge' }, { value: 'three', label: '3-phase' }, { value: 'thyristor', label: 'Thyristors' }], value: 'bridge', into: card.controls });\n    C.cap = K.toggle({ id: 'cap', label: 'Smoothing capacitor in', value: false, into: card.controls });\n    [['avg', 'Average DC', vfmt], ['peak', 'Smoothed DC, light load', vfmt], ['ripple', 'Ripple, I ÷ (f × C)', rfmt], ['f', 'Ripple frequency', function (v) { return K.fmt(v, { decimals: 0 }) + ' Hz'; }],\n      ['gap', 'Time between peaks', function (v) { return K.fmt(v, { decimals: v < 10 ? 2 : 1 }) + ' ms'; }], ['Q', 'Charge between peaks', function (v) { return num(v) + ' C'; }]].forEach(function (x) {\n      RO[x[0]] = K.readout({ id: x[0], label: x[1], fmt: x[2], into: card.readouts });\n    });\n    K.model(solve);\n    anim = K.anim({\n      button: false, into: card.controls,\n      step: function (dt) {\n        if (!last || card.asking() || S().still) return false;\n        tcur += dt * TW / PLAY;\n        if (tcur > TW) tcur -= TW;\n        draw();\n      },\n    });\n    K.update(function (p, o) {\n      last = { p: p, o: o };\n      arrange(p);\n      draw();\n      if (!card.asking() && !S().still && !quiet() && !anim.playing()) anim.play();\n    });\n\n    // Known answers, worked by hand.\n    var base = { rect: 'bridge', cap: false, C: 10000, alpha: 0, I: 2, open: 0 };\n    var at2 = function (x) { var q = {}; Object.keys(base).forEach(function (k) { q[k] = base[k]; }); Object.keys(x || {}).forEach(function (k) { q[k] = x[k]; }); return K.at(q); };\n    var tr2 = function (x) { var q = {}; Object.keys(base).forEach(function (k) { q[k] = base[k]; }); Object.keys(x || {}).forEach(function (k) { q[k] = x[k]; }); return traces(q); };\n    K.check('230 V mains peaks at 325 V; one diode averages 0.318 × 325 = 103 V, a bridge 0.637 × 325 = 207 V', function () {\n      return Math.abs(at2({ rect: 'half' }).avg - 103.4) < 0.1 && Math.abs(at2().avg - 207.2) < 0.1 && Math.abs(cfg.V1 * Math.SQRT2 - 325.3) < 0.05;\n    });\n    K.check('A three-phase bridge on 400 V averages 1.35 × 400 = 540 V (its bare bumps really do), and sits near 1.41 × 400 = 564 V smoothed at light load; thyristors at 60° give 270 V and at 90° nothing', function () {\n      var t3 = tr2({ rect: 'three' }), m = 0; t3.slice(0, 400).forEach(function (q) { m += q.bare; }); m /= 400;\n      var th = tr2({ rect: 'thyristor', alpha: 60 }), m2 = 0; th.slice(0, 400).forEach(function (q) { m2 += q.v; }); m2 /= 400;\n      return K.near(at2({ rect: 'three' }).avg, 540, 1e-9) && Math.abs(m - 540.2) < 0.5 && K.near(at2({ rect: 'three' }).peak, 564, 1e-9) &&\n        K.near(at2({ rect: 'thyristor', alpha: 60 }).avg, 270, 1e-6) && at2({ rect: 'thyristor', alpha: 90 }).avg === 0 && Math.abs(m2 - 270.1) < 1;\n    });\n    K.check('A bridge on 50 Hz ripples at 100 Hz: 2 A from 10 000 µF sags 2 ÷ (100 × 0.01) = 2 V (Q = 2 × 0.01 = 0.02 C); 1 A on 4700 µF about 2.1 V; doubling C halves it', function () {\n      var a = at2(), b = at2({ I: 1, C: 4700 });\n      return a.f === 100 && K.near(a.ripple, 2, 1e-9) && K.near(a.Q, 0.02, 1e-12) && Math.abs(b.ripple - 2.13) < 0.01 && K.near(at2({ C: 20000 }).ripple, 1, 1e-9) && at2({ rect: 'half' }).f === 50 && at2({ rect: 'three' }).f === 300;\n    });\n    K.check('On the negative half-cycle D2 and D3 carry the current, on the positive D1 and D4; one diode passes nothing on the negative half', function () {\n      var b = tr2(), h = tr2({ rect: 'half' });\n      return b[Math.round(15 / DT)].on.join() === '2,3' && b[Math.round(5 / DT)].on.join() === '1,4' && h[Math.round(15 / DT)].v === 0 && h[Math.round(5 / DT)].v > 300;\n    });\n    K.check('Smoothed, the trace sags no more than the ripple rule says (it errs a little high), the diodes conduct only near the peaks, and a 230 V bridge with 2 A on 10 000 µF reads about 323 V', function () {\n      var t = tr2({ cap: true, C: 1000 }), lo = Infinity, hi = 0, onCount = 0;\n      t.forEach(function (q) { lo = Math.min(lo, q.v); hi = Math.max(hi, q.v); if (q.on.length) onCount++; });\n      return hi - lo > 0 && hi - lo <= at2({ C: 1000 }).ripple + 1e-6 && onCount < t.length * 0.25 && Math.abs(at2({ cap: true }).avg - 323) < 0.6;\n    });\n    K.check('With D4 open, a bridge passes only the negative half (D2 and D3): no output on the positive half, 0.318 × 325 = 103 V average bare, and smoothed it tops up once a cycle, so it ripples at 50 Hz and sags for 20 ms; a 230 V bridge smoothed at light load reads 325 − 1.4 = 324 V', function () {\n      var b = tr2({ open: 4 }), sm = tr2({ open: 4, cap: true, C: 1000 }), tops = 0;\n      for (var k = 1; k < sm.length; k++) if (sm[k].on.length && !sm[k - 1].on.length) tops++;\n      return b[Math.round(5 / DT)].v === 0 && b[Math.round(15 / DT)].on.join() === '2,3' && Math.abs(at2({ open: 4 }).avg - 103.4) < 0.1 && at2({ open: 4 }).f === 50 &&\n        tops === 2 && Math.abs(tr2({ open: 2 })[Math.round(15 / DT)].v) === 0 && Math.round(at2().peak) === 324 && at2().f === 100;\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.C) return;\n    ['C', 'alpha', 'I'].forEach(function (k) { if (state[k] != null) C[k].set(state[k], true); });\n    C.rect.set(state.rect || 'bridge', true);\n    C.cap.set(!!state.cap, true);\n    tcur = state.at != null ? +state.at : 5;\n    if (!quiet() && !state.still && !(card && card.asking())) Promise.resolve().then(function () { if (anim && !anim.playing()) anim.play(); });\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: rectifier\n// Lesson i4, Rectifiers and smoothing: 230 V single-phase mains at 50 Hz (peak 325 V) and a 400 V three-phase supply,\n// the canvas's defaults (no LESSON needed). The panel works 0.318 × 325 = 103 V, 1.35 × 400 = 540 V, 1.41 × 400 = 564 V,\n// the 2 A on 10 000 µF ripple (2 V, now you 1 A on 4700 µF = 2.1 V) and α = 0°, 60°, 90°. So the card asks the 230 V\n// smoothed DC (324 V), 1 A on 1000 µF (10 V) and α = 30° (468 V). No step before a typed question shows a readout\n// its sliders could drive to that answer: the smoothing step has no readout, and the firing-angle step shows the rule\n// line's numbers and the falling average line, with no result readout. Q = CV's triangle carries the smoothing why.\n// Fixes after review (12 Dec): lit parts sit on a pale band (canvas); step 12 draws D4 open once answered (`open: 4`),\n// held at 15 ms so D2 and D3 light; step 2 names D1 and D4 on the positive half; step 9 says where α counts from.\nconst STEPS = [\n  { name: 'One diode', mode: 'explore', section: 1,\n    text: 'How do you get DC from AC? Put one diode in series with the load. A diode lets current through one way only.\\n\\nOn the positive half it conducts. On the negative half it blocks. So the load gets a bump, then a gap. This is a [[half-wave rectifier]]. Its average is only 0.318 of the peak.',\n    state: { rect: 'half', rule: 'half', readouts: ['avg'], controls: ['rect'] },\n    foot: '230 V mains peaks at 325 V. Each bump loses about 0.7 V in the diode.' },\n\n  { name: 'Four diodes, two at a time', mode: 'explore', section: 2,\n    text: 'How do you use the negative half too? Use four diodes in a square, a [[bridge rectifier]]. On the positive half, the supply\\'s left side is positive. D1 carries the current up to the + rail, and D4 brings it back. The other two face the wrong way, so they block.\\n\\nOn the next half, the pairs swap. So both halves reach the load the same way up. The average doubles to 0.637 of the peak.',\n    state: { rect: 'bridge', rule: 'full', readouts: ['avg'], controls: ['rect'] },\n    foot: 'Each path runs through two diodes, so you lose two 0.7 V drops: about 1.4 V.' },\n\n  { name: 'Which two now?', mode: 'quiz', section: 2,\n    task: 'The scope is frozen on the negative half. Which two diodes carry the current now?',\n    state: { rect: 'bridge', at: 15, still: true, ask: 'pair', controls: [] },\n    options: [\n      { label: 'D2 and D3', right: true, why: 'Right. The supply\\'s right-hand side is positive now. D2 takes the current up to the + rail, and D3 brings it back.' },\n      { label: 'D1 and D4', why: 'Those two carry the positive half. Now the supply has swapped ends. So D1 and D4 face the wrong way, and they block.' },\n      { label: 'D1 and D2', why: 'Both of those lead up to the + rail. The current needs one diode up to the + rail and one back from the − rail.' }],\n    why: 'On the negative half, the supply\\'s right-hand side is positive. D2 carries the current up to the + rail. It flows down through the load, and D3 brings it back. So **D2 and D3** conduct.',\n    foot: 'Every diode here points up, towards the + rail along the top.' },\n\n  { name: 'Six diodes, six bumps', mode: 'explore', section: 3,\n    text: 'What about a three-phase supply? Use six diodes, a pair on each line. At each moment, the diode on the most positive line feeds the + side. The one on the most negative line takes the current back.\\n\\nEach line takes a turn as most positive, and a turn as most negative. So the pair changes six times a cycle, and you get six bumps. The rule: `Vdc = 1.35 × VL`. Read it as DC volts equal 1.35 times the line voltage.',\n    state: { rect: 'three', rule: 'avg3', readouts: ['avg'], controls: ['rect'] },\n    foot: 'Example: 400 V between any two lines. Shallow dips need less smoothing.' },\n\n  { name: 'Smoothing', mode: 'explore', section: 4,\n    text: 'How do you turn bumps into steady DC? Put a capacitor across the load. It charges at each peak, then feeds the load until the next one. As it feeds the load, its voltage sags. That sag is the [[ripple]].\\n\\nBetween peaks, the load draws some charge, Q, from the capacitor. Cover V in `Q = CV`: the sag is `V = Q ÷ C`. So a bigger C sags less. More load current takes more charge, so it sags more.',\n    state: { rect: 'bridge', cap: true, C: 470, I: 2, triangle: 'QCV', cover: 'V', controls: ['C', 'I'] },\n    foot: 'Safety: a capacitor can stay charged after switch-off. Isolate the supply. Wait for it to discharge, or discharge it safely. Then prove it dead with a meter.' },\n\n  { name: 'Near the peak', mode: 'quiz', section: 4,\n    task: 'A 230 V single-phase bridge has a big capacitor and a light load. About what DC does the load see?',\n    state: { rect: 'bridge', cap: true, C: 10000, I: 0.5, ask: 'out', readouts: ['peak'], controls: [] },\n    answer: { value: 324, unit: 'V', decimals: 0, accept: [323, 325], slips: [\n      { value: 207, why: 'That is the average of the bare bumps. The capacitor fills the dips, so the DC rides up near the peak.' },\n      { value: 230, why: 'That is the RMS figure, the supply\\'s rated voltage. The capacitor charges to the peak of each wave, which is higher.' },\n      { value: 163, why: 'That divides 230 by √2. The peak is bigger than the RMS, so multiply: √2 × 230.' },\n      { value: 103, why: 'That is one diode\\'s average, with no capacitor. A bridge with a capacitor holds the DC near the peak.' }] },\n    hint: 'With a light load, the capacitor holds the DC near the peak. The peak is √2, about 1.414, times the RMS voltage.',\n    why: '1. With a light load, the capacitor holds the DC near the peak.\\n2. Find the peak: √2 × 230 = 325 V.\\n3. Take off 1.4 V for the two diodes: DC ≈ **324 V**.',\n    foot: 'Example values: a 10 000 µF capacitor feeding a 0.5 A load.' },\n\n  { name: 'Working out the ripple', mode: 'explore', section: 5,\n    text: 'How big is the sag? The rule: `ripple ≈ I ÷ (f × C)`. Read it as: ripple volts are about the load amps, divided by the ripple frequency times the farads. Say a 50 Hz single-phase bridge feeds 2 A from 10 000 µF.\\n1. Change C to farads: C = 0.01 F.\\n2. A bridge on 50 Hz ripples at 100 Hz: ripple ≈ 2 ÷ (100 × 0.01).\\n3. Multiply the bottom: ripple ≈ 2 ÷ 1.\\n4. Divide: ripple ≈ **2 V**.',\n    state: { rect: 'bridge', cap: true, C: 10000, I: 2, rule: 'ripple', readouts: ['f', 'ripple'], controls: [] },\n    foot: 'A 2 V sag is too small to see on a 325 V scale, so read it in the readout.' },\n\n  { name: 'Now you: a smaller capacitor', mode: 'quiz', section: 5,\n    task: 'Now you. The same 50 Hz bridge feeds a 1 A load from 1000 µF. About how much ripple is there?',\n    state: { rect: 'bridge', cap: true, C: 1000, I: 1, rule: 'ripple', ask: 'ripple', readouts: ['ripple'], controls: [] },\n    answer: { value: 10, unit: 'V', decimals: 0, slips: [\n      { value: 20, why: 'That uses 50 Hz, the supply\\'s frequency. A single-phase bridge gives two bumps each cycle, so f is 100 Hz.' },\n      { value: 1, why: 'That uses 0.01 F, the last capacitor. 1000 µF is ten times smaller: 0.001 F.' },\n      { value: 0.1, why: 'That takes 1000 µF as 0.1 F. A microfarad is a millionth of a farad, so 1000 µF is 0.001 F.' }] },\n    hint: 'Put C in farads first: 1000 µF = 0.001 F. A bridge on 50 Hz ripples at 100 Hz.',\n    why: '1. Change C to farads: C = 0.001 F.\\n2. Put in the numbers: ripple ≈ 1 ÷ (100 × 0.001).\\n3. Multiply the bottom: ripple ≈ 1 ÷ 0.1.\\n4. Divide: ripple ≈ **10 V**.',\n    foot: 'Example values, on the same 230 V, 50 Hz mains.' },\n\n  { name: 'Fire later', mode: 'explore', section: 6,\n    text: 'How do you turn the DC up and down? Swap the six diodes for thyristors. A thyristor blocks until a pulse on its gate fires it. The [[firing angle]], α, is how long you wait to fire it, in degrees. You count from the moment a plain diode would start to conduct.\\n\\nFire later, and each bump starts later. It then runs on past the top of its wave, where the volts are lower. So the average DC falls. The rule: `Vdc = 1.35 × VL × cos α`. At 60°, cos α = 0.5, so the DC halves.',\n    state: { rect: 'thyristor', alpha: 0, rule: 'alpha', controls: ['alpha'] },\n    foot: 'The rule holds when the load keeps its current steady, as a big coil does.' },\n\n  { name: 'Fired at 30°', mode: 'quiz', section: 6,\n    task: 'The thyristors now fire at 30°, on the same 400 V supply. What is the average DC?',\n    state: { rect: 'thyristor', alpha: 30, rule: 'alpha', ask: 'avg', readouts: ['avg'], controls: [] },\n    answer: { value: 468, unit: 'V', decimals: 0, accept: [470], slips: [\n      { value: 360, why: 'That takes a third off, as if the DC fell in a straight line to 90°. It follows cos α, and cos 30° is 0.866.' },\n      { value: 270, why: 'That uses 0.5, which is sin 30°, or cos 60°. The rule uses cos, and cos 30° is 0.866. So the DC falls much less.' },\n      { value: 83, why: 'That takes cos 30 with the calculator in radians. Set it to degrees: cos 30° = 0.866.' },\n      { value: 540, why: 'That is firing at 0°, where cos α = 1. At 30° the thyristors wait a little, so the DC is a little lower.' }] },\n    hint: 'Use Vdc = 1.35 × VL × cos α. With a calculator in degrees, cos 30° = 0.866.',\n    why: '1. Write the rule: Vdc = 1.35 × 400 × cos 30°.\\n2. Put in cos 30°: Vdc = 1.35 × 400 × 0.866.\\n3. Multiply the first two: Vdc = 540 × 0.866.\\n4. Multiply: Vdc ≈ **468 V**.',\n    foot: 'Set your calculator to degrees before you take cos 30°.' },\n\n  { name: 'Put it together', mode: 'synthesise', section: 4,\n    text: 'Put it together. Try each rectifier, with the capacitor in and out. On 50 Hz mains, one diode ripples at 50 Hz. A single-phase bridge ripples at 100 Hz, and six diodes at 300 Hz.\\n\\nMore bumps a second leave less time to sag. So the same capacitor smooths better. The capacitor also lifts the DC towards the peak.',\n    read: 'Put it together. On 50 Hz mains, one diode ripples at 50 Hz. A single-phase bridge ripples at 100 Hz, and six diodes at 300 Hz.\\n\\nMore bumps a second leave less time to sag. So the same capacitor smooths better. The capacitor also lifts the DC towards the peak.',\n    state: { rect: 'bridge', cap: true, C: 2200, I: 2, alpha: 30, controls: ['rect', 'cap'], readouts: ['avg', 'f'] },\n    foot: 'Pick Thyristors, and they fire at 30°, with no capacitor.' },\n\n  { name: 'Ripple at 50 Hz', mode: 'quiz', section: 4,\n    task: 'A single-phase bridge on 50 Hz mains ripples at 50 Hz. What is the fault?',\n    state: { rect: 'bridge', cap: true, C: 1000, I: 2, open: 4, at: 15, ask: 'pair', controls: [] },\n    options: [\n      { label: 'A diode has gone open', right: true, why: 'Right. An open diode breaks one half\\'s path. Only one bump a cycle gets through, so the bridge works as half-wave.' },\n      { label: 'The capacitor is too small', why: 'A small capacitor sags more, so the ripple gets bigger. But the bumps still come 100 times a second. So it still ripples at 100 Hz.' },\n      { label: 'Nothing, 50 Hz is normal', why: 'That uses the supply\\'s frequency. A single-phase bridge gives two bumps each cycle. So on 50 Hz mains, a healthy one ripples at 100 Hz.' }],\n    why: 'A healthy single-phase bridge gives two bumps a cycle: 100 Hz ripple on 50 Hz mains. Here one bump a cycle is missing. So one half\\'s path is broken, most likely by **an open diode**. Isolate and discharge first. On diode test, it reads open both ways.',\n    foot: 'Example values: a 1000 µF capacitor feeding a 2 A load.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Bridge rectifier and smoothing",
+  "brief": "The one thing you should see is the dips fill in when you make the smoothing capacitor bigger.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "230 V mains peaks at 325 V; one diode averages 0.318 × 325 = 103 V, a bridge 0.637 × 325 = 207 V",
+     "ok": true
+    },
+    {
+     "label": "A three-phase bridge on 400 V averages 1.35 × 400 = 540 V (its bare bumps really do), and sits near 1.41 × 400 = 564 V smoothed at light load; thyristors at 60° give 270 V and at 90° nothing",
+     "ok": true
+    },
+    {
+     "label": "A bridge on 50 Hz ripples at 100 Hz: 2 A from 10 000 µF sags 2 ÷ (100 × 0.01) = 2 V (Q = 2 × 0.01 = 0.02 C); 1 A on 4700 µF about 2.1 V; doubling C halves it",
+     "ok": true
+    },
+    {
+     "label": "On the negative half-cycle D2 and D3 carry the current, on the positive D1 and D4; one diode passes nothing on the negative half",
+     "ok": true
+    },
+    {
+     "label": "Smoothed, the trace sags no more than the ripple rule says (it errs a little high), the diodes conduct only near the peaks, and a 230 V bridge with 2 A on 10 000 µF reads about 323 V",
+     "ok": true
+    },
+    {
+     "label": "With D4 open, a bridge passes only the negative half (D2 and D3): no output on the positive half, 0.318 × 325 = 103 V average bare, and smoothed it tops up once a cycle, so it ripples at 50 Hz and sags for 20 ms; a 230 V bridge smoothed at light load reads 325 − 1.4 = 324 V",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "C",
+    "alpha",
+    "I",
+    "rect",
+    "cap"
+   ],
+   "readouts": [
+    "avg",
+    "peak",
+    "ripple",
+    "f",
+    "gap",
+    "Q"
+   ],
+   "outputs": [
+    "avg",
+    "peak",
+    "ripple",
+    "f",
+    "gap",
+    "Q"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "One diode",
+      "Four diodes, two at a time",
+      "Which two now?",
+      "Six diodes, six bumps",
+      "Smoothing",
+      "Near the peak",
+      "Working out the ripple",
+      "Now you: a smaller capacitor",
+      "Fire later",
+      "Fired at 30°",
+      "Put it together",
+      "Ripple at 50 Hz"
+     ],
+     "value": 0
+    },
+    {
+     "id": "C",
+     "kind": "control",
+     "label": "Capacitor C",
+     "min": 100,
+     "max": 10000,
+     "step": null,
+     "log": true,
+     "value": 1000,
+     "shown": false,
+     "snap": [
+      100,
+      220,
+      470,
+      1000,
+      2200,
+      4700,
+      10000
+     ]
+    },
+    {
+     "id": "alpha",
+     "kind": "control",
+     "label": "Firing angle α",
+     "min": 0,
+     "max": 90,
+     "step": 5,
+     "log": false,
+     "value": 0,
+     "shown": false
+    },
+    {
+     "id": "I",
+     "kind": "control",
+     "label": "Load current I",
+     "min": 0.5,
+     "max": 5,
+     "step": 0.5,
+     "log": false,
+     "value": 2,
+     "shown": false
+    },
+    {
+     "id": "rect",
+     "kind": "choice",
+     "label": "Rectifier",
+     "options": [
+      "half",
+      "bridge",
+      "three",
+      "thyristor"
+     ],
+     "labels": [
+      "1 diode",
+      "Bridge",
+      "3-phase",
+      "Thyristors"
+     ],
+     "value": "half",
+     "index": 0,
+     "shown": true
+    },
+    {
+     "id": "cap",
+     "kind": "toggle",
+     "label": "Smoothing capacitor in",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc6",
+     "answer": 324,
+     "accept": [
+      323,
+      325
+     ],
+     "ok": true
+    },
+    {
+     "id": "kc8",
+     "answer": 10,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc10",
+     "answer": 468,
+     "accept": [
+      470
+     ],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 5
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:56:04.961Z",
+  "applied": [
+   {
+    "path": "practice.text",
+    "problem": "The safety line never says to let the capacitor discharge or to prove dead with a meter; and the 100 Hz ripple, 50 Hz fault sign and f = twice the supply rules hold for a single-phase bridge only (a three-phase bridge gives six bumps a cycle)."
+   }
+  ],
+  "notes": [
+   {
+    "path": "explain.text",
+    "problem": "Section 5 states the ripple rule, then derives it in three steps from the Q = It and Q = CV triangles before applying it. Each step and the arithmetic are right, but the one-line rule alone is the simplest method; left as is because the picture's steps follow the same working."
+   },
+   {
+    "path": "interactive.numbers",
+    "problem": "230 V and 325 V are textbook-certain UK mains values with no source; 325 V comes from 1.414 while the practice uses 1.41 × 230 = 324 V. Both are right to their rounding; no change."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

@@ -1,0 +1,471 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Digital circuits and systems
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i6 "Flip-flops and clocks" — A loop of gates can hold one bit, and a clock makes a flip-flop copy its input only at the rising edge. [process]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i7 Registers, counters and processors — Flip-flops in a row make registers and counters stepped by the clock, and with an ALU, memory and buses the same parts make a processor.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "Devices that remember something about the history of their inputs are said to have state."
+[R2] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "The behavior when the button is pushed depends on what has happened in the past: odd numbered pushes turn the light on, even numbered pushes turn the light off."
+[R3] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "A combinational device can’t exhibit this behavior since its outputs depends only on the current values of the input."
+[R4] Sequential Logic – Stephen Marz — https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic
+    "When we make S=1, the output becomes 1. When we make R=1, the output becomes 0. If S=0 and R=0, then the output remembers the previous operation."
+[R5] The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch
+    "Otherwise, making S=1 and R=0 “sets” the multivibrator so that Q=1 and not-Q=0. Conversely, making R=1 and S=0 “resets” the multivibrator in the opposite state."
+[R6] The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch
+    "When S and R are both equal to 0, the multivibrator’s outputs “latch” in their prior states."
+[R7] The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch
+    "I say “supposed to” because making both the S and R inputs equal to 1 results in both Q and not-Q being 0."
+[R8] The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch
+    "Notice, however, that this circuit performs much the same function as the S-R latch."
+[R9] The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch
+    "Note how the same multivibrator function can be implemented in ladder logic, with the same results:"
+[R10] Motor Control Circuits | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/motor-control-circuits
+    "Continuous motor operation with a momentary “start” switch is possible if a normally-open “seal-in” contact from the contactor is connected in parallel with the start switch"
+[R11] Motor Control Circuits | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/motor-control-circuits
+    "Now, if either forward or reverse circuits are latched, they may be “unlatched” by momentarily pressing the “Stop” pushbutton"
+[R12] Sequential Logic – Stephen Marz — https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic
+    "When E=0, the latch remembers the previous value regardless of D. When E=1, the latch takes whatever value is in D."
+[R13] Sequential Logic – Stephen Marz — https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic
+    "A flip-flop requires a certain transition from 0 to 1 (rising edge) or from 1 to 0 (falling edge)."
+[R14] Sequential Logic – Stephen Marz — https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic
+    "A rising-edge means that a pin went from 0 to 1. A falling-edge means that a pin went from 1 to 0."
+[R15] Edge-triggered Latches: Flip-Flops | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/edge-triggered-latches-flip-flops
+    "Whenever we enable a multivibrator circuit on the transitional edge of a square-wave enable signal, we call it a flip-flop instead of a latch."
+[R16] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "The overall operation of the register is simple: At the rising 0-to-1 transition of the clock input, the register samples the value of the D input and stores that value until the next rising clock edge."
+[R17] Edge-triggered Latches: Flip-Flops | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/edge-triggered-latches-flip-flops
+    "it only responds to the D input during that brief moment of time when the enable signal changes, or transitions, from low to high."
+[R18] ECE 394 Lab 3: Sequential Circuits — NJIT — http://ecelabs.njit.edu/ece394/lab3.php
+    "Hence the edge-triggered D flip-flop senses the input data present at the rising edge of the clock and provides a corresponding output."
+[R19] ECE 394 Lab 3: Sequential Circuits — NJIT — http://ecelabs.njit.edu/ece394/lab3.php
+    "The output can only change at the rising clock edge."
+[R20] Edge-triggered Latches: Flip-Flops | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/edge-triggered-latches-flip-flops
+    "Let’s compare timing diagrams for a normal D latch versus one that is edge-triggered:"
+[R21] The J-K Flip-Flop | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/j-k-flip-flop
+    "Essentially, this is a modified version of an S-R flip-flop with no “invalid” or “illegal” output state."
+[R22] The J-K Flip-Flop | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/j-k-flip-flop
+    "When both J and K inputs are activated, and the clock input is pulsed, the outputs (Q and not-Q) will swap states."
+[R23] Digital Logic And Computing Systems — University of Florida — https://eel3701.ece.ufl.edu/assets/lecture/DL3701-Fall-2025-04-Sequential-Circuits-FlipFlops-Register-Memory.pdf
+    "J = K = 1 cause Q to toggle (0->1 and vice-versa)"
+[R24] The J-K Flip-Flop | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/j-k-flip-flop
+    "There is no such thing as a J-K latch, only J-K flip-flops."
+[R25] Digital Logic And Computing Systems — University of Florida — https://eel3701.ece.ufl.edu/assets/lecture/DL3701-Fall-2025-04-Sequential-Circuits-FlipFlops-Register-Memory.pdf
+    "A circuit is called sequential synchronous if all flipflops are triggered with the same clock"
+[R26] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "if biased alternately in the saturation and cut-off regions, then it is being used as a switch, allowing current to flow or not to flow in other parts of the circuit."
+[R27] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "Driving it in either cutoff or saturation mode, the transistor can create the binary on/off effect of a switch."
+[R28] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "Here a high voltage into the base will turn the transistor on, which will effectively connect the collector to the emitter."
+[R29] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "Either input can turn on the load but both need to be off for the load to be off. This is referred to as an “OR” logic function."
+[R30] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "Either input can turn off the load but both need to be on for the load to be on. This is referred to as an “AND” logic function."
+[R31] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "If either transistor is turned off, then the output at the second transistor's collector will be pulled low."
+[R32] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Parallel contacts are equivalent to an OR gate."
+[R33] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Series contacts are equivalent to an AND gate."
+[R34] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Normally-closed contacts are equivalent to a NOT gate (inverter)."
+[R35] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "If we take our OR function and invert each “input” through the use of normally-closed contacts, we will end up with a NAND function."
+[R36] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Likewise, if we take our AND function and invert each “input” through the use of normally-closed contacts, we will end up with a NOR function:"
+[R37] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "In the NAND circuit, the two nMOS transistors are in series. When the inputs are both HIGH, both of the nMOS transistors are ON, providing a low-resistance path from the output to ground, as desired."
+[R38] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "Opposite the definition of the AND gate, the NAND gate has a LOW output when both of its inputs are HIGH, and a HIGH output when either of its inputs is LOW."
+[R39] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "A true AND or OR gate is constructed by driving an inverter circuit with the output of a NAND or NOR gate, respectively."
+[R40] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "The NAND gate can be created by putting a NOT gate on the output side of an AND gate"
+[R41] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "A NOR gate can be made by putting a NOT gate on the output side of an OR gate"
+[R42] Gates & Logic - CS 3410 - Cornell: Computer Science — https://www.cs.cornell.edu/courses/cs3410/2025sp/notes/logic.html
+    "Truth tables have one column per input, and they have one row for every combination of input values."
+[R43] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "A NOT gate simply inverts the logical value of its input."
+[R44] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An AND gate outputs a 0 unless both its inputs are 1."
+[R45] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An OR gate outputs a 1 whenever either, or both, of its inputs are 1."
+[R46] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An XOR gate outputs a 1 whenever either, but not both, of its inputs is a 1."
+[R47] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "As the equivalence name implies, this gate outputs 1 only when both inputs match."
+[R48] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "NAND and NOR gates possess a special property: they are universal. That is, given enough gates, either type of gate is able to mimic the operation of any other gate type."
+[R49] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "First, we construct a NOT gate. To do this, simply connect the signal to both inputs of a NAND gate"
+[R50] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "To make the AND function from NAND gates, all that is needed is an inverter (NOT) stage on the output of a NAND gate."
+[R51] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "For example, it is possible to build a circuit exhibiting the OR function using three interconnected NAND gates."
+[R52] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "One of the interesting properties about NAND gates is that it is possible to build AND, OR, and NOT gates from them."
+[R53] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "That is, the NAND gate is sufficient to implement any Boolean function."
+[R54] Logic circuits | IEEE Technology Navigator — http://technav.ieee.org/topic/logic-circuits
+    "Combinational logic circuits produce outputs that depend only on the current input values, with no memory of previous states."
+[R55] Adder Circuits - CMSC 250 — University of Maryland — https://www.math.umd.edu/~immortal/CMSC250/notes/adders.pdf
+    "Observe that the result in the 1’s place is the same as XORing the starting bits and the result in the 2’s place is the same as ANDing the starting bits."
+[R56] Binary Adders — KFUPM — http://faculty.kfupm.edu.sa/COE/amindin/eCOE200/Lesson3_2.pdf
+    "Thus, the HA can be implemented using one XOR gate and one AND gate as shown in the Figure."
+[R57] Combinational Logic Circuits — Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-clogic.html
+    "The sum is simply the XOR of the two inputs, and the carry is the AND of the two inputs."
+[R58] Binary Adders — KFUPM — http://faculty.kfupm.edu.sa/COE/amindin/eCOE200/Lesson3_2.pdf
+    "Thus the full adder can be implemented using two half adders and an OR gate as shown in the Figure."
+[R59] Combinational Logic Circuits — Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-clogic.html
+    "You can see that it is implemented using two half adders and an OR gate."
+[R60] Combinational Logic Circuits — Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-clogic.html
+    "Thus, each full adder handles one bit (often referred to as a “slice”) of the total width of the values being added, and the carry “ripples” from the lowest-order place to the highest-order."
+[R61] Binary Adders — KFUPM — http://faculty.kfupm.edu.sa/COE/amindin/eCOE200/Lesson3_2.pdf
+    "The disadvantage of the ripple-carry adder is that it can get very slow when one needs to add many bits."
+[R62] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "An electronic multiplexer can be considered as a multiple-input, single-output switch i.e. digitally controlled multi-position switch."
+[R63] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "Demultiplexers take one data input and a number of selection inputs, and they have several outputs."
+[R64] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "They forward the data input to one of the outputs depending on the values of the selection inputs."
+[R65] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "Decoder with enable input can function as demultiplexer."
+[R66] Lecture Notes - Unit 5 — Oakland University — https://www.secs.oakland.edu/~llamocca/Courses/ECE2700/Notes%20-%20Unit%205.pdf
+    "A demultiplexer performs the opposite operation of the multiplexers."
+[R67] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "Decoding is necessary in applications such as data multiplexing, 7 segment display and memory address decoding."
+[R68] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "Encoders perform exactly reverse operation than decoder."
+[R69] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "An encoder has M input and N output lines. Out of M input lines only one is activated at a time and produces equivalent code on output N lines."
+[R70] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "the subtraction is nothing but an addition; that is, A – B is the same as A + two’s complement of B."
+[R71] Two’s complement – Clayton Cafiero — https://www.uvm.edu/~cbcafier/cs2210/content/03_bits_bytes_words/twos_complement.html
+    "With this representation, we don’t need two different circuits to perform addition and subtraction."
+[R72] 250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah — https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf
+    "Two voltage levels – high and low (1 and 0, true and false) Hence, the use of binary arithmetic/logic in all computers"
+[R73] 250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah — https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf
+    "A transistor is a 3-terminal device that acts as a switch"
+[R74] Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University — https://e115.engr.ncsu.edu/hardware/binary
+    "Think of a computer memory as a whole bunch of electronic switches that are either off or on. When a switch is off, this represents the number 0, or the condition “false”."
+[R75] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "Circuits that include both combinational logic and memory components are called sequential logic."
+[R76] "Modular Electronics Learning (ModEL) project" — Tony Kuphaldt — http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf
+    "Each input channel has its own optocoupler, writing to its own unique memory register bit inside the PLC’s memory."
+[R77] "Modular Electronics Learning (ModEL) project" — Tony Kuphaldt — http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf
+    "Each cycle begins with the PLC’s processor reading the electrical states at the input terminals and updating input registers in its memory to reflect those electrical states."
+Notes (claims, and the sources that support them):
+- A device that remembers the history of its inputs has state; the light that turns on at odd pushes and off at even pushes is an example. [R1][R2][R3]
+- An S-R latch is set by S (output 1), reset by R (output 0), and holds its last value when both are 0; S and R both 1 is not allowed. [R4][R5][R6][R7]
+- A relay seal-in circuit does much the same job as an S-R latch: the contact in parallel with the start button latches the coil on, and Stop unlatches it. [R8][R9][R10][R11]
+- A D latch follows D while its enable is high and holds its value when the enable is low. [R12]
+- A flip-flop responds only to an edge, a rising edge being a change from 0 to 1. [R13][R14][R15]
+- A positive-edge D flip-flop picks up the input at the instant the clock goes from low to high, and its output can only change at that rising edge. [R16][R17][R18][R19][R20]
+- A J-K flip-flop has no invalid state and toggles when J and K are both 1 on a clock pulse. [R21][R22][R23][R24]
+- A circuit is synchronous when all its flip-flops share one clock. [R25]
+- A transistor used as a switch is driven between saturation and cut-off, so current either flows or it does not. [R26][R27][R28]  (from an idea this one builds on)
+- Two transistor switches in parallel make an OR (either one turns the load on); in series they make an AND (both must be on). [R29][R30][R31]  (from an idea this one builds on)
+- In relay contacts, parallel contacts act as OR, series contacts as AND, and a normally-closed contact as NOT. [R32][R33][R34]  (from an idea this one builds on)
+- Inverting each input with normally-closed contacts turns an OR into a NAND and an AND into a NOR. [R35][R36]  (from an idea this one builds on)
+- In a CMOS NAND gate two nMOS transistors sit in series, so the output is pulled low only when both inputs are high. [R37][R38]  (from an idea this one builds on)
+- An AND gate is a NAND followed by an inverter, and an OR gate is a NOR followed by an inverter. [R39][R40][R41]  (from an idea this one builds on)
+- A truth table has one row for every combination of inputs; NOT, AND, OR, XOR and XNOR each have a one-line rule. [R42][R43][R44][R45][R46][R47]  (from an idea this one builds on)
+- NAND is universal: a NAND with its inputs joined is a NOT, a NAND then a NOT is an AND, and three NANDs make an OR. [R48][R49][R50][R51][R52][R53]  (from an idea this one builds on)
+- A combinational circuit's outputs depend only on its present inputs and it has no memory. [R54][R3]  (from an idea this one builds on)
+- A half adder gives the sum with an XOR gate and the carry with an AND gate. [R55][R56][R57]  (from an idea this one builds on)
+- A full adder also takes the carry from the column before; it can be built from two half adders and an OR gate. [R58][R59]  (from an idea this one builds on)
+- Each full adder handles one bit slice of the numbers being added, and its carry ripples from the lowest place to the highest, so a row of them adds longer numbers. [R60]  (from an idea this one builds on)
+- A ripple-carry adder can get slow when many bits are added, because a carry may have to pass through every stage. [R61]  (from an idea this one builds on)
+- A multiplexer is a digitally controlled multi-position switch; a demultiplexer sends one input to one of several outputs, and a decoder with an enable input can act as one. [R62][R63][R64][R65][R66]  (from an idea this one builds on)
+- A decoder turns a binary code into one active line (used for 7-segment displays and memory addressing); an encoder does the reverse. [R67][R68][R69]  (from an idea this one builds on)
+- Subtraction can use the same adder, because subtracting B is the same as adding the two's complement of B. [R70][R71]  (from an idea this one builds on)
+- Digital circuits work with two voltage levels, high and low, called 1 and 0, which is why computers use binary. [R72]  (whole topic)
+- A transistor acts as a switch, and driven fully on or fully off it gives the on/off effect of a switch. [R73][R26][R27]  (whole topic)
+- A computer's memory can be pictured as many electronic switches, each off (0) or on (1). [R74]  (whole topic)
+- A combinational circuit's output depends only on its current inputs; a sequential circuit keeps a history of its inputs, its state. [R54][R1][R75][R3]  (whole topic)
+- A PLC reads each input into one bit of its memory, then each scan runs the program and updates the outputs. [R76][R77]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i6",
+ "title": "Flip-flops and clocks",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is Q copying D only at the instant the clock rises from 0 to 1, and staying flat in between, when you change D and step the clock.",
+  "title": "Clock edges and a held bit",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "The card steps through one canvas in four scenes.\n\nFirst, a light with one push-button and a count of pushes. The light comes on at odd pushes and goes off at even ones.\n\nSecond, a start-stop rung beside an SR latch. The rung has Start and Stop buttons, a contactor coil, and its seal-in contact in parallel with Start. The latch is two NOR gates, each one’s output wired to an input of the other. Lines carrying 1 are lit and labelled 1. Lines carrying 0 are dim and labelled 0. Press S and not-Q drops to 0 first, then Q rises to 1. Let go of S and the lit line from Q into the bottom gate holds it. That line does the job of the seal-in contact.\n\nThird, a timing diagram. The clock, D and Q are drawn as lines against time, one under another. Each rising edge of the clock has a small arrow. A switch sets D to 0 or 1, and a Clock button steps the clock on by one cycle. Q copies D only at a rising edge, so flipping D between edges leaves Q flat. One step shows a D latch instead, with an enable line E in place of the clock. While E is 1, Q follows every change of D. On a quiz step the diagram stops just before a rising edge, with a ? on Q.\n\nFourth, the same diagram with J and K switches in place of D. With both at 1, Q flips at every rising edge.\n\nThe rule, step by step. At each rising edge, the flip-flop looks at its inputs once. A D flip-flop sets Q to D. A JK flip-flop looks at J and K. J alone at 1 sets Q to 1. K alone at 1 sets Q to 0. Both at 0 keep Q as it is. Both at 1 flip it. Between edges, nothing the inputs do reaches Q. In the worked example, Q starts at 0. D is 1, 1 and 0 at three rising edges, with a dip between the first two. So Q goes 0, 1, 1, 0.",
+  "ignores": "Every line switches from 0 to 1 at once. Real signals take a short time to rise and fall, and real gates take a short time to respond. Textbooks add that D must stay steady for a moment either side of the edge. Otherwise Q may not be what you expect. The clock is stepped by hand here. A real clock runs by itself at a steady rate. The rung is drawn as logic only. Contact bounce and the time a coil takes to pull in are left out.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Logic levels, low and high",
+    "value": "0 and 1",
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Latch at the start, Q and not-Q",
+    "value": "0 and 1",
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: rising edges read",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: Q at the start",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: D at the three rising edges",
+    "value": "1, 1 and 0",
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: Q after each edge",
+    "value": "0, 1, 1, 0",
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: Q after both edges",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "JK example: J and K",
+    "value": "1 and 1",
+    "kind": "assumed"
+   },
+   {
+    "label": "JK example: Q after three edges",
+    "value": "0, 1, 0, 1",
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A circuit can remember one bit, a single 0 or 1. It does it with a loop that feeds its output back in. Your start-stop circuit works this way. Add a clock, and the bit can change only at set moments: the clock’s edges.\n\n**1. A circuit that remembers**\nThink of a light with one push-button. Odd pushes turn it on, even pushes turn it off.[^2] Every push is the same press. So the circuit has to remember whether the light is on now.\nThe gates and adders you have met cannot do that. Their output depends only on their inputs at this moment.[^3] Every push gives them the same inputs, so they would give the same answer every time.\nGates can be made to remember with a loop. Part of the output is fed back in, so the circuit holds what happened before. A circuit with gates and memory together is called sequential.[^4]\n\n**2. Your start-stop circuit already remembers**\nYou know why a contactor stays in after you let go of Start. Its own normally-open contact, in parallel with Start, keeps the coil fed.[^5] Pressing Stop breaks that feed, and the coil drops out.[^6] That loop is a memory.\nA circuit that holds a 1 or a 0 like this is a [[latch]]. Its output is called Q. Input S, for set, makes Q = 1. Input R, for reset, makes Q = 0. With S and R both at 0, Q stays as it was.[^7]\nSo Start is S, Stop is R, and the coil being in is Q = 1. Your circuit does much the same job as an SR latch.[^8]\nThe rule to remember: S sets, R resets, neither holds.\n\n**3. The same loop, built from two gates**\nHow can gates hold a bit? You can use a latch with just the rule above. This part shows why it works. Textbooks use two NOR gates, each one feeding an input of the other. A NOR gate gives 1 only when both its inputs are 0. The top gate gives Q, and R goes into it. The bottom gate gives not-Q, the opposite of Q, and S goes into it.\nStart reset: Q = 0, not-Q = 1.\n1. Press S. The bottom gate has a 1 in, so it gives 0: Q = 0, not-Q = 0.\n2. Let the top gate react. It sees R = 0 and not-Q = 0, so it gives 1: Q = 1, not-Q = 0.\n3. Let go of S. The bottom gate still sees Q = 1, so it stays at 0: Q = 1, not-Q = 0.\nQ feeding back is your seal-in contact. R works the same way in reverse.[^9] S and R both at 1 make both outputs 0.[^10] Q and not-Q should be opposites, so that is not allowed.\n\n**4. A clock says when to change**\nA latch can change the moment an input changes. Take a latch with a data input, D, and an enable, E. This is a D latch. While E is 1, Q follows D. While E is 0, Q holds.[^11] So while E is 1, Q copies every wiggle on D.\nA clock is a signal that steps 0, 1, 0, 1 at a steady rate, a square wave. The step from 0 up to 1 is a [[rising edge]].[^12] A latch that acts only at a clock edge is a [[flip-flop]].[^13] So it changes at most once each clock cycle, at a moment you know. Some flip-flops use the falling edge, 1 to 0.[^14] The ones here use the rising edge.\nWhen all the flip-flops share one clock, the circuit is synchronous.[^15] They all change together, at the same edge.\n\n**5. Worked example: a D flip-flop on a timing diagram**\nWhat does Q do as the clock runs? The rule to remember: at each rising edge, Q takes the value of D.[^16] Between edges, nothing on D can change Q.[^17]\nA timing diagram draws each signal against time, one line under another. Say Q starts at 0. D is 1 at the first two rising edges, with a dip to 0 between them. D is 0 at the third edge.\n1. Read D at edge 1. D = 1, so Q goes to 1. Q so far: 0, 1.\n2. Skip the dip. It falls between edges, so Q holds. Q so far: 0, 1.\n3. Read D at edge 2. D = 1, so Q stays at 1. Q so far: 0, 1, 1.\n4. Read D at edge 3. D = 0, so Q goes to 0. Q so far: 0, 1, 1, 0.\nNow you: D goes to 1 just after an edge and back to 0 before the next. What does Q do? It stays at 0, because D is 0 at both edges.\n\n**6. The JK flip-flop can also toggle**\nWhat if you want set and reset with nothing forbidden? Think of an SR latch that acts only at the clock edge: an SR flip-flop. A JK flip-flop is that, changed so it has no invalid state.[^18] J works like S and K like R. With J and K both at 1, Q swaps over at each clock edge.[^19] That swap is called a toggle.[^20]\nThe rule to remember: J sets, K resets, neither holds, both toggle.\nSay J = 1 and K = 1, and Q starts at 0.\n1. Clock edge 1: Q flips. Q so far: 0, 1.\n2. Clock edge 2: Q flips back. Q so far: 0, 1, 0.\n3. Clock edge 3: Q flips again. Q so far: 0, 1, 0, 1.\nThat is the push-button light from part 1, with each push as a clock edge.\n\n**A loop of gates holds one bit, and a flip-flop takes in a new bit only at a clock edge.[^14]**"
+ },
+ "analogy": {
+  "text": "A PLC treats its inputs much as a D flip-flop treats D. At the start of each scan, it reads every input terminal into its memory.[^21] The program then works from those stored bits until the next read. So a button pressed and let go between two reads is never seen. Each read is like a rising edge, and the stored bit is like Q.",
+  "breaks": "A PLC reads many inputs and then runs a program on them, which takes time. A flip-flop holds one bit, takes it in at one instant, and runs no program."
+ },
+ "practice": {
+  "text": "- Find the clock line and mark every rising edge, where it steps from 0 up to 1.\n- At each edge, read the inputs straight above or below it.\n- For a D flip-flop, Q takes D. For a JK, J sets, K resets, neither holds, both toggle.\n- Draw Q flat from that edge to the next one.\n- Ignore whatever the inputs do between edges.\n\n**Rules of thumb:** Look only at the edges. On a rising-edge flip-flop, every step in Q sits on a rising edge. A plain SR latch has no clock. It acts the moment S or R changes.\n\n**Worked example:** your start-stop circuit, read as a latch.\n1. Name the inputs: Start is S, Stop is R.\n2. Name the output: Q = 1 means the coil is in. The seal-in contact feeds Q back.\n3. Press Start: S = 1 and R = 0, so Q = 1. The coil pulls in.\n4. Let go: S = 0 and R = 0, so Q holds at 1. The seal-in keeps it there.\n5. Press Stop: S = 0 and R = 1, so Q = 0. The coil drops out.\n6. Press both: Stop is a normally-closed contact in series with the coil, so the feed breaks. Q = 0, so Stop wins.\nIn the two-NOR latch, S and R both at 1 make Q and not-Q both 0.[^10] So that input is not allowed there. Your circuit is wired so that Stop wins instead.\n\n**Common mistakes**\n- Reading D between edges. Q takes D only at the edge.\n- Expecting Q to change the moment D does. That is a latch with its enable at 1, not a flip-flop.\n- Forgetting where Q started. A toggle’s answer depends on it.\n- Setting S and R both to 1 on a plain SR latch.\n- Using the wrong edge. Check whether your flip-flop acts on the rising or the falling edge."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah",
+   "url": "https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf",
+   "quote": "Two voltage levels – high and low (1 and 0, true and false) Hence, the use of binary arithmetic/logic in all computers"
+  },
+  {
+   "n": 2,
+   "title": "5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1",
+   "quote": "The behavior when the button is pushed depends on what has happened in the past: odd numbered pushes turn the light on, even numbered pushes turn the light off."
+  },
+  {
+   "n": 3,
+   "title": "5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1",
+   "quote": "A combinational device can’t exhibit this behavior since its outputs depends only on the current values of the input."
+  },
+  {
+   "n": 4,
+   "title": "5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1",
+   "quote": "Circuits that include both combinational logic and memory components are called sequential logic."
+  },
+  {
+   "n": 5,
+   "title": "Motor Control Circuits | Ladder Logic | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/motor-control-circuits",
+   "quote": "Continuous motor operation with a momentary “start” switch is possible if a normally-open “seal-in” contact from the contactor is connected in parallel with the start switch"
+  },
+  {
+   "n": 6,
+   "title": "Motor Control Circuits | Ladder Logic | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/motor-control-circuits",
+   "quote": "Now, if either forward or reverse circuits are latched, they may be “unlatched” by momentarily pressing the “Stop” pushbutton"
+  },
+  {
+   "n": 7,
+   "title": "Sequential Logic – Stephen Marz",
+   "url": "https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic",
+   "quote": "When we make S=1, the output becomes 1. When we make R=1, the output becomes 0. If S=0 and R=0, then the output remembers the previous operation."
+  },
+  {
+   "n": 8,
+   "title": "The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch",
+   "quote": "Notice, however, that this circuit performs much the same function as the S-R latch."
+  },
+  {
+   "n": 9,
+   "title": "The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch",
+   "quote": "Otherwise, making S=1 and R=0 “sets” the multivibrator so that Q=1 and not-Q=0. Conversely, making R=1 and S=0 “resets” the multivibrator in the opposite state."
+  },
+  {
+   "n": 10,
+   "title": "The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch",
+   "quote": "I say “supposed to” because making both the S and R inputs equal to 1 results in both Q and not-Q being 0."
+  },
+  {
+   "n": 11,
+   "title": "Sequential Logic – Stephen Marz",
+   "url": "https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic",
+   "quote": "When E=0, the latch remembers the previous value regardless of D. When E=1, the latch takes whatever value is in D."
+  },
+  {
+   "n": 12,
+   "title": "Sequential Logic – Stephen Marz",
+   "url": "https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic",
+   "quote": "A rising-edge means that a pin went from 0 to 1. A falling-edge means that a pin went from 1 to 0."
+  },
+  {
+   "n": 13,
+   "title": "Edge-triggered Latches: Flip-Flops | Multivibrators | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/edge-triggered-latches-flip-flops",
+   "quote": "Whenever we enable a multivibrator circuit on the transitional edge of a square-wave enable signal, we call it a flip-flop instead of a latch."
+  },
+  {
+   "n": 14,
+   "title": "Sequential Logic – Stephen Marz",
+   "url": "https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic",
+   "quote": "A flip-flop requires a certain transition from 0 to 1 (rising edge) or from 1 to 0 (falling edge)."
+  },
+  {
+   "n": 15,
+   "title": "Digital Logic And Computing Systems — University of Florida",
+   "url": "https://eel3701.ece.ufl.edu/assets/lecture/DL3701-Fall-2025-04-Sequential-Circuits-FlipFlops-Register-Memory.pdf",
+   "quote": "A circuit is called sequential synchronous if all flipflops are triggered with the same clock"
+  },
+  {
+   "n": 16,
+   "title": "ECE 394 Lab 3: Sequential Circuits — NJIT",
+   "url": "http://ecelabs.njit.edu/ece394/lab3.php",
+   "quote": "Hence the edge-triggered D flip-flop senses the input data present at the rising edge of the clock and provides a corresponding output."
+  },
+  {
+   "n": 17,
+   "title": "ECE 394 Lab 3: Sequential Circuits — NJIT",
+   "url": "http://ecelabs.njit.edu/ece394/lab3.php",
+   "quote": "The output can only change at the rising clock edge."
+  },
+  {
+   "n": 18,
+   "title": "The J-K Flip-Flop | Multivibrators | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/j-k-flip-flop",
+   "quote": "Essentially, this is a modified version of an S-R flip-flop with no “invalid” or “illegal” output state."
+  },
+  {
+   "n": 19,
+   "title": "The J-K Flip-Flop | Multivibrators | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/j-k-flip-flop",
+   "quote": "When both J and K inputs are activated, and the clock input is pulsed, the outputs (Q and not-Q) will swap states."
+  },
+  {
+   "n": 20,
+   "title": "Digital Logic And Computing Systems — University of Florida",
+   "url": "https://eel3701.ece.ufl.edu/assets/lecture/DL3701-Fall-2025-04-Sequential-Circuits-FlipFlops-Register-Memory.pdf",
+   "quote": "J = K = 1 cause Q to toggle (0->1 and vice-versa)"
+  },
+  {
+   "n": 21,
+   "title": "\"Modular Electronics Learning (ModEL) project\" — Tony Kuphaldt",
+   "url": "http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf",
+   "quote": "Each cycle begins with the PLC’s processor reading the electrical states at the input terminals and updating input registers in its memory to reflect those electrical states."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

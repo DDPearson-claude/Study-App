@@ -1,0 +1,201 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "200 V to 100 V at 2,000 VA: the load takes 20 A, the supply gives 10 A, and the shared part carries 20 − 10 = 10 A",
+        "ok": true
+      },
+      {
+        "label": "The closer the ratio to 1 : 1, the less the shared part carries: at 180 V out it carries 1.1 A, against 11.1 A for the load",
+        "ok": true
+      },
+      {
+        "label": "A 1000-turn CT on 1,000 A gives 1 A; the shorting link takes it all, so the meter then reads 0",
+        "ok": true
+      },
+      {
+        "label": "Only an open secondary on a live line is dangerous: link open and ammeter off, with line current",
+        "ok": true
+      },
+      {
+        "label": "A short on the VT secondary blows its fuse and the voltmeter reads 0; otherwise it reads 115 V",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "S",
+      "tap",
+      "I",
+      "link",
+      "meter",
+      "short"
+    ],
+    "readouts": [],
+    "outputs": [
+      "Iload",
+      "Isup",
+      "Itop",
+      "Ishared",
+      "VApart",
+      "I2",
+      "Imeter",
+      "open",
+      "danger",
+      "coreFlux",
+      "blown",
+      "V2"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "One winding",
+          "The shared part",
+          "Closer to 1 : 1",
+          "Each part's VA",
+          "A CT",
+          "Read it",
+          "Open it",
+          "Short it first",
+          "A 200/5 CT",
+          "A VT",
+          "The short",
+          "Put together"
+        ],
+        "value": 0
+      },
+      {
+        "id": "S",
+        "kind": "control",
+        "label": "Load",
+        "min": 0,
+        "max": 3000,
+        "step": 100,
+        "log": false,
+        "value": 2000,
+        "shown": true
+      },
+      {
+        "id": "tap",
+        "kind": "control",
+        "label": "Tap: output voltage",
+        "min": 40,
+        "max": 180,
+        "step": 10,
+        "log": false,
+        "value": 100,
+        "shown": false,
+        "snap": [
+          100
+        ]
+      },
+      {
+        "id": "I",
+        "kind": "control",
+        "label": "Line current",
+        "min": 0,
+        "max": 1000,
+        "step": 50,
+        "log": false,
+        "value": 1000,
+        "shown": false
+      },
+      {
+        "id": "link",
+        "kind": "toggle",
+        "label": "Shorting link closed",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "meter",
+        "kind": "toggle",
+        "label": "Ammeter connected",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "short",
+        "kind": "toggle",
+        "label": "Short on the secondary",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [],
+    "answers": [
+      {
+        "id": "kc2",
+        "answer": 10,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc6",
+        "answer": 1,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "S = 3000",
+    "tap = 145",
+    "I = 750",
+    "link = true",
+    "meter = false",
+    "short = true"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/transformers-m9/shots/demo-special-1280-light.png",
+    "/home/user/Study-App/build/electrical/transformers-m9/shots/demo-special-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/transformers-m9/shots/demo-special-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/transformers-m9/shots/demo-special-1280-dark.png",
+    "/home/user/Study-App/build/electrical/transformers-m9/shots/demo-special-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/transformers-m9/shots/demo-special-1280-dark-end.png"
+  ]
+}

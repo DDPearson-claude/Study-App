@@ -1,0 +1,100 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 2,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "canvas (canvas/rectifier.js): the lit state, card steps 1-5 and 9-11",
+   "problem": "Measured in the app's sandbox with getComputedStyle: --k-accent2 resolves to the ink colour itself, #1D1F22 in light mode and #ECEDEE in dark (not #17324D). So a lit part differs from an unlit one only in width: wires 2.4 to 3.4 px, a diode's cathode bar 2.4 to 3 px, and the filled triangle not at all. drawCircuit also never lights the bridge's leg wires (they are drawn with plain 'wire'), so a conducting diode's own leg looks the same as a blocking one. On the sheet (light) and in dark, Dan cannot tell which parts carry current on any step that relies on it: step 1 (one diode conducting or not; the scope carries it), step 2 (two diodes carry it, then the pairs swap: not visible), step 3 after Why (D2 and D3: they look exactly like D1 and D4; pixel check shows the same ink on all four), step 4 (which pair of the six conducts and the hand-over: not visible), step 5 (the diodes conduct only near each peak, the cause of the smoothing: not visible), steps 9 and 10 (which thyristors fire: not visible), step 11 (not visible).",
+   "fix": "Apply the planned fix, knowing the colour change adds nothing here because --k-accent2 equals --k-ink in the app: the pale --k-fill1 band (light #D6E0EB, dark #2E4763) carries it all. Draw it as a wide stroke (about 10 to 12 px, round caps) under every lit wire, the load and the capacitor, and as a rounded band or circle behind each conducting diode or thyristor (its filled triangle cannot change colour). Light the conducting diode's own leg segments too, from its mid node to the rail, not only its symbol. Keep the heavier line on top. Then, in the verified lesson's interactive.whatAmILookingAt, change 'are drawn with a heavier line' to 'are drawn heavier, on a pale band'. Re-run the sheet and check steps 2, 3 (after Why), 4, 5 and 9 in light and dark."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 12 (STEPS[11] 'Ripple at 50 Hz'), state and canvas",
+   "problem": "The picture contradicts the question. The task says the bridge ripples at 50 Hz, but the scope shows a healthy bridge: the capacitor tops up at every bump, twice a cycle, so it ripples at 100 Hz. After Why the picture is unchanged, so the canvas never shows the fault or its cause.",
+   "fix": "Add a state key to canvas/rectifier.js, `open: 4` (a diode number): in traces(), that diode never conducts. With D4 open, the half where D1 and D4 conduct is lost and only the D2-D3 half gets through: bare = vs < 0 ? |vs| − 2Vd : 0 (for an open D2 or D3, the mirror: vs > 0 ? vs − 2Vd : 0), and `on` lists only the pair that still conducts. The smoothed trace then tops up once a cycle and sags for a whole 20 ms, and rippleF() should give cfg.f (50 Hz) while a diode is open. While the question is open, draw the bridge as now (no mark). Once answered, draw the open diode's leg broken with a small gap and an 'open' label in --k-warn. Step state: { rect: 'bridge', cap: true, C: 1000, I: 2, open: 4, ask: 'pair', controls: [] }. Re-measure the step (633 px now with the why open)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 12 (STEPS[11] 'Ripple at 50 Hz'), why and the third option's why; practice.text",
+   "problem": "The Why skips the chain and double-hedges it: 'At 50 Hz, one half of each cycle is usually missing. Most often, a diode has gone open.' It never says that an open diode breaks one half's path, so only one bump a cycle gets through. 'is usually missing' also reads at first as if a bridge normally loses half a cycle. 'Most often' sounds like a sourced statistic; research.json has none. The lost-half cause is derivable from the lesson, so state it as the likely cause. 'one way' leaves out what a bad diode reads. The third option's why says 'A bridge gives two bumps' where a three-phase bridge gives six.",
+   "fix": "why: 'A healthy single-phase bridge gives two bumps each cycle. So on 50 Hz mains it ripples at 100 Hz. At 50 Hz, one bump in each cycle is missing. So one half\\'s path is broken. The most likely cause is **an open diode**. Isolate and discharge first. On diode test, a good diode reads about 0.5 V one way, and open the other. An open one reads open both ways.'\nThird option why: 'That uses the supply\\'s frequency. A single-phase bridge gives two bumps each cycle. So on 50 Hz mains, a healthy one ripples at 100 Hz.'\npractice.text bullet: replace 'Ripple at 50 Hz from a single-phase bridge usually means one half of the wave is missing. Most often a diode has gone open, so it works as half-wave.' with 'Ripple at 50 Hz from a single-phase bridge means one bump in each cycle is missing. One half\\'s path is broken, most likely by an open diode. The bridge then works as half-wave.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 2 (STEPS[1] 'Four diodes, two at a time'), text",
+   "problem": "Step 3 asks which two diodes conduct on the negative half, but nothing on the card says which pair conducts on which half. The supply has no + or − mark, and the lit state cannot be seen (finding 1). So Dan can only guess between D1 and D4 or D2 and D3. The Why then says 'the supply\\'s right-hand side is positive now', a fact he was never given.",
+   "fix": "text: 'How do you use the negative half too? Use four diodes in a square, a [[bridge rectifier]]. On the positive half, the supply\\'s left side is positive. D1 carries the current up to the + rail, and D4 brings it back. The other two face the wrong way, so they block.\\n\\nOn the next half, the pairs swap. So both halves reach the load the same way up. The average doubles to 0.637 of the peak.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 9 (STEPS[8] 'Fire later'), text",
+   "problem": "Two links are missing. 'The firing angle, α, is how long you wait, in degrees' does not say wait from when, so 0° has no meaning. 'Fire later, and each bump starts later. So the average DC falls.' skips why a later start lowers the average: each bump then runs on past the top of its wave, into the lower part (explain part 6 has it: 'The load then gets more of the low part of the waves').",
+   "fix": "text: 'How do you turn the DC up and down? Swap the six diodes for thyristors. A thyristor blocks until a pulse on its gate fires it. The [[firing angle]], α, is how long you wait to fire it, in degrees. You count from the moment a plain diode would start to conduct.\\n\\nFire later, and each bump starts later. It then runs on past the top of its wave, where the volts are lower. So the average DC falls. The rule: `Vdc = 1.35 × VL × cos α`. At 60°, cos α = 0.5, so the DC halves.' Re-measure (507 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (STEPS[3] 'Six diodes, six bumps'), text; explain part 3",
+   "problem": "'So you get six bumps each cycle' does not follow from the sentences before it: nothing says why the pair changes six times a cycle. Explain part 3 says it with an abstract noun doing the work: 'conduction hands on to the next pair'.",
+   "fix": "Card text: 'What about a three-phase supply? Use six diodes, a pair on each line. At each moment, the diode on the most positive line feeds the + side. The one on the most negative line takes the current back.\\n\\nEach line takes a turn as most positive, and a turn as most negative. So the pair changes six times a cycle, and you get six bumps. The rule: `Vdc = 1.35 × VL`. Read it as DC volts equal 1.35 times the line voltage.'\nExplain part 3: replace 'As the phases turn, conduction hands on to the next pair before each wave falls far.' with 'Each line takes a turn as most positive and as most negative. So the job passes to the next pair before each wave falls far.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4] 'Smoothing'), text and foot",
+   "problem": "'Between peaks the load takes a charge, Q.' is stiff; a tired reader may not see that the charge comes out of the capacitor. The safety foot reads 'Isolate, let it discharge or discharge it safely', which does not say isolate what, and the two 'discharge's run together. The safety point itself is right.",
+   "fix": "text: replace 'Between peaks the load takes a charge, Q.' with 'Between peaks, the load draws some charge, Q, from the capacitor.'\nfoot: 'Safety: a capacitor can stay charged after switch-off. Isolate the supply. Wait for it to discharge, or discharge it safely. Then prove it dead with a meter.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5] 'Near the peak'), why and hint",
+   "problem": "Step 1's foot and the rule lines say the 230 V peak is 325 V. This why calls the peak 1.41 × 230 = 324 V, then takes off 1.4 V for 323 V. The 1 V gap comes from rounding √2 to 1.41, and Dan may wonder which peak is right. The true figure is 325 V less 1.4 V, about 324 V, which is the answer and the readout.",
+   "fix": "why: '1. With a light load, the capacitor holds the DC near the peak.\\n2. Find the peak: √2 × 230 = 325 V.\\n3. Take off 1.4 V for the two diodes: DC ≈ **324 V**.'\nhint: 'With a light load, the capacitor holds the DC near the peak. The peak is √2, about 1.414, times the RMS voltage.'\nSlip 163 why: 'That divides 230 by √2. The peak is bigger than the RMS, so multiply: √2 × 230.' Keep accept [323, 325]."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6] 'Working out the ripple'), text",
+   "problem": "'ripple volts are about the load amps, over the ripple frequency times the farads' uses 'over' for 'divided by'; read aloud it is ambiguous. Explain part 5 says 'divided by'.",
+   "fix": "Replace with 'Read it as: ripple volts are about the load amps, divided by the ripple frequency times the farads.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9] 'Fired at 30°'), slips; canvas rule line",
+   "problem": "The slip 270 V is put down to cos 60°, but the likelier real mistake giving 0.5 is pressing sin: sin 30° = 0.5. The commonest slip of all, a calculator in radians (cos 30 rad = 0.154, giving 83 V), has no slip though the foot warns of it. After Why the rule line shows 'cos α … × 0.87' while the why uses 0.866; 540 × 0.87 is 470, not the 468 shown.",
+   "fix": "Slip 270 why: 'That uses 0.5, which is sin 30°, or cos 60°. The rule uses cos, and cos 30° is 0.866. So the DC falls much less.' Add slip { value: 83, why: 'That takes cos 30 with the calculator in radians. Set it to degrees: cos 30° = 0.866.' }. In canvas/rectifier.js, write cos α on the 'alpha' rule line to three decimals (1.000, 0.866, 0.500)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10] 'Put it together'), text, read and foot",
+   "problem": "'It also lifts the DC towards the peak.' – 'It' is two sentences from 'capacitor'. 'One diode ripples at 50 Hz' does not say on 50 Hz mains. The foot 'The thyristors here fire at 30°, with no capacitor.' sits on a bridge picture, so 'here' points at nothing on screen.",
+   "fix": "text: 'Put it together. Try each rectifier, with the capacitor in and out. On 50 Hz mains, one diode ripples at 50 Hz. A single-phase bridge ripples at 100 Hz, and six diodes at 300 Hz.\\n\\nMore bumps a second leave less time to sag. So the same capacitor smooths better. The capacitor also lifts the DC towards the peak.' read: the same without 'Try each rectifier, with the capacitor in and out.' foot: 'Pick Thyristors, and they fire at 30°, with no capacitor.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 5",
+   "problem": "The part states the one-line rule, then works the example the long way (gap from Q = It, then Q = CV), then says 'The rule gives the same'. Two methods for one sum is a detour; the card rightly uses the rule. 'No curves needed: two rules you know give it.' reads like a riddle.",
+   "fix": "Replace the part's body after its heading with: 'How big is the sag? One rule gives it.\\nThe rule to remember: ripple ≈ I ÷ (f × C). Read it as: ripple volts are about the load amps, divided by the ripple frequency times the farads.[^22]\\nSay a bridge on 50 Hz mains feeds a 2 A load from a 10 000 µF capacitor.\\n1. Change C to farads: C = 0.01 F.\\n2. A bridge on 50 Hz ripples at 100 Hz:[^5] ripple ≈ 2 ÷ (100 × 0.01).\\n3. Multiply the bottom: ripple ≈ 2 ÷ 1.\\n4. Divide: ripple ≈ 2 V.\\nWhy it works: between peaks, the load takes a charge of I ÷ f. Cover V in Q = CV, and the sag is that charge over C.\\nNow you: try a 1 A load on 4700 µF. You should get about 2.1 V of ripple.' Drop the numbers 'Gap between peaks at 100 Hz' and 'Charge taken between peaks' from interactive.numbers if nothing else uses them."
+  },
+  {
+   "severity": "polish",
+   "where": "practice.text, the second worked example; interactive.numbers",
+   "problem": "The Practice tab works exactly the card's step 6 question (230 V bridge, light load, 324 V then 323 V), so the answer is one tab away while he answers it.",
+   "fix": "Replace that worked example with: '**Worked example:** what should a bridge on a 24 V AC control transformer read, with a capacitor and a light load? The peak is 1.41 × 24 = 33.8 V. Take off 1.4 V for the two diodes. So expect about 32 V DC. Here the diode drops matter.' In interactive.numbers, replace 'Practice: 230 V peak' (324) and 'Practice: smoothed single-phase DC' (323) with 'Practice: 24 V AC peak, in volts' 33.8 (computed) and 'Practice: smoothed DC from 24 V AC, in volts' 32 (computed)."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "Stale. 'On the last steps, a slider sets the firing angle' – the firing-angle steps are 9 and 10; the last two are the put-it-together and the open-diode fault, which it never mentions. The lit-line sentence will be stale after the canvas fix.",
+   "fix": "Change 'On the last steps, a slider sets the firing angle' to 'On steps 9 and 10, a slider sets the firing angle'. Add at the end: 'Step 11 puts it together: choose the rectifier, and put the capacitor in or out. Step 12 asks why a bridge ripples at 50 Hz, then shows one diode open.' Change 'are drawn with a heavier line' to 'are drawn heavier, on a pale band' once the canvas fix lands."
+  }
+ ],
+ "summary": "A clear, well-paced lesson: one diode, the bridge, six diodes, smoothing with Q = CV (V covered, three single values, drawn), the ripple as one line, and the thyristor bridge. Sentences are short and plain. Every number checks: 0.318 × 325 = 103 V, 0.637 × 325 = 207 V, 1.35 × 400 = 540 V, √2 × 230 less 1.4 V ≈ 324 V, 1 ÷ (100 × 0.001) = 10 V at 100 Hz single-phase ripple, and 1.35 × 400 × cos 30° = 468 V for a six-thyristor bridge on the 400 V line supply (continuous current, as the foot says). All slips are real mistakes; the 100 Hz and open-diode points are said as single-phase. Heights 450 to 633 px. What holds it back: the lit state is invisible in both modes (accent2 is the ink colour in the app), so the bridge-pair, six-diode hand-over, conduct-only-near-the-peaks and thyristor pictures show nothing; the which-pair question cannot be reasoned because no step says which pair conducts on which half; the fault question's scope shows a healthy 100 Hz ripple; 'Fire later' skips why later firing lowers the DC; and the open-diode Why skips its chain and double-hedges. Fix those and it is a 4-5 lesson."
+}

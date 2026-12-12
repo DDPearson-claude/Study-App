@@ -1,0 +1,191 @@
+{
+  "ok": false,
+  "reachChecked": true,
+  "problems": [
+    "While sweeping the controls: output \"Dat\" has a readout, and the text \"75% is an example duty cycle.\" (<p.kc-foot>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)"
+  ],
+  "report": {
+    "ok": false,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "A buck from 24 V gives D × Vin: 6 V at 25 %, 12 V at 50 %; 5 V needs D = 5 ÷ 24 = 0.21, 18 V needs 0.75",
+        "ok": true
+      },
+      {
+        "label": "A boost from 5 V gives Vin ÷ (1 − D): 10 V at 50 %, 25 V at 80 %; a buck-boost from 24 V at 25 % gives −8 V, at 50 % −24 V",
+        "ok": true
+      },
+      {
+        "label": "The buck's pulses average D × 24 V, and its coil current rises while the switch is on, falls while it is off, and never reaches zero (10 % to 90 %)",
+        "ok": true
+      },
+      {
+        "label": "On 540 V the leg averages D × 540: 50 % at a zero crossing gives 270 V (the middle), 80 % at the top 432 V (162 V above), 20 % at the bottom 108 V; a quarter of the time gives 135 V; 70 % gives 378 V",
+        "ok": true
+      },
+      {
+        "label": "Sine-shaped widths give the winding a near-sine current (a lagging 50 Hz sine fits it, leaving only a small ripple), while swapping each half-cycle gives a zigzag that turns at each swap; the two switches in a leg are never on together",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": false,
+      "problems": [
+        "output \"Dat\" has a readout, and the text \"75% is an example duty cycle.\" (<p.kc-foot>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)"
+      ]
+    },
+    "controls": [
+      "step",
+      "D",
+      "m",
+      "fo",
+      "topo",
+      "pair"
+    ],
+    "readouts": [
+      "Vout",
+      "Dat",
+      "avg",
+      "swing",
+      "n"
+    ],
+    "outputs": [
+      "Vout",
+      "Dat",
+      "avg",
+      "swing",
+      "n"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Swap the leads",
+          "Predict: both on at once",
+          "Never both on",
+          "Each pulse's width sets its average",
+          "Now you: on 75% of the time",
+          "Make the widths follow a sine",
+          "Which frequency reaches the motor?",
+          "Worked: one leg at the top",
+          "Now you: on 90% at the top",
+          "The motor smooths the current",
+          "Put it together: three legs",
+          "Predict: swap each half-cycle"
+        ],
+        "value": 0
+      },
+      {
+        "id": "D",
+        "kind": "control",
+        "label": "Duty cycle D",
+        "min": 10,
+        "max": 90,
+        "step": 5,
+        "log": false,
+        "value": 50,
+        "shown": false
+      },
+      {
+        "id": "m",
+        "kind": "control",
+        "label": "Width swing",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "log": false,
+        "value": 60,
+        "shown": false
+      },
+      {
+        "id": "fo",
+        "kind": "control",
+        "label": "Pattern repeats",
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "log": false,
+        "value": 50,
+        "shown": false
+      },
+      {
+        "id": "topo",
+        "kind": "choice",
+        "label": "Converter",
+        "options": [
+          "buck",
+          "boost",
+          "buckboost"
+        ],
+        "labels": [
+          "Buck",
+          "Boost",
+          "Buck-boost"
+        ],
+        "value": "buck",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "pair",
+        "kind": "choice",
+        "label": "Switches on",
+        "options": [
+          "a",
+          "b"
+        ],
+        "labels": [
+          "Top left, bottom right",
+          "Top right, bottom left"
+        ],
+        "value": "a",
+        "index": 0,
+        "shown": true
+      }
+    ],
+    "actions": [
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc5",
+        "answer": 405,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc9",
+        "answer": 486,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": false
+      },
+      {
+        "width": 800,
+        "ok": false
+      },
+      {
+        "width": 1040,
+        "ok": false
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

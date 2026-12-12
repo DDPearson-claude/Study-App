@@ -1,0 +1,104 @@
+{
+  "lesson": "i4",
+  "draft": 1,
+  "checkedAgainst": [
+    "WRITE.md 'Plain words: the first rule' (Dan, 12 Dec): one idea per sentence, most 8 to 15 words and none over 20, every technical word explained, what happens then why with no missing link, no twists, every number says what it is",
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+    "brief.md lesson 4: changing f moves the whole torque-speed curve; V/f kept constant to hold the flux; what a VFD does for starting and for energy",
+    "WRITE.md: format steps, 3 to 6 numbered parts with bold headings, practiceSkills ee-vf, constant V ÷ f as the shortcut, a plain rule for Ns = 120 × f ÷ P and rotor frequency = s × f, the module canvas (not yet built: described from brief.md section 3)",
+    "CLAUDE.md How to explain and the easiest method (scaling a ratio)",
+    "the caller's notes: constant V ÷ f holds the flux and shifts the torque-speed curve; nothing about the Royal Navy or a submarine",
+    "earlier lessons: i1 (rotating field, poles, synchronous speed; the four-pole pump at 1500 rpm on 50 Hz and 1800 rpm on 60 Hz; its closing line 'That frequency is exactly what a drive can change'), regenerated the prompt with --prior i1 once i1 was finalised",
+    "validator: ok, no problems, no warnings, on every draft"
+  ],
+  "faults": [
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 2",
+      "finding": "'The iron cannot carry that much. The current soars' jumps from too much flux to a big current with no link.",
+      "fix": "'The iron is nearly full already. Forcing in more flux takes far more current, and the motor overheats.'"
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 4",
+      "finding": "'The rotor current depends on how fast the field sweeps past the rotor bars' states the dependence without the reason he already knows from e = Blv.",
+      "fix": "'The faster the field sweeps past the rotor bars, the more current it induces in them. That sweep speed is the slip in rpm.'"
+    },
+    {
+      "fault": "claim wider than the example",
+      "where": "explain part 4",
+      "finding": "'On 40 Hz it would run at 1140 rpm' reads as the fan's real running speed, but a fan needs less torque at 40 Hz, so it slips less.",
+      "fix": "'At that torque it runs at 1440 rpm on 50 Hz, and 1140 rpm on 40 Hz.'"
+    },
+    {
+      "fault": "misconception not shown failing",
+      "where": "explain part 5",
+      "finding": "Nothing set the drive against what he met in starting: a soft starter also lowers the volts. Without that, a drive looks like a fancy soft starter.",
+      "fix": "'A soft starter cuts only the volts, so it cuts the torque too. A drive keeps the flux, so it keeps the torque.'"
+    },
+    {
+      "fault": "detour (CLAUDE.md: the easiest method)",
+      "where": "explain part 3",
+      "finding": "Step 3 'Check it with the volts per hertz' repeated the answer by a second method.",
+      "fix": "Dropped the step. One line instead says that keeping V ÷ f constant just means scaling the volts by the frequency ratio, so one ratio does every step."
+    },
+    {
+      "fault": "plain words: sentence length",
+      "where": "brief, practice worked example, whatAmILookingAt",
+      "finding": "Three sentences of 21 to 22 words.",
+      "fix": "Brief cut to 18 words; the other two split in two."
+    },
+    {
+      "fault": "length (laptop format)",
+      "where": "explain parts 2, 4, 5 and 6",
+      "finding": "158, 169, 159 and 147 words by token count in draft 1.",
+      "fix": "Trimmed to 146, 151, 165 (with the soft-starter contrast added) and 136; the drive's insides cut to one sentence; the duplicate 'real drives' line cut."
+    },
+    {
+      "fault": "re-teaching and one name for one thing",
+      "where": "explain part 1, the interactive and numbers",
+      "finding": "Once i1 was finalised: it names the field's speed the synchronous speed and already works 120 × 50 ÷ 4 = 1500 rpm. Draft 3 called it the 'field speed' and worked the sum again.",
+      "fix": "Draft 4 says 'synchronous speed' everywhere and recalls the rule in one line: 'Halve f and you halve Ns', with the 1500 and 750 rpm results only."
+    },
+    {
+      "fault": "checked and kept",
+      "where": "sources and claims",
+      "finding": "Constant V ÷ f holding the flux cites [^3] and rated torque [^4]; 8 V per hertz [^5]; the real drive's 230 V at 30 Hz [^6]; the new curve at each frequency [^7]; rated torque below base speed [^8]; field weakening [^9][^10]; the low-volts start [^13][^14] against six times on direct start [^15]; the 2.5 Hz rotor frequency at 5% slip is the source's own case [^34]; the cube law, 20% for about half and one-eighth at half speed [^16][^17][^18]; the slowed cooling fan [^19]. The transformer link (voltage grows with flux and frequency), the iron saturating, slip rpm setting rotor current, and the drive's DC stage are plain textbook reasoning without a footnote. No number from outside research.json except example values named as such. No submarine or navy claim; the 440 V, 60 Hz pump is an example value.",
+      "fix": "None."
+    },
+    {
+      "fault": "checked and kept",
+      "where": "brief and interactive",
+      "finding": "The brief names the cause he moves (the frequency) and the effect (the whole curve slides). Every number on the picture is in numbers. The curves are called sketches.",
+      "fix": "None."
+    }
+  ],
+  "rewrites": [
+    {
+      "draft": 2,
+      "did": "Applied the causal, example, soft-starter, detour and length fixes above."
+    },
+    {
+      "draft": 3,
+      "did": "Plain-words polish: 'Start at 2.5 Hz, and the rotor sees...'; 'the current stays near its full-load value, and the motor still has its torque'; soft-starter contrast cut to two short sentences."
+    },
+    {
+      "draft": 4,
+      "did": "Prompt regenerated with --prior i1. 'Synchronous speed' used throughout, Ns recalled in one line, not re-worked."
+    },
+    {
+      "draft": 5,
+      "did": "Low-speed boost given its reason ('the volts are small, so the drop across the winding's resistance takes a big share'); the soft-starter contrast cut to 'A soft starter is different. It cuts only the volts, so it cuts the torque too.' to keep part 5 short."
+    },
+    {
+      "draft": 6,
+      "did": "Once i2 was finalised (prompt regenerated with --prior i1, i2): its names used. The curve's start is the 'locked-rotor torque' and its peak the 'breakdown torque' (was 'starting torque' and 'pull-out torque'); the analogy's breaks reworded so 'breaks' and 'breakdown' do not clash. The 1440 rpm full-load speed and the 5% slip at 2.5 Hz already match i2."
+    },
+    {
+      "draft": 7,
+      "did": "Once i3 was finalised (prompt regenerated with --prior i1, i2, i3): checked against it. Its last line hands over to this lesson ('A drive changes the frequency as well'); its soft starter (half volts, a quarter of the torque) matches part 5's contrast; its direct-on-line rush of 5 to 7 times holds the 'about six times' here, now said as full-load current, i2's and i3's name, not 'rated current'."
+    }
+  ],
+  "final": "draft7"
+}

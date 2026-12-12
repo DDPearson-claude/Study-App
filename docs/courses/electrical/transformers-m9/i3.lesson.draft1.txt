@@ -1,0 +1,256 @@
+{
+  "iid": "i3",
+  "title": "Turns ratio, currents and impedance",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the primary current rising in step when you add load to the secondary.",
+    "title": "Volts one way, amps the other",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "The core with its two windings, drawn in the turns ratio 3.8 to 1. The primary is on 440 V and the secondary gives 115 V, example values. A heater on the secondary is the load. Meters show the volts and amps on each side, with a power bar for each.\n\nThe volts go with the turns: 440 ÷ 3.83 ≈ 115 V. The heater's current comes from the VIR triangle: 115 ÷ 5 = 23 A. The primary's current goes the other way, 3.83 times smaller: about 6.0 A. The two power bars stay level, at about 2.6 kVA, because an ideal transformer loses nothing. Add load and both currents rise together.\n\nOn the impedance steps, the supply side shows the ohms it sees. That is the load times the turns ratio squared. For the 5 Ω heater it is 5 × 14.6 ≈ 73 Ω.",
+    "ignores": "The transformer is ideal: no winding resistance, no core loss and no leaked flux. So the power bars match exactly, and the secondary holds 115 V at every load. A real transformer loses a little power. Its secondary voltage also dips a little as the load grows. And it draws a small current even with no load. The windings are drawn in the right ratio, not with the real number of turns.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Example primary voltage, in volts",
+        "value": 440,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example secondary voltage, in volts",
+        "value": 115,
+        "kind": "assumed"
+      },
+      {
+        "label": "Turns ratio 440 ÷ 115",
+        "value": 3.83,
+        "kind": "computed"
+      },
+      {
+        "label": "Turns ratio, rounded",
+        "value": 3.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Turns ratio squared",
+        "value": 14.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Example turns ratio in the sources",
+        "value": 3,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "Example primary volts for a 3:1 ratio",
+        "value": 3,
+        "kind": "constant",
+        "source": 4
+      },
+      {
+        "label": "Example secondary volts for a 3:1 ratio",
+        "value": 1,
+        "kind": "constant",
+        "source": 4
+      },
+      {
+        "label": "Earlier example primary voltage, in volts",
+        "value": 230,
+        "kind": "assumed"
+      },
+      {
+        "label": "Earlier example primary turns",
+        "value": 500,
+        "kind": "assumed"
+      },
+      {
+        "label": "Earlier example secondary turns",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "Earlier example secondary voltage, in volts",
+        "value": 46,
+        "kind": "computed"
+      },
+      {
+        "label": "Earlier example ratio, 500 ÷ 100 and 230 ÷ 46",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Example heater resistance, in ohms",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Heater current, in amps",
+        "value": 23,
+        "kind": "computed"
+      },
+      {
+        "label": "Primary current, in amps",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Apparent power each side, in kVA",
+        "value": 2.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Resistance seen from the 440 V side, in ohms",
+        "value": 73,
+        "kind": "computed"
+      },
+      {
+        "label": "Second example heater, in ohms",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Second heater current, in amps",
+        "value": 11.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Primary current with the second heater, in amps",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Second heater seen from the 440 V side, in ohms",
+        "value": 146,
+        "kind": "computed"
+      },
+      {
+        "label": "Example transformer rating, in kVA",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "The same rating, in VA",
+        "value": 5000,
+        "kind": "computed"
+      },
+      {
+        "label": "Full-load primary current, in amps",
+        "value": 11.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Full-load secondary current, in amps",
+        "value": 43.5,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A transformer scales the voltage by its turns ratio. The current scales the other way, so the power stays the same. That makes a load look bigger or smaller from the supply, by the turns ratio squared.\n\n**1. The turns ratio: volts go with the turns**\nWhy does a transformer give 115 V out for 440 V in? Remember, every turn on the core gets the same volts. So each winding's voltage goes with its turns. The voltages are in the same ratio as the turns.[^1]\nThe [[turns ratio]] compares the windings in order, primary turns to secondary turns. It has no units, and is written like 3:1.[^3] A 3:1 transformer gives 1 V out for every 3 V in.[^4]\nThe rule to remember: V1 ÷ V2 = N1 ÷ N2. Read it as \"primary volts over secondary volts equals primary turns over secondary turns\".\nCheck it on the 500-turn primary on 230 V. Its 100-turn secondary gave 46 V. 500 ÷ 100 = 5, and 230 ÷ 46 = 5.\n\n**2. The currents go the other way**\nIf the volts go down, what happens to the amps? An ideal transformer loses nothing. So the apparent power in equals the apparent power out.[^8] Remember, apparent power is volts times amps, in VA.\nSo V1 × I1 = V2 × I2.[^9] Say the secondary's voltage is 3.8 times lower. Then its current must be 3.8 times higher, to keep the two products equal.\nSo the currents are in the inverse ratio of the turns.[^5] The rule to remember: I1 ÷ I2 = N2 ÷ N1. The shortcut: volts go with the turns, and amps go the other way.\nA transformer can step voltage up or down, but it cannot step up power.[^10] A real one loses a little, so its output is a little less than its input.[^11]\n\n**3. Worked example: 440 V down to 115 V**\nSay a transformer steps 440 V down to 115 V, as an example. A 5 Ω heater sits on its secondary. What is the turns ratio, and what current comes from the 440 V supply?\n1. Find the turns ratio from the volts: N1 ÷ N2 = 440 ÷ 115 ≈ 3.83, about 3.8 to 1.\n2. Find the heater's current, with the VIR triangle: I2 = V2 ÷ R = 115 ÷ 5 = 23 A.\n3. Scale the current the other way, smaller on the high-voltage side: I1 = 23 × 115 ÷ 440 ≈ 6.0 A.\n4. Check the power matches: 440 × 6.0 and 115 × 23 both come to about 2.6 kVA.\nSo the supply gives about 6 A while the heater takes 23 A.\nNow you: swap in a 10 Ω heater. You should get 11.5 A in the heater and about 3.0 A from the supply.\n\n**4. What the supply sees: the load times the ratio squared**\nHow big does the 5 Ω heater look from the 440 V side? The supply sees 440 V driving 6.0 A. By Ohm's law, that is 440 ÷ 6.0 ≈ 73 Ω. So the heater looks far bigger than 5 Ω.\nWhy? The ratio acts twice. The volts are 3.83 times higher on the primary, and the amps 3.83 times lower. Ohms are volts over amps, so they go up by 3.83 × 3.83.\nThat is the [[reflected impedance]]: the load times the turns ratio squared.[^12] The rule to remember: Z1 = Z2 × (N1 ÷ N2)². Read it as \"the impedance the supply sees equals the load times the turns ratio squared\". It has a square in it, so there is no triangle.\nGoing the other way, from primary to secondary, divide by the ratio squared.[^14]\n\n**5. Worked example: the heater seen from the supply**\nFind the 5 Ω heater's reflected impedance straight from the rule.\n1. Square the turns ratio: (440 ÷ 115)² = 3.83² ≈ 14.6.\n2. Multiply the load by it: Z1 = 5 × 14.6 ≈ 73 Ω.\nThat matches the 440 ÷ 6.0 from part 4. So you can move any impedance across, and work the whole circuit on one side.[^13]\nNow you: the 10 Ω heater. You should get about 146 Ω.\n\nPower crosses between two coils that never touch: the primary draws what the load takes, scaled by the turns.\n\nThese rules are for the ideal transformer. A real one loses a little power, so they hold very nearly.\n\n**Volts go with the turns, amps the other way, and the supply sees the load times the turns ratio squared.[^12]**"
+  },
+  "analogy": {
+    "text": "Think of a reduction gearbox on a motor. The output shaft turns 3.8 times slower, but with 3.8 times the turning force. The power through it stays the same, less a little friction. A step-down transformer does the same to volts and amps.[^16] The volts drop by the turns ratio, and the amps rise by it.",
+    "breaks": "A gearbox works at any speed, even turning slowly one way. A transformer needs AC: a steady DC flux passes nothing on."
+  },
+  "practice": {
+    "text": "- Write the turns ratio as N1 ÷ N2, primary first. If you only know the voltages, V1 ÷ V2 gives the same number.\n- Volts scale with the turns: V2 = V1 × N2 ÷ N1.\n- Amps scale the other way: I2 = I1 × N1 ÷ N2.\n- To see a secondary load from the primary, multiply it by (N1 ÷ N2)². To go back, divide.\n- Check that V × I comes out the same on both sides.\n\n**Rules of thumb:** the high-voltage winding carries the small current. In the ideal transformer, the two windings' ampere-turns match: N1 × I1 = N2 × I2. For a single-phase transformer, each side's full-load current is its VA rating over that side's voltage.\n\n**Worked example:** say a single-phase transformer is rated 5 kVA, 440 V to 115 V. What are its full-load currents?\n1. Put the rating in VA: 5 kVA = 5000 VA.\n2. Divide by the primary voltage: I1 = 5000 ÷ 440 ≈ 11.4 A.\n3. Divide by the secondary voltage: I2 = 5000 ÷ 115 ≈ 43.5 A.\n4. Check with the ratio: 43.5 ÷ 11.4 ≈ 3.8, the turns ratio.\nSo the 115 V side carries about 3.8 times the current. Size its cables and protection for that.\n\n**Common mistakes**\n- Turning the ratio upside down. Write primary over secondary, and check: a step-down gives a number above 1.\n- Scaling the current the same way as the voltage. The current goes the other way.\n- Thinking a step-down transformer cuts the current. It cuts the voltage, and the secondary carries more current than the primary.\n- Forgetting to square the ratio when moving a load across. The ratio acts on the volts and on the amps.\n- Multiplying when moving a load from the primary to the secondary. Going that way, divide by the ratio squared."
+  },
+  "practiceSkills": [
+    "tx-ratio",
+    "ee-tx-reflect"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Chapter 5",
+      "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+      "quote": "in an ideal transformer, the ratio of the primary and secondary voltages is equal to the ratio of the number of turns in their windings, or alternatively, the voltage per turn is the same for both windings"
+    },
+    {
+      "n": 3,
+      "title": "Transformer Basics and Transformer Principles",
+      "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html",
+      "quote": "The turns ratio, which has no units, compares the two windings in order and is written with a colon, such as 3:1 (3-to-1)."
+    },
+    {
+      "n": 4,
+      "title": "Transformer Basics and Transformer Principles",
+      "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html",
+      "quote": "This means in this example, that if there are 3 volts on the primary winding there will be 1 volt on the secondary winding, 3 volts-to-1 volt."
+    },
+    {
+      "n": 5,
+      "title": "Chapter 5",
+      "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+      "quote": "Ratio of the currents is inverse of the voltage ratio or the inverse of the turns ratio."
+    },
+    {
+      "n": 8,
+      "title": "Chapter 5",
+      "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+      "quote": "Because the losses are zero in the ideal transformer, the apparent power in and out of the transformer must be the same"
+    },
+    {
+      "n": 9,
+      "title": "14.4: Transformers - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/14:_Advanced_Topic-_Magnetic_Circuits_and_Transformers/14.04:_Transformers",
+      "quote": "the product of primary current and voltage must equal the product of secondary current and voltage for an ideal transformer. Such a device does not dissipate power but rather transforms it"
+    },
+    {
+      "n": 10,
+      "title": "Transformer Basics and Transformer Principles",
+      "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html",
+      "quote": "Although the transformer can step-up (or step-down) voltage, it cannot step-up power."
+    },
+    {
+      "n": 11,
+      "title": "14.4: Transformers - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/14:_Advanced_Topic-_Magnetic_Circuits_and_Transformers/14.04:_Transformers",
+      "quote": "Real world devices will exhibit some loss due to finite winding wire resistance, nonideal behavior of the magnetic circuit and the like."
+    },
+    {
+      "n": 12,
+      "title": "14.4: Transformers - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/14:_Advanced_Topic-_Magnetic_Circuits_and_Transformers/14.04:_Transformers",
+      "quote": "Thus, the impedance seen by the source is the secondary impedance times the square of the turns ratio. This is called the reflected impedance."
+    },
+    {
+      "n": 13,
+      "title": "Chapter 5",
+      "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+      "quote": "When we move an impedance from the secondary to the primary side of the transformer we multiply by the turns ratio squared."
+    },
+    {
+      "n": 14,
+      "title": "Chapter 5",
+      "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+      "quote": "When moving the impedance from the primary to the secondary, we divide it by the turns ratio squared."
+    },
+    {
+      "n": 16,
+      "title": "Chapter 5",
+      "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+      "quote": "The transformer may be considered as a simple two-wheel 'gearbox' for electrical voltage and current."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

@@ -92,3 +92,13 @@ confirm). Rules the checks held: 60 Hz is "many ships"; 115 V never a single-pha
 three-phase step-down, or one unit of a three-phase bank); no source narration ("Textbooks add that…" rewritten as
 plain statements); table figures named as examples. The kit gained: a typed answer names the nearest slip, and °C
 stays on the line with its number. The older electrical courses stay on the shelf below the stages for reuse.
+
+Stage 3 published 13 Dec, early (app version 60, shelves/electrical version 26), under "Stage 3: Machines, transformers
+and electronics":
+- Module 9, Transformers and magnetism: 7 lessons, topic transformers-and-magnetism-ebzmt.
+- Module 10, Electrical machines and drives: 8 lessons, topic electrical-machines-and-drives-fnhsm.
+- Module 11, Electronics and power electronics: 7 lessons, topic electronics-and-power-electronics-y4kw1.
+- Module 12, Digital circuits and systems: 7 lessons, topic digital-circuits-and-systems-xwmrl.
+Notes: the 440 V to 115 V transformer example is one unit of a three-phase bank; parts carrying current on the power
+electronics pictures sit on a wide pale band (the kit's accent colour is the ink colour, so a heavier line alone did not
+show); the alternator drill no longer asks about a synchroscope; new drills: thyristor and TRIAC conduction time.

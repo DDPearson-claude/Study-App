@@ -1,0 +1,399 @@
+TASK: repair-interactive
+
+The interactive below, written for Dan's learning app, failed its automatic checks. Fix every problem listed and return the complete corrected body. Keep what already works.
+
+## The idea
+Topic: Electrical machines and drives
+Idea: Protection, duty and thermal limits (Heat is what limits a motor, so duty cycle, insulation class and protection are all ways of keeping it from getting too hot.)
+Kind: concept
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the hot spot crossing 155 °C when you raise the load.
+Title (the app shows it above the frame, so do not repeat it): How hot is the winding?
+The rule (the app shows it just above the frame, under "What you're looking at"): A short lesson in twelve steps on one picture, with Back and Continue.
+
+The picture shows a motor's winding as a tall thermometer. It reads the hot spot, the hottest point inside the winding, on a scale from 20 °C to 220 °C. Dashed lines across it mark 130 °C, the class B limit, and 155 °C, the class F limit. Under it are the reading and the zone it is in. The zones are within class B, into the margin, and over the class F limit.
+
+The motor is an example model with class F insulation and a class B rise. At full load its winding rises 80 K above the air, and the hot spot sits 10 K above that. The heat goes with the current squared, so the rise at the balance temperature does too. The model's rule is: hot spot = air + 80 × (load ÷ 100%)² + 10. On some steps this line is written under the plot, with the numbers in.
+
+At 100% load in 40 °C air, that is 40 + 80 + 10 = 130 °C, within class B, with 25 °C to spare. In 45 °C air it is 135 °C, with 20 °C to spare. In 60 °C air it is 150 °C, into the margin. At 110%, the rise is 80 × 1.1² = 80 × 1.21 = 96.8 K. So the hot spot is near 147 °C. Near 115%, it crosses 155 °C. At 120%, the rise is 80 × 1.2² = 80 × 1.44 = 115.2 K. So the hot spot is near 165 °C.
+
+A Load slider sets the motor current, from 0 to 130% of full-load current. An Air temperature slider runs from 20 °C to 60 °C. Readouts show the winding's rise above the air, in K, and the spare below 155 °C.
+
+Beside the thermometer, on the same scale, a plot shows the hot spot against time over three hours. The winding warms along a curve that flattens as it nears its balance temperature. The time scale is an example: the curve gets about two thirds of the way in 30 minutes. A Duty choice sets S1, S2 or S3. S1 runs at the set load all the time and levels off at the balance temperature. S2 runs for 20 minutes, then stops and cools back towards the air. S3 runs for 2 minutes in every 10, over and over. These run times are examples. On some steps the other two duties are drawn dashed behind. The thermometer shows the highest point on the plot. On S2 and S3 that peak is lower: at full load in 40 °C air, about 84 °C on S2 and 60 °C on S3. On S3 at 120% load it is about 68 °C, within class B. So the same motor can take more load before the peak reaches 155 °C.
+
+On the starting steps the plot is left off. A start button adds a start lasting 5 seconds, an example. A direct-on-line (DOL) start draws 6 times full-load current. So the winding makes heat 6² = 36 times as fast as at full load. With this time scale, full load from cold first warms the winding about 0.044 K a second. Thirty-six times that is about 1.6 K a second, so 5 seconds of starting adds about 8 K. A star-delta start cuts the line current to 2 times full load. Each winding then carries 1 ÷ √3 of its DOL current, so its heat falls to a third: 36 ÷ 3 = 12 times as fast. That adds 8 ÷ 3, about 2.7 K, a start. Each start's heat stacks on the last, shown as a dashed piece on top of the fluid with its total above. It does not fade within a step. A Let it cool button clears the starts, like a long rest. Two more readouts show the line current and the heating rate while starting, each as times full load. After hours at 110% load, two DOL starts take the hot spot from about 147 °C to about 163 °C, over the class F limit.
+
+The winding's insulation resistance, its vibration and its temperature sensors are not drawn.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The rise is drawn going with the current squared, as if all the heat came from the copper. A real motor also makes heat in its iron and its bearings, which changes less with load. The hot-spot margin is drawn as a fixed 10 K at every load. The rise is drawn the same whatever the air temperature, though a warmer winding has a little more resistance. The time scale and the S2 and S3 run times are examples. A start's heat is drawn staying put within a step; a real winding loses it slowly. During a start, the rotor also heats up, and a stopped fan gives no cooling. Neither is drawn. The thermometer gives one temperature for a winding that is hotter in some places than others.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Step, from 0 to 11 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Step (the stepper), opening setting: 0 (control)
+- Steps in the lesson: 12 (assumed)
+- Breakdown torque, times full-load torque, low end: 2 (constant, source [1])
+- Breakdown torque, times full-load torque, high end: 3 (constant, source [1])
+- Ten degrees cooler matters, in K: 10 (constant, source [2])
+- Class F insulation rating, in °C: 155 (constant, source [3])
+- Class B limit, thermal class 130, in °C: 130 (constant, source [4])
+- Class B rise allowed, in K: 80 (constant, source [4])
+- Air temperature for the class B rise, in °C: 40 (constant, source [4])
+- Hot-spot margin, in K: 10 (constant, source [4])
+- Margin, class F with class B rise, in °C: 25 (constant, source [5])
+- Now you: plant room air, in °C: 50 (assumed)
+- Now you: hot spot in 50 °C air, in °C: 140 (computed)
+- Now you: margin in 50 °C air, in °C: 15 (computed)
+- Duty types named, S1 to S10: 10 (constant, source [6])
+- Starting current, times full-load, low end: 5 (constant, source [7])
+- Starting current, times full-load, high end: 8 (constant, source [7])
+- Worked example: starting current, times full-load: 6 (assumed)
+- Worked example: heating ratio during the start: 36 (computed)
+- Star-delta starting current, share of direct: 1/3 (constant, source [8])
+- Now you: star-delta start, line current, times full-load: 2 (computed)
+- Now you: heating ratio with star-delta: 12 (computed)
+- Hot spot allowance below the class F rating, in °C: 10 (constant, source [3])
+- Highest RTD trip for class F, in °C: 145 (constant, source [3])
+- Lowest RTD trip given for class F, in °C: 140 (constant, source [3])
+- Insulation resistance check value, one maker's rule, in MΩ: 10 (constant, source [9])
+- Test voltages, in volts DC: 500 or 1000 (constant, source [9])
+- Temperature readings are corrected to, in °C: 25 (constant, source [9])
+- Insulation resistance halves for each rise of, in °C: 20 (constant, source [9])
+- Satisfactory polarisation index, at least: 2 (constant, source [10])
+- Share of motor faults that are mechanical, about, in %: 50 (constant, source [11])
+- Polarisation index: longer reading, in minutes: 10 (constant)
+- Polarisation index: shorter reading, in minutes: 1 (constant)
+- Ageing rule recalled: life halves per, in °C: 8 to 10 (constant)
+- Analogy: PVC cable insulation limit, in °C: 70 (constant)
+- Load slider, lowest, in % of full-load current: 0 (assumed)
+- Load slider, highest, in % of full-load current: 130 (assumed)
+- Load, opening setting, in % of full-load current: 100 (control)
+- Air temperature slider, lowest, in °C: 20 (assumed)
+- Air temperature slider, highest, in °C: 60 (assumed)
+- Air temperature, opening setting, in °C: 40 (control)
+- Hot spot at full load in 40 °C air, in °C: 130 (computed)
+- Rise at 110% load, in K: 96.8 (computed)
+- Hot spot at 110% load, about, in °C: 147 (computed)
+- Load where the hot spot crosses 155 °C, near, in %: 115 (computed)
+- Rise at 120% load, in K: 115.2 (computed)
+- Hot spot at 120% load, about, in °C: 165 (computed)
+- Plot length, in hours: 3 (assumed)
+- Time to warm two thirds of the way, example, in minutes: 30 (assumed)
+- S2 run time, example, in minutes: 20 (assumed)
+- S3 run time in each cycle, example, in minutes: 2 (assumed)
+- S3 cycle length, example, in minutes: 10 (assumed)
+- Start length on the picture, example, in seconds: 5 (assumed)
+- Full load from cold: first warming, in K per second: 0.044 (computed)
+- During a start: warming, about, in K per second: 1.6 (computed)
+- Jump in hot spot per start, about, in K: 8 (computed)
+- Rule of thumb: 10% overload, heat ratio: 1.21 (computed)
+- Worked example: winding temperature at test, in °C: 65 (assumed)
+- Worked example: reading at 65 °C, in MΩ: 4 (assumed)
+- Worked example: degrees above 25 °C: 40 (computed)
+- Worked example: 20 °C steps: 2 (computed)
+- Worked example: corrected reading, in MΩ: 16 (computed)
+- Card question: engine room air, example, in °C: 45 (assumed)
+- Card question: hot spot in 45 °C air, in °C: 135 (computed)
+- Card question: spare in 45 °C air, in °C: 20 (computed)
+- Hot spot at full load in 60 °C air, in °C: 150 (computed)
+- S2 peak at full load in 40 °C air, about, in °C: 84 (computed)
+- S3 peak at full load in 40 °C air, about, in °C: 60 (computed)
+- Card question: S3 peak at 120% load in 40 °C air, about, in °C: 68 (computed)
+- Star-delta: each winding's current, share of its DOL value: 1 ÷ √3 (computed)
+- Card question: heat one star-delta start adds, about, in K: 2.7 (computed)
+- Card question: winding temperature at test, example, in °C: 45 (assumed)
+- Card question: reading at 45 °C, example, in MΩ: 6 (assumed)
+- Card question: corrected reading, in MΩ: 12 (computed)
+- Card question: load before the trip, example, in % of full-load current: 110 (assumed)
+- Card question: DOL restarts, example: 2 (assumed)
+- Card question: heat two DOL starts add, about, in K: 16 (computed)
+- Card question: hot spot after two restarts, about, in °C: 163 (computed)
+
+## What the checks found (at 340, 720 and 1040 px wide)
+- Error: The self-test did not finish within 9 s (a loop that never ends, or a very slow update?). [at 800 px wide]
+- While sweeping the controls: output "Iline" has a readout, and the text "6 times full load and 5 s are example v…" (<p.kc-foot>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it) [at 680 and 1040 px wide]
+
+## How to fix the usual problems
+- A thrown error (also from a K.button press or a K.anim step): go to the body line it names; check element ids, variable names and the kit call signatures.
+- NaN or Infinity: guard the maths at the ends of every control's range (division by zero, log of 0, square root of a negative), or start the range where the rule makes sense.
+- A model output that is a list or object: K.model returns single numbers or short strings; keep lists in your own variables.
+- Too wide at 340 px: let rows wrap (flex-wrap), use width:100% and max-width:100%, give SVG a viewBox with width 100%, no fixed widths over 300 px, shorter labels.
+- Text cut off: shorten it or let it wrap, or give it room (a wider box, a bigger viewBox); never cut it off or hide the overflow. SVG labels printed over each other, even by a letter or two: move one, or place them with K.labels. A plot's axis title too long for a phone: shorten it (about 30 characters). A word split across two lines (often at Text size XL): size its grid columns or tiles in rem, not px (minmax(6rem, 1fr)), so they reflow to fewer, wider columns; or use a shorter word.
+- SVG text too small on a phone: font-size 13-16 in a drawing about 340 wide. A line or arrowhead through a label: place the label with K.labels and pass that line in avoid, or stop the line short of it. More labels than room (K.labels says avoid cannot be honoured): label fewer things, or move the names into a key under the drawing or a list beside it.
+- A readout's value printed elsewhere (a label, an aria-label or a plot label that follows it): while Dan answers a check the app hides only the readout and the .say line, so show the number in the readout alone and name the thing elsewhere.
+- Text hard to read (contrast) or a colour name: ink, muted, accent2, accent, warn or good (on-accent2 on navy), as var(--k-…) or K.color set in K.update, so it follows the theme.
+- A blank hole before Dan moves: hide only the answer (a line, a mark, a sentence), never a whole figure.
+- The first control far below the main figure (phone layout): put the visual and its controls together with K.stage(visual, controls), secondary figures below.
+- K.sound: frequencies 20 to 20,000 Hz (200 to 2,000 for anything Dan must hear on a phone), dur above 0 and at most 10 s, gain 0 to 1, a listed type; play it from a K.button press.
+- Navigation, links out, connections or frames: everything stays on this page (no <a href> or forms, no location changes, no WebSocket, XMLHttpRequest or iframes); name sources in words.
+- A failing check: work the expected value out again by hand. Fix whichever is wrong, the model or the check. Never delete a correct check or change its expected answer to pass. A tolerance that was unrealistically tight (a millionth, where square roots or small steps meet rounding) may be widened to a sensible one (a thousandth of the size).
+- Slow updates: sample curves less densely and do not rebuild large parts of the page on every change.
+- Missing ids: use exactly the ids listed; an output must be a key of the object K.model returns.
+- An unlisted web address: delete it, and the {source} that held it.
+- A target out of reach: make the model follow the lesson's rule with the lesson's ranges and opening values, so moving that one control brings the output to the target.
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Technical guide No. 7 Dimensioning of a drive system — ABB (https://library.e.abb.com/public/e555e5106a3c44e882f48b75a44f6807/Technical_guide_No_7_3AFE64362569_RevD_EN_lowres.pdf): "maximum torque (Tmax, also called pull-out torque and breakdown torque) is typically 2 to 3 times the nominal torque."
+[2] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "For instance, already a 10 K temperature reduction has a relevant effect on insulation lifetime."
+[3] Motor Protection Fundamentals 2013 — ABB (https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf): "a motor with class F insulation that has a temperature rating of 155°C could have the Stator RTD Trip level be set between 140°C to 145°C, with 145° C being the maximum (155°C - 10°C hot spot)"
+[4] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "Thermal class 130 (B) • Nominal ambient temperature 40°C • Max. permissible temperature rise 80 K • Hot spot temperature margin 10 K"
+[5] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "The use of class F insulation with class B temperature rise gives ABB products a 25 °C safety margin."
+[6] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "The duty types are indicated by S1...S10 according to IEC 60034-1 and VDE 0530 Part 1."
+[7] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University (https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf): "For example an induction motor generally draws from five to eight times as much current when it is starting as it does when it is running at full operating speed."
+[8] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology (https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf): "Thus, it concludes that when a 3-phase motor is started by a star/delta starter, the current drawn by it is limited to 1/3rd of the value that it would draw without starter."
+[9] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "Resistance, corrected to 25 °C, must exceed the reference value, 10 MΩ (measured with 500 V or 1000 V DC). The insulation resistance is halved for each 20°C rise in winding temperature."
+[10] The missing link in motor condition monitoring — Megger (https://www.megger.com/en-us/et-online/may-2020/the-missing-link-in-motor-condition-monitoring): "A PI test result of two or more is usually considered satisfactory."
+[11] What Are the Essential Steps in Electrical Motor Testing? — Megger (https://www.megger.com/en-us/blog/sep-2025/essential-steps-electrical-motor-testing): "Approximately 50% of motor faults are mechanical, making vibration analysis an essential part of the motor testing process."
+[12] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University (https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf): "When load on the shaft increases, the rotor rpm will decrease and thus rotor slip increases. Increased rotor slip results in increased induced rotor current which is necessary to increase the additional shaft torque necessary to power the …"
+[13] Motor Protection Fundamentals 2013 — ABB (https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf): "Reduced cooling or an abnormal rise in the motor running current results in an increase in the motor's thermal dissipation (conversion of electric energy into heat) and temperature"
+[14] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "ABB uses class F insulation, which, with temperature rise class B, is the most commonly required insulation system for industrial motors."
+[15] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "S1 Continuous running duty Operation on constant load of sufficient duration for thermal equilibrium to be reached."
+[16] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "In the absence of an indication of the rated duty type, continuous running duty is assumed when considering motor operation."
+[17] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "S2 Short-time duty Time shorter than that required to reach thermal equilibrium, followed by a rest and a de-energized period of sufficient duration to allow motor temperature to reach ambient termperature or cooling temperature."
+[18] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "S3 Intermittent duty A sequence of identical duty cycles, each including a period of operation at constant load, a rest and a de-energized period. The duty cycle is too short for thermal equilibrium to be reached."
+[19] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "S4 Intermittent duty with starting A sequence of identical duty cycles, each cycle including a significant period of starting, operation at constant load, a rest and a de-energized period."
+[20] Low voltage motors Motor guide — ABB (https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf): "Because of the lower temperature rise in the motor in short-time or intermittent duty, it is usually possible to take higher output from the motor in these types of duty than in continuous duty, S1."
+[21] Motor Protection Fundamentals 2013 — ABB (https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf): "Repeated starts can build up temperatures to dangerously high values in stator or rotor windings or both, unless enough time is provided to allow the heat to dissipate."
+[22] Motor Protection Fundamentals 2013 — ABB (https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf): "To provide locked-rotor or failure-to-accelerate protection, the protective device must be set to disconnect the motor before the stator insulation suffers thermal damage, or the rotor conductors melt or suffer damage from repeated stress …"
+[23] Thermal overload relays — ABB (https://new.abb.com/low-voltage/products/motor-protection/3-pole-contactors-and-overload-relays-for-motor-starting/thermal-overload-relays): "In combination with contactors, they provide reliable protection against overloads and phase failures for motors."
+[24] Motor Protection Fundamentals 2013 — ABB (https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf): "Thermal overload protection prevents premature degradation of the insulation and further damage to the motor"
+[25] Supplementary Specification to IEC 60034-1 for Low-voltage Three-phase Cage Induction Motors — IOGP (http://jip33.iogp.org/wp-content/uploads/2024/08/S-703Jv2024-08-TRS-with-Justification.pdf): "Converter duty motors can experience higher motor surface temperature due to reduced motor self-cooling as the shaft-mounted cooling fan runs at speed lower than the rated speed."
+[26] Supplementary Specification to IEC 60034-1 for Low-voltage Three-phase Cage Induction Motors — IOGP (http://jip33.iogp.org/wp-content/uploads/2024/08/S-703Jv2024-08-TRS-with-Justification.pdf): "Monitoring devices (PTC thermistors) installed on winding ensure uniform detection of the rise in temperature."
+[27] Motor Protection Fundamentals 2013 — ABB (https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf): "A simple method to determine the heating within the motor is to monitor the stator with RTDs."
+[28] What Are the Essential Steps in Electrical Motor Testing? — Megger (https://www.megger.com/en-us/blog/sep-2025/essential-steps-electrical-motor-testing): "The instrument measures the resistance between the windings and earth (or ground). A low resistance value indicates potential insulation breakdown."
+[29] The missing link in motor condition monitoring — Megger (https://www.megger.com/en-us/et-online/may-2020/the-missing-link-in-motor-condition-monitoring): "An insulation resistance test cannot, however, confirm that a motor is in good condition, as it does not test the entire insulation system."
+[30] Induction Motor Speed Torque Characteristics — Yaskawa (https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf): "By starting the motor with low voltage and low frequency, the inrush current associated with across-the-line starting is completely eliminated."
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+Wide mode: in a frame 700 px or wider, a steps lesson's drawings, `.k-controls`, `.k-readouts`
+and a drawing's `.key` or `.replay` row, as direct children of `#stepbox`, move to a phone-wide
+column right of the words; a screen showing no drawing keeps one column, 46rem wide.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## The body that failed
+The body you just wrote (/home/user/Study-App/build/electrical/machines-and-drives/i8.body1.x.html). You already have it; it is not repeated here. Return the complete corrected body.
+
+## Output
+Return ONLY the complete corrected body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

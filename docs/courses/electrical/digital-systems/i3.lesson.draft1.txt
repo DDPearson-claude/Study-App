@@ -1,0 +1,154 @@
+{
+  "iid": "i3",
+  "title": "Boolean algebra",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is both circuits agree in every row when you switch A, B and C.",
+    "title": "Same job, fewer contacts",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "Two circuits sit one above the other, fed by the same inputs, A, B and C. The top one is the logic as first written. The bottom one is the same logic after the rules have shortened it. A lit wire carries a 1, and a dark wire carries a 0.\n\nBeside them is a truth table with an output column for each circuit. The row for the present inputs is marked. The two output columns match in every row. That is because each rule only rewrites the expression. It never changes what the circuit does for any pattern of inputs.\n\nOn the rule steps, the circuits are rungs of contacts, so a rule like A + Ā = 1 is drawn as a normally open and a normally closed contact in parallel. On the worked example's steps, the six-contact rung sits above the one-contact rung. Each step of the working is written under them as it is used.\n\nOn the De Morgan steps, the circuits are gate symbols, as on an IEC drawing. A NAND, marked & with a small circle on its output, sits above an OR, marked ≥1 with a small circle on each input. A small circle means that line is flipped.",
+    "ignores": "The circuits use perfect switches that change at once. Real gates take a tiny time to switch. So while an input changes, two equal circuits can differ for a moment. The truth table shows only the settled outputs. Counting contacts or gates is a rough measure of size, not of cost. The rules do not know why a contact is there. A real circuit may hold an extra contact on purpose, for safety.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Inputs, A, B and C",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Truth table rows for three inputs",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Contacts in the worked example rung, before",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Contacts after simplifying",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "De Morgan test row, A and B",
+        "value": "1 and 0",
+        "kind": "assumed"
+      },
+      {
+        "label": "NOT(A·B) on that row",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "A bar AND B bar on that row",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "NAND gates in the OR",
+        "value": 3,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "[[Boolean algebra]] is algebra with only two values, 0 and 1. Its rules rewrite a logic expression into a shorter one that does the same job. A shorter expression needs fewer gates or contacts.[^1]\n\n**1. Writing logic as algebra**\nHow do you write a rung down in one line? Give each input a letter. Then use three signs.\n- AND is a dot: A AND B is A·B, or just AB.\n- OR is a plus: A OR B is A + B.\n- NOT is a bar over the letter: Ā is read \"A bar\", or \"not A\".\nA bar over a whole group flips the group's result. On paper it is one long bar. Typed, it is NOT( ), so a NAND is NOT(A·B).\nWhy a dot and a plus? With only 0 and 1, AND gives the same answers as multiplying. 1 × 1 = 1, and anything times 0 is 0.\nOR is like adding, with one change: 1 + 1 = 1. Two closed paths are no more closed than one.\n\n**2. The basic rules: each one is a rung you could wire**\nRead 1 as a link that is always made, and 0 as a gap that never is.\n- A + 0 = A: A in parallel with a gap is just A.\n- A·1 = A: A in series with a link is just A.\n- A·0 = 0: anything in series with a gap never conducts.\n- A + 1 = 1: anything in parallel with a link always conducts.\n- A + A = A and A·A = A: two contacts of the same relay act as one.\n- A + Ā = 1: a normally open and a normally closed contact of one relay, in parallel. One of them is always closed.\n- A·Ā = 0: the same pair in series. They are never both closed.\nIn every rule, A can stand for a whole group.[^2] So ABC + 1 = 1 too.[^3]\n\n**3. Two rules ordinary algebra does not have**\nSome Boolean rules have no match in ordinary algebra.[^4]\nThe first is A + AB = A.[^5] Read it: A, or A and B, is just A.\nPicture contact A in parallel with a branch of A and B in series.\nWhen A is closed, the rung is made through A alone. When A is open, the second branch is open too.\nSo B never makes a difference.\nThe second is (A + B)(A + C) = A + BC.[^6] Picture two parallel pairs in series, each pair with its own A contact.\nIf A is closed, both pairs are made, so the rung is made. If A is open, the rung needs B and C both closed.\nThat is A + BC.\n\n**4. Worked example: fewer contacts, same job**\nSay an old rung has grown three branches in parallel: A with B, A with B̄, and A with C.\nThat is six contacts: Y = AB + AB̄ + AC. Can fewer do the same job?\n1. Take out the common A, as you would factorise 3x + 3y + 3z: Y = A(B + B̄ + C).\n2. Use B + B̄ = 1: Y = A(1 + C).\n3. Use 1 + C = 1, the A + 1 = 1 rule: Y = A·1.\n4. Use A·1 = A: Y = A.\nSo one contact of A does the work of all six.\nCheck it on the rung. With A open, every branch is open. With A closed, the B branch or the B̄ branch is always made.\nNow you: simplify Y = ĀB + AB. You should get B.\n\n**5. De Morgan: break the bar, change the sign**\nHow do you take a bar off a whole group? It is tempting to put a bar on each letter and stop.\nBut NOT(A·B) is not Ā·B̄.[^11] Try A = 1 and B = 0. NOT(1·0) is 1, but Ā·B̄ is 0·1 = 0.\nThe rule to remember: break the bar, change the sign.[^10]\nBreak the long bar into a short bar over each letter. Then change the sign under the break: a dot becomes a plus, and a plus becomes a dot.[^9]\nNOT(A·B) = Ā + B̄\nNOT(A + B) = Ā·B̄\nThese two are [[De Morgan's theorems]]. Read the first: not A-and-B equals A bar or B bar.\nCheck the same row: Ā + B̄ is 0 + 1 = 1, which matches.\nYou have wired it already. Two normally closed contacts in parallel make a NAND.[^12]\n\n**6. Worked example: why three NANDs make an OR**\nRemember the OR built from three NANDs? Flip A, flip B, then NAND the two. De Morgan shows why it works.\n1. Write the circuit: Y = NOT(Ā·B̄).\n2. Break the bar, change the sign: Y = NOT(Ā) + NOT(B̄).\n3. Cancel each double bar, as flipping twice gets you back: Y = A + B.\nSo the three NANDs really are an OR.\nThe same holds for any gate. Flip every input of an AND, and it acts as an OR with its output flipped.[^7]\nNow you: start from Y = NOT(Ā + B̄), a NOR with both inputs flipped. You should get Y = A·B.\n\nSo a calculator's logic can be squeezed into fewer gates without changing a single answer.\n\n**Boolean rules rewrite a logic expression into a shorter one that does the same job with fewer components.[^1]**"
+  },
+  "analogy": {
+    "text": "Simplifying is like tidying an old control panel. Over the years, extra contacts get added that never change what the coil does. Strip those out, and the panel does the same job with less wiring.",
+    "breaks": "With real wiring, only testing tells you nothing changed. Boolean rules prove it on paper, for every pattern of inputs, before you touch a wire. And the algebra cannot see why a contact is there. A second safety contact looks spare to it, but it is not."
+  },
+  "practice": {
+    "text": "- Before you take a contact out of real wiring, find out why it is there. A safety circuit may use two contacts for one input on purpose, so that one welded contact cannot defeat it. Leave those in.\n- Write the circuit as an expression. Series is a dot, parallel is a plus, and a normally closed contact is a bar.\n- Look for a letter that every term shares, and take it out, as you would factorise.\n- Look for X + X̄ = 1, X·X̄ = 0, X + 1 = 1 and X·1 = X. X can be a single letter or a whole group.\n- Drop a term that adds nothing, with A + AB = A.\n- Take a bar off a group with De Morgan: break the bar, change the sign.\n- Check the answer. Fill in the truth table for both forms. Every row must match.\n\n**Rules of thumb:** OR with a 1 gives 1, and AND with a 0 gives 0, whatever else is there. A contact in parallel with a branch that holds the same contact makes that branch useless. When you break a bar, every sign under the break changes.\n\n**Worked example:** say a fan runs when the local switch L is on, or when L is off and the remote switch R is on. Can you drop a contact?\n1. Write it as an expression: Y = L + L̄·R.\n2. Read the rule (A + B)(A + C) = A + BC from right to left: Y = (L + L̄)(L + R).\n3. Use L + L̄ = 1: Y = 1·(L + R).\n4. Use 1·X = X: Y = L + R.\n5. Read the result: the normally closed contact of L does nothing. The fan runs when either switch is on.\nQuick check: try L both ways. With L on, both forms give 1. With L off, both forms give R.\n\n**Common mistakes**\n- Breaking the bar without changing the sign. NOT(A·B) is Ā + B̄, not Ā·B̄.\n- Using ordinary sums. Here 1 + 1 = 1, and A + A = A, not 2A.\n- Losing a bar when you take out a common letter. Write the bracket again in full at every step.\n- Stopping without a check. A slip in one step changes a row of the truth table, so compare every row."
+  },
+  "practiceSkills": [],
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "sources": [
+    {
+      "n": 1,
+      "title": "Boolean Rules for Simplification | Boolean Algebra | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-rules-for-simplification/",
+      "quote": "the simplified equation may be translated back into circuit form for a logic circuit performing the same function with fewer components."
+    },
+    {
+      "n": 2,
+      "title": "Boolean Rules for Simplification | Boolean Algebra | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-rules-for-simplification/",
+      "quote": "What the “A” stands for in a rule like A + 1 = 1 is any Boolean variable or collection of variables."
+    },
+    {
+      "n": 3,
+      "title": "Boolean Rules for Simplification | Boolean Algebra | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-rules-for-simplification/",
+      "quote": "For instance, the Boolean expression ABC + 1 also reduces to 1 by means of the “A + 1 = 1” identity."
+    },
+    {
+      "n": 4,
+      "title": "Boolean Rules for Simplification | Boolean Algebra | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-rules-for-simplification/",
+      "quote": "However, the rules shown in this section are all unique to Boolean mathematics."
+    },
+    {
+      "n": 5,
+      "title": "Microsoft PowerPoint - Lecture4-Boolean Algebra.ppt — Imperial College London",
+      "url": "http://www.ee.imperial.ac.uk/pcheung/teaching/ee1_digital/Lecture4-Boolean%20Algebra.pdf",
+      "quote": "Rule 10: A + AB = A"
+    },
+    {
+      "n": 6,
+      "title": "Microsoft PowerPoint - Lecture4-Boolean Algebra.ppt — Imperial College London",
+      "url": "http://www.ee.imperial.ac.uk/pcheung/teaching/ee1_digital/Lecture4-Boolean%20Algebra.pdf",
+      "quote": "Rule 12: (A + B)(A + C) = A + BC"
+    },
+    {
+      "n": 7,
+      "title": "DeMorgan’s Theorems | Boolean Algebra | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/demorgans-theorems/",
+      "quote": "You should recall from the chapter on logic gates that inverting all inputs to a gate reverses that gate’s essential function from AND to OR, or vice versa, and also inverts the output."
+    },
+    {
+      "n": 9,
+      "title": "DeMorgan’s Theorems | Boolean Algebra | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/demorgans-theorems/",
+      "quote": "When a long bar is broken, the operation directly underneath the break changes from addition to multiplication, or vice versa, and the broken bar pieces remain over the individual variables."
+    },
+    {
+      "n": 10,
+      "title": "Microsoft PowerPoint - Lecture4-Boolean Algebra.ppt — Imperial College London",
+      "url": "http://www.ee.imperial.ac.uk/pcheung/teaching/ee1_digital/Lecture4-Boolean%20Algebra.pdf",
+      "quote": "Break the bar, change the operator"
+    },
+    {
+      "n": 11,
+      "title": "DeMorgan’s Theorems | Boolean Algebra | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/demorgans-theorems/",
+      "quote": "In other words, (AB)’ is not equal to A’B’."
+    },
+    {
+      "n": 12,
+      "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+      "quote": "If we take our OR function and invert each “input” through the use of normally-closed contacts, we will end up with a NAND function."
+    }
+  ]
+}

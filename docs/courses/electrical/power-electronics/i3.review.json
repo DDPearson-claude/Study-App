@@ -1,0 +1,82 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 2 (STEPS[1] 'Cut the gate short'), with explain part 1 beside it",
+   "problem": "This gives the answer away. The step is tagged section 1, and explain part 1, in view beside it, says 'Once its current has risen past the latching current, the pulse can stop. The thyristor stays on.' The right option is 'It stays on'. Part 1 is the first part, so the step cannot be re-tagged. The right option's why also uses 'latching current' before the card defines it.",
+   "fix": "Make it a typed answer that applies the idea to the picture's numbers, which the panel does not work. task: 'The gate signal now runs from 5 ms to 12 ms. For how long does the lamp get current, in the 40 ms shown?' Keep state as it is (ask: 'latch' hides the current and the glow). Remove options. answer: {value: 35, unit: 'ms', decimals: 0, slips: [{value: 7, why: 'That is how long the gate signal lasts: 12 − 5. A thyristor needs only a short pulse. Once it has latched, it stays on after the gate signal ends.'}, {value: 12, why: 'That is when the gate signal ends. Ending the gate signal does not turn a latched thyristor off. The lamp stays lit to the end.'}, {value: 28, why: 'That counts from 12 ms, when the gate signal ends. The lamp lights at 5 ms, when the gate signal starts.'}, {value: 40, why: 'That counts from 0 ms. The thyristor blocks until it is fired at 5 ms. So count from 5 ms.'}]}. hint: 'The lamp lights when the gate signal starts. Ask whether it goes out when the gate signal ends.' why: '1. It is fired at 5 ms, so the lamp lights.\\n2. Its current passes the [[latching current]], so it holds itself on. The gate signal ending at 12 ms changes nothing.\\n3. It stays on to the end: 40 − 5 = **35 ms**.' Add to interactive.numbers: {label: 'Card latching question: time the lamp is lit in the 40 ms shown, 40 − 5, in ms', value: 35, kind: 'computed'}. Re-measure; the typed TRIAC step is 561 px."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 5 (STEPS[4] 'On AC'), with explain part 2 beside it",
+   "problem": "This gives the answer away. The step is tagged section 2, and explain part 2, in view beside it, says 'Just before each zero, the current drops too low, and the thyristor turns off.' The right option is 'Just before the wave's zero', word for word. The step cannot move to part 1, because step 4 is already section 2.",
+   "fix": "In explain part 2, replace 'Just before each zero, the current drops too low, and the thyristor turns off.' with 'So the thyristor drops out once in every cycle.' Part 2 still says it stays on until the current falls below the holding current, so Dan must put the two together to answer. Part 3's worked step 5 still gives the exact timing ('Just before 10 ms it drops below the holding current'). Keep [^9] on the next sentence, 'It must be fired again on the next cycle.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'A diode with a gate'), text and read",
+   "problem": "'Give it a third lead, called the gate. That is a thyristor.' reads as if a thyristor were a diode with a wire added. Explain part 1 says 'Picture a diode with an extra lead', and step 3 then shows two transistors inside. 'Slide the firing point' uses a term the card has not explained, and the slider is labelled 'Fire at'.",
+   "fix": "text: 'How could you switch a diode on when you choose? Picture a diode with a third lead, called the gate. That is a [[thyristor]]. Like a diode, it passes current one way only. Until its gate gets a signal, it blocks.\\n\\nSlide Fire at to set when the gate signal starts. The lamp lights at that moment.' read: the same first paragraph with 'thyristor' unbracketed, then 'The lamp lights the moment the gate signal starts.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2] 'It latches'), text and read",
+   "problem": "'So the gate cannot turn a thyristor off.' is too absolute. Source 5 and explain part 1 say a basic thyristor; gate turn-off types exist.",
+   "fix": "In text and read, replace it with 'So the gate cannot turn an ordinary thyristor off.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (STEPS[3] 'Only the current stops it'), foot",
+   "problem": "No step says the safety point plainly: ending the gate signal does not make a latched thyristor's circuit dead. The step shows exactly this, and its foot only repeats a time.",
+   "fix": "foot: 'Ending the gate signal never makes the circuit dead. Isolate upstream and prove dead.' This is backed by the practice's first bullet."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5] 'Fire later, less power'), text and read",
+   "problem": "'This lets you control the power on AC.' The 'this' points back to a fact from the step before. The link (it turns off near each zero, so you fire it again each cycle, and you pick when) is left for Dan to rebuild.",
+   "fix": "text: 'It turns off near every zero, so you fire it again each cycle. You choose when. Fire later in each half-cycle, and less of the wave reaches the lamp.\\n\\nSlide Fire at and watch the bumps of current. In the negative half it blocks, even when the gate is pulsed.' read: the same first paragraph, then 'In the negative half it blocks, even when the gate is pulsed.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6] 'One cycle on 50 Hz'), text",
+   "problem": "The worked steps never show the subtraction that the next step's answer is built on ('Take one from the other: 10 − 4 = 6 ms'). Here 5 ms in every 20 ms appears with no working.",
+   "fix": "Replace '5. It blocks the negative half, up to 20 ms.' with '5. Take one from the other: 10 − 5 = 5 ms.\\n6. It blocks the negative half, up to 20 ms.' Keep 'So current flows for **5 ms in every 20 ms**.' Re-measure; the step is 510 px now."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'The TRIAC: both halves'), text and read",
+   "problem": "'It latches too, so it turns off near every zero.' gets the cause backwards. Latching is why it stays on; its current falling is why it turns off. Dan would read this twice.",
+   "fix": "In text and read, replace it with 'It latches too. So it stays on until its current falls near the next zero.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10] 'The IGBT: off on command'), text and read",
+   "problem": "The card never says what an IGBT is. It names it and says its gate keeps control. Explain part 5 has it: a transistor built for big currents and high voltages (source 15).",
+   "fix": "In text and read, replace 'An [[IGBT]] can, because its gate keeps control.' with 'An [[IGBT]] can. It is a transistor built for big currents, and its gate keeps control.' Leave 'IGBT' unbracketed in read."
+  },
+  {
+   "severity": "polish",
+   "where": "practice (practiceSkills)",
+   "problem": "practiceSkills is empty, so the Practice tab has no New numbers drills. The blueprint asks for parameterised drills on every lesson, and this lesson has a sum Dan will meet: conduction time from the firing point.",
+   "fix": "Add a skill in app/src/js/56-drill.js, for example 'ee-phase-time'. Level 1: a thyristor on 50 Hz fired t ms into each positive half; find ms of current per cycle (10 − t). Level 2: a TRIAC, both halves (2 × (10 − t)). Level 3: the same on 60 Hz, with the half-cycle found from T = 1 ÷ f. List it in 'ee-m11' and set practiceSkills: ['ee-phase-time']. At the least, add 'ee-switch-loss', which already has thyristor and IGBT on-state cases."
+  },
+  {
+   "severity": "polish",
+   "where": "canvas (lit state, thyristor view) and interactive.whatAmILookingAt",
+   "problem": "The words rely on seeing current on steps 1 ('The lamp lights'), 3 ('The lamp stays lit'), 4 ('the lamp goes out'), 6, 9 and 11. Dan can tell from the lamp's amber glow, the scope's current trace and the playhead dot. In the inset, the label says 'each keeps the other on' and the loop arrows turn from grey to navy. In light mode the lit wires and switch symbols cannot be told from ink. So whatAmILookingAt's 'While current flows, the wires light up' is not yet true.",
+   "fix": "Apply the planned canvas fix (pale --k-fill1 halo under a heavier --k-accent2 line, including the inset's .sym.on). That makes whatAmILookingAt true; no card change needed."
+  }
+ ],
+ "summary": "A good lesson, and the canvas is its best part. The scope's gate and lamp-current traces show latching on DC, cutting the supply, dropping out at the holding line just before each zero, blocking the negative half, the TRIAC's two bumps and the IGBT stopping when its gate does. Every behaviour is seen as cause and effect. The firing sums are simple (10 − 4 = 6 ms; 2 × (10 − 6) = 8 ms) and use numbers the panel does not work. The DOL-starter analogy and its 'breaks' are true. Safety lines are right and plain: a dimmer is never isolation, a drive's capacitors stay charged after isolation, and a diode sits across each IGBT. It is taught that a thyristor stays on until its current falls below the holding current, near zero. Two blocking points, both answers in the panel beside the question: step 2's 'It stays on' (part 1; fix: a typed 35 ms question) and step 5's 'just before the zero' (part 2, word for word; fix: reword part 2). Polish: 'the gate cannot turn a thyristor off' should say ordinary; the worked example skips the subtraction the now-you needs; 'latches, so turns off' gets the cause backwards; 'This lets you...' and 'firing point' need a plain link; the card never says an IGBT is a transistor; and there are no Practice drills. Every step measures under 650 px (largest 615 px with the Why? open). On the lit state: Dan can tell current flows from the lamp's glow and the scope, not from the wires."
+}

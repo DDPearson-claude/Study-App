@@ -1,0 +1,119 @@
+{
+  "lesson": "i5",
+  "draft": 1,
+  "checkedAgainst": [
+    "WRITE.md 'Plain words: the first rule' (Dan, 12 Dec): one idea per sentence, most 8 to 15 words and none over 20, every technical word explained, what happens then why with no missing link, no twists, every number says what it is",
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+    "brief.md lesson 5: PWM and the duty cycle; buck (Vout = D × Vin), boost (Vout = Vin ÷ (1 − D)) and buck-boost as rules; the inductor as the energy store",
+    "WRITE.md: format steps, 3 to 6 numbered parts with bold headings, up to about 120 words a part, practiceSkills ee-dcdc, the step control only (max 9), the module canvas described from brief.md section 3 (buck converter, PWM duty 10 to 90%, scope traces); plain rules, never triangles, for the buck and boost rules",
+    "CLAUDE.md How to explain, the easiest method, the shortcuts; the module's hook (the buck steps DC down without wasting the difference as heat)",
+    "the caller's notes: the buck as the hook; Vout = D × Vin; a battery charger or UPS only as a general example; nothing about submarines or the Navy",
+    "earlier lessons: i1 (forward voltage, breakdown voltage, Zener diode) and i4 (bridge rectifier, ripple, firing angle) finalised; i2 and i3 not yet, so the switch's low heat hard on or hard off is recalled in three short sentences, not taught; Module 3's coil that fights any change in its current is recalled in one",
+    "validator: ok, no problems, no warnings"
+  ],
+  "faults": [
+    {
+      "fault": "plain words: a name with two meanings",
+      "where": "explain part 1",
+      "finding": "'In the power triangle, V and I sit side by side' clashes with the power triangle he already knows from Module 5 and CLAUDE.md: kW and kVAr as the sides, kVA the slope.",
+      "fix": "Call it the P = IV triangle, as CLAUDE.md lists it among the three-letter triangles."
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 4",
+      "finding": "'The coil's voltage averages out to zero, so the output's average equals the pulses' average' leaves out the link: the pulses' voltage is shared between the coil and the load.",
+      "fix": "'The pulses' voltage is shared between the coil and the load. Over each cycle, the coil's share averages out to zero. So the load gets the whole average.'"
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 5",
+      "finding": "'Its voltage now adds to the input's' gives no reason.",
+      "fix": "'The coil sits in series with the input, so its voltage adds to the input's.'"
+    },
+    {
+      "fault": "false absolute",
+      "where": "explain part 3",
+      "finding": "'The coil's current rises and falls a little, but never stops' is true only in continuous mode. At light load it can stop.",
+      "fix": "'but at full load it keeps flowing', cited to the continuous-mode quote; part 4 keeps the rule's condition."
+    },
+    {
+      "fault": "false absolute",
+      "where": "practice: rules of thumb and mistakes",
+      "finding": "'A buck takes less current from its supply than it gives the load' fails near 100% duty with real losses (input current is D × output current ÷ efficiency).",
+      "fix": "'A buck that steps the voltage well down takes far fewer amps in than it gives out.'"
+    },
+    {
+      "fault": "claim wider than its quote",
+      "where": "practice: common mistakes",
+      "finding": "'A boost's output is always above its input' widens 'always equal or larger'.",
+      "fix": "'never below its input'."
+    },
+    {
+      "fault": "How to explain: answer the question asked",
+      "where": "explain part 2",
+      "finding": "Part 2 opens 'how can a switch give 5 V from 10 V?' but never answers in those numbers.",
+      "fix": "'At 50%, you get half the input: 5 V from 10 V.'"
+    },
+    {
+      "fault": "How to explain: one action a step, the expression written again",
+      "where": "explain part 5, the boost sum",
+      "finding": "Step 1 put the numbers in and took D from 1 in one line.",
+      "fix": "Three steps: put in the numbers; take D from 1; divide."
+    },
+    {
+      "fault": "How to explain: say what is not needed",
+      "where": "explain part 4",
+      "finding": "He may think the coil's size sets the output.",
+      "fix": "'The coil's size does not come into it.'"
+    },
+    {
+      "fault": "length (laptop format)",
+      "where": "explain parts 2 to 6",
+      "finding": "149, 145, 147, 136 and 142 counted words.",
+      "fix": "Fold the percentage line into the 25% example; shorten the coil set-up; tighten the boost and buck-boost openings."
+    },
+    {
+      "fault": "plain words: sentences over 20 words",
+      "where": "analogy (1), ignores (1)",
+      "finding": "Two sentences of 22 words.",
+      "fix": "Split or shorten both. The brief also cut to 18 words."
+    },
+    {
+      "fault": "checked and kept",
+      "where": "rules and shortcuts",
+      "finding": "Vout = D × Vin, Vout = Vin ÷ (1 − D) and Vout = −Vin × D ÷ (1 − D) are plain one-line rules, each read out in words and shown at once on numbers; the buck is turned round in one line for D, never as a triangle. The only triangle is P = IV for the resistor's heat.",
+      "fix": "None."
+    },
+    {
+      "fault": "checked and kept",
+      "where": "interactive brief",
+      "finding": "Names the cause he moves (the duty slider) and the effect (the output follows the duty cycle); whatAmILookingAt gives the reason (wider pulses raise their average).",
+      "fix": "None."
+    },
+    {
+      "fault": "checked and kept",
+      "where": "sources and numbers",
+      "finding": "The 10 V, 5 V, 10 A, 50 W example and the 5 V boost at 80% giving 25 V are the sources' own numbers. 24 V, 5 V, 18 V and 25% are chosen example values; 0.21, 0.75, 10 V, −8 V and the practice figures are computed from the shown rules. 90% efficiency is named as an example inside the cited 70% to 95%. The diode path in the buck and boost is textbook-standard and unfootnoted.",
+      "fix": "None."
+    }
+  ],
+  "rewrites": [
+    {
+      "draft": 2,
+      "did": "Applied every fix above: the P = IV triangle named as such; the pulses' voltage shared between the coil and the load, the coil's share averaging zero, so the load gets the whole average; the boost coil in series with the input, so its voltage adds; 'at full load it keeps flowing' with the continuous-mode quote; 'a buck that steps the voltage well down' takes fewer amps in; 'never below its input'; part 2 answers its own 5 V from 10 V question; the boost sum in three one-action steps; 'The coil's size does not come into it'; the brief cut to 19 words; two long sentences split."
+    },
+    {
+      "draft": 3,
+      "did": "Read as a tired electrician: the P = IV line split in two; 'So a switch wastes very little' (said twice) cut; the coil's ramp up and energy store joined in one sentence; the buck rule turned round inside step 1 instead of twice."
+    },
+    {
+      "draft": 4,
+      "did": "Final trims: the boost's 50% line left to the rules of thumb; 'Here' added so the ignores panel's continuous-current line is about the picture; the practice's input-current step tied to the P = IV triangle. Validator: ok, no problems, no warnings; no sentence over 20 words (mean 10.2). Parts run 117 to about 148 counted words, the extra being numbers in the worked lines. Kept as i5.lesson.json and finalised."
+    },
+    {
+      "draft": 5,
+      "did": "After i2 was finalised (it teaches the 10 V to 5 V, 10 A, 50 W resistor example and the power triangle P = V × I): the prompt was regenerated with i1, i2 and i4 as --prior; part 1 cut to a 'Remember the 10 A load…?' recall instead of re-teaching it; 'hard on/off' became i2's 'fully on/off'; the practice's current step uses i2's name, the power triangle, with P on top. i6 (finalised by another writer) builds on 'the duty cycle from the buck converter' and names sinusoidal PWM, which fits. Validator ok, no sentence over 20 words; finalised again."
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "iid": "i6",
+  "title": "Three-phase transformers and vector groups",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-vector"
+  ],
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the LV arrow swing from 12 to 11 o'clock, 30° ahead, when you rejoin the HV side from star to delta.",
+    "title": "The vector group clock face",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left are the transformer's windings. Three HV windings sit above three LV windings, one pair on each leg of the core. Each side is drawn joined in star or in delta, as the code says. The code, such as Yy0 or Dyn11, is shown above them. A small n marks a neutral brought out from the LV star point.\n\nOn the right is a clock face. L1's HV voltage arrow, measured to neutral, is fixed at 12 o'clock. L1's LV voltage arrow points at the hour the code gives. Each hour is 30°, because a full turn of 360° shared over 12 hours is 30°. A readout gives the shift both ways. One is the hour times 30°, behind. The other is 360° minus that, ahead. For Dyn11 that is 330° behind, the same as 30° ahead.\n\nOn some steps you rejoin the HV side between star and delta. With both sides in star, each LV winding carries a line-to-neutral voltage in step with its HV partner. So the LV arrow sits at 12. Rejoin the HV side in delta, as in Dyn11. Now each HV winding carries a line voltage, which sits 30° round from a line-to-neutral voltage. So the LV arrow swings to 11 o'clock.\n\nOn the last steps, a second transformer joins the same LV busbar. Both LV arrows show on the clock face. A third arrow joins their tips. It is the voltage that drives the circulating current round the two transformers. With both arrows at 12, it is zero. With a Dyn11 beside a Yy0, the arrows sit 30° apart. For 230 V from line to neutral, the gap is then 119 V.",
+    "ignores": "The arrows are frozen. Real ones turn anticlockwise once each cycle and keep the same gap between them. The supply is balanced, with equal voltages exactly 120° apart. A delta side has no neutral terminal. Its arrow is the line-to-neutral voltage a star point there would give. Rejoining a real winding from star to delta changes its voltage by √3, so the LV voltage would change size too. The picture keeps the LV arrow the same length, to show only the turn. Only the letters D, Y and n are drawn. Other letters exist, such as z for a zigzag winding.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Hours on the clock face",
+        "value": 12,
+        "kind": "constant"
+      },
+      {
+        "label": "One full turn, in degrees",
+        "value": 360,
+        "kind": "constant"
+      },
+      {
+        "label": "Each clock hour, in degrees",
+        "value": 30,
+        "kind": "constant",
+        "source": 8
+      },
+      {
+        "label": "Line voltage turned from line-to-neutral voltage, in degrees",
+        "value": 30,
+        "kind": "constant"
+      },
+      {
+        "label": "Gap between balanced phase voltages, in degrees",
+        "value": 120,
+        "kind": "constant"
+      },
+      {
+        "label": "Clock number of Yy0",
+        "value": 0,
+        "kind": "constant",
+        "source": 14
+      },
+      {
+        "label": "Shift of Yy0, in degrees",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "Clock number of Dyn11",
+        "value": 11,
+        "kind": "constant",
+        "source": 11
+      },
+      {
+        "label": "Dyn11 shift as a lag, in degrees",
+        "value": 330,
+        "kind": "computed"
+      },
+      {
+        "label": "Dyn11 shift as a lead, in degrees",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "Clock number of Dyn1",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Dyn1 shift as a lag, in degrees",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "Hour past which to count back to 12",
+        "value": 6,
+        "kind": "constant"
+      },
+      {
+        "label": "Example LV line-to-neutral voltage, in volts",
+        "value": 230,
+        "kind": "assumed"
+      },
+      {
+        "label": "Gap between Dyn11 and Yy0 LV arrows, in degrees",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "Half that angle, in degrees",
+        "value": 15,
+        "kind": "computed"
+      },
+      {
+        "label": "sin 15°",
+        "value": 0.259,
+        "kind": "constant"
+      },
+      {
+        "label": "Half the gap voltage, in volts",
+        "value": 59.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap voltage, Dyn11 beside Yy0, in volts",
+        "value": 119,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap between Dyn11 and Dyn1 LV arrows, in degrees",
+        "value": 60,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap voltage, Dyn11 beside Dyn1, in volts",
+        "value": 230,
+        "kind": "computed"
+      },
+      {
+        "label": "Largest size ratio for parallel running",
+        "value": "3:1",
+        "kind": "constant",
+        "source": 20
+      }
+    ]
+  },
+  "explain": {
+    "text": "A three-phase transformer has a primary and a secondary winding for each phase. Each side is joined in star or in delta. A short code, such as Dyn11, tells you how each side is joined. Its number tells you how far the low-voltage side is turned round from the high-voltage side. Two transformers need the same code before they can run in parallel.[^17]\n\n**1. The letters: star or delta on each side**\nHow is each side of a three-phase transformer joined up? Just like the loads you met in star and delta. Each side is joined in star or in delta. A short code on the transformer tells you which. That code is its [[vector group]].[^1]\nA capital letter is the high-voltage side, HV. A small letter is the low-voltage side, LV.[^3] D or d means delta.[^4] Y or y means star.[^13] A small n means the LV star point comes out to a terminal, so you get a neutral.[^6]\nSo Dyn reads: HV in delta, LV in star, with the neutral brought out.[^11] That LV neutral gives you the two voltages you know from star. Single-phase loads go from a line to neutral. Three-phase loads go across the lines.\n\n**2. Why star and delta together turn the voltage round**\nWhy would the LV voltage be turned round from the HV at all? You need this part only for the why. To read a code, parts 3 and 4 are enough.\nFollow one leg of the core. Its HV winding and its LV winding share the same flux. So their voltages rise and fall together, in step.[^25]\nIn Yy, both windings are in star. Each one carries a line-to-neutral voltage. So the HV and LV line-to-neutral voltages are in step. There is no shift.[^14]\nIn Dyn, each HV winding sits across two lines. So it carries a line voltage. Its LV partner is in star, so it carries a line-to-neutral voltage. From star, you know a line voltage sits 30° round from a line-to-neutral voltage. So the LV side ends up 30° round from the HV side. Which way depends on how the delta is joined. The code's number tells you.\n\n**3. The clock face: each hour is 30°**\nHow do you say how far the LV side is turned? Use a clock face. Put L1's HV voltage arrow, measured to neutral, at 12 o'clock. The code's number is the hour where L1's LV arrow points.[^7] That number is the [[clock number]].[^9]\nA full turn is 360°, and a clock has 12 hours. So each hour is 360° ÷ 12 = 30°.\nThe rule to remember: shift = clock number × 30°.[^8] Read it as \"the LV side lags the HV side by the clock number times 30 degrees\".\nWhy does clockwise mean behind? Phasor arrows turn anticlockwise. So an arrow clockwise of another reaches each point later. It lags.\nSo Yy0 puts the LV arrow at 12, on top of the HV arrow. The shift is 0 × 30° = 0°.[^14]\n\n**4. Worked example: read Dyn11**\nRead the code one piece at a time.\n1. Read the capital letter. D: the HV side is in delta.\n2. Read the small letters. yn: the LV side is in star, with a neutral.\n3. Find the hour. 11: the LV arrow points at 11 o'clock.[^11]\n4. Turn the hour into an angle. Shift = 11 × 30° = 330° behind.\n5. Say it the short way. A full turn is 360°, so 360° − 330° = 30°. So 330° behind lands 30° ahead.\nBoth say the same thing, because 11 o'clock is one hour before 12.[^12] So in Dyn11, the LV side leads the HV side by 30°. The shortcut: for an hour past 6, count back to 12. Here 12 − 11 = 1 hour, so 30° ahead.\nDyn11 is the most common group, and it is widely used in power networks.[^15]\nNow you: read Yd11. Answer: HV in star, LV in delta, and no neutral on the LV side. The LV side leads by 30°.[^13]\n\n**5. Running two transformers in parallel**\nWhen can two transformers share one load? In parallel, both HV sides join one supply. Both LV sides join one busbar. So each LV line has two transformers feeding it.\nAny difference between their LV voltages drives current round the loop between them. It flows even with no load. This is a [[circulating current]].[^21] It can get high enough to cause heating, extra losses, protection trips and damage.[^22]\nSo check these before you parallel two transformers:\n1. The same voltage ratio, with the same rated HV and LV voltages.[^19]\n2. The same vector group, with the same clock number.[^18]\n3. The same phase sequence, and matched impedance.[^16]\n4. Sizes within 3 to 1 of each other.[^20]\nTextbooks add that matched impedance makes them share the load fairly.\n\n**6. What a mismatch does: Dyn11 beside Yy0**\nSay you parallel a Dyn11 and a Yy0 of the same ratio. Say each gives 230 V from line to neutral. The Dyn11's LV arrow sits at 11 o'clock. The Yy0's sits at 12. So they are 30° apart.\nHow big is the gap between their tips? The two arrows and the gap make a triangle. Halve it down the middle. Each half has a 230 V arrow and a 15° angle at the top. Half the gap sits opposite that angle. Cover O in SOH: S and H sit side by side, so O = S × H.\n1. Write the rule: half the gap = sin 15° × 230.\n2. Put in sin 15°, which is 0.259: half the gap = 0.259 × 230.\n3. Multiply: half the gap = 59.6 V.\n4. Double it: gap = 2 × 59.6 = 119 V.\nThat 119 V drives the circulating current. Nothing but the two transformers' own windings holds it back. So the current can become very high.[^22]\n\n**A vector group says how each side is joined and how far the LV lags, and parallel transformers must match it.[^17]**"
+  },
+  "analogy": {
+    "text": "Think of two batteries joined in parallel. If their voltages match, no current flows between them, and they share the load. If one sits higher, current rushes from it into the other. Only their small internal resistance holds it back. Two transformers in parallel behave the same way. Any difference between their LV voltages drives a circulating current.",
+    "breaks": "A battery's voltage has only a size. A transformer's AC voltage also has a timing, its place on the clock face. So two transformers can match in size and still sit 30° apart. That timing gap drives a large current too."
+  },
+  "practice": {
+    "text": "- Before you parallel two transformers, check every condition in part 5. Never close the second one on to the busbar first and check after.\n- Find the vector group on each rating plate.\n- Read the capital letter for the HV side: D is delta, Y is star.\n- Read the small letters for the LV side: d is delta, y is star. An n means a neutral is brought out.\n- Read the number as an hour on a clock face, with the HV arrow at 12.\n- Turn the hour into an angle: clock number × 30°. That is how far the LV side lags.\n- For an hour past 6, count back to 12 instead. Each hour back is 30° ahead.\n\n**Rules of thumb:** each hour is 30°. Yy0 has no shift. Dyn11 puts the LV side 30° ahead. Dyn1 puts it 30° behind.\n\n**Worked example:** two transformers have the same ratio and size. One is Dyn11 and one is Dyn1. Can they run in parallel?\n1. Compare the letters. Both are Dyn, so the windings match.\n2. Turn each number into an angle. Dyn11: 12 − 11 = 1 hour back, so 30° ahead. Dyn1: 1 × 30° = 30° behind.\n3. Find the gap between the LV arrows: 30° ahead and 30° behind, so 30° + 30° = 60°.\n4. Size the gap, for 230 V from line to neutral. Two 230 V arrows 60° apart make a triangle with three 60° angles. So all three sides are equal, and the gap is 230 V.\nSo a full 230 V would drive current round the loop. The answer is no: the clock numbers must match.[^18]\n\n**Common mistakes**\n- Reading 11 as 11°. Each hour is 30°, so 11 means 330°.\n- Thinking Dyn11 lags by 30°. Its LV side leads by 30°, because 330° behind lands in the same place.\n- Taking the capital letter as the primary. It is the HV side, whichever side the supply feeds.\n- Checking only the letters. Dyn1 and Dyn11 share their letters, but their LV sides sit 60° apart.\n- Looking for a neutral on a delta side. A delta has no star point, so it has no n.\n- Treating a small mismatch as harmless. A 30° gap between two 230 V supplies leaves about 119 V between them."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "sources": [
+    {
+      "n": 1,
+      "title": "12 Transformers and other Equipment for Switchgear Installations",
+      "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+      "quote": "The vector group denotes the way in which the windings are connected and the phase position of their respective voltage vectors."
+    },
+    {
+      "n": 3,
+      "title": "12 Transformers and other Equipment for Switchgear Installations",
+      "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+      "quote": "Capital letters relate to the high-voltage windings, lower-case letters to the medium and low-voltage windings."
+    },
+    {
+      "n": 4,
+      "title": "Transformer vector group verification | Rohde & Schwarz",
+      "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+      "quote": "“D” for high-voltage Delta connection"
+    },
+    {
+      "n": 6,
+      "title": "Transformer vector group verification | Rohde & Schwarz",
+      "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+      "quote": "A lowercase n indicating accessible neutral point on the low-voltage side"
+    },
+    {
+      "n": 7,
+      "title": "Transformer Vector Groups – Connection Diagrams and Clock Notation | DATSAN",
+      "url": "https://datsan.com.tr/en/technical-library-transformer/transformer-vector-groups-explained",
+      "quote": "Imagine the HV phase-to-neutral voltage phasor fixed at 12 o'clock. The clock number is the position of the corresponding LV phasor. Each hour represents 30° of lag."
+    },
+    {
+      "n": 8,
+      "title": "12 Transformers and other Equipment for Switchgear Installations",
+      "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+      "quote": "The number, multiplied by 30° denotes the angle by which the vector of the LV winding lags that of the HV winding."
+    },
+    {
+      "n": 9,
+      "title": "VERIFICATION OF POWER TRANSFORMERS VECTOR GROUP BY MEANS OF A SIMPLE AND PRECISE PROCEDURE",
+      "url": "https://www.utgjiu.ro/rev_ing/pdf/2020-3/13_BOGDAN%20DIACONU,%20MIHAI%20CRUCERU,%20%20LUCICA%20ANGHELESCU,%20RODICA%20DAVID%20-VERIFICATION%20OF%20POWER%20TRANSFORMERS%20VECTOR%20%20GROUP%20BY%20MEANS%20OF%20A%20SIMPLE%20AND%20PRECISE%20PROCEDURE.pdf",
+      "quote": "the actual displacement is obtained by multiplying the vector group number (also known as clock number) by 30°."
+    },
+    {
+      "n": 11,
+      "title": "Transformer Vector Groups – Connection Diagrams and Clock Notation | DATSAN",
+      "url": "https://datsan.com.tr/en/technical-library-transformer/transformer-vector-groups-explained",
+      "quote": "So Dyn11 reads as: HV in delta, LV in star with the neutral brought out, LV phasor at the 11 o'clock position relative to HV."
+    },
+    {
+      "n": 12,
+      "title": "Transformer vector group verification | Rohde & Schwarz",
+      "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+      "quote": "“11” for 330° (or −30°) phase shift (1 hour before 12 on the clockface)"
+    },
+    {
+      "n": 13,
+      "title": "What is meant by vector group for transformers and why is it important? | Schneider Electric United Arab Emirates",
+      "url": "https://www.se.com/ae/en/faqs/FA338393",
+      "quote": "Example: a wye HV winding and delta LV winding with a 30-degree lead is denoted as \"Yd11\"."
+    },
+    {
+      "n": 14,
+      "title": "Transformer Vector Groups – Connection Diagrams and Clock Notation | DATSAN",
+      "url": "https://datsan.com.tr/en/technical-library-transformer/transformer-vector-groups-explained",
+      "quote": "Both windings in star, no phase shift. Simple and economical"
+    },
+    {
+      "n": 15,
+      "title": "Transformer vector group verification | Rohde & Schwarz",
+      "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+      "quote": "Dyn11 is the most common type of three-phase transformer, and it’s widely used in energy networks."
+    },
+    {
+      "n": 16,
+      "title": "Transformer vector group verification | Rohde & Schwarz",
+      "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+      "quote": "The transformers operating in parallel must have matched voltage ratio, phase sequence and impedance, among other factors."
+    },
+    {
+      "n": 17,
+      "title": "What is meant by vector group for transformers and why is it important? | Schneider Electric United Arab Emirates",
+      "url": "https://www.se.com/ae/en/faqs/FA338393",
+      "quote": "transformers connected in parallel must have the same vector group because the mismatching of phase angles will result in circulating current and other system disturbances."
+    },
+    {
+      "n": 18,
+      "title": "12 Transformers and other Equipment for Switchgear Installations",
+      "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+      "quote": "vector groups should have the same phase angle number"
+    },
+    {
+      "n": 19,
+      "title": "12 Transformers and other Equipment for Switchgear Installations",
+      "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+      "quote": "the ratios should be as similar as possible, i.e. the same rated voltages on the HV and LV sides"
+    },
+    {
+      "n": 20,
+      "title": "12 Transformers and other Equipment for Switchgear Installations",
+      "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+      "quote": "rated output ratio smaller than 3:1."
+    },
+    {
+      "n": 21,
+      "title": "Transformer Vector Groups – Connection Diagrams and Clock Notation | DATSAN",
+      "url": "https://datsan.com.tr/en/technical-library-transformer/transformer-vector-groups-explained",
+      "quote": "Connecting units with different phase displacement produces a circulating current driven by the vector difference"
+    },
+    {
+      "n": 22,
+      "title": "Transformer vector group verification | Rohde & Schwarz",
+      "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+      "quote": "These currents can become considerably high, potentially resulting in excessive heating, increased losses, protection trips and equipment damage."
+    },
+    {
+      "n": 25,
+      "title": "Transformer Basics and Transformer Principles",
+      "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html",
+      "quote": "Then we can see that the same voltage is induced in each coil turn of both windings because the same magnetic flux links the turns of both the windings together."
+    }
+  ]
+}

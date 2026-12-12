@@ -1,0 +1,40 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 5,
+  "claudeBreakdown": 5,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10] 'Every gate from NANDs') and step 4 (STEPS[3] 'One row for every pattern'), as the still guide shows them",
+   "problem": "The read-through's still keeps the card's own words, minus sentences that start with Pick, Tap, Press or Slide. On step 11 that removes 'Pick AND: a NAND, then that NOT.' and 'Pick OR: three NANDs.', so the still reads 'Put it together. The second flip undoes the first. Flip A, flip B, then NAND the two results. Switch through every row.' The first flip is never named. On step 4, 'Switch through all four rows to fill it in.' survives as an instruction in a still. The cardTap stills themselves are right: steps 1, 4 and 7 show every row of the table filled, ending on row 11, and step 11 shows the three-NAND OR with its Y and OR columns full.",
+   "fix": "STEPS[10] text: 'Put it together. An AND is a NAND, then that NOT. The second flip undoes the first.\\n\\nAn OR is three NANDs: flip A, flip B, then NAND the two results. Pick a gate, then tap through every row. Each time, the Y column matches the column of the gate it copies.' (read unchanged.)\nSTEPS[3] text: replace 'Switch through all four rows to fill it in.' with 'Tap A and B through all four rows to fill it in.'\nThen re-run node tools/course/guide.mjs --dir build/electrical/digital-systems --idea i2."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5] 'Inside a chip'), text and read; explain part 3",
+   "problem": "'That is AND turned upside down' is a picture word. A tired reader may think of the symbol flipped over. What is meant is that every output in the AND table is flipped.",
+   "fix": "text and read: replace 'That is AND turned upside down: a [[NAND]], short for NOT AND.' with 'That is the AND table with every output flipped: a [[NAND]], short for NOT AND.' Explain part 3: replace 'That is AND turned upside down.' with 'That is the AND table with every output flipped.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11] 'Four NANDs'), option 'Middle NAND 0, then Y = 0', why",
+   "problem": "The why explains the middle NAND but not Y. A middle 0 would make Y = 1, so the option holds two slips and the why names one.",
+   "fix": "why: 'That treats the middle NAND as an AND. Its inputs are 1 and 0, and a NAND gives 0 only for 1 and 1. So it gives 1, and the fourth NAND flips that to Y = 0.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt and interactive.numbers",
+   "problem": "It never mentions the gate buttons on step 7 or the buttons that pick what the NANDs copy on step 11, nor the 'stop' labels. 'Inputs to each gate, A and B: 2' leaves out step 5's three contacts.",
+   "fix": "After 'Later steps draw the gate alone.' add 'On one step, a row of buttons picks the gate: AND, OR, NOT, NAND, NOR, XOR or XNOR.' After 'The NAND steps show one, two, three or four NAND gates wired as a NOT, an AND, an OR or a NOR.' add 'On one of them, buttons pick which gate the NANDs copy.' After 'A normally closed contact has a bar over its letter, as Ā.' add 'A stop button's contact is labelled stop.' Add to numbers: {\"label\": \"Contacts in series on the row-count question\", \"value\": 3, \"kind\": \"assumed\"}."
+  }
+ ],
+ "summary": "The best of the three. Every gate is met first as contacts Dan wires: series AND, parallel OR, a normally closed stop button as NOT, two stop buttons in series as NOR, and stair two-way lighting as XNOR 'in the usual wiring', with the up-or-down caveat. Gates are IEC rectangles (&, ≥1, 1, =1, a circle for NOT). Transistors are only ever 'transistor switches', drawn as two switches in series pulling Y to 0 V under a resistor, with the foot saying most chips use a second set of transistors instead. The explain's base, collector and emitter fit the NPN symbols drawn. Answers check out: three contacts in series light 1 row of 8 (slips 7, 3, 4); the four-NAND NOR at A = 0, B = 1 gives a middle 1 and Y = 0. Each wrong option names its slip. Wires stay grey and the lamp shows ? until Check. Sections run 1, 1, 1, 2, 2, 3, 4, 4, 4, 5, 5, 5. Card heights at 1440 px run 328 to 627 px (627 after Why? on step 12). No blocking faults. Polish: step 11's still guide words lose 'Pick AND' and 'Pick OR', plus a still instruction on step 4; 'AND turned upside down'; one incomplete why; stale interactive fields. Step 8's picture shows A's blade lifted before he answers. That is the canvas drawing the real contact, and it is fine. Note: i2 and i3 have no practiceSkills, as the drill generator has no gate or Boolean drill; the Practice tab has its text only. No ship, boat or Navy content."
+}

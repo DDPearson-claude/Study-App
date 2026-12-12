@@ -1,0 +1,207 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "200 V to 100 V at 2,000 VA: the load takes 20 A, the supply gives 10 A, and the shared part carries 20 − 10 = 10 A",
+        "ok": true
+      },
+      {
+        "label": "The closer the ratio to 1 : 1, the less the shared part carries: at 180 V out it carries 1.1 A, against 11.1 A for the load",
+        "ok": true
+      },
+      {
+        "label": "A CT reads the line current × 1 ÷ its secondary turns (1,000 A on 1,000 turns gives 1 A); the shorting link takes it all, so the meter then reads 0",
+        "ok": true
+      },
+      {
+        "label": "Only an open secondary on a live line is dangerous: link open and ammeter off, with line current",
+        "ok": true
+      },
+      {
+        "label": "A short on the VT secondary blows its fuse and the voltmeter reads 0; otherwise it reads 115 V",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "S",
+      "tap",
+      "I",
+      "link",
+      "meter",
+      "short"
+    ],
+    "readouts": [],
+    "outputs": [
+      "Iload",
+      "Isup",
+      "Itop",
+      "Ishared",
+      "VApart",
+      "I2",
+      "Imeter",
+      "open",
+      "danger",
+      "coreFlux",
+      "blown",
+      "V2"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "One winding, tapped",
+          "Put a load on",
+          "Now you: a tap at 160 V",
+          "A big current made small",
+          "Now you: 120 A in the line",
+          "Why the core stays calm",
+          "Predict: the meter comes off",
+          "The safe way: short it first",
+          "Predict: a short on a VT",
+          "The VT: the opposite rule",
+          "Two rules, opposite ways",
+          "Read the CT backwards"
+        ],
+        "value": 0
+      },
+      {
+        "id": "S",
+        "kind": "control",
+        "label": "Load",
+        "min": 0,
+        "max": 3000,
+        "step": 100,
+        "log": false,
+        "value": 0,
+        "shown": false
+      },
+      {
+        "id": "tap",
+        "kind": "control",
+        "label": "Tap: output voltage",
+        "min": 40,
+        "max": 180,
+        "step": 10,
+        "log": false,
+        "value": 100,
+        "shown": true,
+        "snap": [
+          100
+        ]
+      },
+      {
+        "id": "I",
+        "kind": "control",
+        "label": "Line current",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "log": false,
+        "value": 200,
+        "shown": false
+      },
+      {
+        "id": "link",
+        "kind": "toggle",
+        "label": "Shorting link closed",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "meter",
+        "kind": "toggle",
+        "label": "Ammeter connected",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "short",
+        "kind": "toggle",
+        "label": "Short on the secondary",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [],
+    "answers": [
+      {
+        "id": "kc3",
+        "answer": 2.5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc5",
+        "answer": 3,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc12",
+        "answer": 160,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "S = 2250",
+    "tap = 145",
+    "I = 150",
+    "link = true",
+    "meter = false",
+    "short = true"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/transformers-m9/i7.a2-1280-light.png",
+    "/home/user/Study-App/build/electrical/transformers-m9/i7.a2-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/transformers-m9/i7.a2-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/transformers-m9/i7.a2-1280-dark.png",
+    "/home/user/Study-App/build/electrical/transformers-m9/i7.a2-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/transformers-m9/i7.a2-1280-dark-end.png"
+  ]
+}

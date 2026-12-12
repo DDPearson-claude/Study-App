@@ -1,0 +1,58 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 4,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "polish",
+   "where": "card step 0 (Step 1 of 12, 'Locked in step')",
+   "problem": "The shaft-load slider runs to 120% of peak. Past 100% the rotor slips round the field on this step with no words (the pull-out warning is drawn only with the angle panel), while the text says 'The speed holds'. Checked in a scratch render at 110%. No readout is shown, so no wrong number appears.",
+   "fix": "Add to the second paragraph of `text` and `read`: 'Past 100% of peak it cannot hold on, and it slips out of step.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (Step 9 of 12, 'Join the busbar')",
+   "problem": "(1) 'Any voltage difference then drives a huge current' skips why it is huge (the windings' impedance is small, as explain part 5 says). (2) 'set the engine a touch above 1800 rpm' is vague: I tested the breaker; 1803 rpm drifts into line and closes cleanly, but 1806 rpm or more never gets the frequency tick, so a natural 'touch above' can leave Dan waiting. Naming an example speed fixes it without stating any breaker tolerance.",
+   "fix": "Replace 'Any voltage difference then drives a huge current.' with 'The windings have little impedance, so any voltage difference drives a huge current.' Replace 'Now set the engine a touch above 1800 rpm.' with 'Now set the engine a few rpm above 1800, say 1803 rpm.' (and the same in `read`). Canvas polish for later, not now: matchOf's frequency test `<= 0.2` fails at exactly 1806 rpm by rounding (60.2 − 60 > 0.2); use `<= 0.2 + 1e-9`."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (Step 3 of 12, 'Drive it with an engine')",
+   "problem": "f = n × P ÷ 120 is given as a new rule with no tie to the one Dan already knows; explain part 2 says it is the synchronous speed rule turned round.",
+   "fix": "Add after the rule's reading: 'It is the synchronous speed rule, turned round.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (Step 7 of 12, 'The field current sets the voltage')",
+   "problem": "'as e = Blv says' is not in backticks, so the l looks like an I in the text face.",
+   "fix": "'A stronger field cutting the windings makes more EMF, as `e = Blv` says.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (Step 11 of 12, 'The power angle')",
+   "problem": "'That angle is the power angle, δ.' leaves 'that angle' to be worked out from 'creeps ahead'.",
+   "fix": "'The angle between the two fields is the power angle, δ.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain closing line; practice.text",
+   "problem": "Three sentences run over 20 words: the closing line (22), the practice safety line (21) and the practice bullet 'Bring the engine up to speed...' (21).",
+   "fix": "Closing: '**A synchronous machine turns exactly with the field. A bigger power angle passes more power, up to a peak near 90°.[^2]**' Safety: '**Safety first:** a generator’s terminals can be live whenever its rotor turns. They are also live from the busbar while its breaker is closed. Treat it as live until it has stopped, and you have isolated it and proved it dead.' Bullet: '- Bring the engine up to speed: f = n × P ÷ 120. Set its frequency on the busbar’s, or a touch above.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice (Practice problems, skill ee-alternator level 3, app/src/js/56-drill.js)",
+   "problem": "Level 3 asks how far an incoming machine's frequency is from the busbar's and how long 'the synchroscope' takes to turn once, and says which way it turns. The lesson never names a synchroscope, and research.json has no source for it.",
+   "fix": "Main session: either keep level 3 out of this lesson's Practice tab, or, with a cited source, add to explain part 5: 'A synchroscope shows the drift. It turns once for each cycle of difference, clockwise when the machine runs fast.'"
+  }
+ ],
+ "summary": "A strong synchronous machines lesson, and the waves panel is the best cause-showing picture of the three: the machine's wave drifting against the dashed busbar wave, the four ticks, and a clean close or a red surge. The checks Dan asked for hold: 60 Hz is 'the supply on many ships' (never 'at sea'); 1800 rpm on 60 Hz loaded; 1830 rpm gives 61 Hz; 12 poles for a 600 rpm diesel is worked as a one-line rule P = 120 × f ÷ n with numbered steps (no triangle); 900 rpm needs 8 poles; the field current sets the voltage; synchronising lists voltage, frequency, phase sequence and phase, and the swapped-leads question is right; the power angle peaks at 90° and the motor's rotor falls behind. Breaker tolerances are never stated. No step pairs the rotor-speed readout with the load slider (step 1 shows 1800 rpm with no control; the angle steps show only δ), so no speed misleads. Nothing about the Royal Navy or a boat; the safety footnote matches practice. No answer is given away; no card is taller than 635 px. No blocking findings: polish only (the slider past 100% on step 0 shows an unexplained slip, 'a touch above 1800 rpm' should be an example speed, tie f = n × P ÷ 120 to the Ns rule, three long sentences, and a synchroscope drill the lesson never teaches)."
+}

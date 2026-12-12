@@ -1,0 +1,27 @@
+// canvas: stator
+// A demo lesson that exercises the stator canvas's field view (not one of Dan's lessons).
+const STEPS = [
+  { name: 'Three coils', mode: 'explore', section: 2,
+    text: 'Three coils sit 120° apart. Each thin arrow is one coil\'s field.\n\nThe thick arrow is the three added: the [[rotating field]].',
+    state: { view: 'field', units: true, controls: ['play', 'ang'] }, foot: 'An example peak current of 10 A in each phase.' },
+  { name: 'As L1 peaks', mode: 'quiz', section: 3,
+    task: 'L1 peaks at 10 A. What do L2 and L3 read?', state: { view: 'field', deg: 0, spin: false, units: true, ask: 'i' },
+    options: [{ label: '−5 A each', right: true, why: 'Each sits a third of a cycle away, at cos 120° = −0.5 of the peak.' },
+      { label: '0 A each', why: 'They are not at zero. They are a third of a cycle away from their peaks, past the zero.' },
+      { label: '+5 A each', why: 'Both are on the negative half of their waves at this instant.' }],
+    why: '10 × cos 120° = −5 A, for both L2 and L3.' },
+  { name: 'How long is the sum?', mode: 'quiz', section: 3,
+    task: 'How long is the thick arrow, in units?', state: { view: 'field', deg: 0, spin: false, units: true, ask: 'size' },
+    options: [{ label: '1.5', right: true, why: '1 + 0.25 + 0.25 = 1.5.' }, { label: '1', why: 'The other two coils add a part along coil L1 too.' }, { label: '2', why: 'The half arrows sit at 60°, so only half of each adds.' }],
+    why: 'Field = 1 + 0.5 × cos 60° + 0.5 × cos 60° = 1.5 units.' },
+  { name: 'Four poles', mode: 'explore', section: 4,
+    text: 'With four poles the field turns half as fast.\n\nTry 60 Hz too.',
+    state: { view: 'field', poles: 4, readouts: ['Ns'], controls: ['poles', 'hz'] }, foot: 'Ns = 120 × f ÷ P.' },
+  { name: 'Which way?', mode: 'quiz', section: 6,
+    task: 'Swap leads L2 and L3. Which way does the field turn now?', state: { view: 'field', swap: true, spin: false, deg: 30, ask: 'turn', rotor: true, arrows: 'sum' },
+    options: [{ label: 'Anticlockwise', right: true, why: 'The peaks now go round the other way.' }, { label: 'Clockwise', why: 'The order the peaks arrive in has reversed.' }],
+    why: 'The coil in L2\'s place now peaks last, so the field turns the other way.' },
+  { name: 'One coil alone', mode: 'explore', section: 1,
+    text: 'Feed coil L1 alone. Its field only grows, shrinks and flips.',
+    state: { view: 'field', feed: 'L1', controls: ['feed', 'play'] }, foot: 'One coil on AC: a field that pulses.' },
+];

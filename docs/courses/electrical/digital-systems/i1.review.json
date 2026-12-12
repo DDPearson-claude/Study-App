@@ -1,0 +1,52 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 5
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card steps 6, 7 and 8 (STEPS[5] 'One hex digit is four bits', STEPS[6] 'Group one yourself', STEPS[7] 'Four bits for each digit') and canvas/bits.js draw()",
+   "problem": "On the hex and BCD steps the canvas labels the columns 128, 64, 32, 16, 8, 4, 2, 1. So the left group 1101 sits under 128, 64, 32 and 16, while the words say 'Here 1101 is 13' and the picture says 'worth 13'. Dan has just learned the rule 'add up the columns that hold a 1', which gives 208 for that group. The missing link, 'read each group on its own, with 8, 4, 2, 1', is in explain part 4 but in neither the card's words nor its picture, and the picture points the other way. On the BCD step it is wrong as well as confusing: in BCD the left group's columns are worth 80, 40, 20 and 10, never 128 to 16. Step 7's why ('2. Read each group: 10 and 7.') skips the same link.",
+   "fix": "1) STEPS[5] text: 'How do you read a long row of bits without losing your place? Split it into fours, from the right.\\n\\nRead each group on its own, with 8, 4, 2, 1. Four bits hold 0 to 15, so each group becomes one [[hexadecimal]] digit. Hex uses 0 to 9, then A to F for 10 to 15. Here 1101 is 13, which is D, and 0110 is 6: **D6**.'\n2) STEPS[6] why, line 2: '2. Read each group with 8, 4, 2, 1: 10 and 7.'\n3) canvas/bits.js draw(): when a group is shown without the total, label each column with its value inside its group. Before the row loop add `var gsz = s.total === true ? 0 : s.group === 'octal' ? 3 : (s.group === 'hex' || s.group === 'bcd') ? 4 : 0;` and in the loop use `var cvv = gsz ? Math.pow(2, (n - 1 - i) % gsz) : weight(i, n, signed);`, with neg(cvv) as the 'cv' label and in the hit's aria-label. Step 11 (total: true) keeps 128 down to 1, as its total line needs them. Say so in the header comment under `values` and `group`.\n4) interactive.whatAmILookingAt, hex paragraph: after 'the bits split into groups of four from the right.' add 'Each group's columns read 8, 4, 2, 1.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 10 (STEPS[9] 'Why it works') and explain part 6",
+   "problem": "The step shows 0101 + 1011 = 10000 and that four switches keep 0000. It then jumps to 'So to take away 5, a circuit just adds −5.' The link is missing: +5 and −5 should make 0, and 0000 is 0, so 1011 really does act as −5. A tired reader sees 0000 and does not know why it matters. The opening 'Why this way?' is also vague. Explain part 6 has the same gap.",
+   "fix": "STEPS[9] text: 'Why use this code? Add +5 and −5 as plain numbers. 0101 + 1011 is 5 + 11 = 16, which is 10000.\\n\\nThe fifth bit has no switch, so four switches keep 0000. That is 0, just as 5 − 5 should be. So to take away 5, a circuit just adds −5. One adder does both jobs.'\nExplain part 6: change 'Why this way? Add 0101 and 1011 as plain numbers' to 'Why use this code? Add 0101 and 1011 as plain numbers', and after 'The fifth bit has no switch, so four bits read 0000.' add 'That is 0, just as 5 − 5 should be.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7] 'Four bits for each digit'), text and read",
+   "problem": "'How does a digital meter show decimal digits? In [[binary-coded decimal]], or BCD...' reads as if every meter uses BCD. The verified explain (part 5) says less: the sums usually run in binary, the display needs decimal digits, and BCD makes that step simpler. The card goes beyond it.",
+   "fix": "text: 'How do bits drive the decimal digits on a meter\\'s display? One simple code is [[binary-coded decimal]], or BCD. Each digit gets its own four bits.\\n\\nEach group drives one digit: 0101 is 5 and 1001 is 9, so the display shows **59**. Tap a switch. A group worth 10 or more stays blank, as BCD does not use those patterns.'\nread: 'How do bits drive the decimal digits on a meter\\'s display? One simple code is [[binary-coded decimal]], or BCD. Each digit gets its own four bits. Each group drives one digit: 0101 is 5 and 1001 is 9, so the display shows **59**. The patterns 1010 to 1111 are not used.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10] 'Put it together'), text and read",
+   "problem": "'Eight switches hold −5 as 11111011' comes with no working, so the four extra 1s are unexplained. The rule from step 9 gets it in one line. Also 'Watch the total and the hex change.' survives into the read-through's still, where nothing changes (guide.mjs strips only sentences that start with tap, press, slide, pick and the like).",
+   "fix": "text: 'Put it together. In eight switches, +5 is 00000101. Flip every bit and add 1: −5 is 11111011. The left column counts as −128, so eight bits run from −128 to +127.\\n\\nEach group of four still makes one hex digit. Press Flip every bit, then Add 1, and watch the total and the hex go back to +5.'\nread: 'Put it together. In eight switches, +5 is 00000101. Flip every bit and add 1: −5 is 11111011. The left column counts as −128, so eight bits run from −128 to +127. Each group of four still makes one hex digit. Flip every bit, then add 1, and you get +5 back.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'Each switch doubles it'), as the still guide shows it",
+   "problem": "The read-through's still keeps the card's own words, and 'Add switches with the slider.' survives there as an instruction with no slider. (The cardPress stills are right: step 4's still shows 101101 with '1 − 1 = 0 left' and the last column boxed; step 9's shows 1011 = −8 + 0 + 2 + 1 = −5.)",
+   "fix": "STEPS[0] text: replace 'Add switches with the slider.' with 'Slide to add switches.' Then re-run node tools/course/guide.mjs --dir build/electrical/digital-systems --idea i1."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt and interactive.controls",
+   "problem": "'Most steps have eight switches. Some have three to six.' is wrong: five of the twelve steps have eight; seven have three to six. It never mentions the 'Switches in the row' slider (step 1) or the Next column, Flip every bit and Add 1 buttons. controls lists only the step.",
+   "fix": "Replace 'Most steps have eight switches. Some have three to six.' with 'Steps have three to eight switches. On the first step, a slider sets how many.' In the negative-steps paragraph, after its first sentence add 'Two buttons, Flip every bit and Add 1, work the rule.' Add to controls: {\"id\": \"n\", \"label\": \"Switches in the row\", \"min\": 1, \"max\": 8, \"step\": 1, \"value\": 3, \"unit\": \"\"}."
+  }
+ ],
+ "summary": "A clear, well-paced lesson. Switches and lamps make binary concrete, each rule is one line with numbered steps, and the PLC input and the meter display tie it to Dan's work. Answers check out: 11001 is 25 (slips 19, 7 and 3 each name a real slip), 1110 is −2 (slips 14, −6, 2), 37 is 100101 and 1010 0111 is A7. Bit patterns and hex are picked, never typed; the typed answers are plain whole numbers. No answer is given away before Check. Sections run 1, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 6, and no card question repeats the panel's worked examples or now-you answers. Card heights at 1440 px run 307 to 575 px (575 after Why? on step 7). Two blocking faults: the hex and BCD steps label the left group 128 to 16 and never say to read each group with 8, 4, 2, 1; and 'Why it works' skips the link that 0000 is the 0 that 5 − 5 should give. Polish: the BCD meter claim, how 11111011 is made, two sentences the still guide keeps, and stale interactive fields. The verdict's 'page height keeps growing with the frame' at 1040 px is a false alarm: mounted in a 1040 px frame, the frame follows the card at every step (frame = content + 26 px, tallest 640 px) and settles after a fast slider sweep. It fires because the harness sweeps the slider faster than the 12-rises-in-1.5-s guard allows. Dan would see nothing wrong. No ship, boat or Navy content."
+}

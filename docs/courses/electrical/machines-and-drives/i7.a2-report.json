@@ -1,0 +1,137 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Ns = 120 × 50 ÷ 2 = 3000 rpm; at 2880 rpm the slips are (3000 − 2880) ÷ 3000 = 0.04 and (3000 + 2880) ÷ 3000 = 1.96; at standstill both are 1; a four-pole motor at 1425 rpm: 0.05 and 1.95",
+        "ok": true
+      },
+      {
+        "label": "The main winding alone: the tip stays on one up-and-down line, and the two halves are equal (0.5 each); capacitor-start (90°): the tip stays on a circle and the backward half is gone; split-phase (30°): 0.87 forward, 0.5 backward",
+        "ok": true
+      },
+      {
+        "label": "Equal fields pull equally at standstill, so one winding gives no starting torque; pushed either way it pulls that way; a start winding gives torque at standstill, more with the capacitor",
+        "ok": true
+      },
+      {
+        "label": "On the main winding alone it runs at exactly 2880 rpm; the centrifugal switch opens at 75% of that, 2160 rpm",
+        "ok": true
+      },
+      {
+        "label": "Started with the capacitor from rest, the rotor runs up past 2160 rpm, the switch opens, and it settles at 2880 rpm",
+        "ok": true
+      },
+      {
+        "label": "The shading ring: the ringed part peaks 40° after the plain part, a ninth of a cycle (2.2 ms at 50 Hz)",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "start"
+    ],
+    "readouts": [
+      "N",
+      "sf",
+      "sb"
+    ],
+    "outputs": [
+      "Ns"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "One winding: a field on one line",
+          "Predict: two fields in one",
+          "Equal pulls cancel, until you push",
+          "The two slips at full speed",
+          "Now you: part way up",
+          "Split-phase: a second winding",
+          "Predict: add a capacitor",
+          "Capacitor-start: a field that turns evenly",
+          "A failed start capacitor",
+          "Put it together",
+          "Shaded pole: a copper ring",
+          "Which way does it start?"
+        ],
+        "value": 0
+      },
+      {
+        "id": "start",
+        "kind": "choice",
+        "label": "Start winding",
+        "options": [
+          "off",
+          "split",
+          "cap"
+        ],
+        "labels": [
+          "Off",
+          "Split-phase",
+          "Capacitor-start"
+        ],
+        "value": "off",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Switch off",
+      "Push anticlockwise",
+      "Push clockwise",
+      "Pause",
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc5",
+        "answer": 1.4,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 9 (the first step that shows a control)",
+    "start = \"split\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/machines-and-drives/i7.a2-1280-light.png",
+    "/home/user/Study-App/build/electrical/machines-and-drives/i7.a2-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/machines-and-drives/i7.a2-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/machines-and-drives/i7.a2-1280-dark.png",
+    "/home/user/Study-App/build/electrical/machines-and-drives/i7.a2-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/machines-and-drives/i7.a2-1280-dark-end.png"
+  ]
+}

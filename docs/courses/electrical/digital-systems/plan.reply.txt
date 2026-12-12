@@ -1,0 +1,18 @@
+{
+  "title": "Digital circuits and systems",
+  "hook": "A pocket calculator holds nothing but tiny switches, each one either on or off. How can a pile of switches add two numbers together and then remember the answer?",
+  "oneBreath": "Everything here starts with one switch, which is either on or off. That is a 1 or a 0, and a row of them can hold any whole number. Wire a few switches together and you get a gate. Arrange gates and they add numbers and steer signals. Add a loop that holds one value and a clock that says when to change, and you have memory. Put these parts together in order and you have a processor, with no magic inside.",
+  "ideas": [
+    { "id": "i1", "title": "Numbers in binary", "oneLine": "Each place in a binary number is worth double the one before, so a row of switches can hold any whole number, negatives too.", "deps": [], "kind": "quantity" },
+    { "id": "i2", "title": "Gates from switches", "oneLine": "A few transistor switches wired together make a logic gate, and the NAND gate on its own can be wired into every other gate.", "deps": ["i1"], "kind": "mechanism" },
+    { "id": "i3", "title": "Boolean algebra", "oneLine": "A few simple rules rewrite a logic expression so fewer gates do the same job, and De Morgan's theorems link AND to OR.", "deps": ["i2"], "kind": "skill" },
+    { "id": "i4", "title": "Karnaugh maps", "oneLine": "A truth table drawn as a grid shows the simplest expression: circle neighbouring ones in groups of two, four or eight, and each group is one term.", "deps": ["i2", "i3"], "kind": "skill" },
+    { "id": "i5", "title": "Combinational circuits", "oneLine": "Gates with no memory can add numbers and steer signals, so their outputs depend only on the inputs now, and full adders chain to any width.", "deps": ["i1", "i2", "i3"], "kind": "mechanism" },
+    { "id": "i6", "title": "Flip-flops and clocks", "oneLine": "A loop of gates can hold one bit, and a clock makes a flip-flop copy its input only at the rising edge.", "deps": ["i2", "i5"], "kind": "process" },
+    { "id": "i7", "title": "Registers, counters and processors", "oneLine": "Flip-flops in a row make registers and counters stepped by the clock, and with an ALU, memory and buses the same parts make a processor.", "deps": ["i1", "i2", "i5", "i6"], "kind": "structure" }
+  ],
+  "calibration": [
+    { "id": "c1", "iid": "i1", "q": "A row of four switches, each either off or on, stores a number. Counting zero as one of them, how many different numbers can the row show?", "options": ["Four, one for each switch", "Eight, twice the number of switches", "Sixteen"], "answer": 2, "why": "Every switch you add doubles the choices: 2 × 2 × 2 × 2 = 16, which is the numbers 0 to 15. Four would be one number per switch, and eight doubles only once." },
+    { "id": "c2", "iid": "i3", "q": "Take an AND gate, which is on only when both inputs are on. Put an inverter on each input and one on the output. What does the whole thing do?", "options": ["It is on when either input is on", "It is on only when both inputs are on, because the inversions cancel", "It is on only when both inputs are off"], "answer": 0, "why": "The inversions sit in different places, so they do not cancel. The middle AND sees both inputs flipped, so it is on only when both original inputs are off. The last inverter flips that, so the output is on when at least one input is on." }
+  ]
+}

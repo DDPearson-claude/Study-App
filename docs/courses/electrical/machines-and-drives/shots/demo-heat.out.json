@@ -1,0 +1,171 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "hot spot = air + 80 × (load ÷ 100%)² + 10: 40 + 80 + 10 = 130 °C at full load in 40 °C air (25 °C to spare); 147 °C at 110%; 165 °C at 120%; 140 °C in 50 °C air",
+        "ok": true
+      },
+      {
+        "label": "The hot spot crosses 155 °C near 115% load in 40 °C air; the zones read within class B at 130 °C, into the margin at 147 °C and over the limit at 165 °C",
+        "ok": true
+      },
+      {
+        "label": "The winding warms two thirds of the way in 30 minutes, first at 80 ÷ 1800 = 0.044 K a second from cold at full load; S2 and S3 peak lower than S1",
+        "ok": true
+      },
+      {
+        "label": "A direct-on-line start at 6 times full-load current heats the winding 36 times as fast: 5 s adds about 8 K; star-delta: line current 2 times, heat 36 ÷ 3 = 12 times as fast",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "load",
+      "air",
+      "duty"
+    ],
+    "readouts": [
+      "rise",
+      "spare",
+      "Iline",
+      "heat"
+    ],
+    "outputs": [
+      "rise",
+      "spare",
+      "Iline",
+      "heat"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "steps": [
+          "How hot is it?",
+          "At 120%",
+          "The rule",
+          "A hot room",
+          "Duty",
+          "Which peaks lower?",
+          "Starts",
+          "Star-delta",
+          "Three starts",
+          "Put together"
+        ],
+        "value": 0
+      },
+      {
+        "id": "load",
+        "kind": "control",
+        "label": "Load (% of full-load current)",
+        "min": 0,
+        "max": 130,
+        "step": 1,
+        "log": false,
+        "value": 100,
+        "shown": true,
+        "snap": [
+          100,
+          110,
+          115,
+          120
+        ]
+      },
+      {
+        "id": "air",
+        "kind": "control",
+        "label": "Air temperature",
+        "min": 20,
+        "max": 60,
+        "step": 1,
+        "log": false,
+        "value": 40,
+        "shown": true,
+        "snap": [
+          40,
+          50
+        ]
+      },
+      {
+        "id": "duty",
+        "kind": "choice",
+        "label": "Duty",
+        "options": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "labels": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "value": "S1",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "DOL start",
+      "Let it cool"
+    ],
+    "answers": [
+      {
+        "id": "kc4",
+        "answer": 15,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc8",
+        "answer": 12,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "load = 65",
+    "air = 50",
+    "duty = \"S2\"",
+    "pressed \"DOL start\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/machines-and-drives/shots/demo-heat-1280-light.png",
+    "/home/user/Study-App/build/electrical/machines-and-drives/shots/demo-heat-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/machines-and-drives/shots/demo-heat-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/machines-and-drives/shots/demo-heat-1280-dark.png",
+    "/home/user/Study-App/build/electrical/machines-and-drives/shots/demo-heat-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/machines-and-drives/shots/demo-heat-1280-dark-end.png"
+  ]
+}

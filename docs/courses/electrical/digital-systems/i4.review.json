@@ -1,0 +1,76 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 4 (STEPS[3], 'Three in a row'), foot",
+   "problem": "The footnote gives the answer away while the question is open. The task asks how best to loop three 1s in a row, and the foot under it says 'Using a cell twice is fine: OR gives 1 when either or both inputs are 1.' That is the one fact that picks 'Two pairs that share the middle cell' over 'One pair and one single cell'. The idea belongs in the Why, after he answers.",
+   "fix": "foot: 'Each loop becomes one AND term, so fewer, bigger loops need fewer gates.' why: 'Groups hold 1, 2, 4 or 8 cells, so three cannot be one group. Use two pairs that share cell 111. Using a cell twice is fine: OR gives 1 when either or both terms are 1. That gives **Y = AC + AB**.' (After Why? the step measures 589 px now; one more line keeps it under 650. Re-measure.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1], 'Why not count in order?'), text",
+   "problem": "The step asks why the columns go 00, 01, 11, 10, then answers 'The map needs touching cells to differ in one input only' without saying why the map needs that. The missing link is the payoff: then two touching 1s can share one term. The panel's part 2 says it; the card drops it.",
+   "fix": "text: 'Why do the columns go 00, 01, 11, 10? Here they are in counting order instead. Now 01 sits next to 10, and B and C both change between them.\\n\\nThe map needs touching cells to differ in one input only. Then two touching 1s can share one term. So the labels change one input at a time. That order is called [[Gray code]].'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2], 'Grow a group'), text and read",
+   "problem": "The rule of section 3 (loop touching 1s in groups of 1, 2, 4 or 8, as big as you can) appears only in the small grey footnote. CLAUDE.md wants the rule stated plainly in one line, as a rule to remember.",
+   "fix": "Add to the end of text and read: '\\n\\nThe rule: loop touching 1s in groups of 1, 2, 4 or 8, as big as you can.' The foot stays. (420 px now; room to spare.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6], 'The vote, worked'), text",
+   "problem": "Worked step 2 says which input changes ('A changes'), but steps 3 and 4 do not, so the reason each letter drops is missing on those two. And the rewritten expressions break across lines in the narrow text column ('T = BC + AB̄C' / '+ ABC̄', 'T = BC +' / 'AC + ABC̄'), which makes the rewrite after each step hard to read as one line.",
+   "fix": "text: 'Three sensors, A, B and C, watch one hazard. Any two of them trip the plant, and T is the trip.\\n1. Write a term for each row with a 1: T = ĀBC + AB̄C + ABC̄ + ABC.\\n2. Loop column 11. A changes, so drop it: T = BC + AB̄C + ABC̄.\\n3. Loop 01 and 11 in the bottom row. B changes: T = BC + AC + ABC̄.\\n4. Loop 11 and 10 in the bottom row. C changes: **T = BC + AC + AB**.' Write the spaces inside each expression as non-breaking spaces (U+00A0), so each expression stays on one line. (519 px now; re-measure, it should stay under 650.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8], 'Four inputs'), text and read",
+   "problem": "The line breaks inside '4 × 4' ('so the map is 4 ×' / '4.'). The corners are read without saying which inputs change: 'B and D stay 0 there' skips that A and C drop.",
+   "fix": "In text and read, write '4\\u00a0×\\u00a04' (non-breaking spaces) and replace 'So the four corners make one group. B and D stay 0 there, so it reads B̄D̄.' with 'So the four corners make one group. A and C change, so they drop. B and D stay 0, so it reads B̄D̄.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9], 'A reversing starter'), text and read",
+   "problem": "Plain words: 'F is the forward button, and H is its seal-in.' The 'its' reads as the button's seal-in, and unlike S and R the sentence never says when F and H are 1.",
+   "fix": "Replace 'F is the forward button, and H is its seal-in.' with 'F is 1 while forward is pressed. H is 1 while K\\'s seal-in contact is closed.' in text and read. After Why? this step is 639 px now: re-measure, and if it passes 650, drop the why's last line 'So K = HSR̄ + FSR̄.' (the map's expression shows it once he answers)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10], 'The rung you already wire'), foot",
+   "problem": "Plain words: 'The seal-in feeds the contactor\\'s own contact back to its coil.' A contact is not fed back; the seal-in IS the contactor's own contact. A tired electrician reads it twice.",
+   "fix": "foot: 'The seal-in is K\\'s own contact, wired across the forward button. It holds K in after you let go. A later lesson shows how that gives memory.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10], 'The rung you already wire'), text and read",
+   "problem": "Safety: step 10's foot says the overload is left out only to keep four inputs (correct). But the next screen is titled 'The rung you already wire' and draws a rung with no overload. Say it again where the rung is drawn, so the picture is never taken as a complete starter rung.",
+   "fix": "Add after 'They are in series with stop and the reverse contactor\\'s NC contact.': 'Your real rung also has the overload, in series with stop.' (text and read; 353 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 11 and 12 (STEPS[10], STEPS[11]): the rung's lamp and label (canvas/logic.js, rungScene)",
+   "problem": "Judged: 'Here lamp Y stands for coil K.' is clear and honest, so it is not blocking. But the same screen still reads 'Y = (F + H)·S·R̄' over the rung while the words say 'K = (F + H)SR̄', and step 12 has to say 'coil K, lamp Y here'. The rung scene ignores `out`; rung() already takes `o.out` for the lamp, so honouring it is two small edits with the default unchanged (no rung step in i1 to i7 sets `out`).",
+   "fix": "canvas/logic.js rungScene: in the label line use `s.label === true ? (s.out || 'Y') + ' = ' + rhs(src) : String(s.label)`; pass `out: s.out` in the options to rung(Lr, src, ...); in the spoken words use `' to lamp ' + (s.out || 'Y')`. Header: add `out` under scene 'rung' ('the lamp\\'s name, default Y'). i4.card.js steps 11 and 12: add `out: 'K'` to state. Step 11 text and read: replace 'Here lamp Y stands for coil K.' with 'The lamp stands for coil K.' Step 12 task: 'Forward is pressed, and stop is not. But the reverse contactor is in. Does coil K get power?' Verified lesson interactive.whatAmILookingAt: 'Lamp Y stands for the coil.' becomes 'A lamp marked K stands for the coil.' (If the canvas is not to be touched: set `label: \"K = (F + H)·S·R'\"` on both steps, which draws the bar, and keep the sentence.)"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "The card's own example values are missing from the numbers list: the 'Now you' map and the starter map with its answer.",
+   "fix": "Add: {\"label\": \"Now you map: cells holding 1\", \"value\": \"001, 011, 101, 111, 110\", \"kind\": \"assumed\"}, {\"label\": \"Inputs on the starter map, F, H, S and R\", \"value\": 4, \"kind\": \"assumed\"}, {\"label\": \"Letters a pair keeps on the starter map, 4 − 1\", \"value\": 3, \"kind\": \"computed\"}, {\"label\": \"Gates in the long form: four 3-input ANDs, three NOTs and an OR\", \"value\": 8, \"kind\": \"computed\"} (replacing the bare 'Gates in the long form' entry)."
+  }
+ ],
+ "summary": "A strong, well-paced lesson: the grid, Gray code shown wrong then right, a group grown cell by cell with its term shrinking, the edge wrap, the vote worked in four numbered steps with the expression rewritten each time beside '4 gates', and the eight-gate long form in the foot. The 'Now you' answer is C + AB, different from the panel's A + BC, and is correct (C from columns 01 and 11; 110 pairs with 111). The starter map (FHSR, out K) loops correctly into HSR̄ + FSR̄; the typed question asks 3; the rung (F + H)·S·R̄ and the interlock answer are right. Safety is right: the overload is left out only to keep four inputs and a real starter always keeps it in series with stop (step 10 foot), and the map only describes the interlock, which stays hard-wired, often with a mechanical interlock (step 12 foot). One blocking fault: step 4's footnote ('Using a cell twice is fine') gives the answer away while the question is open; move it into the Why. 'Here lamp Y stands for coil K' is acceptable; honouring `out` in the rung scene would make the label and lamp match the words. Every step measures under 650 px (max 639 after Why? on step 10). The 'moved'/'end' harness shots were not used."
+}

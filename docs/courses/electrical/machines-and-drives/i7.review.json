@@ -1,0 +1,112 @@
+{
+ "scores": {
+  "plainWords": 3,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 3,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "explain part 2",
+   "problem": "\"Textbooks add that, at running speed, the field with the small slip pulls far harder.\" narrates a source, which CLAUDE.md forbids. It also skips the why. In Slip and torque Dan learnt that more slip means more torque, so \"the small slip pulls harder\" reads as a contradiction with no reason given.",
+   "fix": "Replace \"Textbooks add that, at running speed, the field with the small slip pulls far harder. So the motor keeps turning the way it was pushed.[^14]\" with: \"Near running speed, the field with the small slip pulls far harder. Remember the torque-slip curve: it climbs to a peak at a small slip, then falls away. A slip near 2 is far past that peak, so that field pulls only weakly. So the motor keeps turning the way it was pushed.[^14]\""
+  },
+  {
+   "severity": "blocking",
+   "where": "explain part 4",
+   "problem": "\"Textbooks add that its poles sit halfway between the main winding's poles.\" narrates a source.",
+   "fix": "\"Its poles sit halfway between the main winding's poles.\""
+  },
+  {
+   "severity": "blocking",
+   "where": "explain part 5",
+   "problem": "\"Textbooks add that the centrifugal switch still cuts out the start winding and its capacitor at speed.\" narrates a source.",
+   "fix": "\"At speed, the centrifugal switch cuts out the start winding and its capacitor together.\""
+  },
+  {
+   "severity": "blocking",
+   "where": "practice",
+   "problem": "\"Textbooks add that swapping the two ends of the start winding reverses a split-phase or capacitor-start motor.\" narrates a source.",
+   "fix": "\"To reverse a split-phase or capacitor-start motor, isolate it, then swap the two ends of its start winding.\""
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 4 of 12, 'The two slips at full speed' (STEPS[3])",
+   "problem": "\"The small slip pulls hard, so the forward field wins.\" skips the why, the same gap as explain part 2: nothing says why a small slip pulls harder than a slip near 2, and it runs against \"more slip, more torque\" from Slip and torque. The plot beside it shows the reason (at 2880 rpm the pink forward curve is high, the green backward curve near zero) but the words never point to it. The step also has the card's one sentence over 20 words.",
+   "fix": "In text (and read), replace \"Use the slip rule, `s = (Ns − N) ÷ Ns`: how fast a field slides past the rotor, as a share of its own speed.\" with \"Use the slip rule, `s = (Ns − N) ÷ Ns`. It says how fast a field slides past the rotor, as a share of its own speed.\" Replace the last line \"The small slip pulls hard, so the forward field wins.\" with \"A field pulls hard at a small slip like 0.04, and only weakly at a slip near 2. On the plot at 2880 rpm, the forward curve is high and the backward one is low. So the forward field wins.\" Re-measure the step with heights.mjs (now 545 px; keep it under 650)."
+  },
+  {
+   "severity": "blocking",
+   "where": "canvas single.js; card step 6 'Split-phase: a second winding' (STEPS[5]), step 7 'Predict: add a capacitor' answered (STEPS[6]), step 8 'Capacitor-start: a field that turns evenly' (STEPS[7])",
+   "problem": "Dan never sees the circle. I filmed the run-up after Switch on (frames every 0.3 s; sheet /tmp/claude-0/-home-user-Study-App/7fcf2d98-963e-5c31-9e09-08bbf5a61c3a/scratchpad/review-m10-c/i7-runup.png). The capacitor-start trail is a circle of radius UF × 1 = 60 units, exactly the rotor's rim (RR = 60), so the navy trail lies on the rotor's black outline and reads as part of the rotor. And with GAIN 6000 the centrifugal switch opens 0.84 s after Switch on: the field turns less than half a cycle (a cycle takes 2 s) before the start winding drops out and the arrow goes back to swinging on one line. The split-phase oval does show, clear of the rotor, but only for about 1.4 s. So step 8's \"The tip traces a circle: a field that turns evenly\", and the answer to step 7 (whose answered state runs up at once, switch open), describe something the picture does not show.",
+   "fix": "In single.js: (a) slow the run-up only while the start winding is in circuit, e.g. use GAIN ÷ 6 in advance() when startOf() !== 'off', so capacitor-start takes about 5 s (about 2.5 turns of the field) and split-phase about 8 s to reach 2160 rpm; keep the push pace as it is. (b) Make the circle stand clear of the rotor: draw the rotor smaller (RR about 46, with the cage bars inside it) so the 60-unit circle runs in the air gap, and draw the trail above the rotor; check the split-phase oval (long half-axis 82 units) still sits inside the bore (84). Then re-run the attempt checks and film steps 6 and 8 after Switch on. Update interactive.whatAmILookingAt (\"On the picture the run-up takes a second or two, so the oval or circle shows only while it starts.\") and interactive.ignores (\"it takes a second or two\") to the new run-up time."
+  },
+  {
+   "severity": "blocking",
+   "where": "canvas single.js; card step 10 'Put it together' (STEPS[9]); explain part 5 (\"step the Start winding through Off, Split-phase and Capacitor-start\")",
+   "problem": "Only the first pick works. Filmed (sheet /tmp/claude-0/-home-user-Study-App/7fcf2d98-963e-5c31-9e09-08bbf5a61c3a/scratchpad/review-m10-c/i7-synth.png): pick Split-phase and the rotor runs up and the switch opens. Then pick Capacitor-start: the rotor stays at 2880 rpm, the stator says \"start cut out\", and the curves do not change. Off, then Capacitor-start again: the same. The step has no Switch button, so Dan cannot get back to standstill. The step's words (\"The forward curve grows past the backward one... the rotor runs up\") and the explanation's \"The arrow's line opens into an oval, then a circle\" fail on every pick after the first.",
+   "fix": "In single.js K.update, when the Start winding choice changes (p.start !== vals.start before it is set), restart from rest: N = 0, cut = false. Each pick then shows its own curves, field shape and run-up. (Only if the canvas cannot change: add 'power' to the step's controls and the line \"Switch off and let it stop before you pick another.\")"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 1 of 12, 'One winding: a field on one line' (STEPS[0]) foot",
+   "problem": "\"Its field turns at 120 × 50 ÷ 2 = 3000 rpm.\" contradicts the screen's own point, that one winding's field does not turn. A tired reader stops at this.",
+   "fix": "foot: \"A small 2-pole motor on 230 V, 50 Hz. A turning field in it would turn at 120 × 50 ÷ 2 = 3000 rpm.\""
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 1",
+   "problem": "\"On the picture, set the Start winding to Off and press Switch on.\" On the card step beside it there is no Start winding choice, and the motor is already on (the button reads Switch off).",
+   "fix": "\"On the picture, the arrow just swings up and down.\" (drop the instruction)."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 4",
+   "problem": "\"Figures for its starting torque vary. ... Other figures give 150 to 200%.\" talks about figures and their sources, not the motor.",
+   "fix": "\"Its starting torque is typically 100 to 175% of full-load torque, the torque at rated output.[^6] Some reach 150 to 200%.[^7]\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 of 12, 'Split-phase: a second winding' (STEPS[5])",
+   "problem": "\"Its finer wire has more resistance, so its current lags less.\" Less than what? The link to the main current is missing. The foot gives 75% but not the 2160 rpm the words use.",
+   "fix": "text and read: \"Both windings share one supply. The main winding's current lags its voltage a lot. The start winding's finer wire has more resistance, so its current lags less. It peaks about 30° ahead of the main current.\" foot: \"On this 2-pole motor, halfway is at right angles. The switch opens at about 75% of full speed: 0.75 × 2880 = 2160 rpm.\" Re-measure (now 480 px)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 of 12, 'Capacitor-start: a field that turns evenly' (STEPS[7])",
+   "problem": "\"it pulls the start current about 90° ahead.\" Ahead of what is not said.",
+   "fix": "text and read: \"In series with the start winding, it pulls the start current about 90° ahead of the main current.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 3 and 10 ('Equal pulls cancel, until you push' STEPS[2], 'Put it together' STEPS[9])",
+   "problem": "\"the navy total\": on screen the total curve reads as black and is labelled only \"total\".",
+   "fix": "\"the total curve\" in both steps (text and read)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 of 12, 'Now you: part way up' (STEPS[4]), answered",
+   "problem": "As soon as he answers 1.4, the rotor is let go and the readouts run on (the sheet shows 0.38 and 1.62), so the figure he worked never shows.",
+   "fix": "Canvas: hold the rotor at the step's N for about 2 s after the answer before letting it run. Or start the why's last line with \"Watch the readout:\" (\"Watch the readout: as the rotor speeds up, this slip climbs towards 1.96.\")."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 of 12, 'A failed start capacitor' (STEPS[8])",
+   "problem": "With the question open, the plot shows the total curve through zero at 0 rpm with the dot on it, and the stator says \"start off\". The picture answers the question for anyone who read step 3.",
+   "fix": "While ask is 'start', hide the plot's curves and dot (axes and a ? only), and show them with the answer."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 of 12, 'Shaded pole: a copper ring' (STEPS[10])",
+   "problem": "\"By Lenz's law, that current opposes the change. So the ringed part's field peaks later\" is one link short: opposing the change slows the field's rise there.",
+   "fix": "\"By Lenz's law, that current opposes the change. That slows the field's rise in the ringed part. So it peaks later, and the peak moves across the pole.\""
+  }
+ ],
+ "summary": "The two-field picture, the slips and the three starting methods are right and mostly plain; every number checks (3000 rpm, 0.04 and 1.96 at 2880 rpm, 1.4 and 0.6 at 1200 rpm, 2160 rpm, 30° and 90°, 200 to 400% named as typical, shaded pole towards the ring, the failed capacitor sits still with 'Never spin a live motor's shaft by hand'). Forward is always the anticlockwise field. No triangle is drawn or needed. All steps are under 650 px (tallest 611). Blocking: four 'Textbooks add that' sentences (explain parts 2, 4, 5 and practice); the missing why for 'the small slip pulls hard' (card step 4 and explain part 2); the canvas never shows the capacitor-start circle (it lies on the rotor's rim and the switch opens in 0.84 s); 'Put it together' works only for the first pick; and step 1's foot says the one-winding field turns. The 'moved' and 'end' harness shots were not judged as card faults."
+}

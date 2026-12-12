@@ -1,0 +1,58 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "canvas (core.js, 'magnetic' view): the saturation warning, seen on card steps 1, 3 and 10 (STEPS[0], [2], [9])",
+   "problem": "Slide the current past 0.8 A with no gap and a red line reads 'Over 1.60 T: the iron saturates' (K.fmt prints 1.6 as '1.60'). That is most of the 0 to 3 A slider, and step 1 says 'Slide the current', so Dan will see it. The 1.6 T is the canvas's own example limit: research.json has no saturation figure, and the card never names it as an example. Printed to three figures in red, it reads as a fact about transformer steel. It also uses teslas, flux density, which no card step mentions. The card's own words are right: step 1's foot and step 10's foot only say the iron saturates and the flux falls short of the rule.",
+   "fix": "In canvas/core.js drawMagnetic, replace the warning text `'Over ' + K.fmt(BSAT) + ' T: the iron saturates'` with `'The iron saturates: Φ falls short'` (same class 'tw', same place; two characters longer than now, so it still clears the ledger and the triangle's label). Keep BSAT as the model's example limit. In the header comment, change 'a red warning says the iron saturates and Φ holds there' to say the warning names no figure. interactive.whatAmILookingAt already names 1.6 T as 'an example limit for the steel' and says 'A red warning then says the iron saturates', so it stays right."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0], 'A circuit for flux'), text and read",
+   "problem": "The step opens with 'Why is a transformer core a closed loop of iron?' and never quite answers it. 'Iron carries flux far better than air. So the flux runs round the iron and back to where it started.' says where the flux goes, not why a loop helps. The missing link: a closed loop gives the flux an easy, all-iron path, so a small current makes plenty of flux. Also, 'At' first appears on the ledger here and in step 2's why without being named.",
+   "fix": "text: 'Why is a transformer core a closed loop of iron? Iron carries flux far better than air. So a closed loop of iron gives the flux an easy path all the way round. That closed path is a [[magnetic circuit]].\\n\\nThe coil\\'s push is its MMF: the current times the turns. It is measured in ampere-turns, At. Slide the current. More push drives more flux, just as more volts drive more amps.'\nread: the same, with 'Slide the current. ' left out and no [[ ]] marks."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6], 'Why so much?'), given away by card step 6 (STEPS[5], 'A thin cut of air') and explain part 5",
+   "problem": "Step 6's words say the answer just before the question: 'Air's μr is about 1, against the iron's 1000. So for the same length and area, air has 1000 times the reluctance. So 1 mm of air holds the flux back like 1 m of iron.' Step 7 then asks why the gap cuts the flux, and the right option repeats it ('Air carries flux 1000 times worse'). It tests reading, not thinking. (Explain part 5, shown beside both steps, also says it; that is fine as a look-up.)",
+   "fix": "Let step 6 show the effect and leave the reason to step 7's question and why (both already carry the 1 mm = 1 m swap).\nSTEPS[5] text: 'Can a cut just 1 mm wide really matter? Open the gap to 1 mm. Watch Φ in the panel under the triangle.\\n\\nThe flux falls from 1.0 mWb to 0.23 mWb. That is under a quarter of the flux.'\nread: 'Can a cut just 1 mm wide really matter? With a 1 mm gap open, the flux falls from 1.0 mWb to 0.23 mWb. That is under a quarter of the flux.'\nKeep still: {gap: 1} and the foot. Step 7's options, whys and foot stay as they are."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4], 'Now you: half the flux'), why",
+   "problem": "The simplest method is not taught first. The step's name says 'half the flux', and step 4 just showed 0.6 A gives 1 mWb. Halving gets 0.3 A in one line; the why takes four steps through the triangle. CLAUDE.md: teach the simple method first, then the named method once, as the same sum written another way.",
+   "fix": "why: 'Quick way: half the flux needs half the push. So halve the 0.6 A that gave 1 mWb: 0.6 ÷ 2 = **0.3 A**.\\nThe triangle gives the same:\\n1. Cover MMF: MMF = Φ × S = 0.0005 × 300,000.\\n2. Multiply: MMF = 150 At.\\n3. Share it over the turns: I = 150 ÷ 500 = 0.3 A.'\nThe hint and slips stay."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 3, 4, 6 and 9 (STEPS[2], [3], [5], [8]): plain words",
+   "problem": "A few stiff phrases a tired reader stumbles on: 'This is the path's reluctance' ('this' points at nothing named); 'Read it as length, divided by...' (the reading leaves out what it equals); 'S stays put' (idiom); 'How much flux does a push get?' (odd verb); 'a cut just 1 mm thin' (a cut is wide, not thin); and step 9's why line 1, '1.5 m of iron gives 1,500,000 At/Wb', skips saying the gap acts like that iron.",
+   "fix": "STEPS[2] text: 'What makes a path hard for flux? The same things that set a cable\\'s resistance: length, area and material. How hard a path is for flux is its [[reluctance]], S.\\n\\nThe rule: `S = l ÷ (μ × A)`. Read it as reluctance equals length, divided by permeability times area. This core comes to **300,000 At/Wb**, ampere-turns per weber. Slide the current: S stays the same, like a cable\\'s ohms.' (read: the same without 'Slide the current: ' and the [[ ]] marks, ending 'S stays the same at any current, like a cable\\'s ohms.')\nSTEPS[3] text: first sentence 'How much flux will a given push drive?'\nSTEPS[5]: 'thin' becomes 'wide' (done by the finding above).\nSTEPS[8] why line 1: '1. Swap the gap for iron: 1.5 mm of air acts like 1.5 m of iron, which is 1,500,000 At/Wb.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10], 'A contactor pulls in'), foot",
+   "problem": "'An AC contactor coil is different: its supply voltage sets the flux.' says it is different without saying how, so the contrast with the question is left half made. The fact-checked practice text has the full sentence.",
+   "fix": "foot: 'An AC contactor coil is different. Its supply voltage sets the flux, so its current falls as the gap shuts.' (The task already says 'A DC contactor', as fact-checked.)"
+  },
+  {
+   "severity": "polish",
+   "where": "practice (Practice problems: drill ee-reluctance in app/src/js/56-drill.js)",
+   "problem": "The drills write reluctance in A/Wb ('300,000 A/Wb', 'kA/Wb'); the card, the canvas ledger and the explanation all use At/Wb. Dan meets two units for one thing on the same lesson. This file is outside the card fixer's edit list: report it.",
+   "fix": "In skill 'ee-reluctance' (relLines, the question text, the units and the hint), write At/Wb and kAt/Wb in place of A/Wb and kA/Wb."
+  }
+ ],
+ "summary": "A clear, well-built lesson. The circuit analogy lands: push, flux and reluctance map onto volts, amps and ohms, the triangle is the VIR triangle with new letters, and the gap is worked by the neat 'swap the air for iron' scaling. Worked steps are numbered with the expression written again, every wrong option names its slip, footnotes ground the example values, and every step is under 650 px (tallest 639 px after Why?). Sections run 1 to 6 in order. Φ = MMF ÷ S is the only triangle; S = l ÷ (μ × A) is stated as a rule. The contactor step is right (a DC coil; the AC case noted as different). One blocking fault, on the canvas: the saturation warning prints 'Over 1.60 T', an unsourced example limit shown as fact over most of the current slider; the fix drops the figure. Polish: answer the opening 'why a closed loop', let the 'Why so much?' question make him think instead of repeat the screen before, teach halving first on 'half the flux', a few stiff phrases, the AC contactor foot, and the drills' A/Wb unit. No ship, boat or Navy content."
+}

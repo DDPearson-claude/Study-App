@@ -1,0 +1,58 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 7 (STEPS[6] 'Six contacts to one'), text and foot",
+   "problem": "The safety rule sits only in the foot, with no reason: 'On a real machine, a second safety contact stays in, even when the algebra calls it spare.' This is the one step that tells Dan to strip contacts out of 'an old rung', which is his real panel. So the rule belongs in the words, with its why: a doubled contact means one welded contact cannot defeat the circuit (practice, first bullet). Two smaller gaps sit in the same steps. Step 3 uses 1 + C = 1 with no reason on the card (explain part 2 has it: a link in parallel always conducts). Step 1 does not tie 'take out the common A' to factorising, as explain part 4 does.",
+   "fix": "text: 'Say an old rung has six contacts: `Y = AB + AB̄ + AC`. Can fewer do the same job?\\n1. Take out the common A, as you would factorise 3x + 3y: Y = A(B + B̄ + C).\\n2. Use B + B̄ = 1: Y = A(1 + C).\\n3. Use 1 + C = 1, as a link in parallel always conducts: Y = A·1.\\n4. Use A·1 = A: Y = **A**.\\n\\nOn a real machine, first ask why each contact is there. A safety circuit may double a contact, so one welded contact cannot defeat it.'\nfoot: 'With A closed, the B or the B̄ branch is always made. With A open, none is.'\nThe step is 579 px tall now and its words stay shorter than the picture column, but re-measure that it stays under 650 px."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4] 'Rules ordinary algebra lacks'), text and read",
+   "problem": "'The first is `A + A·B = A`.' promises a second rule that the card never shows. Leaving (A + B)(A + C) = A + BC to the panel (explain part 3) is fine, as no card step uses it, but the word 'first' leaves Dan waiting for it.",
+   "fix": "text and read: replace 'The first is `A + A·B = A`.' with 'One is `A + A·B = A`.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2] 'A rule you can wire'), text and read; explain part 2, first line",
+   "problem": "'Read 1 as a link that is always made, and 0 as a gap that never is.' leaves out a word at the end and reads like a riddle. It needs reading twice.",
+   "fix": "Replace it with 'Read 1 as a link that is always made. Read 0 as a gap that is never made.' in the text, the read and explain part 2."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'A tempting mistake'), text and read",
+   "problem": "'On paper, NOT(A·B) is one long bar over A·B.' says the expression is a bar. 'It is tempting to bar each letter and stop.' uses 'bar' as a verb, and 'and stop' only makes sense once he knows the sign changes, which comes on the next step.",
+   "fix": "text: 'How do you take a bar off a whole group? On paper, NOT(A·B) is written as one long bar over A·B. It is tempting to just put a short bar on each letter.\\n\\nTry A = 1 and B = 0. NOT(1·0) = NOT(0) = 1. But the guess, Ā·B̄, is 0·1 = 0. The red ≠ marks each row where they disagree.'\nread: the same in one paragraph, ending 'But the guess, Ā·B̄, is 0·1 = 0. They disagree.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9] 'Break the bar, change the sign'), foot",
+   "problem": "'You have wired it already' assumes Dan has wired two normally closed contacts in parallel. Stop buttons go in series, and the earlier card only showed the series pair (a NOR).",
+   "fix": "foot: 'Two normally closed contacts in parallel make a NAND. Each is a bar, and the parallel is the plus.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice, worked example (the fan)",
+   "problem": "It rewrites L + L̄·R with A + BC = (A + B)(A + C) used backwards, five steps and a 21-word sentence. That is a detour. The simplest method is the one its own quick check uses: try L both ways. It uses only the rung reading Dan already has.",
+   "fix": "Replace steps 1 to 5 and the quick check with:\n'1. Write it as an expression: Y = L + L̄·R.\n2. Try L on: Y = 1 + 0·R = 1. The fan runs.\n3. Try L off: Y = 0 + 1·R = R. The fan follows R.\n4. Put the two together: the fan runs when L is on or R is on. So Y = L + R.\n5. Read the result: the normally closed contact of L does nothing.\nThe same by the rules: A + BC = (A + B)(A + C) gives (L + L̄)(L + R) = 1·(L + R) = L + R.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 4, 6 and 8 (STEPS[3], [5], [7], ask 'bottom') and canvas/logic.js pairScene",
+   "problem": "While the question is open, the table still fills the before column for every row. On all three questions that column is the C column (0, 1, 0, 1, ...), so the answer Y = C can be matched by eye without using a rule.",
+   "fix": "In pairScene's table, while ask is 'bottom', blank the before column on every row but the marked one (as ask 'out' blanks unmarked rows). The full column comes back once he answers. Only i3 uses ask 'bottom'."
+  }
+ ],
+ "summary": "A solid lesson that keeps the algebra on the rung. Series is a dot, parallel a plus, and a normally closed contact a bar. Each basic rule is a rung he could wire (a normally open and a normally closed contact of relay A in parallel is A + Ā = 1). The worked examples are numbered with the expression written again after each step. The tempting De Morgan mistake is shown failing: a NAND against the 'guess' AND with flipped inputs, with red ≠ on rows 01 and 10. Then 'break the bar, change the sign' makes every row agree, and De Morgan explains the three-NAND OR from lesson 2. Answers check out: (B + B̄)·C, C + B·C and AC + ĀC + BC all reduce to C, and NOT(A·B) + A lights all 4 rows (slips 3 and 2 name real slips). Sections run 1 to 6 in pairs, in order. Card heights at 1440 px run 374 to 631 px (631 after Why? on step 8). Blocking: the safety line belongs in step 7's words, with its reason (one welded contact cannot defeat a doubled one), not only in the foot. Polish: 'The first is' with no second, three riddle-like sentences, a presumptuous foot, a detour in the practice example, and the before column that gives the 'which shorter rung' answers away. Leaving (A + B)(A + C) = A + BC off the card is fine once the practice no longer leans on it. The interactive fields match the card. No ship, boat or Navy content."
+}

@@ -1,0 +1,540 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:48:33.990Z",
+ "startedAt": "2026-12-12T23:48:33.990Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i1",
+  "title": "Numbers in binary",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the total jump by that switch's column value when you turn it on.",
+   "title": "Eight switches, one number",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    },
+    {
+     "id": "n",
+     "label": "Switches in the row",
+     "min": 1,
+     "max": 8,
+     "step": 1,
+     "value": 3,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A row of switches runs across the picture. Each switch is a box holding its bit, 0 or 1, with a lamp above it. A lit lamp is a 1, and a dark lamp is a 0. Steps have three to eight switches. On the first step, a slider sets how many.\n\nOver each lamp is its column value. From the right they read 1, 2, 4, 8 and so on, up to 128. Each is double the one to its right. Under the row, the total adds up the column values whose lamps are lit. It is written out in full, as 8 + 0 + 2 + 1 = 11.\n\nOn the first step, a line counts the patterns the switches can make. With four switches or fewer, every pattern is listed, and the present one is boxed. On the writing steps, a line names the number to make. Next column boxes one column at a time and says what is left.\n\nOn the hex steps, the bits split into groups of four from the right. Each group's columns read 8, 4, 2, 1. Under each group is its value, 0 to 15, and its hex digit. On the BCD step, each group of four drives one digit of a display. A group worth 10 to 15 leaves its digit blank, marked not BCD.\n\nOn the negative steps, the left column's value reads −8 with four switches, or −128 with eight. Two buttons, Flip every bit and Add 1, work the rule. The total counts that column as minus, and a line gives the range. One step adds a second number under the row. The sum has one bit more than the row, and that extra bit sits in a box marked no switch.",
+   "ignores": "Each bit is drawn as a lamp so you can see it. A real circuit holds each bit as a voltage, high or low, with no lamp. The row has eight bits to keep it readable. Real kit often works in 16, 32 or 64 bits. The picture shows what a pattern means, not how the bits are stored or added. The same eight bits can mean a plain number, a negative number or two BCD digits. Nothing in the bits says which. The circuit that uses them decides.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Switches in the row",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Switches on some steps",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Right-hand column value",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Left-hand column value, eight bits",
+     "value": 128,
+     "kind": "computed"
+    },
+    {
+     "label": "Patterns from two switches",
+     "value": 4,
+     "kind": "computed",
+     "source": 1
+    },
+    {
+     "label": "Patterns from three switches",
+     "value": 8,
+     "kind": "computed",
+     "source": 2
+    },
+    {
+     "label": "Patterns from five switches",
+     "value": 32,
+     "kind": "computed",
+     "source": 3
+    },
+    {
+     "label": "Patterns from eight switches",
+     "value": 256,
+     "kind": "computed"
+    },
+    {
+     "label": "Biggest number in eight bits, all lamps lit",
+     "value": 255,
+     "kind": "computed"
+    },
+    {
+     "label": "Binary 1011 as a number",
+     "value": 11,
+     "kind": "computed"
+    },
+    {
+     "label": "Binary 111 as a number",
+     "value": 7,
+     "kind": "computed"
+    },
+    {
+     "label": "45 in binary",
+     "value": "101101",
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: 100 in binary",
+     "value": "1100100",
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: binary 1101 as a number",
+     "value": 13,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: 0011 1100 in hex",
+     "value": "3C",
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: −3 in four-bit two's complement",
+     "value": "1101",
+     "kind": "computed"
+    },
+    {
+     "label": "Hex digit range, as a number",
+     "value": "0 to 15",
+     "kind": "computed"
+    },
+    {
+     "label": "11010110 in hex",
+     "value": "D6",
+     "kind": "computed"
+    },
+    {
+     "label": "Group values of 1101 and 0110",
+     "value": "13 and 6",
+     "kind": "computed"
+    },
+    {
+     "label": "59 in BCD",
+     "value": "0101 1001",
+     "kind": "computed"
+    },
+    {
+     "label": "59 in plain binary",
+     "value": "111011",
+     "kind": "computed"
+    },
+    {
+     "label": "Unused BCD patterns",
+     "value": "1010 to 1111",
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "−5 in four-bit two's complement",
+     "value": "1011",
+     "kind": "computed"
+    },
+    {
+     "label": "5 + 11, the sum of 0101 and 1011",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Signed left column value, eight bits",
+     "value": -128,
+     "kind": "computed"
+    },
+    {
+     "label": "Signed left column value, four bits",
+     "value": -8,
+     "kind": "computed"
+    },
+    {
+     "label": "Four-bit two's complement range",
+     "value": "−8 to +7",
+     "kind": "computed"
+    },
+    {
+     "label": "Eight-bit two's complement range",
+     "value": "−128 to +127",
+     "kind": "computed"
+    },
+    {
+     "label": "Analogy: heater elements, in kW",
+     "value": "1, 2, 4 and 8",
+     "kind": "assumed"
+    },
+    {
+     "label": "Analogy: heater totals, in kW",
+     "value": "0 to 15",
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: PLC input byte, hex",
+     "value": "2C",
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: inputs on",
+     "value": "2, 3 and 5",
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: patterns from sixteen bits",
+     "value": 65536,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: 101101 in hex",
+     "value": "2D",
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: 0101 1001 in plain binary",
+     "value": 89,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: 1101 in four-bit two's complement",
+     "value": -3,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: 1010 in four-bit two's complement",
+     "value": -6,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: −5 in eight-bit two's complement",
+     "value": "11111011",
+     "kind": "computed"
+    },
+    {
+     "label": "Card: binary 11001 as a number",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: 37 in binary",
+     "value": "100101",
+     "kind": "computed"
+    },
+    {
+     "label": "Card: biggest number six switches hold",
+     "value": 63,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: 1010 0111 in hex",
+     "value": "A7",
+     "kind": "computed"
+    },
+    {
+     "label": "Card: 1110 in four-bit two's complement",
+     "value": -2,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A long enough row of on-off switches can hold any whole number. Each switch is a 1 or a 0. Each place in the row is worth double the place to its right.[^5]\n\n**1. Why a machine counts in twos**\nA transistor used as a switch is driven fully on or fully off.[^6]\nSo a digital circuit works with just two voltage levels: high, called 1, and low, called 0.[^7]\nThat is why computers count in binary, which has only two digits.\nOne switch holds one [[bit]], a single 0 or 1.\nAn on-off PLC input is a bit too. Each one writes to its own bit in memory.[^8]\nHow many numbers can a row of switches hold? One switch has 2 states. Two switches have 4.[^1]\nA new switch can be off or on for each old pattern. So each switch you add doubles the count.\nThree switches give 8 patterns.[^2] Five give 32, the numbers 0 to 31.[^3] Eight give 256, the numbers 0 to 255.\n\n**2. Reading binary: each column is worth double**\nWhat is binary 1011 worth?\nIn an ordinary number, each column is worth ten times the one to its right.\nIn binary, each column is worth twice the one to its right.[^5]\nSo from the right, the columns are worth 1, 2, 4, 8, 16, 32, 64 and 128.\nIt works like the prefix ladder. There each rung is × 1000. Here each rung is just × 2.\nThe rule to remember: add up the column values that hold a 1.\n1. Put the column values over the bits: 8, 4, 2, 1 over 1, 0, 1, 1.\n2. Keep each value that has a 1 under it: 8 + 0 + 2 + 1.\n3. Add them up: 8 + 0 + 2 + 1 = 11.\nSo binary 1011 is 11. The 0 still counts. Without it, 111 is only 7.\nNow you: what is binary 1101? You should get 13.\n\n**3. Writing a number in binary: take off the biggest column that fits**\nHow do you write 45 in binary? Go down the columns, biggest first.\nThe rule to remember: if a column fits into what is left, write 1 and take it off. If not, write 0.\n1. List the columns up to 45: 32, 16, 8, 4, 2, 1.\n2. Take off 32: 45 − 32 = 13 left. Bits so far: 1.\n3. Skip 16, as it will not fit into 13. Bits so far: 10.\n4. Take off 8: 13 − 8 = 5 left. Bits so far: 101.\n5. Take off 4: 5 − 4 = 1 left. Bits so far: 1011.\n6. Skip 2, as it will not fit into 1. Bits so far: 10110.\n7. Take off 1: 1 − 1 = 0 left. Bits: 101101.\nCheck by adding the columns with a 1: 32 + 8 + 4 + 1 = 45.\nNow you: write 100 in binary. You should get 1100100.\n\n**4. Hexadecimal: one digit for every four bits**\nHow do you read a long row of bits without losing your place? Write it in groups.\n[[Hexadecimal]], or hex, counts in sixteens. Its digits are 0 to 9, then A to F for 10 to 15.\nThe shortcut: one hex digit is four bits.\nFour bits hold 0 to 15, so each group of four turns straight into one hex digit.[^9]\nThere is no need to work out the whole number first.\n1. Split 11010110 into fours, from the right: 1101 0110.\n2. Read each group with 8, 4, 2, 1: 1101 is 13, and 0110 is 6.\n3. Swap each value for its hex digit: 13 and 6 become D6.\nOctal does the same with groups of three. Hex is more popular.\nKit usually groups bits in 8s, 16s or 32s, and each splits evenly into fours.[^10]\nNow you: turn 0011 1100 into hex. You should get 3C.\n\n**5. BCD: four bits for each decimal digit**\nHow does a digital meter show a binary answer as decimal digits?\nInside, the sums usually run in binary. But the display needs decimal digits.[^11]\nBinary-coded decimal, or BCD, makes that step simpler.[^12]\nThe rule to remember: each decimal digit gets its own four bits, holding 0 to 9.[^13]\nThe patterns 1010 to 1111 mean nothing in BCD.[^4]\n1. Split 59 into its digits: 5 and 9.\n2. Write each digit in four bits: 0101 and 1001.\n3. Set them side by side: 59 is 0101 1001 in BCD.\nIn plain binary, 59 is 111011. So before you read a device's bits, check which code it uses.\n\n**6. Negative numbers: flip every bit, then add 1**\nA row of switches has no minus sign. So how does it hold −5? It uses [[two's complement]].\nThe rule to remember: to make a number negative, flip every bit, then add 1.[^14]\n1. Write +5 in four bits: 0101.\n2. Flip every bit:[^15] 1010.\n3. Add 1: 1010 + 1 = 1011. So −5 is 1011.\nA 0 in the left bit means zero or positive.[^16] A 1 there means negative.\nTo read it, count the left column as minus: 1011 is −8 + 2 + 1 = −5.\nWhy use this code? Add 0101 and 1011 as plain numbers: 5 + 11 = 16, which is 10000.\nThe fifth bit has no switch, so four bits read 0000. That is 0, just as 5 − 5 should be.\nSo to take away 5, the circuit just adds −5.[^17] One adder does both jobs.[^18]\nHalf of the 16 patterns start with 1: −1 to −8. The rest are 0 to +7.\nIn the same way, eight bits run from −128 to +127.\nNow you: make −3 in four bits. You should get 1101.\n\nSo every number in a calculator, negatives too, is just a row of switches.\n\n**Each binary column is worth twice the one to its right: add up the columns that hold a 1.[^5]**"
+  },
+  "analogy": {
+   "text": "Picture a heater with four elements of 1, 2, 4 and 8 kW. Each has its own switch. Each element is double the one to its right, like the columns. Add up the elements that are on, and you have the heater's power. The right switches make any whole number of kilowatts from 0 to 15.",
+   "breaks": "A heater's total is real power you could measure. A row of bits has nothing to measure. Its total is only what the pattern means. The same four bits, 1011, mean 11 in plain binary and −5 in two's complement."
+  },
+  "practice": {
+   "text": "- To read binary, write 1, 2, 4, 8 and so on over the bits. Start from the right. Add up the columns that hold a 1.\n- To write a number in binary, take off the biggest column that fits, and write a 1. Write a 0 for each column that does not fit.\n- To turn binary into hex, split it into fours from the right. Pad the left group with zeros. Swap each group for one hex digit.\n- To make a negative in two's complement, write the positive number first. Use the full number of bits. Then flip every bit, and add 1.\n- Check every answer by turning it back the other way.\n\n**Rules of thumb:** Each bit doubles the patterns. Four bits give 16, eight bits give 256 and sixteen bits give 65,536. One hex digit is four bits, so two hex digits are eight bits. In two's complement, a 1 in the left bit means the number is negative.\n\n**Worked example:** say a PLC's software shows eight inputs as hex 2C. Which inputs are on? Count the right-hand bit as input 0.\n1. Write each hex digit as four bits: 2 is 0010. C is 12, which is 1100.\n2. Set them side by side: 2C is 0010 1100.\n3. Number the bits from the right, starting at 0. Bits 2, 3 and 5 hold a 1.\n4. So inputs 2, 3 and 5 are on, and the other five are off.\n5. Check: 1100 is 8 + 4 = 12, which is C.\n\n**Common mistakes**\n- Reading the columns from the wrong end. The right-hand bit is always worth 1.\n- Dropping a 0. Binary 1011 is 11, but 111 is only 7.\n- Grouping hex from the left. Split 101101 from the right as 10 1101, then pad it: 0010 1101 is 2D.\n- Mixing up BCD and binary. 0101 1001 is 59 in BCD, but 89 in plain binary.\n- Treating the left bit as a plain minus sign. In four bits, 1101 is −8 + 4 + 1 = −3, not −5.\n- Forgetting to add 1. Flipping 0101 alone gives 1010, which is −6, not −5.\n- Padding a negative with zeros. In eight bits, −5 is 11111011, not 00001011."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-binary",
+   "ee-twos"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University",
+    "url": "https://e115.engr.ncsu.edu/hardware/binary",
+    "quote": "A single switch has 2 states. Two switches together have 4 states:"
+   },
+   {
+    "n": 2,
+    "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+    "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+    "quote": "One bit can present two values only: 1 and 0. Two bits can present four values: 00, 01, 10, and 11 which correspond to 0, 1, 2, and 3. Three bits can present eight values."
+   },
+   {
+    "n": 3,
+    "title": "Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University",
+    "url": "https://e115.engr.ncsu.edu/hardware/binary",
+    "quote": "With 5 bits you can represent 32 numbers between 0 (00000) and 31 (11111)."
+   },
+   {
+    "n": 4,
+    "title": "Digital Lab - 7-segment LED Display | Digital IC Projects | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/experiments/chpt-7/7-segment-display",
+    "quote": "In the BCD code, there is no real meaning for 1010, 1011, 1100, 1101, 1110, or 1111."
+   },
+   {
+    "n": 5,
+    "title": "Digital Electronics Module 01 — learnabout-electronics.org",
+    "url": "https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf",
+    "quote": "Each column value is now twice the value of the column to its right."
+   },
+   {
+    "n": 6,
+    "title": "Transistors - SparkFun Learn",
+    "url": "https://learn.sparkfun.com/tutorials/transistors/applications-i-switches",
+    "quote": "Driving it in either cutoff or saturation mode, the transistor can create the binary on/off effect of a switch."
+   },
+   {
+    "n": 7,
+    "title": "250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah",
+    "url": "https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf",
+    "quote": "Two voltage levels – high and low (1 and 0, true and false) Hence, the use of binary arithmetic/logic in all computers"
+   },
+   {
+    "n": 8,
+    "title": "\"Modular Electronics Learning (ModEL) project\" — Tony Kuphaldt",
+    "url": "http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf",
+    "quote": "Each input channel has its own optocoupler, writing to its own unique memory register bit inside the PLC’s memory."
+   },
+   {
+    "n": 9,
+    "title": "Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits",
+    "url": "http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration",
+    "quote": "Because the bases of octal (eight) and hexadecimal (sixteen) are even multiples of binary’s base (two), binary bits can be grouped together and directly converted to or from their respective octal or hexadecimal digits."
+   },
+   {
+    "n": 10,
+    "title": "Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits",
+    "url": "http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration",
+    "quote": "Incidentally, hexadecimal notation is more popular, because binary bit groupings in digital equipment are commonly multiples of eight (8, 16, 32, 64, and 128 bit), which are also multiples of 4."
+   },
+   {
+    "n": 11,
+    "title": "Digital Electronics — learnabout-electronics.org",
+    "url": "https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf",
+    "quote": "When calculations are carried out electronically they will usually be in binary or twos complement notation, but the result will very probably need to be displayed in decimal form."
+   },
+   {
+    "n": 12,
+    "title": "Fundamentals of Binary-Coded Decimal (BCD) - Technical Articles — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/technical-articles/fundamentals-of-binary-coded-decimal-bcd",
+    "quote": "This application highlights one of BCD’s advantages: it handles numerical data in a way that simplifies conversion to human-readable forms."
+   },
+   {
+    "n": 13,
+    "title": "Digital Electronics — learnabout-electronics.org",
+    "url": "https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf",
+    "quote": "In this version the numbers 0 to 9 are represented by their pure binary equivalents, 4 bits per decimal number, in consecutive order."
+   },
+   {
+    "n": 14,
+    "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+    "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+    "quote": "The two’s complement of a binary number is simply the one’s complement with 1 added to the result."
+   },
+   {
+    "n": 15,
+    "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+    "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+    "quote": "which is obtained by flipping each 1 in the original number to 0 and each 0 to 1."
+   },
+   {
+    "n": 16,
+    "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+    "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+    "quote": "Look at the most significant bit. If it is 0, the number is positive, and the decimal equivalent can be calculated as if the number is unsigned."
+   },
+   {
+    "n": 17,
+    "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+    "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+    "quote": "the subtraction is nothing but an addition; that is, A – B is the same as A + two’s complement of B."
+   },
+   {
+    "n": 18,
+    "title": "Two’s complement – Clayton Cafiero",
+    "url": "https://www.uvm.edu/~cbcafier/cs2210/content/03_bits_bytes_words/twos_complement.html",
+    "quote": "With this representation, we don’t need two different circuits to perform addition and subtraction."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: bits -->\n<style>\n/* The bit row's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .cv { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .big { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .huge { font-size: 28px; font-weight: 800; fill: var(--k-ink); }\n#scene .mono { font-family: var(--k-mono); font-size: 16px; fill: var(--k-ink); }\n#scene .monob { font-family: var(--k-mono); font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .bit { font-family: var(--k-mono); font-size: 20px; font-weight: 700; fill: var(--k-ink); }\n#scene .q { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .w0 { fill: none; stroke: var(--k-strong); stroke-width: 1.8; stroke-linecap: round; }\n#scene .w1 { fill: none; stroke: var(--k-accent2); stroke-width: 3.6; stroke-linecap: round; }\n#scene .lamp { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }\n#scene .lamp.on { fill: var(--k-fill2); stroke: var(--k-accent2); stroke-width: 3.2; }\n#scene .lampx { stroke: var(--k-ink); stroke-width: 1.6; stroke-linecap: round; }\n#scene .chip { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.6; }\n#scene .chip.on { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 2.6; }\n#scene .chip.fixed { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .ghost { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 5 4; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .brk { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-linejoin: round; }\n#scene .rule { stroke: var(--k-ink); stroke-width: 2; }\n#scene .col { fill: var(--k-sunk); stroke: var(--k-accent2); stroke-width: 1.6; }\n#scene .seg { fill: var(--k-line); }\n#scene .seg.on { fill: var(--k-ink); }\n#scene .dbox { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .dbox.bad { stroke: var(--k-warn); stroke-width: 2.4; }\n#scene .pat { font-family: var(--k-mono); font-size: 16px; fill: var(--k-muted); }\n#scene .pat.now { fill: var(--k-ink); font-weight: 700; }\n#scene .patbox { fill: none; stroke: var(--k-accent2); stroke-width: 2; }\n#scene .hit { fill: var(--k-bg); fill-opacity: 0; cursor: pointer; }\n#scene .hit:focus-visible { outline: none; stroke: var(--k-accent2); stroke-width: 2; stroke-dasharray: 4 3; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The bit row: Module 12's number canvas (Digital systems), lesson i1 =====\n   A row of on-off switches, each with a lamp above it and its column value over the lamp (128, 64, ... 2, 1 from the\n   left; each double the one to its right). A lit lamp is a 1. Dan taps a switch (or its lamp) to flip that bit. Under\n   the row, the total adds up the column values whose lamps are lit, written out in full (\"8 + 0 + 2 + 1 = 11\"). The\n   same row then splits into groups of four for hex (or three for octal), drives a two-digit BCD display, counts its\n   left column as minus for two's complement, and adds a second number to show the lost fifth bit.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file):\n     n: {min, max, value}   the \"Switches in the row\" slider, when a step shows it (default 1 to 8, opening on 8)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     n          how many switches: 1 to 8 (default 8). The right-hand bit is always worth 1.\n     bits       the pattern on entering the step, left bit first: '1011', '1101 0110' (spaces are ignored), or a whole\n                number (11). Left out: the bits stay as they were (cut or padded with 0s on the left to n).\n     controls   what Dan may use besides tapping the switches (two at most): any of\n                'n'     a slider for the number of switches (1 to 8)\n                'flip'  a button, \"Flip every bit\"\n                'add1'  a button, \"Add 1\" (the count wraps round past all 1s, as the row has no more switches)\n                'next'  a button, \"Next column\", with walk (below)\n                Default none. A \"Start again\" button (the step's opening bits back) shows whenever the step has\n                fewer than two, so something is always in reach.\n     taps       false: the switches are fixed (default true: Dan taps a switch or its lamp to flip it; never while a\n                question is open)\n     values     false: the column values over the lamps are hidden (default true). With group (and total not set\n                true) each column shows its value inside its group: 8, 4, 2, 1 for hex or BCD, 4, 2, 1 for octal. With\n                group and total: true the full values stay (128 down to 1), as the total line needs them.\n     total      false: no total line under the row (default true, except with group, where it is off unless set true).\n                The total is written in full: \"8 + 0 + 2 + 1 = 11\" (a 0 for each dark lamp)\n     signed     true: two's complement. The left column's value reads minus (−128 with 8 bits, −8 with 4), the total\n                counts it as minus, and a line gives the range (\"8 bits run from −128 to +127\").\n     group      'hex': the bits split into fours from the right, and under each group its value (0 to 15) and its hex\n                digit (0 to 9, then A to F), with the whole number in hex under them (\"D6 in hex\").\n                'octal': groups of three from the right, each with its value and octal digit (0 to 7).\n                'bcd': each group of four drives one digit of a display under it. A group worth 10 to 15 has no\n                digit: its display stays blank, outlined in red, labelled \"not BCD\".\n                With any group, the column values over the lamps read within each group (8, 4, 2, 1), unless\n                total: true, which keeps the full values (see values).\n     target     a whole number to make (Dan's job): \"Make 45\" under the row, with what is left to make once the lit\n                columns are taken off (\"13 left\"). With signed, a negative target is made in two's complement.\n     walk       true (with target): the take-off-the-biggest-column method, one column per press of Next column\n                (controls: ['next']). It starts at the biggest column that fits; the column it is on is boxed, and a\n                line says what happened there (\"45 − 32 = 13 left\", or \"16 will not fit into 13: write 0\"). After the\n                last column the button reads Start again. Taps are off while it walks.\n     patterns   true: how many patterns the switches make (\"3 switches: 8 patterns, 0 to 7\"); with 4 switches or\n                fewer, every pattern is listed in a grid with the present one boxed\n     plus       a second number added under the row, as bits: '1011' (fixed, not tappable). The sum row under the\n                line has one bit more than the row; that extra bit, on the left, sits in a dashed box labelled\n                \"no switch\": the row cannot keep it. The total line reads \"5 + 11 = 16\".\n     ask        what the open question asks; its place shows \"?\" and nothing else gives it away:\n                'total'    the total line shows only \"Total ?\" (no working terms)\n                'bits'     every switch shows \"?\", the lamps stay dark and the total is hidden; with target the row\n                           takes the target's bits once the question is answered\n                'groups'   each group's value and digit, and the whole hex (or octal) number, show \"?\"\n                'digits'   each BCD display shows \"?\" (the group values hidden too)\n                'patterns' the count of patterns shows \"?\" and the grid is hidden\n                'sum'      the sum row's bits and its total show \"?\"\n*/\nconst CANVAS = (function () {\n  var W = 560;   // the drawing's width: 560 for six bits or more, 420 for fewer (so a short row is drawn larger)\n  var HEX = '0123456789ABCDEF';\n  // The seven segments of each digit: a top, b top right, c bottom right, d bottom, e bottom left, f top left, g middle.\n  var SEGS = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];\n\n  var card, svg, cfg, cN, bFlip, bAdd, bNext, bAgain, snap = null;\n  var bits = [1, 0, 1, 1, 0, 1, 1, 0], n = 8;   // left bit first\n  var walkAt = -1, walkLine = '', lastStep = -1, wasAsk = '';\n\n  // ---- the number rules (pure) ----\n  function weight(i, nn, signed) { var w = Math.pow(2, nn - 1 - i); return signed && i === 0 ? -w : w; }\n  function valueOf(b, signed) { var v = 0; for (var i = 0; i < b.length; i++) if (b[i]) v += weight(i, b.length, signed); return v; }\n  function bitsOf(v, nn) {   // v as nn bits; a negative v in two's complement (the row has no more switches)\n    var m = Math.pow(2, nn), u = ((Math.round(v) % m) + m) % m, out = [];\n    for (var i = 0; i < nn; i++) out.push(Math.floor(u / Math.pow(2, nn - 1 - i)) % 2);\n    return out;\n  }\n  function parse(s, nn) {\n    if (typeof s === 'number') return bitsOf(s, nn);\n    var b = String(s).replace(/[^01]/g, '').split('').map(Number);\n    while (b.length < nn) b.unshift(0);\n    return b.slice(b.length - nn);\n  }\n  function str(b) { return b.join(''); }\n  function groupsOf(b, size) {   // from the right; the left group may be short\n    var out = [], end = b.length;\n    while (end > 0) { var st = Math.max(0, end - size); out.unshift({ from: st, to: end - 1, bits: b.slice(st, end) }); end = st; }\n    return out;\n  }\n  function plainVal(b) { return valueOf(b, false); }\n  function flipped(b) { return b.map(function (x) { return 1 - x; }); }\n  function plusOne(b) { return bitsOf(plainVal(b) + 1, b.length); }\n  function greedy(v, nn) {   // the take-off-the-biggest-column method, column by column\n    var left = v, out = [];\n    for (var i = 0; i < nn; i++) { var w = weight(i, nn, false); if (w <= left) { out.push(1); left -= w; } else out.push(0); }\n    return { bits: out, left: left };\n  }\n  function bcdOf(v) { return String(v).split('').map(function (d) { return str(bitsOf(+d, 4)); }).join(' '); }\n  function neg(v) { return v < 0 ? '−' + Math.abs(v) : String(v); }\n  function terms(b, signed) {\n    return b.map(function (x, i) { return x ? neg(weight(i, b.length, signed)) : '0'; }).join(' + ');\n  }\n\n  // ---- drawing helpers ----\n  function add(p, tag, a, text) { var e = K.svg(tag, a); if (text != null) e.textContent = text; p.appendChild(e); return e; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 34;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: x, y: r1(y + 8), 'text-anchor': 'middle' }, text);\n  }\n  function lamp(g, x, y, on) {\n    add(g, 'circle', { class: 'lamp' + (on ? ' on' : ''), cx: r1(x), cy: y, r: 17 });\n    var d = 11.3;\n    add(g, 'line', { class: 'lampx', x1: r1(x - d), y1: y - d, x2: r1(x + d), y2: y + d });\n    add(g, 'line', { class: 'lampx', x1: r1(x - d), y1: y + d, x2: r1(x + d), y2: y - d });\n  }\n  function chip(g, x, y, v, kind) {   // a switch: a box holding its bit (y is its top)\n    add(g, 'rect', { class: 'chip' + (kind === 'fixed' ? ' fixed' : v ? ' on' : ''), x: r1(x - 20), y: y, width: 40, height: 36, rx: 7 });\n    add(g, 'text', { class: 'bit', x: r1(x), y: y + 26, 'text-anchor': 'middle' }, String(v));\n  }\n  function digit(g, x, y, d, bad) {   // a 7-segment digit in its box; d null: blank\n    add(g, 'rect', { class: 'dbox' + (bad ? ' bad' : ''), x: r1(x - 26), y: y, width: 52, height: 78, rx: 6 });\n    var on = d == null ? '' : SEGS[d], L = x - 13, R = x + 13, T = y + 10, M = y + 39, B = y + 68, t = 5;\n    var shape = { a: [L + 2, T - t / 2, 22, t], d: [L + 2, B - t / 2, 22, t], g: [L + 2, M - t / 2, 22, t],\n      f: [L - t / 2, T + 2, t, 25], b: [R - t / 2, T + 2, t, 25], e: [L - t / 2, M + 2, t, 25], c: [R - t / 2, M + 2, t, 25] };\n    'abcdefg'.split('').forEach(function (k) {\n      var s = shape[k];\n      add(g, 'rect', { class: 'seg' + (on.indexOf(k) >= 0 ? ' on' : ''), x: r1(s[0]), y: r1(s[1]), width: s[2], height: s[3], rx: 2 });\n    });\n  }\n\n  // ---- what the step shows ----\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function geom(s) {\n    var cw = n <= 4 ? 78 : 62, extra = s.plus ? 1 : 0;\n    var x0 = (W - (n + extra) * cw) / 2 + extra * cw;\n    return { cw: cw, x0: x0, cx: function (i) { return x0 + cw * (i + 0.5); } };\n  }\n\n  function draw() {\n    if (!svg) return;\n    var s = S(), ask = askOf();\n    W = n + (s.plus ? 1 : 0) >= 6 ? 560 : 420;\n    var G = geom(s), cw = G.cw, signed = !!s.signed;\n    // Answered: a \"make this number\" question leaves its answer on the row.\n    if (wasAsk === 'bits' && ask !== 'bits' && s.target != null) bits = bitsOf(+s.target, n);\n    wasAsk = ask;\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var back = add(svg, 'g', {}), g = add(svg, 'g', {}), hits = add(svg, 'g', {});\n    var hideBits = ask === 'bits', walking = !!s.walk && s.target != null;\n    var tapsOn = s.taps !== false && !walking && !ask;\n    var words = [];\n\n    // The column the walk is on.\n    if (walking && walkAt >= 0 && walkAt < n) add(back, 'rect', { class: 'col', x: r1(G.x0 + cw * walkAt + 3), y: 4, width: cw - 6, height: 144, rx: 8 });\n\n    // The row: column values, lamps, wires, switches. With hex, octal or BCD groups (and no full total line), each\n    // column shows its value inside its own group (8, 4, 2, 1), as each group is read on its own.\n    var gsz = s.total === true ? 0 : s.group === 'octal' ? 3 : (s.group === 'hex' || s.group === 'bcd') ? 4 : 0;\n    for (var i = 0; i < n; i++) {\n      var x = G.cx(i), b = bits[i];\n      var cvv = gsz ? Math.pow(2, (n - 1 - i) % gsz) : weight(i, n, signed);\n      if (s.values !== false) add(g, 'text', { class: 'cv', x: r1(x), y: 28, 'text-anchor': 'middle' }, neg(cvv));\n      var lit = b && !hideBits;\n      add(g, 'line', { class: lit ? 'w1' : 'w0', x1: r1(x), y1: 84, x2: r1(x), y2: 104 });\n      lamp(g, x, 66, lit);\n      if (hideBits) askTag(g, x, 122, 40, '?', 36);\n      else chip(g, x, 104, b);\n      if (tapsOn) {\n        var h = add(hits, 'rect', { class: 'hit', x: r1(G.x0 + cw * i), y: 40, width: cw, height: 106, role: 'button', tabindex: '0',\n          'aria-label': 'Flip the bit worth ' + neg(cvv) + ', now ' + b });\n        (function (j) {\n          h.addEventListener('pointerdown', function (ev) { ev.preventDefault(); tap(j); });\n          h.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tap(j); } });\n        })(i);\n      }\n    }\n    words.push('A row of ' + n + ' switch' + (n === 1 ? '' : 'es') + ', each with a lamp and its column value' + (signed ? ', the left column counted as minus' : '') +\n      (hideBits ? '. The pattern is the question.' : ', reading ' + str(bits) + '.'));\n    var y = 152;\n\n    // A second number added under the row.\n    if (s.plus) {\n      var pb = parse(s.plus, n), sum = plainVal(bits) + plainVal(pb), sb = bitsOf(sum, n + 1);\n      add(g, 'text', { class: 'big', x: r1(G.x0 - cw * 0.5), y: y + 26, 'text-anchor': 'middle' }, '+');\n      for (i = 0; i < n; i++) chip(g, G.cx(i), y, pb[i], 'fixed');\n      add(g, 'line', { class: 'rule', x1: r1(G.x0 - cw), y1: y + 48, x2: r1(G.x0 + cw * n), y2: y + 48 });\n      var sy = y + 58;\n      add(g, 'rect', { class: 'ghost', x: r1(G.x0 - cw + 4), y: sy - 6, width: cw - 8, height: 48, rx: 8 });\n      for (i = 0; i <= n; i++) {\n        var sx = G.x0 + cw * (i - 0.5);\n        if (ask === 'sum') askTag(g, sx, sy + 18, 40, '?', 36); else chip(g, sx, sy, sb[i], 'fixed');\n      }\n      add(g, 'text', { class: 'ta', x: r1(G.x0 - cw * 0.5), y: sy + 64, 'text-anchor': 'middle' }, 'no switch');\n      y = sy + 76;\n      if (ask === 'sum') { askTag(g, W / 2, y + 14, 120, 'Total ?', 32); y += 40; }\n      else {\n        add(g, 'text', { class: 'tb', x: W / 2, y: y + 20, 'text-anchor': 'middle' }, plainVal(bits) + ' + ' + plainVal(pb) + ' = ' + sum);\n        y += 36;\n      }\n      words.push('Under it, ' + str(pb) + ' is added' + (ask === 'sum' ? '; the sum is the question.' : ', giving ' + str(sb) + ': the left bit has no switch.'));\n    }\n\n    // Groups: hex, octal or BCD.\n    var grp = s.group;\n    if (grp === 'hex' || grp === 'octal' || grp === 'bcd') {\n      var size = grp === 'octal' ? 3 : 4, gs = groupsOf(bits, size), whole = '';\n      gs.forEach(function (q) {\n        var xl = G.x0 + cw * q.from + 6, xr = G.x0 + cw * (q.to + 1) - 6, xm = (xl + xr) / 2, v = plainVal(q.bits);\n        add(g, 'path', { class: 'brk', d: 'M' + r1(xl) + ' ' + y + 'v8H' + r1(xr) + 'v-8' });\n        if (grp === 'bcd') {\n          var bad = v > 9;\n          if (ask === 'digits' || ask === 'groups') { askTag(g, xm, y + 30, 56, '?', 30); digit(g, xm, y + 52, null, false); }\n          else {\n            add(g, 'text', { class: 'tm', x: r1(xm), y: y + 34, 'text-anchor': 'middle' }, 'worth ' + v);\n            digit(g, xm, y + 46, bad ? null : v, bad);\n            if (bad) add(g, 'text', { class: 'tw', x: r1(xm), y: y + 146, 'text-anchor': 'middle' }, 'not BCD');\n          }\n        } else if (ask === 'groups') askTag(g, xm, y + 40, 60, '?', 40);\n        else {\n          add(g, 'text', { class: 'tm', x: r1(xm), y: y + 32, 'text-anchor': 'middle' }, 'worth ' + v);\n          add(g, 'text', { class: 'huge', x: r1(xm), y: y + 66, 'text-anchor': 'middle' }, (grp === 'octal' ? '01234567' : HEX).charAt(v));\n        }\n        whole += HEX.charAt(v);\n      });\n      var anyBad = grp === 'bcd' && gs.some(function (q) { return plainVal(q.bits) > 9; });\n      y += grp === 'bcd' ? (anyBad && ask !== 'digits' && ask !== 'groups' ? 156 : 136) : 80;\n      if (grp !== 'bcd') {\n        if (ask === 'groups') askTag(g, W / 2, y + 12, 150, (grp === 'hex' ? 'Hex' : 'Octal') + ' ?', 32);\n        else add(g, 'text', { class: 'tb', x: W / 2, y: y + 18, 'text-anchor': 'middle' }, whole + ' in ' + (grp === 'hex' ? 'hex' : 'octal'));\n        y += 34;\n        words.push('The bits split into groups of ' + size + ' from the right' + (ask === 'groups' ? '; the digits are the question.' : ', reading ' + whole + ' in ' + (grp === 'hex' ? 'hex.' : 'octal.')));\n      } else words.push('Each group of four drives one digit of a display' + (ask === 'digits' ? '; the digits are the question.' : anyBad ? '; a group worth 10 or more has no digit.' : '.'));\n    }\n\n    // The total.\n    var showTotal = s.total === false ? false : grp ? s.total === true : true;\n    if (s.plus) showTotal = false;\n    if (showTotal && !hideBits) {\n      if (ask === 'total') { askTag(g, W / 2, y + 16, 120, 'Total ?', 32); y += 42; words.push('The total is the question.'); }\n      else {\n        add(g, 'text', { class: 'tb', x: W / 2, y: y + 22, 'text-anchor': 'middle' }, terms(bits, signed) + ' = ' + neg(valueOf(bits, signed)));\n        y += 38;\n        words.push('Total ' + neg(valueOf(bits, signed)) + '.');\n      }\n    }\n    if (signed) {\n      var top = Math.pow(2, n - 1);\n      add(g, 'text', { class: 'ta', x: W / 2, y: y + 18, 'text-anchor': 'middle' }, n + ' bits run from −' + top + ' to +' + (top - 1));\n      y += 32;\n    }\n\n    // Make a number.\n    if (s.target != null) {\n      var tv = +s.target, left = tv - valueOf(bits, signed);\n      var line = 'Make ' + neg(tv) + (hideBits || walking ? '' : ': ' + (left === 0 ? 'done' : neg(left) + ' left'));\n      if (walking) {\n        line = 'Make ' + neg(tv);\n        if (walkLine) line += ': ' + walkLine;\n      }\n      add(g, 'text', { class: 'tb', x: W / 2, y: y + 22, 'text-anchor': 'middle' }, line);\n      y += 38;\n      words.push(line + '.');\n    }\n\n    // How many patterns.\n    if (s.patterns) {\n      var count = Math.pow(2, n);\n      if (ask === 'patterns') { askTag(g, W / 2, y + 16, 300, n + ' switch' + (n === 1 ? '' : 'es') + ': ? patterns', 32); y += 42; }\n      else {\n        add(g, 'text', { class: 'tb', x: W / 2, y: y + 22, 'text-anchor': 'middle' }, n + ' switch' + (n === 1 ? '' : 'es') + ': ' + count + ' patterns, 0 to ' + (count - 1));\n        y += 34;\n        if (n <= 4) {\n          var cols = Math.min(count, 4), rows = count / cols, pw = n * 11 + 22, gx0 = W / 2 - cols * pw / 2, me = plainVal(bits);\n          for (var k = 0; k < count; k++) {\n            var px = gx0 + pw * (k % cols) + pw / 2, py = y + 20 + 24 * Math.floor(k / cols);\n            add(g, 'text', { class: 'pat' + (k === me ? ' now' : ''), x: r1(px), y: py, 'text-anchor': 'middle' }, str(bitsOf(k, n)));\n            if (k === me) add(back, 'rect', { class: 'patbox', x: r1(px - pw / 2 + 3), y: py - 17, width: pw - 6, height: 23, rx: 5 });\n          }\n          y += 24 * rows + 4;\n        }\n      }\n      words.push(ask === 'patterns' ? 'How many patterns they make is the question.' : n + ' switches make ' + count + ' patterns.');\n    }\n\n    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Math.round(y + 8));\n    svg.setAttribute('aria-label', words.join(' '));\n    arrange(s, ask);\n  }\n\n  function tap(j) {\n    if (!card || card.asking()) return;\n    var s = S();\n    if (s.taps === false || s.walk) return;\n    bits[j] = 1 - bits[j];\n    K.reveal();\n    K.refresh();\n  }\n\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange(s, ask) {\n    var want = s.controls || [];\n    vis(cN, want.indexOf('n') >= 0 && ask !== 'patterns');\n    vis(bFlip, want.indexOf('flip') >= 0);\n    vis(bAdd, want.indexOf('add1') >= 0);\n    vis(bNext, want.indexOf('next') >= 0 && !!s.walk);\n    var shown = [cN, bFlip, bAdd, bNext].filter(function (c) { return c.el.style.display !== 'none'; }).length;\n    // Start again (the step's opening bits back) whenever there is room, so something is always in reach.\n    vis(bAgain, shown < 2 && ((s.taps !== false && !s.walk) || card.index() === 0));\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    var ln = lesson.n || {};\n    cfg = { n: { min: ln.min != null ? ln.min : 1, max: ln.max != null ? ln.max : 8, value: ln.value != null ? ln.value : 8 } };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 300', width: '100%', role: 'img', 'aria-label': 'A row of switches with lamps' });\n    card.fig.appendChild(svg);\n    cN = K.control({ id: 'n', label: 'Switches in the row', min: cfg.n.min, max: cfg.n.max, step: 1, value: cfg.n.value, into: card.controls });\n    bFlip = K.button({ label: 'Flip every bit', secondary: true, into: card.controls, press: function () { bits = flipped(bits); } });\n    bAdd = K.button({ label: 'Add 1', secondary: true, into: card.controls, press: function () { bits = plusOne(bits); } });\n    bNext = K.button({ label: 'Next column', into: card.controls, press: walkStep });\n    bAgain = K.button({ label: 'Start again', secondary: true, into: card.controls, press: function () { if (snap) { bits = snap.slice(); walkAt = -1; walkLine = ''; bNext.setLabel('Next column'); } } });\n    card.readouts.style.display = 'none';\n    K.update(function (p) {\n      var s = S();\n      if (card.index() !== lastStep) return;   // show() has not run for this step yet\n      var want = s.controls || [];\n      if (want.indexOf('n') >= 0 && +p.n !== n) { n = K.clamp(+p.n | 0, 1, 8); bits = parse(str(bits), n); }\n      draw();\n    });\n\n    // Known answers, worked by hand.\n    K.check('1011 is 8 + 0 + 2 + 1 = 11, 1101 is 13 and 111 is only 7', function () {\n      return valueOf(parse('1011', 4)) === 11 && valueOf(parse('1101', 4)) === 13 && valueOf(parse('111', 3)) === 7 && terms(parse('1011', 4)) === '8 + 0 + 2 + 1';\n    });\n    K.check('Taking off the biggest column that fits: 45 is 101101 and 100 is 1100100', function () {\n      var a = greedy(45, 6), b = greedy(100, 7);\n      return str(a.bits) === '101101' && a.left === 0 && str(b.bits) === '1100100' && b.left === 0;\n    });\n    K.check('Fours from the right: 11010110 is 1101 0110, worth 13 and 6, so D6 in hex; 0011 1100 is 3C; 101101 is 2D', function () {\n      var hx = function (s) { return groupsOf(parse(s, Math.ceil(s.length / 4) * 4), 4).map(function (q) { return HEX.charAt(plainVal(q.bits)); }).join(''); };\n      return hx('11010110') === 'D6' && hx('00111100') === '3C' && hx('101101') === '2D';\n    });\n    K.check('59 in BCD is 0101 1001, which is 89 in plain binary; 59 in plain binary is 111011', function () {\n      return bcdOf(59) === '0101 1001' && plainVal(parse('01011001', 8)) === 89 && str(greedy(59, 6).bits) === '111011';\n    });\n    K.check('Flip every bit, then add 1: +5 (0101) becomes 1011, read as −8 + 2 + 1 = −5; 0101 + 1011 = 10000, so four bits keep 0000; eight bits run from −128 to +127', function () {\n      var m5 = plusOne(flipped(parse('0101', 4)));\n      return str(m5) === '1011' && valueOf(m5, true) === -5 && str(bitsOf(5 + 11, 5)) === '10000' && str(bitsOf(16, 4)) === '0000' &&\n        valueOf(parse('10000000', 8), true) === -128 && valueOf(parse('01111111', 8), true) === 127 && str(bitsOf(-5, 8)) === '11111011' && str(bitsOf(-3, 4)) === '1101';\n    });\n  }\n\n  function walkStep() {\n    var s = S();\n    if (s.target == null) return;\n    var tv = +s.target;\n    if (walkAt >= n - 1) { walkAt = -1; walkLine = ''; bits = bitsOf(0, n); bNext.setLabel('Next column'); return; }   // Start again\n    if (walkAt < 0) {   // start at the biggest column that fits\n      bits = bitsOf(0, n);\n      walkAt = 0;\n      while (walkAt < n - 1 && weight(walkAt, n, false) > tv) walkAt++;\n    } else walkAt++;\n    var left = tv - plainVal(bits), w = weight(walkAt, n, false);\n    if (w <= left) { bits[walkAt] = 1; walkLine = left + ' − ' + w + ' = ' + (left - w) + ' left'; }\n    else walkLine = w + ' will not fit into ' + left + ': write 0';\n    bNext.setLabel(walkAt >= n - 1 ? 'Start again' : 'Next column');\n  }\n\n  function show(state, step, i) {\n    state = state || {};\n    lastStep = i;\n    n = K.clamp(state.n != null ? +state.n | 0 : 8, 1, 8);\n    if (cN) cN.set(n, true);\n    bits = state.bits != null ? parse(state.bits, n) : parse(str(bits), n);\n    walkAt = -1; walkLine = ''; wasAsk = '';\n    if (bNext) bNext.setLabel('Next column');\n    if (state.walk && state.target != null) bits = bitsOf(0, n);\n    snap = bits.slice();\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: bits\n// Lesson i1: Numbers in binary. A row of switches with a lamp and a column value over each; under it the total,\n// the pattern count, the number to make, hex groups, a BCD display or two's complement (canvas/bits.js).\n// Bit patterns and hex digits are picked from options, never typed (the typed field reads 100101 as \"100,101\").\n// Card questions use other numbers than the panel's worked examples and its \"now you\" answers.\nconst LESSON = { n: { min: 1, max: 8, value: 3 } };\n// For the still guide: press the step's own buttons, by their words, so its picture shows the finished state.\nfunction cardPress(labels) {\n  labels.forEach(function (t) {\n    var b = Array.prototype.find.call(document.querySelectorAll('.kc-controls button'), function (e) { return e.textContent === t && e.offsetParent !== null; });\n    if (b) b.click();\n  });\n}\nconst STEPS = [\n  { name: 'Each switch doubles it', mode: 'explore', section: 1,\n    text: 'How many numbers can a row of on-off switches hold? Each switch holds one [[bit]]: a 0 or a 1.\\n\\nSlide to add switches. Each new switch can be off or on for every old pattern. So each one you add doubles the count. Tap a switch, and the grid marks the new pattern.',\n    read: 'How many numbers can a row of on-off switches hold? Each switch holds one [[bit]]: a 0 or a 1. Each new switch can be off or on for every old pattern. So each one you add doubles the count: three switches make 8 patterns.',\n    state: { n: 3, bits: '101', patterns: true, total: false, values: false, controls: ['n'] },\n    foot: 'A transistor switch is driven fully on or fully off: high is 1, and low is 0.' },\n\n  { name: 'Each column is worth double', mode: 'explore', section: 2,\n    text: 'What is binary 1011 worth? Each column is worth double the one to its right: 8, 4, 2 and 1.\\n\\nThe rule: add up the columns that hold a 1. So 1011 is 8 + 0 + 2 + 1 = **11**. Tap a switch, and the total jumps by its column value.',\n    read: 'What is binary 1011 worth? Each column is worth double the one to its right: 8, 4, 2 and 1. The rule: add up the columns that hold a 1. So 1011 is 8 + 0 + 2 + 1 = **11**.',\n    state: { n: 4, bits: '1011' },\n    foot: 'An on-off PLC input is a bit too. Each one writes to its own bit in memory.' },\n\n  { name: 'Read one yourself', mode: 'quiz', section: 2,\n    task: 'Now you. What is binary 11001 worth?',\n    state: { n: 5, bits: '11001', ask: 'total', taps: false },\n    answer: { value: 25, decimals: 0, slips: [\n      { value: 19, why: 'That reads the columns from the wrong end. The right-hand bit is always worth 1. So the left-hand 1 here is worth 16.' },\n      { value: 7, why: 'That drops the two 0s and reads 111. The 0s still hold their places. So the left-hand 1 is worth 16, not 4.' },\n      { value: 3, why: 'That counts the 1s. Each 1 is worth its column value, so add 16, 8 and 1.' }] },\n    hint: 'Write 16, 8, 4, 2 and 1 over the bits. Then add the columns that hold a 1.',\n    why: '1. Put the column values over the bits: 16, 8, 4, 2, 1 over 1, 1, 0, 0, 1.\\n2. Keep each value with a 1 under it: 16 + 8 + 0 + 0 + 1.\\n3. Add them up: 16 + 8 + 0 + 0 + 1 = **25**.',\n    foot: 'The right-hand bit is always worth 1.' },\n\n  { name: 'Take off the biggest column', mode: 'explore', section: 3,\n    text: 'How do you write 45 in binary? Go down the columns, biggest first.\\n\\nThe rule: if a column fits into what is left, write 1 and take it off. If not, write 0. Press Next column to take each step.',\n    read: 'How do you write 45 in binary? Go down the columns, biggest first. The rule: if a column fits into what is left, write 1 and take it off. If not, write 0. So 45 is 101101.',\n    state: { n: 6, target: 45, walk: true, controls: ['next'] },\n    still: function () { cardPress(['Next column', 'Next column', 'Next column', 'Next column', 'Next column', 'Next column']); },\n    foot: 'Check by adding the columns that hold a 1: 32 + 8 + 4 + 1 = 45.' },\n\n  { name: 'Write one yourself', mode: 'quiz', section: 3,\n    task: 'Now you. Write 37 in binary, using six switches.',\n    state: { n: 6, bits: '000000', target: 37, ask: 'bits' },\n    options: [\n      { label: '100101', right: true, why: 'Right. 32 fits, leaving 5. Then 4 fits, leaving 1, and 1 fits.' },\n      { label: '101001', why: 'Those are the right bits in reverse order. The biggest column, 32, sits on the left. Read as written, 101001 is 32 + 8 + 1 = 41.' },\n      { label: '110101', why: 'That writes a 1 for 16. After you take off 32, only 5 is left. 16 will not fit into 5, so it gets a 0.' }],\n    why: '1. Take off 32: 5 left. Write 1, then 0 for 16 and 0 for 8.\\n2. Take off 4: 1 left. Write 1, then 0 for 2.\\n3. Take off 1: 0 left. Write 1. Bits: **100101**.',\n    foot: 'Six switches hold any whole number from 0 to 63.' },\n\n  { name: 'One hex digit is four bits', mode: 'explore', section: 4,\n    text: 'How do you read a long row of bits without losing your place? Split it into fours, from the right.\\n\\nRead each group on its own, with 8, 4, 2, 1. Four bits hold 0 to 15, so each group becomes one [[hexadecimal]] digit. Hex uses 0 to 9, then A to F for 10 to 15. Here 1101 is 13, which is D, and 0110 is 6: **D6**.',\n    state: { bits: '1101 0110', group: 'hex' },\n    foot: 'Kit usually groups bits in 8s, 16s or 32s, and each splits evenly into fours.' },\n\n  { name: 'Group one yourself', mode: 'quiz', section: 4,\n    task: 'Now you. What is 1010 0111 in hex?',\n    state: { bits: '1010 0111', group: 'hex', ask: 'groups', taps: false },\n    options: [\n      { label: 'A7', right: true, why: 'Right. 1010 is 10, which is A, and 0111 is 7.' },\n      { label: '107', why: 'That writes the left group as 10 in ordinary digits. In hex, 10 is one digit, A. Each group of four becomes exactly one hex digit.' },\n      { label: '167', why: 'That is the whole number in ordinary counting: 128 + 32 + 4 + 2 + 1. Hex skips that sum. It swaps each group of four for one digit.' },\n      { label: '7A', why: 'That swaps the groups round. The left group stays on the left, so its digit, A, comes first.' }],\n    why: '1. Split it into fours: 1010 0111.\\n2. Read each group with 8, 4, 2, 1: 10 and 7.\\n3. Swap 10 for its hex digit, A: **A7**.',\n    foot: 'Hex digits run 0 to 9, then A to F for 10 to 15.' },\n\n  { name: 'Four bits for each digit', mode: 'explore', section: 5,\n    text: 'How do bits drive the decimal digits on a meter\\'s display? One simple code is [[binary-coded decimal]], or BCD. Each digit gets its own four bits.\\n\\nRead each group with 8, 4, 2, 1. Each group drives one digit: 0101 is 5 and 1001 is 9, so the display shows **59**. Tap a switch. A group worth 10 or more stays blank, as BCD does not use those patterns.',\n    read: 'How do bits drive the decimal digits on a meter\\'s display? One simple code is [[binary-coded decimal]], or BCD. Each digit gets its own four bits. Read each group with 8, 4, 2, 1. Each group drives one digit: 0101 is 5 and 1001 is 9, so the display shows **59**. The patterns 1010 to 1111 are not used.',\n    state: { bits: '0101 1001', group: 'bcd' },\n    foot: 'In plain binary, 59 is 111011. So check which code a device uses before you read its bits.' },\n\n  { name: 'Flip every bit, then add 1', mode: 'explore', section: 6,\n    text: 'A row of switches has no minus sign. So how does it hold −5? It uses [[two\\'s complement]].\\n\\nThe rule: flip every bit, then add 1. Press Flip every bit, then Add 1. 0101 becomes 1010, then 1011. The left column counts as minus, so 1011 is −8 + 2 + 1 = **−5**.',\n    read: 'A row of switches has no minus sign. So how does it hold −5? It uses [[two\\'s complement]]. The rule: flip every bit, then add 1. 0101 becomes 1010, then 1011. The left column counts as minus, so 1011 is −8 + 2 + 1 = **−5**.',\n    state: { n: 4, bits: '0101', signed: true, controls: ['flip', 'add1'] },\n    still: function () { cardPress(['Flip every bit', 'Add 1']); },\n    foot: 'A 0 in the left bit means zero or positive. A 1 there means negative.' },\n\n  { name: 'Why it works', mode: 'explore', section: 6,\n    text: 'Why use this code? Add +5 and −5 as plain numbers. 0101 + 1011 is 5 + 11 = 16, which is 10000.\\n\\nThe fifth bit has no switch, so four switches keep 0000. That is 0, just as 5 − 5 should be. So to take away 5, a circuit just adds −5. One adder does both jobs.',\n    state: { n: 4, bits: '0101', plus: '1011' },\n    foot: 'Half of the 16 patterns start with 1, for −1 to −8. The rest are 0 to +7.' },\n\n  { name: 'Put it together', mode: 'synthesise', section: 6,\n    text: 'Put it together. In eight switches, +5 is 00000101. Flip every bit and add 1: −5 is 11111011. The left column counts as −128, so eight bits run from −128 to +127.\\n\\nEach group of four still makes one hex digit. Press Flip every bit, then Add 1, and watch the total and the hex go back to +5.',\n    read: 'Put it together. In eight switches, +5 is 00000101. Flip every bit and add 1: −5 is 11111011. The left column counts as −128, so eight bits run from −128 to +127. Each group of four still makes one hex digit. Flip every bit, then add 1, and you get +5 back.',\n    state: { bits: '11111011', signed: true, group: 'hex', total: true, controls: ['flip', 'add1'] },\n    foot: 'Nothing in the bits says which code they use. The circuit that reads them decides.' },\n\n  { name: 'Read a negative', mode: 'quiz', section: 6,\n    task: 'Four switches hold 1110, read in two\\'s complement. What number is that?',\n    state: { n: 4, bits: '1110', signed: true, ask: 'total', taps: false },\n    answer: { value: -2, decimals: 0, slips: [\n      { value: 14, why: 'That reads 1110 as a plain number. In two\\'s complement the left column counts as minus. So it is worth −8, not 8.' },\n      { value: -6, why: 'That treats the left bit as a plain minus sign in front of 110. The left column is worth −8, so add the rest to −8.' },\n      { value: 2, why: 'That is the size without the sign. A 1 in the left bit means the number is negative.' }] },\n    hint: 'Count the left column as −8. Then add the columns that hold a 1.',\n    why: '1. Put the column values over the bits: −8, 4, 2, 1 over 1, 1, 1, 0.\\n2. Keep each value with a 1 under it: −8 + 4 + 2 + 0.\\n3. Add them up: −8 + 4 + 2 + 0 = **−2**.\\nCheck: flip 1110 to 0001, then add 1. That gives 0010, which is +2.',\n    foot: 'In the same way, eight bits run from −128 to +127.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Eight switches, one number",
+  "brief": "The one thing you should see is the total jump by that switch's column value when you turn it on.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "1011 is 8 + 0 + 2 + 1 = 11, 1101 is 13 and 111 is only 7",
+     "ok": true
+    },
+    {
+     "label": "Taking off the biggest column that fits: 45 is 101101 and 100 is 1100100",
+     "ok": true
+    },
+    {
+     "label": "Fours from the right: 11010110 is 1101 0110, worth 13 and 6, so D6 in hex; 0011 1100 is 3C; 101101 is 2D",
+     "ok": true
+    },
+    {
+     "label": "59 in BCD is 0101 1001, which is 89 in plain binary; 59 in plain binary is 111011",
+     "ok": true
+    },
+    {
+     "label": "Flip every bit, then add 1: +5 (0101) becomes 1011, read as −8 + 2 + 1 = −5; 0101 + 1011 = 10000, so four bits keep 0000; eight bits run from −128 to +127",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "n"
+   ],
+   "readouts": [],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Each switch doubles it",
+      "Each column is worth double",
+      "Read one yourself",
+      "Take off the biggest column",
+      "Write one yourself",
+      "One hex digit is four bits",
+      "Group one yourself",
+      "Four bits for each digit",
+      "Flip every bit, then add 1",
+      "Why it works",
+      "Put it together",
+      "Read a negative"
+     ],
+     "value": 0
+    },
+    {
+     "id": "n",
+     "kind": "control",
+     "label": "Switches in the row",
+     "min": 1,
+     "max": 8,
+     "step": 1,
+     "log": false,
+     "value": 3,
+     "shown": true
+    }
+   ],
+   "actions": [
+    "Flip every bit",
+    "Add 1",
+    "Next column",
+    "Start again"
+   ],
+   "answers": [
+    {
+     "id": "kc3",
+     "answer": 25,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc12",
+     "answer": -2,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:48:33.990Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "\"A PLC input is a bit too\" is too wide: an analogue PLC input is a whole number, not one bit; the quote is about on-off input channels. And \"a 0 in the left bit means positive\" misses 0000, which is zero, as the lesson's own range 0 to +7 shows."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "\"255, the biggest number eight bits can hold\" is true only of plain binary; on the negative steps the same lit row reads −1 and the biggest is +127, as the last paragraph says."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

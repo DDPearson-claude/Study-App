@@ -1,0 +1,82 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 2 ('Why it cannot catch the field') text and read",
+   "problem": "The chain of cause has a gap. It goes 'no current and no torque', then straight to 'So the rotor settles a little slower than the field'. It never says that with no torque, the load slows the rotor down again. This is the lesson's central why. Explain part 2 has it; the card does not.",
+   "fix": "text: 'What if the rotor caught the field? The field would stop cutting the bars. No cutting means no voltage, so no current and no torque. With no torque, the load slows the rotor down again.\\n\\nSo the rotor settles a little slower than the field. It runs just slow enough to make the torque the load needs. That lag is the [[slip]]. Take the load down to 0. The rotor catches the field, and its current falls to nothing.' Make the same change in `read`, keeping its last sentences as they are. The card is 512 px now."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 5 ('The rotor's own frequency') text",
+   "problem": "'Once the rotor turns, the field cuts the bars only s times as often.' This skips the why. The field passes the bars only at the speed gap, Ns − N, and that gap is s times Ns. Without that, 's times as often' is just asserted. Explain part 4 has the link. The text also says 'the pump motor', which this card has not named.",
+   "fix": "text: 'How fast does the rotor current alternate? At standstill, at the supply's 50 Hz. Once the rotor turns, the field passes the bars only at the speed gap, Ns − N. That gap is s times Ns. So the bars are cut s times as often.\\n\\nThe rule: `rotor frequency = s × f`. For this motor at full load:\\n1. Put in its slip: rotor frequency = 0.04 × 50.\\n2. Multiply: rotor frequency = **2 Hz**.' The card is 512 px now."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 10 ('Past the peak'), canvas ? for ask 'stall'",
+   "problem": "The plot's ? is drawn at about 960 rpm and 2.6 × full load, right on the 2.6 load line. It covers the top of the curve from about 800 to 1100 rpm and half of the breakdown dot. That small gap is the evidence for the answer: the curve peaks at 2.5, just under the 2.6 line. On the sheet the box hides it, so Dan cannot see that the curve never reaches the line.",
+   "fix": "In canvas/stator.js drawTorque, for ask 'stall', put the ? under the stator, where 'Stalled' / 'Will not start' shows (askTag at CX, CY + RO + 30). Draw no ? on the plot. This also fixes i3 step 12. Check i4's steps that use ask 'stall'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 ('At the breakdown point'), canvas ? for a readout ask",
+   "problem": "The ? box sits on the 2.5 load line, over the breakdown dot, and runs into the 'breakdown' label: its first letter sits under the box. The readouts already show ?, so the box on the plot adds clutter and nothing else. The same box floats on the load line at the curve's hump on step 4 (2.3) and step 6 (2.3), at a point that means nothing.",
+   "fix": "In canvas/stator.js drawTorque, for asks 'N', 's', 'fr' and 'T' on a step that lists that readout, draw no ? on the plot; the readout's ? marks the question. This also clears i3 step 6. Check i4's steps that use these asks."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 ('Twice the load'), canvas ? for ask 'point'",
+   "problem": "The ? sits on the curve's hump at about 1000 rpm, above the load line at 2. It can read as 'the motor runs about here', at two-thirds speed, which leans towards the wrong option 'Much slower, at about half speed'.",
+   "fix": "In canvas/stator.js, for ask 'point', place the ? low in the middle of the plot, clear of the curve and the load line (for i2, about 750 rpm and 0.5 × full load). Or draw no ? and let the options carry the question."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 ('Slip as a number') text",
+   "problem": "'Put in the pump motor's speeds' names a pump motor this card has not introduced. The rule is also not read out in words, as Ns is in i1.",
+   "fix": "text: 'How big is the lag? Slip is the speed gap as a share of the field's speed. The rule: `s = (Ns − N) ÷ Ns`. Read it as: the speed gap, divided by the field's speed. Ns is the field's speed and N the rotor's, both in rpm.\\n1. Put in this motor's speeds: s = (1500 − 1440) ÷ 1500.\\n2. Find the gap: s = 60 ÷ 1500.\\n3. Divide: s = **0.04**, which is 4%.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 ('What turns the rotor') text",
+   "problem": "'Each bar then feels a force' gives no reason. The cause is that the bar carries current across the field, which Dan knows as F = BIl.",
+   "fix": "Replace 'Each bar then feels a force, which pushes it round after the field.' with 'Each bar carries current across the field, so it feels a force. That force pushes the rotor round after the field.' Make the same change in `read`."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 ('The torque-speed curve') text",
+   "problem": "The plot labels the left end 'starting', but the words call it the locked-rotor torque, and nothing ties the two together.",
+   "fix": "'At standstill, the point marked starting, the motor makes its [[locked-rotor torque]], 2 times full load here.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 ('Past the peak') why",
+   "problem": "'Its current then climbs to about 6 times full load' reads as a general fact. The 6 is the sketch's value; real motors draw 5 to 8 times.",
+   "fix": "'Its current then climbs to about 6 times full load on this sketch.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "One sentence runs to 21 words: 'On a supply at its rated voltage and frequency, a speed clearly below the nameplate speed means more than full load.'",
+   "fix": "'Measure the running speed, on the rated voltage and frequency. A speed clearly below the nameplate speed means more than full load.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 6",
+   "problem": "'The bars' inductance then stops the current growing much, and makes it lag, as in any inductive circuit' is stiff and needs a second read.",
+   "fix": "'The bars' inductance then holds the current back and makes it lag, as in any coil on AC.'"
+  }
+ ],
+ "summary": "A strong lesson. The idea lands: the rotor must lag the field to be cut, the lag is the slip, and more load means more slip, more current and more torque, up to the peak. I re-ran the canvas model and every figure checks. Full load is 1440 rpm, s = 0.04, 2 Hz. At 2.3 × full-load torque the motor runs at 1275 rpm (1274.95), s = 225 ÷ 1500 = 0.15, 7.5 Hz. At twice full-load torque it runs at about 1340 rpm. The breakdown is 2.5 × at 1105 rpm, s = 0.263, 13.2 Hz. Past the peak, at 2.6, it stalls. Each slip value names its own slip (0.176 divides by N, 225 is the gap, 15 is a percentage, 0.85 and 42.5 are the speed share, 17.9 and 36.8 are the same slips at breakdown). The rules s = (Ns − N) ÷ Ns and rotor frequency = s × f are plain one-liners with numbered steps that rewrite the expression; neither needs a triangle. Nothing describes Navy or boat practice. Heights at 1440 px are 412 to 615, all under 650. Blocking: two missing links in the why (step 2, no torque so the load slows it; step 5, why s times as often) and the ? on 'Past the peak' that hides the curve's peak, the evidence for the answer. On 'At the breakdown point' the ? also crowds the 'breakdown' label and hides its dot. The fix for the ? is in the canvas: put the 'stall' ? under the stator, and draw no plot ? when a readout carries the question."
+}

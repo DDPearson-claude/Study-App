@@ -1,0 +1,261 @@
+{
+  "iid": "i2",
+  "title": "Transistors as switches",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the transistor's heat peaking half-way on as you drag the Drive slider.",
+    "title": "Heat in a transistor switch",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A 24 V DC supply feeds a 12 Ω heater through a transistor. The Drive slider stands for the small control signal. It sets how much current the transistor lets through, from none to fully on. It opens fully off.\n\nReadouts show the volts across the transistor, the current, and the heat in the transistor. A heat bar beside the transistor fills as it gets hotter. A graph plots that heat against the Drive setting.\n\nThe heater and the transistor are in series, so they share the 24 V. The rule for the heat is P = V × I: the volts across the transistor times the current through it.\n\nFully off, no current flows. All 24 V sits across the transistor, but 24 × 0 = 0 W.\n\nFully on, about 2 A flows, set by the heater: 24 ÷ 12. The transistor drops about 0.2 V, so its heat is 0.2 × 2 = 0.4 W. The heater gets about 48 W.\n\nIn between, the heater's share of the volts grows as the current grows. At 1 A, the heater has 12 V and so does the transistor. The transistor's heat is 12 × 1 = 12 W, the same as the heater's. That is the peak. So the graph is an arch: highest in the middle, almost zero at both ends.",
+    "ignores": "The Drive slider sets the current directly. A real transistor needs a base current or a gate voltage, and its response is not a straight line. The fully on drop is fixed at 0.2 V, a bipolar transistor's figure. A fully on MOSFET acts as a small resistor instead. The slider moves as slowly as you like. A real switch crosses the hot middle in a moment. The heat readout is the power turned into heat, not the temperature. How hot the case gets depends on its heatsink. The heater keeps one resistance, though a real element's resistance rises as it warms.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Example DC supply, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example heater resistance, in ohms",
+        "value": 12,
+        "kind": "assumed"
+      },
+      {
+        "label": "Drive slider, opening current, fully off, in amps",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Current fully on, 24 ÷ 12, in amps",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Fully on drop of a silicon bipolar transistor, in volts",
+        "value": 0.2,
+        "kind": "constant",
+        "source": 8
+      },
+      {
+        "label": "Transistor heat fully on, in watts",
+        "value": 0.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Heater power fully on, about, in watts",
+        "value": 48,
+        "kind": "computed"
+      },
+      {
+        "label": "Current at the peak, in amps",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Volts on transistor and on heater at the peak",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Transistor heat at the peak, in watts",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Peak heat over fully on heat, times",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: volts across the transistor",
+        "value": 6,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: current, in amps",
+        "value": 1.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: transistor heat, in watts",
+        "value": 9,
+        "kind": "computed"
+      },
+      {
+        "label": "Resistor example: load current, in amps",
+        "value": 10,
+        "kind": "constant",
+        "source": 14
+      },
+      {
+        "label": "Resistor example: wasted power, in watts",
+        "value": 50,
+        "kind": "constant",
+        "source": 14
+      },
+      {
+        "label": "Switching design efficiency, better than, in %",
+        "value": 90,
+        "kind": "constant",
+        "source": 15
+      },
+      {
+        "label": "Practice: example MOSFET on-resistance, in ohms",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: heater current, 120 ÷ 24, in amps",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: MOSFET heat fully on, in watts",
+        "value": 2.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: MOSFET heat stuck half-way, in watts",
+        "value": 30,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A transistor is a switch worked by a small signal, in place of a hand or a coil. It can sit fully off, fully on, or part-way on. Most power circuits run it fully on or fully off.[^9] That is where it stays coolest.[^16]\n\n**1. A small signal works a big current**\nHow can a tiny signal switch a heater or a motor? You already use one answer: a contactor. A small current in its coil switches a much bigger current through its contacts.\nA transistor does the same job, with no moving parts. Two common kinds are the [[bipolar transistor]] and the [[MOSFET]].\nA bipolar transistor has three leads: the base, the collector and the emitter. A small current into the base controls a much bigger current through the collector.[^4]\nA MOSFET's leads are the gate, the drain and the source. Textbooks add that a voltage on its gate does the controlling.\nRemember the diode: it conducts whenever it is pushed the forward way. A transistor has an extra lead that decides.\n\n**2. Fully off, fully on, or part-way**\nWhat can the signal do? With no signal, no current flows through the transistor.[^5] It acts as an open switch, so the whole supply voltage sits across it.[^7]\nWith a strong signal, it lets through as much current as the load allows.[^6] It acts as a closed switch. Even then, a silicon bipolar transistor drops about 0.2 V.[^8]\nWith a signal in between, it lets through a current in between. Held there, it can work as an amplifier.[^2]\nEach family has names for these states, and the names clash. A bipolar transistor calls fully off cut-off, and fully on saturation.[^7] Part-way is its active, or linear, region.[^2] A MOSFET calls fully on its ohmic, or linear, region.[^18] And a MOSFET's saturation region means part-way on.[^19] So here we just say fully off, fully on and part-way.\n\n**3. The heat in a switch: P = V × I**\nWhere does a transistor get hot? You know P = V × I for a heater. The same rule gives the heat in a transistor.\nThe rule to remember: heat in the transistor = volts across it × current through it.[^10] Use the power triangle: P at the top, V and I side by side. Cover P, and V and I sit side by side, so multiply: P = V × I.\nFully off, the current is zero. So P = V × 0 = 0, however big the voltage.[^17]\nFully on, the voltage is tiny. So P is small, even with a big current.[^16] A fully on MOSFET acts as a small resistor, so its heat is I² × R.[^12]\nPart-way, the voltage and the current are both large at once. So P is large.[^43]\n\n**4. Worked example: a heater switched three ways**\nSay a transistor switches a 12 Ω heater on a 24 V DC supply. How hot does the transistor get at each setting?\n1. Fully off. No current flows: P = V × I = 24 × 0 = 0 W.\n2. Fully on. Cover I on the VIR triangle: I = V ÷ R = 24 ÷ 12 = 2 A, near enough.\n3. The transistor drops about 0.2 V: P = V × I = 0.2 × 2 = 0.4 W.\n4. Part-way, with 12 V on each. The heater's current is I = 12 ÷ 12 = 1 A.\n5. The transistor has 12 V: P = V × I = 12 × 1 = 12 W.\nPart-way, the transistor makes 30 times the heat of fully on. It wastes as much as the heater uses, 12 W each.\nNow you: the same heater, with 6 V across the transistor. You should get 1.5 A and 9 W.\n\n**5. Why power circuits switch**\nWhy not hold a transistor part-way on, to turn the power down? Because the part-way heat is wasted. Say a 10 A load needs 5 V from a 10 V supply. A resistor dropping the other 5 V wastes 50 W. Only half the power is used.[^14] A transistor held part-way on wastes the same.[^43]\nRun fully on or fully off instead, and a switching design can do better than 90%.[^15]\nA switch still passes through the hot middle each time it changes over. Volts and current are both large then, but only for a short moment.[^13] The heat from those moments is the [[switching loss]]. That is why power switches are made to change over fast.\n\nThat is how the small supply in a control panel stays only warm. Its transistor spends almost all its time fully on or fully off.\n\nThe figures here are a simplified picture. A real fully on drop depends on the part and its current.\n\n**Heat in a transistor is volts across times current through, so it runs coolest fully on or fully off.[^16]**"
+  },
+  "analogy": {
+    "text": "Think of a contactor. A small current in its coil switches a much bigger current through its contacts. A transistor does the same with no moving parts. Now think about heat at the contacts. Fully open, they carry no current, so they stay cool. Fully closed, they have almost no volts across them, so they stay cool too. A loose, half-made contact has volts across it and current through it. That is the one that burns.",
+    "breaks": "A contactor's contacts are meant to be only open or closed, and a half-made contact is a fault. A transistor can be held part-way on, steadily and on purpose, as an amplifier is. It also switches far faster than a contactor, with no arc."
+  },
+  "practice": {
+    "text": "- Isolate and prove dead first. A power transistor's metal tab and heatsink can be live, and hot.\n- Find the volts across the switch and the current through it.\n- Fully off: almost no current, so almost no heat.\n- Fully on: a bipolar transistor drops about 0.2 V, so P = 0.2 × I.[^8] A MOSFET acts as a small resistor, so P = I² × R.[^12]\n- Part-way: P = V × I, with both large. Expect real heat.\n- A switching transistor that runs hot may not be getting fully on. Check its drive signal.\n\n**Rules of thumb:** a switch runs coolest fully on or fully off, and hottest part-way. Feeding a heater, it is hottest with half the supply across it. There it wastes as much as the heater uses.\n\n**Worked example:** a MOSFET switches a 120 W heater on a 24 V DC supply, so 5 A flows. Say its on-resistance is 0.1 Ω. How much heat does it make fully on?\n1. Write the rule. It has a square in it, so no triangle: P = I² × R.\n2. Square the current: P = 5² × 0.1 = 25 × 0.1.\n3. Multiply: P = 2.5 W.\n4. Check with P = V × I. Its volts are I × R = 5 × 0.1 = 0.5 V. So P = 0.5 × 5 = 2.5 W, the same.\nStuck part-way, with 12 V across it and 2.5 A through it, P = 12 × 2.5 = 30 W. That is twelve times as much.\n\n**Common mistakes**\n- Thinking fully on is hottest because the most current flows. The volts across it are tiny, so the heat is small.\n- Thinking fully off is hottest because the whole supply sits across it. No current flows, so there is no heat.\n- Reading \"saturation\" the same for both families. It means fully on for a bipolar transistor, but part-way for a MOSFET.\n- Using a triangle for P = I² × R. A corner holding a square is not a single value, so work it as a rule.\n- Treating a fully on transistor as a perfect conductor. It still drops a little voltage, and that makes heat."
+  },
+  "practiceSkills": [
+    "ee-switch-loss"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 2,
+      "title": "Bipolar junction transistors | Understandable Electronic Devices — IET Digital Library",
+      "url": "https://digital-library.theiet.org/doi/10.1049/PBCS075E_ch4",
+      "quote": "A transistor in the active (linear) region can work as an amplifier."
+    },
+    {
+      "n": 4,
+      "title": "The Bipolar Junction Transistor (BJT) as a Switch | Bipolar Junction Transistors | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/transistor-switch-bjt",
+      "quote": "A relatively small flow of electrons sent through the base of the transistor has the ability to exert control over a much larger flow of electrons through the collector."
+    },
+    {
+      "n": 5,
+      "title": "The Bipolar Junction Transistor (BJT) as a Switch | Bipolar Junction Transistors | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/transistor-switch-bjt",
+      "quote": "When a transistor has zero current through it, it is said to be in a state of cutoff (fully nonconducting)."
+    },
+    {
+      "n": 6,
+      "title": "The Bipolar Junction Transistor (BJT) as a Switch | Bipolar Junction Transistors | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/transistor-switch-bjt",
+      "quote": "When a transistor has maximum current through it, it is said to be in a state of saturation (fully conducting)."
+    },
+    {
+      "n": 7,
+      "title": "III. Introduction to Bipolar-Junction Transistors — UC San Diego ECE 65",
+      "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/main/BJT.pdf",
+      "quote": "When vi = 0, the BJT will be in cut-off and iC = 0 (open switch). When vi > VIH, the BJT is in saturation with a large iC."
+    },
+    {
+      "n": 8,
+      "title": "III. Introduction to Bipolar-Junction Transistors — UC San Diego ECE 65",
+      "url": "http://web.eng.ucsd.edu/ece/groups/electromagnetics/Classes/ECE65Spring2012/FN-Notes/main/BJT.pdf",
+      "quote": "For Si, VD0 = 0.7 V, Vsat = 0.2 V."
+    },
+    {
+      "n": 9,
+      "title": "Application Note Gate drive for power MOSFETs in switching applications — Infineon",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-gate-drive-for-power-mosfets-in-switchtin-applications-applicationnotes-en.pdf",
+      "quote": "In most power circuits MOSFETs operate in switch mode – i.e., acting as a switch, transitioning between two states; fully on conducting current, or fully off blocking voltage."
+    },
+    {
+      "n": 10,
+      "title": "Application Note Gate drive for power MOSFETs in switching applications — Infineon",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-gate-drive-for-power-mosfets-in-switchtin-applications-applicationnotes-en.pdf",
+      "quote": "The power dissipated due to conduction losses in a MOSFET is the product of the voltage VDS across its terminals and the current ID passing through it."
+    },
+    {
+      "n": 12,
+      "title": "nexperia MOSFET & GaN FET Handbook — Nexperia",
+      "url": "https://www.nexperia.com/dam/jcr:d666e7ec-0d08-4e68-be27-9e0dc0a27218/RS3330_Nexperia_document_book_MOSFETGaNFETApplicationHandbook_2020.pdf",
+      "quote": "The on-resistance RDS(on) x ID2 gives the power dissipated in the MOSFET when it is turned fully on."
+    },
+    {
+      "n": 13,
+      "title": "8.4: Switching Regulators - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/08:_Voltage_Regulation/8.04:_Switching_Regulators",
+      "quote": "The only time that both the current and voltage are relatively large at the same time is during the switching interval. This time period is relatively short compared to cycle time, so again, the power dissipation is rather small."
+    },
+    {
+      "n": 14,
+      "title": "Advantages of Switching Regulators Over Linear Regulation | Analog Devices",
+      "url": "https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html",
+      "quote": "However, imagine a 5V load at 10A from a DC source of 10V. In this scenario, the power loss through the resistor is 50W, with a conversion efficiency of only 50%."
+    },
+    {
+      "n": 15,
+      "title": "Advantages of Switching Regulators Over Linear Regulation | Analog Devices",
+      "url": "https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html",
+      "quote": "In fact, this approach makes it possible to achieve efficiencies of over 90%."
+    },
+    {
+      "n": 16,
+      "title": "Advantages of Switching Regulators Over Linear Regulation | Analog Devices",
+      "url": "https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html",
+      "quote": "When ON, a switch drops very little voltage across it, and when OFF, it passes very little or no current. As a result, the power dissipated is low in either condition."
+    },
+    {
+      "n": 17,
+      "title": "8.4: Switching Regulators - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/08:_Voltage_Regulation/8.04:_Switching_Regulators",
+      "quote": "When the transistor is off, no current flows, and thus, no power is dissipated."
+    },
+    {
+      "n": 18,
+      "title": "Application Note Gate drive for power MOSFETs in switching applications — Infineon",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-gate-drive-for-power-mosfets-in-switchtin-applications-applicationnotes-en.pdf",
+      "quote": "in which case the device operates in the ohmic (triode or linear) region."
+    },
+    {
+      "n": 19,
+      "title": "Application Note Gate drive for power MOSFETs in switching applications — Infineon",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-gate-drive-for-power-mosfets-in-switchtin-applications-applicationnotes-en.pdf",
+      "quote": "the device operates in the saturation region (i.e., in linear mode)."
+    },
+    {
+      "n": 43,
+      "title": "8.4: Switching Regulators - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/08:_Voltage_Regulation/8.04:_Switching_Regulators",
+      "quote": "The major cause of the inefficiency of a linear regulator is that its pass transistor operates in the linear region. This means that it constantly sees both a high current and a high (or at least moderate) voltage."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

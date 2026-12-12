@@ -1,0 +1,88 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 9 (STEPS[8] 'Where faults show'), foot",
+   "problem": "The safety line 'Isolate and lock off. Wait the marked time. Prove the DC link dead with a suitable meter.' never says why you wait: the DC link capacitors stay charged after isolation. No other card step says it either, so the hazard the whole lesson is about is missing from the card. 'The marked time' is unexplained. And it sits under a step that has him read the DC link live ('it should read near 564 V'), without saying the prove-dead comes before you touch anything.",
+   "fix": "foot: 'Before you touch it, isolate and lock off. The capacitors stay charged, so wait the time marked on the drive. Then prove the DC link dead with a suitable meter.' (two lines, as now; the step is 472 px)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 11 (STEPS[10] 'Harmonics: the rectifier’s side effect'), text and state",
+   "problem": "'Its diodes conduct only near each peak.' is stated with no cause. The link is that the capacitors hold the DC link near the supply's peak, so the supply climbs above it only briefly (explain part 2 has it; card step 2 stops at 'lift it towards the supply's peak'). Worse, the canvas on this step reads '540 V DC', the bare average, which would not hold the diodes off. 'Six-pulse' is also used before it is explained, and '5th, 7th, 11th and 13th' sounds like the full list (the source says 'etc.').",
+   "fix": "text: 'What does a drive do to the supply? The capacitors hold the DC link near the supply\\'s peak. So the diodes conduct only near each peak, when the supply rises above it. The drive draws current in short gulps, not a smooth sine. The gulps carry [[harmonics]]: extra currents at whole multiples of 50 Hz.\\n\\nSix bumps a cycle make this a six-pulse rectifier. It makes the 5th, 7th, 11th, 13th and so on. The 5th is 5 × 50 = **250 Hz**.' state: add link: 'light' (the DC link then reads ≈ 564 V, near the peak). Do the same on step 12 (STEPS[11]) so the two harmonics steps match. The step is 542 px now; measure with heights.mjs after the change and keep it under 650."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 10 (STEPS[9] 'Find the fault'), canvas/drive.js draw()",
+   "problem": "While he answers, the picture marks the answer. ask 'fault' hides the red outline, but the inverter block is still drawn unlit: a grey outline among dark ones, the same look the bypass step uses for an idle block. It is the one block that looks different, so he can pick it without reasoning from the readings. (The block outlines' lit state, unlike the wires', is plainly visible.)",
+   "fix": "In draw(), while ask === 'fault', draw the faulty block with the healthy blocks' lit outline: pass lit = outOn || ask === 'fault' to block('inv', ...) and lit = supOn || ask === 'fault' to block('rect', ...). Keep its output wires unlit and the 'no output' value, which only repeat the task's words. After the answer, the red outline and 'IGBTs' in red show as now. When the lit halo lands, check that it also treats the three blocks alike while asking."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1] 'The volts at each block'), text, foot; canvas/drive.js rule 'peak'",
+   "problem": "The words rightly say which figure is which: 540 V is the bare average (1.35 × 400) and about 564 V is the peak (1.41 × 400; √2 × 400 is 566 V, and 'about' with the cited 1.41 covers it). But 'bare' is explained only in the foot, and 1.41 is used without saying it is the peak's factor. The rule line on the canvas, 'DC ≈ 1.41 × VL', uses VL, which nothing explains.",
+   "fix": "text: 'What voltage sits on the DC link? Take a drive on a 400 V, 50 Hz supply.\\n1. The rectifier is six diodes, the bridge you know.\\n2. Before smoothing, its DC averages 1.35 × 400 = 540 V.\\n3. The capacitors lift it towards the supply\\'s peak, 1.41 times the 400 V.\\n4. On a light load, that is 1.41 × 400 = **about 564 V**.\\nThe inverter\\'s IGBTs then switch that DC on and off.' foot: 'A heavy load pulls the DC link a little lower.' canvas rule 'peak': 'DC ≈ 1.41 × line volts = 1.41 × 400' (and 'link': 'Vdc = 1.35 × line volts')."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2] 'Predict: half the frequency'), task and option '540 V' why",
+   "problem": "The answer depends on the motor getting 400 V at 50 Hz, but that is only in the foot. The '540 V' why ends 'It narrows its pulses for less.', which is clipped.",
+   "fix": "task: 'A 400 V, 50 Hz motor runs on a drive. The drive slows it to 25 Hz, half the frequency. What voltage does it give the motor?' foot: 'The motor\\'s 400 V, 50 Hz rating is an example.' '540 V' why, last sentence: 'It narrows its pulses to give the motor less.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (STEPS[3] 'Worked: a pump at 30 Hz'), text",
+   "problem": "'The DC link stays about 540 V.' Steps 2, 9 and 10 say a lightly loaded DC link sits near 564 V, and a pump at 30 Hz is a light load. Two figures for the same thing make Dan wonder which is right.",
+   "fix": "Last paragraph: 'The DC link does not change. The inverter narrows its pulses for 240 V. It repeats their pattern 30 times a second.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'Where faults show'), text",
+   "problem": "'Common failures include one in each block' is stiff, and '1. Rectifier: the input current shows the state of its diodes' does not say what to do with the current. The practice tab says: compare the three lines.",
+   "fix": "text: 'Each block has a common failure: the rectifier\\'s diodes, the DC link\\'s capacitors, or an inverter switch. So check block by block, from the supply to the motor.\\n1. Rectifier: compare the input current in the three lines. It shows the state of the diodes.\\n2. DC link: it should read near 564 V on a light load.\\n3. Inverter: look for pulses at the output, and a near-sine current.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'Where faults show'), canvas/drive.js block(); interactive.whatAmILookingAt",
+   "problem": "With failures: true only 'capacitors' is red. 'diodes' and 'IGBTs' sit inside their blocks in muted grey. The canvas header and whatAmILookingAt both say all three are named in red.",
+   "fix": "In draw()'s block(), give the inner text class 'tw' when s.failures is set: class: bad || fl ? 'tw' : 'tm'. Then whatAmILookingAt is right as it stands."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 7 and 8 (STEPS[6] 'An online UPS rides through', STEPS[7] 'The static bypass'), canvas/drive.js",
+   "problem": "On the UPS the DC link is labelled '540 V', the drive's figure. Nothing in the lesson or research gives a UPS's DC link voltage; it depends on the unit and its battery. The key under the inverter's trace still says 'motor current', though the load is a rack of equipment.",
+   "fix": "For kind 'ups', show the DC link's value as 'DC' (and 'on battery' after the cut) with no figure, and write the key as 'load current'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5] 'A drive loses its mains'), canvas/drive.js values after the cut",
+   "problem": "With the mains off, the traces show the rectifier's output and the DC link falling away, but the labels above them still read '6 bumps' and '540 V DC'. The labels and the traces disagree on the step that is about the DC link sagging.",
+   "fix": "When the mains is cut on a drive: the rectifier's value 'stops', the DC link's value 'sags away' (keep the inverter's 'stops')."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'Why AC to DC and back?'), text and read",
+   "problem": "'The rule: AC in, then rectifier, DC link and inverter, then AC out.' An order of blocks is not a rule; 'rule' makes Dan look for a formula.",
+   "fix": "In text and read: 'The order to remember: AC in, then rectifier, [[DC link]] and inverter, then AC out.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas/drive.js lit state (decided fix); card steps 6, 7, 8, 10",
+   "problem": "Wires and the battery's and bypass's lines lit in --k-accent2 hardly differ from unlit ones; the block outlines do differ (--k-strong grey against --k-accent2). Step 6 (drive loses its mains): Dan can tell from the traces, 'cut' and 'stops', and the greyed blocks. Step 7 (UPS rides through): the battery's lit line does not stand out, but 'shuts off', 'on battery' and the unbroken DC link and output traces carry it. Step 8 (static bypass): the lit bypass line does not stand out from the block wires, but 'static bypass: on', the closed switch, the greyed blocks and 'bypassed' carry it. Step 10: the outline difference gives the answer away (see the blocking finding). Other steps do not rely on it.",
+   "fix": "As decided by the main session: lit parts get a pale --k-fill1 halo under a heavier --k-accent2 line; plus the step 10 change above."
+  }
+ ],
+ "summary": "A plain, well-paced lesson: why AC to DC and back, the volts at each block, volts in step with hertz (predict, worked, now you), a drive losing its mains, the online UPS riding through, the static bypass, faults block by block, then harmonics. Numbers check: 1.35 × 400 = 540 V, said to be the bare average; 1.41 × 400 = 564 V, said to be near the peak on a light load (√2 gives 566 V; 'about' and the cited 1.41 cover it); 400 ÷ 50 = 8 V per Hz, 8 × 30 = 240 V, 280 ÷ 8 = 35 Hz (slips 2240, 50 and 26 each named); 25 Hz gives half of 400 V = 200 V; 5 × 50 = 250 Hz, 7 × 50 = 350 Hz. The 7th-harmonic question is worded right: it asks for the harmonic 'in the supply current', the hint and why say multiples of the supply's 50 Hz 'whatever the motor runs at', and the 175 Hz slip names the motor-speed mistake. The simplest methods are used (halve it; volts per hertz times hertz; volts ÷ 8), worked in numbered steps with the expression rewritten. Keeping the mains cut as explore steps works: the traces show the drive's DC link sagging and the UPS's holding. All steps fit (largest 615 px). Blocking: the safety foot never says the capacitors stay charged; the harmonics step states that the diodes conduct only near the peak without the cause, on a canvas that reads 540 V; and the find-the-fault picture greys out the inverter alone while he answers. Polish: say 'before smoothing' and 'the peak's 1.41' in the words, put the motor's rating in the 25 Hz task, one DC link figure on the pump step, red names for all three failures, no 540 V on the UPS, labels that agree with the traces after the cut."
+}

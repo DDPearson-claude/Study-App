@@ -1,0 +1,331 @@
+{
+  "iid": "i5",
+  "title": "DC-DC converters",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the output follow the duty cycle when you move the duty slider.",
+    "title": "Buck converter and duty cycle",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left is a buck converter. A 24 V DC supply feeds a switch. After the switch come a coil in series and a capacitor across the load. A diode runs from the negative line to the point between the switch and the coil. The parts carrying current light up, so you can follow the path as the switch opens and closes.\n\nOn the right, a scope draws three traces against time. The top trace is the pulses after the switch: 24 V, then nothing. The middle trace is the coil's current. It ramps up while the switch is on and ramps down while it is off. The bottom trace is the output voltage, nearly steady.\n\nA duty slider sets the share of each cycle the switch is on, from 10% to 90%. Wider pulses raise their average, so the output climbs with them. The working beside the picture uses Vout = D × Vin. That is the duty cycle, as a decimal, times the 24 V input. At 25% it gives 6 V, and at 50% it gives 12 V.\n\nOn the later steps, the same parts are rearranged into a boost converter. The coil moves to the input side, and the input is 5 V. The working uses Vout = Vin ÷ (1 − D). At 50% it gives 10 V, and at 80% it gives 25 V.",
+    "ignores": "The scope is slowed right down, so you can see each pulse. Real converters switch far faster. The switch, coil, diode and capacitor are ideal, so nothing is lost and the rules come out exact. A real converter loses a little in each part.\nHere the coil's current never falls to zero, which the rules need. At a light load it can, and then a buck's output rises above D × Vin. The control loop that trims the duty to hold the output steady is left out. You set the duty by hand. Near 100% duty, the boost rule climbs without limit. A real boost tops out well before that, because of its own losses.",
+    "numbers": [
+      {
+        "label": "Step (the stepper), opening setting",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Resistor example: supply, in volts",
+        "value": 10,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Resistor example: load voltage, in volts",
+        "value": 5,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Resistor example: load current, in amps",
+        "value": 10,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Resistor example: heat in the resistor, in watts",
+        "value": 50,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Duty cycle, lowest and highest",
+        "value": "0 to 1",
+        "kind": "constant"
+      },
+      {
+        "label": "Picture: buck input, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Duty slider range, in percent",
+        "value": "10 to 90",
+        "kind": "control"
+      },
+      {
+        "label": "Average at 25% duty from 24 V, in volts",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Average at 50% duty from 24 V, in volts",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: board voltage, in volts",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: duty cycle",
+        "value": 0.21,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: output wanted from 24 V, in volts",
+        "value": 18,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: duty cycle",
+        "value": 0.75,
+        "kind": "computed"
+      },
+      {
+        "label": "Boost example: input, in volts",
+        "value": 5,
+        "kind": "constant",
+        "source": 2
+      },
+      {
+        "label": "Boost example: duty cycle",
+        "value": 0.8,
+        "kind": "constant",
+        "source": 2
+      },
+      {
+        "label": "Boost example: output at 80%, in volts",
+        "value": 25,
+        "kind": "constant",
+        "source": 2
+      },
+      {
+        "label": "Boost from 5 V at 50%, in volts",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Buck-boost example: duty cycle",
+        "value": 0.25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Buck-boost from 24 V at 25%, in volts",
+        "value": -8,
+        "kind": "computed"
+      },
+      {
+        "label": "Typical converter efficiency, in percent",
+        "value": "70 to 95",
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "Practice: load current, in amps",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: converter efficiency",
+        "value": 0.9,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: load power, in watts",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: power taken in, in watts",
+        "value": 11.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: heat in the converter, in watts",
+        "value": 1.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: current from the battery, in amps",
+        "value": 0.46,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: volts a series resistor would drop",
+        "value": 19,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: heat in a series resistor, in watts",
+        "value": 38,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A DC-DC converter turns one DC voltage into another. A switch flicks on and off very fast. The share of time it is on sets the output voltage. A coil stores energy while the switch is on and hands it over while it is off. So far less is wasted as heat than with a resistor.\n\n**1. Why switch at all?**\nRemember the 10 A load that needs 5 V from a 10 V supply? A resistor dropping the spare 5 V wastes 50 W, half the power.[^1] A switch run fully on or fully off wastes very little.[^4] Fully on, it has almost no voltage across it. Fully off, almost no current flows through it.\nBut on its own, a switch gives all or nothing: 10 V or none. So how do you get a steady 5 V from it?\n\n**2. Switch fast, and the load sees the average**\nFlick the switch on and off very fast. The output is a row of pulses: full voltage, then none. Smooth the pulses, and you get their average.[^5]\nThe [[duty cycle]], D, is the share of each cycle the switch is on. It is the on-time divided by the whole cycle time.[^5] D runs from 0, always off, to 1, always on.\nThe average is D times the full voltage. With 24 V in and the switch on 25% of the time, the average is 0.25 × 24 = 6 V. At 50%, you get half the input: 5 V from 10 V.[^6]\nChanging the on-time to set the output is called [[pulse width modulation]], or PWM. A converter's control loop does this to hold its output steady.[^7]\n\n**3. The coil keeps the current flowing**\nHow do you smooth the pulses without wasting power? Put a coil in series with the load, and a capacitor across the load.[^8] You know a coil fights any change in its current.\nSwitch on: the input pushes current through the coil to the load. Its current ramps up, and it stores energy.[^9]\nSwitch off: the coil's current cannot stop at once.[^10] Its voltage swings round to keep the current going. A diode from the negative line lets the current loop round, through the load and back into the coil. The coil gives up its energy, and its current ramps down.[^11]\nSo the current rises and falls a little, but at full load it keeps flowing.[^12] The load gets its average, a steady current.[^11] The capacitor soaks up the small up-and-down that is left.\n\n**4. The buck rule**\nA converter that steps DC down this way is a [[buck converter]].[^13] The pulses' voltage is shared between the coil and the load. Over each cycle, the coil's share averages out to zero.[^14] So the load gets the whole average.\nThe rule to remember: Vout = D × Vin.[^5] Read it as: output volts equal the duty cycle times the input volts. The coil's size does not come into it.\nSay a 24 V supply must feed a 5 V control board. What duty cycle?\n1. Turn the rule round for the duty: D = Vout ÷ Vin.\n2. Put in the numbers: D = 5 ÷ 24.\n3. Divide: D = 0.21. So the switch is on about 21% of the time.\nThe rule holds while the coil's current never drops to zero.\nNow you: what duty cycle gives 18 V from 24 V? You should get 0.75, or 75%.\n\n**5. The boost: stepping DC up**\nCan a switch and a coil give more than the input? Yes: move the coil to the input side. This is a boost converter.\nSwitch on: the switch puts the coil straight across the input. Its current ramps up, and it stores energy.[^15] Switch off: the coil's current must keep flowing.[^10] The coil sits in series with the input, so its voltage adds to the input's. Together they push current through a diode into the output capacitor. So the output sits above the input.[^16]\nThe rule to remember: Vout = Vin ÷ (1 − D).[^17] Read it as: output volts equal input volts, divided by one minus the duty cycle.\nSay 5 V in, at 80% duty.\n1. Put in the numbers: Vout = 5 ÷ (1 − 0.8).\n2. Take D from 1: Vout = 5 ÷ 0.2.\n3. Divide: Vout = 25 V.[^2]\n\n**6. Buck-boost: up or down, the other way up**\nWhat if you need either more or less than the input? A buck-boost converter does both. Its output comes out the other way up, negative where the input is positive.[^18]\nThe rule to remember: Vout = −Vin × D ÷ (1 − D).[^19] Read it as: output volts equal minus the input volts, times D, divided by one minus D.\nAt 50%, D ÷ (1 − D) = 1, so you get the input's size, flipped. Below 50% you get less, and above it more. From 24 V at 25%: Vout = −24 × 0.25 ÷ 0.75 = −8 V.\nAll three use the same parts: a switch, a coil, a diode and a capacitor. Only the layout changes, and the duty cycle sets the output.[^20]\n\n**A buck converter switches fully on and off, and its output is the duty cycle times the input.[^5]**"
+  },
+  "analogy": {
+    "text": "A buck converter works like a step-down transformer, but for DC. The volts go down, the amps go up, and the power stays nearly the same. The duty cycle plays the part of the turns ratio. So a buck feeding 5 V at 2 A from 24 V takes well under 2 A in.",
+    "breaks": "A transformer works only on AC, and its windings fix its ratio. A buck works on DC, and you change its ratio just by changing the duty cycle, even while it runs. Its output also carries a small ripple at the switching rate."
+  },
+  "practice": {
+    "text": "**Safety first:** isolate a converter and prove it dead before you work on it. Its capacitors can stay charged after the supply is off.\n\n- Pick the converter. Lower volts out: a buck. Higher: a boost. Either, or the other way up: a buck-boost.[^21]\n- Work out the duty cycle. Buck: D = Vout ÷ Vin. Boost: D = 1 − Vin ÷ Vout.\n- Work out the power the load takes: P = V × I.\n- Divide by the efficiency to get the power taken in. Typical converters run at 70% to 95%.[^3]\n- The heat in the converter is the power in, less the power out.\n- The current taken in is the power in divided by the supply volts.\n\n**Rules of thumb:** a buck at 50% gives half the input.[^6] A boost at 50% doubles it.[^16] A buck-boost at 50% gives the same size, the other way up. A buck that steps the voltage well down takes far fewer amps in than it gives out. A higher switching rate allows a smaller coil and capacitor. It also brings more switching loss and more electrical noise.[^22]\n\n**Worked example:** a 24 V battery must feed a 5 V control board that takes 2 A. The buck is 90% efficient, inside the usual range.\n1. Find the duty cycle: D = 5 ÷ 24 = 0.21.\n2. Find the load's power: P = 5 × 2 = 10 W.\n3. Find the power taken in: P = 10 ÷ 0.9 = 11.1 W.\n4. Find the heat in the converter: 11.1 − 10 = 1.1 W.\n5. Find the current taken from the battery. In the power triangle, cover I: P sits over V, so divide: I = 11.1 ÷ 24 = 0.46 A.\nA series resistor would drop the other 19 V at the full 2 A. That is 19 × 2 = 38 W of heat, against 1.1 W.\n\n**Common mistakes**\n- Using the buck rule on a boost. A boost's output is never below its input.[^16]\n- Forgetting that a buck-boost's output is negative.\n- Putting D in as a percentage. Use 0.21, not 21.\n- Expecting the input current to match the output current. Power in and out are nearly equal. So a buck that steps well down takes fewer amps in than it gives out.\n- Thinking the duty cycle sets the current. It sets the voltage. The load sets the current."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-dcdc"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Advantages of Switching Regulators Over Linear Regulation | Analog Devices",
+      "url": "https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html",
+      "quote": "However, imagine a 5V load at 10A from a DC source of 10V. In this scenario, the power loss through the resistor is 50W, with a conversion efficiency of only 50%."
+    },
+    {
+      "n": 2,
+      "title": "Activity: DC-DC Boost Converter - ADALM1000 [Analog Devices Wiki]",
+      "url": "https://wiki.analog.com/university/courses/alm1k/circuits1/alm-cir-15a",
+      "quote": "The following are screenshots show the output voltage at 20% duty cycle(expected output of 6.25V) and 80% duty cycle(expected output of 25V)."
+    },
+    {
+      "n": 3,
+      "title": "DC–DC Power Converters - Erickson - Major Reference Works - Wiley Online Library",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/047134608X.W5808.pub2",
+      "quote": "The ideal dc–dc converter exhibits 100% efficiency; in practice, efficiencies of 70% to 95% are typically obtained."
+    },
+    {
+      "n": 4,
+      "title": "Advantages of Switching Regulators Over Linear Regulation | Analog Devices",
+      "url": "https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html",
+      "quote": "When ON, a switch drops very little voltage across it, and when OFF, it passes very little or no current. As a result, the power dissipated is low in either condition."
+    },
+    {
+      "n": 5,
+      "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+      "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+      "quote": "The series of square wave pulses is filtered and provides a DC output voltage that is equal to the peak pulse amplitude multiplied times the duty cycle (duty cycle is defined as the switch ON time divided by the total period)."
+    },
+    {
+      "n": 6,
+      "title": "Activity: Buck Converter Basics [Analog Devices Wiki]",
+      "url": "https://wiki.analog.com/university/courses/electronics/buck_converter_basics",
+      "quote": "So for a 50% duty cycle, the output voltage is half of the input voltage."
+    },
+    {
+      "n": 7,
+      "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+      "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+      "quote": "Put simply, the feedback loop adjusts (corrects) the output voltage by changing the ON time of the switching element in the converter."
+    },
+    {
+      "n": 8,
+      "title": "8.4: Switching Regulators - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/08:_Voltage_Regulation/8.04:_Switching_Regulators",
+      "quote": "Some way of smoothing out the pulses into a constant DC level is needed. One way to do this is through an inductor/capacitor arrangement."
+    },
+    {
+      "n": 9,
+      "title": "How to Apply DC-to-DC Step-Up (Boost) Regulators Successfully | Analog Devices",
+      "url": "https://www.analog.com/media/en/technical-documentation/application-notes/AN-1132.pdf",
+      "quote": "When charging, the inductor acts as a load and stores energy; when discharging, it acts as an energy source."
+    },
+    {
+      "n": 10,
+      "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+      "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+      "quote": "because the current in an inductor can not change instantly, the voltage across the inductor will adjust to hold the current constant."
+    },
+    {
+      "n": 11,
+      "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+      "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+      "quote": "As explained, the current through the inductor ramps up when the switch is on, and ramps down when the switch is off. The DC load current from the regulated output is the average value of the inductor current."
+    },
+    {
+      "n": 12,
+      "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+      "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+      "quote": "In most Buck regulator applications, the inductor current never drops to zero during full-load operation (this is defined as continuous mode operation)."
+    },
+    {
+      "n": 13,
+      "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+      "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+      "quote": "The most commonly used switching converter is the Buck, which is used to down-convert a DC voltage to a lower DC voltage of the same polarity."
+    },
+    {
+      "n": 14,
+      "title": "DC to DC Buck Converter Tutorial & Diagram | Analog Devices",
+      "url": "https://www.analog.com/en/resources/technical-articles/dc-to-dc-buck-converter-tutorial.html",
+      "quote": "In a steady-state operating condition, the average voltage across the inductor over the entire switching cycle is zero."
+    },
+    {
+      "n": 15,
+      "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+      "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+      "quote": "Whenever the switch is on, the input voltage is forced across the inductor which causes the current through it to increase (ramp up)."
+    },
+    {
+      "n": 16,
+      "title": "Activity: DC-DC Boost Converter - ADALM1000 [Analog Devices Wiki]",
+      "url": "https://wiki.analog.com/university/courses/alm1k/circuits1/alm-cir-15a",
+      "quote": "the average output voltage is always equal or larger than the input voltage, a basic property of a boost converter, and at a 50% duty cycle, the output voltage is double the input voltage."
+    },
+    {
+      "n": 17,
+      "title": "Jumping into Boost, Inverter, and Flyback Cases: Part 5 of 6 - The Engineering Mind - EZ Blogs - EngineerZone — Analog Devices",
+      "url": "https://ez.analog.com/ez-blogs/b/engineering-mind/posts/exploring-dcm-and-ccm-in-smps-jumping-into-boost-inverter-and-flyback-cases-part-5-of-6",
+      "quote": "In solving the equation, Vout = Vin/(1-d), which gives Vout > Vin."
+    },
+    {
+      "n": 18,
+      "title": "DC–DC Power Converters - Erickson - Major Reference Works - Wiley Online Library",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/047134608X.W5808.pub2",
+      "quote": "In the buck-boost converter, the switch alternately connects the inductor across the power input and output voltages. This converter inverts the polarity of the voltage and can either increase or decrease the voltage magnitude."
+    },
+    {
+      "n": 19,
+      "title": "Jumping into Boost, Inverter, and Flyback Cases: Part 5 of 6 - The Engineering Mind - EZ Blogs - EngineerZone — Analog Devices",
+      "url": "https://ez.analog.com/ez-blogs/b/engineering-mind/posts/exploring-dcm-and-ccm-in-smps-jumping-into-boost-inverter-and-flyback-cases-part-5-of-6",
+      "quote": "We get Vout = -Vin*d/(1-d)."
+    },
+    {
+      "n": 20,
+      "title": "DC to DC Buck Converter Tutorial & Diagram | Analog Devices",
+      "url": "https://www.analog.com/en/resources/technical-articles/dc-to-dc-buck-converter-tutorial.html",
+      "quote": "From the derivations for the boost, buck, and inverter (flyback), it can be seen that changing the duty cycle controls the steady-state output with respect to the input voltage."
+    },
+    {
+      "n": 21,
+      "title": "DC–DC Power Converters - Erickson - Major Reference Works - Wiley Online Library",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/047134608X.W5808.pub2",
+      "quote": "Basic converter circuits can reduce the voltage (buck converter), increase the voltage (boost converter) or both (buck-boost, Cuk, and SEPIC converters)."
+    },
+    {
+      "n": 22,
+      "title": "Understanding How a Voltage Regulator Works | Analog Devices",
+      "url": "https://www.analog.com/en/resources/technical-articles/how-voltage-regulator-works.html",
+      "quote": "Higher switching frequencies mean the voltage regulator can use smaller inductors and capacitors. It also means higher switching losses and greater noise in the circuit."
+    }
+  ]
+}

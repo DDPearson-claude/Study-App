@@ -1,0 +1,64 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 5,
+  "tradeHonest": 4,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 6 (Step 7 of 12, 'The curve slides')",
+   "problem": "The why skips its key link. 'The rotor makes torque by slipping behind the field. The same torque needs the same slip in rpm.' Dan learned slip as a fraction in i2 (4% at 1440 rpm), so 'the same slip in rpm' looks like a new rule with no reason; at 40 Hz the same 60 rpm is 5%. The reason (the bars' current depends on how fast the field sweeps past them, and that sweep speed is the slip in rpm) is in explain part 4 but not on the card. Also 'Full-load torque needs 60 rpm here' reads as a speed of 60 rpm.",
+   "fix": "Replace the second paragraph of `text` with: 'Why the same shape? The bars’ current depends on how fast the field sweeps past them. That sweep speed is the slip in rpm. So the same torque needs the same slip in rpm. Here, full-load torque needs 60 rpm of slip: 1440 rpm on 50 Hz, 1140 rpm on 40 Hz.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 9 (Step 10 of 12, 'A gentle start')",
+   "problem": "Two links in the chain of cause are missing. (1) 'So direct on line, it sees the full 50 Hz. It draws about six times full-load current.' never says why a 50 Hz rotor frequency means a big current (the field sweeps the still bars fast). (2) 'A drive starts at 2.5 Hz, so the still rotor sees just 2.5 Hz. The current stays near full load' skips why 2.5 Hz gives a normal current: it is about what the rotor sees running normally. Explain part 5 has both links. 'A drive starts at 2.5 Hz' also states an example setting as a fact about all drives.",
+   "fix": "Set `text` to: 'Why does a drive start a motor so gently? Rotor frequency = s × f, and a still rotor has s = 1. Direct on line, the field sweeps the still bars at the full 50 Hz. So a huge current flows, about six times full-load current.\\n\\nSay the drive starts at 2.5 Hz. The still rotor sees just 2.5 Hz, about what it sees running normally. So the current stays near full load, with strong torque. Slide to 50 Hz to compare.' Set `read` to the same without the last sentence."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (Step 11 of 12, 'Saving energy')",
+   "problem": "Judged as asked: the 0.53 against 0.51 note is honest but reads twice. 'At 40 Hz the fan turns at about 0.8 of its speed' has no referent on this step (the 1440 rpm it is 0.8 of is not shown; the readout shows 1,163 rpm). 'The readout says 0.53, as the fan turns a touch faster than 0.8' mixes a speed with a ratio and gives no reason why it is faster. The cube rule and 'about half' land; only the reconciling sentence confuses.",
+   "fix": "Replace the second paragraph of `text` with: 'The fan turns at 1440 rpm on 50 Hz. At 40 Hz it turns at 1163 rpm, about 0.8 of that. 0.8 × 0.8 × 0.8 = 0.51, so it needs about half the power. The readout says 0.53, as 1163 ÷ 1440 is 0.81. The slower fan needs less torque, so the motor slips a little less.' Add to interactive.numbers {label: 'Fan speed at 40 Hz on the sketch, in rpm', value: 1163, kind: 'computed'}. Re-measure the card height (530 px now; keep it under 650)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 0 (Step 1 of 12, 'Turn the frequency') text and read",
+   "problem": "'It turns the mains into DC, held on its DC bus, then back into AC.' The aside 'held on its DC bus' is stiff, and nothing says the DC sits in capacitors, so the safety footnote's 'a drive's capacitors' arrives unexplained.",
+   "fix": "Replace that sentence in `text` and `read` with: 'Inside, it turns the mains into DC, stored in capacitors on its DC bus. Then it switches that DC back into AC at the frequency you set.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 0 (Step 1 of 12) foot",
+   "problem": "The safety line is right in substance (stored charge on the DC bus after isolation, wait the marked time, prove dead) but 'stay charged' reads as if forever, and it is softer than practice.text ('can stay charged at a dangerous voltage').",
+   "fix": "foot: 'Safety: the DC bus capacitors can stay charged at a dangerous voltage after isolation. Wait the time marked on the drive, then prove the DC bus dead with an approved tester.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (Step 3 of 12, 'Hold the volts')",
+   "problem": "'A winding's flux follows its volts divided by the frequency' is stated with no tie to what Dan knows (explain part 2 ties it to transformers), and in 'Then it takes far more current' the 'it' could be the iron or the motor.",
+   "fix": "Set `text` to: 'Why must the volts follow the frequency? Remember from transformers: a winding’s volts grow with its flux and its frequency. So its flux follows volts ÷ frequency. Here the drive holds 400 V at every frequency.\\n\\nTurn the frequency down and the flux climbs past rated. The iron is nearly full already, so it saturates. Then the motor draws far more current and overheats.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas stator.js, readout 'P' label (used only by i4)",
+   "problem": "The readout label 'Fan power (share at 50 Hz)' reads oddly (it is a share of the 50 Hz power) and wraps to two lines beside 'Rotor speed N'.",
+   "fix": "Once the other lessons' builds are done with stator.js: R('P', 'Fan power (share of 50 Hz power)', ...). Do not edit the canvas while i1 to i3 and i7 to i8 are building on it."
+  },
+  {
+   "severity": "polish",
+   "where": "explain closing line",
+   "problem": "'A drive sets the speed with the frequency and keeps V ÷ f constant up to rated frequency, so the whole curve slides.' is 22 words.",
+   "fix": "'**A drive sets the speed with the frequency. It keeps V ÷ f constant up to rated frequency, so the whole curve slides.[^12]**'"
+  }
+ ],
+ "summary": "A good drives lesson with a canvas that shows the cause: the flux readout climbing to 2.00 with the red saturation warning when the volts are held, the curve sliding with its shape kept, the locked rotor's frequency and current at 2.5 Hz against 50 Hz. The checks Dan asked for hold: 10 Hz gives 300 rpm by Ns = 120 × f ÷ P as a one-line rule (no triangle); 30 Hz gives 240 V and 20 Hz gives 160 V, 600 rpm and rated torque by scaling with one ratio, the simplest method; 25 Hz at full-load torque gives 690 rpm; above 50 Hz the volts stop at 400 V, the flux falls to 0.83 and the peak drops. No answer is given away (curve hidden, readouts '?'); no card is taller than 619 px; every wrong option names its own slip. Two blocking gaps in the why: step 6 asserts 'the same slip in rpm' without the sweep-speed reason (Dan learned slip as a percentage), and step 9 skips why 50 Hz in the rotor means a big current and why 2.5 Hz keeps it near full load. The fan's 0.53 against 0.51 is honest but its reconciling sentence reads twice; a concrete rewrite with the 1440 and 1163 rpm Dan can see is given. The DC-bus safety footnote is right; small rewording makes it match practice and links the capacitors to the DC bus. After fixes, re-run guide.mjs (read fields change) and re-measure heights."
+}

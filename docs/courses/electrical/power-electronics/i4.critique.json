@@ -1,0 +1,118 @@
+{
+  "lesson": "i4",
+  "draft": 1,
+  "checkedAgainst": [
+    "WRITE.md 'Plain words: the first rule' (Dan, 12 Dec): one idea per sentence, most 8 to 15 words and none over 20, every technical word explained, what happens then why with no missing link, no twists, every number says what it is",
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md): idea in one line, rule in words, one worked example with real numbers, the misconception failing, an analogy with where it breaks, practice with steps, rule of thumb, worked example and mistakes, a recap",
+    "brief.md lesson 4: half-wave, full-wave bridge (which two diodes conduct on each half-cycle), three-phase bridge, smoothing capacitors and ripple, controlled rectifiers with a firing angle",
+    "WRITE.md: format steps, 3 to 6 numbered parts with bold headings, up to about 120 words a part, practiceSkills ee-rectifier, the step control only (max 9 for ten steps), the module canvas described from brief.md section 3 (not yet built)",
+    "CLAUDE.md How to explain, the easiest method, the shortcuts: Q = It and Q = CV as triangles in the ripple sum; the ripple rule and Vdc = 1.35 × VL × cos α as plain rules, never triangles",
+    "the caller's notes: ripple derived from Q = It and Q = CV as a worked example, not a proof; 1.35 (average, 540 V) against 1.41 (capacitor at light load) with why they differ; Vdc = 1.35 × VL × cos α combined from the two sourced rules, zero at 90°; nothing about submarines or the Navy",
+    "earlier modules, recalled not re-taught: Q = It (Module 1), Q = CV (Module 3), the half-cycle average 0.637 and the 325 V mains peak (Module 4), line voltage 400 V (Module 7)",
+    "no finalised i1 to i3 in $D when this lesson was written, so the diode and thyristor are each recalled in one sentence",
+    "validator: ok, no problems, no warnings"
+  ],
+  "faults": [
+    {
+      "fault": "length (laptop format)",
+      "where": "explain parts 2 to 6",
+      "finding": "141, 144, 157, 177 and about 150 words; a screen holds about 120.",
+      "fix": "Move the 100 Hz fact into the ripple sum where it is used; drop the derivation sentences in part 5 (the worked steps already are the derivation); drop 'Three things set its size'; tighten the thyristor recap."
+    },
+    {
+      "fault": "plain words: a word with two meanings",
+      "where": "explain part 2",
+      "finding": "'the supply line that is positive' clashes with line and neutral on a single-phase supply, which he uses every day.",
+      "fix": "'whichever supply terminal is positive at that moment' and 'the other terminal'. 'Line' is kept only for three-phase, where it means L1, L2 and L3."
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 3",
+      "finding": "'So the load always gets the biggest line-to-line voltage' does not say why: the + side is joined to the highest line and the − side to the lowest, so the load sits across the two lines furthest apart.",
+      "fix": "Say that link. Also say why the dips are shallow: conduction hands on to the next pair before each wave falls far, so each bump is just the top of a wave."
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 4, 1.35 against 1.41",
+      "finding": "The order was 1.41 first, then why 540 V differs. The cause should come first: bare bumps dip, so they average 540 V; a capacitor fills the dips, so the DC sits near the peak. '1.41 times the RMS voltage' also did not say which RMS on three-phase.",
+      "fix": "Reorder as cause then effect, and say 'the RMS line voltage'."
+    },
+    {
+      "fault": "claim wider than the physics",
+      "where": "explain part 6",
+      "finding": "'Fire later, and less of each wave gets through' is true for a resistor load at small angles, but with a steady load current the previous pair keeps conducting during the delay, on a falling voltage.",
+      "fix": "'Fire later, and each bump starts later. The load then gets more of the low part of the waves, so the average DC falls.' True in both cases. The rule's condition (steady load current) stays with the rule."
+    },
+    {
+      "fault": "false science in the analogy",
+      "where": "analogy.breaks",
+      "finding": "'A tap draws the same flow whatever the level' is wrong: a tap's flow falls as the level falls, which is just what a resistor does as the voltage sags.",
+      "fix": "Keep the tap as the load. Breaks: a pump only pushes while AC pushes and pulls (the bridge turns each pull into a push); a tank fills whenever you stroke, a capacitor only near each peak when the supply climbs above its voltage."
+    },
+    {
+      "fault": "false absolute",
+      "where": "practice",
+      "finding": "'A bridge that ripples at 50 Hz has lost one half of the wave' states one cause as certain.",
+      "fix": "'usually means one half of the wave is missing. Most often a diode has gone open.'"
+    },
+    {
+      "fault": "plain words: every number says what it is",
+      "where": "explain parts 1, 3 and 5",
+      "finding": "'that is 0.318 × 325 = 103 V', '1.35 × 400 = 540 V' and 'gives 1 ÷ (100 × 0.0047) = 2.1 V' leave the number unnamed.",
+      "fix": "'an average of about 103 V', '540 V DC', '2.1 V of ripple'."
+    },
+    {
+      "fault": "How to explain: say what is not needed",
+      "where": "explain part 5",
+      "finding": "He has met the capacitor's charging curve; he might expect to need it.",
+      "fix": "'No curves needed: two rules you know give it.'"
+    },
+    {
+      "fault": "plain words: sentences over 20 words",
+      "where": "brief (21), whatAmILookingAt (3), ignores (1), practice (2), breaks (1)",
+      "finding": "Eight sentences over the limit.",
+      "fix": "Brief: 'The one thing you should see is the dips fill in when you make the smoothing capacitor bigger.' Split the others."
+    },
+    {
+      "fault": "checked and kept",
+      "where": "interactive brief",
+      "finding": "Names the cause he moves (the capacitor's size) and the effect (the dips fill in); whatAmILookingAt gives the reason (the same charge drops a bigger capacitor's voltage less).",
+      "fix": "None."
+    },
+    {
+      "fault": "checked and kept",
+      "where": "triangles and rules",
+      "finding": "Q = It and Q = CV are worked as triangles (three single values each). The ripple rule, the 1.35 rule and Vdc = 1.35 × VL × cos α are plain one-line rules, read out in words. The ripple sum is the easiest method: two triangles he knows, then the one-line rule that agrees.",
+      "fix": "None."
+    },
+    {
+      "fault": "checked and kept",
+      "where": "sources",
+      "finding": "Every [^n] sits on words its quote supports, one a sentence. The ripple rule has no clean quote: it is built from Q = It and Q = CV, and [^23] backs only what I, f and C mean. 1.35 and the cos α factor are cited separately, and the combined rule is computed from them. The 1.41 and 564 V rest on the peak-voltage quote.",
+      "fix": "None."
+    }
+  ],
+  "rewrites": [
+    {
+      "draft": 2,
+      "did": "Applied every fix above: 'supply terminal' for single-phase, 'line' only for three-phase; the load sits across the two lines with the most voltage between them; conduction hands on before each wave falls far, so each bump is just a top; 540 V (bare bumps dip) before 564 V (the capacitor fills the dips), with 'RMS line voltage'; 'each bump starts later, so the load gets more of the low part of the waves'; the tap kept as the load, with true breaks; 'usually' and 'most often' on the 50 Hz fault; numbers named; 'No curves needed'; the 100 Hz fact moved into the ripple sum; the brief cut to 18 words."
+    },
+    {
+      "draft": 3,
+      "did": "Trimmed towards one screen a part: the diode drop in one sentence, shallow dips in one, the ripple rule read out as 'the load amps, divided by the ripple frequency times the farads', the Now you left for him to try with its answer, the thyristor recap cut to one sentence; the two remaining long sentences split."
+    },
+    {
+      "draft": 4,
+      "did": "Read as a tired electrician: 'highest line' became 'most positive line'; the + side and − side named the same way in parts 2 and 3; 'It also lifts the DC' (which it?) became 'The capacitor also lifts the DC'; the coil condition says the coil is in the load."
+    },
+    {
+      "draft": 5,
+      "did": "Final polish. Validator: ok, no problems, no warnings; no sentence over 20 words (mean 10.4). Parts run 126 to about 150 counted words, the extra in parts 5 and 6 being numbers in the worked lines. Kept as i4.lesson.json and finalised."
+    },
+    {
+      "draft": 6,
+      "did": "After i1 and i2 were finalised: the prompt was regenerated with them as --prior, and part 1 now names the 0.7 V the diode's forward voltage, i1's term, instead of 'the diode's own drop'. Nothing else re-teaches either lesson. Validator ok; finalised again."
+    }
+  ]
+}

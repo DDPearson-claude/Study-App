@@ -1,0 +1,269 @@
+{
+  "iid": "i6",
+  "title": "Synchronous machines",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the power angle opening as you add load, with power peaking at 90°.",
+    "title": "Locked in step",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left is the end-on stator with its rotating field arrow. Inside is a rotor with two poles, N and S, made by a DC field winding. A second arrow shows the rotor’s own field. Both arrows turn together at the synchronous speed.\n\nOn the right, the picture changes with the step. For the generator, it shows the machine’s voltage wave and the busbar’s voltage wave on one set of axes. One slider sets the field current, which sets the size of the machine’s wave. Another sets the engine speed, which sets its frequency. Close the breaker with the waves out of step, and a warning shows a current surge.\n\nFor the power angle, the right side shows power against the angle between the two arrows, from 0° to 180°. The curve is a sketch. It rises from zero, peaks at 90°, then falls. A load slider sets the shaft torque. More load opens the angle, and a dot climbs the curve. Push past the peak, and the rotor slips a pole. It has pulled out of step.",
+    "ignores": "The rotor is drawn with two poles, and only one phase’s wave is drawn. The angle is drawn far larger than at a normal load, so you can see it. The waves are pure sine waves. The machine’s resistance and losses are left out. A real machine swings to and fro a little before it settles at a new angle. The picture moves straight there. The power curve is a sketch. A real machine’s curve depends on its design.",
+    "numbers": [
+      {
+        "label": "Step (the stepper), opening setting",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Constant in the speed and frequency rules",
+        "value": 120,
+        "kind": "constant",
+        "source": 2
+      },
+      {
+        "label": "Poles on the example motors",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Pump induction motor speed on 50 Hz, in rpm",
+        "value": 1440,
+        "kind": "assumed"
+      },
+      {
+        "label": "UK supply frequency, in hertz",
+        "value": 50,
+        "kind": "constant"
+      },
+      {
+        "label": "Four-pole synchronous speed on 50 Hz, in rpm",
+        "value": 1500,
+        "kind": "computed"
+      },
+      {
+        "label": "Example diesel generator speed, in rpm",
+        "value": 600,
+        "kind": "assumed"
+      },
+      {
+        "label": "Wanted frequency, in hertz",
+        "value": 60,
+        "kind": "assumed"
+      },
+      {
+        "label": "120 × 60, the top of the sum",
+        "value": 7200,
+        "kind": "computed"
+      },
+      {
+        "label": "Poles needed at 600 rpm for 60 Hz",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Speed of that generator on 50 Hz, in rpm",
+        "value": 500,
+        "kind": "computed"
+      },
+      {
+        "label": "Angle for greatest power, in degrees",
+        "value": 90,
+        "kind": "constant",
+        "source": 20
+      },
+      {
+        "label": "Power angle plot, lowest angle, in degrees",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Power angle plot, highest angle, in degrees",
+        "value": 180,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example busbar voltage, in volts",
+        "value": 440,
+        "kind": "assumed"
+      },
+      {
+        "label": "Four-pole speed for 60 Hz, in rpm",
+        "value": 1800,
+        "kind": "computed"
+      },
+      {
+        "label": "Example engine speed below that, in rpm",
+        "value": 1782,
+        "kind": "assumed"
+      },
+      {
+        "label": "Frequency at 1782 rpm, in hertz",
+        "value": 59.4,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A synchronous machine has a rotor with its own DC field. That rotor locks on to the rotating field and turns at exactly the synchronous speed. Driven by an engine, it makes AC. The angle between the rotor and the field sets how much power it passes.\n\n**1. A rotor with its own field turns in step**\nWhat if the rotor brought its own magnetism? An induction rotor has none until the field cuts its bars. That is why it must slip. A synchronous rotor has its own field, usually from a winding fed with DC.[^1] So it has poles of its own.\nThose poles lock on to the poles of the rotating field, as magnets pull on magnets. Its field is not induced, so it needs no slip. The rotor turns at exactly the synchronous speed, Ns = 120 × f ÷ P.\nRemember the four-pole pump motor, at 1440 rpm on 50 Hz? A four-pole synchronous motor on 50 Hz turns at exactly 1500 rpm. Load it, and it still turns at 1500 rpm. Its rotor just falls a little further behind the field.[^16]\n\n**2. As a generator: the speed sets the frequency**\nNow drive the rotor with an engine, such as a diesel. Its DC field turns with it and sweeps past the three stator windings. That induces three-phase voltages in them.[^1] Each pair of poles that passes a winding makes one cycle in it. So the frequency is locked to the speed.[^3]\nThe rule to remember: f = n × P ÷ 120.[^2] Read it as “the frequency is the speed in rpm, times the poles, divided by 120”. It is the synchronous speed rule, turned round.\nA slow engine needs a generator with many poles, to make the full frequency. Those poles stick out from the rotor, and they are called salient poles.[^4]\n\n**3. Worked example: poles for a slow diesel**\nSay a diesel turns its generator at 600 rpm, and you need 60 Hz. How many poles must it have?\n1. Turn the rule round for the poles: P = 120 × f ÷ n.\n2. Put in the numbers: P = 120 × 60 ÷ 600.\n3. Multiply the top: P = 7200 ÷ 600.\n4. Divide: P = 12 poles.\nSo a 600 rpm engine needs a 12-pole generator for 60 Hz. A faster engine needs fewer poles.\nNow you: the same generator on 50 Hz. You should get n = 120 × 50 ÷ 12 = 500 rpm.\n\n**4. The field current sets the voltage**\nHow do you set a generator’s voltage? With the DC current in its rotor winding. This is the [[excitation]]. More field current makes more flux.[^5] Remember e = Blv: a stronger field cutting the windings makes more EMF. So the generated voltage rises with the field current.[^6]\nNow add load. The voltage at the terminals would wander as the load changes. So the field current must be adjusted all the time to hold it steady.[^7] An automatic voltage regulator does this. It watches the terminal voltage and trims the field current.[^8]\nSo a generator running on its own has two knobs. The engine speed sets the frequency. The field current sets the voltage.\n\n**5. Joining a live busbar**\nSay a second diesel generator must join a busbar that is already live. Closing its breaker joins its windings straight to the busbar. If the two voltages differ at that instant, the difference drives current through the windings. Their impedance is small, so the current is huge. So the aim is no difference at the instant you close.\nGetting a machine ready to join is called [[synchronising]]. Four things must match.[^9] The frequency must be the same.[^10] Otherwise the two waves drift in and out of step. The phase sequence must be the same.[^11] Otherwise two of the phases never line up. The voltage must be the same, and the waves must be in phase.[^12] You can check the phase by watching their peaks or zero crossings line up.[^13]\nGet it wrong, and the current peaks like a short circuit. The torque on the shaft jerks back and forth.[^14]\n\n**6. The power angle: more load, a bigger angle**\nOnce it is on the busbar, how does it take load? It cannot speed up, because the busbar holds the frequency. Instead, the engine pushes harder against the magnetic pull. The angle between the rotor’s field and the stator’s field opens.\nThat angle is the [[power angle]]. More load means a bigger angle.[^17] A bigger angle means more torque, up to a limit.[^18] A motor works the same way, with its rotor behind the field.\nWhy a limit? One way to picture it: each rotor pole and its field pole pull towards each other. At no angle they sit in line, so the pull gives no turning push. As the angle opens, more of the pull acts round the shaft. The power is greatest at 90°.[^20] Past 90°, the next field pole starts to pull the other way, so the power falls. That is unstable.[^21] The rotor slips a pole. It has pulled out of step.[^22]\n\n**A synchronous machine turns exactly with the field, and a bigger power angle passes more power, up to 90°.[^20]**"
+  },
+  "analogy": {
+    "text": "Picture a weight on a rod, hanging from a pivot. Push the rod sideways, and the weight pulls it back. The further out you push, the harder it pulls back. Its pull is greatest when the rod is level, at 90°. Push past level, and the weight carries the rod over the top. A synchronous machine is like this. Your push is the load. The rod’s angle is the power angle. The weight’s pull back is the magnetic pull between the rotor and the field. Past 90°, the rotor goes over the top and slips a pole.",
+    "breaks": "The rod hangs still, but the rotor and the field both spin at the synchronous speed. The angle is between them, not from a fixed line. And a rod that goes over the top just swings round again. A rotor that pulls out of step keeps slipping poles. That gives big swings of current and torque, until it is tripped or brought back into step."
+  },
+  "practice": {
+    "text": "**Safety first:** a generator’s terminals are live whenever its rotor turns with the field on. Treat it as live until it has stopped and you have isolated it and proved it dead.\n\n- Check the incoming machine’s phase sequence matches the busbar’s. Waiting will never fix a wrong sequence.\n- Bring the engine up to speed, so the frequency matches the busbar: f = n × P ÷ 120.\n- Set the field current, so the voltage matches the busbar’s.\n- Watch the two waves until their peaks line up, then close the breaker.\n- Once it is on, give the engine more power to make it take load. Its power angle opens.\n\n**Rules of thumb:** the speed sets the frequency, and the field current sets the voltage. A slow engine needs a generator with many poles. A synchronous motor keeps its exact speed under load. Only its angle changes.\n\n**Worked example:** a four-pole diesel generator must join a 440 V, 60 Hz busbar. What speed must it run at?\n1. Write the rule for the speed: n = 120 × f ÷ P.\n2. Put in the numbers: n = 120 × 60 ÷ 4.\n3. Multiply the top: n = 7200 ÷ 4.\n4. Divide: n = 1800 rpm.\nSo it must run at 1800 rpm, and its field current must give 440 V. At 1782 rpm, its frequency is 1782 × 4 ÷ 120 = 59.4 Hz. Then its waves drift against the busbar’s. So raise its speed to 1800 rpm first.\n\n**Common mistakes**\n- Matching the voltage and frequency, then closing out of phase. The difference drives a huge current.[^14]\n- Thinking more field current makes more power. The power comes from the engine.\n- Forgetting the phase sequence after work on the cables. Swapping any two leads reverses it.[^29]\n- Loading a synchronous motor past its limit. Once the torque passes its pull-out torque, the rotor cannot stay locked to the field.[^19]\n- Expecting a synchronous motor to slow down with load, like an induction motor. It keeps its exact speed until it falls out of step."
+  },
+  "practiceSkills": [
+    "ee-alternator"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "CHAPTER 5 – SYNCHRONOUS GENERATOR — Çukurova University",
+      "url": "https://abs.cu.edu.tr/Dokumanlar/2017/EEE318/271877548_2_synchronous_machines.pdf",
+      "quote": "A DC current is applied to the rotor winding, which then produces a rotor magnetic field. The rotor is then turned by a prime mover (eg. Steam, water etc.) producing a rotating magnetic field."
+    },
+    {
+      "n": 2,
+      "title": "Alternators — IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/alternators",
+      "quote": "The relationship between rotor speed, number of poles, and output frequency is given by f = nP/120, where f is frequency in hertz, n is speed in RPM, and P is the pole count."
+    },
+    {
+      "n": 3,
+      "title": "Alternators — IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/alternators",
+      "quote": "the machine's output frequency is synchronized to the mechanical speed of the prime mover"
+    },
+    {
+      "n": 4,
+      "title": "Alternators — IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/alternators",
+      "quote": "salient-pole rotors, used in low-speed machines driven by hydro or diesel prime movers"
+    },
+    {
+      "n": 5,
+      "title": "Lecture 6: Synchronous machines — UNLV",
+      "url": "http://www.egr.unlv.edu/~eebag/SYNCHRONOUS%20GENERATORS.pdf",
+      "quote": "Since flux in the machine depends on the field current through it, the internal generated voltage is a function of the rotor field current."
+    },
+    {
+      "n": 6,
+      "title": "ECE 3600 Generator & Motor Basics — University of Utah",
+      "url": "https://my.ece.utah.edu/~ece3600/ECE3600_Week07_S23.pdf",
+      "quote": "The magnitude EA depends on the DC field current"
+    },
+    {
+      "n": 7,
+      "title": "Alternators — IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/alternators",
+      "quote": "Maintaining constant terminal voltage as load varies requires continuous adjustment of the rotor field current."
+    },
+    {
+      "n": 8,
+      "title": "Module B2 — Iowa State University",
+      "url": "https://home.engineering.iastate.edu/~jdm/OldClasses/ee303_spring2019/EE.PSE.G1.pdf",
+      "quote": "The excitation control system is an automatic feedback control having the primary function of maintaining a predetermined terminal voltage by modifying the field current of the synchronous generator based on changes in the terminal voltage."
+    },
+    {
+      "n": 9,
+      "title": "Preparing to synchronize a generator to the grid — Electrical Engineering Portal",
+      "url": "https://electrical-engineering-portal.com/preparing-to-synchronize-a-generator-to-the-grid",
+      "quote": "In order to synchronize a generator with the grid, it is necessary to fulfill the following four conditions:"
+    },
+    {
+      "n": 10,
+      "title": "SYNCHRONOUS MACHINE P-δ CURVE — IIT Kharagpur",
+      "url": "https://ee.iitkgp.ac.in/assets/file/TeachingLabs/PowerSystems/ps1.pdf",
+      "quote": "Both the Grid and synchronous generator must have same frequency of supply voltage."
+    },
+    {
+      "n": 11,
+      "title": "SYNCHRONOUS MACHINE P-δ CURVE — IIT Kharagpur",
+      "url": "https://ee.iitkgp.ac.in/assets/file/TeachingLabs/PowerSystems/ps1.pdf",
+      "quote": "The generator and grid voltages should have the same phase sequence."
+    },
+    {
+      "n": 12,
+      "title": "SYNCHRONOUS MACHINE P-δ CURVE — IIT Kharagpur",
+      "url": "https://ee.iitkgp.ac.in/assets/file/TeachingLabs/PowerSystems/ps1.pdf",
+      "quote": "are equal in magnitude and are in phase."
+    },
+    {
+      "n": 13,
+      "title": "Preparing to synchronize a generator to the grid — Electrical Engineering Portal",
+      "url": "https://electrical-engineering-portal.com/preparing-to-synchronize-a-generator-to-the-grid",
+      "quote": "The phase angle (0 to 360°) can be readily observed by comparing the simultaneous occurrence of the peaks or zero crossings of the sinusoidal waveforms."
+    },
+    {
+      "n": 14,
+      "title": "9. Electrically Excited and Permanent Magnet Synchronous Machines — TU Darmstadt",
+      "url": "https://www.ew.tu-darmstadt.de/media/ew/rd/ew_alte_lv/lv_emd/EMD_9.pdf",
+      "quote": "If these requirements are not met (synchronisation failure), compensating currents similar to short circuit currents occur, resulting in large current peaks and pulsating torque."
+    },
+    {
+      "n": 16,
+      "title": "ECE 3600 Generator & Motor Basics — University of Utah",
+      "url": "https://my.ece.utah.edu/~ece3600/ECE3600_Week07_S23.pdf",
+      "quote": "When the motor shaft is connected to a mechanical load (spins something which resists spinning), the rotor tries to slow down, but it only succeeds in lagging behind the rotating magnetic field a little (unless the motor is overloaded)."
+    },
+    {
+      "n": 17,
+      "title": "Alternators — IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/alternators",
+      "quote": "When load increases, the rotor tends to fall behind the rotating field by a larger torque angle, extracting more mechanical energy from the prime mover."
+    },
+    {
+      "n": 18,
+      "title": "Synchronous machines lecture slides — Hacettepe University",
+      "url": "https://www.ee.hacettepe.edu.tr/~usezen/eem473/synchronous_machines-1p.pdf",
+      "quote": "The larger the angle between two magnetic fields (up to a certain maximum), the greater the torque on the rotor of the machine."
+    },
+    {
+      "n": 19,
+      "title": "Synchronous machines lecture slides — Hacettepe University",
+      "url": "https://www.ee.hacettepe.edu.tr/~usezen/eem473/synchronous_machines-1p.pdf",
+      "quote": "When the torque on the shaft of a synchronous motor exceeds the pullout torque, the rotor can no longer remain locked to the stator and net magnetic fields."
+    },
+    {
+      "n": 20,
+      "title": "Power Network Analysis, Lecture 12 — IIT Kanpur",
+      "url": "http://kcl.digimat.in/nptel/courses/video/108104720/lec12.pdf",
+      "quote": "sine delta will be maximum at a value equal to 1 ; for this, delta would be equal to 90 degrees."
+    },
+    {
+      "n": 21,
+      "title": "Power Network Analysis, Lecture 12 — IIT Kanpur",
+      "url": "http://kcl.digimat.in/nptel/courses/video/108104720/lec12.pdf",
+      "quote": "Any operation beyond a delta equal to 90 will lead to an unstable operation."
+    },
+    {
+      "n": 22,
+      "title": "Module B2 — Iowa State University",
+      "url": "https://home.engineering.iastate.edu/~jdm/OldClasses/ee303_spring2019/EE.PSE.G1.pdf",
+      "quote": "When this happens, we say that the machine has “pulled out,” “gone out of step,” or “lost synchronism.”"
+    },
+    {
+      "n": 29,
+      "title": "Unit- Electrical Machines — J.C. Bose University of Science and Technology",
+      "url": "https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf",
+      "quote": "Thus, to reverse the direction of rotation of rotating field the connections of any two supply terminals are inter changed."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

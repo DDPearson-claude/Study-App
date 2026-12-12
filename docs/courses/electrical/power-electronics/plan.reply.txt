@@ -1,0 +1,18 @@
+{
+  "title": "Electronics and power electronics",
+  "hook": "A small supply steps a DC voltage down for a control panel and stays only warm, where a series resistor doing the same job would cook. How does it step the voltage down without wasting the difference?",
+  "oneBreath": "Every power supply, motor drive and UPS is built from a small family of semiconductor parts. Diodes pass current one way. Switches are turned on and off by a small signal. Put them together and you can turn AC into DC, one DC voltage into another, and DC back into AC. A drive or a UPS is just those steps in a row, with a store of DC energy in the middle.",
+  "ideas": [
+    { "id": "i1", "title": "The diode and the Zener", "oneLine": "A diode is a one-way valve for current, and a Zener diode uses the reverse direction to hold a steady voltage.", "deps": [], "kind": "quantity" },
+    { "id": "i2", "title": "Transistors as switches", "oneLine": "A transistor lets a small control signal switch a much larger current, and it can work fully off, fully on, or part-way between.", "deps": ["i1"], "kind": "mechanism" },
+    { "id": "i3", "title": "Thyristors, TRIACs and IGBTs", "oneLine": "A thyristor latches on after one short pulse and stays on until its current drops to zero, whereas an IGBT switches off on command.", "deps": ["i1", "i2"], "kind": "mechanism" },
+    { "id": "i4", "title": "Rectifiers and smoothing", "oneLine": "A bridge of diodes turns AC into pulsing DC, and a capacitor smooths the pulses, leaving a small ripple.", "deps": ["i1", "i3"], "kind": "quantity" },
+    { "id": "i5", "title": "DC-DC converters", "oneLine": "Switching DC on and off fast, with an inductor storing energy, gives an output voltage set by the duty cycle, the share of time on.", "deps": ["i1", "i2"], "kind": "quantity" },
+    { "id": "i6", "title": "Inverters", "oneLine": "Switches flipping a DC supply back and forth make AC, and varying the pulse widths shapes the current into a sine wave.", "deps": ["i3", "i5"], "kind": "mechanism" },
+    { "id": "i7", "title": "Drives and UPS", "oneLine": "A variable-speed drive and an online UPS are the same three blocks in a row: a rectifier, a DC link and an inverter.", "deps": ["i4", "i6"], "kind": "structure" }
+  ],
+  "calibration": [
+    { "id": "c1", "iid": "i1", "q": "A diode, wired the right way round, is in series with a 12 V battery and a lamp. How does the voltage across the lamp compare with 12 V?", "options": ["Exactly 12 V, because a conducting diode costs nothing", "About half, because the diode and lamp share the battery equally", "A little less than 12 V, because the diode keeps a small voltage of its own"], "answer": 2, "why": "A conducting silicon diode keeps about 0.7 V across itself, whatever the current, so the lamp gets a little under 12 V. It is not a perfect conductor, and it does not share the battery equally." },
+    { "id": "c2", "iid": "i2", "q": "A transistor switches a mains-fed heater. At which setting does the transistor itself get hottest: fully off, fully on, or half-way on?", "options": ["Fully on, because the whole heater current goes through it", "Half-way on, because it then has a big voltage across it and a big current through it", "Fully off, because it then has the whole supply voltage across it"], "answer": 1, "why": "Heat in the transistor is the voltage across it times the current through it. Fully off, the current is nearly zero. Fully on, the voltage is nearly zero. Half-way, both are large." }
+  ]
+}

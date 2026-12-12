@@ -1,0 +1,280 @@
+{
+  "iid": "i6",
+  "title": "Inverters: building AC from DC",
+  "format": "steps",
+  "practiceSkills": [],
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the motor current settle into a smooth sine when you make the pulse widths follow a sine instead of swapping in plain halves.",
+    "title": "Building a sine from pulses",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nAt the top is the inverter. The DC supply is on the left, with its plus rail above and its minus rail below. Four IGBT switches stand between the rails in the shape of an H. The motor winding is the bar across the middle. A switch drawn closed is on. The path the current takes is drawn bold, with an arrow for its direction.\n\nBelow is a scope. On some steps it shows the sine the controller wants and a fast triangle wave. While the sine sits above the triangle, that leg's top switch is on. While it sits below, the bottom switch is on. Under them are the pulses at the leg's output. Each pulse is as high as the DC supply. Only its width changes.\n\nThe average under each pulse is the duty cycle times the DC voltage. So a wide pulse gives a high average, and a narrow one a low average. On later steps a line joins those averages. It traces a sine.\n\nOn the last steps, the motor current is drawn over the pulses. The winding is an inductor, so its current cannot jump. It rises a little while the leg is joined to plus and falls a little while it is joined to minus. So it follows the average, as a near-sine with a small ripple. On one step the bridge only swaps over every half-cycle, with no change of width. Then the current ramps up and down in a zigzag, not a sine.",
+    "ignores": "The switches are perfect: they switch instantly and drop no voltage when on. The DC supply holds perfectly steady. The pulses are drawn far fewer and wider than real ones, so you can see each one. A real drive switching at 2 kHz to 10 kHz puts 40 to 200 pulses in each 50 Hz cycle. The motor is drawn as a coil with some resistance. A real motor also makes a voltage of its own as it turns. Each real IGBT has a diode beside it, which carries the motor current for a moment after a switch turns off. The picture leaves the diodes out.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Switches in an H-bridge",
+        "value": 4,
+        "kind": "constant"
+      },
+      {
+        "label": "Swaps in one AC cycle",
+        "value": 2,
+        "kind": "constant"
+      },
+      {
+        "label": "Example output frequency, in hertz",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Swaps a second for 50 Hz",
+        "value": 100,
+        "kind": "computed"
+      },
+      {
+        "label": "Example DC supply, in volts",
+        "value": 600,
+        "kind": "assumed"
+      },
+      {
+        "label": "Duty cycle at the zero crossing, in %",
+        "value": 50,
+        "kind": "computed"
+      },
+      {
+        "label": "Example duty cycle at the top of the sine, in %",
+        "value": 80,
+        "kind": "assumed"
+      },
+      {
+        "label": "Duty cycle at the bottom of the sine, in %",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Average at 50% duty, in volts",
+        "value": 300,
+        "kind": "computed"
+      },
+      {
+        "label": "Average at 80% duty, in volts",
+        "value": 480,
+        "kind": "computed"
+      },
+      {
+        "label": "Average at 20% duty, in volts",
+        "value": 120,
+        "kind": "computed"
+      },
+      {
+        "label": "Swing either side of the middle, in volts",
+        "value": 180,
+        "kind": "computed"
+      },
+      {
+        "label": "Now-you duty cycle, in %",
+        "value": 70,
+        "kind": "assumed"
+      },
+      {
+        "label": "Average at 70% duty, in volts",
+        "value": 420,
+        "kind": "computed"
+      },
+      {
+        "label": "Height above the middle at 70% duty, in volts",
+        "value": 120,
+        "kind": "computed"
+      },
+      {
+        "label": "Lowest industrial switching frequency, in kHz",
+        "value": 2,
+        "kind": "constant",
+        "source": 13
+      },
+      {
+        "label": "Highest industrial switching frequency, in kHz",
+        "value": 10,
+        "kind": "constant",
+        "source": 13
+      },
+      {
+        "label": "Example switching frequency, in kHz",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Reactance for the pulses over that for the sine",
+        "value": 100,
+        "kind": "computed"
+      },
+      {
+        "label": "Pulses in a 50 Hz cycle at 2 kHz",
+        "value": 40,
+        "kind": "computed"
+      },
+      {
+        "label": "Pulses in a 50 Hz cycle at 10 kHz",
+        "value": 200,
+        "kind": "computed"
+      },
+      {
+        "label": "Highest drive output frequency, about, in hertz",
+        "value": 100,
+        "kind": "constant",
+        "source": 13
+      },
+      {
+        "label": "Switches in a three-phase inverter",
+        "value": 6,
+        "kind": "constant",
+        "source": 4
+      },
+      {
+        "label": "Legs in a three-phase inverter",
+        "value": 3,
+        "kind": "constant",
+        "source": 4
+      },
+      {
+        "label": "Gap between the three sines, in degrees",
+        "value": 120,
+        "kind": "constant"
+      }
+    ]
+  },
+  "explain": {
+    "text": "An inverter makes AC from a DC supply, using only switches. The switches join the load to the DC one way round, then the other way round. So the current through the load keeps reversing. The inverter also changes how long each switch stays on. That shapes the average voltage into a sine.[^1] A motor smooths the pulses, so its current comes out close to a sine.[^11]\n\n**1. Swap the leads: AC from a DC supply**\nHow could you make AC from a battery by hand? Join a lamp to it, then swap the two leads over. The current through the lamp now flows the other way. Keep swapping, and the current keeps reversing. That is AC. One cycle needs two swaps, so 50 Hz needs 100 swaps a second.\nAn inverter does the swapping with four switches, drawn in the shape of an H. The load sits across the middle bar. This is an [[H-bridge]].[^3]\n1. Turn on top left and bottom right. Current flows through the load from left to right.\n2. Turn on top right and bottom left. Current flows through the load from right to left.\nIn a drive, the switches are IGBTs.[^14] Each one is only ever hard on or hard off, so it wastes little heat.[^60]\n\n**2. The one rule in each leg: never both on**\nLook at one upright of the H. It is two switches in series across the DC supply. The load joins between them. This is a leg.\nWhat if both switches in a leg were on at once? They would join plus straight to minus. That is a dead short across the DC supply.\nSo the controller turns one switch off, waits a moment, then turns its partner on. That short wait, with both switches off, is the [[dead time]].[^5]\nSo each leg joins its output to plus or to minus, and nothing in between. The voltage at its output is a string of pulses. Each pulse is as high as the DC supply.\n\n**3. Make the pulses follow a sine**\nSwapping in plain halves gives a square wave, not a sine. So how do on-off switches make a smooth wave?\nUse the duty cycle from the buck converter. It is the share of each switching cycle that a switch is on. Measured from the DC minus, the average over one cycle is the duty cycle times the DC voltage.[^38]\nThe rule to remember: average = D × Vdc. Read it as \"the average equals the duty cycle times the DC supply voltage\". A wider pulse gives a higher average.[^8]\nNow keep changing the width: wide near the top of the sine, narrow near the bottom.[^6] The averages then rise and fall like a sine.[^9]\nTo set each width, the controller compares the sine it wants with a fast triangle wave. This is [[sinusoidal PWM]].[^2] While the sine sits above the triangle, the top switch is on.\n\n**4. Worked example: the average under one pulse**\nSay the DC supply is 600 V. Find one leg's average at three moments in the sine, measured from the DC minus.\n1. Write the rule: average = D × 600 V.\n2. Try the zero crossing, where D = 50%: average = 0.5 × 600 = 300 V. That is the middle of the supply.\n3. Try the top of the sine, say D = 80%: average = 0.8 × 600 = 480 V. That is 180 V above the middle.\n4. Try the bottom, where D = 20%: average = 0.2 × 600 = 120 V. That is 180 V below the middle.\n5. Find the swing: 480 − 300 = 180 V either side of the middle.\nThat swing is the AC. Repeat the pattern 50 times a second, and you get 50 Hz.\nNow you: at D = 70%, where is the average? Answer: 0.7 × 600 = 420 V, which is 120 V above the middle.\n\n**5. The motor smooths the current**\nThe voltage at the motor is still a string of full-height pulses.[^7] So why is the current smooth?\nA motor winding is an inductor. Its current cannot change instantly.[^45] And its reactance rises in step with frequency, as with any coil on AC.\nIndustrial drives switch at about 2 kHz to 10 kHz.[^13] Say 5 kHz. A 50 Hz sine is far slower. 5,000 ÷ 50 = 100, so the winding's reactance is 100 times bigger for the pulses.\nSo the winding passes the slow sine and blocks most of the fast pulsing.[^10] The current comes out close to a sine, with a small ripple.[^11]\nA three-phase drive uses three legs, six switches in all.[^4] Each leg follows its own sine, 120° apart.\n\n**Pulses whose widths follow a sine give a sine-shaped average, and the motor smooths its current into a near-sine.[^12]**"
+  },
+  "analogy": {
+    "text": "Think of the energy regulator on a cooker hob. It never turns the ring down. It switches the ring fully on, then fully off, over and over. On a low setting the on-times are short. On a high setting they are long. The pan heats slowly, so it follows the average, not each burst. Turn the knob slowly up and down, and the pan's heat rises and falls with it. An inverter does the same with voltage, thousands of times a second. The motor's winding plays the part of the slow pan.",
+    "breaks": "The pan can only be heated. When the ring is off, it cools by itself. An inverter pushes the current both ways, because the bridge can reverse the voltage. And a motor makes a voltage of its own as it turns, which a pan never does."
+  },
+  "practice": {
+    "text": "**Safety first.** The DC side of an inverter can stay live after you isolate the AC. It may be a battery, or capacitors that hold their charge. Prove it dead before you work on it.\n\n**What to expect at an inverter's output**\n- The voltage at each output is a string of pulses, each as high as the DC supply.\n- The pulse rate is the switching frequency, about 2 kHz to 10 kHz on an industrial drive.[^13]\n- The pulses are widest near the sine's peaks and narrowest near its troughs.\n- The motor current is close to a sine, with a small ripple at the pulse rate.\n- How often the pattern of widths repeats is the output frequency.\n\n**Rules of thumb:** wider pulses, more volts. A faster pattern, more hertz. The pulse height stays at the DC supply voltage; only the width changes.[^12]\n\n**Worked example:** a pump drive's inverter runs from a DC supply of, say, 600 V. It switches at 4 kHz. At one moment a pulse is on for 100 µs. Find the average voltage there.\n1. Find the time for one switching cycle: 1 ÷ 4,000 = 0.00025 s, which is 250 µs.\n2. Find the duty cycle: D = 100 ÷ 250 = 0.4.\n3. Find the average: 0.4 × 600 = 240 V, measured from the DC minus.\n4. Compare it with the middle: 300 − 240 = 60 V below the middle.\nSo at that moment the sine is in its negative half, 60 V below the middle.\n\n**Common mistakes**\n- Expecting a sine of voltage at the output. The voltage is pulses. Only the average and the motor current are close to a sine.\n- Expecting the pulses to get shorter in height at low output. Their height stays at the DC supply. Only their width changes.\n- Mixing up the switching frequency with the output frequency. The pulses come thousands of times a second. The sine runs from a few hertz up to about 100 Hz.[^13]\n- Treating a leg's two switches as free to be on together. That shorts the DC supply, which is why the dead time is there.\n- Forgetting that the motor does the smoothing. Without its inductance, the current would pulse like the voltage.[^12]"
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Pulse width modulation inverters | IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/pulse-width-modulation-inverters",
+      "quote": "convert a DC voltage into a controlled AC output by switching semiconductor devices on and off at high frequency and varying the duration of the on-state pulses to shape the average output voltage waveform."
+    },
+    {
+      "n": 2,
+      "title": "Pulse width modulation inverters | IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/pulse-width-modulation-inverters",
+      "quote": "Sinusoidal PWM generates the duty cycles for each inverter leg by comparing a sinusoidal reference waveform to a triangular carrier."
+    },
+    {
+      "n": 3,
+      "title": "Sine PWM and its Realization — Lesson 37 (DC to AC Converters) — NPTEL",
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/108105066/PDF/L-37(DP)(PE)%20((EE)NPTEL).pdf",
+      "quote": "The single-phase full bridge is also called as H-bridge because of its resemblance with the letter ‘H’."
+    },
+    {
+      "n": 4,
+      "title": "Pulse width modulation inverters | IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/pulse-width-modulation-inverters",
+      "quote": "The three-phase voltage source inverter (VSI) consists of six semiconductor switches, typically IGBTs or silicon carbide MOSFETs, arranged in three half-bridge legs connected to a common DC bus."
+    },
+    {
+      "n": 5,
+      "title": "Pulse width modulation inverters | IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/pulse-width-modulation-inverters",
+      "quote": "dead-time intervals are inserted between the turn-off of one switch and the turn-on of its complement to prevent a shoot-through short circuit across the DC bus."
+    },
+    {
+      "n": 6,
+      "title": "1 INTRODUCTION — Natural Resources Canada (Variable frequency drives)",
+      "url": "https://natural-resources.canada.ca/sites/nrcan/files/energy/pdf/energystar/variable-frequency-drives-eng.pdf",
+      "quote": "The output voltage is turned on and off at a high frequency, with the duration of on-time, or width of the pulse, controlled to approximate a sinusoidal waveform."
+    },
+    {
+      "n": 7,
+      "title": "Siemens Standard Drives Application Handbook — Siemens",
+      "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+      "quote": "By varying the on and off time of the IGBTs the desired current can be generated, but the output voltage is still a series of square wave pulses."
+    },
+    {
+      "n": 8,
+      "title": "Technical note What is A VFD? — ABB",
+      "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+      "quote": "The longer the power device remains on, the higher the output voltage. The less time the power device is on, the lower the output voltage"
+    },
+    {
+      "n": 9,
+      "title": "Power Analysis of PWM Motor Drives | Tektronix",
+      "url": "https://tek.com/document/application-note/power-analysis-pwm-motor-drives",
+      "quote": "You will notice that the average voltage presented to the motor winding is approximately sinusoidal."
+    },
+    {
+      "n": 10,
+      "title": "Power Analysis of PWM Motor Drives | Tektronix",
+      "url": "https://tek.com/document/application-note/power-analysis-pwm-motor-drives",
+      "quote": "As an inductor has higher impedances to higher frequencies, most of the current drawn by the motor is due to the lower frequency components in the PWM output waveshape"
+    },
+    {
+      "n": 11,
+      "title": "Power Analysis of PWM Motor Drives | Tektronix",
+      "url": "https://tek.com/document/application-note/power-analysis-pwm-motor-drives",
+      "quote": "This results in the current drawn by the motor being approximately sinusoidal in shape."
+    },
+    {
+      "n": 12,
+      "title": "VFDs from the inside out - Control Engineering",
+      "url": "https://www.controleng.com/vfds-from-the-inside-out/",
+      "quote": "Varying the width of the fixed-amplitude pulses controls effective voltage. This pulse width modulation scheme works because the motor is a large inductor that does not allow current to pulse like the voltage."
+    },
+    {
+      "n": 13,
+      "title": "Power Analysis of PWM Motor Drives | Tektronix",
+      "url": "https://tek.com/document/application-note/power-analysis-pwm-motor-drives",
+      "quote": "As industrial drives operate with an output frequency from a few Hertz up to about 100 Hz, they use a carrier frequency in the range of 2 kHz up to about 10 kHz."
+    },
+    {
+      "n": 14,
+      "title": "Technical note What is A VFD? — ABB",
+      "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+      "quote": "Today’s inverters use Insulated Gate Bipolar Transistors (IGBTs) to switch the DC bus on and off at specific intervals."
+    },
+    {
+      "n": 38,
+      "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+      "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+      "quote": "The series of square wave pulses is filtered and provides a DC output voltage that is equal to the peak pulse amplitude multiplied times the duty cycle (duty cycle is defined as the switch ON time divided by the total period)."
+    },
+    {
+      "n": 45,
+      "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+      "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+      "quote": "because the current in an inductor can not change instantly, the voltage across the inductor will adjust to hold the current constant."
+    },
+    {
+      "n": 60,
+      "title": "Advantages of Switching Regulators Over Linear Regulation | Analog Devices",
+      "url": "https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html",
+      "quote": "When ON, a switch drops very little voltage across it, and when OFF, it passes very little or no current. As a result, the power dissipated is low in either condition."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

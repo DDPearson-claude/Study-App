@@ -1,0 +1,97 @@
+{
+ "scores": {
+  "idea_lands": 4,
+  "why_complete": 3,
+  "canvas_shows_cause": 2,
+  "trade_comparison_honest": 5,
+  "nothing_invented_or_absolute": 4,
+  "reads_as_a_pleasure": 4,
+  "broken_down_the_claude_md_way": 4,
+  "intuition_before_algebra": 5,
+  "wrong_options_name_misconceptions": 4,
+  "footnotes_ground_numbers": 4,
+  "steps_follow_explanation_parts": 4,
+  "plain_words": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card steps 4 to 8 (canvas)",
+   "problem": "Confirmed, two faults in the counter's timing diagram, and words and picture disagree on every counter step. (1) The card says the flip-flops act on the falling edge, with the circle at C1, but the clock trace starts high and every output changes where the clock steps UP. (2) The diagram stops one pulse short. Step 4: 'Count: 0010, which is 2' over traces reading 0001. Step 5: chips 0111 over traces reading 0110, and after Why the words say 'So Q3 rises: 1000' while Q3 stays flat and the traces read 0111. Steps 6 and 7: 'Count: 1100' over 1011. Step 8: after one press 'Count: 1001' over 1000; after the two presses the text asks for, 'Count: 0000 (1010 spotted: cleared)' over traces still reading 1001, with the spike squeezed onto the last pixel. This is the lesson's main canvas (its brief is the counter counting).",
+   "fix": "Apply the builder's tested patch /tmp/claude-0/-home-user-Study-App/7fcf2d98-963e-5c31-9e09-08bbf5a61c3a/scratchpad/cards-m12-c/clock-canvas.patch (the clock trace starts low so each output changes on its falling step, the span gains one slot, and the last pulse's change is drawn). Re-shoot steps 4 to 8, plus step 8 after two Clock presses, and check the traces end on the count shown."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 8",
+   "problem": "Missing link in the why. 'An AND gate spots 1010, which is ten.' The picture wires the AND gate to Q3 and Q1, but the words never say why those two: ten is the first count with both Q3 and Q1 at 1 (8 is 1000, 9 is 1001). A tired reader asks how a two-input gate 'spots' a four-bit number.",
+   "fix": "text: 'What if you want one decimal digit, 0 to 9? Ten is 1010: Q3 and Q1 are both 1. No lower count has both. So an AND gate on Q3 and Q1 first gives 1 at ten. It drives every flip-flop\\'s clear input, R.\\n\\nThese clear inputs act at once, without waiting for an edge. So 1010 shows only as a brief spike on Q3 and Q1, and the count goes 1001, then 0000. Press Clock twice to see it.' read: the same without the last sentence. (About 77 words; the card is 631 px with the tall canvas, and the text column has room.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8",
+   "problem": "The footnote's 'mod-10' is new jargon, explained only in the Practice tab. And the mod-10 counter is taught nowhere in explain part 3, which the panel shows beside this step (section 3); it is only in the Practice text.",
+   "fix": "foot: 'A counter with 10 counts is called mod-10. On a 50 Hz clock it starts again 50 ÷ 10 = 5 times a second.' Optionally add to the end of explain part 3 (already verified in practice): 'To count one decimal digit, an AND gate on Q3 and Q1 spots ten, 1010, and clears the count to 0000 at once.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3",
+   "problem": "The quiz picture hides the 1011 the task gives: every lamp shows ?, the links between flip-flops are drawn thin like 0s (the canvas draws a hidden value as 0), and the tag says 'Holds ?'. So the picture shows neither the cause (the bits about to move) nor anything to reason from.",
+   "fix": "In the register scene, for ask 'q' on the shift register, draw the 1011 held now (lamps and links lit) and put the tag 'After one edge: ?' in place of 'Holds ?', as the counter quiz does with 'After the next pulse: ?'. At least use the dashed 'unknown' wire style from i6's finding (wire() class 'wq' for null)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5",
+   "problem": "The why for option 1111, 'That flips every 0 up to 1', names the wrong slip: from 0111 only Q3 is 0. The slip is keeping Q0 to Q2 at 1 and just raising Q3.",
+   "fix": "'That raises Q3 but keeps Q0, Q1 and Q2 at 1. The pulse toggles Q0 first, so it falls to 0. Each fall clocks the next, so Q1 and Q2 fall too, and only Q3 rises.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6",
+   "problem": "'So each stage halves the frequency again.' skips a link: the first stage's output has half the frequency fed into it; only then does each stage halve it again.",
+   "fix": "'A toggling flip-flop goes up and down once for every two pulses fed in. So its output has half the frequency fed into it. Each stage halves it again.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9",
+   "problem": "'Each extra wire doubles the places.' gives no why. Part 4 has it: as each extra column did in binary.",
+   "fix": "'Each extra wire doubles the places, as each extra binary column does.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10",
+   "problem": "'Pick a part to light it, with the parts that depend on it.' is abstract; the choice lights the part and the parts wired to it (DEP in clock.js).",
+   "fix": "'Pick a part to light it and the parts wired to it.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (canvas)",
+   "problem": "Two buttons named Next on one screen: the drawing's Next adds a stage, the card's Next leaves the step. The text has to say 'Next under the drawing'. At upto 1 the picture is two small boxes top left with the caption floating far below, which looks unfinished.",
+   "fix": "Rename the build scene's button 'Add a stage' and the text's last line to 'Press Add a stage to build it up.' Draw the stage caption just under the boxes drawn so far."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12",
+   "problem": "The memory column lists 1001, 1010, 1011, 1100 ... so the answer 1100 sits on the line straight under PC's 1011; he can read it off without doing the carry. Also the step is section 6 but tests part 5's 'count on', so the panel beside it shows part 6, which has no PC.",
+   "fix": "On the quiz state, label the memory places so the one after 1011 is not shown (for example list 0111 to 1011 ending at PC, or blank the labels while asked). Set section: 5."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 3",
+   "problem": "'In one that counts up in binary, each one toggles only when all the ones before it are at 1.' Three 'one's; read twice.",
+   "fix": "'In a synchronous up-counter, a flip-flop toggles only when every flip-flop before it is at 1.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "'Textbooks add that a gate can spot 1010...' and 'Textbooks call a counter with N counts a mod-N counter' narrate where it comes from. The ee-counter drill's hint is one dense 27-word sentence with a formula ('One flip-flop holds 2 states, so n flip-flops hold 2^{n}: N states need the smallest n with 2^{n} at least N.').",
+   "fix": "'3. Reset at ten. A gate can spot 1010, which is ten, and clear the count to 0000.' and 'A counter with N counts is called a mod-N counter, so this is a mod-10 counter.' Drill hint (app/src/js/56-drill.js, ee-counter): 'A mod-N counter counts 0 to N − 1, then starts again at 0. After k pulses it shows the remainder of k ÷ N. Each flip-flop doubles the states, so n flip-flops hold 2^{n}. For N states, take the smallest n with 2^{n} at least N. Each flip-flop halves the frequency: f_out = f_in ÷ 2^{n}.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "The count the frequency steps start from is not listed (steps 6 and 7 enter at 12, 1100).",
+   "fix": "Add {label: 'Frequency steps: count on entering', value: '1100, which is 12', kind: 'assumed'}."
+  }
+ ],
+ "summary": "The build-up is clear and well ordered: four D flip-flops on one clock make a register, rewired they shift, JK toggles in a row count, each stage halves the frequency, a gate and clear inputs stop at nine, then memory, one fetch, and the climb from switches to a processor. The facts check: 1011 = 11; 1011 shifted with 0 in gives 0101; 0111 -> 1000; 60 Hz over four stages gives 3.75 Hz; the mod-10 counter goes 1001 then 0000; PC 1011 -> 1100. The mirrored drawing is explained by its footnote; the memory step rightly has no question. Wrong options name their slips; no sentence passes 19 words; every card is 631 px. Blocking: the counter's timing diagram contradicts the words on steps 4 to 8 (outputs change on the clock's rising step though the card says falling edge, and the traces stop one pulse short of the count shown, e.g. 'Count: 0010' over 0001, and after Why 'Q3 rises' with Q3 flat); the builder's patch fixes both. And step 8 never says why an AND gate on Q3 and Q1 spots ten."
+}

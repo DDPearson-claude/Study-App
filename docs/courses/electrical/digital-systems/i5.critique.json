@@ -1,0 +1,88 @@
+{
+  "lesson": "i5",
+  "rounds": [
+    {
+      "draft": 1,
+      "checkedAgainst": [
+        "the seven faults (RUNBOOK section 3)",
+        "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+        "brief.md lesson 5: half and full adders, multiplexers, demultiplexers, encoders and decoders; four full adders chained into a 4-bit adder",
+        "WRITE.md: plain words first rule; format steps; 3 to 6 numbered parts, about 120 words a part; practiceSkills [\"ee-adder\"]; outputs []; one step control (12 steps, max 11)",
+        "CLAUDE.md How to explain and the easiest method",
+        "research notes from the caller: the carry equation Ci+1 = AiBi + AiCi + BiCi is quoted in i4's research, not in i5's (i5 depends on i1 to i3 only, so the write prompt does not list that source). So the carry rule is computed here from adding three bits (a total of 2 or 3 is binary 10 or 11), and its match with the two-out-of-three vote is my own observation, checkable on i4's map, with no footnote",
+        "prior lessons: i1 and i4 finalised when this lesson started; i2 and i3 finalised during draft 4 and were added as --prior. Their notation (AB for AND, + for OR, a bar for NOT, read 'A bar'), i2's XOR wording and term 'truth table', i1's two's complement (-3 is 1101, the fifth bit has no switch) and i6's start-stop memory story are kept consistent",
+        "validator: ok, no problems, no warnings"
+      ],
+      "faults": [
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 6, the multiplexer inside",
+          "finding": "'Each decoder output opens the AND gate on one data input' left out why an AND gate can act as a gate for data.",
+          "fix": "'An AND passes its data only while its other input is 1.' on the AND rule, then 'A decoder on the select bits turns on just one of the AND gates. An OR joins the four gates, so only the chosen input gets through.'"
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 5, decoder gates",
+          "finding": "'Each output can be one AND gate, a group of one' did not say why a single 1.",
+          "fix": "'Each output is on for one code only. So on a Karnaugh map it is a lone 1, which is one AND term.' with output 2 = AB-bar read out."
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 6 (draft 1), demultiplexer from a decoder with enable",
+          "finding": "The enable trick was named but not explained, and it overloaded the part (185 words).",
+          "fix": "Moved to practice's rules of thumb with its reason: the enable must be 1 before any output can switch on, so feeding the data into it makes the chosen output copy the data."
+        },
+        {
+          "fault": "false absolute",
+          "where": "explain part 5",
+          "finding": "'The output whose number matches the code goes to 1, and the rest stay 0' is untrue of decoders with active-low outputs.",
+          "fix": "'switches on' and 'stay off'; the AND-gate build is stated as 'With AND gates, output 2 is AB-bar'."
+        },
+        {
+          "fault": "false absolute",
+          "where": "explain part 5, uses of decoders",
+          "finding": "'Decoders drive 7-segment displays' after defining a decoder as one live line: a display decoder lights several segments, and the quote speaks of decoding in general.",
+          "fix": "'Decoding is needed to pick out memory addresses and to light a 7-segment display.' on the quote's own words."
+        },
+        {
+          "fault": "false absolute",
+          "where": "explain part 4; encoder; ignores; analogy.breaks",
+          "finding": "'a long ripple adder gets slow' drops the source's 'can'; 'Only one of its inputs is on at a time' states as fact what a basic encoder assumes; 'Real adders in a processor have far more columns' is not true of every processor; 'nanoseconds' is too slow for modern adders.",
+          "fix": "'can get slow'; 'It expects one input on at a time'; 'usually have more columns'; 'nanoseconds or less'."
+        },
+        {
+          "fault": "How to explain: symbols not read out, rule not stated as a rule",
+          "where": "explain parts 3 to 6",
+          "finding": "Parts 3 to 6 had no 'rule to remember' line; ACin was not read out; '1 + 1 + 1 = 11' reads as eleven.",
+          "fix": "A rule line in each part; 'Here ACin means A AND Cin'; '1 + 1 + 1 = 3, which is 11 in binary'. Part 4 also says what is not needed: 'You do not need to look inside it now.'"
+        },
+        {
+          "fault": "plain words",
+          "where": "explain part 2, analogy.breaks, whatAmILookingAt",
+          "finding": "Four sentences of 21 to 25 words; 'The sum reads 0, 1, 1, 0' unclear about reading down the table.",
+          "fix": "Split; 'Read down the sums' and 'Read down the carries'."
+        },
+        {
+          "fault": "practice not usable as written",
+          "where": "practice, the memory test",
+          "finding": "'set the same inputs twice, starting from different states' gave no way to do it.",
+          "fix": "'bring the inputs to the same values by two different routes. For a start-stop rung, release the buttons once after Start and once after Stop.'"
+        },
+        {
+          "fault": "consistency with earlier lessons",
+          "where": "whole lesson",
+          "finding": "Drafts 1 to 4 wrote NOT with a prime; i3 (finalised later) writes a bar, read 'A bar'. i2 words XOR as 'either input is 1, but not both'.",
+          "fix": "Every NOT now a bar (AB-bar), XOR in i2's words, and part 1 recalls i2's 'a gate's output is set by its inputs alone'."
+        }
+      ],
+      "kept": [
+        "Every sum re-derived: 7 + 3 as 0111 + 0011 carries out of columns 1 to 3 and gives 1010 = 10; 'Now you' 0101 + 0110 = 1011 = 11; practice 7 - 3 as 0111 + 1101 gives 0100 with the last carry dropped = 4; -3 = 1101 matches i1.",
+        "Full adder from two half adders and an OR: both half adders never carry together, and the OR is right either way. Carry out = 1 for totals 2 and 3, which is at least two inputs at 1, the same truth table as i4's vote T = AB + BC + AC.",
+        "Decoder output 2 = AB-bar for code 10 (A the 2s bit); multiplexer select 10 picks D2; encoder input 3 gives 11.",
+        "Interactive brief names the cause (switching bits) and the effect (the carry passing left), and whatAmILookingAt gives the setting where it does not happen (a column adding to 0 or 1 passes no carry, so the ripple stops)."
+      ]
+    }
+  ],
+  "final": "draft5",
+  "validator": "ok, no problems, no warnings (draft5)"
+}

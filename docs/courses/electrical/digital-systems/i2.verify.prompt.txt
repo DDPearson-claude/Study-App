@@ -1,0 +1,467 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Digital circuits and systems
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i2 "Gates from switches" — A few transistor switches wired together make a logic gate, and the NAND gate on its own can be wired into every other gate. [mechanism]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i3 Boolean algebra — A few simple rules rewrite a logic expression so fewer gates do the same job, and De Morgan's theorems link AND to OR.
+- i4 Karnaugh maps — A truth table drawn as a grid shows the simplest expression: circle neighbouring ones in groups of two, four or eight, and each group is one term.
+- i5 Combinational circuits — Gates with no memory can add numbers and steer signals, so their outputs depend only on the inputs now, and full adders chain to any width.
+- i6 Flip-flops and clocks — A loop of gates can hold one bit, and a clock makes a flip-flop copy its input only at the rising edge.
+- i7 Registers, counters and processors — Flip-flops in a row make registers and counters stepped by the clock, and with an ALU, memory and buses the same parts make a processor.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "if biased alternately in the saturation and cut-off regions, then it is being used as a switch, allowing current to flow or not to flow in other parts of the circuit."
+[R2] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "Driving it in either cutoff or saturation mode, the transistor can create the binary on/off effect of a switch."
+[R3] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "Here a high voltage into the base will turn the transistor on, which will effectively connect the collector to the emitter."
+[R4] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "Either input can turn on the load but both need to be off for the load to be off. This is referred to as an “OR” logic function."
+[R5] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "Either input can turn off the load but both need to be on for the load to be on. This is referred to as an “AND” logic function."
+[R6] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "If either transistor is turned off, then the output at the second transistor's collector will be pulled low."
+[R7] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Parallel contacts are equivalent to an OR gate."
+[R8] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Series contacts are equivalent to an AND gate."
+[R9] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Normally-closed contacts are equivalent to a NOT gate (inverter)."
+[R10] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "If we take our OR function and invert each “input” through the use of normally-closed contacts, we will end up with a NAND function."
+[R11] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Likewise, if we take our AND function and invert each “input” through the use of normally-closed contacts, we will end up with a NOR function:"
+[R12] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "In the NAND circuit, the two nMOS transistors are in series. When the inputs are both HIGH, both of the nMOS transistors are ON, providing a low-resistance path from the output to ground, as desired."
+[R13] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "Opposite the definition of the AND gate, the NAND gate has a LOW output when both of its inputs are HIGH, and a HIGH output when either of its inputs is LOW."
+[R14] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "A true AND or OR gate is constructed by driving an inverter circuit with the output of a NAND or NOR gate, respectively."
+[R15] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "The NAND gate can be created by putting a NOT gate on the output side of an AND gate"
+[R16] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "A NOR gate can be made by putting a NOT gate on the output side of an OR gate"
+[R17] Gates & Logic - CS 3410 - Cornell: Computer Science — https://www.cs.cornell.edu/courses/cs3410/2025sp/notes/logic.html
+    "Truth tables have one column per input, and they have one row for every combination of input values."
+[R18] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "A NOT gate simply inverts the logical value of its input."
+[R19] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An AND gate outputs a 0 unless both its inputs are 1."
+[R20] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An OR gate outputs a 1 whenever either, or both, of its inputs are 1."
+[R21] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An XOR gate outputs a 1 whenever either, but not both, of its inputs is a 1."
+[R22] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "As the equivalence name implies, this gate outputs 1 only when both inputs match."
+[R23] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "NAND and NOR gates possess a special property: they are universal. That is, given enough gates, either type of gate is able to mimic the operation of any other gate type."
+[R24] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "First, we construct a NOT gate. To do this, simply connect the signal to both inputs of a NAND gate"
+[R25] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "To make the AND function from NAND gates, all that is needed is an inverter (NOT) stage on the output of a NAND gate."
+[R26] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "For example, it is possible to build a circuit exhibiting the OR function using three interconnected NAND gates."
+[R27] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "One of the interesting properties about NAND gates is that it is possible to build AND, OR, and NOT gates from them."
+[R28] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "That is, the NAND gate is sufficient to implement any Boolean function."
+[R29] Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University — https://e115.engr.ncsu.edu/hardware/binary
+    "A single switch has 2 states. Two switches together have 4 states:"
+[R30] Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University — https://e115.engr.ncsu.edu/hardware/binary
+    "With 5 bits you can represent 32 numbers between 0 (00000) and 31 (11111)."
+[R31] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "One bit can present two values only: 1 and 0. Two bits can present four values: 00, 01, 10, and 11 which correspond to 0, 1, 2, and 3. Three bits can present eight values."
+[R32] Digital Electronics Module 01 — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "Each column value is now twice the value of the column to its right."
+[R33] Digital Electronics — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "Giving each column twice the value of the previous column as you move left."
+[R34] Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits — http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration
+    "Octal and hexadecimal numeration systems would be pointless if not for their ability to be easily converted to and from binary notation."
+[R35] Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits — http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration
+    "Because the bases of octal (eight) and hexadecimal (sixteen) are even multiples of binary’s base (two), binary bits can be grouped together and directly converted to or from their respective octal or hexadecimal digits."
+[R36] Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits — http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration
+    "Incidentally, hexadecimal notation is more popular, because binary bit groupings in digital equipment are commonly multiples of eight (8, 16, 32, 64, and 128 bit), which are also multiples of 4."
+[R37] Digital Electronics — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "In this version the numbers 0 to 9 are represented by their pure binary equivalents, 4 bits per decimal number, in consecutive order."
+[R38] Digital Lab - 7-segment LED Display | Digital IC Projects | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/experiments/chpt-7/7-segment-display
+    "In the BCD code, there is no real meaning for 1010, 1011, 1100, 1101, 1110, or 1111."
+[R39] Digital Electronics — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "When calculations are carried out electronically they will usually be in binary or twos complement notation, but the result will very probably need to be displayed in decimal form."
+[R40] Fundamentals of Binary-Coded Decimal (BCD) - Technical Articles — All About Circuits — https://www.allaboutcircuits.com/technical-articles/fundamentals-of-binary-coded-decimal-bcd
+    "This application highlights one of BCD’s advantages: it handles numerical data in a way that simplifies conversion to human-readable forms."
+[R41] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "which is obtained by flipping each 1 in the original number to 0 and each 0 to 1."
+[R42] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "The two’s complement of a binary number is simply the one’s complement with 1 added to the result."
+[R43] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "Look at the most significant bit. If it is 0, the number is positive, and the decimal equivalent can be calculated as if the number is unsigned."
+[R44] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "the subtraction is nothing but an addition; that is, A – B is the same as A + two’s complement of B."
+[R45] Lecture 4 – Number representations (Digital Systems) - Spivey's Corner — https://spivey.oriel.ox.ac.uk/corner/Lecture_4_%E2%80%93_Number_representations_(Digital_Systems)
+    "This two's-complement binary representation of numbers is typical of every modern computer: the vital factor is that the same addition circuit can be used for both signed and unsigned numbers."
+[R46] Two’s complement – Clayton Cafiero — https://www.uvm.edu/~cbcafier/cs2210/content/03_bits_bytes_words/twos_complement.html
+    "With this representation, we don’t need two different circuits to perform addition and subtraction."
+[R47] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "Since we have only one presentation of 0, we can see from the figure that with three bits, the two’s complement method can present up to –4"
+[R48] "Modular Electronics Learning (ModEL) project" — Tony Kuphaldt — http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf
+    "Each input channel has its own optocoupler, writing to its own unique memory register bit inside the PLC’s memory."
+[R49] "Modular Electronics Learning (ModEL) project" — Tony Kuphaldt — http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf
+    "Each cycle begins with the PLC’s processor reading the electrical states at the input terminals and updating input registers in its memory to reflect those electrical states."
+[R50] 250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah — https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf
+    "Two voltage levels – high and low (1 and 0, true and false) Hence, the use of binary arithmetic/logic in all computers"
+[R51] 250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah — https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf
+    "A transistor is a 3-terminal device that acts as a switch"
+[R52] Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University — https://e115.engr.ncsu.edu/hardware/binary
+    "Think of a computer memory as a whole bunch of electronic switches that are either off or on. When a switch is off, this represents the number 0, or the condition “false”."
+[R53] Logic circuits | IEEE Technology Navigator — http://technav.ieee.org/topic/logic-circuits
+    "Combinational logic circuits produce outputs that depend only on the current input values, with no memory of previous states."
+[R54] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "Devices that remember something about the history of their inputs are said to have state."
+[R55] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "Circuits that include both combinational logic and memory components are called sequential logic."
+[R56] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "A combinational device can’t exhibit this behavior since its outputs depends only on the current values of the input."
+Notes (claims, and the sources that support them):
+- A transistor used as a switch is driven between saturation and cut-off, so current either flows or it does not. [R1][R2][R3]
+- Two transistor switches in parallel make an OR (either one turns the load on); in series they make an AND (both must be on). [R4][R5][R6]
+- In relay contacts, parallel contacts act as OR, series contacts as AND, and a normally-closed contact as NOT. [R7][R8][R9]
+- Inverting each input with normally-closed contacts turns an OR into a NAND and an AND into a NOR. [R10][R11]
+- In a CMOS NAND gate two nMOS transistors sit in series, so the output is pulled low only when both inputs are high. [R12][R13]
+- An AND gate is a NAND followed by an inverter, and an OR gate is a NOR followed by an inverter. [R14][R15][R16]
+- A truth table has one row for every combination of inputs; NOT, AND, OR, XOR and XNOR each have a one-line rule. [R17][R18][R19][R20][R21][R22]
+- NAND is universal: a NAND with its inputs joined is a NOT, a NAND then a NOT is an AND, and three NANDs make an OR. [R23][R24][R25][R26][R27][R28]
+- One switch has two states, two switches have four, and five have 32, so a longer row of switches can hold many more numbers. [R29][R30][R31]  (from an idea this one builds on)
+- Each column of a binary number is worth twice the one to its right, so you add the column values that hold a 1. [R32][R33]  (from an idea this one builds on)
+- Octal and hexadecimal are shorthand for binary: bits group in threes for octal and in fours for hexadecimal, and each group converts directly to one digit. [R34][R35][R36]  (from an idea this one builds on)
+- In BCD each decimal digit is its own 4-bit group, 0 to 9, and the codes 1010 to 1111 are not used. [R37][R38]  (from an idea this one builds on)
+- BCD suits decimal displays: calculations run in binary, but a result usually has to be shown in decimal. [R39][R40]  (from an idea this one builds on)
+- To make a negative number in two's complement, flip every bit and add one; the most significant bit then shows the sign. [R41][R42][R43]  (from an idea this one builds on)
+- In two's complement, subtraction is just addition of the negative, so the same adder circuit does both. With three bits it reaches down to minus 4. [R44][R45][R46][R47]  (from an idea this one builds on)
+- A PLC input is a single bit in the PLC's memory: on is 1, off is 0. [R48][R49]  (from an idea this one builds on)
+- Digital circuits work with two voltage levels, high and low, called 1 and 0, which is why computers use binary. [R50]  (whole topic)
+- A transistor acts as a switch, and driven fully on or fully off it gives the on/off effect of a switch. [R51][R1][R2]  (whole topic)
+- A computer's memory can be pictured as many electronic switches, each off (0) or on (1). [R52]  (whole topic)
+- A combinational circuit's output depends only on its current inputs; a sequential circuit keeps a history of its inputs, its state. [R53][R54][R55][R56]  (whole topic)
+- A PLC reads each input into one bit of its memory, then each scan runs the program and updates the outputs. [R48][R49]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i2",
+ "title": "Gates from switches",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the lamp light only once both series contacts close when you switch them.",
+  "title": "Contacts, gates and NAND",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "On the first steps, a rung runs from the supply, on the left, to a lamp. Contacts A and B sit on it, in series or in parallel. You open or close each one. A wire carrying a 1 is lit, and a wire carrying a 0 is dark. So you can watch the 1 reach the lamp, or stop at an open contact.\n\nBeside the picture is the truth table, one row for each pattern of A and B. The row for the present pattern is marked, and its output fills in as you switch.\n\nLater steps swap the rung for gate symbols. Each gate is a rectangle, as on an IEC drawing. AND is marked &, OR is ≥1, NOT is 1 and XOR is =1. A small circle on an output means that output is flipped, so NAND is & with a circle. Inputs come in on the left and the output leaves on the right.\n\nThe NAND steps show one, two or three NAND gates wired as a NOT, an AND or an OR. Their truth table fills in the same way. So you can check it row by row against the gate it copies.",
+  "ignores": "The rung and lamp are there so you can see the 1s and 0s. A real gate does not drive a lamp. Its output is a voltage, high or low, that sets the next gate's input. The transistors are treated as perfect on-off switches that change at once. Real ones take a tiny time to switch. The resistor that holds the output high is a simple picture. Most modern chips use a second set of transistors to do that job.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Inputs to each gate, A and B",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Truth table rows for two inputs",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Truth table rows for three inputs",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "AND outputs, rows 00 to 11",
+    "value": "0, 0, 0, 1",
+    "kind": "computed"
+   },
+   {
+    "label": "OR outputs, rows 00 to 11",
+    "value": "0, 1, 1, 1",
+    "kind": "computed"
+   },
+   {
+    "label": "NAND gates to make a NOT",
+    "value": 1,
+    "kind": "computed",
+    "source": 1
+   },
+   {
+    "label": "NAND gates to make an AND",
+    "value": 2,
+    "kind": "computed",
+    "source": 2
+   },
+   {
+    "label": "NAND gates to make an OR",
+    "value": 3,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Now you: NAND gates to make a NOR",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "XOR outputs, rows 00 to 11",
+    "value": "0, 1, 1, 0",
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: pump outputs, rows 00 to 11",
+    "value": "0, 0, 1, 0",
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A [[logic gate]] is a few switches wired so that one output depends on the inputs. You already wire them: every rung of contacts is one. Inside a chip, transistors do the switching. One kind of gate, the NAND, can be wired into all the others.\n\n**1. Contacts you already wire are logic**\nWhen does the lamp on a rung light? Call a closed contact 1 and an open one 0. Call a lit lamp 1 and a dark one 0.\nPut contacts A and B in series. The lamp lights only when A and B are both closed. That is an AND.[^4]\nPut them in parallel. Either one closed lights the lamp. That is an OR.[^5]\nNow take a stop button's contact, which is normally closed. The rung is made until you press it.\nCall pressed a 1. Pressing puts the lamp out, a 0. Released, the lamp is lit.\nThat is a NOT: it flips 1 to 0 and 0 to 1.[^6]\nEach of these is a logic gate. Its output, 1 or 0, is set by its inputs alone.\n\n**2. The truth table: one row for every pattern**\nHow do you write down what a gate does? List every pattern of inputs, with the output for each.\nThat list is a [[truth table]]. It has one column per input and one row per pattern.[^7]\nEach input doubles the rows, just as each bit doubled the patterns. So two inputs give 4 rows, and three give 8.\nEach gate has a one-line rule:\n- AND: the output is 0 unless both inputs are 1.[^8]\n- OR: the output is 1 when either input is 1, or both.[^9]\n- NOT: the output is the opposite of the input.[^10]\nFill in the AND table:\n1. List the patterns of A and B in binary order: 00, 01, 10, 11.\n2. Apply the rule to each row: 0, 0, 0, 1.\n3. Read the result: only A = 1 with B = 1 gives a 1.\nNow you: fill in the OR table. You should get 0, 1, 1, 1.\n\n**3. Transistor switches make the gates in a chip**\nA chip uses transistors as its switches. You only need them as switches, driven fully on or fully off.[^11]\nA high voltage on the base turns one on. That connects its collector to its emitter.[^12]\nTwo transistor switches in series with a load make an AND.[^13] In parallel, they make an OR.[^14]\nNow wire the two series switches from a gate's output down to 0 V.\nOne way to picture it: a resistor from the supply holds the output high. The switches can pull it down.\nWhen both inputs are high, both switches are on. They pull the output low, a 0.[^15]\nWhen either input is low, the path is broken, so the output stays high, a 1.[^16]\nThat is AND turned upside down. It is called NAND, short for NOT AND.\n\n**4. NAND, NOR, XOR and XNOR**\nPut a NOT after a gate and you flip every output in its table.\nNAND is AND then NOT.[^17] Its output is 1 unless both inputs are 1.\nNOR is OR then NOT.[^18] Its output is 1 only when both inputs are 0.\nYou can wire both with contacts. Two normally closed contacts in parallel make a NAND.[^19] Two in series make a NOR.[^20]\nXOR gives 1 when either input is 1, but not both.[^21] XNOR gives 1 only when the inputs match.[^22]\nTwo-way lighting on a stair is one of these. Each switch is an input.\nCall a switch set to strapper L1 a 1, and set to L2 a 0.\nThe lamp is lit when both switches pick the same strapper. So it follows XNOR.\nNow you: fill in the XOR table. You should get 0, 1, 1, 0.\n\n**5. NAND can build every other gate**\nWhy does NAND matter so much? Given enough of them, NAND gates can copy any other gate.[^23]\nThe rule to remember: NOT, AND and OR can all be built from NANDs alone.[^24]\n1. Make a NOT: join a NAND's two inputs.[^1] With both inputs the same, 1 gives 0 and 0 gives 1.\n2. Make an AND: put that NOT after a NAND.[^2] The second flip undoes the first. Chips build AND this way.[^25]\n3. Make an OR from three NANDs:[^3] flip A, flip B, then NAND the two results.\nCheck the OR. With A and B both 0, the flips give 1 and 1, so the NAND gives 0.\nWith either input at 1, one flip gives 0, so the NAND gives 1. That is the OR's table.\nNow you: how many NANDs make a NOR? You should get four: three for the OR, then a NOT.\n\nSo a calculator's switches, wired in small groups, make every gate it needs.\n\n**Series switches make AND, parallel switches make OR, and NAND gates alone can build any logic function.[^26]**"
+ },
+ "analogy": {
+  "text": "A logic gate is a control rung shrunk onto a chip. Its transistors are the contacts, and its output line is the lamp. Series switches still make AND, and parallel switches still make OR.",
+  "breaks": "A rung's contacts carry the lamp's current. A gate's output drives no lamp. It is a voltage, high or low, that sets the next gate's input. And a transistor has no moving parts to wear or bounce."
+ },
+ "practice": {
+  "text": "- To check a rung's logic with a meter, isolate it and prove it dead first. Then test each contact for continuity.\n- Name each input, and decide what 1 means for it: closed, pressed or energised.\n- Read the rung. Series contacts are AND, parallel contacts are OR, and a normally closed contact is NOT.\n- Write the truth table. Give each input a column, and list the patterns in binary order.\n- Fill in the output row by row from the gate's rule.\n- Check one or two rows on the real circuit.\n\n**Rules of thumb:** For AND, any 0 makes the output 0. For OR, any 1 makes the output 1. A small circle on a gate's output means NOT, so NAND is AND with a circle. Two inputs need 4 rows, and three inputs need 8.\n\n**Worked example:** say a pump runs when its float is up and stop is not pressed. Write the logic and its table.\n1. Name the inputs: F is 1 when the float is up. S is 1 when stop is pressed.\n2. Turn the words into logic: run when F AND NOT S.\n3. Wire it: F's contact in series with the stop button's normally closed contact.\n4. List the patterns of F and S in binary order: 00, 01, 10, 11.\n5. Fill in the output: 0, 0, 1, 0.\n6. Read the result: only float up with stop released runs the pump.\n\n**Common mistakes**\n- Missing a row. Two inputs need 4 rows, and three need 8.\n- Mixing up NAND and NOR. NAND is 0 only when both inputs are 1. NOR is 1 only when both are 0.\n- Reading OR as XOR. With both inputs at 1, OR gives 1, but XOR gives 0.\n- Treating a normally closed contact as off. It conducts until its relay is energised or its button is pressed.\n- Forgetting that a drawing shows each contact in its normal state, with its relay off."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "6.3 NAND and NOR Gates - Robert G. Plantz",
+   "url": "https://bob.cs.sonoma.edu/testing/sec-nand.html",
+   "quote": "First, we construct a NOT gate. To do this, simply connect the signal to both inputs of a NAND gate"
+  },
+  {
+   "n": 2,
+   "title": "Gate Universality | Logic Gates | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality",
+   "quote": "To make the AND function from NAND gates, all that is needed is an inverter (NOT) stage on the output of a NAND gate."
+  },
+  {
+   "n": 3,
+   "title": "Gate Universality | Logic Gates | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality",
+   "quote": "For example, it is possible to build a circuit exhibiting the OR function using three interconnected NAND gates."
+  },
+  {
+   "n": 4,
+   "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+   "quote": "Series contacts are equivalent to an AND gate."
+  },
+  {
+   "n": 5,
+   "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+   "quote": "Parallel contacts are equivalent to an OR gate."
+  },
+  {
+   "n": 6,
+   "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+   "quote": "Normally-closed contacts are equivalent to a NOT gate (inverter)."
+  },
+  {
+   "n": 7,
+   "title": "Gates & Logic - CS 3410 - Cornell: Computer Science",
+   "url": "https://www.cs.cornell.edu/courses/cs3410/2025sp/notes/logic.html",
+   "quote": "Truth tables have one column per input, and they have one row for every combination of input values."
+  },
+  {
+   "n": 8,
+   "title": "Common Gates - Dr. Mike Murphy",
+   "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+   "quote": "An AND gate outputs a 0 unless both its inputs are 1."
+  },
+  {
+   "n": 9,
+   "title": "Common Gates - Dr. Mike Murphy",
+   "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+   "quote": "An OR gate outputs a 1 whenever either, or both, of its inputs are 1."
+  },
+  {
+   "n": 10,
+   "title": "Common Gates - Dr. Mike Murphy",
+   "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+   "quote": "A NOT gate simply inverts the logical value of its input."
+  },
+  {
+   "n": 11,
+   "title": "Transistors - SparkFun Learn",
+   "url": "https://learn.sparkfun.com/tutorials/transistors/applications-i-switches",
+   "quote": "Driving it in either cutoff or saturation mode, the transistor can create the binary on/off effect of a switch."
+  },
+  {
+   "n": 12,
+   "title": "Transistors - SparkFun Learn",
+   "url": "https://learn.sparkfun.com/tutorials/transistors/applications-i-switches",
+   "quote": "Here a high voltage into the base will turn the transistor on, which will effectively connect the collector to the emitter."
+  },
+  {
+   "n": 13,
+   "title": "Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki]",
+   "url": "https://wiki.analog.com/university/courses/alm1k/alm-lab-4s",
+   "quote": "Either input can turn off the load but both need to be on for the load to be on. This is referred to as an “AND” logic function."
+  },
+  {
+   "n": 14,
+   "title": "Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki]",
+   "url": "https://wiki.analog.com/university/courses/alm1k/alm-lab-4s",
+   "quote": "Either input can turn on the load but both need to be off for the load to be off. This is referred to as an “OR” logic function."
+  },
+  {
+   "n": 15,
+   "title": "Building gates from transistors — Dartmouth ENGS 31",
+   "url": "https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html",
+   "quote": "In the NAND circuit, the two nMOS transistors are in series. When the inputs are both HIGH, both of the nMOS transistors are ON, providing a low-resistance path from the output to ground, as desired."
+  },
+  {
+   "n": 16,
+   "title": "Building gates from transistors — Dartmouth ENGS 31",
+   "url": "https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html",
+   "quote": "Opposite the definition of the AND gate, the NAND gate has a LOW output when both of its inputs are HIGH, and a HIGH output when either of its inputs is LOW."
+  },
+  {
+   "n": 17,
+   "title": "Common Gates - Dr. Mike Murphy",
+   "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+   "quote": "The NAND gate can be created by putting a NOT gate on the output side of an AND gate"
+  },
+  {
+   "n": 18,
+   "title": "Common Gates - Dr. Mike Murphy",
+   "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+   "quote": "A NOR gate can be made by putting a NOT gate on the output side of an OR gate"
+  },
+  {
+   "n": 19,
+   "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+   "quote": "If we take our OR function and invert each “input” through the use of normally-closed contacts, we will end up with a NAND function."
+  },
+  {
+   "n": 20,
+   "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+   "quote": "Likewise, if we take our AND function and invert each “input” through the use of normally-closed contacts, we will end up with a NOR function:"
+  },
+  {
+   "n": 21,
+   "title": "Common Gates - Dr. Mike Murphy",
+   "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+   "quote": "An XOR gate outputs a 1 whenever either, but not both, of its inputs is a 1."
+  },
+  {
+   "n": 22,
+   "title": "Common Gates - Dr. Mike Murphy",
+   "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+   "quote": "As the equivalence name implies, this gate outputs 1 only when both inputs match."
+  },
+  {
+   "n": 23,
+   "title": "Gate Universality | Logic Gates | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality",
+   "quote": "NAND and NOR gates possess a special property: they are universal. That is, given enough gates, either type of gate is able to mimic the operation of any other gate type."
+  },
+  {
+   "n": 24,
+   "title": "6.3 NAND and NOR Gates - Robert G. Plantz",
+   "url": "https://bob.cs.sonoma.edu/testing/sec-nand.html",
+   "quote": "One of the interesting properties about NAND gates is that it is possible to build AND, OR, and NOT gates from them."
+  },
+  {
+   "n": 25,
+   "title": "Building gates from transistors — Dartmouth ENGS 31",
+   "url": "https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html",
+   "quote": "A true AND or OR gate is constructed by driving an inverter circuit with the output of a NAND or NOR gate, respectively."
+  },
+  {
+   "n": 26,
+   "title": "6.3 NAND and NOR Gates - Robert G. Plantz",
+   "url": "https://bob.cs.sonoma.edu/testing/sec-nand.html",
+   "quote": "That is, the NAND gate is sufficient to implement any Boolean function."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

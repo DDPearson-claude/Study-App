@@ -1,0 +1,641 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Electronics and power electronics
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i7 "Drives and UPS" — A variable-speed drive and an online UPS are the same three blocks in a row: a rectifier, a DC link and an inverter. [structure]
+This is the last idea in the course.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Siemens Standard Drives Application Handbook — Siemens — https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf
+    "Electronic speed controllers for AC motors usually convert the AC supply to DC using a rectifier, and then convert it back to a variable frequency, variable voltage AC supply using an inverter bridge."
+[R2] Siemens Standard Drives Application Handbook — Siemens — https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf
+    "The connection between the rectifier and inverter is called the DC link."
+[R3] What is a variable speed drive? | ABB — https://new.abb.com/drives/what-is-a-drive
+    "Inside the drive the input power is run through a rectifier, that converts the incoming AC power to DC power."
+[R4] What is a variable speed drive? | ABB — https://new.abb.com/drives/what-is-a-drive
+    "Power then flows from the capacitors to the inverter, that changes the DC power to the output AC power that goes to the motor."
+[R5] Technical note What is A VFD? — ABB — https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf
+    "The input section of the drive is the converter. It contains six diodes, arranged in an electrical bridge. These diodes convert AC power to DC power."
+[R6] Siemens Standard Drives Application Handbook — Siemens — https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf
+    "The capacitors reduce the voltage ripple (especially on single phase supplies) and supply energy for short mains breaks."
+[R7] 1 INTRODUCTION — Natural Resources Canada (Variable frequency drives) — https://natural-resources.canada.ca/sites/nrcan/files/energy/pdf/energystar/variable-frequency-drives-eng.pdf
+    "DC power contains voltage ripples which are smoothed using filter capacitors. This section of the VFD is often referred to as the DC link."
+[R8] Siemens Standard Drives Application Handbook — Siemens — https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf
+    "The inverter converts the AC supply to DC using an uncontrolled diode rectifier bridge. The DC link voltage is close to the peak AC supply voltage, so the diodes only conduct for a short time at the peak of the AC waveform."
+[R9] What should the DC bus measure on an ATV312H...N4? | Schneider Electric USA — https://www.se.com/us/en/faqs/FA228123
+    "This relationship applies because the DC bus reflects the rectified peak of the AC input voltage."
+[R10] Troubleshooting Your VFDs | EC&M — https://www.ecmweb.com/maintenance-repair-operations/article/20885768/troubleshooting-your-vfds
+    "The first is the actual DC bus voltage, which should be equal to the line-side peak voltage (rms voltage x 1.41)."
+[R11] VFDs from the inside out - Control Engineering — https://www.controleng.com/vfds-from-the-inside-out/
+    "When line power is first applied to a VFD, the dc bus capacitors are in an uncharged state and behave much like a short circuit."
+[R12] Technical note What is A VFD? — ABB — https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf
+    "Today’s inverters use Insulated Gate Bipolar Transistors (IGBTs) to switch the DC bus on and off at specific intervals."
+[R13] Siemens Standard Drives Application Handbook — Siemens — https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf
+    "By varying the on and off time of the IGBTs the desired current can be generated, but the output voltage is still a series of square wave pulses."
+[R14] Technical note What is A VFD? — ABB — https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf
+    "We can conveniently adjust the speed of a motor by changing the frequency applied to the motor."
+[R15] Technical note What is A VFD? — ABB — https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf
+    "An induction motor connected to a 460V, 60 Hz source has a ratio of 7.67. As long as this ratio stays in proportion, the motor will develop rated torque."
+[R16] Siemens Standard Drives Application Handbook — Siemens — https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf
+    "Therefore the current charges the DC link capacitors and if the DC link voltage becomes too high the inverter will protect itself from overvoltage by tripping."
+[R17] Improve Variable Frequency Drive Troubleshooting | Pumps & Systems — https://www.pumpsandsystems.com/improve-variable-frequency-drive-troubleshooting
+    "Among the common failures are diodes in the rectifier section, capacitors’ on the DC bus or breakdown or failure of a semiconductor in the invertor section."
+[R18] Improve Variable Frequency Drive Troubleshooting | Pumps & Systems — https://www.pumpsandsystems.com/improve-variable-frequency-drive-troubleshooting
+    "The input current indicates the diode’s condition in the rectifier section of the drive."
+[R19] Line-interactive vs. online double conversion UPS for IT applications — ABB — https://library.e.abb.com/public/64ac56bb73754fdabc83aaa476ddf519/White_Paper_LI_vs_Online_Double_Con_UPS.pdf
+    "This UPS is also known as the double conversion UPS due to its two conversion stages of AC-DC and DC-AC."
+[R20] White Paper refresh - Picking the Right UPS for your Data Center — Vertiv — https://www.vertiv.com/4aabcf/globalassets/documents/white-papers/white_paper_refresh_-_picking_the_right_ups_for_your_data_center-rev2_244002_0.pdf
+    "With online double-conversion, incoming AC power is rectified to DC power to supply the internal DC bus of the UPS. The output inverter takes the DC power and produces regulated AC power to support the critical load."
+[R21] UPS Basics — Eaton — https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-ferrups-tower-ups/Eaton-UPS-basics-whitepaper-WP1530005EN.pdf
+    "First, an input rectifier converts AC power into DC and feeds it to an output inverter. The output inverter then processes the power back to AC before sending it on to IT equipment."
+[R22] Line-interactive vs. online double conversion UPS for IT applications — ABB — https://library.e.abb.com/public/64ac56bb73754fdabc83aaa476ddf519/White_Paper_LI_vs_Online_Double_Con_UPS.pdf
+    "When mains power is present, this power block charges the battery and supplies the inverter with a steady voltage supply. During mains failure, the UPS rectifier drops from the circuit, allowing the batteries to maintain constant and uninterrupted power."
+[R23] UPS Basics — Eaton — https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-ferrups-tower-ups/Eaton-UPS-basics-whitepaper-WP1530005EN.pdf
+    "If the AC input supply falls out of predefined limits, however, the input rectifier shuts off and the output inverter continues to operate, drawing power from the battery instead."
+[R24] White Paper refresh - Picking the Right UPS for your Data Center — Vertiv — https://www.vertiv.com/4aabcf/globalassets/documents/white-papers/white_paper_refresh_-_picking_the_right_ups_for_your_data_center-rev2_244002_0.pdf
+    "When input power fails, there is no transitional sag in the output voltage because the inverter is already operating on DC input."
+[R25] UPS Basics — Eaton — https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-ferrups-tower-ups/Eaton-UPS-basics-whitepaper-WP1530005EN.pdf
+    "In case of a severe overload of the inverter, or a failure of the rectifier or inverter, the static switch bypass path is turned on quickly, to use unconditioned AC source power to support the output loads."
+[R26] Line-interactive vs. online double conversion UPS for IT applications — ABB — https://library.e.abb.com/public/64ac56bb73754fdabc83aaa476ddf519/White_Paper_LI_vs_Online_Double_Con_UPS.pdf
+    "As the load is powered from the inverter during normal operation circumstances, it is protected from power fluctuations and disturbances since the rectifier and inverter act as a “firewall” between the equipment and mains power voltage fluctuations."
+[R27] ABB DRIVES Technical guide No. 6 Guide to harmonics with AC drives — ABB — https://library.e.abb.com/public/bc35ffb4386c4c039e3a8ec20cef89c5/Technical_guide_No_6_3AFE64292714_RevF_EN.pdf
+    "Harmonic currents are created by non-linear loads connected to the power distribution system."
+[R28] ABB DRIVES Technical guide No. 6 Guide to harmonics with AC drives — ABB — https://library.e.abb.com/public/bc35ffb4386c4c039e3a8ec20cef89c5/Technical_guide_No_6_3AFE64292714_RevF_EN.pdf
+    "Common non-linear loads include motor starters, variable speed drives, computers and other electronic devices, electronic lighting, welding supplies and uninterrupted power supplies."
+[R29] Facts Worth Knowing about AC Drives — Danfoss — https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf
+    "Non-linear loads (such as diode rectifiers) draw a non-sinusoidal current."
+[R30] Facts Worth Knowing about AC Drives — Danfoss — https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf
+    "In three-phase systems only harmonics with the order v = k × p ± 1 exist. For a 6-pulse system these are the 5th, 7th, 11th, 13th etc."
+[R31] A guide to supply harmonics and other low frequency disturbances — Nidec Control Techniques — https://www.nidec-netherlands.nl/media/2926-engineering-documentatie-a-guide-to-supply-harmonics-andother-low-frequency-disturbances-iss6-0704-0002.pdf
+    "Supply harmonics do not however originate in the inverter stage or its controller, but in the input rectifier."
+[R32] Facts Worth Knowing about AC Drives — Danfoss — https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf
+    "The line current of unmitigated diode rectifiers has a total harmonic distortion (THDi) of at least 80%."
+[R33] VFDs from the inside out - Control Engineering — https://www.controleng.com/vfds-from-the-inside-out/
+    "12-pulse rectification requires a dual diode bridge input (six pulses each) and a multi-phase transformer."
+[R34] VFDs from the inside out - Control Engineering — https://www.controleng.com/vfds-from-the-inside-out/
+    "This offset causes the fifth and seventh harmonics to be eliminated"
+[R35] ABB DRIVES Technical guide No. 6 Guide to harmonics with AC drives — ABB — https://library.e.abb.com/public/bc35ffb4386c4c039e3a8ec20cef89c5/Technical_guide_No_6_3AFE64292714_RevF_EN.pdf
+    "Harmonic distortion is a form of pollution in the electric plant that can cause problems if the voltage distribution caused by harmonic currents increases above certain limits."
+[R36] Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits
+    "The simplest kind of rectifier circuit is the half-wave rectifier. It only allows one half of an AC waveform to pass through to the load."
+[R37] Lecture 2 Half-wave Rectifier — Tishk International University — https://lecture-notes.tiu.edu.iq/wp-content/uploads/2025/10/Lecture-2-Half-wave-Rectifier.pdf
+    "The half-wave output with a peak value that is 0.7 V less than the peak value of the input"
+[R38] Lecture 2 Half-wave Rectifier — Tishk International University — https://lecture-notes.tiu.edu.iq/wp-content/uploads/2025/10/Lecture-2-Half-wave-Rectifier.pdf
+    "This equation shows that VAVG is approximately 31.8% of Vp for a half-wave rectified voltage."
+[R39] Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits
+    "A full-wave rectifier is a circuit that converts both half-cycles of the AC voltage waveform to an unbroken series of voltage pulses of the same polarity."
+[R40] Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits
+    "Note that regardless of the polarity of the input, the current flows in the same direction through the load. That is, the negative half-cycle of source is a positive half-cycle at the load."
+[R41] Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits
+    "The current flow is through two diodes in series for both polarities."
+[R42] Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits
+    "Thus, two diode drops of the source voltage are lost (0.7·2=1.4 V for Si) in the diodes."
+[R43] Full Wave Rectifier and Bridge Rectifier Theory — Electronics Tutorials — https://www.electronics-tutorials.ws/diode/diode_6.html
+    "The full-wave bridge rectifier however, gives us a greater mean DC value (0.637 Vmax) with less superimposed ripple while the output waveform is twice that of the frequency of the input supply frequency."
+[R44] Chapter 7: Mains Power Supply Systems — WJEC — https://resource.download.wjec.co.uk/vtc/2016-17/16-17_1-9/gce-electronics-book-chapter-7.pdf
+    "The ripple frequency, fr, is 50 Hz for half-wave rectification and 100 Hz for full-wave rectification."
+[R45] Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits
+    "Each three-phase line connects between a pair of diodes: one to route power to the positive (+) side of the load, and the other to route power to the negative (-) side of the load."
+[R46] Three Phase Rectification of a 3-phase Supply Using Diodes — Electronics Tutorials — https://www.electronics-tutorials.ws/power/three-phase-rectification.html
+    "In 3-phase power rectifiers, conduction always occurs in the most positive diode and the corresponding most negative diode."
+[R47] ALC Template — Glasgow Caledonian University — https://edshare.gcu.ac.uk/4217/2/wk_5/index.html
+    "The circuit operates such that only two diodes are conducting at any given instant, the ones connected to the two lines with the highest voltage between them."
+[R48] Three Phase Rectification of a 3-phase Supply Using Diodes — Electronics Tutorials — https://www.electronics-tutorials.ws/power/three-phase-rectification.html
+    "for three-phase uncontrolled rectification the diodes conduct in matching pairs with each conduction path passing through two diodes in series."
+[R49] Three Phase Rectification of a 3-phase Supply Using Diodes — Electronics Tutorials — https://www.electronics-tutorials.ws/power/three-phase-rectification.html
+    "The advantage here is that the circuit produces a lower ripple output than the previous half-wave 3-phase rectifier as it has a frequency of six times the input AC waveform."
+[R50] Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki] — http://wiki.analog.com/university/courses/electronics/text/chapter-6
+    "For three-phase inputs a three-phase bridge will give six peaks per cycle"
+[R51] Three Phase Bridge Rectifier - an overview | ScienceDirect Topics — Elsevier — https://www.sciencedirect.com/topics/engineering/three-phase-bridge-rectifier
+    "Furthermore, as the load voltage waveform shows six pulses per source cycle, this rectifier needs smaller filter size."
+[R52] Three Phase Bridge Rectifier - an overview | ScienceDirect Topics — Elsevier — https://www.sciencedirect.com/topics/engineering/three-phase-bridge-rectifier
+    "If the line voltage is 3 x 230 V then we find V di = 310 V. At 3 x 400 V becomes V di = 540 V."
+[R53] VACON NX AFE ARFIFF02 Appl. Manual — Danfoss — https://assets.danfoss.com/documents/272949/AB361177485746en-000201.pdf
+    "Nominal DC voltage = 1.35 * Supply voltage"
+[R54] Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki] — http://wiki.analog.com/university/courses/electronics/text/chapter-6
+    "In order to produce a steady DC voltage from a rectified AC source, a filter or smoothing circuit is needed. In the simplest form this can be just a capacitor placed across the DC output of the rectifier."
+[R55] Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki] — http://wiki.analog.com/university/courses/electronics/text/chapter-6
+    "The amplitude of the remaining ripple depends on how much the load discharges the capacitor between the peaks of the waveform."
+[R56] Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki] — http://wiki.analog.com/university/courses/electronics/text/chapter-6
+    "For a given tolerable ripple the required capacitor size is proportional to the load current and inversely proportional to the supply frequency and the number of output peaks of the rectifier per input cycle."
+[R57] Full Wave Rectifier and Bridge Rectifier Theory — Electronics Tutorials — https://www.electronics-tutorials.ws/diode/diode_6.html
+    "The maximum ripple voltage present for a Full Wave Rectifier circuit is not only determined by the value of the smoothing capacitor but by the frequency and load current"
+[R58] Full Wave Rectifier and Bridge Rectifier Theory — Electronics Tutorials — https://www.electronics-tutorials.ws/diode/diode_6.html
+    "Where: I is the DC load current in amps. ƒ is the frequency of the ripple or twice the input frequency in Hertz. And C is the capacitance in Farads."
+[R59] 64.58 -- Full-wave rectifier — UC Santa Barbara Physics Lecture Demonstrations — https://www.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/64.58.html
+    "for a given frequency, increasing the capacitance reduces the magnitude of the ripple, and whatever the capacitance, increasing the frequency of oscillation of the input voltage also decreases the size of the ripple."
+[R60] Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits
+    "Since the controlling device (the diode, in this case) is either fully conducting or fully nonconducting at any given time, it dissipates little heat energy while controlling load power, making this method of power control very energy-efficient."
+[R61] Lesson – 10: Operation and Analysis of single phase fully controlled converter — NPTEL — https://archive.nptel.ac.in/content/storage2/courses/108105066/PDF/L-10(DK)(PE)%20((EE)NPTEL).pdf
+    "Single phase fully controlled converters are obtained by replacing the diodes of an uncontrolled converter with thyristors."
+[R62] Lesson – 10: Operation and Analysis of single phase fully controlled converter — NPTEL — https://archive.nptel.ac.in/content/storage2/courses/108105066/PDF/L-10(DK)(PE)%20((EE)NPTEL).pdf
+    "In a fully controlled converter the output voltage can be controlled by controlling the firing delay angle (α) of the thyristors."
+[R63] Three Phase Rectification of a 3-phase Supply Using Diodes — Electronics Tutorials — https://www.electronics-tutorials.ws/power/three-phase-rectification.html
+    "we can control the value of the average DC output voltage by controlling the firing angle of the thyristor pairs"
+[R64] EN 206 - Power Electronics and Machines — IIT Bombay — https://www.ese.iitb.ac.in/~suryad/lectures/EN206/actodcconverter-2.pdf
+    "It is also defined as the angle measured from the instant SCR is forward biased to the instant it is triggered."
+[R65] DESIGN A THREE PHASE CONTROLLED RECTIFIER FOR USE IN THE LABORATORY — University of Nairobi — https://eie.uonbi.ac.ke/sites/default/files/cae/engineering/eie/DESIGN%20A%20THREE%20PHASE%20CONTROLLED%20RECTIFIER%20FOR%20USE%20IN%20THE%20LABORATORY.pdf
+    "Equation (2.4) shows that the average output voltage is reduced as the delay angle increases."
+[R66] DESIGN A THREE PHASE CONTROLLED RECTIFIER FOR USE IN THE LABORATORY — University of Nairobi — https://eie.uonbi.ac.ke/sites/default/files/cae/engineering/eie/DESIGN%20A%20THREE%20PHASE%20CONTROLLED%20RECTIFIER%20FOR%20USE%20IN%20THE%20LABORATORY.pdf
+    "Compared to Vo of the three-phase diode rectifier the factor cosα is present here."
+[R67] UNIT II PHASE-CONTROLLED CONVERTERS — St. Anne's College of Engineering — https://www.stannescet.ac.in/cms/staff/qbank/EEE/Notes/300691213.POWER%20ELECTRONICS%20UNIT%20II.pdf
+    "Therefore as the firing angle is increased the average DC output voltage is zero when α=90º."
+[R68] Pulse width modulation inverters | IEEE Technology Navigator — http://technav.ieee.org/topic/pulse-width-modulation-inverters
+    "convert a DC voltage into a controlled AC output by switching semiconductor devices on and off at high frequency and varying the duration of the on-state pulses to shape the average output voltage waveform."
+[R69] Pulse width modulation inverters | IEEE Technology Navigator — http://technav.ieee.org/topic/pulse-width-modulation-inverters
+    "Sinusoidal PWM generates the duty cycles for each inverter leg by comparing a sinusoidal reference waveform to a triangular carrier."
+[R70] Sine PWM and its Realization — Lesson 37 (DC to AC Converters) — NPTEL — https://archive.nptel.ac.in/content/storage2/courses/108105066/PDF/L-37(DP)(PE)%20((EE)NPTEL).pdf
+    "The single-phase full bridge is also called as H-bridge because of its resemblance with the letter ‘H’."
+[R71] Pulse width modulation inverters | IEEE Technology Navigator — http://technav.ieee.org/topic/pulse-width-modulation-inverters
+    "The three-phase voltage source inverter (VSI) consists of six semiconductor switches, typically IGBTs or silicon carbide MOSFETs, arranged in three half-bridge legs connected to a common DC bus."
+[R72] Pulse width modulation inverters | IEEE Technology Navigator — http://technav.ieee.org/topic/pulse-width-modulation-inverters
+    "dead-time intervals are inserted between the turn-off of one switch and the turn-on of its complement to prevent a shoot-through short circuit across the DC bus."
+[R73] 1 INTRODUCTION — Natural Resources Canada (Variable frequency drives) — https://natural-resources.canada.ca/sites/nrcan/files/energy/pdf/energystar/variable-frequency-drives-eng.pdf
+    "The output voltage is turned on and off at a high frequency, with the duration of on-time, or width of the pulse, controlled to approximate a sinusoidal waveform."
+[R74] Technical note What is A VFD? — ABB — https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf
+    "The longer the power device remains on, the higher the output voltage. The less time the power device is on, the lower the output voltage"
+[R75] Power Analysis of PWM Motor Drives | Tektronix — https://tek.com/document/application-note/power-analysis-pwm-motor-drives
+    "You will notice that the average voltage presented to the motor winding is approximately sinusoidal."
+[R76] Power Analysis of PWM Motor Drives | Tektronix — https://tek.com/document/application-note/power-analysis-pwm-motor-drives
+    "As an inductor has higher impedances to higher frequencies, most of the current drawn by the motor is due to the lower frequency components in the PWM output waveshape"
+[R77] Power Analysis of PWM Motor Drives | Tektronix — https://tek.com/document/application-note/power-analysis-pwm-motor-drives
+    "This results in the current drawn by the motor being approximately sinusoidal in shape."
+[R78] VFDs from the inside out - Control Engineering — https://www.controleng.com/vfds-from-the-inside-out/
+    "Varying the width of the fixed-amplitude pulses controls effective voltage. This pulse width modulation scheme works because the motor is a large inductor that does not allow current to pulse like the voltage."
+[R79] Power Analysis of PWM Motor Drives | Tektronix — https://tek.com/document/application-note/power-analysis-pwm-motor-drives
+    "As industrial drives operate with an output frequency from a few Hertz up to about 100 Hz, they use a carrier frequency in the range of 2 kHz up to about 10 kHz."
+[R80] VFDs from the inside out - Control Engineering — https://www.controleng.com/vfds-from-the-inside-out/
+    "A VFD control scheme in which a constant dc voltage is used to reconstruct a pseudo-ac voltage waveform using a set of six power switches, usually IGBTs."
+[R81] Advantages of Switching Regulators Over Linear Regulation | Analog Devices — https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html
+    "When ON, a switch drops very little voltage across it, and when OFF, it passes very little or no current. As a result, the power dissipated is low in either condition."
+[R82] 8.4: Switching Regulators - Engineering LibreTexts — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/08:_Voltage_Regulation/8.04:_Switching_Regulators
+    "When the transistor is off, no current flows, and thus, no power is dissipated."
+[R83] 8.4: Switching Regulators - Engineering LibreTexts — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/08:_Voltage_Regulation/8.04:_Switching_Regulators
+    "The major cause of the inefficiency of a linear regulator is that its pass transistor operates in the linear region. This means that it constantly sees both a high current and a high (or at least moderate) voltage."
+[R84] Advantages of Switching Regulators Over Linear Regulation | Analog Devices — https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html
+    "However, imagine a 5V load at 10A from a DC source of 10V. In this scenario, the power loss through the resistor is 50W, with a conversion efficiency of only 50%."
+[R85] The P-N Junction | Solid-state Device Theory | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-2/the-p-n-junction
+    "The forward voltage, VF, is a characteristic of the semiconductor: 0.6 to 0.7 V for silicon, 0.2 V for germanium, a few volts for Light Emitting Diodes (LED)."
+[R86] The P-N Junction | Solid-state Device Theory | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-2/the-p-n-junction
+    "The transfer of electrons from the N side of the junction to holes annihilated on the P side of the junction produces a barrier voltage. This is 0.6 to 0.7 V in silicon and varies with other semiconductors."
+[R87] Chapter 5: Solid-state diodes and diode characteristics [Analog Devices Wiki] — http://wiki.analog.com/university/courses/electronics/text/chapter-5
+    "when forward biased, for currents of about 10 mA or greater, the diode gives a nearly constant voltage drop of ~0.7 V"
+Notes (claims, and the sources that support them):
+- Electronic speed controllers for AC motors usually convert the AC supply to DC with a rectifier, then back to variable-frequency, variable-voltage AC with an inverter bridge; the connection between them is the DC link. [R1][R2]
+- Inside a drive the rectifier converts incoming AC to DC, capacitors smooth it, and the inverter changes the DC to the AC that goes to the motor. [R3][R4]
+- The input section of a drive is a converter of six diodes in a bridge, which convert AC to DC. [R5]
+- The DC link capacitors reduce voltage ripple and supply energy for short mains breaks. [R6][R7]
+- The DC link voltage is close to the peak of the AC supply, so the diodes conduct only for a short time at the peak of the AC waveform. [R8][R9][R10]
+- When power is first applied, the uncharged DC bus capacitors behave much like a short circuit. [R11]
+- The inverter's IGBTs switch the DC bus on and off at set intervals to make a variable-voltage, variable-frequency output. [R12][R13]
+- A drive adjusts motor speed by changing the frequency, and keeps the volts-to-hertz ratio in proportion to give rated torque; for example 460 V at 60 Hz is a ratio of 7.67. [R14][R15]
+- Energy returned by a motor charges the DC link capacitors, and the drive trips on overvoltage if the DC link voltage becomes too high. [R16]
+- Common drive failures are diodes in the rectifier section, capacitors on the DC bus, and a semiconductor in the inverter section. [R17]
+- The input current shows the condition of the rectifier diodes in a drive. [R18]
+- An online double-conversion UPS has two conversion stages, AC to DC and DC to AC. [R19][R20][R21]
+- In an online UPS with mains present, the rectifier charges the battery and supplies the inverter, which supplies the load. [R22][R20]
+- When the AC input goes out of limits, the rectifier shuts off and the inverter keeps running from the battery, so there is no transitional sag in the output. [R23][R24][R22]
+- On a severe inverter overload or a failure of the rectifier or inverter, the static switch bypass turns on quickly and feeds the load from the AC source. [R25]
+- In an online UPS the rectifier and inverter act as a firewall between the load and mains voltage fluctuations. [R26]
+- Harmonic currents are created by non-linear loads, including variable speed drives, computers, electronic lighting, welding supplies and UPS units. [R27][R28]
+- Diode rectifiers draw a non-sinusoidal current; in a three-phase six-pulse system the harmonics are the 5th, 7th, 11th, 13th and so on. [R29][R30]
+- Supply harmonics from a drive originate in the input rectifier, not the inverter stage. [R31]
+- The line current of an unmitigated diode rectifier has a total harmonic distortion of at least 80%. [R32]
+- A 12-pulse rectifier, with a dual diode bridge and a multi-phase transformer, eliminates the fifth and seventh harmonics. [R33][R34]
+- Harmonic distortion can cause problems if the voltage distribution caused by harmonic currents rises above certain limits. [R35]
+- A half-wave rectifier passes one half of the AC wave and blocks the other half. [R36]  (from an idea this one builds on)
+- A half-wave rectifier's output peak is about 0.7 V below the input peak, and its average is peak divided by pi, about 31.8% of the peak. [R37][R38]  (from an idea this one builds on)
+- A full-wave rectifier turns both half-cycles into an unbroken series of pulses of the same polarity. [R39]  (from an idea this one builds on)
+- In a bridge rectifier the current flows the same way through the load whichever way the source polarity points, and it passes through two diodes in series on each half-cycle. [R40][R41]  (from an idea this one builds on)
+- A bridge loses two diode drops from the source voltage, 1.4 V for silicon. [R42]  (from an idea this one builds on)
+- The full-wave bridge gives a mean DC value of 0.637 of the peak, twice the half-wave value, and its ripple is at twice the supply frequency, 100 Hz on 50 Hz mains. [R43][R38][R44]  (from an idea this one builds on)
+- In a three-phase bridge each phase connects between a pair of diodes, one feeding the positive side of the load and one the negative side. [R45]  (from an idea this one builds on)
+- In a three-phase bridge, conduction is always in the most positive diode and the most negative diode, so only two diodes conduct at any instant and conduction passes from diode to diode. [R46][R47][R48]  (from an idea this one builds on)
+- A three-phase full-wave bridge has six pulses per cycle, which gives lower ripple than the half-wave version and needs a smaller filter. [R49][R50][R51]  (from an idea this one builds on)
+- A three-phase diode bridge gives an average DC output of about 1.35 times the line voltage: 540 V from 3 x 400 V. [R52][R53]  (from an idea this one builds on)
+- A capacitor across the rectifier output smooths the pulses; the ripple left depends on how much the load discharges the capacitor between peaks. [R54][R55]  (from an idea this one builds on)
+- The required capacitor size is proportional to the load current and inversely proportional to the supply frequency and the number of output peaks per cycle. [R56]  (from an idea this one builds on)
+- Ripple voltage depends on the smoothing capacitor, the frequency and the load current: a larger capacitance or a higher ripple frequency gives less ripple, and a smaller load resistance gives more. [R57][R58][R59]  (from an idea this one builds on)
+- The ripple frequency is 50 Hz for half-wave and 100 Hz for full-wave rectification of a 50 Hz supply. [R44]  (from an idea this one builds on)
+- An unloaded, capacitor-smoothed rectifier output sits near the peak of the AC input, about 1.41 times the RMS voltage, so sources give both 1.35 (average, three-phase bridge) and 1.41 (peak, capacitor) as the factor. [R9][R10][R53]  (from an idea this one builds on)
+- A diode rectifier controls power by being either fully conducting or fully nonconducting, so it dissipates little heat. [R60]  (from an idea this one builds on)
+- A controlled rectifier replaces diodes with thyristors, and the firing delay angle of the thyristors controls the output voltage. [R61][R62][R63]  (from an idea this one builds on)
+- The firing angle is the angle from the instant the SCR becomes forward biased to the instant it is triggered. [R64]  (from an idea this one builds on)
+- As the firing angle increases, the average DC output falls, reaching zero at 90 degrees, and a cos of the firing angle factor appears in the three-phase controlled output. [R65][R66][R67]  (from an idea this one builds on)
+- A PWM inverter converts DC to controlled AC by switching devices on and off at high frequency and varying the on-pulse durations to shape the average output voltage waveform. [R68]  (from an idea this one builds on)
+- Sinusoidal PWM sets each leg's duty cycle by comparing a sinusoidal reference with a triangular carrier. [R69]  (from an idea this one builds on)
+- A single-phase full bridge is called an H-bridge because of its resemblance to the letter H. [R70]  (from an idea this one builds on)
+- A three-phase voltage source inverter has six switches, usually IGBTs, arranged in three half-bridge legs on a common DC bus. [R71]  (from an idea this one builds on)
+- Dead time between one switch turning off and its partner turning on prevents a shoot-through short circuit across the DC bus. [R72]  (from an idea this one builds on)
+- The drive output voltage is turned on and off at high frequency, with the pulse widths controlled to approximate a sinusoidal waveform. [R73][R13]  (from an idea this one builds on)
+- The longer the power device stays on, the higher the output voltage; the shorter, the lower. [R74]  (from an idea this one builds on)
+- The average voltage across a motor winding is approximately sinusoidal. [R75]  (from an idea this one builds on)
+- A motor looks like an inductor to the inverter pulses, which resist higher frequencies, so the motor current is approximately sinusoidal. [R76][R77][R78]  (from an idea this one builds on)
+- Industrial drives use a carrier frequency of about 2 kHz to 10 kHz for output frequencies from a few hertz up to about 100 Hz. [R79]  (from an idea this one builds on)
+- Today's inverters use IGBTs to switch the DC bus on and off. [R12]  (from an idea this one builds on)
+- In a PWM drive a constant DC voltage is used to build a pseudo-AC waveform with six power switches, and varying the width of the fixed-height pulses controls the effective voltage. [R80][R78]  (from an idea this one builds on)
+- A switching power stage runs its transistor either fully on, with very little voltage across it, or fully off, passing very little current, so little power is lost as heat. [R81][R82]  (whole topic)
+- A linear regulator holds its transistor part-way on, so the transistor carries a high current and a moderate voltage together, and the power it loses is the voltage dropped times the current. [R83][R84]  (whole topic)
+- A silicon diode drops about 0.6 to 0.7 V when it conducts forward. [R85][R86][R87]  (whole topic)
+- A variable-speed drive and an online UPS both turn AC into DC, hold the DC on a link or bus, and turn it back into AC with an inverter. [R1][R4][R20]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i7",
+ "title": "Drives and UPS: three blocks in a row",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the UPS output carry on unbroken when you cut the mains.",
+  "title": "Drive and UPS block explorer",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nFour blocks sit in a row, joined by wires, from left to right. The three-phase supply comes in on the left. The rectifier is a bridge of six diodes. The DC link is a bank of capacitors between a plus rail and a minus rail. The inverter is six IGBT switches in three legs. On the right is the load: a motor for a drive, or a rack of equipment for a UPS.\n\nUnder each block is a small scope trace of what leaves it. The supply gives three sine waves. The rectifier gives DC in six bumps a cycle. The DC link is nearly flat. The inverter gives pulses, with the motor's near-sine current drawn over them.\n\nOn some steps you choose drive or UPS. For a UPS, a battery joins the DC link. A static bypass path is drawn around all the blocks.\n\nOn some steps you cut the mains, and the supply traces go flat. In a drive, the capacitors keep the DC link up for only a short break. Then the output stops. In a UPS, the rectifier shuts off and the battery holds the DC link up. So the inverter's trace carries on with no dip.\n\nOn the drive steps, the DC link voltage and the output volts and hertz are shown. The bare DC averages 1.35 times the line voltage. The output volts stay in step with the hertz: 8 V for each hertz on a 400 V, 50 Hz motor.",
+  "ignores": "The blocks are ideal, and the supply is steady and balanced. The DC link is drawn nearly flat, with only a hint of ripple. The pulses are drawn far fewer than a real drive makes. Real drives and UPS units have parts the picture leaves out, such as filters and fuses. They also have a circuit that limits the first rush of current into the capacitors. How the UPS charges its battery is not shown. The cut-mains step shows a whole break. Real supplies also sag or spike without going out.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "UK three-phase supply, line volts",
+    "value": 400,
+    "kind": "constant"
+   },
+   {
+    "label": "UK supply frequency, in hertz",
+    "value": 50,
+    "kind": "constant"
+   },
+   {
+    "label": "Diodes in a drive's rectifier bridge",
+    "value": 6,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Bare DC from a three-phase bridge, times the line voltage",
+    "value": 1.35,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Bare DC from a 400 V supply, in volts",
+    "value": 540,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Line peak, times the RMS line voltage",
+    "value": 1.41,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "DC link on a light load from 400 V, in volts",
+    "value": 564,
+    "kind": "computed"
+   },
+   {
+    "label": "IGBTs in a three-phase inverter",
+    "value": 6,
+    "kind": "constant",
+    "source": 5
+   },
+   {
+    "label": "Example motor rating, in volts",
+    "value": 400,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example motor rating, in hertz",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Volts per hertz for that motor",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Example pump frequency, in hertz",
+    "value": 30,
+    "kind": "assumed"
+   },
+   {
+    "label": "Motor volts at 30 Hz",
+    "value": 240,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you frequency, in hertz",
+    "value": 40,
+    "kind": "assumed"
+   },
+   {
+    "label": "Motor volts at 40 Hz",
+    "value": 320,
+    "kind": "computed"
+   },
+   {
+    "label": "Lowest harmonic of a six-pulse bridge",
+    "value": 5,
+    "kind": "constant",
+    "source": 6
+   },
+   {
+    "label": "Next harmonics of a six-pulse bridge",
+    "value": "7th, 11th, 13th",
+    "kind": "constant",
+    "source": 6
+   },
+   {
+    "label": "5th harmonic on 50 Hz, in hertz",
+    "value": 250,
+    "kind": "computed"
+   },
+   {
+    "label": "Bumps a cycle from a three-phase bridge",
+    "value": 6,
+    "kind": "constant",
+    "source": 7
+   }
+  ]
+ },
+ "explain": {
+  "text": "A variable-speed drive and an online UPS are built the same way, from three blocks in a row. A rectifier turns the AC supply into DC.[^8] Capacitors hold that DC steady. An inverter then builds new AC from the DC.[^9] A drive builds AC at whatever frequency the motor needs. A UPS builds steady AC.[^10] A battery stands ready to keep it going if the mains fails.[^11]\n\n**1. Why turn AC into DC and back again?**\nWhy turn AC into DC, only to turn it back into AC? Because the inverter builds its AC from the DC, not from the supply. So the output no longer has to match the supply. It can have its own frequency and its own voltage.[^12]\nThe rule to remember: AC in, then rectifier, DC link and inverter, then AC out.\n1. The rectifier turns the incoming AC into DC.[^8]\n2. Capacitors smooth that DC and store a little energy.[^13] This middle stage is the [[DC link]].[^14] It is the DC supply that the inverter switches.\n3. The inverter switches the DC link on and off, with PWM, to build the AC.[^15]\nYou have met every block already. Only the way they are joined is new.\n\n**2. Inside a drive: the volts at each block**\nTake a drive on a 400 V, 50 Hz supply.\nThe rectifier is a bridge of six diodes, the three-phase bridge you know.[^1] Its bare DC, before smoothing, averages 1.35 × 400 = 540 V.[^3] The capacitors lift it towards the peak of the supply.[^16] With a light load, that is about 1.41 × 400 = 564 V.[^4]\nThe DC sits near the peak. So the supply climbs above it only briefly, and the diodes conduct only then.[^16]\nThe inverter's IGBTs switch the DC link on and off.[^17] Changing the output frequency changes the motor's speed.[^18] The drive keeps the volts in step with the hertz.[^19] As you saw with the induction motor, that keeps the flux steady.\n\n**3. Worked example: follow the volts through a pump drive**\nA pump motor is rated 400 V, 50 Hz. Its drive runs on a 400 V supply. You slow the pump to 30 Hz. Find the volts at each block.\n1. Find the DC link: 1.35 × 400 = 540 V. That is the rectifier's job.\n2. Find the motor's volts per hertz: 400 ÷ 50 = 8 V per Hz.\n3. Keep that ratio at 30 Hz: 8 × 30 = 240 V.\n4. Let the inverter make it. It narrows its pulses for 240 V. It repeats their pattern 30 times a second for 30 Hz.\nSo 400 V at 50 Hz goes in. About 540 V DC sits in the middle. And 240 V at 30 Hz comes out.\nNow you: what does the drive give the motor at 40 Hz? Answer: 8 × 40 = 320 V.\n\n**4. Inside an online UPS: the same blocks, plus a battery**\nAn online UPS uses the same three blocks, with a battery on the DC side. It converts twice, AC to DC and then DC to AC. So it is also called a double-conversion UPS.[^20]\n1. With the mains healthy, the rectifier charges the battery and feeds the inverter.[^11]\n2. If the mains goes outside set limits, the rectifier shuts off. The inverter runs on from the battery.[^21]\nThe load sees no dip, because the inverter was already running from DC.[^22]\nIf the inverter is badly overloaded, or a block fails, a [[static bypass]] switches on fast. It is an electronic switch that feeds the load straight from the mains.[^23] The load stays on, but without the rectifier and inverter to shield it from the mains.[^24]\n\n**5. Where faults show**\nThe common failures sit one in each block. The rectifier's diodes fail, the DC link's capacitors fail, or an inverter switch breaks down.[^25] So find a fault block by block.\n1. Rectifier: the input current shows the condition of its diodes.[^26]\n2. DC link: it should read near the supply's peak, 1.41 × the RMS line voltage.[^4] On 400 V, expect near 564 V on a light load, a little lower under a heavy one.\n3. Inverter: look for pulses on the output voltage and a near-sine current.\nThe DC link also explains two events. At switch-on, its empty capacitors act much like a short circuit.[^27] So a drive must hold back that first rush of current. And a motor that sends energy back charges the link. If its voltage gets too high, the drive trips on overvoltage.[^28]\n\n**6. Harmonics: the rectifier's side effect**\nWhat does a drive do to the supply? Its diodes conduct only near each peak.[^16] So it draws current in short gulps, not a smooth sine.[^29]\nThose gulps are the normal 50 Hz current plus [[harmonics]]: extra currents at whole multiples of 50 Hz. The three-phase bridge gives six bumps a cycle, so it is a six-pulse rectifier. It makes the 5th, 7th, 11th, 13th and so on.[^6] On 50 Hz, the 5th is 5 × 50 = 250 Hz.\nThey come from the rectifier, not the inverter.[^30] UPS units make them too.[^31] Here you need only their name and where they come from.\n\nThe drive gave the pump 240 V from a 400 V supply without burning off the difference. Like the small control-panel supply, its switches sit hard on or hard off, so they waste little heat.[^32]\n\n**A drive and an online UPS are the same three blocks: rectifier, DC link and inverter.**"
+ },
+ "analogy": {
+  "text": "Think of your bank account. Your pay goes in once a month, in one lump. Your bills go out by direct debit, on their own dates and in their own amounts. The account in the middle lets the two run to different timetables. The rectifier is your pay coming in. The DC link is the balance. The inverter is the direct debits, paid out the way the load needs. An online UPS adds savings. If your pay stops, the bills still get paid for a while.",
+  "breaks": "A bank balance can sit there for years. A drive's DC link holds only enough for a short break in the mains. A UPS battery runs the load for a limited time. And pay comes in now and then. The rectifier tops up the DC link near every peak of the supply."
+ },
+ "practice": {
+  "text": "**Safety first.** The DC link capacitors can stay charged after you isolate a drive or a UPS. A UPS also has its battery. Wait for the time the maker gives, then prove the DC link dead before you touch anything.\n\n**Finding a drive fault, block by block**\n- Supply: check all three lines are present at the drive's input.\n- Rectifier: compare the input current in the three lines. It shows the condition of the diodes.[^26]\n- DC link: measure it. From a 400 V supply, expect near 564 V on a light load, a little lower under a heavy one.\n- Inverter: check the output to the motor in all three lines.\n- Read the trip. One cause of an overvoltage trip is energy coming back from the motor into the DC link.[^28]\n\n**Rules of thumb:** three blocks, three usual failures: diodes, DC link capacitors and inverter switches.[^25] The DC link sits near the supply's peak, about 1.41 × the RMS line voltage.[^4] A UPS on bypass is running the load straight from the mains.[^23]\n\n**Worked example:** a pump drive on a 400 V supply will not run. Its DC link reads close to zero. Where do you look?\n1. Ask what feeds the DC link. In this drive, only the rectifier does.\n2. Check the supply at the drive's input. Say all three lines read 400 V.\n3. So the supply is there, but no DC is made. The fault sits between the input terminals and the DC link.\n4. Look there first. In that block, the rectifier diodes are the usual suspect.[^25]\nYou did not need to test the inverter or the motor first. The three blocks told you where to look.\n\n**Common mistakes**\n- Expecting the DC link to read the RMS line voltage. It sits near the peak, so 400 V in gives well over 500 V DC.[^4]\n- Treating an isolated drive as dead. Its capacitors can still hold their charge.\n- Blaming the inverter's pulses for supply harmonics. They come from the input rectifier.[^30]\n- Expecting an online UPS to blink when the mains fails. The inverter is already running from DC, so there is no dip.[^22]\n- Expecting a drive to ride through a long power cut. Its capacitors cover only short breaks.[^13]"
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Technical note What is A VFD? — ABB",
+   "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+   "quote": "The input section of the drive is the converter. It contains six diodes, arranged in an electrical bridge. These diodes convert AC power to DC power."
+  },
+  {
+   "n": 2,
+   "title": "VACON NX AFE ARFIFF02 Appl. Manual — Danfoss",
+   "url": "https://assets.danfoss.com/documents/272949/AB361177485746en-000201.pdf",
+   "quote": "Nominal DC voltage = 1.35 * Supply voltage"
+  },
+  {
+   "n": 3,
+   "title": "Three Phase Bridge Rectifier - an overview | ScienceDirect Topics — Elsevier",
+   "url": "https://www.sciencedirect.com/topics/engineering/three-phase-bridge-rectifier",
+   "quote": "If the line voltage is 3 x 230 V then we find V di = 310 V. At 3 x 400 V becomes V di = 540 V."
+  },
+  {
+   "n": 4,
+   "title": "Troubleshooting Your VFDs | EC&M",
+   "url": "https://www.ecmweb.com/maintenance-repair-operations/article/20885768/troubleshooting-your-vfds",
+   "quote": "The first is the actual DC bus voltage, which should be equal to the line-side peak voltage (rms voltage x 1.41)."
+  },
+  {
+   "n": 5,
+   "title": "Pulse width modulation inverters | IEEE Technology Navigator",
+   "url": "http://technav.ieee.org/topic/pulse-width-modulation-inverters",
+   "quote": "The three-phase voltage source inverter (VSI) consists of six semiconductor switches, typically IGBTs or silicon carbide MOSFETs, arranged in three half-bridge legs connected to a common DC bus."
+  },
+  {
+   "n": 6,
+   "title": "Facts Worth Knowing about AC Drives — Danfoss",
+   "url": "https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf",
+   "quote": "In three-phase systems only harmonics with the order v = k × p ± 1 exist. For a 6-pulse system these are the 5th, 7th, 11th, 13th etc."
+  },
+  {
+   "n": 7,
+   "title": "Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki]",
+   "url": "http://wiki.analog.com/university/courses/electronics/text/chapter-6",
+   "quote": "For three-phase inputs a three-phase bridge will give six peaks per cycle"
+  },
+  {
+   "n": 8,
+   "title": "What is a variable speed drive? | ABB",
+   "url": "https://new.abb.com/drives/what-is-a-drive",
+   "quote": "Inside the drive the input power is run through a rectifier, that converts the incoming AC power to DC power."
+  },
+  {
+   "n": 9,
+   "title": "What is a variable speed drive? | ABB",
+   "url": "https://new.abb.com/drives/what-is-a-drive",
+   "quote": "Power then flows from the capacitors to the inverter, that changes the DC power to the output AC power that goes to the motor."
+  },
+  {
+   "n": 10,
+   "title": "White Paper refresh - Picking the Right UPS for your Data Center — Vertiv",
+   "url": "https://www.vertiv.com/4aabcf/globalassets/documents/white-papers/white_paper_refresh_-_picking_the_right_ups_for_your_data_center-rev2_244002_0.pdf",
+   "quote": "With online double-conversion, incoming AC power is rectified to DC power to supply the internal DC bus of the UPS. The output inverter takes the DC power and produces regulated AC power to support the critical load."
+  },
+  {
+   "n": 11,
+   "title": "Line-interactive vs. online double conversion UPS for IT applications — ABB",
+   "url": "https://library.e.abb.com/public/64ac56bb73754fdabc83aaa476ddf519/White_Paper_LI_vs_Online_Double_Con_UPS.pdf",
+   "quote": "When mains power is present, this power block charges the battery and supplies the inverter with a steady voltage supply. During mains failure, the UPS rectifier drops from the circuit, allowing the batteries to maintain constant and uninterrupted power."
+  },
+  {
+   "n": 12,
+   "title": "Siemens Standard Drives Application Handbook — Siemens",
+   "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+   "quote": "Electronic speed controllers for AC motors usually convert the AC supply to DC using a rectifier, and then convert it back to a variable frequency, variable voltage AC supply using an inverter bridge."
+  },
+  {
+   "n": 13,
+   "title": "Siemens Standard Drives Application Handbook — Siemens",
+   "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+   "quote": "The capacitors reduce the voltage ripple (especially on single phase supplies) and supply energy for short mains breaks."
+  },
+  {
+   "n": 14,
+   "title": "Siemens Standard Drives Application Handbook — Siemens",
+   "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+   "quote": "The connection between the rectifier and inverter is called the DC link."
+  },
+  {
+   "n": 15,
+   "title": "Siemens Standard Drives Application Handbook — Siemens",
+   "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+   "quote": "By varying the on and off time of the IGBTs the desired current can be generated, but the output voltage is still a series of square wave pulses."
+  },
+  {
+   "n": 16,
+   "title": "Siemens Standard Drives Application Handbook — Siemens",
+   "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+   "quote": "The inverter converts the AC supply to DC using an uncontrolled diode rectifier bridge. The DC link voltage is close to the peak AC supply voltage, so the diodes only conduct for a short time at the peak of the AC waveform."
+  },
+  {
+   "n": 17,
+   "title": "Technical note What is A VFD? — ABB",
+   "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+   "quote": "Today’s inverters use Insulated Gate Bipolar Transistors (IGBTs) to switch the DC bus on and off at specific intervals."
+  },
+  {
+   "n": 18,
+   "title": "Technical note What is A VFD? — ABB",
+   "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+   "quote": "We can conveniently adjust the speed of a motor by changing the frequency applied to the motor."
+  },
+  {
+   "n": 19,
+   "title": "Technical note What is A VFD? — ABB",
+   "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+   "quote": "An induction motor connected to a 460V, 60 Hz source has a ratio of 7.67. As long as this ratio stays in proportion, the motor will develop rated torque."
+  },
+  {
+   "n": 20,
+   "title": "Line-interactive vs. online double conversion UPS for IT applications — ABB",
+   "url": "https://library.e.abb.com/public/64ac56bb73754fdabc83aaa476ddf519/White_Paper_LI_vs_Online_Double_Con_UPS.pdf",
+   "quote": "This UPS is also known as the double conversion UPS due to its two conversion stages of AC-DC and DC-AC."
+  },
+  {
+   "n": 21,
+   "title": "UPS Basics — Eaton",
+   "url": "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-ferrups-tower-ups/Eaton-UPS-basics-whitepaper-WP1530005EN.pdf",
+   "quote": "If the AC input supply falls out of predefined limits, however, the input rectifier shuts off and the output inverter continues to operate, drawing power from the battery instead."
+  },
+  {
+   "n": 22,
+   "title": "White Paper refresh - Picking the Right UPS for your Data Center — Vertiv",
+   "url": "https://www.vertiv.com/4aabcf/globalassets/documents/white-papers/white_paper_refresh_-_picking_the_right_ups_for_your_data_center-rev2_244002_0.pdf",
+   "quote": "When input power fails, there is no transitional sag in the output voltage because the inverter is already operating on DC input."
+  },
+  {
+   "n": 23,
+   "title": "UPS Basics — Eaton",
+   "url": "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-ferrups-tower-ups/Eaton-UPS-basics-whitepaper-WP1530005EN.pdf",
+   "quote": "In case of a severe overload of the inverter, or a failure of the rectifier or inverter, the static switch bypass path is turned on quickly, to use unconditioned AC source power to support the output loads."
+  },
+  {
+   "n": 24,
+   "title": "Line-interactive vs. online double conversion UPS for IT applications — ABB",
+   "url": "https://library.e.abb.com/public/64ac56bb73754fdabc83aaa476ddf519/White_Paper_LI_vs_Online_Double_Con_UPS.pdf",
+   "quote": "As the load is powered from the inverter during normal operation circumstances, it is protected from power fluctuations and disturbances since the rectifier and inverter act as a “firewall” between the equipment and mains power voltage fluctuations."
+  },
+  {
+   "n": 25,
+   "title": "Improve Variable Frequency Drive Troubleshooting | Pumps & Systems",
+   "url": "https://www.pumpsandsystems.com/improve-variable-frequency-drive-troubleshooting",
+   "quote": "Among the common failures are diodes in the rectifier section, capacitors’ on the DC bus or breakdown or failure of a semiconductor in the invertor section."
+  },
+  {
+   "n": 26,
+   "title": "Improve Variable Frequency Drive Troubleshooting | Pumps & Systems",
+   "url": "https://www.pumpsandsystems.com/improve-variable-frequency-drive-troubleshooting",
+   "quote": "The input current indicates the diode’s condition in the rectifier section of the drive."
+  },
+  {
+   "n": 27,
+   "title": "VFDs from the inside out - Control Engineering",
+   "url": "https://www.controleng.com/vfds-from-the-inside-out/",
+   "quote": "When line power is first applied to a VFD, the dc bus capacitors are in an uncharged state and behave much like a short circuit."
+  },
+  {
+   "n": 28,
+   "title": "Siemens Standard Drives Application Handbook — Siemens",
+   "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+   "quote": "Therefore the current charges the DC link capacitors and if the DC link voltage becomes too high the inverter will protect itself from overvoltage by tripping."
+  },
+  {
+   "n": 29,
+   "title": "Facts Worth Knowing about AC Drives — Danfoss",
+   "url": "https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf",
+   "quote": "Non-linear loads (such as diode rectifiers) draw a non-sinusoidal current."
+  },
+  {
+   "n": 30,
+   "title": "A guide to supply harmonics and other low frequency disturbances — Nidec Control Techniques",
+   "url": "https://www.nidec-netherlands.nl/media/2926-engineering-documentatie-a-guide-to-supply-harmonics-andother-low-frequency-disturbances-iss6-0704-0002.pdf",
+   "quote": "Supply harmonics do not however originate in the inverter stage or its controller, but in the input rectifier."
+  },
+  {
+   "n": 31,
+   "title": "ABB DRIVES Technical guide No. 6 Guide to harmonics with AC drives — ABB",
+   "url": "https://library.e.abb.com/public/bc35ffb4386c4c039e3a8ec20cef89c5/Technical_guide_No_6_3AFE64292714_RevF_EN.pdf",
+   "quote": "Common non-linear loads include motor starters, variable speed drives, computers and other electronic devices, electronic lighting, welding supplies and uninterrupted power supplies."
+  },
+  {
+   "n": 32,
+   "title": "Advantages of Switching Regulators Over Linear Regulation | Analog Devices",
+   "url": "https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html",
+   "quote": "When ON, a switch drops very little voltage across it, and when OFF, it passes very little or no current. As a result, the power dissipated is low in either condition."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

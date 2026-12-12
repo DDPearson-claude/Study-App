@@ -1,0 +1,587 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:50:57.709Z",
+ "startedAt": "2026-12-12T23:50:57.709Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i5",
+  "title": "DC machines",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the current rise as the back-EMF falls when you load the motor.",
+   "title": "Back-EMF and the load",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Continue.\n\nOn the left is an end-on view of a simple two-pole DC motor. The field poles, N on the left and S on the right, sit either side. The armature coil turns between them. Its ends meet a two-segment commutator, touched by two brushes. A dot or a cross on each coil side shows its current, out of the page or into it. A navy arrow shows the push on each side: down under N, up under S. So it turns anticlockwise.\n\nOn the right is one of three things. The first is the armature circuit. The DC supply, V, drives the armature current, Ia, through the armature resistance, Ra. The back-EMF, E, is drawn as a source pushing against the supply. The field winding sits across the supply for a shunt motor, and in the top wire for a series motor. A compound motor has both. On some steps the sum sits under it: E = V − Ia × Ra. V = 220 V and Ra = 1 Ω are example values. The sum changes as the load moves.\n\nThe second is the VIR triangle, for the current at standstill: I = V ÷ R = 220 ÷ 1 = 220 A. The third is a plot of speed against load, for the connection you pick. The shunt line is nearly flat. The series line starts very high at light load and falls steeply. The compound line sits between them.\n\nA load slider sets how hard the shaft is held back, as a % of full-load torque. Load it, and the motor slows. E falls, so Ia rises, and the torque rises to match. A switch picks the field connection: shunt, series or compound. A readout shows the speed, as a % of the shunt motor’s no-load speed, and on one step the armature current. A broken shunt field is drawn with a red break, and a red warning says the speed climbs.",
+   "ignores": "The motor is drawn with one coil and two commutator segments. A real armature has many coils and segments, so its torque is smooth. The speed lines are sketches with the right shapes, not drawn from a real motor’s data. The series line is not drawn below a tenth of full load, where its speed would run away. The compound field is split 60 : 40 between its shunt and series windings, an example. A broken shunt field leaves a tenth of the field, also an example. No starting resistance is drawn, and the series field’s own resistance is left out. The brushes’ voltage drop, friction and iron losses are left out. Armature reaction is not drawn, so the field stays even.",
+   "numbers": [
+    {
+     "label": "Step (the stepper), opening setting",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Example motor supply, in volts DC",
+     "value": 220,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example armature resistance, in ohms",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example full-load armature current, in amps",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Volts lost in Ra at full load",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Back-EMF at full load, in volts",
+     "value": 200,
+     "kind": "computed"
+    },
+    {
+     "label": "Back-EMF at standstill, in volts",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Starting current with no resistor, in amps",
+     "value": 220,
+     "kind": "computed"
+    },
+    {
+     "label": "Starting current over full-load current",
+     "value": 11,
+     "kind": "computed"
+    },
+    {
+     "label": "Example no-load armature current, in amps",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Back-EMF at no load, in volts",
+     "value": 218,
+     "kind": "computed"
+    },
+    {
+     "label": "Full-load speed over no-load speed",
+     "value": 0.92,
+     "kind": "computed"
+    },
+    {
+     "label": "Speed drop, no load to full load, in percent",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Shunt motor speed drop, low end, in percent",
+     "value": 5,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Shunt motor speed drop, high end, in percent",
+     "value": 15,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Series motor: current multiplied by",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Series motor: torque multiplied by",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice motor supply, in volts DC",
+     "value": 110,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice armature resistance, in ohms",
+     "value": 0.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice full-load current, in amps",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice full-load speed, in rpm",
+     "value": 1200,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice volts lost in Ra at full load",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice back-EMF at full load, in volts",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice lighter-load current, in amps",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice volts lost in Ra at lighter load",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice back-EMF at lighter load, in volts",
+     "value": 106,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice speed at lighter load, in rpm",
+     "value": 1272,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice speed rise, in percent",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice starting current with no resistor, in amps",
+     "value": 275,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice chosen starting current, in amps",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice total starting resistance, in ohms",
+     "value": 2.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice extra starting resistance, in ohms",
+     "value": 1.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Card example: half load, % of full-load torque",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Armature current at half load, in amps, on the example motor",
+     "value": 11,
+     "kind": "computed"
+    },
+    {
+     "label": "Volts lost in Ra at half load",
+     "value": 11,
+     "kind": "computed"
+    },
+    {
+     "label": "Back-EMF at half load, in volts",
+     "value": 209,
+     "kind": "computed"
+    },
+    {
+     "label": "Half-load speed over no-load speed",
+     "value": 0.96,
+     "kind": "computed"
+    },
+    {
+     "label": "Half-load speed, % of no-load speed",
+     "value": 96,
+     "kind": "computed"
+    },
+    {
+     "label": "Half-load speed drop, in percent",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Highest load on the slider, % of full-load torque",
+     "value": 150,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load below which the series line runs away, % of full load",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Compound field: shunt share, in percent",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Compound field: series share, in percent",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Share of the field left when the shunt field breaks",
+     "value": 0.1,
+     "kind": "assumed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A DC motor is also a generator. As its armature spins, it makes a voltage that pushes back against the supply. That back-EMF grows with speed, and it sets how much current the motor draws.\n\n**1. Why a DC motor needs a commutator**\nWhat keeps a DC motor turning one way? Put a coil in a magnet’s field and feed it DC. Fleming’s left hand gives one side a push up and the other a push down, so the coil turns. The turning part that carries the coils is the [[armature]].\nAfter half a turn, each side sits under the other pole. With the same current, the pushes would now turn the coil back.\nSo each coil’s current must reverse every half turn. The [[commutator]] does this. It is a ring of copper segments on the shaft, fed through carbon brushes. As a coil passes a brush, its current reverses.[^2] This is commutation, and it keeps the torque one way.\nThe coil’s inductance fights the quick reversal. If it is not finished when the brush leaves the segment, it sparks and wears the brush and commutator.[^3] Larger machines add small extra poles, called interpoles, to cut this.[^4]\n\n**2. The spinning armature makes a back-EMF**\nWhat happens once the armature spins? Its conductors cut through the field. Remember e = Blv: a conductor moving through a field has an EMF induced in it. So the spinning armature makes its own voltage.[^5]\nWhich way does it push? Against the supply, as Lenz’s law says.[^5] That is why it is called the back-EMF, E. The faster the armature spins, the bigger E gets.[^6]\nSo the supply has to push current in against two things: the back-EMF, and the armature’s resistance, Ra.[^7]\nThe rule to remember: E = V − Ia × Ra.[^8] Read it as “the back-EMF is the supply voltage, minus the volts lost in the armature resistance”. V is the supply voltage. Ia is the armature current. Ra is the armature resistance.\n\n**3. Worked example: running and starting current**\nSay a motor runs on 220 V DC. Its armature resistance is 1 Ω, and it draws 20 A at full load. Find the back-EMF.\n1. Write the rule: E = V − Ia × Ra.\n2. Put in the numbers: E = 220 − 20 × 1.\n3. Multiply first: E = 220 − 20.\n4. Take away: E = 200 V.\nSo only 20 V is left to drive the current through Ra. Now switch it on from rest. At standstill E = 0, so all 220 V sits across Ra. Cover I in the VIR triangle: I = V ÷ R = 220 ÷ 1 = 220 A. That is 11 times the full-load current.\nSo a DC motor on a fixed supply starts through an extra resistance in series with its armature.[^9] It keeps the first rush of current safe until E builds up.\nNow you: at no load the motor draws 2 A. You should get E = 220 − 2 × 1 = 218 V.\n\n**4. How the back-EMF matches the current to the load**\nWhat happens when you load the shaft? The motor slows a little, so E falls.[^10] More of the supply’s volts are left across Ra. So more current flows,[^11] and more current makes more torque. The motor settles where its torque matches the load.\nTake the load off, and the reverse happens. The motor speeds up, E rises, and the current falls.[^12] So the motor draws just the current its load needs.[^13]\nBack to the example. From no load to full load, E falls from 218 V to 200 V. With the field steady, E follows the speed. So the speed falls to 200 ÷ 218 = 0.92 of its no-load value. That is about 8% slower.\nMore current has a side effect. The armature current makes its own field, which disturbs the main field.[^14] This [[armature reaction]] weakens the main flux.[^15]\n\n**5. The shunt motor: a steady speed**\nIn a shunt motor, the field winding sits across the supply, in parallel with the armature. So the field current stays steady at any load, and the flux nearly so. As the load changes, only the speed shifts, and only a little. From no load to full load, it typically falls only 5 to 15%.[^1] So it suits jobs that need a steady speed.\nWhy does the field matter so much? Remember e = Blv: the EMF grows with the field and with the speed. Ia × Ra is small, so E must stay close to the supply voltage. With a weaker field, the armature must spin faster to make that E.\nSo if the field circuit breaks, the field current drops to zero. The speed rises fast, and the motor can run away.[^16]\n\n**6. Series and compound motors**\nIn a series motor, the field winding carries the armature current. So more current makes a stronger field too. Remember F = BIl: the push grows with the field and with the current. Here they grow together, so the torque goes as the current squared, until the iron saturates.[^17] Double the current, and you get four times the torque. So it has a very high starting torque.[^18]\nNow take the load away. The current falls, so the field falls too. With a weak field, the armature must spin very fast to make its back-EMF. So the speed climbs to dangerous values.[^19] A large series motor must never run with no mechanical load.[^20] Small ones, as in power tools, are held back by their own fan and friction. It suits winches and cranes, where big loads move slowly and light loads move fast.[^21]\nA compound motor has both windings, and behaves in between.[^22] The series winding helps it pull heavy loads. The shunt winding stops it reaching dangerous speeds if the load comes off.[^23]\n\n**A DC motor’s back-EMF, E = V − Ia × Ra, grows with speed and sets the current it draws.[^8]**"
+  },
+  "analogy": {
+   "text": "Think of charging a battery. The charger pushes current in, and the battery’s own voltage pushes back. Only the difference drives the current through the leads and the cells. As the battery’s voltage rises, the current falls. A DC motor works the same way. The back-EMF is the voltage pushing back, and it rises as the motor speeds up. So the current is big at first, then falls as the motor comes up to speed.",
+   "breaks": "A battery’s voltage changes slowly as it charges, and it is still there when the battery is low. A motor’s back-EMF follows the speed, and it is zero when the shaft is still. That is why a motor started with no resistance draws such a big current. And a battery stores the energy, while a motor sends it out through its shaft."
+  },
+  "practice": {
+   "text": "**Safety first:** a DC machine that is still turning can make its own voltage. So isolate and lock off, then wait until the shaft has stopped. Prove dead before you touch the brushes or the commutator.\n\n- Read the rating plate: the supply voltage, the full-load armature current and the winding type.\n- Measure Ra across the armature terminals with a low-resistance ohmmeter.\n- Find the back-EMF at any load: E = V − Ia × Ra.\n- Find the starting current with no resistor: I = V ÷ Ra, from the VIR triangle.\n- Size a starting resistance: total R = V ÷ the starting current you want, then take away Ra.\n- For a shunt motor, the speed follows E: new speed = old speed × new E ÷ old E.\n\n**Rules of thumb:** a shunt motor’s speed falls only 5 to 15% from no load to full load.[^1] Below saturation, a series motor’s torque goes as the current squared, so double the current gives four times the torque.[^17] Never run a large series motor with its load off. Never open the field of a running shunt motor.[^16]\n\n**Worked example:** a 110 V DC shunt motor has Ra = 0.4 Ω. At full load it draws 25 A and runs at 1200 rpm. How fast does it run when the load drops and it draws 10 A?\n1. Find E at full load: E = 110 − 25 × 0.4 = 110 − 10 = 100 V.\n2. Find E at the lighter load: E = 110 − 10 × 0.4 = 110 − 4 = 106 V.\n3. Scale the speed by the change in E: speed = 1200 × 106 ÷ 100.\n4. Work it out: speed = 1272 rpm.\nSo it speeds up by about 6%. From rest, with no starting resistance, it would draw I = 110 ÷ 0.4 = 275 A. To start it at 50 A, the total must be R = 110 ÷ 50 = 2.2 Ω. So add 1.8 Ω.\n\n**Common mistakes**\n- Taking the back-EMF as the supply voltage. In a motor running at speed, E is a little less than V.\n- Forgetting that E is zero at standstill. Then only Ra holds back the current.\n- Using the shunt speed rule on a series motor. Its field changes with the load, so its speed changes far more.\n- Running a large series motor with its load off. Its speed climbs to dangerous values.[^19]\n- Leaving out the volts lost in Ra."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-dc-motor"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Study Material UNIT IV DC Machines, Prof. Majid Jamil — Jamia Millia Islamia",
+    "url": "https://jmi.ac.in/upload/menuupload/oass_fet_el_prof_mjamil_btech_iyear_unit_iv_study_material_2020april2.pdf",
+    "quote": "Generally, the speed decreases only by 5 to 15% of full load speed. Therefore, a shunt motor can be assumed as a constant speed motor"
+   },
+   {
+    "n": 2,
+    "title": "UNIT-II DC GENERATOR — AEC",
+    "url": "https://aec.edu.in/aec/Instruction_Material/DCMT_UNIT-2.pdf",
+    "quote": "The reversal of current in a coil as the coil passes the brush axis is called commutation."
+   },
+   {
+    "n": 3,
+    "title": "UNIT-II DC GENERATOR — AEC",
+    "url": "https://aec.edu.in/aec/Instruction_Material/DCMT_UNIT-2.pdf",
+    "quote": "If the current reversal is not completed by that time, then sparking occurs between the brush and the commutator which results in progressive damage to both."
+   },
+   {
+    "n": 4,
+    "title": "UNIT-II DC GENERATOR — AEC",
+    "url": "https://aec.edu.in/aec/Instruction_Material/DCMT_UNIT-2.pdf",
+    "quote": "The best method of neutralizing reactance voltage is by, using interpoles or compoles."
+   },
+   {
+    "n": 5,
+    "title": "Electrotechnics N5 sample chapter — Pearson South Africa",
+    "url": "https://za.pearson.com/content/dam/region-growth/south-africa/pearson-south-africa/TVET/newReport191Titles/documents/9781485717461_Electrotechnics_N5_sample_chapter.pdf",
+    "quote": "In DC motors, whenever the armature rotates, it will cut across the magnetic field and induce an EMF in the coils. The direction of the induced EMF is opposite to that of the applied EMF."
+   },
+   {
+    "n": 6,
+    "title": "ECE252 Lesson 19 — University of Louisville",
+    "url": "https://engineering.louisville.edu/raise/ECE252/L19.htm",
+    "quote": "The back EMF is proportional to the rotational speed of the motor and is in the opposite direction of the applied voltage"
+   },
+   {
+    "n": 7,
+    "title": "Electrotechnics N5 sample chapter — Pearson South Africa",
+    "url": "https://za.pearson.com/content/dam/region-growth/south-africa/pearson-south-africa/TVET/newReport191Titles/documents/9781485717461_Electrotechnics_N5_sample_chapter.pdf",
+    "quote": "However, the applied voltage must always overcome the resistance of the armature windings as well as the back EMF in order to maintain current flowing in the motor."
+   },
+   {
+    "n": 8,
+    "title": "Electrotechnics N5 sample chapter — Pearson South Africa",
+    "url": "https://za.pearson.com/content/dam/region-growth/south-africa/pearson-south-africa/TVET/newReport191Titles/documents/9781485717461_Electrotechnics_N5_sample_chapter.pdf",
+    "quote": "From the equation V = E + IaRa , it can be seen that back EMF is calculated using the equation: E = V – IaRa"
+   },
+   {
+    "n": 9,
+    "title": "Electric Motors: Energy Efficiency Reference Guide — Natural Resources Canada",
+    "url": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "quote": "it is necessary to use an external starting resistance in series with the armature of a DC motor to keep the initial armature current to a safe value."
+   },
+   {
+    "n": 10,
+    "title": "ECE252 Lesson 19 — University of Louisville",
+    "url": "https://engineering.louisville.edu/raise/ECE252/L19.htm",
+    "quote": "As the speed of the motor increases, the back EMF increases."
+   },
+   {
+    "n": 11,
+    "title": "Part 5 – DC Motor Operation – PEG-3722 Electrotechnology — eCampusOntario",
+    "url": "https://ecampusontario.pressbooks.pub/electrotechnology/chapter/part-5-dc-motor-operation/",
+    "quote": "If the speed of the motor is low the back e.m.f. is small and the motor will draw more armature current."
+   },
+   {
+    "n": 12,
+    "title": "Part 5 – DC Motor Operation – PEG-3722 Electrotechnology — eCampusOntario",
+    "url": "https://ecampusontario.pressbooks.pub/electrotechnology/chapter/part-5-dc-motor-operation/",
+    "quote": "If the speed of the motor is high the back e.m.f. is large and the motor will draw less armature current."
+   },
+   {
+    "n": 13,
+    "title": "LECTURE NOTES On ELECTRICAL MACHINE (Chapter 3) — SKDAV Polytechnic",
+    "url": "https://www.skdavpolytech.ac.in/news_files/lecture_note_em-_ch_3_1588264018.pdf",
+    "quote": "The presence of back emf makes the d.c. motor a self-regulating machine i.e., it makes the motor to draw as much armature current as is just sufficient to develop the torque required by the load."
+   },
+   {
+    "n": 14,
+    "title": "Study Material UNIT IV DC Machines, Prof. Majid Jamil — Jamia Millia Islamia",
+    "url": "https://jmi.ac.in/upload/menuupload/oass_fet_el_prof_mjamil_btech_iyear_unit_iv_study_material_2020april2.pdf",
+    "quote": "Now, when a DC machine is running, both the fluxes will be present at a time. The armature flux superimposes with the main field flux and, hence, disturbs the main field flux"
+   },
+   {
+    "n": 15,
+    "title": "Study Material UNIT IV DC Machines, Prof. Majid Jamil — Jamia Millia Islamia",
+    "url": "https://jmi.ac.in/upload/menuupload/oass_fet_el_prof_mjamil_btech_iyear_unit_iv_study_material_2020april2.pdf",
+    "quote": "Armature reaction weakens the main flux. In case of a dc generator, weakening of the main flux reduces the generated voltage."
+   },
+   {
+    "n": 16,
+    "title": "Conventional DC Machines and Universal Motor, Model 8010-9 — Festo Didactic",
+    "url": "https://lvsim.labvolt.com/Manuals/8010-9/88943_00.pdf",
+    "quote": "when the shunt winding opens accidentally, the field current becomes zero, the motor speed increases rapidly, and motor runaway occurs"
+   },
+   {
+    "n": 17,
+    "title": "Electrotechnics N5 sample chapter — Pearson South Africa",
+    "url": "https://za.pearson.com/content/dam/region-growth/south-africa/pearson-south-africa/TVET/newReport191Titles/documents/9781485717461_Electrotechnics_N5_sample_chapter.pdf",
+    "quote": "As shown in the diagram, the torque of a DC series motor is proportional to the square of armature current."
+   },
+   {
+    "n": 18,
+    "title": "Electric Motors: Energy Efficiency Reference Guide — Natural Resources Canada",
+    "url": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "quote": "Very high starting torque is the characteristic of this design. Speed regulation is poor with a very high no load speed."
+   },
+   {
+    "n": 19,
+    "title": "Electrotechnics N5 sample chapter — Pearson South Africa",
+    "url": "https://za.pearson.com/content/dam/region-growth/south-africa/pearson-south-africa/TVET/newReport191Titles/documents/9781485717461_Electrotechnics_N5_sample_chapter.pdf",
+    "quote": "On no-load, the torque of a DC series motor is, therefore, low but its speed will increase to dangerously high values."
+   },
+   {
+    "n": 20,
+    "title": "Conventional DC Machines and Universal Motor, Model 8010-9 — Festo Didactic",
+    "url": "https://lvsim.labvolt.com/Manuals/8010-9/88943_00.pdf",
+    "quote": "Finally, a series motor must never run with no mechanical load because the speed increases to a very high value, which can damage the motor (motor runaway)."
+   },
+   {
+    "n": 21,
+    "title": "ECE252 Lesson 19 — University of Louisville",
+    "url": "https://engineering.louisville.edu/raise/ECE252/L19.htm",
+    "quote": "This type of motor can be used for winches and cranes where large loads can be moved slowly and light loads can be moved quickly."
+   },
+   {
+    "n": 22,
+    "title": "Electric Motors: Energy Efficiency Reference Guide — Natural Resources Canada",
+    "url": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "quote": "This two winding connection produces characteristics intermediate to the shunt field and series field motors."
+   },
+   {
+    "n": 23,
+    "title": "Electrotechnics N5 sample chapter — Pearson South Africa",
+    "url": "https://za.pearson.com/content/dam/region-growth/south-africa/pearson-south-africa/TVET/newReport191Titles/documents/9781485717461_Electrotechnics_N5_sample_chapter.pdf",
+    "quote": "The series field winding helps the motor to run with heavy load and the shunt field winding prevents the motor from running at dangerously high speeds if the heavy load is removed."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: dc -->\n<style>\n/* The DC machine canvas's drawing roles: every colour is a kit role, so dark mode follows. The push on the coil and\n   the speed line are navy; the current's dots and crosses ink; the field winding teal; red only for a warning (a\n   series motor unloaded, a lost field, the rush at standstill); amber only for the asked tag. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .pole { font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .rule { font-family: var(--k-mono); font-size: 16px; font-weight: 600; fill: var(--k-accent2); }\n#scene .q { font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .polep { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.6; }\n#scene .core { fill: var(--k-panel); stroke: var(--k-muted); stroke-width: 1.4; }\n#scene .side { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2.2; }\n#scene .dotc { fill: var(--k-ink); }\n#scene .crs { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }\n#scene .endc { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 5 4; }\n#scene .seg { fill: none; stroke: var(--k-ink); stroke-width: 7; stroke-linecap: butt; }\n#scene .brush { fill: var(--k-strong); stroke: var(--k-ink); stroke-width: 1.2; }\n#scene .shaft { fill: var(--k-ink); }\n#scene .aF { stroke: var(--k-accent2); stroke-width: 4; stroke-linecap: round; }\n#scene .hF { fill: var(--k-accent2); }\n#scene .aB { stroke: var(--k-muted); stroke-width: 2.2; stroke-linecap: round; }\n#scene .hB { fill: var(--k-muted); }\n#scene .spin { fill: none; stroke: var(--k-accent); stroke-width: 2.2; stroke-linecap: round; }\n#scene .hS { fill: var(--k-accent); }\n/* The circuit (IEC symbols). */\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .hump { fill: none; stroke: var(--k-accent); stroke-width: 2.6; }\n#scene .node { fill: var(--k-ink); }\n#scene .arr { fill: var(--k-accent2); }\n#scene .brk { stroke: var(--k-warn); stroke-width: 3; stroke-linecap: round; }\n/* The speed plot. */\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .grid { stroke: var(--k-line); stroke-width: 1; }\n#scene .curve { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }\n#scene .other { fill: none; stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 6 5; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.3; stroke-dasharray: 4 4; }\n#scene .opt { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .opt.warn { fill: var(--k-warn); }\n/* The rule's memory triangle (Module 1's). */\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .tlet { font-size: 26px; font-weight: 800; fill: var(--k-ink); }\n#scene .cover { fill: var(--k-accent2); }\n#scene .trule { font-size: 21px; font-weight: 700; fill: var(--k-accent2); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The DC machine: Module 10's canvas for lesson i5 (Electrical machines and drives) =====\n   On the left, an end-on view of a simple two-pole DC motor: the field poles, N on the left and S on the right (the\n   field runs from N to S), the armature with one coil (its two sides: a cross, current into the page; a dot, out of\n   it), a two-segment commutator in the middle touched by two brushes, and a navy push arrow on each coil side\n   (Fleming's left hand: the side under N is pushed down, the side under S up, so it turns anticlockwise). As a coil\n   side passes between the poles its brush crosses a gap and its current reverses: the push stays one way.\n   On the right, one of:\n     circuit   the armature circuit (IEC symbols): the DC supply V, the armature resistance Ra and the back-EMF E drawn\n               as a source pushing against the supply, the armature current Ia; the field winding as the connection\n               picks it (shunt: across the supply; series: in the top wire, carrying Ia; compound: both). Under it,\n               with `working`, the rule and its numbers: E = V − Ia × Ra = 220 − 20 × 1 = 200 V, redone as the load moves.\n     plot      speed against load for the connection picked (a sketch with the right shapes: shunt nearly flat, series\n               very high at light load and falling steeply, compound between), a dot where it runs; the others dashed.\n     triangle  the VIR triangle (V on top, I and R below), for the current at standstill: I = V ÷ R = 220 ÷ 1 = 220 A.\n   The model (example values from the lesson): V = 220 V, Ra = 1 Ω, 2 A at no load and 20 A at full load (shunt:\n   E = 218 V and 200 V, so it runs at 200 ÷ 218 = 0.92 of its no-load speed). The motor's torque grows with field ×\n   current (shunt: the field steady; series: the field is Ia's, so torque goes as Ia²; compound: 60% shunt, 40% series,\n   an example split); the speed grows with E ÷ field. Speeds are % of the shunt motor's no-load speed.\n\n   LESSON (optional `const LESSON = {...}`):\n     V      the supply in volts (default 220)        Ra   the armature resistance in ohms (default 1)\n     Inl, Ifl  the shunt motor's current at no load and full load, A (default 2 and 20)\n     load: {min, max, step, value}  the load slider, % of full-load torque (default 0 to 150 in 5% steps, opening on\n            100; snaps to 0, 50 and 100)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     conn       'shunt' (default) | 'series' | 'compound'; also a choice (controls 'conn')\n     load       the load slider on entering (% of full-load torque)\n     start      true: at standstill, just switched on: E = 0, so Ia = V ÷ Ra (220 A, 11 times full load), the rush shown\n                in red (no starting resistance)\n     fieldOpen  true (shunt): the field circuit broken (a red break in the shunt field): a tenth of the field is left,\n                so at light load the speed climbs (\"Field lost: the speed climbs and it can run away\", speed \"runs\n                away\"), and at heavy load the current soars instead (\"Field lost: the current soars\"); while the speed is\n                asked at light load, both warnings hide (the soaring-current line shows only when it is not running away)\n     panel      'circuit' (default) | 'plot' | 'triangle'\n     working    true: the rule and its numbers under the circuit or the triangle (the home of E and Ia on that step)\n     cover      with panel 'triangle': the letter under the card (default 'I': I = V ÷ R, \"one over: divide\")\n     controls   what Dan may use: 'load' (slider), 'conn' (Shunt / Series / Compound) (default ['load'])\n     readouts   the card's readouts (default none): 'N' speed (% of no-load speed), 'E' back-EMF (V), 'Ia' armature\n                current (A), 'T' the motor's torque (% of full load: once steady it equals the load, so show it on a\n                step whose load slider is hidden). E and Ia are left out while `working` prints them.\n     ask        what the open question asks; motion stops and its place shows \"?\": 'E' | 'Ia' | 'N' | 'T' (their\n                readouts, and the working line's result) | 'dir' (which way it turns: the push arrows and the turning\n                caption hide) | 'cur' (the current's direction in the coil sides: their dots and crosses hide) | 'speed'\n                (the plot's line and dot, and any runaway warning, hide) | 'I' (the triangle's rule and the working)\n   The lesson's first step must show a control (the self-test wants one in reach when the page opens).\n   A series motor below 10% load shows \"Runaway: never run it with no load\" in red and its speed as \"runs away\"; its\n   line is not drawn there. Fitting a laptop: one slider, the choice and one row of readouts fit.\n   E = V − Ia × Ra is a plain rule, never a triangle; only I = V ÷ R gets the triangle.\n   Change after review (12 Dec): the \"current soars\" warning no longer shows on a broken field that is running away\n   (it read wrongly at light load when a step asks the speed).\n*/\nconst CANVAS = (function () {\n  var RAD = Math.PI / 180, TAU = 2 * Math.PI;\n  var LOSS = 10;          // % of full-load torque the motor spends on itself (so it draws 2 A at no load)\n  var SHARE = 0.6;        // compound: the shunt winding's share of the full-load field (an example split)\n  var RUN = 10;           // % load below which a series motor's speed is drawn as running away\n  var LOST = 0.1;         // a shunt motor's field once its circuit breaks: a tenth is left (a drawing value)\n  var CX = 128, CY = 140, RA_ = 72, RS = 56;   // the armature: centre, core radius, coil sides' radius\n  var cfg, card, svg, C = {}, RO_ = {}, vals = {}, ang = -Math.PI / 4, last = null, anim;\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function num(v) { if (!isFinite(v)) return '—'; if (Math.abs(v) < 1e-9) return '0'; return String(+(+v).toPrecision(3)).replace('-', '−'); }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 32;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 7), 'text-anchor': 'middle' }, text);\n  }\n  function arrow(g, x0, y0, x1, y1, cls, head) {\n    var len = Math.hypot(x1 - x0, y1 - y0); if (len < 3) return;\n    head = Math.min(head || 11, len * 0.7);\n    var ux = (x1 - x0) / len, uy = (y1 - y0) / len, bx = x1 - ux * head, by = y1 - uy * head, w = head * 0.55;\n    add(g, 'line', { class: 'a' + cls, x1: r1(x0), y1: r1(y0), x2: r1(bx + ux), y2: r1(by + uy) });\n    add(g, 'path', { class: 'h' + cls, d: 'M' + r1(x1) + ' ' + r1(y1) + 'L' + r1(bx - uy * w) + ' ' + r1(by + ux * w) + 'L' + r1(bx + uy * w) + ' ' + r1(by - ux * w) + 'Z' });\n  }\n\n  // Round shapes as fine polygons (5° facets, too small to see): the kit's self-test reads a polygon's points\n  // directly, while it samples a path or circle point by point on every look (slow for a picture redrawn each frame).\n  function ringPts(cx, cy, r, a0, a1, n) { var o = []; for (var k = 0; k <= n; k++) { var a = a0 + (a1 - a0) * k / n; o.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return o; }\n  function ptsStr(pts) { return pts.map(function (q) { return r1(q[0]) + ',' + r1(q[1]); }).join(' '); }\n  function disc(g, cls, cx, cy, r) { return add(g, 'polygon', { class: cls, points: ptsStr(ringPts(cx, cy, r, 0, 2 * Math.PI, Math.max(12, Math.round(r / 1.5))).slice(0, -1)) }); }\n  // ---- the model ----\n  function solve(p, s) {\n    s = s || {};\n    var V = cfg.V, Ra = cfg.Ra, Ifl = cfg.Ifl, load = +p.load, conn = p.conn;\n    var loss = 100 * cfg.Inl / Ifl;   // the torque it spends on itself, % of full load (10%: it draws 2 A at no load)\n    if (s.start) return { Ia: V / Ra, E: 0, N: 0, T: 0, phi: 1, run: 0 };\n    var Td = loss + (100 - loss) / 100 * load, x, phi;   // its own torque, % of full load\n    if (conn === 'series') { x = Math.sqrt(Td / 100); phi = x; }\n    else if (conn === 'compound') { x = (-SHARE + Math.sqrt(SHARE * SHARE + 4 * (1 - SHARE) * Td / 100)) / (2 * (1 - SHARE)); phi = SHARE + (1 - SHARE) * x; }\n    else { phi = s.fieldOpen ? LOST : 1; x = Td / 100 / phi; }\n    var Ia = Ifl * x, E = Math.max(0, V - Ia * Ra), E0 = V - cfg.Inl * Ra, N = 100 * (E / phi) / E0;\n    var run = (conn === 'series' && load < RUN) || (conn === 'shunt' && s.fieldOpen && N > 150) ? 1 : 0;\n    return { Ia: Ia, E: E, N: N, T: load, phi: phi, run: run };\n  }\n\n  // ---- the motor ----\n  function drawMotor(g, o, s, ask) {\n    var back = add(g, 'g', {}), mid = add(g, 'g', {}), labs = add(g, 'g', {});\n    // The poles, their faces curved round the armature.\n    [[-1, 'N'], [1, 'S']].forEach(function (x) {\n      var xo = CX + x[0] * 114, xi = CX + x[0] * 82, y0 = CY - 64, y1 = CY + 64, rf = 82, a = Math.asin(64 / rf);\n      var face = x[0] < 0 ? ringPts(CX, CY, rf, Math.PI + a, Math.PI - a, 16) : ringPts(CX, CY, rf, -a, a, 16);   // the face, curved round the armature\n      add(back, 'polygon', { class: 'polep', points: ptsStr([[xo, y0]].concat(face, [[xo, y1]])) });\n      add(labs, 'text', { class: 'pole', x: r1((xo + xi) / 2 - x[0] * 4), y: CY + 7, 'text-anchor': 'middle' }, x[1]);\n    });\n    arrow(back, CX - 50, CY - 88, CX + 50, CY - 88, 'B', 10);\n    add(labs, 'text', { class: 'tm', x: CX, y: CY - 98, 'text-anchor': 'middle' }, 'field');\n    disc(back, 'core', CX, CY, RA_);\n    // The coil: two sides joined at the far end, and the commutator's two segments with a gap each side.\n    var sides = [ang, ang + Math.PI], q = sides.map(function (a) { return [CX + RS * Math.cos(a), CY + RS * Math.sin(a)]; });\n    add(back, 'line', { class: 'endc', x1: r1(q[0][0]), y1: r1(q[0][1]), x2: r1(q[1][0]), y2: r1(q[1][1]) });\n    var gap = 14 * RAD, rc = 20;\n    [ang + Math.PI / 2, ang - Math.PI / 2].forEach(function (a0) {\n      var s0 = a0 + gap / 2, s1 = a0 + Math.PI - gap / 2;\n      add(back, 'polyline', { class: 'seg', points: ptsStr(ringPts(CX, CY, rc, s0, s1, 14)) });\n    });\n    [-1, 1].forEach(function (x) { add(back, 'rect', { class: 'brush', x: CX + x * 25 - (x < 0 ? 14 : 0), y: CY - 6, width: 14, height: 12, rx: 2 }); });\n    add(back, 'circle', { class: 'shaft', cx: CX, cy: CY, r: 5 });\n    // Each side: its current (into the page under N, out under S; reversing between the poles) and its push.\n    var push = s.start ? 1 : Math.min(1.4, (o.phi * o.Ia / cfg.Ifl));\n    sides.forEach(function (a, k) {\n      var x = q[k][0], y = q[k][1], c = Math.cos(a);\n      add(mid, 'circle', { class: 'side', cx: r1(x), cy: r1(y), r: 9 });\n      if (Math.abs(c) < 0.17) return;   // between the poles: the brush is on the gap, the current reversing\n      if (ask !== 'cur') {\n        if (c > 0) add(mid, 'circle', { class: 'dotc', cx: r1(x), cy: r1(y), r: 3.2 });\n        else { add(mid, 'line', { class: 'crs', x1: r1(x - 5), y1: r1(y - 5), x2: r1(x + 5), y2: r1(y + 5) }); add(mid, 'line', { class: 'crs', x1: r1(x - 5), y1: r1(y + 5), x2: r1(x + 5), y2: r1(y - 5) }); }\n      }\n      if (ask !== 'dir' && o.Ia > 0.01) { var dy = (c > 0 ? -1 : 1) * (14 + 20 * Math.min(1, push)); arrow(mid, x, y + (dy > 0 ? 11 : -11), x, y + (dy > 0 ? 11 : -11) + dy, 'F', 10); }\n    });\n    var cy = CY + 106;\n    if (ask === 'dir') askTag(labs, CX, cy - 6, 44, '?', 28);\n    else if (s.start) add(labs, 'text', { class: 'tw', x: CX, y: cy, 'text-anchor': 'middle' }, 'at standstill: E = 0');\n    else {\n      var x0 = CX - 84, yy = cy - 5, r = 9;\n      add(labs, 'polyline', { class: 'spin', points: ptsStr(ringPts(x0, yy, r, -30 * RAD, -300 * RAD, 16)) });\n      add(labs, 'text', { class: 'ta', x: x0 + 16, y: cy }, 'turns anticlockwise');\n    }\n    return cy + 12;\n  }\n\n  // ---- the circuit ----\n  function hump(g, x0, y0, n, horiz) {\n    var d = 'M' + x0 + ' ' + y0;\n    for (var k = 0; k < n; k++) d += horiz ? 'a6 6 0 0 1 12 0' : 'a6 6 0 0 1 0 12';\n    add(g, 'path', { class: 'hump', d: d });\n  }\n  function drawCircuit(g, o, s, p, ask) {\n    var XL = 306, XR = 528, T = 40, B = 178, conn = p.conn, ser = conn === 'series' || conn === 'compound', sh = conn === 'shunt' || conn === 'compound';\n    var wire = 'M' + XL + ' ' + (T + 0) + (ser ? 'H346M394 ' + T : '') + 'H' + XR + 'V54M' + XR + ' 92V108M' + XR + ' 144V' + B + 'H' + XL + 'V114M' + XL + ' 102V' + T;\n    add(g, 'path', { class: 'wire', d: wire });\n    // The supply: the long thin plate +, the short thick plate −.\n    add(g, 'line', { class: 'plate', x1: XL - 16, y1: 102, x2: XL + 16, y2: 102, 'stroke-width': 2.4 });\n    add(g, 'line', { class: 'plate', x1: XL - 8, y1: 114, x2: XL + 8, y2: 114, 'stroke-width': 6 });\n    add(g, 'text', { class: 'tb', x: XL - 20, y: 101, 'text-anchor': 'end' }, '+');\n    add(g, 'text', { class: 't', x: XL + 22, y: 114 }, 'V ' + num(cfg.V) + ' V');\n    // The armature: Ra, then the back-EMF E, a source whose + faces the supply's +.\n    add(g, 'rect', { class: 'res', x: XR - 10, y: 54, width: 20, height: 38 });\n    add(g, 'text', { class: 't', x: XR - 16, y: 78, 'text-anchor': 'end' }, 'Ra ' + num(cfg.Ra) + ' Ω');\n    add(g, 'circle', { class: 'src', cx: XR, cy: 126, r: 18 });\n    add(g, 'text', { class: 'tb', x: XR, y: 122, 'text-anchor': 'middle' }, '+');\n    add(g, 'text', { class: 'tb', x: XR, y: 139, 'text-anchor': 'middle' }, '−');\n    add(g, 'text', { class: 'tn', x: XR - 24, y: 132, 'text-anchor': 'end' }, 'E');\n    // The current: out of the supply's + along the top wire, into the armature.\n    add(g, 'path', { class: 'arr', d: 'M492 ' + T + 'l-12 -7v14z' });\n    add(g, 'text', { class: 'tn', x: 478, y: T - 12, 'text-anchor': 'middle' }, 'Ia');\n    if (ser) { hump(g, 346, T, 4, true); add(g, 'text', { class: 'ta', x: 370, y: T - 14, 'text-anchor': 'middle' }, 'series field'); }\n    if (sh) {\n      var xs = 420;\n      add(g, 'path', { class: 'wire', d: 'M' + xs + ' ' + T + 'V' + 86 + 'M' + xs + ' ' + 134 + 'V' + B });\n      add(g, 'circle', { class: 'node', cx: xs, cy: T, r: 3.6 }); add(g, 'circle', { class: 'node', cx: xs, cy: B, r: 3.6 });\n      if (s.fieldOpen) { add(g, 'line', { class: 'brk', x1: xs - 8, y1: 92, x2: xs + 8, y2: 104 }); add(g, 'line', { class: 'brk', x1: xs - 8, y1: 116, x2: xs + 8, y2: 128 }); }\n      hump(g, xs, 86, 4);\n      add(g, 'text', { class: 'ta', x: xs + 12, y: 106 }, 'shunt');\n      add(g, 'text', { class: 'ta', x: xs + 12, y: 126 }, 'field');\n    }\n    return B + 8;\n  }\n  function drawWorking(g, o, s, ask, y) {\n    var x = 300, hide = ask === 'E' || ask === 'Ia' || ask === 'I';\n    add(g, 'text', { class: 'rule', x: x, y: y }, s.start ? 'Ia = V ÷ Ra' : 'E = V − Ia × Ra');\n    if (hide) { askTag(g, x + 150, y + 20, 44, '?', 28); return y + 34; }\n    var line = s.start ? '= ' + num(cfg.V) + ' ÷ ' + num(cfg.Ra) + ' = ' + num(o.Ia) + ' A' : '= ' + num(cfg.V) + ' − ' + num(+o.Ia.toFixed(1)) + ' × ' + num(cfg.Ra) + ' = ' + num(+o.E.toFixed(1)) + ' V';\n    add(g, 'text', { class: 'rule', x: x + 8, y: y + 24 }, line);\n    return y + 32;\n  }\n  // The rule's triangle (CLAUDE.md: Ohm's law is always the VIR triangle), as Module 1 draws it.\n  function drawTriangle(g, cov) {\n    var cx = 430, ty = 30, w = 150, h = 128, mid = ty + h * 0.52, bot = ty + h, L3 = ['V', 'I', 'R'];\n    add(g, 'path', { class: 'tri', d: 'M' + cx + ' ' + ty + 'L' + (cx + w / 2) + ' ' + bot + 'L' + (cx - w / 2) + ' ' + bot + 'Z' });\n    add(g, 'line', { class: 'tri', x1: r1(cx - w * 0.27), y1: r1(mid), x2: r1(cx + w * 0.27), y2: r1(mid) });\n    add(g, 'line', { class: 'tri', x1: cx, y1: r1(mid), x2: cx, y2: bot });\n    var spots = { V: [cx, mid - 12], I: [cx - w * 0.2, bot - 16], R: [cx + w * 0.2, bot - 16] };\n    L3.forEach(function (k) {\n      var at = spots[k];\n      if (k === cov) add(g, 'rect', { class: 'cover', x: r1(at[0] - 16), y: r1(at[1] - 23), width: 32, height: 30, rx: 6 });\n      else add(g, 'text', { class: 'tlet', x: r1(at[0]), y: r1(at[1]), 'text-anchor': 'middle' }, k);\n    });\n    var rule = cov === 'V' ? 'V = I × R' : cov === 'R' ? 'R = V ÷ I' : 'I = V ÷ R';\n    add(g, 'text', { class: 'trule', x: cx, y: bot + 32, 'text-anchor': 'middle' }, rule);\n    add(g, 'text', { class: 'tm', x: cx, y: bot + 56, 'text-anchor': 'middle' }, cov === 'V' ? 'side by side: multiply' : 'one over: divide');\n    return bot + 62;\n  }\n  // ---- the speed plot ----\n  var PX0 = 334, PX1 = 540, PY0 = 40, PY1 = 196, NMAX = 300;\n  function drawPlot(g, p, s, ask) {\n    var lmax = cfg.load.max, xs = function (l) { return PX0 + (PX1 - PX0) * l / lmax; }, ys = function (n) { return PY1 - (PY1 - PY0) * Math.min(n, NMAX) / NMAX; };\n    add(g, 'text', { class: 'ta', x: PX0 - 34, y: 26 }, 'speed (% of no-load)');\n    add(g, 'line', { class: 'axis', x1: PX0, y1: PY1, x2: PX1, y2: PY1 });\n    add(g, 'line', { class: 'axis', x1: PX0, y1: PY0 - 6, x2: PX0, y2: PY1 });\n    [100, 200, 300].forEach(function (n) { add(g, 'line', { class: 'grid', x1: PX0, y1: ys(n), x2: PX1, y2: ys(n) }); add(g, 'text', { class: 'tm', x: PX0 - 8, y: ys(n) + 5, 'text-anchor': 'end' }, String(n)); });\n    add(g, 'text', { class: 'tm', x: PX0 - 8, y: PY1 + 5, 'text-anchor': 'end' }, '0');\n    [50, 100, 150].filter(function (l) { return l <= lmax; }).forEach(function (l) { add(g, 'text', { class: 'tm', x: r1(xs(l)), y: PY1 + 21, 'text-anchor': 'middle' }, String(l)); });\n    add(g, 'text', { class: 'tm', x: (PX0 + PX1) / 2, y: PY1 + 44, 'text-anchor': 'middle' }, 'load (% of full-load torque)');\n    if (ask === 'speed') { askTag(g, (PX0 + PX1) / 2, (PY0 + PY1) / 2, 44, '?'); return PY1 + 50; }\n    var line = function (conn) {\n      var pts = [];\n      for (var l = conn === 'series' ? RUN : 0; l <= lmax + 1e-9; l += lmax / 60) { var o = solve({ load: l, conn: conn }, {}); pts.push([xs(l), ys(o.N)]); }\n      return pts;\n    };\n    ['shunt', 'series', 'compound'].forEach(function (c) {\n      var pts = line(c);\n      add(g, 'polyline', { class: c === p.conn ? 'curve' : 'other', points: pts.map(function (q) { return r1(q[0]) + ',' + r1(q[1]); }).join(' ') });\n    });\n    add(g, 'text', { class: 'tn', x: PX1, y: PY0 + 8, 'text-anchor': 'end' }, p.conn);   // the solid line; the other two dashed\n    add(g, 'text', { class: 'tm', x: PX1, y: PY0 + 30, 'text-anchor': 'end' }, 'dashed: the others');\n    var o = solve(p, s);\n    if (!o.run) add(g, 'circle', { class: 'opt', cx: r1(xs(+p.load)), cy: r1(ys(o.N)), r: 6.5 });\n    return PY1 + 50;\n  }\n\n  // ---- the whole picture ----\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, o = last.o, s = S(), ask = askOf();\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var g = add(svg, 'g', {}), bottom = drawMotor(g, o, s, ask), panel = s.panel || 'circuit';\n    if (panel === 'plot') bottom = Math.max(bottom, drawPlot(g, p, s, ask));\n    else {\n      var y = panel === 'triangle' ? drawTriangle(g, s.cover || 'I') : drawCircuit(g, o, s, p, ask);\n      if (s.working) y = drawWorking(g, o, s, ask, y + 22);\n      bottom = Math.max(bottom, y);\n    }\n    if (o.run && ask !== 'speed' && ask !== 'N') {\n      var w1 = s.fieldOpen ? 'Field lost: the speed climbs' : 'Runaway: never run a series', w2 = s.fieldOpen ? 'and it can run away' : 'motor with no load';\n      add(g, 'text', { class: 'tw', x: CX, y: bottom + 16, 'text-anchor': 'middle' }, w1);\n      add(g, 'text', { class: 'tw', x: CX, y: bottom + 38, 'text-anchor': 'middle' }, w2);\n      bottom += 44;\n    } else if (s.fieldOpen && !o.run && ask !== 'Ia') {\n      add(g, 'text', { class: 'tw', x: CX, y: bottom + 16, 'text-anchor': 'middle' }, 'Field lost: the current soars');\n      bottom += 22;\n    } else if (s.start && ask !== 'Ia' && ask !== 'I') {\n      add(g, 'text', { class: 'tw', x: CX, y: bottom + 16, 'text-anchor': 'middle' }, num(o.Ia / cfg.Ifl) + ' times full-load current');\n      bottom += 22;\n    }\n    svg.setAttribute('viewBox', '0 0 560 ' + Math.ceil(bottom + 6));\n    svg.setAttribute('aria-label', 'A two-pole DC motor end-on: N and S poles, one coil with a two-segment commutator and brushes; the coil is pushed round anticlockwise. ' +\n      (panel === 'plot' ? 'Beside it, speed against load for shunt, series and compound connections.' : panel === 'triangle' ? 'Beside it, the VIR triangle.' : 'Beside it, the armature circuit: the supply, Ra, and the back-EMF E pushing against the supply.'));\n  }\n\n  // ---- what the card shows around the canvas ----\n  function vis(el, on) { if (el) el.style.display = on ? '' : 'none'; }\n  function want(s) { return s.controls || ['load']; }\n  function arrange() {\n    var s = S(), ask = askOf(), w = want(s), work = !!s.working && (s.panel || 'circuit') !== 'plot';\n    vis(C.load && C.load.el, w.indexOf('load') >= 0 && !s.start && ask !== 'speed');\n    vis(C.conn && C.conn.el, w.indexOf('conn') >= 0);\n    var asked = s.readouts || [], any = false;\n    Object.keys(RO_).forEach(function (id) { var on = asked.indexOf(id) >= 0 && !(work && (id === 'E' || id === 'Ia')); RO_[id].el.style.display = on ? '' : 'none'; any = any || on; });\n    card.readouts.style.display = any ? '' : 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = { V: lesson.V || 220, Ra: lesson.Ra || 1, Inl: lesson.Inl || 2, Ifl: lesson.Ifl || 20, load: deep({ min: 0, max: 150, step: 5, value: 100 }, lesson.load) };\n    vals = { load: cfg.load.value, conn: 'shunt' };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 260', width: '100%', role: 'img', 'aria-label': 'A DC motor' });\n    card.fig.appendChild(svg);\n    var used = {}, list = typeof STEPS !== 'undefined' && Array.isArray(STEPS) ? STEPS : [];\n    list.forEach(function (d) { want((d && d.state) || {}).forEach(function (id) { used[id] = true; }); });\n    if (used.load) C.load = K.control({ id: 'load', label: 'Load', min: cfg.load.min, max: cfg.load.max, step: cfg.load.step, value: cfg.load.value, snap: [0, 50, 100], fmt: function (v) { return Math.round(v) + '% of full'; }, into: card.controls });\n    if (used.conn) C.conn = K.choice({ id: 'conn', label: 'Field connection', options: [{ value: 'shunt', label: 'Shunt' }, { value: 'series', label: 'Series' }, { value: 'compound', label: 'Compound' }], value: 'shunt', into: card.controls });\n    RO_.N = K.readout({ id: 'N', label: 'Speed (% of no-load)', fmt: function (v) { return v < 0 ? 'runs away' : K.fmt(v, { decimals: 0 }) + '%'; }, into: card.readouts });\n    RO_.E = K.readout({ id: 'E', label: 'Back-EMF E', fmt: function (v) { return K.fmt(v, { decimals: 0 }) + ' V'; }, into: card.readouts });\n    RO_.Ia = K.readout({ id: 'Ia', label: 'Armature current Ia', fmt: function (v) { return K.fmt(v, { decimals: v < 10 ? 1 : 0 }) + ' A'; }, into: card.readouts });\n    RO_.T = K.readout({ id: 'T', label: 'Torque (% of full load)', fmt: function (v) { return K.fmt(v, { decimals: 0 }) + '%'; }, into: card.readouts });\n    var merged = function (p) { var q = { load: vals.load, conn: vals.conn }; Object.keys(C).forEach(function (k) { if (p[k] != null) q[k] = p[k]; }); return q; };\n    K.model(function (p) { var o = solve(merged(p), S()); return { N: o.run ? -1 : o.N, T: o.T }; });\n    // E and Ia are set here, not as outputs: on a step with `working` the working line is their one home and these hide.\n    K.update(function (p) { p = merged(p); Object.keys(C).forEach(function (k) { vals[k] = p[k]; }); last = { p: p, o: solve(p, S()) }; RO_.E.set(last.o.E); RO_.Ia.set(last.o.Ia); arrange(); draw(); });\n    anim = K.anim({\n      button: false, autoplay: true,\n      step: function (dt) {\n        if (!last) return;\n        if (!card.asking()) ang -= TAU * dt * 0.35 * Math.min(last.o.run ? 300 : last.o.N, 300) / 100;   // anticlockwise, faster with speed\n        draw();\n      },\n    });\n\n    // Known answers, worked by hand.\n    var at = function (load, conn, s) { return solve({ load: load, conn: conn }, s || {}); };\n    K.check('E = V − Ia × Ra: at full load E = 220 − 20 × 1 = 200 V; at no load 2 A and 218 V; at standstill E = 0 and Ia = 220 ÷ 1 = 220 A, 11 times full load', function () {\n      var f = at(100, 'shunt'), n = at(0, 'shunt'), z = at(0, 'shunt', { start: true });\n      return K.near(f.Ia, 20, 1e-9) && K.near(f.E, 200, 1e-9) && K.near(n.Ia, 2, 1e-9) && K.near(n.E, 218, 1e-9) && z.E === 0 && K.near(z.Ia, 220, 1e-9) && K.near(z.Ia / 20, 11, 1e-12);\n    });\n    K.check('A shunt motor slows only a little: full load runs at 200 ÷ 218 = 0.92 of its no-load speed, about 8% slower; more load, more current', function () {\n      var f = at(100, 'shunt'), h = at(50, 'shunt');\n      return K.near(f.N / 100, 200 / 218, 1e-9) && f.N > 90 && f.N < 93 && h.Ia > 2 && h.Ia < 20 && h.N > f.N;\n    });\n    K.check('A series motor: torque goes as current squared, so twice the current gives four times the torque; at 10% load it runs more than twice as fast as a shunt motor', function () {\n      var a = at(15, 'series'), b = at(100, 'series'), tq = function (o) { return 100 * o.phi * o.Ia / 20; };\n      var i1 = 10, i2 = 20, t1 = 100 * Math.pow(i1 / 20, 2), t2 = 100 * Math.pow(i2 / 20, 2);\n      return K.near(t2 / t1, 4, 1e-12) && K.near(tq(b), 100, 1e-9) && at(10, 'series').N > 2 * at(10, 'shunt').N && a.N > at(15, 'shunt').N && at(5, 'series').run === 1;\n    });\n    K.check('A compound motor sits between: faster than shunt at light load, slower than series, and all three share the full-load point', function () {\n      var l = 20, sh = at(l, 'shunt').N, se = at(l, 'series').N, co = at(l, 'compound').N;\n      return co > sh && co < se && K.near(at(100, 'compound').N, at(100, 'shunt').N, 1e-9) && K.near(at(100, 'series').N, at(100, 'shunt').N, 1e-9);\n    });\n    K.check('Losing a shunt motor\\'s field: at light load it races to several times its speed; at full load the current soars instead', function () {\n      var l = at(10, 'shunt', { fieldOpen: true }), f = at(100, 'shunt', { fieldOpen: true });\n      return l.run === 1 && l.N > 4 * at(10, 'shunt').N && f.run === 0 && f.Ia > 5 * 20;\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!cfg) return;\n    vals.conn = state.conn === 'series' || state.conn === 'compound' ? state.conn : 'shunt';\n    if (C.conn) C.conn.set(vals.conn, true);\n    if (state.load != null) { vals.load = +state.load; if (C.load) C.load.set(vals.load, true); }\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: dc\n// Lesson i5, DC machines: the canvas's example motor is the lesson's (220 V, Ra = 1 Ω, 2 A at no load, 20 A at full\n// load), so no LESSON is needed. The panel works full load (E = 200 V), the start (220 A, 11 times full load) and a\n// 2 A \"now you\" (218 V), and the speed at full load (200 ÷ 218 = 0.92). So the card asks half load: 11 A and E = 209 V\n// (the canvas's model: the current rises with the torque from 2 A to 20 A), then 209 ÷ 218 = 96% of the no-load speed.\n// Speeds are % of the shunt motor's no-load speed (no rpm is given). The broken field is shown, not asked: the canvas's warning for it\n// only reads right with nothing asked. The 60 : 40 compound split and the tenth of the field left are example values.\n// Fixes after review (12 Dec): step 7 gives why E stays near the supply and grows with the field; step 1 keeps\n// back-EMF out of its options; step 2 names the 20 A; step 10's foot says what the speed % is of.\nconst STEPS = [\n  { name: 'Pushed round', mode: 'explore', section: 1,\n    text: 'What turns a DC motor? The turning part, the [[armature]], carries a coil in the field. By Fleming\\'s left hand, each side is pushed: down under N, up under S. So it turns anticlockwise.\\n\\nThe [[commutator]] and its brushes feed the coil. Watch each side pass between the poles: its dot turns to a cross, or its cross to a dot.',\n    read: 'What turns a DC motor? The turning part, the armature, carries a coil in the field. By Fleming\\'s left hand, each side is pushed: down under N, up under S. So it turns anticlockwise.\\n\\nThe commutator and its brushes feed the coil. As each side passes between the poles, its dot turns to a cross, or its cross to a dot.',\n    state: { load: 50, controls: ['load'] },\n    foot: 'One coil and two segments are drawn. A real armature has many, so its torque is smooth.' },\n\n  { name: 'Why flip the current?', mode: 'quiz', section: 1,\n    task: 'Why must the commutator reverse each side\\'s current every half turn?',\n    state: { load: 50, ask: 'cur', controls: [] },\n    options: [\n      { label: 'Under the other pole, its push would reverse', right: true, why: 'Right. Under S, the same current would push the side the other way. Reversing it keeps the push one way round.' },\n      { label: 'To stop the brushes wearing out', why: 'Reversing the current does not stop wear. If the reversal is late, the brush sparks and wears. The reason to reverse is the push.' },\n      { label: 'To stop the coil making a voltage', why: 'Nothing stops the spinning coil making a voltage. You will meet it next, as the back-EMF. The reversal is there to keep the push one way.' },\n      { label: 'To swap the field poles over', why: 'The field poles stay put: N on the left, S on the right. Only the coil\\'s current reverses. That keeps each side\\'s push the same way round.' }],\n    why: 'Under N, a side is pushed down. Half a turn later it sits under S. The same current would push it up there, and the coil would turn back. Reversing the current keeps the push **one way round**.',\n    foot: 'Larger machines add small extra poles, called interpoles, to cut sparking at the brushes.' },\n\n  { name: 'A voltage that pushes back', mode: 'explore', section: 2,\n    text: 'What happens once the armature spins? Its coil sides cut the field, so a voltage is made in them. It pushes against the supply: the [[back-EMF]], E. It grows with the speed.\\n\\nThe rule: `E = V − Ia × Ra`. The back-EMF is the supply voltage, minus the volts lost in the armature resistance. Ia is the armature current. Say this motor runs on 220 V, with Ra = 1 Ω, and draws 20 A at full load. Then E = 220 − 20 × 1 = 200 V.',\n    state: { load: 100, working: true, controls: [] },\n    foot: 'Still turning, it makes its own voltage. So isolate and lock off, wait for the shaft to stop, then prove dead.' },\n\n  { name: 'Now you: half load', mode: 'quiz', section: 3,\n    task: 'Now you: at half load this motor draws 11 A. Find its back-EMF, E.',\n    state: { load: 50, working: true, ask: 'E', controls: [] },\n    answer: { value: 209, unit: 'V', decimals: 0, slips: [\n      { value: 231, why: 'That adds the drop. The supply has to push past the volts lost in Ra, so take them away: 220 − 11 = 209 V.' },\n      { value: 11, why: 'That is the volts lost in Ra, 11 × 1. E is what is left of the supply: 220 − 11 = 209 V.' },\n      { value: 200, why: 'That is E at full load, with 20 A. At half load only 11 A flows, so less is lost in Ra: 220 − 11 × 1 = 209 V.' }] },\n    hint: 'Use E = V − Ia × Ra, with V = 220 V, Ia = 11 A and Ra = 1 Ω.',\n    why: '1. Write the rule: E = V − Ia × Ra.\\n2. Put in the numbers: E = 220 − 11 × 1.\\n3. Multiply first: E = 220 − 11.\\n4. Take away: E = **209 V**.',\n    foot: '220 V, 1 Ω and 11 A at half load are example values.' },\n\n  { name: 'Switch on', mode: 'explore', section: 3,\n    text: 'Now switch it on from rest. At standstill E = 0, so all 220 V sits across Ra. Cover I on the VIR triangle: one over the other, so divide.\\n1. I = V ÷ R.\\n2. I = 220 ÷ 1.\\n3. I = **220 A**, 11 times the full-load 20 A.\\nSo a DC motor starts through an extra resistance. It holds the current down until E builds up.',\n    state: { start: true, panel: 'triangle', cover: 'I', working: true, controls: [] },\n    foot: 'No starting resistance is drawn. A real DC motor on a fixed supply starts through one.' },\n\n  { name: 'Load it', mode: 'explore', section: 4,\n    text: 'What happens when you load the shaft? The motor slows a little, so E falls. More of the 220 V is left across Ra, so more current flows. More current makes more torque, until it matches the load.\\n\\nSlide the load and watch the sum under the circuit change.',\n    read: 'What happens when you load the shaft? The motor slows a little, so E falls. More of the 220 V is left across Ra, so more current flows. More current makes more torque, until it matches the load.\\n\\nTake the load off and the reverse happens: it speeds up, E rises and the current falls.',\n    state: { load: 100, working: true, controls: ['load'] },\n    foot: 'So the motor draws just the current its load needs.' },\n\n  { name: 'How much slower?', mode: 'quiz', section: 4,\n    task: 'At no load E is 218 V. At half load it is 209 V. With the field steady, how fast does it run at half load, as a % of its no-load speed?',\n    state: { load: 50, working: true, ask: 'N', controls: [], readouts: ['N'] },\n    answer: { value: 96, unit: '%', decimals: 0, slips: [\n      { value: 104, why: 'That divides the wrong way, 218 ÷ 209. Loaded, it runs slower, so the answer is under 100%. Divide 209 by 218.' },\n      { value: 92, why: 'That is at full load, with E = 200 V. At half load E is 209 V: 209 ÷ 218 = 0.96.' },\n      { value: 9, why: 'That is the fall in E, 218 − 209 = 9 V. The speed goes with E itself: 209 ÷ 218 = 0.96, so 96%.' }] },\n    hint: 'With a steady field, the speed follows E. Divide the half-load E by the no-load E.',\n    why: '1. With the field steady, the speed follows E.\\n2. Divide: 209 ÷ 218 = 0.96.\\n3. As a percentage: **96%** of its no-load speed.\\nSo it runs about 4% slower.',\n    foot: 'Speed is shown as a % of the motor\\'s no-load speed.' },\n\n  { name: 'A shunt motor\\'s field', mode: 'explore', section: 5,\n    text: 'In a [[shunt motor]] the field winding sits across the supply. So the field stays steady, and the speed falls only a little with load.\\n\\nNow say the field circuit breaks. Ia × Ra is small, so E must stay close to the 220 V. E grows with the field and with the speed. With only a weak field left, the armature must spin far faster to make that E. So the speed climbs, and it can run away.',\n    state: { conn: 'shunt', fieldOpen: true, load: 10, controls: [], readouts: ['N'] },\n    foot: 'Never open the field of a running shunt motor. The tenth of the field left here is an example value.' },\n\n  { name: 'The series motor', mode: 'explore', section: 6,\n    text: 'In a [[series motor]] the field winding carries the armature current. So more current makes a stronger field too. Remember `F = BIl`: the push grows with the field and with the current.\\n\\nHere they grow together, so the torque goes as the current squared, until the iron saturates. Double the current, and you get four times the torque.',\n    state: { conn: 'series', load: 100, controls: [] },\n    foot: 'Twice the current, four times the torque: 2 × 2 = 4.' },\n\n  { name: 'Series, unloaded', mode: 'quiz', section: 6,\n    task: 'A large series motor loses its load: say a belt snaps. What happens to its speed?',\n    state: { conn: 'series', load: 0, panel: 'plot', ask: 'speed', controls: [] },\n    options: [\n      { label: 'It climbs to a dangerous speed', right: true, why: 'Right. Less current means a weaker field. E must still nearly match the supply, so the armature must spin very fast.' },\n      { label: 'It rises a little, like a shunt motor', why: 'A shunt motor\\'s field stays steady, so its speed barely moves. A series motor\\'s field falls with its current. So its speed climbs far more.' },\n      { label: 'It slows down, with less current', why: 'Less current does give less torque. But the load has gone too. With a weak field, the armature must spin very fast to make its back-EMF.' }],\n    why: '1. The load goes, so the current falls.\\n2. The field carries that current, so it weakens too.\\n3. E must still nearly match the 220 V, and E grows with the field and the speed.\\n4. So on a weak field, the armature must spin **dangerously fast**.',\n    foot: 'The plot\\'s speeds are a % of the shunt motor\\'s no-load speed.' },\n\n  { name: 'Three connections', mode: 'synthesise', section: 6,\n    text: 'Pick each connection and slide the load. The shunt line stays nearly flat. The series line climbs steeply as the load comes off.\\n\\nA [[compound motor]] has both windings, and sits between. The series winding helps it pull heavy loads. The shunt winding stops it racing if the load comes off.',\n    read: 'The shunt line stays nearly flat. The series line climbs steeply as the load comes off.\\n\\nA compound motor has both windings, and sits between. The series winding helps it pull heavy loads. The shunt winding stops it racing if the load comes off.',\n    state: { conn: 'compound', load: 50, panel: 'plot', controls: ['load', 'conn'], readouts: ['N'] },\n    foot: 'Speeds are a % of the shunt motor\\'s no-load speed. The compound field is split 60 : 40, shunt to series, an example value.' },\n\n  { name: 'A big starting torque', mode: 'quiz', section: 6,\n    task: 'A series motor is switched on from rest. Why is its starting torque so big?',\n    state: { conn: 'series', start: true, ask: 'Ia', controls: [], readouts: ['Ia'] },\n    options: [\n      { label: 'A big current flows, and its field grows with it', right: true, why: 'Right. At standstill E = 0, so a big current flows. The field carries it too, so the push is big on both counts.' },\n      { label: 'Its field sits across the supply, always full', why: 'That is a shunt motor\\'s field. A series motor\\'s field carries the armature current. Its strength comes from that big starting current.' },\n      { label: 'Its back-EMF is biggest at standstill', why: 'At standstill the back-EMF is zero, as the armature is not yet cutting the field. That is why the current is so big.' }],\n    why: '1. At standstill E = 0, so a big current flows: 220 A here.\\n2. The field carries that current, so it is strong too.\\n3. The push grows with both: a **very high starting torque**.',\n    foot: 'Large series motors must never run with no mechanical load.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Back-EMF and the load",
+  "brief": "The one thing you should see is the current rise as the back-EMF falls when you load the motor.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "E = V − Ia × Ra: at full load E = 220 − 20 × 1 = 200 V; at no load 2 A and 218 V; at standstill E = 0 and Ia = 220 ÷ 1 = 220 A, 11 times full load",
+     "ok": true
+    },
+    {
+     "label": "A shunt motor slows only a little: full load runs at 200 ÷ 218 = 0.92 of its no-load speed, about 8% slower; more load, more current",
+     "ok": true
+    },
+    {
+     "label": "A series motor: torque goes as current squared, so twice the current gives four times the torque; at 10% load it runs more than twice as fast as a shunt motor",
+     "ok": true
+    },
+    {
+     "label": "A compound motor sits between: faster than shunt at light load, slower than series, and all three share the full-load point",
+     "ok": true
+    },
+    {
+     "label": "Losing a shunt motor's field: at light load it races to several times its speed; at full load the current soars instead",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "load",
+    "conn"
+   ],
+   "readouts": [
+    "N",
+    "E",
+    "Ia",
+    "T"
+   ],
+   "outputs": [
+    "N",
+    "T"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Pushed round",
+      "Why flip the current?",
+      "A voltage that pushes back",
+      "Now you: half load",
+      "Switch on",
+      "Load it",
+      "How much slower?",
+      "A shunt motor's field",
+      "The series motor",
+      "Series, unloaded",
+      "Three connections",
+      "A big starting torque"
+     ],
+     "value": 0
+    },
+    {
+     "id": "load",
+     "kind": "control",
+     "label": "Load",
+     "min": 0,
+     "max": 150,
+     "step": 5,
+     "log": false,
+     "value": 50,
+     "shown": true,
+     "snap": [
+      0,
+      50,
+      100
+     ]
+    },
+    {
+     "id": "conn",
+     "kind": "choice",
+     "label": "Field connection",
+     "options": [
+      "shunt",
+      "series",
+      "compound"
+     ],
+     "labels": [
+      "Shunt",
+      "Series",
+      "Compound"
+     ],
+     "value": "shunt",
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc4",
+     "answer": 209,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc7",
+     "answer": 96,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:50:57.709Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Four absolutes to narrow: starting resistance is for a fixed supply; a shunt motor's flux sags slightly with load through armature reaction; torque goes as current squared only below saturation; small series motors in power tools run unloaded safely."
+   },
+   {
+    "path": "practice.text",
+    "problem": "The safety line puts proving dead before waiting for the shaft to stop, though a turning machine makes its own voltage; the current-squared rule needs 'below saturation'; 'E is always a little less' is false near standstill; the no-load ban applies to large series motors."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

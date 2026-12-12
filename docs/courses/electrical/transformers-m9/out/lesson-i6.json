@@ -1,0 +1,476 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:48:33.875Z",
+ "startedAt": "2026-12-12T23:48:33.875Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i6",
+  "title": "Three-phase transformers and vector groups",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the LV arrow move to 11 o'clock when you switch HV to delta.",
+   "title": "The vector group clock face",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Continue.\n\nOn the left are the transformer's windings. Three HV windings sit above three LV windings, one pair on each leg of the core. Each side is drawn joined in star or in delta, as the code says. In star, the three windings meet at a star point. In delta, they run end to end, each one across two lines. The code, such as Yy0 or Dyn11, is shown above them. A small n marks a neutral brought out from the LV star point.\n\nOn the right is a clock face. L1's HV voltage, measured to neutral, is the navy arrow fixed at 12 o'clock. L1's LV voltage, measured to neutral, is the teal arrow at the hour the code gives. A shaded wedge marks the angle between them. Each hour is 30°, because a full turn of 360° shared over 12 hours is 30°. A readout under the clock gives the shift: the hour times 30°, behind. For an hour past 6 it also gives the short way. For Dyn11 that is 330° behind, the same as 30° ahead.\n\nOn some steps you rejoin the HV side in star or in delta. With both sides in star, each LV winding carries a line-to-neutral voltage in step with its HV partner. So the LV arrow sits at 12. Rejoin the HV side in delta, across L1 and L2, as in Dyn11. Now each HV winding carries a line voltage, shown as a dashed grey arrow. Its LV partner stays in step with it, but in star it is a line-to-neutral voltage. A line voltage sits 30° round from a line-to-neutral voltage. So the LV arrow swings to 11 o'clock. Join the delta across L1 and L3 instead, and it swings the other way, to 1 o'clock, as in Dyn1.\n\nOn the last steps, a second transformer, T2, joins the same LV busbar. The left side becomes a one-line diagram: the HV supply, T1 and T2, and the LV busbar. Both LV arrows show on the clock face, T1's in teal and T2's in orange. The HV arrow at 12 is then drawn thin and grey, as a reference only. A red line joins their tips. It is the voltage that drives the circulating current round the two transformers, drawn in red on the diagram. Under the clock, the gap is worked as 2 × sin of half the angle × 230 V. With both arrows at 11, it is zero. With a Dyn11 beside a Yy0, the arrows sit 30° apart, and the gap is 119 V. Beside a Dyn1 they sit 60° apart, and the gap is 230 V. On one step you pick T2's code: Yy0, Dyn11, Dyn1 or Yd11.",
+   "ignores": "The arrows are frozen. Real ones turn anticlockwise once each cycle and keep the same gap between them. Only L1's arrows are drawn. The supply is balanced, so L2's and L3's sit 120° and 240° round, with equal voltages. The one-line diagram draws one line for all three. A delta side has no neutral terminal. Its arrow is the line-to-neutral voltage a star point there would give. Rejoining a real HV side from star to delta puts √3 times the voltage across each winding. So the LV voltage would change size too. The picture keeps the LV arrow the same length, to show only the turn. The gap is worked for two transformers with the same ratio. Only the letters D, Y and n are drawn, and only the clock numbers 0, 1 and 11. Other letters exist, such as z for a zigzag winding.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Hours on the clock face",
+     "value": 12,
+     "kind": "constant"
+    },
+    {
+     "label": "One full turn, in degrees",
+     "value": 360,
+     "kind": "constant"
+    },
+    {
+     "label": "Each clock hour, in degrees",
+     "value": 30,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Line voltage turned from line-to-neutral voltage, in degrees",
+     "value": 30,
+     "kind": "constant"
+    },
+    {
+     "label": "Gap between balanced phase voltages, in degrees",
+     "value": 120,
+     "kind": "constant"
+    },
+    {
+     "label": "Clock number of Yy0",
+     "value": 0,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Shift of Yy0, in degrees",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Clock number of Dyn11",
+     "value": 11,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Dyn11 shift as a lag, in degrees",
+     "value": 330,
+     "kind": "computed"
+    },
+    {
+     "label": "Dyn11 shift as a lead, in degrees",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Clock number of Dyn1",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Dyn1 shift as a lag, in degrees",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Hour past which to count back to 12",
+     "value": 6,
+     "kind": "constant"
+    },
+    {
+     "label": "Example LV line-to-neutral voltage, in volts",
+     "value": 230,
+     "kind": "assumed"
+    },
+    {
+     "label": "Gap between Dyn11 and Yy0 LV arrows, in degrees",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Half that angle, in degrees",
+     "value": 15,
+     "kind": "computed"
+    },
+    {
+     "label": "sin 15°",
+     "value": 0.259,
+     "kind": "constant"
+    },
+    {
+     "label": "Half the gap voltage, in volts",
+     "value": 59.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap voltage, Dyn11 beside Yy0, in volts",
+     "value": 119,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap between Dyn11 and Dyn1 LV arrows, in degrees",
+     "value": 60,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap voltage, Dyn11 beside Dyn1, in volts",
+     "value": 230,
+     "kind": "computed"
+    },
+    {
+     "label": "Largest size ratio for parallel running",
+     "value": "3:1",
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "sin 30°",
+     "value": 0.5,
+     "kind": "constant"
+    },
+    {
+     "label": "Half the gap voltage, Dyn11 beside Dyn1, in volts",
+     "value": 115,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A three-phase transformer has three pairs of windings, one pair for each phase. The three high-voltage windings are joined in star or in delta. So are the three low-voltage windings. A short code, such as Dyn11, tells you which. Its number gives the phase shift between the two sides. That is how far the low-voltage side runs ahead of or behind the high-voltage side. Two transformers need the same code before they can run in parallel.[^5]\n\n**1. The letters: star or delta on each side**\nHow do you know how each set of windings is joined? Each set is joined like the loads you met in star and delta. A short code on the transformer tells you which. That code is its [[vector group]].[^6]\nA capital letter stands for the high-voltage side, HV. A small letter stands for the low-voltage side, LV.[^7] D or d means delta.[^8] Y or y means star.[^9] A small n means the LV star point comes out to a terminal. So you get a neutral.[^10]\nSo Dyn reads: HV in delta, LV in star, with the neutral brought out.[^3] That neutral gives the two voltages you know from star: line to neutral, and line to line.\n\n**2. Why mixing star and delta shifts the voltage**\nWhy would the LV side be shifted at all? You need this part only for the why. To read a code, parts 3 and 4 are enough.\nFollow one leg of the core. Its HV and LV windings share the same flux. So their voltages rise and fall in step.[^11]\nIn Yy0, both windings on a leg are in star. Each carries a line-to-neutral voltage. So the two sides' line-to-neutral voltages are in step, with no shift.[^2]\nIn Dyn, the HV winding sits across two lines, so it carries a line voltage. The LV winding on its leg is in star. So the LV line-to-neutral voltage is in step with an HV line voltage. From star, you know a line voltage sits 30° round from a line-to-neutral voltage. So the LV side ends up 30° round from the HV side. The way the delta is joined decides which way.\n\n**3. The clock face: each hour is 30°**\nHow do you say how big the shift is? Use a clock face. Draw the HV voltage from L1 to neutral as an arrow. Put that arrow at 12 o'clock. The code's number is the hour where the LV arrow for L1 points.[^12] That number is the [[clock number]].[^13]\nA full turn is 360°, and a clock has 12 hours. So each hour is 360° ÷ 12 = 30°.\nThe rule to remember: shift = clock number × 30°.[^1] Read it as \"the LV side lags the HV side by the clock number times 30 degrees\".\nWhy does clockwise mean behind? Phasor arrows turn anticlockwise. So an arrow clockwise of another reaches each point later. It lags.\nSo Yy0 puts the LV arrow at 12, on top of the HV arrow. The shift is 0 × 30° = 0°.[^2]\n\n**4. Worked example: read Dyn11**\nDyn11 is the most common group, and it is widely used in power networks.[^14] Read it one piece at a time.\n1. Read the capital letter. D: the HV side is in delta.\n2. Read the small letters. yn: the LV side is in star, with a neutral.\n3. Find the hour. 11: the LV arrow points at 11 o'clock.[^3]\n4. Turn the hour into an angle. Shift = 11 × 30° = 330° behind.\n5. Say it the short way. Count back to 12: 12 − 11 = 1 hour. So the LV arrow is 1 × 30° = 30° ahead.\nBoth say the same thing. A full turn is 360°, so 330° behind is 30° short of a full turn. That lands on the same spot as 30° ahead.[^15] So in Dyn11, the LV side leads the HV side by 30°.\nNow you: read Yd11. Answer: HV in star, LV in delta, with no neutral. The LV side leads by 30°.[^9]\n\n**5. Running two transformers in parallel**\nWhen can two transformers share one load? In parallel, both HV sides join one supply. Both LV sides join one busbar. So for each line, the two LV windings and the busbar make a closed loop.\nIf the two LV voltages differ, the difference drives current round that loop. It flows even with no load. This is a [[circulating current]].[^16] It can get high enough to cause heating, extra losses, protection trips and damage.[^17]\nSo check these before you parallel two transformers:\n1. The same voltage ratio, with the same rated HV and LV voltages.[^18]\n2. The same vector group, with the same clock number.[^19]\n3. The same phase sequence, and matched impedance.[^20]\n4. The larger rating less than 3 times the smaller.[^4]\nMatched impedance lets each one take its fair share of the load.\n\n**6. What a mismatch does: Dyn11 beside Yy0**\nSay you parallel a Dyn11 and a Yy0 with the same ratio. Say each gives 230 V from line to neutral. Their LV arrows sit at 11 and 12 o'clock, so 30° apart.\nHow big is the voltage between their tips? The two arrows and that gap make a triangle. Halve it down the middle. Each half has a 230 V side and a 15° angle at the centre of the clock. Half the gap sits opposite the 15°. Cover O in SOH: S and H sit side by side, so O = S × H.\n1. Write the rule: half the gap = sin 15° × 230.\n2. Put in sin 15°: half the gap = 0.259 × 230.\n3. Multiply: half the gap = 59.6 V.\n4. Double it: gap = 2 × 59.6 = 119 V.\nThat 119 V drives the circulating current. Only the two transformers' windings hold it back. So the current can become very high.[^17]\n\n**A vector group gives both connections and the clock number, and transformers in parallel must share it.[^5]**"
+  },
+  "analogy": {
+   "text": "Think of two batteries joined in parallel. If their voltages match, no current flows between them, and they share the load. If one sits higher, current rushes from it into the other. Little but their small internal resistance holds it back. Two transformers in parallel behave the same way. Any difference between their LV voltages drives a circulating current.",
+   "breaks": "A battery's voltage has only a size. A transformer's AC voltage also has a timing, its place on the clock face. So two transformers can match in size and still sit 30° apart. That timing gap drives a large current too."
+  },
+  "practice": {
+   "text": "**Before you parallel two transformers**, check every one of these. A wrong ratio, clock number or phase sequence drives a large current round the two of them. A poor match in impedance or size makes one carry more than its share.\n- The same voltage ratio, with the same rated HV and LV voltages.\n- The same vector group, with the same clock number.\n- The same phase sequence, and matched impedance.\n- The larger rating less than 3 times the smaller.\n\n**Reading a vector group**\n- Find the vector group on each rating plate.\n- Read the capital letter for the HV side: D is delta, Y is star.\n- Read the small letters for the LV side: d is delta, y is star. An n means a neutral is brought out.\n- Read the number as an hour on a clock face, with the HV arrow at 12.\n- Turn the hour into an angle: clock number × 30°. That is how far the LV side lags.\n- For an hour past 6, count back to 12 instead. Each hour back is 30° ahead.\n\n**Rules of thumb:** each hour is 30°. Yy0 has no shift. Dyn11 puts the LV side 30° ahead. Dyn1 puts it 30° behind.\n\n**Worked example:** two transformers have the same ratio and size. One is Dyn11 and one is Dyn1. Can they run in parallel?\n1. Compare the letters. Both are Dyn, so the windings match.\n2. Turn each number into an angle. Dyn11: 12 − 11 = 1 hour back, so 30° ahead. Dyn1: 1 × 30° = 30° behind.\n3. Find the gap between the LV arrows: 30° ahead and 30° behind, so 30° + 30° = 60°.\n4. Size the gap, for 230 V from line to neutral. Two 230 V arrows 60° apart make a triangle with three 60° angles. So all three sides are equal, and the gap is 230 V.\nSo a full 230 V would drive current round the loop. The answer is no: the clock numbers must match.[^19]\n\n**Common mistakes**\n- Reading 11 as 11°. Each hour is 30°, so 11 means 330°.\n- Thinking Dyn11 lags by 30°. Its LV side leads by 30°, because 330° behind lands in the same place.\n- Taking the capital letter as the primary. It is the HV side, whichever side the supply feeds.\n- Checking only the letters. Dyn1 and Dyn11 share their letters, but their LV sides sit 60° apart.\n- Looking for a neutral on a delta side. A delta has no star point, so it has no n.\n- Treating a small mismatch as harmless. A 30° gap between two 230 V supplies leaves about 119 V between them."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-vector"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "12 Transformers and other Equipment for Switchgear Installations",
+    "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+    "quote": "The number, multiplied by 30° denotes the angle by which the vector of the LV winding lags that of the HV winding."
+   },
+   {
+    "n": 2,
+    "title": "Transformer Vector Groups – Connection Diagrams and Clock Notation | DATSAN",
+    "url": "https://datsan.com.tr/en/technical-library-transformer/transformer-vector-groups-explained",
+    "quote": "Both windings in star, no phase shift. Simple and economical"
+   },
+   {
+    "n": 3,
+    "title": "Transformer Vector Groups – Connection Diagrams and Clock Notation | DATSAN",
+    "url": "https://datsan.com.tr/en/technical-library-transformer/transformer-vector-groups-explained",
+    "quote": "So Dyn11 reads as: HV in delta, LV in star with the neutral brought out, LV phasor at the 11 o'clock position relative to HV."
+   },
+   {
+    "n": 4,
+    "title": "12 Transformers and other Equipment for Switchgear Installations",
+    "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+    "quote": "rated output ratio smaller than 3:1."
+   },
+   {
+    "n": 5,
+    "title": "What is meant by vector group for transformers and why is it important? | Schneider Electric United Arab Emirates",
+    "url": "https://www.se.com/ae/en/faqs/FA338393",
+    "quote": "transformers connected in parallel must have the same vector group because the mismatching of phase angles will result in circulating current and other system disturbances."
+   },
+   {
+    "n": 6,
+    "title": "12 Transformers and other Equipment for Switchgear Installations",
+    "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+    "quote": "The vector group denotes the way in which the windings are connected and the phase position of their respective voltage vectors."
+   },
+   {
+    "n": 7,
+    "title": "12 Transformers and other Equipment for Switchgear Installations",
+    "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+    "quote": "Capital letters relate to the high-voltage windings, lower-case letters to the medium and low-voltage windings."
+   },
+   {
+    "n": 8,
+    "title": "Transformer vector group verification | Rohde & Schwarz",
+    "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+    "quote": "“D” for high-voltage Delta connection"
+   },
+   {
+    "n": 9,
+    "title": "What is meant by vector group for transformers and why is it important? | Schneider Electric United Arab Emirates",
+    "url": "https://www.se.com/ae/en/faqs/FA338393",
+    "quote": "Example: a wye HV winding and delta LV winding with a 30-degree lead is denoted as \"Yd11\"."
+   },
+   {
+    "n": 10,
+    "title": "Transformer vector group verification | Rohde & Schwarz",
+    "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+    "quote": "A lowercase n indicating accessible neutral point on the low-voltage side"
+   },
+   {
+    "n": 11,
+    "title": "Transformer Basics and Transformer Principles",
+    "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html",
+    "quote": "Then we can see that the same voltage is induced in each coil turn of both windings because the same magnetic flux links the turns of both the windings together."
+   },
+   {
+    "n": 12,
+    "title": "Transformer Vector Groups – Connection Diagrams and Clock Notation | DATSAN",
+    "url": "https://datsan.com.tr/en/technical-library-transformer/transformer-vector-groups-explained",
+    "quote": "Imagine the HV phase-to-neutral voltage phasor fixed at 12 o'clock. The clock number is the position of the corresponding LV phasor. Each hour represents 30° of lag."
+   },
+   {
+    "n": 13,
+    "title": "VERIFICATION OF POWER TRANSFORMERS VECTOR GROUP BY MEANS OF A SIMPLE AND PRECISE PROCEDURE",
+    "url": "https://www.utgjiu.ro/rev_ing/pdf/2020-3/13_BOGDAN%20DIACONU,%20MIHAI%20CRUCERU,%20%20LUCICA%20ANGHELESCU,%20RODICA%20DAVID%20-VERIFICATION%20OF%20POWER%20TRANSFORMERS%20VECTOR%20%20GROUP%20BY%20MEANS%20OF%20A%20SIMPLE%20AND%20PRECISE%20PROCEDURE.pdf",
+    "quote": "the actual displacement is obtained by multiplying the vector group number (also known as clock number) by 30°."
+   },
+   {
+    "n": 14,
+    "title": "Transformer vector group verification | Rohde & Schwarz",
+    "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+    "quote": "Dyn11 is the most common type of three-phase transformer, and it’s widely used in energy networks."
+   },
+   {
+    "n": 15,
+    "title": "Transformer vector group verification | Rohde & Schwarz",
+    "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+    "quote": "“11” for 330° (or −30°) phase shift (1 hour before 12 on the clockface)"
+   },
+   {
+    "n": 16,
+    "title": "Transformer Vector Groups – Connection Diagrams and Clock Notation | DATSAN",
+    "url": "https://datsan.com.tr/en/technical-library-transformer/transformer-vector-groups-explained",
+    "quote": "Connecting units with different phase displacement produces a circulating current driven by the vector difference"
+   },
+   {
+    "n": 17,
+    "title": "Transformer vector group verification | Rohde & Schwarz",
+    "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+    "quote": "These currents can become considerably high, potentially resulting in excessive heating, increased losses, protection trips and equipment damage."
+   },
+   {
+    "n": 18,
+    "title": "12 Transformers and other Equipment for Switchgear Installations",
+    "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+    "quote": "the ratios should be as similar as possible, i.e. the same rated voltages on the HV and LV sides"
+   },
+   {
+    "n": 19,
+    "title": "12 Transformers and other Equipment for Switchgear Installations",
+    "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_12_druck.pdf",
+    "quote": "vector groups should have the same phase angle number"
+   },
+   {
+    "n": 20,
+    "title": "Transformer vector group verification | Rohde & Schwarz",
+    "url": "https://www.rohde-schwarz.com/uk/solutions/electronics-testing/power-electronics-testing/transformer-vector-group-verification/transformer-vector-group-verification_258785.html",
+    "quote": "The transformers operating in parallel must have matched voltage ratio, phase sequence and impedance, among other factors."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: clock -->\n<style>\n/* The transformer core's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .let { font-size: 18px; font-weight: 700; fill: var(--k-accent2); }\n#scene .rd { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .rdw { font-size: 17px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .big { font-size: 20px; font-weight: 800; fill: var(--k-accent2); }\n/* The core: laminated steel, drawn as a frame with its plates' edges. */\n#scene .core { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 2; }\n#scene .lam { stroke: var(--k-line); stroke-width: 1.2; }\n/* Flux, the main thing (navy), with its arrowheads. */\n#scene .fl { fill: none; stroke: var(--k-accent2); stroke-width: 2; stroke-linejoin: round; }\n#scene .ah { fill: var(--k-accent2); }\n/* Windings, wires, parts. */\n#scene .turn { stroke: var(--k-ink); stroke-width: 3.2; stroke-linecap: round; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .sine { fill: none; stroke: var(--k-ink); stroke-width: 2; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .warm { fill: var(--k-fill2); }\n#scene .meter { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2.4; }\n#scene .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .node { fill: var(--k-ink); }\n#scene .cur { fill: var(--k-accent); }\n/* The flux trace. */\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .curve { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n#scene .pen { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n/* Power bars. */\n#scene .hbox { fill: none; stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .hfill { fill: var(--k-fill1); }\n/* The rule's triangle. */\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .tlet { font-size: 26px; font-weight: 800; fill: var(--k-ink); }\n#scene .tlet2 { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .cover { fill: var(--k-accent2); }\n#scene .trule { font-size: 20px; font-weight: 700; fill: var(--k-accent2); font-family: var(--k-mono); }\n#scene .panel { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.5; }\n/* The clock face and the windings. */\n#scene .code { font-size: 28px; font-weight: 800; fill: var(--k-accent2); }\n#scene .limb { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1.2; }\n#scene .ind { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .dial { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 2; }\n#scene .tick { stroke: var(--k-strong); stroke-width: 2; }\n#scene .hr { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .hv { stroke: var(--k-accent2); stroke-width: 5; stroke-linecap: round; }\n#scene .hvh { fill: var(--k-accent2); }\n/* Pair mode: the HV arrow as a thin grey reference. */\n#scene .hvp { stroke: var(--k-muted); stroke-width: 2.4; stroke-linecap: round; }\n#scene .hvph { fill: var(--k-muted); }\n#scene .lv { stroke: var(--k-accent); stroke-width: 5; stroke-linecap: round; }\n#scene .lvh { fill: var(--k-accent); }\n#scene .lv2 { stroke: var(--k-cat2); stroke-width: 5; stroke-linecap: round; }\n#scene .lv2h { fill: var(--k-cat2); }\n#scene .tc2 { font-size: 16px; font-weight: 700; fill: var(--k-cat2); }\n#scene .wv { stroke: var(--k-muted); stroke-width: 2.4; stroke-dasharray: 6 4; stroke-linecap: round; }\n#scene .wvh { fill: var(--k-muted); }\n#scene .gapl { stroke: var(--k-warn); stroke-width: 3; stroke-linecap: round; }\n#scene .wedge { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 1.5; }\n#scene .bus { stroke: var(--k-ink); stroke-width: 5; stroke-linecap: round; }\n#scene .txc { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .loop { fill: none; stroke: var(--k-warn); stroke-width: 2.4; }\n#scene .looph { fill: var(--k-warn); }\n#scene .term2 { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .tlv { font-size: 16px; font-weight: 700; fill: var(--k-accent); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The clock face: Module 9's third canvas (Transformers and magnetism), lesson i6 =====\n   Left, a three-phase transformer's windings: three limbs of a core, an HV winding above an LV winding on each,\n   drawn joined in star or in delta as the code says (a star's ends meet at a star point; a delta's windings run end to\n   end, each across two lines), HV terminals L1, L2, L3 along the top, LV terminals along the bottom and, for \"n\", the\n   LV star point brought out. The vector group code sits above them (Yyn0, Dyn11, Yd11 ...).\n   Right, a clock face. L1's HV voltage, measured to neutral, is the navy arrow fixed at 12 o'clock. L1's LV voltage,\n   measured to neutral, is the teal arrow at the hour the code gives (each hour 30°, clockwise meaning behind); a shaded\n   wedge marks the angle between them. Under the clock: the shift both ways (\"11 × 30° = 330° behind\", \"the same as 30°\n   ahead\"). Rejoining the HV side between star and delta swings the LV arrow an hour (the arrows are otherwise frozen,\n   and the LV arrow keeps its length: the picture shows the turn only).\n   Pair mode: a second transformer T2 on the same LV busbar. The left side becomes a one-line diagram (HV supply,\n   T1 and T2, the LV busbar) with, when their clock numbers differ, the circulating current round the two in red.\n   The clock shows both LV arrows (T1 teal, T2 orange) and, in red, the gap joining their tips: the voltage that drives\n   that current, worked under the clock as 2 × sin(half the angle) × the line-to-neutral voltage (119 V at 30°, 230 V at\n   60°, for 230 V). Red is used only for that gap and the current it drives. In pair mode the HV arrow is drawn thin and\n   grey, a reference only, a little longer than the LV arrows, so an LV arrow at 12 (T2 as Yy0) does not hide it, and\n   that arrow's name sits lower down its shaft, clear of the HV name.\n   The shift is a rule, clock number × 30°, not a triangle.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file):\n     Vln    the LV line-to-neutral voltage for the gap, in V (default 230, an example)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     code       the transformer's vector group on entering the step: 'Yyn0' (default) | 'Yy0' | 'Dyn11' | 'Dyn1' | 'Dy11' |\n                'Dy1' | 'Yd11' | 'Yd1' | 'Dd0'. Only D, Y and n are drawn. The 'hv' control rejoins the HV side from it.\n     controls   what Dan may use: 'hv' (a choice: the HV side in Star, Delta across L1–L2, or Delta across L1–L3: from Yyn0\n                that gives Yyn0, Dyn11 and Dyn1) and, with pair, 'code2' (T2's code: Yy0, Dyn11, Dyn1, Yd11).\n                Defaults: ['hv'], or ['code2'] with pair. A control the open question asks about is hidden.\n     winding    true: the clock also shows, as a dashed grey arrow, the voltage across leg 1's HV winding when the HV side\n                is in delta, a line voltage, 30° round from L1-to-neutral, keyed under the clock (\"HV winding: line\n                L1–L2\"). The LV arrow sits along it. With the shift readout off, the key sits a row below the LV\n                terminals, clear of the \"n\" label.\n     wedge      false: no shaded angle between the HV and LV arrows (default shown when they differ)\n     shift      false: no shift readout under the clock (default shown)\n     pair       true: the second transformer T2 joins the LV busbar (pair mode above)\n     code2      with pair: T2's code on entering the step (default 'Yy0')\n     ask        what the open question asks; its place shows \"?\" and nothing that gives it away shows:\n                'hour' (the LV arrow, the wedge and the shift hide, and the hour in the code: \"Dyn ?\") |\n                'code' (the code above the windings: \"?\") | 'shift' (the readout under the clock; its \"?\" box sits clear\n                of the 6 on the dial) |\n                'gap' (the gap's volts; in pair mode) | 'apart' (the angle between T1 and T2, and the gap's working)\n*/\nconst CANVAS = (function () {\n  var RAD = Math.PI / 180;\n  var CX = 420, CY = 156, R = 108, LHV = 96, LLV = 74, LLV2 = 60;   // the clock: its centre, rim, and the two arrows' lengths\n\n  var cfg, card, svg, cHv, cCode2, anim;\n  var last = null, shown1 = null, shown2 = null;   // the LV arrows' drawn angles (degrees of lead), easing to their targets\n\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n\n  // ---- vector groups ----\n  // A side: conn 'Y' or 'D'; a delta's way +1 puts leg k's winding across Lk–L(k+1), −1 across Lk–L(k−1).\n  // HV winding voltage, as a lead on L1-to-neutral: star 0, delta +1 → +30°, −1 → −30°.\n  // LV L1-to-neutral from its winding: star 0, delta +1 → −30°, −1 → +30°. Clock number = −lead ÷ 30, mod 12.\n  function parse(code) {\n    var m = /^([YD])(y|yn|d)(\\d+)$/.exec(String(code || 'Yyn0'));\n    if (!m) m = ['Yyn0', 'Y', 'yn', '0'];\n    var hv = m[1], lv = m[2], n = +m[3], hw = 0, lw = 0;\n    if (hv === 'D' && lv !== 'd') hw = n === 1 ? -1 : 1;\n    else if (hv === 'Y' && lv === 'd') lw = n === 1 ? 1 : -1;\n    else if (hv === 'D' && lv === 'd') { hw = 1; lw = 1; }\n    return { hv: hv, hw: hw, lv: lv, lw: lw };\n  }\n  function lead(t) { return (t.hv === 'D' ? 30 * t.hw : 0) + (t.lv === 'd' ? -30 * t.lw : 0); }\n  function clockOf(t) { return (((-lead(t) / 30) % 12) + 12) % 12; }\n  function codeOf(t) { return t.hv + t.lv + clockOf(t); }\n  function withHv(t, hv) {   // rejoin the HV side: 'Y' | 'D+' | 'D-'\n    return { hv: hv === 'Y' ? 'Y' : 'D', hw: hv === 'D+' ? 1 : hv === 'D-' ? -1 : 0, lv: t.lv, lw: t.lw };\n  }\n  function hvKey(t) { return t.hv === 'Y' ? 'Y' : t.hw < 0 ? 'D-' : 'D+'; }\n\n  // ---- the model ----\n  function solve(p) { return solveWith(S().code, p); }\n  function solveWith(code, p) {   // pure: the step's code, rejoined on its HV side by the 'hv' control\n    var t1 = withHv(parse(code), p.hv), t2 = parse(p.code2);\n    var l1 = lead(t1), l2 = lead(t2), apart = Math.abs(((l1 - l2) % 360 + 540) % 360 - 180);\n    return { n1: clockOf(t1), lead1: l1, n2: clockOf(t2), lead2: l2, apart: apart, gap: 2 * cfg.Vln * Math.sin(apart / 2 * RAD), code1: codeOf(t1) };\n  }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 32;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 8), 'text-anchor': 'middle' }, text);\n  }\n  function head(g, x, y, ang, size, cls) {\n    var c = Math.cos(ang), s = Math.sin(ang), L = size * 1.5, Wd = size * 0.85;\n    add(g, 'path', { class: cls, d: 'M' + r1(x + L * 0.5 * c) + ' ' + r1(y + L * 0.5 * s) + 'L' + r1(x - L * 0.5 * c - Wd * s) + ' ' + r1(y - L * 0.5 * s + Wd * c) + 'L' + r1(x - L * 0.5 * c + Wd * s) + ' ' + r1(y - L * 0.5 * s - Wd * c) + 'Z' });\n  }\n  // A point on the clock: `ld` degrees of lead from 12 o'clock (anticlockwise), at radius r.\n  function pt(ld, r) { var a = (-90 - ld) * RAD; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; }\n  function arrow(g, ld, len, cls) {\n    var tip = pt(ld, len), base = pt(ld, len - 13), a = (-90 - ld) * RAD;\n    add(g, 'line', { class: cls, x1: CX, y1: CY, x2: r1(base[0]), y2: r1(base[1]) });\n    head(g, tip[0] - 7 * Math.cos(a), tip[1] - 7 * Math.sin(a), a, 8, cls + 'h');\n    return tip;\n  }\n  function indV(g, x, y, h) {   // an upright winding: four humps to the right\n    var n = 4, s = h / n, d = 'M' + x + ' ' + r1(y - h / 2);\n    for (var i = 0; i < n; i++) d += 'a' + r1(s / 2) + ' ' + r1(s / 2) + ' 0 0 1 0 ' + r1(s);\n    add(g, 'path', { class: 'ind', d: d });\n  }\n  function node(g, x, y) { add(g, 'circle', { class: 'node', cx: r1(x), cy: r1(y), r: 3.4 }); }\n  function hourName(n) { return n === 0 ? 12 : n; }\n\n  // ---- the windings ----\n  var LX = [64, 144, 224];\n  function drawWindings(g, t, ask) {\n    var wires = add(g, 'g', {}), parts = add(g, 'g', {}), labels = add(g, 'g', {});\n    LX.forEach(function (x) { add(parts, 'rect', { class: 'limb', x: x - 6, y: 74, width: 12, height: 212 }); });\n    // HV: terminals on top (y 62), windings 92..140.\n    var hT = 66, h0 = 90, h1 = 142, hv = [], lvw = [];\n    // LV: windings 218..270, terminals at the foot (y 302).\n    var l0 = 218, l1 = 270, lB = 300;\n    LX.forEach(function (x, k) {\n      indV(parts, x, (h0 + h1) / 2, h1 - h0);\n      indV(parts, x, (l0 + l1) / 2, l1 - l0);\n      add(parts, 'circle', { class: 'term2', cx: x, cy: hT - 8, r: 4 });\n      add(labels, 'text', { class: 't', x: x + 10, y: hT - 6 }, 'L' + (k + 1));\n      add(parts, 'circle', { class: 'term2', cx: x, cy: lB + 8, r: 4 });\n      add(labels, 'text', { class: 't', x: x + 10, y: lB + 14 }, 'L' + (k + 1));\n    });\n    add(labels, 'text', { class: 'ta', x: 4, y: hT - 6 }, 'HV');\n    add(labels, 'text', { class: 'ta', x: 4, y: lB + 14 }, 'LV');\n    var d = '';\n    // HV side.\n    LX.forEach(function (x) { d += 'M' + x + ' ' + (hT - 4) + 'V' + h0; });\n    if (t.hv === 'Y') {\n      LX.forEach(function (x) { d += 'M' + x + ' ' + h1 + 'V' + (h1 + 14); });\n      d += 'M' + LX[0] + ' ' + (h1 + 14) + 'H' + LX[2];\n      node(parts, LX[1], h1 + 14);\n    } else {\n      // Each winding's lower end runs to the next line's terminal lead: across to the right (way +1) or left (−1).\n      var w = t.hw;\n      LX.forEach(function (x, k) {\n        var j = (k + w + 3) % 3, xj = LX[j], yUp = hT + 6;\n        if ((w > 0 && k < 2) || (w < 0 && k > 0)) d += 'M' + x + ' ' + h1 + 'L' + xj + ' ' + yUp;\n        else { var xo = w > 0 ? 24 : 264; d += 'M' + x + ' ' + h1 + 'V' + (h1 + 16) + 'H' + xo + 'V' + yUp + 'H' + xj; }\n        node(parts, xj, yUp);\n      });\n    }\n    // LV side (drawn upside down: its terminals at the foot).\n    LX.forEach(function (x) { d += 'M' + x + ' ' + l1 + 'V' + (lB + 4); });\n    if (t.lv !== 'd') {\n      LX.forEach(function (x) { d += 'M' + x + ' ' + l0 + 'V' + (l0 - 14); });\n      d += 'M' + LX[0] + ' ' + (l0 - 14) + 'H' + LX[2];\n      node(parts, LX[1], l0 - 14);\n      if (t.lv === 'yn') {\n        d += 'M' + LX[2] + ' ' + (l0 - 14) + 'H' + 272 + 'V' + (lB + 4);\n        add(parts, 'circle', { class: 'term2', cx: 272, cy: lB + 8, r: 4 });\n        add(labels, 'text', { class: 'tb', x: 280, y: lB + 14 }, 'n');\n      }\n    } else {\n      var v = t.lw;\n      LX.forEach(function (x, k) {\n        var j = (k + v + 3) % 3, xj = LX[j], yDn = lB - 6;\n        if ((v > 0 && k < 2) || (v < 0 && k > 0)) d += 'M' + x + ' ' + l0 + 'L' + xj + ' ' + yDn;\n        else { var xo = v > 0 ? 24 : 264; d += 'M' + x + ' ' + l0 + 'V' + (l0 - 16) + 'H' + xo + 'V' + yDn + 'H' + xj; }\n        node(parts, xj, yDn);\n      });\n    }\n    add(wires, 'path', { class: 'wire', d: d });\n    // The code over it all.\n    var code = codeOf(t);\n    if (ask === 'code') askTag(labels, 144, 22, 80, '?');\n    else if (ask === 'hour') add(labels, 'text', { class: 'code', x: 144, y: 32, 'text-anchor': 'middle' }, t.hv + t.lv + ' ?');\n    else add(labels, 'text', { class: 'code', x: 144, y: 32, 'text-anchor': 'middle' }, code);\n    return lB + 24;\n  }\n\n  // ---- the one-line diagram: two transformers on one LV busbar ----\n  function drawPair(g, t1, t2, o, ask) {\n    var parts = add(g, 'g', {}), labels = add(g, 'g', {});\n    var yH = 70, yL = 236, xs = [92, 196];\n    add(parts, 'line', { class: 'bus', x1: 30, y1: yH, x2: 262, y2: yH });\n    add(parts, 'line', { class: 'bus', x1: 30, y1: yL, x2: 262, y2: yL });\n    add(labels, 'text', { class: 't', x: 30, y: yH - 14 }, 'HV supply');\n    add(labels, 'text', { class: 't', x: 30, y: yL + 28 }, 'LV busbar');\n    xs.forEach(function (x) {\n      add(parts, 'line', { class: 'wire', x1: x, y1: yH, x2: x, y2: 124 });\n      add(parts, 'line', { class: 'wire', x1: x, y1: 182, x2: x, y2: yL });\n      add(parts, 'circle', { class: 'txc', cx: x, cy: 141, r: 17, 'fill-opacity': 0.6 });\n      add(parts, 'circle', { class: 'txc', cx: x, cy: 165, r: 17, 'fill-opacity': 0.6 });\n      node(parts, x, yH); node(parts, x, yL);\n    });\n    add(labels, 'text', { class: 'tb', x: xs[0] - 26, y: 146, 'text-anchor': 'end' }, 'T1');\n    if (ask === 'code') askTag(labels, xs[0] - 46, 172, 56, '?', 28);\n    else add(labels, 'text', { class: 'tn', x: xs[0] - 26, y: 168, 'text-anchor': 'end' }, o.code1);\n    add(labels, 'text', { class: 'tb', x: xs[1] + 26, y: 146 }, 'T2');\n    add(labels, 'text', { class: 'tc2', x: xs[1] + 26, y: 168 }, codeOf(t2));\n    // The circulating current: round the loop the two make, when their LV voltages differ.\n    var hide = ask === 'gap' || ask === 'apart';\n    if (o.apart > 0.5 && !hide) {\n      var x0 = xs[0] + 28, x1 = xs[1] - 28, y0 = yH + 16, y1 = yL - 16, rr = 10;\n      add(parts, 'path', { class: 'loop', d: 'M' + x0 + ' ' + (y0 + rr) + 'Q' + x0 + ' ' + y0 + ' ' + (x0 + rr) + ' ' + y0 + 'H' + (x1 - rr) + 'Q' + x1 + ' ' + y0 + ' ' + x1 + ' ' + (y0 + rr) + 'V' + (y1 - rr) + 'Q' + x1 + ' ' + y1 + ' ' + (x1 - rr) + ' ' + y1 + 'H' + (x0 + rr) + 'Q' + x0 + ' ' + y1 + ' ' + x0 + ' ' + (y1 - rr) + 'Z' });\n      head(parts, (x0 + x1) / 2, y0, 0, 7, 'looph'); head(parts, (x0 + x1) / 2, y1, Math.PI, 7, 'looph');\n      head(parts, x1, (y0 + y1) / 2, Math.PI / 2, 7, 'looph'); head(parts, x0, (y0 + y1) / 2, -Math.PI / 2, 7, 'looph');\n      add(labels, 'text', { class: 'tw', x: 146, y: yL + 56, 'text-anchor': 'middle' }, 'circulating current');\n    } else if (!hide) add(labels, 'text', { class: 'tm', x: 146, y: yL + 56, 'text-anchor': 'middle' }, 'no circulating current');\n    return yL + 64;\n  }\n\n  // ---- the clock face ----\n  function drawClock(g, s, o, ask, pair, t1) {\n    var dial = add(g, 'g', {}), arrows = add(g, 'g', {}), labels = add(g, 'g', {});\n    add(dial, 'circle', { class: 'dial', cx: CX, cy: CY, r: R });\n    for (var h = 0; h < 12; h++) {\n      var a = pt(-h * 30, R), b = pt(-h * 30, R - 9), q = pt(-h * 30, R + 17);\n      add(dial, 'line', { class: 'tick', x1: r1(a[0]), y1: r1(a[1]), x2: r1(b[0]), y2: r1(b[1]) });\n      add(labels, 'text', { class: 'hr', x: r1(q[0]), y: r1(q[1] + 6), 'text-anchor': 'middle' }, String(hourName(h)));\n    }\n    var hideLV = ask === 'hour', a1 = shown1 == null ? o.lead1 : shown1, a2 = shown2 == null ? o.lead2 : shown2;\n    // The wedge between HV (at 12) and L1's LV arrow.\n    if (!pair && s.wedge !== false && !hideLV && Math.abs(a1) > 1) {\n      var rw = 40, p0 = pt(0, rw), p1 = pt(a1, rw);\n      add(dial, 'path', { class: 'wedge', d: 'M' + CX + ' ' + CY + 'L' + r1(p0[0]) + ' ' + r1(p0[1]) + 'A' + rw + ' ' + rw + ' 0 0 ' + (a1 > 0 ? 0 : 1) + ' ' + r1(p1[0]) + ' ' + r1(p1[1]) + 'Z' });\n    }\n    // The HV winding's own voltage (a line voltage) when the HV side is in delta.\n    if (s.winding && !pair && t1.hv === 'D') {\n      var wl = t1.hw > 0 ? 30 : -30;\n      arrow(arrows, wl, LHV + 4, 'wv');\n      // With the shift readout on, the key sits under it; with it off, a row below the LV terminals and their \"n\".\n      var kOn = s.shift !== false, kyy = CY + R + (kOn ? 92 : 66), kx = kOn ? CX - 120 : CX - 100;\n      add(labels, 'line', { class: 'wv', x1: kx, y1: kyy - 5, x2: kx + 24, y2: kyy - 5 });\n      add(labels, 'text', { class: 'tm', x: kx + 32, y: kyy }, 'HV winding: line L1–' + (t1.hw > 0 ? 'L2' : 'L3'));\n    }\n    // In pair mode the HV arrow is a thin grey reference, longer than the LV arrows, so T2 at 12 does not hide it.\n    var th = arrow(arrows, 0, pair ? LHV + 8 : LHV, pair ? 'hvp' : 'hv');\n    add(labels, 'text', { class: pair ? 'tm' : 'tn', x: r1(th[0] + 10), y: r1(th[1] + 18) }, 'HV');\n    // An arrow's name, beside it near its tip, on the side away from 12 o'clock; an arrow at 12 has it on `side`\n    // (HV's own name is on the right, at its tip, above).\n    var name = function (a, len, cls, text, side) {\n      var tip = pt(a, len), q;\n      if (Math.abs(a) < 5) add(labels, 'text', { class: cls, x: r1(tip[0] + (side > 0 ? 10 : -10)), y: r1(tip[1] + (pair ? 34 : 16)), 'text-anchor': side > 0 ? 'start' : 'end' }, text);\n      else if (a > 0) { q = text.length > 3 ? pt(a + 14, len - 18) : pt(a + 10, len - 2); add(labels, 'text', { class: cls, x: r1(q[0]), y: r1(q[1] + 5), 'text-anchor': 'end' }, text); }\n      else { q = text.length > 3 ? pt(a - 14, len - 18) : pt(a - 10, len - 2); add(labels, 'text', { class: cls, x: r1(q[0]), y: r1(q[1] + 5), 'text-anchor': 'start' }, text); }\n    };\n    if (!hideLV) {\n      var t1p = arrow(arrows, a1, LLV, 'lv');\n      if (pair) {\n        // T2 as long as T1 (the gap joins tips of equal voltages), shorter only when it lies on top of T1.\n        var same = Math.abs(a1 - a2) < 1, t2p = arrow(arrows, a2, same ? LLV2 : LLV, 'lv2');\n        name(a1, LLV, 'tlv', same ? 'T1, T2' : 'T1', -1);\n        if (!same) name(a2, LLV, 'tc2', 'T2', 1);\n        if (o.apart > 0.5) add(arrows, 'line', { class: 'gapl', x1: r1(t1p[0]), y1: r1(t1p[1]), x2: r1(t2p[0]), y2: r1(t2p[1]) });\n      } else name(a1, LLV, 'tlv', 'LV', -1);\n    }\n    // The readout under the clock.\n    var y = CY + R + 44;\n    if (pair) {\n      if (ask === 'apart') askTag(labels, CX, y - 6, 60, '?', 28);\n      else add(labels, 'text', { class: 'tn', x: CX, y: y, 'text-anchor': 'middle' }, o.apart < 0.5 ? 'in step: 0° apart' : K.fmt(o.apart) + '° apart');\n      var gtxt = o.apart < 0.5 ? 'gap = 0 V' : 'gap = 2 × sin ' + K.fmt(o.apart / 2) + '° × ' + K.fmt(cfg.Vln) + ' V = ' + K.fmt(o.gap, { decimals: 0 }) + ' V';\n      if (ask === 'gap' || ask === 'apart') askTag(labels, CX, y + 20, 60, '?', 28);\n      else add(labels, 'text', { class: o.apart < 0.5 ? 't' : 'tw', x: CX - 4, y: y + 26, 'text-anchor': 'middle' }, gtxt);\n      return y + 34;\n    }\n    if (s.shift !== false) {\n      if (ask === 'shift' || hideLV) askTag(labels, CX, y + 2, 60, '?', 28);   // clear of the 6 on the dial\n      else {\n        var n = o.n1;\n        add(labels, 'text', { class: 'tn', x: CX, y: y, 'text-anchor': 'middle' }, n === 0 ? '0 × 30° = 0°: in step' : n + ' × 30° = ' + n * 30 + '° behind');\n        if (n > 6) add(labels, 'text', { class: 't', x: CX, y: y + 24, 'text-anchor': 'middle' }, 'the same as ' + (12 - n) * 30 + '° ahead');\n      }\n      return y + (s.winding && t1.hv === 'D' ? 54 : 30);\n    }\n    return CY + R + (s.winding && t1.hv === 'D' ? 76 : 30);\n  }\n\n  // ---- the redraw ----\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, o = last.o, s = S(), ask = askOf(), pair = !!s.pair;\n    var t1 = withHv(parse(s.code), p.hv), t2 = parse(p.code2);\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var g = add(svg, 'g', {});\n    var left = pair ? drawPair(g, t1, t2, o, ask) : drawWindings(g, t1, ask);\n    var right = drawClock(g, s, o, ask, pair, t1);\n    svg.setAttribute('viewBox', '0 0 560 ' + Math.ceil(Math.max(left, right) + 4));\n    var words = pair ? 'Two transformers, ' + o.code1 + ' and ' + codeOf(t2) + ', on one LV busbar. On the clock their LV arrows sit ' + K.fmt(o.apart) + '° apart.'\n      : 'The windings of a ' + (ask === 'code' ? 'transformer' : o.code1 + ' transformer') + '. On the clock face the HV arrow is at 12' + (ask === 'hour' ? '; where the LV arrow points is the question.' : ' and the LV arrow at ' + hourName(o.n1) + '.');\n    svg.setAttribute('aria-label', words);\n  }\n\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), want = s.controls || (s.pair ? ['code2'] : ['hv']);\n    vis(cHv, want.indexOf('hv') >= 0 && ask !== 'hour' && ask !== 'code' && ask !== 'shift');\n    vis(cCode2, want.indexOf('code2') >= 0 && !!s.pair && ask !== 'gap' && ask !== 'apart');\n    card.controls.style.display = [cHv, cCode2].some(function (c) { return c.el.style.display !== 'none'; }) ? '' : 'none';\n    card.readouts.style.display = 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = { Vln: lesson.Vln || 230 };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 340', width: '100%', role: 'img', 'aria-label': 'A transformer\\'s windings and its vector group clock face' });\n    card.fig.appendChild(svg);\n    cHv = K.choice({ id: 'hv', label: 'HV side joined in', options: [{ value: 'Y', label: 'Star' }, { value: 'D+', label: 'Delta, L1–L2' }, { value: 'D-', label: 'Delta, L1–L3' }], value: 'Y', into: card.controls });\n    cCode2 = K.choice({ id: 'code2', label: 'T2\\'s vector group', options: ['Yy0', 'Dyn11', 'Dyn1', 'Yd11'].map(function (v) { return { value: v, label: v }; }), value: 'Yy0', into: card.controls });\n    K.model(solve);\n    K.update(function (p, o) {\n      last = { p: p, o: o };\n      if (shown1 == null || card.asking()) { shown1 = o.lead1; shown2 = o.lead2; }\n      arrange(); draw();\n    });\n    // The LV arrows swing to a new hour at an hour per half second.\n    anim = K.anim({\n      button: false, autoplay: true,\n      step: function (dt) {\n        if (!last) return;\n        var moved = false;\n        [['lead1', 1], ['lead2', 2]].forEach(function (k) {\n          var cur = k[1] === 1 ? shown1 : shown2, tgt = last.o[k[0]];\n          if (cur == null || Math.abs(cur - tgt) < 0.01) return;\n          var nx = Math.abs(tgt - cur) <= 60 * dt ? tgt : cur + Math.sign(tgt - cur) * 60 * dt;\n          if (k[1] === 1) shown1 = nx; else shown2 = nx;\n          moved = true;\n        });\n        if (moved) draw();\n      },\n    });\n\n    var at2 = function (hv, code2) { return solveWith('Yyn0', { hv: hv, code2: code2 || 'Yy0' }); };\n    K.check('Each hour on the clock is 360° ÷ 12 = 30°', function () { return K.near(360 / 12, 30, 1e-12); });\n    K.check('From Yyn0, rejoining the HV side in delta across L1–L2 gives Dyn11 (LV 30° ahead); across L1–L3 gives Dyn1 (30° behind)', function () {\n      var y = at2('Y'), d1 = at2('D+'), d2 = at2('D-');\n      return y.n1 === 0 && y.code1 === 'Yyn0' && d1.n1 === 11 && d1.code1 === 'Dyn11' && d1.lead1 === 30 && d2.n1 === 1 && d2.code1 === 'Dyn1' && d2.lead1 === -30;\n    });\n    K.check('Yd11 puts LV 30° ahead and Dd0 none: each code\\'s drawing gives back its own clock number', function () {\n      return ['Yyn0', 'Yy0', 'Dyn11', 'Dyn1', 'Dy11', 'Dy1', 'Yd11', 'Yd1', 'Dd0'].every(function (c) { return codeOf(parse(c)) === c; }) && lead(parse('Yd11')) === 30 && lead(parse('Dd0')) === 0;\n    });\n    K.check('Dyn11 beside Yy0: 30° apart, so 2 × sin 15° × 230 ≈ 119 V; beside Dyn1: 60° apart, 230 V; matched: 0 V', function () {\n      return Math.abs(at2('D+', 'Yy0').gap - 119.06) < 0.01 && Math.abs(at2('D+', 'Dyn1').gap - 230) < 1e-9 && at2('D+', 'Dyn11').gap < 1e-9 && at2('D+', 'Dyn1').apart === 60;\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!cHv) return;\n    cHv.set(hvKey(parse(state.code)), true);\n    cCode2.set(state.code2 || 'Yy0', true);\n    shown1 = null; shown2 = null;\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: clock\n// Lesson i6: Three-phase transformers and vector groups. The clock shows L1 only. 230 V from line to neutral is the\n// lesson's example voltage for the gap between two transformers' LV supplies (119 V at 30° apart, 230 V at 60°).\nconst LESSON = { Vln: 230 };\nconst STEPS = [\n  { name: 'Read the letters', mode: 'explore', section: 1,\n    text: 'How do you know how a transformer\\'s windings are joined? Read its code, its [[vector group]]. A capital letter is the high-voltage side, HV. A small letter is the low-voltage side, LV. D means delta, Y means star, and n means a neutral comes out.\\n\\nPick Delta, L1–L2. Watch the capital letter change to D.',\n    read: 'How do you know how a transformer\\'s windings are joined? Read its code, its [[vector group]]. A capital letter is the high-voltage side, HV. A small letter is the low-voltage side, LV. D means delta, Y means star, and n means a neutral comes out.\\n\\nJoin the HV side in delta, and the capital letter becomes D.',\n    state: { code: 'Yyn0', shift: false, controls: ['hv'] },\n    still: { hv: 'D+' },\n    foot: 'Only D, Y and n are drawn here. Other letters exist, such as z for a zigzag winding.' },\n\n  { name: 'Name the windings', mode: 'quiz', section: 1,\n    task: 'Which code matches these windings? Check how each side is joined, and look for an n.',\n    state: { code: 'Yd11', shift: false, wedge: false, ask: 'code', controls: [] },\n    options: [\n      { label: 'Yd11', right: true, why: 'Right. The HV windings on top meet at a star point, so Y. The LV windings run end to end, so d, with no n.' },\n      { label: 'Dy11', why: 'That swaps the two sides. The capital letter is the HV side, drawn on top. Its windings meet at a star point, so it is Y, not D.' },\n      { label: 'Dyn11', why: 'That swaps the sides and adds a neutral. The HV side on top is in star, so its letter is Y. The LV side is in delta, and a delta has no star point, so no n.' },\n    ],\n    why: '1. The HV windings on top meet at a star point: **Y**.\\n2. The LV windings run end to end, with no n: **d**.\\n3. The LV arrow points at 11: **Yd11**.',\n    foot: 'A delta has no star point, so a delta side never has an n.' },\n\n  { name: 'Why delta turns the LV side', mode: 'explore', section: 2,\n    text: 'Pick Delta, L1–L2 for the HV side. The LV arrow swings from 12 to 11. Why?\\n\\nThe arrow at 12 is L1\\'s HV voltage to neutral. The two windings on one leg share one flux, so they keep in step. In delta, each HV winding sits across two lines. So it carries a line voltage: the dashed arrow. You know from star that a line voltage sits 30° from a line-to-neutral voltage. The LV side is still in star, so its winding carries its line-to-neutral voltage. That keeps in step with the dashed arrow, so the LV arrow turns 30° too.',\n    read: 'Join the HV side in delta, across L1 and L2. The LV arrow swings from 12 to 11. Why?\\n\\nThe arrow at 12 is L1\\'s HV voltage to neutral. The two windings on one leg share one flux, so they keep in step. In delta, each HV winding sits across two lines. So it carries a line voltage: the dashed arrow. You know from star that a line voltage sits 30° from a line-to-neutral voltage. The LV side is still in star, so its winding carries its line-to-neutral voltage. That keeps in step with the dashed arrow, so the LV arrow turns 30° too.',\n    state: { code: 'Yyn0', winding: true, shift: false, controls: ['hv'] },\n    still: { hv: 'D+' },\n    foot: 'Rejoined in delta, a real HV winding gets √3 times the voltage it had in star. Here the LV arrow keeps its length, to show only the turn.' },\n\n  { name: 'The clock face', mode: 'explore', section: 3,\n    text: 'How big is the shift? Read it off a clock. L1\\'s HV voltage to neutral is the arrow at 12. A delta side has no neutral, so take the voltage a star point there would give. The [[clock number]] in the code is the hour where L1\\'s LV arrow points.\\n\\nEach hour is 360° ÷ 12 = 30°. The rule: `shift = clock number × 30°`. Clockwise from 12 means behind. Yy0 gives 0 × 30° = **0°**.',\n    state: { code: 'Yy0', controls: [] },\n    foot: 'Phasor arrows turn anticlockwise. So an arrow clockwise of another gets to each point later: it lags.' },\n\n  { name: 'Dyn11 by the rule', mode: 'quiz', section: 3,\n    task: 'This transformer is Dyn11. By the rule, how many degrees does its LV side lag the HV side?',\n    state: { code: 'Dyn11', wedge: false, ask: 'shift', controls: [] },\n    answer: { value: 330, unit: '°', decimals: 0, slips: [\n      { value: 11, why: 'That reads the hour as degrees. The 11 is an hour on the clock, and each hour is 30°. So multiply: 11 × 30°.' },\n      { value: 30, why: 'That is the short way round, and it runs ahead, not behind. The rule counts clockwise from 12, and clockwise means behind. So multiply: 11 × 30°.' },\n      { value: 0, why: 'That is Yy0\\'s shift. Here the LV arrow points at 11, so the clock number is 11, not 0.' },\n    ] },\n    hint: 'Use the rule: shift = clock number × 30°. The clock number is 11.',\n    why: '1. Write the rule: shift = clock number × 30°.\\n2. Put in the number: shift = 11 × 30°.\\n3. Multiply: shift = **330°**, behind.',\n    foot: 'Dyn11 is the most common group. It is widely used in power networks.' },\n\n  { name: 'Dyn11 the short way', mode: 'explore', section: 4,\n    text: 'Is there a shorter way to say 330° behind?\\n1. Read the letters: D is HV in delta. yn is LV in star, with a neutral.\\n2. Find the hour: 11.\\n3. Count back to 12: 12 − 11 = 1 hour.\\n4. Turn it into degrees: 1 × 30° = **30° ahead**.\\nA full turn is 360°. 330° behind is 30° short of a full turn, so it lands on 30° ahead.',\n    state: { code: 'Dyn11', controls: [] },\n    foot: 'For any hour past 6, counting back to 12 is the shorter way.' },\n\n  { name: 'Now you: Dyn1', mode: 'quiz', section: 4,\n    task: 'Now you: this one is Dyn1. How far is its LV side from the HV side, and which way?',\n    state: { code: 'Dyn1', ask: 'shift', controls: [] },\n    options: [\n      { label: '30° behind', right: true, why: 'Right. The hour is 1, so 1 × 30° = 30°. The arrow sits clockwise of 12, so it lags.' },\n      { label: '30° ahead', why: 'That treats Dyn1 like Dyn11. Counting back to 12 is only for hours past 6. At 1 o\\'clock the arrow sits clockwise of 12, and clockwise means behind.' },\n      { label: '330° behind', why: 'That is Dyn11\\'s shift, 11 × 30°. Here the clock number is 1. So the rule gives 1 × 30° = 30°.' },\n      { label: '1° behind', why: 'That reads the hour as degrees. The 1 is an hour on the clock, and each hour is 30°.' },\n    ],\n    why: '1. Use the rule: shift = 1 × 30° = 30°.\\n2. The arrow sits clockwise of 12, so the LV side is **30° behind**.',\n    foot: 'Dyn1 and Dyn11 share their letters. Only the clock number tells them apart.' },\n\n  { name: 'Two on one busbar', mode: 'explore', section: 5,\n    text: 'When can two transformers share one load? Both HV sides join one supply. Both LV sides join one busbar. So the two LV windings and the busbar make a closed loop.\\n\\nIf the two LV voltages differ, the difference drives a [[circulating current]] round that loop. It flows even with no load. Here both are Dyn11. Their LV arrows sit together, so nothing drives a current round the loop.',\n    state: { pair: true, code: 'Dyn11', code2: 'Dyn11', controls: [] },\n    foot: 'One line in the diagram stands for all three. The clock shows L1 only.' },\n\n  { name: 'A mismatch, worked', mode: 'explore', section: 6,\n    text: 'Now T2 is a Yy0 with the same ratio. Say each gives 230 V from line to neutral. Their arrows sit 30° apart. The two arrows and the red gap make a triangle.\\nCut it down the middle into two right-angled halves. In each half, a 230 V arrow is the long side, H. Half the gap sits opposite the 15° angle, so it is O.\\n1. Cover O in SOH: half the gap = sin 15° × 230.\\n2. Half the gap = 0.259 × 230 = 59.6 V.\\n3. Double it: gap = 2 × 59.6 = **119 V**.',\n    state: { pair: true, code: 'Dyn11', code2: 'Yy0', controls: [] },\n    foot: 'That 119 V drives the circulating current. Only the two transformers\\' windings hold it back.' },\n\n  { name: 'Now you: beside a Dyn1', mode: 'quiz', section: 6,\n    task: 'Now you: T2 is a Dyn1 with the same ratio. Each gives 230 V from line to neutral. Their arrows sit 60° apart. What voltage is the gap?',\n    state: { pair: true, code: 'Dyn11', code2: 'Dyn1', ask: 'gap', controls: [] },\n    answer: { value: 230, unit: 'V', decimals: 0, slips: [\n      { value: 119, why: 'That is the gap for arrows 30° apart. These sit 60° apart, so half the angle is 30°. Use sin 30°, which is 0.5.' },\n      { value: 115, why: 'That is half the gap: sin 30° × 230. The triangle was split in two, so double it.' },\n      { value: 0, why: 'That trusts the matching letters. Both are Dyn, but one arrow sits at 11 and the other at 1. So there is a gap.' },\n      { value: 460, why: 'That adds the two 230 V arrows, as if they pointed opposite ways. They sit 60° apart. Halve the angle and use SOH.' },\n    ] },\n    hint: 'Half the angle is 30°. Half the gap = sin 30° × 230. Then double it.',\n    why: '1. Halve the angle: 60° ÷ 2 = 30°.\\n2. Half the gap = sin 30° × 230 = 0.5 × 230 = 115 V.\\n3. Double it: gap = 2 × 115 = **230 V**.\\nA full 230 V drives current round the loop.\\nShortcut: two 230 V arrows 60° apart make a triangle with three 60° angles. So all three sides are 230 V.',\n    foot: 'Both have the same ratio and size, so only the clock numbers differ.' },\n\n  { name: 'Before you parallel', mode: 'synthesise', section: 6,\n    text: 'Pick T2\\'s code and watch the gap. The same clock number gives no gap and no circulating current. A different one gives a large current, with only the windings to hold it back. A Yd11 points at 11 too, so it shows no gap. The safe rule is still the same vector group.\\n\\nBefore you parallel two transformers, check:\\n1. the same voltage ratio;\\n2. the same vector group, with the same clock number;\\n3. the same phase sequence, and matched impedance;\\n4. the larger rating under 3 times the smaller.',\n    read: 'The same clock number gives no gap and no circulating current. A different one gives a large current, with only the windings to hold it back. A Yd11 points at 11 too, so it shows no gap. The safe rule is still the same vector group.\\n\\nBefore you parallel two transformers, check:\\n1. the same voltage ratio;\\n2. the same vector group, with the same clock number;\\n3. the same phase sequence, and matched impedance;\\n4. the larger rating under 3 times the smaller.',\n    state: { pair: true, code: 'Dyn11', code2: 'Dyn11', controls: ['code2'] },\n    still: { code2: 'Yy0' },\n    foot: 'The vector group is on each transformer\\'s rating plate.' },\n\n  { name: 'Which can share the busbar?', mode: 'quiz', section: 6,\n    task: 'T1 is a Dyn11. Which second transformer can share its LV busbar?',\n    // The question is about a second transformer, which is not drawn: nothing on the canvas is hidden.\n    state: { code: 'Dyn11', ask: 'none', controls: [] },\n    options: [\n      { label: 'A Dyn11 with the same ratio', right: true, why: 'Right. Same ratio, same letters, same clock number. Their LV arrows sit together, so no current circulates.' },\n      { label: 'A Dyn1 with the same ratio', why: 'The letters match, but the clock numbers do not. Its LV arrow sits at 1, 60° from T1\\'s at 11. That leaves 230 V to drive current round the loop.' },\n      { label: 'A Yy0 with the same ratio', why: 'Its LV arrow sits at 12, 30° from T1\\'s at 11. That gap is 119 V. Only the windings hold back the current it drives.' },\n      { label: 'A Dyn11 with another ratio', why: 'The clock numbers match, so the arrows point the same way. But another ratio gives another LV voltage. The difference still drives a circulating current.' },\n    ],\n    why: 'The ratio and the clock number must both match. Only **a Dyn11 with the same ratio** does.',\n    foot: 'It would also need the same phase sequence and matched impedance.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "The vector group clock face",
+  "brief": "The one thing you should see is the LV arrow move to 11 o'clock when you switch HV to delta.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Each hour on the clock is 360° ÷ 12 = 30°",
+     "ok": true
+    },
+    {
+     "label": "From Yyn0, rejoining the HV side in delta across L1–L2 gives Dyn11 (LV 30° ahead); across L1–L3 gives Dyn1 (30° behind)",
+     "ok": true
+    },
+    {
+     "label": "Yd11 puts LV 30° ahead and Dd0 none: each code's drawing gives back its own clock number",
+     "ok": true
+    },
+    {
+     "label": "Dyn11 beside Yy0: 30° apart, so 2 × sin 15° × 230 ≈ 119 V; beside Dyn1: 60° apart, 230 V; matched: 0 V",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "hv",
+    "code2"
+   ],
+   "readouts": [],
+   "outputs": [
+    "n1",
+    "lead1",
+    "n2",
+    "lead2",
+    "apart",
+    "gap",
+    "code1"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Read the letters",
+      "Name the windings",
+      "Why delta turns the LV side",
+      "The clock face",
+      "Dyn11 by the rule",
+      "Dyn11 the short way",
+      "Now you: Dyn1",
+      "Two on one busbar",
+      "A mismatch, worked",
+      "Now you: beside a Dyn1",
+      "Before you parallel",
+      "Which can share the busbar?"
+     ],
+     "value": 0
+    },
+    {
+     "id": "hv",
+     "kind": "choice",
+     "label": "HV side joined in",
+     "options": [
+      "Y",
+      "D+",
+      "D-"
+     ],
+     "labels": [
+      "Star",
+      "Delta, L1–L2",
+      "Delta, L1–L3"
+     ],
+     "value": "Y",
+     "index": 0,
+     "shown": true
+    },
+    {
+     "id": "code2",
+     "kind": "choice",
+     "label": "T2's vector group",
+     "options": [
+      "Yy0",
+      "Dyn11",
+      "Dyn1",
+      "Yd11"
+     ],
+     "labels": [
+      "Yy0",
+      "Dyn11",
+      "Dyn1",
+      "Yd11"
+     ],
+     "value": "Yy0",
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc5",
+     "answer": 330,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc10",
+     "answer": 230,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 4
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:48:33.875Z",
+  "applied": [
+   {
+    "path": "practice.text",
+    "problem": "It says any mismatch drives a large current round the pair, but only a wrong ratio, clock number or phase sequence does; a poor impedance or size match makes one transformer carry more than its share."
+   },
+   {
+    "path": "interactive.ignores",
+    "problem": "\"Changes its voltage by √3\" can read as adding √3 volts; rejoining the HV side from star to delta puts √3 times the voltage across each winding."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

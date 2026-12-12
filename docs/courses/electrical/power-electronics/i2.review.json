@@ -1,0 +1,82 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 5,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 2 (STEPS[1] 'Fully off'), section",
+   "problem": "This gives the answer away. The step is tagged section 2, and explain part 2, in view beside it, says 'The transistor acts as an open switch, so the whole supply sits across it.' The right option is 'All 24 V'.",
+   "fix": "section: 1. Part 1 (the contactor, the leads) does not say it, so the step becomes a prediction, and step 3 (section 2) then states it. The steps still follow the parts in order (1, 1, 2, 2, ...)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 4 (STEPS[3] 'Cool when fully on'), foot and section",
+   "problem": "The answer is given away twice while the question is open. The foot reads 'Fully on, a bipolar transistor drops about 0.2 V. Its datasheet gives the real figure.', and the right option is 'Almost no volts sit across it'. Explain part 3, in view beside it (section 3), also says 'Fully on, the voltage is tiny. So P is small, even with a big current.'",
+   "fix": "section: 2. Part 2 gives the 0.2 V fact but not the link to heat, and the heat rule then arrives on step 5 with part 3, so this becomes predict, then rule. foot: 'The same circuit, with the drive fully on.' The 'typical' note moves to step 3's words (next finding)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2] 'Off, on, or part-way'), text and read",
+   "problem": "'The transistor still drops about 0.2 V.' is a typical value but is not named as one here. Its only label as typical was the step 4 foot, which finding 2 removes.",
+   "fix": "In text and read, replace 'The transistor still drops about 0.2 V.' with 'The transistor still drops a little, typically 0.2 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 1 to 3 (STEPS[0] to STEPS[2]), the heat graph",
+   "problem": "From step 1 the right of the picture shows 'transistor heat (W)' as an arch, with a moving dot. No words mention it until step 5. Dan is told to watch the current and sees a heat curve he has not been given.",
+   "fix": "step 1 foot: 'A 24 V DC supply feeds a 12 Ω heater. The curve on the right is the transistor's heat.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 4 and 6 (STEPS[3], STEPS[5]), canvas glow",
+   "problem": "Fully on, the transistor's heat is 0.4 W, 3% of the 12 W peak. The glow is drawn at fill-opacity 0.25 + 0.75 × share, so it still shows a clear amber circle while the words say 'Yet it stays cool.' The glow's floor makes 0.4 W look like a quarter of the peak.",
+   "fix": "Canvas, for the fixer (device.js drawSwitch): draw the glow at fill-opacity 0.75 × warmT with no 0.25 floor, or draw it only when warmT > 0.05. Then fully on shows no glow and part-way still glows strongly."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5] 'A MOSFET'), text and read",
+   "problem": "'Fully on, it acts as a small resistor, here 0.1 Ω. So its heat is P = I² × R.' skips the link: it is the heat in any resistor, which Dan knows from cables.",
+   "fix": "Replace 'So its heat is `P = I² × R`.' with 'So its heat is `P = I² × R`, as for any resistor.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'Switch, never hold'), text and read",
+   "problem": "Two gaps. 'Can shed only 5 W' uses 'shed', not a plain word, and does not say the heat goes into its heatsink. The step asks 'Why not hold it part-way, to turn the heater down?' and gives the reason but never says what to do instead. A tired electrician is left asking how the heater gets turned down then. Lesson 5 opens on this exact question, so one line here is enough (source 103: the average is the full voltage times the share of time on).",
+   "fix": "text: 'Why not hold it part-way, to turn the heater down? Because the part-way heat is wasted. Instead, flick it fully on and off fast. The share of time it is on sets the power.\\n\\nSay this transistor can get rid of only 5 W of heat, an example figure. Slide the drive: it stays out of the red only near fully off and fully on. Each changeover crosses the red for a moment. That brief heat is the [[switching loss]].' read: the same, with 'Slide the drive: it' replaced by 'It' and switching loss without the brackets. Re-measure; the step is 488 px now."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8]), foot",
+   "problem": "'Run fully on or fully off, a switching design can be over 90% efficient.' has a dangling start: the switch runs fully on or off, not the design.",
+   "fix": "foot: 'With its switch fully on or fully off, a switching design can be over 90% efficient.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "'On one step, a red zone shades the graph above 5 W' is stale. The red zone is on the last two steps (STEPS[8] and STEPS[9]).",
+   "fix": "Replace 'On one step, a red zone' with 'On the last two steps, a red zone'."
+  },
+  {
+   "severity": "polish",
+   "where": "practice (the ee-switch-loss drills)",
+   "problem": "The Practice tab draws on ee-switch-loss (app/src/js/56-drill.js), which is wider than this lesson. Level 1 can ask about an IGBT or a thyristor (lesson 3). Level 2 can ask about a switch 'on for D% of each cycle', and level 3 a linear regulator and a buck converter (lesson 5). Dan meets those words here before they are taught.",
+   "fix": "Give this lesson a lesson-sized skill, or limit ee-switch-loss by level. Level 1: 'A MOSFET' and 'A saturated transistor' only. Level 2: the MOSFET on-resistance case only. Level 3: the part-way heater (supply, heater ohms and the volts across the transistor given; find the current by the VIR triangle, then the heat by the P = V × I triangle), as on step 8. Keep the duty-cycle and buck parts for lesson 5's ee-dcdc."
+  },
+  {
+   "severity": "polish",
+   "where": "canvas (lit state, switch view)",
+   "problem": "The words rely on seeing current on steps 1 ('watch the current') and 3 (the V and I bars). In light mode the lit wire and transistor look like the unlit ink. Dan can still tell from the current readout, the I bar, the heater's shading and the small arrowheads.",
+   "fix": "Apply the planned canvas fix (pale --k-fill1 halo under a heavier --k-accent2 line). No card change needed."
+  }
+ ],
+ "summary": "A strong lesson. The contactor opens it, then the three states and P = V × I, so Dan sees why a switch runs cool fully on or fully off and hot part-way. The arch of heat against drive, with the V, I and P bars, shows the cause directly. The power triangle is drawn with P covered, VIR is used by covering I, and the MOSFET's I² × R is rightly kept off the triangle. The 12 W half-way example is numbered and written again after each step. The now-you on 2.4 V (4.32 W) is not worked in the panel, and its slips name real mistakes. The 5 W limit is named as an example, the 90% is cited, and the safety foot (a live, hot tab and heatsink) is right. Two blocking points, both answers given away: step 2's 'All 24 V' is stated in part 2 beside it (fix: tag it section 1), and step 4's 'almost no volts' is in its own foot and in part 3 beside it (fix: tag it section 2, new foot). The rest is polish: the heat graph appears before any words name it; a faint glow at fully on contradicts 'stays cool'; step 9 never says how to turn the heater down instead; and the Practice drills reach into IGBTs, duty cycle and buck converters. Every step measures under 650 px (largest 639 px with the Why? open). On the lit state: Dan can tell current flows from readouts, bars and shading, not from the wire colour."
+}

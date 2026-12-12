@@ -1,0 +1,82 @@
+{
+ "scores": {
+  "plain_words": 4,
+  "idea_lands": 4,
+  "why_complete": 3,
+  "canvas_shows_cause": 4,
+  "trade_comparison_honest": 5,
+  "nothing_invented": 4,
+  "reads_as_pleasure": 4,
+  "broken_down": 4,
+  "blueprint": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 1 (STEPS[0], 'Two losses'), text",
+   "problem": "The two key behaviours are stated with no why. 'It stays the same at any load' gives no reason, and it is also too absolute: the lesson says 'practically'. The reason is that the supply voltage sets the core's flux. 'It grows with the load squared' gives no reason either: the copper loss is I² × R. The step also never asks him to use the load slider or says which graph to watch, while an efficiency graph and its working line, not yet taught, sit above the losses.",
+   "fix": "Text: 'Where does a transformer\\'s lost power go? Into heat, in two places.\\n\\nThe core heats up, from hysteresis and eddy currents. That is the [[iron loss]]. The supply voltage sets the core\\'s flux, so the iron loss stays about the same at any load. The windings heat up too. That is the [[copper loss]], I² × R. So it grows with the load current squared.\\n\\nThe rule: `copper loss = x² × full-load copper loss`. Here x is the share of full load, so half load is x = 0.5. Slide the load. The iron line stays flat, and the copper curve climbs.' (About 560 px, under 650.)"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 3 (STEPS[2], 'The open-circuit test'), text; also STEPS[1] why and STEPS[3] text",
+   "problem": "A missing link: why does the wattmeter read a loss at all? The card never says that nothing comes out, so every watt going in is loss. It appears only in the why of a wrong option ('Nothing, as no power comes out'), which he does not see if he picks right. The short-circuit step has the same gap. The panel has both ('Nothing comes out of the open winding, so every watt going in is lost as heat'; 'The short delivers no power, so every watt going in is loss').",
+   "fix": "STEPS[2] text: open with 'Nothing comes out of the open winding. So every watt going in is lost as heat.' and then 'Rated voltage gives the normal flux, ...' as now. STEPS[1] why: open with 'Nothing comes out, so every watt going in is loss.' STEPS[3] text and read: start the second paragraph with 'The link delivers no power, so every watt going in is loss. Full current gives ...'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2], 'The open-circuit test'), text",
+   "problem": "'Take it as 5% of the rated 87 A.' Which rated current, and that 5% is assumed, are left for him to guess.",
+   "fix": "'Only the no-load current flows, 4.35 A. That is 5% of the 115 V winding\\'s rated current, 87 A, an example figure.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (STEPS[3], 'The short-circuit test'), foot",
+   "problem": "'At 5%, full voltage would drive about 20 times rated current.' 'At 5%' reads twice: 5% of what?",
+   "fix": "'Safety: never use full voltage here. If 5% of rated voltage drives rated current, full voltage drives about 20 times it.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5], 'Efficiency from the losses'), text",
+   "problem": "It jumps from 'output ÷ input' to 'output ÷ (output + iron + copper)' without saying that the input is the output plus the losses.",
+   "fix": "'So use the two test readings instead. The input is just the output plus the two losses: `efficiency = output ÷ (output + iron + copper)`. The working under the graphs follows the load slider.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7], 'Worked: full load'), text",
+   "problem": "'4. Divide: efficiency = 97.1%.' skips the fraction 0.971. The next question's 0.975 slip, 'that is the efficiency as a fraction', needs him to have seen it.",
+   "fix": "'4. Divide: efficiency = 0.971, or **97.1%**.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 9 (STEPS[8], 'Now you: three-quarter load'); canvas/circuit.js drawTest and drawGraphs",
+   "problem": "The answer's working is given away before he answers. While the question is open, the working line under the graphs reads 'efficiency = 7,500 ÷ (7,500 + 60 + 135) = ?'. The copper loss at 75% load, 0.75² × 240 = 135 W, is the step the question exists to test, and the copper dot on the loss graph shows it too. Only the final division is left, and the 96.9 slip (copper loss scaled in a straight line) can no longer happen.",
+   "fix": "In circuit.js, treat ask 'eff' like 'Pcu' for the copper term: `cuT = (ask === 'Pcu' || ask === 'eff') ? '?' : watts(o.cu)` in drawTest, and `hideCu = ask === 'Pcu' || ask === 'eff' || hideLoss` in drawGraphs. The line then reads 'efficiency = 7,500 ÷ (7,500 + 60 + ?) = ?'; the output is given in the foot anyway. Only this step asks 'eff', so nothing else changes."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10], 'Voltage regulation'), text and foot",
+   "problem": "'So the full-load voltage is lower than the no-load voltage' is too absolute: the lesson says 'tends to be lower', and the fall depends on the load's power factor. 'Some divide ... others ...' does not say who. The rule is never written in one line. The foot's 'Lower is not always better' does not say lower what.",
+   "fix": "Text: 'How much does the output voltage fall under load? The load current flows through R and X in series. Their drops grow with the load. So the full-load voltage is usually lower than the no-load voltage.\\n\\nThat fall, as a percentage, is the [[voltage regulation]]. Two rules are in use: `fall ÷ no-load voltage × 100` and `fall ÷ full-load voltage × 100`. So check which one a figure uses.' Foot: 'A lower regulation is not always better: some transformers have a high impedance on purpose, to keep fault currents down.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 11 and 12 (STEPS[10], STEPS[11]), canvas: 'draws 1.14 A'",
+   "problem": "The core branch reads 'draws 1.14 A', but the card never explains it. The reason (5% of the rated 22.7 A, seen from the 440 V side) is only in a code comment and in whatAmILookingAt. Dan saw 'draws 1 A' on the same picture in the last lesson, so he will wonder why it changed. The figure plays no part in regulation.",
+   "fix": "In circuit.js drawEq, draw the core current only when values are shown: `if (s.values !== false) coreAmps(labels, ask, ...)`. Only these two steps set values: false. Or, if it stays, add to STEPS[11].foot: 'The core branch\\'s 1.14 A is the no-load current, 5% of the rated 22.7 A, seen from the 440 V side.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 2 to 5 (STEPS[1] to STEPS[4]), canvas layout",
+   "problem": "With the graphs off, one bench is drawn at about half the column's width, at the top. Below it the right column is empty. It is readable, but small next to a long question.",
+   "fix": "In drawTest, when graph is false and one bench shows, wrap it in a `transform=\"translate(…) scale(1.4)\"` group, or widen the viewBox crop to the bench, so it fills the column."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "'Each bench shows a ? for which loss it reads, until you answer.' Only the open-circuit bench is ever asked. The short-circuit bench is named as soon as it appears.",
+   "fix": "'The open-circuit bench shows a ? for which loss it reads, until you answer. The short-circuit bench is named when it first appears.'"
+  }
+ ],
+ "summary": "A sound lesson with a strong canvas. He turns the short-circuit voltage up from 0 V and watches the amps and watts climb to 22.7 A and 240 W. The load slider moves a marker along a flat iron line, a rising copper curve and a gentle efficiency peak at half load. Safety is right: the open winding is marked live at 440 V, the short-circuit test starts from zero, and full voltage would drive about 20 times rated current (1 ÷ 0.05). The 90 to 100% efficiency scale is explained in step 1's foot, where the curve starts off the bottom near no load. Every number checks: 87 A, 4.35 A, 22.7 A, 5.5 V giving 15 W, 97.1%, 97.7%, three-quarter load 97.5% (7,500 ÷ 7,695), 1.14 A, and 115 V to 111 V giving 3.5% (3.6% on the full-load basis). Regulation is taught honestly as two definitions in use, and the regulation steps on the simple circuit with values hidden are acceptable. Copper loss, x² and efficiency are rules with no triangles. The 440 V to 115 V transformer stays a plain example. All cards are under 650 px (tallest 627 px). Judged acceptable: the half-load peak can be seen on the step 1 and step 6 graphs before 'Where is it best?', but the curve is nearly flat from 40 to 100% and the copper/iron crossing needs the rule to read, so it is not given away. Blocking: the three-quarter-load question's working line hands him the 135 W copper loss, the step it tests. Step 1 states 'stays the same' and 'grows with the load squared' with no why. The tests never say that every watt going in is loss. Polish: input = output + losses, 0.971 before 97.1%, 'usually lower' and the regulation rules in one line, the unexplained 1.14 A, and small lone benches."
+}

@@ -1,0 +1,336 @@
+{
+  "iid": "i7",
+  "title": "Special transformers",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-ct"
+  ],
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the CT secondary voltage shoot up when you open it on a live line.",
+    "title": "Autotransformer, CT and VT bench",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nThe first steps show an autotransformer. One 200 V winding sits on a core, with a tap halfway along at 100 V. The supply feeds the whole winding. A 2,000 VA load hangs between the tap and the bottom end. Arrows show the current in each part. 10 A comes from the supply into the top half. 20 A goes out to the load. The bottom half carries the 10 A difference, because current in equals current out at the tap.\n\nThe middle steps show a current transformer. A line passes once through a ring-shaped core. A secondary of 1,000 turns is wound on the ring and wired to an ammeter. A shorting link sits across the secondary terminals. A slider sets the line current, and the ammeter reads it divided by 1,000. Arrows in the core show the line's flux and the secondary's flux, which opposes it. A bar shows the flux left in the core. A trace shows the secondary voltage.\n\nA button opens the secondary circuit. With it closed, the two fluxes nearly cancel. So the core flux stays small, and so does the voltage. Open it, and the secondary current stops. Nothing opposes the line's flux, so the core saturates. Each time the line current passes through zero, the flux flips over fast. So the voltage trace jumps to tall, sharp peaks. Set the line current to zero first, and opening the secondary does nothing. With no line current, there is no flux to drive. Close the shorting link first, and the ammeter can come off with the voltage still small.\n\nThe last steps show a voltage transformer across two lines. It steps the line voltage down to 115 V for a voltmeter. Fuses sit in its secondary.",
+    "ignores": "The open-circuit voltage trace is a sketch. Its peaks are drawn tall, but their real height depends on the CT and the line current. The flux arrows are a sketch too. The CT is drawn as ideal. A real one needs a little magnetising current, so its secondary current is a little below the ratio. The autotransformer is drawn with no losses, so power in equals power out exactly. The line current is drawn as a pure sine wave.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Autotransformer supply voltage, in volts",
+        "value": 200,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Autotransformer tap voltage, in volts",
+        "value": 100,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Example load, in VA",
+        "value": 2000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load current, in amps",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Supply current, in amps",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Current in the top half, in amps",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Current in the bottom half, in amps",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "VA handled by each half",
+        "value": 1000,
+        "kind": "computed"
+      },
+      {
+        "label": "VA in each winding of an ordinary transformer",
+        "value": 2000,
+        "kind": "computed"
+      },
+      {
+        "label": "CT line current in the example, in amps",
+        "value": 1000,
+        "kind": "constant",
+        "source": 16
+      },
+      {
+        "label": "CT primary turns, the line passing once",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "CT secondary turns",
+        "value": 1000,
+        "kind": "constant",
+        "source": 16
+      },
+      {
+        "label": "CT secondary current, in amps",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Standard CT secondary currents, in amps",
+        "value": "1 or 5",
+        "kind": "constant",
+        "source": 14
+      },
+      {
+        "label": "VT secondary voltage, in volts",
+        "value": "115 or 120",
+        "kind": "constant",
+        "source": 23
+      },
+      {
+        "label": "VT voltage drawn on the bench, in volts",
+        "value": 115,
+        "kind": "constant",
+        "source": 23
+      },
+      {
+        "label": "Time a VT must survive a short, in seconds",
+        "value": 1,
+        "kind": "constant",
+        "source": 26
+      },
+      {
+        "label": "Example CT ratio, primary amps",
+        "value": 200,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example CT ratio, secondary amps",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example CT ratio",
+        "value": 40,
+        "kind": "computed"
+      },
+      {
+        "label": "Example ammeter reading, in amps",
+        "value": 3.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Line current from that reading, in amps",
+        "value": 140,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Special transformers are the transformer you already know, built for one job. An autotransformer uses one winding for both sides. It saves copper, but its output is not isolated from its supply. A current transformer makes a small copy of a line's current. A voltage transformer makes a small copy of its voltage. Meters and relays read those copies. One rule matters above the rest: never open the secondary of a current transformer while its line is live.\n\n**1. The autotransformer: one winding for both sides**\nWhat if the two windings shared some of their turns? In an ordinary transformer, the windings are linked only by flux, not by wire.[^80] So the output is isolated from the supply.[^11] The control transformer in a starter panel is one of these. It is built to hold its output steady through a brief overload.[^12]\nAn [[autotransformer]] has just one winding. Part of it belongs to both the input and the output.[^1] Take a 200 V winding with a tap halfway. Feed 200 V across the whole winding. Take the output between the tap and the bottom end. It works as a 200 V to 100 V step-down.[^5] Every turn has the same voltage, so half the turns give half the voltage.[^27]\nThe cost: the shared turns wire the output straight to the supply. So there is no isolation.[^2] That limits where you can use one.[^10]\n\n**2. Why it needs less copper: a worked example**\nWhy bother? Part of the winding carries far less current. Say the 200 V to 100 V autotransformer feeds a 2,000 VA load. Use the P = IV triangle: cover I, and I = P ÷ V.\n1. Find the load current: I = 2,000 ÷ 100 = 20 A.\n2. Find the supply current. Power in equals power out:[^34] I = 2,000 ÷ 200 = 10 A.\n3. Find the top half's current. Only the supply current flows there: 10 A.\n4. Find the shared half's current. At the tap, 20 A leaves and 10 A arrives from the top. Current in equals current out, so the shared half gives 20 − 10 = 10 A.[^7]\nSo the shared half carries 10 A, not 20 A. An ordinary transformer's 100 V winding would carry the full 20 A. Wire size follows current, so the shared turns can use thinner copper. Each half handles 100 V × 10 A = 1,000 VA, half the load's 2,000 VA.[^6] The closer the ratio is to 1 to 1, the bigger the saving.[^8]\n\n**3. The current transformer: a big current made small**\nHow does a meter read 1,000 A without 1,000 A going through it? It uses a [[current transformer]], or CT. Its primary sits in series with the line.[^13] Say the primary is the line itself, passing once through a ring-shaped core. The secondary has 1,000 turns. Amps go the other way to turns.[^31]\n1. Write the rule: secondary current = line current × primary turns ÷ secondary turns.\n2. Put in the numbers: secondary current = 1,000 × 1 ÷ 1,000.\n3. Work it out: secondary current = 1 A.[^16]\nCTs usually give 1 A or 5 A out, for the meter or relay.[^14]\nNow the key difference from a power transformer. A power transformer gets a fixed voltage, and its load sets the current. A CT hardly affects the line at all.[^15] So the load out on the line sets the current, and the CT cannot change it. Normally the secondary current's flux opposes the line's flux.[^17] So the core flux stays small, and so does the secondary voltage.\n\n**4. Never open a live CT secondary**\nWhat happens if the secondary circuit opens while the line is live? Take it one step at a time.\n1. The line current carries on. The load sets it, not the CT.[^15]\n2. The secondary current stops. So nothing opposes the line's flux.[^17]\n3. The whole line current now magnetises the core. It saturates, even at a fairly low line current.[^17]\n4. The core stays saturated for most of each half cycle. Near each zero of the line current, the flux flips over in a rush.\n5. From induction, a fast change of flux makes a big voltage in each turn. The secondary has many turns, so it makes very high voltage peaks.[^18]\nThose peaks may not show on an ordinary voltmeter. But they can break down insulation, and they are dangerous to people.[^19] Treat an open secondary as a serious accident.[^20] Even if it is closed again at once, the core may stay magnetised.[^22]\n**The rule: never open-circuit a CT secondary while its line carries current.** To take a meter off, short the secondary first. Then disconnect the meter.[^21]\n\n**5. The voltage transformer: the opposite rule**\nHow does a relay read the voltage of a high-voltage line? It uses a [[voltage transformer]], or VT. A VT sits across the line, in parallel, like a voltmeter. It steps the line voltage down to 115 or 120 V for the meter or relay.[^23] Like any power transformer, its volts scale with its turns.[^27]\nIts danger is the opposite of a CT's. A VT gets a fixed voltage, so a short on its secondary could drive a dangerous current.[^25] So a VT secondary is protected by fuses or an MCB.[^24] A VT must also survive an accidental short for one second.[^26]\nRemember the pair. A CT goes in series: never open its secondary. A VT goes in parallel: never short its secondary, and keep its fuses in.\n\nEach of these still works by a changing flux, so each one needs AC to do its job.\n\n**An autotransformer saves copper but does not isolate, and a live CT secondary must never be opened.[^20]**"
+  },
+  "analogy": {
+    "text": "Think of a piston pump that always pushes the same flow, whatever is in its way. Normally the water runs out through a wide pipe, so the pressure stays low. Shut a valve on that pipe, and the flow has nowhere to go. The pressure climbs until a pipe or seal bursts. A CT's line current is that forced flow. The meter is the wide pipe. Open the secondary, and the voltage climbs until insulation breaks down.",
+    "breaks": "The pump's pressure would keep climbing until something gives. A CT's voltage does not climb steadily. The core saturates, and the voltage comes as sharp peaks each time the current reverses. And the line current flows on in the line. Only the secondary current stops."
+  },
+  "practice": {
+    "text": "**Working on CT circuits: the safe way first**\n- Treat every CT secondary as live while its line carries current.\n- To take a meter or relay off, short the CT secondary first, with its shorting switch or link. Then disconnect the meter.[^21]\n- To put a meter back, connect it first. Then remove the short.\n- Never leave a CT secondary open, even for a moment. The voltage peaks can break down insulation and are dangerous to people.[^19]\n- Textbooks add that a CT secondary is never fused, because a blown fuse would open it.\n- A VT is the other way round. Keep its fuses or MCB in place.[^24] Never short its secondary.\n\n**Rules of thumb:** a CT scales the current by its ratio. A 1,000 to 1 CT turns 1,000 A into 1 A. A VT scales the voltage by its ratio. An autotransformer saves the most when its ratio is close to 1 to 1. So it suits small voltage changes.[^9]\n\n**Worked example:** a motor feeder has a 200/5 CT. Its ammeter reads 3.5 A. What is the line current?\n1. Find the CT's ratio: 200 ÷ 5 = 40.\n2. Scale the reading up by the ratio: line current = 3.5 × 40.\n3. Work it out: line current = 140 A.\nThe amps go the other way to the turns, so the line carries 40 times the meter's current.\n\n**Common mistakes**\n- Opening a CT secondary to move a meter while the line is live. Short it first.\n- Thinking an open CT is safe because a voltmeter shows little. The peaks may not register, but they are there.[^19]\n- Using an autotransformer where the output must be isolated from the supply. Its shared turns join the two.[^2]\n- Fusing or switching a CT secondary like a VT's. A CT must never be opened; a VT must never be shorted.\n- Dividing a CT reading by the ratio. The line current is the bigger one, so multiply."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "sources": [
+    {
+      "n": 1,
+      "title": "The Basics of Autotransformers | EC&M",
+      "url": "https://www.ecmweb.com/content/article/20896804/the-basics-of-autotransformers",
+      "quote": "An autotransformer is a transformer having part of its winding included in both the input and output circuit."
+    },
+    {
+      "n": 2,
+      "title": "The Basics of Autotransformers | EC&M",
+      "url": "https://www.ecmweb.com/content/article/20896804/the-basics-of-autotransformers",
+      "quote": "Note that because there is a common portion of the winding (Section 1-2), there is no isolation between the input and output circuits."
+    },
+    {
+      "n": 5,
+      "title": "The Basics of Autotransformers | EC&M",
+      "url": "https://www.ecmweb.com/content/article/20896804/the-basics-of-autotransformers",
+      "quote": "The winding is tapped at 100V so that the autotransformer functions as a 200V-to-100V stepdown transformer."
+    },
+    {
+      "n": 6,
+      "title": "The Basics of Autotransformers | EC&M",
+      "url": "https://www.ecmweb.com/content/article/20896804/the-basics-of-autotransformers",
+      "quote": "The transformation noted here is, in reality, only half of the load kVA rather than all of it, as it would be with an isolated transformer."
+    },
+    {
+      "n": 7,
+      "title": "Transformer Modelling Guide",
+      "url": "https://www.aeso.ca/assets/linkfiles/4040.002-Rev02-Transformer-Modelling-Guide.pdf",
+      "quote": "An autotransformer has smaller iron losses than a conventional transformer, and it has less copper loss because the common winding only carries the difference between the low-voltage and high-voltage windings."
+    },
+    {
+      "n": 8,
+      "title": "Transformer Modelling Guide",
+      "url": "https://www.aeso.ca/assets/linkfiles/4040.002-Rev02-Transformer-Modelling-Guide.pdf",
+      "quote": "autotransformers become more economical as the ratio of secondary voltage to primary voltage approaches unity"
+    },
+    {
+      "n": 9,
+      "title": "Chapter 5",
+      "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+      "quote": "Most useful for relatively small voltage changes"
+    },
+    {
+      "n": 10,
+      "title": "The Basics of Autotransformers | EC&M",
+      "url": "https://www.ecmweb.com/content/article/20896804/the-basics-of-autotransformers",
+      "quote": "While this is an acceptable transformer connection, its application is rather limited because of the absence of isolation between input and output circuits."
+    },
+    {
+      "n": 11,
+      "title": "Transformer Product Catalog",
+      "url": "https://documents.hammondpowersolutions.com/documents/Literature/Catalog_and_HPS_Info/HPS-Standard-Product-Catalog-(HTP-16).pdf",
+      "quote": "A transformer which insulates the primary circuit from the secondary circuit."
+    },
+    {
+      "n": 12,
+      "title": "Transformer Product Catalog",
+      "url": "https://documents.hammondpowersolutions.com/documents/Literature/Catalog_and_HPS_Info/HPS-Standard-Product-Catalog-(HTP-16).pdf",
+      "quote": "A control transformer is an isolation transformer designed to provide a high degree of secondary voltage stability (regulation) during a brief period of overload condition"
+    },
+    {
+      "n": 13,
+      "title": "Technical Information and Application Guide",
+      "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+      "quote": "The current transformer is designed to connect in series with the line to transform the line current to the standard 5 amperes suitable for the meter or relay."
+    },
+    {
+      "n": 14,
+      "title": "Technical Information and Application Guide",
+      "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+      "quote": "Typical output levels of instrument transformers are 1-5 amperes and 115-120 volts for CTs and VTs, respectively."
+    },
+    {
+      "n": 15,
+      "title": "https://www.se.com/ww/en/tools/npag-online/pdf/B2-Current_and_Voltage_Transformers.pdf",
+      "url": "https://www.se.com/ww/en/tools/npag-online/pdf/B2-Current_and_Voltage_Transformers.pdf",
+      "quote": "The primary winding of a current transformer is connected in series with the power circuit and the impedance is negligible compared with that of the power circuit."
+    },
+    {
+      "n": 16,
+      "title": "Current transformers | Megger",
+      "url": "https://www.megger.com/en-gb/et-online/july-2009/current-transformers",
+      "quote": "if the input current is 1000 A, and the secondary coil has 1000 turns, then the output current will be 1 A"
+    },
+    {
+      "n": 17,
+      "title": "Current transformers | Megger",
+      "url": "https://www.megger.com/en-gb/et-online/july-2009/current-transformers",
+      "quote": "However, if the secondary winding were to be left open, then without the secondary current there would be nothing to oppose the primary magnetic flux. This would lead to saturation of the magnetic core with relatively low values of the primary current."
+    },
+    {
+      "n": 18,
+      "title": "Current transformers | Megger",
+      "url": "https://www.megger.com/en-gb/et-online/july-2009/current-transformers",
+      "quote": "Moreover, the saturation would result in a very high voltage generated in the secondary winding."
+    },
+    {
+      "n": 19,
+      "title": "Technical Information and Application Guide",
+      "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+      "quote": "These high peaks of voltage may not register on the conventional voltmeter, but they can break down insulation and are dangerous to personnel."
+    },
+    {
+      "n": 20,
+      "title": "Technical Information and Application Guide",
+      "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+      "quote": "In general, open-circuit of the secondary terminals should be considered as a serious accident."
+    },
+    {
+      "n": 21,
+      "title": "Current transformers | Megger",
+      "url": "https://www.megger.com/en-gb/et-online/july-2009/current-transformers",
+      "quote": "When disconnecting the meter the actions are reversed – first the switch is closed to short-circuit the CT, and then the meter/load is disconnected."
+    },
+    {
+      "n": 22,
+      "title": "Technical Information and Application Guide",
+      "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+      "quote": "If the secondary circuit of the current transformer is accidentally opened, the flux density will become very high and even if the circuit is immediately closed again, the core may be left with permanent magnetization."
+    },
+    {
+      "n": 23,
+      "title": "Technical Information and Application Guide",
+      "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+      "quote": "The voltage transformer is designed to connect in parallel with the line to transform the line voltage to 115 or 120 volts suitable for the meter or relay."
+    },
+    {
+      "n": 24,
+      "title": "https://www.se.com/ww/en/tools/npag-online/pdf/B2-Current_and_Voltage_Transformers.pdf",
+      "url": "https://www.se.com/ww/en/tools/npag-online/pdf/B2-Current_and_Voltage_Transformers.pdf",
+      "quote": "The secondary of a Voltage Transformer should always be protected by fuses or a miniature circuit breaker (MCB)."
+    },
+    {
+      "n": 25,
+      "title": "Current transformers | Megger",
+      "url": "https://www.megger.com/en-gb/et-online/july-2009/current-transformers",
+      "quote": "transformers that are used primarily to step voltages up or down (voltage transformers) should be protected against short circuiting of the output, as this could create dangerous currents in the secondary winding."
+    },
+    {
+      "n": 26,
+      "title": "Technical Information and Application Guide",
+      "url": "https://library.e.abb.com/public/e2462bd7f816437ac1256f9a007629cf/ITTechInfoAppGuide.pdf",
+      "quote": "Voltage transformers must be able to withstand an accidental short circuit for one second."
+    },
+    {
+      "n": 27,
+      "title": "Chapter 5",
+      "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+      "quote": "in an ideal transformer, the ratio of the primary and secondary voltages is equal to the ratio of the number of turns in their windings, or alternatively, the voltage per turn is the same for both windings"
+    },
+    {
+      "n": 31,
+      "title": "Chapter 5",
+      "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+      "quote": "Ratio of the currents is inverse of the voltage ratio or the inverse of the turns ratio."
+    },
+    {
+      "n": 34,
+      "title": "Chapter 5",
+      "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+      "quote": "Because the losses are zero in the ideal transformer, the apparent power in and out of the transformer must be the same"
+    },
+    {
+      "n": 80,
+      "title": "Transformer Basics and Transformer Principles",
+      "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html",
+      "quote": "Notice that the two coil windings are not electrically connected but are only linked magnetically."
+    }
+  ]
+}

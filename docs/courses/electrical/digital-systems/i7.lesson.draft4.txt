@@ -1,0 +1,293 @@
+{
+  "iid": "i7",
+  "title": "Registers, counters and processors",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-counter"
+  ],
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is each flip-flop toggling as the one before it falls from 1 to 0, so the four outputs count up in binary, when you step the clock pulse by pulse.",
+    "title": "Flip-flops that count",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "The card steps through one canvas in four scenes.\n\nFirst, a row of four D flip-flops on one clock. Each has an input switch above it and its output lit below. Set the inputs and press Clock. All four outputs change together at the rising edge, and the stored number is shown in binary and in decimal. One step rewires the row as a shift register, each output feeding the next input. A 1 then moves one place along at each edge.\n\nSecond, a 4-bit ripple counter. Four flip-flops sit in a row, each one toggling on a falling edge. The clock feeds the first, and each output feeds the next one’s clock. A Clock button steps it one pulse at a time. The four outputs are read as a binary number, first flip-flop on the right. The count is shown in decimal too. Under it, a timing diagram draws the clock and the four outputs, one line under another. Each output line goes up and down half as often as the line above it. On a quiz step the counter stops before a pulse, with a ? on the next count.\n\nThird, memory as a stack of numbered places. Two address wires light one of 4 places. A third wire doubles the stack to 8. A power switch shows RAM clearing and ROM keeping its contents.\n\nFourth, a block diagram of a processor: the program counter, the ALU, memory and three buses. Pick a part by name to light it and the parts that depend on it. Arrows show the address bus going one way, out to memory, and the data bus going both ways. A Step button walks one fetch. The address goes out and the instruction comes back. Then the ALU acts and the program counter goes up by 1.\n\nThe rule, step by step. Each flip-flop in the counter toggles when the one before it falls from 1 to 0. So the first output changes every pulse and the second every 2 pulses. The third changes every 4 and the fourth every 8. Read together, they count 0 to 15 in binary, then start again at 0. Each stage halves the frequency, so the fourth output runs at the clock ÷ 16.",
+    "ignores": "The counter’s outputs are drawn changing at the same moment. In a real ripple counter, each stage changes a moment after the one before it. The clock is stepped by hand, where a real one runs by itself. The memory shows only a few places, and the processor only the parts named here. A real processor has more parts. The fetch is drawn as four separate steps. It does not show how instructions are coded.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Flip-flops in the register and the counter",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Register example: bits loaded",
+        "value": "1011",
+        "kind": "assumed"
+      },
+      {
+        "label": "Register example: 8 + 2 + 1, in decimal",
+        "value": 11,
+        "kind": "computed"
+      },
+      {
+        "label": "Shift register example: the bits after each edge",
+        "value": "1000, 0100, 0010, 0001",
+        "kind": "assumed"
+      },
+      {
+        "label": "Counter: count after pulses 1 to 4",
+        "value": "001, 010, 011, 100",
+        "kind": "computed"
+      },
+      {
+        "label": "Counter clock example, in hertz",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Stage outputs, in hertz",
+        "value": "25, 12.5, 6.25 and 3.125",
+        "kind": "computed"
+      },
+      {
+        "label": "2 to the power 4",
+        "value": 16,
+        "kind": "computed"
+      },
+      {
+        "label": "Counts of a 4-bit counter",
+        "value": "0 to 15",
+        "kind": "computed"
+      },
+      {
+        "label": "Address wires and places: 2, 3 and 4 wires",
+        "value": "4, 8 and 16 places",
+        "kind": "computed"
+      },
+      {
+        "label": "Fetch example: program counter before and after",
+        "value": "0101, then 0110",
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: counts with 3 flip-flops",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: reset code for ten",
+        "value": "1010",
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: decade counter restarts per second at 50 Hz",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: the decade counter runs from, to",
+        "value": "0000 to 1001",
+        "kind": "computed"
+      },
+      {
+        "label": "BCD codes with no meaning",
+        "value": "1010 to 1111",
+        "kind": "constant",
+        "source": 42
+      }
+    ]
+  },
+  "explain": {
+    "text": "Line up flip-flops on one clock and they hold a whole number. That row is a register. Let each flip-flop toggle the next and the row counts. Add your adders, some memory and a few sets of wires, and you have a processor.\n\n**1. A register holds a whole number**\nHow do you store a number, not just one bit? Put several D flip-flops side by side on one clock. That row is a [[register]], a store for several bits.[^1] At each rising edge, every flip-flop copies its own input.[^2] They share the clock, so the whole number loads at once. It then sits at the outputs until the next edge.[^3]\nThe rule to remember: one clock edge loads the whole number.\nSay a 4-bit register sees 1011 at an edge. It now holds 1011, which is 8 + 2 + 1 = 11 in decimal.\nNow wire each flip-flop’s output into the next one’s input. That is a shift register. At each rising edge, every bit moves one place along.[^4] So 1000 becomes 0100, then 0010, then 0001.\n\n**2. A counter: each flip-flop toggles the next**\nHow can flip-flops count pulses? Remember the JK flip-flop with J and K both at 1? It toggles at each clock edge.\nHere each flip-flop acts on the falling edge, 1 to 0. The clock feeds the first one. Each of the others is clocked by the output before it, so it toggles when that output falls.[^7] The change ripples along the row, so this is a ripple counter.[^6]\nRead the outputs as a binary number, first flip-flop on the right. Start at 000.\n1. Pulse 1: the first flips to 1. Count: 001.\n2. Pulse 2: the first falls to 0, so the second flips to 1. Count: 010.\n3. Pulse 3: the first flips to 1. Count: 011.\n4. Pulse 4: the first falls, so the second falls, so the third flips. Count: 100.\nThat is 0 to 4 in binary. Each fall from 1 to 0 is a carry into the next column, as in your adder.\nThe rule to remember: each flip-flop toggles when the one before it falls from 1 to 0.\n\n**3. Dividing a frequency, and how far it counts**\nWhat frequency comes out of each stage? A toggling flip-flop’s Q goes up and down once for every two pulses it is fed. So its frequency is half the frequency it is fed.[^5] Each stage halves it again. The rule to remember: n stages divide the clock by 2ⁿ, read as 2 to the power n.\nSay a 50 Hz square wave clocks a 4-stage counter.\n1. Halve it at stage 1: 50 ÷ 2 = 25 Hz.\n2. Halve it at stage 2: 25 ÷ 2 = 12.5 Hz.\n3. Halve it at stage 3: 12.5 ÷ 2 = 6.25 Hz.\n4. Halve it at stage 4: 6.25 ÷ 2 = 3.125 Hz.\nThat is 50 ÷ 16, because 2⁴ = 16. The same four flip-flops give 16 counts, 0 to 15, then start again.\nRipple counters are fairly slow, because each stage adds its own small delay.[^9] A synchronous counter feeds the clock to every flip-flop at once.[^11] Each one toggles only when all the ones before it are at 1.[^12] So all its bits change together.[^10]\n\n**4. Memory: numbered places, reached by an address**\nWhere does a processor keep lots of numbers? In memory. Picture a stack of registers. Each place is reached by its own number, its address.[^24] A [[bus]] is a set of wires that carries information from place to place.[^28] The address bus carries the address, one bit on each wire.[^29]\nHow many places can those wires reach? Two wires carry two bits, so four patterns: 00, 01, 10 and 11.[^35] Each extra wire doubles the count, as each extra column did in binary.\n1. Start with 2 wires: 4 places.\n2. Add a third wire: 4 × 2 = 8 places.\n3. Add a fourth wire: 8 × 2 = 16 places, 0 to F in hex.\nThe rule to remember: n address wires reach 2ⁿ places.\nRAM can be read and written, but loses its data when the power goes off.[^19] Some RAM holds each bit in a flip-flop circuit, some on a tiny capacitor.[^21] ROM can only be read.[^25] Its bits are built in, as transistors that are there or not.[^27] So they stay when the power goes off.\n\n**5. A processor: fetch, carry out, count on**\nWhat does a processor do? It fetches an instruction from memory and carries it out, then fetches the next.[^17] A register called the program counter, PC, holds the address of the next instruction.[^16] The [[ALU]], the arithmetic and logic unit, does the sums. It is a set of combinational circuits that add, subtract, compare and do logic.[^14] Your full adders sit in there.\nThe data bus carries data both ways, in and out.[^30] The control bus carries control signals.[^31] You need only the loop here, not how instructions are coded.\nSay PC holds address 0101.\n1. Send the address: 0101 goes out on the address bus. PC = 0101.\n2. Fetch: the instruction at 0101 comes back on the data bus. PC = 0101.\n3. Carry it out: if it says add, the ALU adds. PC = 0101.\n4. Count on: the program counter normally goes up by 1.[^17] PC = 0110.\n\n**6. From switches to a processor**\nHow do on-off switches become all this? One step at a time.\n1. Transistor switches make gates.\n2. Gates make adders, and adders go into the ALU.[^14]\n3. Gates in a loop make a flip-flop.\n4. Flip-flops in a row make registers, counters and static RAM.[^22]\n5. A clock tells the flip-flops when to change.\nNothing new appears at any step. Each part is built only from the parts before it.\nThat answers the calculator puzzle: gates in adders work out the sum, and gates in loops hold the answer.\n\n**Flip-flops in a row make registers and counters, and with an ALU, memory and buses they make a processor.**"
+  },
+  "analogy": {
+    "text": "Think of the rolling number wheels on an older electricity meter. Each wheel moves on one step when the wheel to its right rolls from 9 back to 0. A ripple counter works the same way, in twos. Each flip-flop toggles when the one before it falls from 1 back to 0.[^7] So the count carries along the row, one place at a time.",
+    "breaks": "A meter wheel has ten positions, 0 to 9. A flip-flop has two, 0 and 1. So the counter carries on every second count, where the meter carries on every tenth."
+  },
+  "practice": {
+    "text": "- Count the flip-flops: call it n.\n- The counter has 2ⁿ counts, from 0 up to 2ⁿ − 1. Double 1, n times, to get 2ⁿ.\n- The last stage’s frequency is the clock ÷ 2ⁿ. Halve once for each stage.\n- After k pulses from zero, the count is k in binary. After 2ⁿ pulses it is back at 0.\n- For N counts, take the fewest flip-flops that give at least N. Then reset when the count reaches N.\n\n**Rules of thumb:** Each extra flip-flop doubles the counts and halves the frequency again. Each extra address wire doubles the places. Four flip-flops or four address wires make one hex digit, 0 to F.\n\n**Worked example:** say you want a counter for one decimal digit on a display, 0 to 9.\n1. Try 3 flip-flops: 2³ = 8 counts, 0 to 7. Too few.\n2. Try 4 flip-flops: 2⁴ = 16 counts, 0 to 15. Enough.\n3. Reset at ten. Textbooks add that a gate can spot 1010, which is ten, and clear the count to 0000.\n4. Read the result: it counts 0000 to 1001, which is 0 to 9, then starts again.\nTextbooks call a counter with N counts a mod-N counter, so this is a mod-10 counter. Those ten codes are BCD, one decimal digit in four bits. The codes 1010 to 1111 have no meaning in BCD.[^42] If a 50 Hz clock drives it, the count starts again 50 ÷ 10 = 5 times a second.\n\n**Common mistakes**\n- Thinking n flip-flops count to n. They give 2ⁿ counts: 4 flip-flops give 16.\n- Counting up to 2ⁿ. The top count is 2ⁿ − 1, because the first count is 0.\n- Halving once for the whole counter. Each stage halves again, so 4 stages divide by 16.\n- Expecting a ripple counter’s bits to change at the same instant. The change runs along the row, stage by stage.[^8]\n- Mixing up the buses. The address goes one way, out to memory. Data goes both ways.\n- Expecting RAM to keep its data with the power off. It loses it.[^19] ROM keeps it."
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+      "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+      "quote": "A register is a digital electronic device capable of storing several bits of data"
+    },
+    {
+      "n": 2,
+      "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+      "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+      "quote": "Data on each data input is stored in the flip-flop on the rising edge of CLOCK"
+    },
+    {
+      "n": 3,
+      "title": "5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1",
+      "quote": "At each rising edge of the clock, the register loads the new state, which then appears at the register’s output as the current state for the rest of the clock period."
+    },
+    {
+      "n": 4,
+      "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+      "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+      "quote": "On the rising edge of the clock, each bit moves right by one flip-flop"
+    },
+    {
+      "n": 5,
+      "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+      "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+      "quote": "The frequency of Q is half the frequency of CLOCK"
+    },
+    {
+      "n": 6,
+      "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+      "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+      "quote": "sometimes called a ripple counter because the data \"ripples\" from the output of one flip-flop to the input of the next"
+    },
+    {
+      "n": 7,
+      "title": "Asynchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters",
+      "quote": "When the Q output of a flip-flop transitions from 1 to 0, it commands the next flip-flop to toggle."
+    },
+    {
+      "n": 8,
+      "title": "Asynchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters",
+      "quote": "As you can see, the more bits that toggle with a given clock pulse, the more severe the accumulated delay time from LSB to MSB."
+    },
+    {
+      "n": 9,
+      "title": "ECE 294 - Analog and Digital Lab. Experiment 4: Counters — NJIT",
+      "url": "https://ecelabs.njit.edu/ece294/lab4.php",
+      "quote": "Since each flip-flop has a non-zero propagation delay, ripple counters are relatively slow."
+    },
+    {
+      "n": 10,
+      "title": "Synchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/synchronous-counters",
+      "quote": "is one whose output bits change state simultaneously, with no ripple."
+    },
+    {
+      "n": 11,
+      "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+      "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+      "quote": "All flip-flops clocked with the same signal"
+    },
+    {
+      "n": 12,
+      "title": "Counters | Digital Circuits 4: Sequential Circuits | Adafruit Learning System",
+      "url": "https://learn.adafruit.com/digital-circuits-4-sequential-circuits/counters",
+      "quote": "Each flip-flop only toggles when all the flip-flops to the left (i.e. lower place values) have a state of 1."
+    },
+    {
+      "n": 14,
+      "title": "CS 201: Computer Architecture — Yale University",
+      "url": "https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html",
+      "quote": "The ALU can be thought of as a collection of combinational circuits to perform operations on data like addition, subtraction, comparison, logical operations, and the like."
+    },
+    {
+      "n": 16,
+      "title": "CS 201: Computer Architecture — Yale University",
+      "url": "https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html",
+      "quote": "There is a CPU register called the \"instruction counter\" or \"program counter\", which holds the address of the next instruction to execute."
+    },
+    {
+      "n": 17,
+      "title": "CS 201: Computer Architecture — Yale University",
+      "url": "https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html",
+      "quote": "Usually after an instruction is executed, the program counter is increased by 1, and the whole \"fetch-execute\" cycle is repeated to execute the next instruction in memory."
+    },
+    {
+      "n": 19,
+      "title": "Sec — KFUPM",
+      "url": "http://faculty.kfupm.edu.sa/COE/ashraf/RichFilesTeaching/COE_062_202/Lesson6_2.pdf",
+      "quote": "RAMs are volatile memories that will only retain the stored data as long as power is ON but will lose this data when power is turned OFF."
+    },
+    {
+      "n": 21,
+      "title": "hod83653_ch08.qxd — McGraw-Hill (Hodges, Jackson, Saleh)",
+      "url": "https://highered.mheducation.com/sites/dl/free/0072283653/109342/hodge_chapt08.pdf",
+      "quote": "random-access memories (RAM) may store information in flip-flop style circuits, or simply as charge on capacitors."
+    },
+    {
+      "n": 22,
+      "title": "hod83653_ch08.qxd — McGraw-Hill (Hodges, Jackson, Saleh)",
+      "url": "https://highered.mheducation.com/sites/dl/free/0072283653/109342/hodge_chapt08.pdf",
+      "quote": "Static RAMs hold the stored value in flip-flop circuits as long as the power is on."
+    },
+    {
+      "n": 24,
+      "title": "LECTURE #14: RAM & ROM — University of Florida",
+      "url": "https://mil.ufl.edu/3701/classes/joel/14%20Lecture.pdf",
+      "quote": "Each register is indexed by an address (a number, usually in hexadecimal)."
+    },
+    {
+      "n": 25,
+      "title": "Sec — KFUPM",
+      "url": "http://faculty.kfupm.edu.sa/COE/ashraf/RichFilesTeaching/COE_062_202/Lesson6_2.pdf",
+      "quote": "Read Only Memory (ROM) is memory whose stored data can only be read but cannot be re-written (altered)."
+    },
+    {
+      "n": 27,
+      "title": "hod83653_ch08.qxd — McGraw-Hill (Hodges, Jackson, Saleh)",
+      "url": "https://highered.mheducation.com/sites/dl/free/0072283653/109342/hodge_chapt08.pdf",
+      "quote": "Read-only memories (ROMs) store information according to the presence or absence of transistors joining rows to columns."
+    },
+    {
+      "n": 28,
+      "title": "Introduction to Computing – Embedded system — INFLIBNET",
+      "url": "https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing",
+      "quote": "The CPU is connected to memory and I/O through strips of wires called a bus. It carries information from place to place."
+    },
+    {
+      "n": 29,
+      "title": "Introduction to Computing – Embedded system — INFLIBNET",
+      "url": "https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing",
+      "quote": "Address bus will communicate the address for memory locations. It is unidirectional and is used to identify the devices and memory connected to CPU"
+    },
+    {
+      "n": 30,
+      "title": "Introduction to Computing – Embedded system — INFLIBNET",
+      "url": "https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing",
+      "quote": "The grouping of data lines is called data bus. It is bidirectional, since the CPU must use it either to receive or to send data."
+    },
+    {
+      "n": 31,
+      "title": "Computer System — NCERT",
+      "url": "https://ncert.nic.in/textbook/pdf/kecs101.pdf",
+      "quote": "Control bus to communicate control signals between different components of a computer."
+    },
+    {
+      "n": 35,
+      "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+      "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+      "quote": "One bit can present two values only: 1 and 0. Two bits can present four values: 00, 01, 10, and 11 which correspond to 0, 1, 2, and 3. Three bits can present eight values."
+    },
+    {
+      "n": 42,
+      "title": "Digital Lab - 7-segment LED Display | Digital IC Projects | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/experiments/chpt-7/7-segment-display",
+      "quote": "In the BCD code, there is no real meaning for 1010, 1011, 1100, 1101, 1110, or 1111."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

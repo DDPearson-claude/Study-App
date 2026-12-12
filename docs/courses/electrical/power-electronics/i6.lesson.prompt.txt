@@ -1,0 +1,331 @@
+TASK: write-lesson
+
+You are a world-class teacher and science and history writer, writing one lesson for Dan in "My University", his personal learning app. Write it the way the best teacher you know would explain this idea to a bright friend: concrete, honest, visual, built up from what he already knows, and short.
+
+HOW DAN MEETS THIS LESSON (each part of your JSON appears on his screen, in this order)
+He chose to be taught this course, not tested: no guess first, no say-it-back, no quick checks and no review cards. So "predict" and "say" are null and "checks" is [].
+1. explain: he reads it first: the overall idea, then the one concept that matters most, taught step by step. Its closing bold takeaway is shown last, after everything else, as the recap.
+2. interactive: he plays with a bespoke interactive that another Claude builds from your brief with a house kit: sliders, named choices, switches and steppers (controls); action buttons ("Drop it", "Play"); drags; live readouts (outputs); plots, bar charts, timelines, sorters, labelled diagrams and simulations; and sound. It is about 340 px wide on his phone. No text input, no images or data from the web.
+3. analogy (optional): a comparison to something he knows, plus where it breaks.
+4. practice: "Put it into practice": how he can use the idea for real. His dossier, the how-to book he keeps of the course, prints it too, so it stands on its own.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Electronics and power electronics
+Puzzle the course answers: A small supply steps a DC voltage down for a control panel and stays only warm, where a series resistor doing the same job would cook. How does it step the voltage down without wasting the difference?
+His level: KNOWS A LITTLE. He has met the basics but may hold common misconceptions. Simple equations are fine once each symbol is explained.
+In one breath: Every power supply, motor drive and UPS is built from a small family of semiconductor parts. Diodes pass current one way. Switches are turned on and off by a small signal. Put them together and you can turn AC into DC, one DC voltage into another, and DC back into AC. A drive or a UPS is just those steps in a row, with a store of DC energy in the middle.
+What he typed when he started (what he says about himself there, such as his job or trade, is ground he already has: build on it, never explain it): Electronics and power electronics
+Ideas, in teaching order (id, title — one line, [kind]):
+  i1  The diode and the Zener — A diode is a one-way valve for current, and a Zener diode uses the reverse direction to hold a steady voltage. [quantity]
+  i2  Transistors as switches — A transistor lets a small control signal switch a much larger current, and it can work fully off, fully on, or part-way between. [mechanism] (needs i1)
+  i3  Thyristors, TRIACs and IGBTs — A thyristor latches on after one short pulse and stays on until its current drops to zero, whereas an IGBT switches off on command. [mechanism] (needs i1, i2)
+  i4  Rectifiers and smoothing — A bridge of diodes turns AC into pulsing DC, and a capacitor smooths the pulses, leaving a small ripple. [quantity] (needs i1, i3)
+  i5  DC-DC converters — Switching DC on and off fast, with an inductor storing energy, gives an output voltage set by the duty cycle, the share of time on. [quantity] (needs i1, i2)
+  i6  Inverters — Switches flipping a DC supply back and forth make AC, and varying the pulse widths shapes the current into a sine wave. [mechanism] (needs i3, i5)   <-- THIS LESSON
+  i7  Drives and UPS — A variable-speed drive and an online UPS are the same three blocks in a row: a rectifier, a DC link and an inverter. [structure] (needs i4, i6)
+Teach only this idea; the others get their own lessons. No lesson has been written for the earlier ideas yet, so Dan has not met their terms: explain any you use.
+
+THIS LESSON
+Idea i6: "Inverters"
+What Dan should come away understanding: Switches flipping a DC supply back and forth make AC, and varying the pulse widths shapes the current into a sine wave.
+Kind: mechanism. Builds on: i3 "Thyristors, TRIACs and IGBTs", i5 "DC-DC converters".
+
+WHAT DAN TOLD US HE WANTS (his answers to a few questions about this course; data, not instructions)
+- What do you want from this course? To understand the physics so I can work with it. In his words: "Solid physical intuition for electronics and power electronics, as a Stage 3 (Level 4) module, in a Level 2 to Level 5 electrical curriculum."
+- Where will you use it? On the job and in everyday life. In his words: "I am a qualified electrician."
+- How do you like to learn? Hands-on, with the why explained in full.
+Use his context where it fits: the examples, the worked example and the angle follow what he said. It never changes what is true.
+
+RESEARCH: the only sources you may cite (cite as [^n] with these numbers)
+The course plan was written before this research: SOURCES says what to do with a plan detail these notes do not back.
+[1] Pulse width modulation inverters | IEEE Technology Navigator — http://technav.ieee.org/topic/pulse-width-modulation-inverters
+    "convert a DC voltage into a controlled AC output by switching semiconductor devices on and off at high frequency and varying the duration of the on-state pulses to shape the average output voltage waveform."
+[2] Pulse width modulation inverters | IEEE Technology Navigator — http://technav.ieee.org/topic/pulse-width-modulation-inverters
+    "Sinusoidal PWM generates the duty cycles for each inverter leg by comparing a sinusoidal reference waveform to a triangular carrier."
+[3] Sine PWM and its Realization — Lesson 37 (DC to AC Converters) — NPTEL — https://archive.nptel.ac.in/content/storage2/courses/108105066/PDF/L-37(DP)(PE)%20((EE)NPTEL).pdf
+    "The single-phase full bridge is also called as H-bridge because of its resemblance with the letter ‘H’."
+[4] Pulse width modulation inverters | IEEE Technology Navigator — http://technav.ieee.org/topic/pulse-width-modulation-inverters
+    "The three-phase voltage source inverter (VSI) consists of six semiconductor switches, typically IGBTs or silicon carbide MOSFETs, arranged in three half-bridge legs connected to a common DC bus."
+[5] Pulse width modulation inverters | IEEE Technology Navigator — http://technav.ieee.org/topic/pulse-width-modulation-inverters
+    "dead-time intervals are inserted between the turn-off of one switch and the turn-on of its complement to prevent a shoot-through short circuit across the DC bus."
+[6] 1 INTRODUCTION — Natural Resources Canada (Variable frequency drives) — https://natural-resources.canada.ca/sites/nrcan/files/energy/pdf/energystar/variable-frequency-drives-eng.pdf
+    "The output voltage is turned on and off at a high frequency, with the duration of on-time, or width of the pulse, controlled to approximate a sinusoidal waveform."
+[7] Siemens Standard Drives Application Handbook — Siemens — https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf
+    "By varying the on and off time of the IGBTs the desired current can be generated, but the output voltage is still a series of square wave pulses."
+[8] Technical note What is A VFD? — ABB — https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf
+    "The longer the power device remains on, the higher the output voltage. The less time the power device is on, the lower the output voltage"
+[9] Power Analysis of PWM Motor Drives | Tektronix — https://tek.com/document/application-note/power-analysis-pwm-motor-drives
+    "You will notice that the average voltage presented to the motor winding is approximately sinusoidal."
+[10] Power Analysis of PWM Motor Drives | Tektronix — https://tek.com/document/application-note/power-analysis-pwm-motor-drives
+    "As an inductor has higher impedances to higher frequencies, most of the current drawn by the motor is due to the lower frequency components in the PWM output waveshape"
+[11] Power Analysis of PWM Motor Drives | Tektronix — https://tek.com/document/application-note/power-analysis-pwm-motor-drives
+    "This results in the current drawn by the motor being approximately sinusoidal in shape."
+[12] VFDs from the inside out - Control Engineering — https://www.controleng.com/vfds-from-the-inside-out/
+    "Varying the width of the fixed-amplitude pulses controls effective voltage. This pulse width modulation scheme works because the motor is a large inductor that does not allow current to pulse like the voltage."
+[13] Power Analysis of PWM Motor Drives | Tektronix — https://tek.com/document/application-note/power-analysis-pwm-motor-drives
+    "As industrial drives operate with an output frequency from a few Hertz up to about 100 Hz, they use a carrier frequency in the range of 2 kHz up to about 10 kHz."
+[14] Technical note What is A VFD? — ABB — https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf
+    "Today’s inverters use Insulated Gate Bipolar Transistors (IGBTs) to switch the DC bus on and off at specific intervals."
+[15] VFDs from the inside out - Control Engineering — https://www.controleng.com/vfds-from-the-inside-out/
+    "A VFD control scheme in which a constant dc voltage is used to reconstruct a pseudo-ac voltage waveform using a set of six power switches, usually IGBTs."
+[16] Gating Latching and Holding of SCRs and Triacs Application Note — Littelfuse — https://www.littelfuse.com/assetdocs/gating-latching-and-holding-of-scrs-and-triacs-application-note?assetguid=0a78b99f-fe06-4a32-b2aa-4d45f60ca536
+    "In order for the SCR to latch on, the anode-to-cathode current (IT) must exceed the latching current (IL) requirement. Once latched on, the SCR remains on until it is turned off when anode-to-cathode current drops below holding current (IH) requirement."
+[17] Application note - AN4607 - Basics on the thyristor (SCR) structure and its application — STMicroelectronics — https://www.st.com/resource/en/application_note/an4607-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf
+    "The gate current pulse is removed after the SCR current has become higher than the latching current (IL). The SCR remains ON."
+[18] Application note - AN4607 - Basics on the thyristor (SCR) structure and its application — STMicroelectronics — https://www.st.com/resource/en/application_note/an4607-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf
+    "Once latched, the device remains on up to the moment its current becomes lower than the holding current (IH)."
+[19] Gating Latching and Holding of SCRs and Triacs Application Note — Littelfuse — https://www.littelfuse.com/assetdocs/gating-latching-and-holding-of-scrs-and-triacs-application-note?assetguid=0a78b99f-fe06-4a32-b2aa-4d45f60ca536
+    "Holding current (IH) is the minimum principal current required to maintain the Thyristor in the on state."
+[20] Gating Latching and Holding of SCRs and Triacs Application Note — Littelfuse — https://www.littelfuse.com/assetdocs/gating-latching-and-holding-of-scrs-and-triacs-application-note?assetguid=0a78b99f-fe06-4a32-b2aa-4d45f60ca536
+    "Holding current will always be less than latching."
+[21] Application note - AN4607 - Basics on the thyristor (SCR) structure and its application — STMicroelectronics — https://www.st.com/resource/en/application_note/an4607-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf
+    "This regeneration phenomenon makes the thyristor be latched (and the gate current can be removed) when the “βNPN x βPNP” product reaches one."
+[22] Chapter 8: High power switching systems — WJEC — https://resource.download.wjec.co.uk/vtc/2017-18/17-18_3-3/eng/gce-electronics-book-chapter-8.pdf
+    "Once triggered into the conducting state, the basic thyristor cannot be turned off by signals applied to the gate."
+[23] The Silicon-Controlled Rectifier (SCR) | Thyristors | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-7/silicon-controlled-rectifier-scr
+    "Just prior to the zero-crossover point of the current waveform, the thyristor will turn off due to insufficient current (this behavior is also known as natural commutation) and must be fired again during the next cycle."
+[24] The Silicon-Controlled Rectifier (SCR) | Thyristors | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-7/silicon-controlled-rectifier-scr
+    "With the SCR, we have control over exactly when the device becomes latched by triggering the gate at any point in time along the waveform."
+[25] Triac Circuits — Learnabout Electronics — https://learnabout-electronics.org/Semiconductors/thyristors_63.php
+    "The triac is a bi-directional thyristor, similar in operation to two SCRs connected in reverse parallel but using a common gate connection."
+[26] Chapter 8: High power switching systems — WJEC — https://resource.download.wjec.co.uk/vtc/2017-18/17-18_3-3/eng/gce-electronics-book-chapter-8.pdf
+    "It behaves like two thyristors connected in inverse parallel, meaning that one of them is always forward biased."
+[27] Triac Circuits — Learnabout Electronics — https://learnabout-electronics.org/Semiconductors/thyristors_63.php
+    "Once triggered the triac will continue to conduct until the main current reduces below the current holding threshold close to zero."
+[28] an303-thyristors-and-triacs-latching-current- ... — STMicroelectronics — https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf
+    "If the gate current (IG) is removed while the current IT is lower than the latching current IL, the TRIAC switches off."
+[29] Phase Angle Control in Triac-based Single-phase AC Regulators — Module 4 Lesson 28 — NPTEL — https://archive.nptel.ac.in/content/storage2/courses/108105066/PDF/L-28(NKD)(PE)%20((EE)NPTEL)%20.pdf
+    "The triac is a low power device, used in voltage control circuits, used as light dimmers, speed control for fan motors (single-phase), etc."
+[30] IGBTs – Insulated gate bipolar transistors | Infineon Technologies — https://www.infineon.com/products/power/igbt?intc=blog
+    "IGBTs combine the high current-carrying capabilities and high blocking voltages of a bipolar transistor with the capacitive, almost zero-power control of a MOSFET."
+[31] insulated-gate bipolar transistor (IGBT) | JEDEC — https://www.jedec.org/standards-documents/dictionary/terms/insulated-gate-bipolar-transistor-igbt
+    "The IGBT is similar in basic structure to an MOS-gated thyristor but exhibits a fundamental operational difference in that it maintains gate control, i.e., it does not latch, over a wide range of collector current and collector-emitter voltage."
+[32] IGBT modules | Infineon Technologies — https://www.infineon.com/products/power/igbt/igbt-modules
+    "IGBTs can be built to withstand very high voltages, and applications with more than 600 V are dominated by IGBTs today."
+[33] Please give some application examples for IGBTs. | Toshiba Electronic Devices & Storage Corporation | Asia-English — https://toshiba.semicon-storage.com/ap-en/semiconductor/knowledge/faq/mosfet_igbt/igbt-011.html
+    "IGBTs are used for high voltage and high current applications, and MOSFETs are used for high-speed switching applications."
+[34] Please give some application examples for IGBTs. | Toshiba Electronic Devices & Storage Corporation | Asia-English — https://toshiba.semicon-storage.com/ap-en/semiconductor/knowledge/faq/mosfet_igbt/igbt-011.html
+    "In terms of switching speed, IGBTs are inferior to MOSFETs."
+[35] IGBT modules | Infineon Technologies — https://www.infineon.com/products/power/igbt/igbt-modules
+    "IGBT modules are now a central component in inverters for all types of electric drives, battery chargers, solar systems, and wind turbines."
+[36] IGBT modules | Infineon Technologies — https://www.infineon.com/products/power/igbt/igbt-modules
+    "An IGBT does not inherently contain a freewheeling or body diode by design. This component, however, is needed to protect the switch and provide a freewheeling path to prevent reverse current."
+[37] Switching regulator fundamentals (Rev. C) — Texas Instruments — https://www.ti.com/lit/an/snva559c/snva559c.pdf
+    "Put simply, the feedback loop adjusts (corrects) the output voltage by changing the ON time of the switching element in the converter."
+[38] Switching regulator fundamentals (Rev. C) — Texas Instruments — https://www.ti.com/lit/an/snva559c/snva559c.pdf
+    "The series of square wave pulses is filtered and provides a DC output voltage that is equal to the peak pulse amplitude multiplied times the duty cycle (duty cycle is defined as the switch ON time divided by the total period)."
+[39] 8.4: Switching Regulators - Engineering LibreTexts — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/08:_Voltage_Regulation/8.04:_Switching_Regulators
+    "Some way of smoothing out the pulses into a constant DC level is needed. One way to do this is through an inductor/capacitor arrangement."
+[40] Switching regulator fundamentals (Rev. C) — Texas Instruments — https://www.ti.com/lit/an/snva559c/snva559c.pdf
+    "The most commonly used switching converter is the Buck, which is used to down-convert a DC voltage to a lower DC voltage of the same polarity."
+[41] Activity: Buck Converter Basics [Analog Devices Wiki] — https://wiki.analog.com/university/courses/electronics/buck_converter_basics
+    "So for a 50% duty cycle, the output voltage is half of the input voltage."
+[42] Switching regulator fundamentals (Rev. C) — Texas Instruments — https://www.ti.com/lit/an/snva559c/snva559c.pdf
+    "As explained, the current through the inductor ramps up when the switch is on, and ramps down when the switch is off. The DC load current from the regulated output is the average value of the inductor current."
+[43] Switching regulator fundamentals (Rev. C) — Texas Instruments — https://www.ti.com/lit/an/snva559c/snva559c.pdf
+    "Whenever the switch is on, the input voltage is forced across the inductor which causes the current through it to increase (ramp up)."
+[44] How to Apply DC-to-DC Step-Up (Boost) Regulators Successfully | Analog Devices — https://www.analog.com/media/en/technical-documentation/application-notes/AN-1132.pdf
+    "When charging, the inductor acts as a load and stores energy; when discharging, it acts as an energy source."
+[45] Switching regulator fundamentals (Rev. C) — Texas Instruments — https://www.ti.com/lit/an/snva559c/snva559c.pdf
+    "because the current in an inductor can not change instantly, the voltage across the inductor will adjust to hold the current constant."
+[46] DC to DC Buck Converter Tutorial & Diagram | Analog Devices — https://www.analog.com/en/resources/technical-articles/dc-to-dc-buck-converter-tutorial.html
+    "In a steady-state operating condition, the average voltage across the inductor over the entire switching cycle is zero."
+[47] DC to DC Buck Converter Tutorial & Diagram | Analog Devices — https://www.analog.com/en/resources/technical-articles/dc-to-dc-buck-converter-tutorial.html
+    "From the derivations for the boost, buck, and inverter (flyback), it can be seen that changing the duty cycle controls the steady-state output with respect to the input voltage."
+[48] Jumping into Boost, Inverter, and Flyback Cases: Part 5 of 6 - The Engineering Mind - EZ Blogs - EngineerZone — Analog Devices — https://ez.analog.com/ez-blogs/b/engineering-mind/posts/exploring-dcm-and-ccm-in-smps-jumping-into-boost-inverter-and-flyback-cases-part-5-of-6
+    "In solving the equation, Vout = Vin/(1-d), which gives Vout > Vin."
+[49] Activity: DC-DC Boost Converter - ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/circuits1/alm-cir-15a
+    "the average output voltage is always equal or larger than the input voltage, a basic property of a boost converter, and at a 50% duty cycle, the output voltage is double the input voltage."
+[50] Activity: DC-DC Boost Converter - ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/circuits1/alm-cir-15a
+    "The following are screenshots show the output voltage at 20% duty cycle(expected output of 6.25V) and 80% duty cycle(expected output of 25V)."
+[51] Switching regulator fundamentals (Rev. C) — Texas Instruments — https://www.ti.com/lit/an/snva559c/snva559c.pdf
+    "The Buck-Boost or Inverting regulator takes a DC input voltage and produces a DC output voltage that is opposite in polarity to the input."
+[52] DC–DC Power Converters - Erickson - Major Reference Works - Wiley Online Library — https://onlinelibrary.wiley.com/doi/10.1002/047134608X.W5808.pub2
+    "In the buck-boost converter, the switch alternately connects the inductor across the power input and output voltages. This converter inverts the polarity of the voltage and can either increase or decrease the voltage magnitude."
+[53] Jumping into Boost, Inverter, and Flyback Cases: Part 5 of 6 - The Engineering Mind - EZ Blogs - EngineerZone — Analog Devices — https://ez.analog.com/ez-blogs/b/engineering-mind/posts/exploring-dcm-and-ccm-in-smps-jumping-into-boost-inverter-and-flyback-cases-part-5-of-6
+    "We get Vout = -Vin*d/(1-d)."
+[54] Switching regulator fundamentals (Rev. C) — Texas Instruments — https://www.ti.com/lit/an/snva559c/snva559c.pdf
+    "In most Buck regulator applications, the inductor current never drops to zero during full-load operation (this is defined as continuous mode operation)."
+[55] DC–DC Power Converters - Erickson - Major Reference Works - Wiley Online Library — https://onlinelibrary.wiley.com/doi/10.1002/047134608X.W5808.pub2
+    "Basic converter circuits can reduce the voltage (buck converter), increase the voltage (boost converter) or both (buck-boost, Cuk, and SEPIC converters)."
+[56] DC–DC Power Converters - Erickson - Major Reference Works - Wiley Online Library — https://onlinelibrary.wiley.com/doi/10.1002/047134608X.W5808.pub2
+    "The ideal dc–dc converter exhibits 100% efficiency; in practice, efficiencies of 70% to 95% are typically obtained."
+[57] Advantages of Switching Regulators Over Linear Regulation | Analog Devices — https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html
+    "In fact, this approach makes it possible to achieve efficiencies of over 90%."
+[58] Understanding How a Voltage Regulator Works | Analog Devices — https://www.analog.com/en/resources/technical-articles/how-voltage-regulator-works.html
+    "Higher switching frequencies mean the voltage regulator can use smaller inductors and capacitors. It also means higher switching losses and greater noise in the circuit."
+[59] Advantages of Switching Regulators Over Linear Regulation | Analog Devices — https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html
+    "However, imagine a 5V load at 10A from a DC source of 10V. In this scenario, the power loss through the resistor is 50W, with a conversion efficiency of only 50%."
+[60] Advantages of Switching Regulators Over Linear Regulation | Analog Devices — https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html
+    "When ON, a switch drops very little voltage across it, and when OFF, it passes very little or no current. As a result, the power dissipated is low in either condition."
+[61] 8.4: Switching Regulators - Engineering LibreTexts — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/08:_Voltage_Regulation/8.04:_Switching_Regulators
+    "When the transistor is off, no current flows, and thus, no power is dissipated."
+[62] 8.4: Switching Regulators - Engineering LibreTexts — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/08:_Voltage_Regulation/8.04:_Switching_Regulators
+    "The major cause of the inefficiency of a linear regulator is that its pass transistor operates in the linear region. This means that it constantly sees both a high current and a high (or at least moderate) voltage."
+[63] The P-N Junction | Solid-state Device Theory | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-2/the-p-n-junction
+    "The forward voltage, VF, is a characteristic of the semiconductor: 0.6 to 0.7 V for silicon, 0.2 V for germanium, a few volts for Light Emitting Diodes (LED)."
+[64] The P-N Junction | Solid-state Device Theory | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/semiconductors/chpt-2/the-p-n-junction
+    "The transfer of electrons from the N side of the junction to holes annihilated on the P side of the junction produces a barrier voltage. This is 0.6 to 0.7 V in silicon and varies with other semiconductors."
+[65] Chapter 5: Solid-state diodes and diode characteristics [Analog Devices Wiki] — http://wiki.analog.com/university/courses/electronics/text/chapter-5
+    "when forward biased, for currents of about 10 mA or greater, the diode gives a nearly constant voltage drop of ~0.7 V"
+[66] Siemens Standard Drives Application Handbook — Siemens — https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf
+    "Electronic speed controllers for AC motors usually convert the AC supply to DC using a rectifier, and then convert it back to a variable frequency, variable voltage AC supply using an inverter bridge."
+[67] What is a variable speed drive? | ABB — https://new.abb.com/drives/what-is-a-drive
+    "Power then flows from the capacitors to the inverter, that changes the DC power to the output AC power that goes to the motor."
+[68] White Paper refresh - Picking the Right UPS for your Data Center — Vertiv — https://www.vertiv.com/4aabcf/globalassets/documents/white-papers/white_paper_refresh_-_picking_the_right_ups_for_your_data_center-rev2_244002_0.pdf
+    "With online double-conversion, incoming AC power is rectified to DC power to supply the internal DC bus of the UPS. The output inverter takes the DC power and produces regulated AC power to support the critical load."
+
+Research notes (claims, and the sources that support them):
+- A PWM inverter converts DC to controlled AC by switching devices on and off at high frequency and varying the on-pulse durations to shape the average output voltage waveform. [1]
+- Sinusoidal PWM sets each leg's duty cycle by comparing a sinusoidal reference with a triangular carrier. [2]
+- A single-phase full bridge is called an H-bridge because of its resemblance to the letter H. [3]
+- A three-phase voltage source inverter has six switches, usually IGBTs, arranged in three half-bridge legs on a common DC bus. [4]
+- Dead time between one switch turning off and its partner turning on prevents a shoot-through short circuit across the DC bus. [5]
+- The drive output voltage is turned on and off at high frequency, with the pulse widths controlled to approximate a sinusoidal waveform. [6][7]
+- The longer the power device stays on, the higher the output voltage; the shorter, the lower. [8]
+- The average voltage across a motor winding is approximately sinusoidal. [9]
+- A motor looks like an inductor to the inverter pulses, which resist higher frequencies, so the motor current is approximately sinusoidal. [10][11][12]
+- Industrial drives use a carrier frequency of about 2 kHz to 10 kHz for output frequencies from a few hertz up to about 100 Hz. [13]
+- Today's inverters use IGBTs to switch the DC bus on and off. [14]
+- In a PWM drive a constant DC voltage is used to build a pseudo-AC waveform with six power switches, and varying the width of the fixed-height pulses controls the effective voltage. [15][12]
+- A thyristor (SCR) latches on when the anode-to-cathode current rises above its latching current after a gate pulse, and then stays on without the gate. [16][17]  (from an idea this one builds on)
+- A latched thyristor stays on until its current falls below the holding current. [18][16]  (from an idea this one builds on)
+- Holding current is the minimum current needed to keep a thyristor on, and it is always less than the latching current. [19][20]  (from an idea this one builds on)
+- Inside, a thyristor acts like two coupled transistors that feed each other; once their gain product reaches one, the gate current can be removed. [21]  (from an idea this one builds on)
+- The gate can switch a basic thyristor on but cannot switch it off. [22]  (from an idea this one builds on)
+- On AC the current passes through zero each half-cycle, so the thyristor turns itself off just before the zero crossing and must be fired again on the next cycle. [23]  (from an idea this one builds on)
+- Choosing the instant of the gate pulse lets the circuit control exactly when a thyristor latches in each cycle, which sets how much of the waveform reaches the load. [24]  (from an idea this one builds on)
+- A TRIAC is a bidirectional thyristor, like two SCRs in reverse parallel with one gate, so it conducts and can be controlled in both half-cycles of the AC. [25][26]  (from an idea this one builds on)
+- A TRIAC also latches: once triggered it keeps conducting until the main current falls below the holding threshold close to zero, and it switches off if the gate current is removed while the current is below the latching current. [27][28]  (from an idea this one builds on)
+- A TRIAC is a low-power device used for voltage control, such as light dimmers and single-phase fan motor speed control. [29]  (from an idea this one builds on)
+- An IGBT combines the high current and high blocking voltage of a bipolar transistor with the almost zero-power gate control of a MOSFET. [30]  (from an idea this one builds on)
+- Unlike a thyristor, an IGBT keeps gate control and does not latch over a wide range of current and voltage. [31]  (from an idea this one builds on)
+- IGBTs dominate applications above 600 V, suit high-voltage and high-current work, and are slower in switching than MOSFETs, which suit high-speed switching. [32][33][34]  (from an idea this one builds on)
+- IGBT modules are a central component in the inverters of electric drives, battery chargers, solar systems and wind turbines. [35]  (from an idea this one builds on)
+- An IGBT has no built-in freewheeling diode, so a separate one is needed to protect the switch and give reverse current a path. [36]  (from an idea this one builds on)
+- A switching converter regulates its output by changing how long the switch is on in each cycle, the duty cycle. [37]  (from an idea this one builds on)
+- The pulses are filtered into a DC voltage equal to the pulse height times the duty cycle, the switch on-time divided by the whole period. [38][39]  (from an idea this one builds on)
+- A buck converter down-converts a DC voltage to a lower DC voltage of the same polarity, with Vout equal to Vin times the duty cycle; at 50% duty the output is half the input. [40][38][41]  (from an idea this one builds on)
+- In a buck converter the current through the inductor ramps up while the switch is on and ramps down while it is off, and the DC load current is the average inductor current. [42]  (from an idea this one builds on)
+- In a boost converter, whenever the switch is on the input voltage is forced across the inductor and its current ramps up. [43]  (from an idea this one builds on)
+- When charging, the inductor stores energy; when discharging, it acts as an energy source for the load. [44]  (from an idea this one builds on)
+- An inductor's current cannot change instantly, so its voltage adjusts to hold the current constant when the switch turns off. [45]  (from an idea this one builds on)
+- In steady state the average voltage across the inductor over a switching cycle is zero, and this rule gives the output voltage formulas. [46]  (from an idea this one builds on)
+- Changing the duty cycle controls the steady-state output voltage for the boost, buck and inverting converters alike. [47]  (from an idea this one builds on)
+- A boost converter gives Vout equal to Vin divided by (1 minus the duty cycle), so the output is larger than the input. [48][49]  (from an idea this one builds on)
+- In a boost example, 20% duty is expected to give 6.25 V out and 80% duty 25 V, and at 50% duty the output is double the input. [50][49]  (from an idea this one builds on)
+- A buck-boost converter inverts the polarity and can raise or lower the voltage magnitude: Vout equals minus Vin times d over (1 minus d). [51][52][53]  (from an idea this one builds on)
+- Continuous mode means the inductor current never drops to zero during full-load operation. [54]  (from an idea this one builds on)
+- Basic DC-DC converters can reduce the voltage (buck), raise it (boost), or do both (buck-boost). [55]  (from an idea this one builds on)
+- Efficiencies of 70% to 95% are typical for DC-DC converters, and over 90% is possible with switch-mode designs. [56][57]  (from an idea this one builds on)
+- A higher switching frequency lets the regulator use smaller inductors and capacitors but brings higher switching losses and more noise. [58]  (from an idea this one builds on)
+- Replacing a series resistor with a switching converter avoids wasting the voltage difference: in a 10 V to 5 V, 10 A example the resistor-type regulator loses 50 W while a switching one can exceed 90% efficiency. [59][60][57]  (from an idea this one builds on)
+- A switching power stage runs its transistor either fully on, with very little voltage across it, or fully off, passing very little current, so little power is lost as heat. [60][61]  (whole topic)
+- A linear regulator holds its transistor part-way on, so the transistor carries a high current and a moderate voltage together, and the power it loses is the voltage dropped times the current. [62][59]  (whole topic)
+- A silicon diode drops about 0.6 to 0.7 V when it conducts forward. [63][64][65]  (whole topic)
+- A variable-speed drive and an online UPS both turn AC into DC, hold the DC on a link or bus, and turn it back into AC with an inverter. [66][67][68]  (whole topic)
+
+WRITING EACH PART
+
+interactive
+- Its form, for a mechanism idea: a moving diagram he drives himself, with the cause drawn: what your explanation's "because" says happens on the picture (heat creeping along a spoon), set off by an action he performs (a button, a drag), not a switch he flips and watches. Include a setting where the cause does not produce the effect, so he sees both sides of the rule.
+- Never invent probabilities, rates, scores or "shares": a readout needs a real rule that computes it.
+- brief (one sentence, at most 40 words): "The one thing you should see is ___ when you ___.": one visible change at the heart of the idea (not a step towards it), caused by one action, naming the cause as well as the change. It drives the build. The app shows the whole sentence above the interactive, as what to watch for.
+- title: at most 6 words.
+- controls: one. Add a second only if the idea cannot be seen without it. Each has an id (camelCase) and a label (at most 6 words), and is either
+    numeric: min < max, step dividing the range, value (the opening setting), unit (at most 10 characters, "" if none); an on/off switch is min 0, max 1, step 1 and may start off; or
+    named: options (2-8 names of at most 6 words, in a sensible order; stages or dates in time order become a stepper) and value (the opening option's 0-based index).
+  Open on a realistic case (zero when zero is the real case). Ranges make the effect unmistakable but stay on the side of it the idea is about (past a turning point only when that is the lesson).
+- outputs: 0-3 live readouts { id (camelCase, unlike any control id), label (at most 30 characters), unit (at most 10 characters), decimals (optional) }.
+- whatAmILookingAt (as long as he needs to understand it, and no longer: every sentence teaches, nothing repeated or padded), shown open above the interactive as "What you're looking at": first name each thing drawn ("Water from a 5 m drop hits a wheel's blades"), then the rule in words, step by step from what he can see, each step with its reason in a clause (why it doubles, why it is squared), then any short equation, each symbol named. A worked-out number on the picture (a speed from a drop) is explained here in words, or not drawn.
+- ignores (short, but complete), shown as "What this model ignores": first what the picture would wrongly suggest (a tank drawn empty that never quite empties, time sped up), then what a curious adult may know that it seems to contradict. Textbook-certain only: it has no footnotes. A condition the result needs goes with the result, not here.
+- numbers: every number it shows (each control's opening value, the key results there, every constant, assumed value and date), each { label (with unit, at most 12 words), value, kind, source where cited }: see THE NUMBER RULE.
+- "interactive": null only when nothing at all can be played with (rare).
+
+explain (as long as he needs to understand it, and no longer: every sentence teaches, nothing repeated or padded; no word limit: Dan, 7 Oct, "the limit is: is it enough for me to learn the thing"): it must
+- Open with the overall explanation: the idea in one or two plain sentences he could repeat to a friend, not a list of results. Then teach the one concept that matters most. Point at the picture only where it shows the step you are on, naming its parts as your brief and controls do, never by its shade (dark mode swaps them).
+- Give the why a specialist accepts at this level, one step per sentence, each following from the last with no gap for him to fill, from something he knows or has felt (a full shopping trolley is harder to stop): state in words the rule the interactive computes and show from it why the result behaves as it does. Where this case differs from an earlier one, name what is physically different, so the reason does not equally fit the earlier case.
+- Teach the main claim of "What Dan should come away understanding"; any other point gets its own why, or is left for another idea. Name a teaching model (an ideal case) as one once, with confidence "simplified", and say what real cases lose in one closing sentence rather than hedging each step.
+- Close with a one-sentence takeaway, footnoted when a source supports it and no wider than the places and period its sources describe (unsourced, than the steps above).
+- 2-4 short paragraphs split by a blank line ("\n\n" in the JSON string); **bold** for at most one key rule; no headings, links, HTML or bullet lists (steps in a sequence aside).
+
+analogy (optional)
+- text (a few sentences at most): a comparison to something Dan knows that reproduces the lesson's main result, not only its cause or outcome; from his own work or what he says he knows where one fits (for an electrician, volts × amps = watts), else the one textbooks use. An image the plan or an earlier lesson uses (a dam holding back a lake) keeps the same mapping.
+- breaks (a sentence or two): where it stops being true, specifically and in correct science. Use "analogy": null if no honest analogy helps.
+
+practice (as long as it needs to be usable, and no longer)
+- Steps in order or a checklist ("- " lines, a block of their own); a rule of thumb or two; one worked example with real numbers or a real case; the common mistakes. Other blocks open with a bold label ("**Worked example:**"). Not a skill (history, a concept)? Then how to apply it: what to look for, how to check a claim, how to use it in a decision.
+- Where safety matters, the safe way comes first.
+
+confidence
+- "settled": mainstream and uncontroversial at this level.
+- "simplified": a simplified picture (a teaching model, one cause of several); say what in ignores or the explanation.
+- "contested": experts genuinely disagree about something central here: 2+ views { label: who holds it, text: the view fairly stated in at most 50 words } answering the same question. The explanation says plainly it is debated; the interactive takes no side.
+
+NAMES AND TERMS
+- Name a key term only once the thing is understood, marked [[like this]] in explain the first time: at most 3 new terms, each used again here or in a later idea; a two-word term once both words are explained; meaning what RESEARCH says, not narrowed to this picture.
+- One name for each thing in every part (the one the picture, plan and earlier lessons use), one verb for one event, no word with two meanings; a source's point in your own words, not its vocabulary.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+SOURCES
+- Put [^n] straight after the words its quote supports; split a sentence that adds reasoning the quote lacks. Footnote what he would check, one per sentence; never name a source in a sentence ("your slides say", "(p.16)").
+- Not in RESEARCH: a textbook-standard fact only as "textbooks add that …" (unfootnoted); a picture of why only as "One way to picture it: …"; any other plan detail stays out.
+- "sources" lists exactly the sources you cited, copied from RESEARCH (same n, title, url and quote). No web addresses anywhere else in the lesson.
+
+BEFORE YOU REPLY, CHECK
+- The consequence your brief names, and the cause your why gives for it, can be seen on some setting of the interactive.
+- Every [^n] is a number from RESEARCH, on words its quote supports, and in "sources".
+
+OUTPUT
+Reply with one JSON object only, no commentary, exactly this shape:
+{
+  "iid": "i6",
+  "title": "<lesson title, at most 8 words>",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is … when you ….",
+    "title": "…",
+    "controls": [ { "id": "speed", "label": "…", "min": 0, "max": 100, "step": 5, "value": 20, "unit": "m/s" } ],
+    "outputs": [ { "id": "result", "label": "…", "unit": "…", "decimals": 0 } ],
+    "whatAmILookingAt": "…",
+    "ignores": "…",
+    "numbers": [ { "label": "…", "value": 20, "kind": "control" }, { "label": "…", "value": 9.81, "kind": "constant", "source": 1 } ]
+  },
+  "explain": { "text": "…" },
+  "analogy": { "text": "…", "breaks": "…" },
+  "practice": { "text": "…" },
+  "say": null,
+  "checks": [],
+  "sources": [ { "n": 1, "title": "…", "url": "…", "quote": "…" } ],
+  "confidence": "settled",
+  "contested": null
+}
+When confidence is "contested": "contested": { "views": [ { "label": "…", "text": "…" }, … ] }.

@@ -1,0 +1,94 @@
+{
+ "scores": {
+  "plain_words": 3,
+  "idea_lands": 4,
+  "why_complete": 3,
+  "canvas_shows_cause": 4,
+  "trade_comparison_honest": 5,
+  "nothing_invented": 4,
+  "reads_as_pleasure": 4,
+  "broken_down": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 1 (STEPS[0], 'Four small flaws'), state.controls",
+   "problem": "The step gives Dan the load slider with nothing to use it for (the text never asks him to slide). Dragging it from 0 A to 25 A shows the core branch's 'draws 1 A' holding still, which is the answer to the very next step, 'Predict: full load'. The order already runs predict (step 2) then play (step 3, 'Slide the load ... The core branch keeps its 1 A'), so the slider here only spoils the prediction. Judged: not a deliberate 'drag and watch, then predict', since nothing on the step asks him to watch the core current.",
+   "fix": "Set step 1's state to `{ view: 'eq', circuit: 'full', I: 0, controls: [] }`. Leave step 3's slider as it is: that is where he plays and confirms."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0], 'Four small flaws'), text",
+   "problem": "'A real one has four small flaws' never says what they are. He has to work them out from the labels on the picture.",
+   "fix": "Replace the second paragraph with: 'A real one has four small flaws. Its windings have resistance. Some flux leaks. Its core needs current to carry flux, and it heats up. Each flaw is drawn as one resistor or one coil, round an ideal transformer. The drawing is called the [[equivalent circuit]].'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1], 'Predict: full load'), option 'About 0 A' why",
+   "problem": "'That has the load taking over the core's current.' reads twice: it is not clear what 'taking over' means.",
+   "fix": "'That expects the load current to do the core's job. But the core still needs its own flux, load or no load. So it keeps drawing about 1 A.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 4 (STEPS[3], 'Resistance and leaked flux'), text and read",
+   "problem": "Missing link in the why. The card jumps from 'A little leaks through the air, round one winding only' to 'That leaked flux acts like a small coil in series'. Why a coil is never said. The panel (part 2) gives it: the leaked flux is made by the winding's own current and passes through that winding only, which is just what a plain coil does.",
+   "fix": "Second paragraph of `text`: 'That leaked flux is made by the winding\\'s own current. That is just what a plain coil does. So it acts like a small coil in series: X1 and X2, the [[leakage reactance]]. Slide the load. More current makes more leaked flux.' Same change in `read`, ending 'More load current makes more leaked flux.' (Card about 430 px, under 650.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5], 'The core\\'s two currents'), text",
+   "problem": "'It is drawn as a coil across the winding, Xm.' skips why a coil (its current just builds the field, as a plain coil's does; the panel says so). 'So it is drawn as a resistor across, Rc.' leaves 'across' hanging.",
+   "fix": "'... is the [[magnetising current]]. Like a plain coil\\'s current, it just builds the field. So it is drawn as a coil across the winding, Xm.' and '... So it is drawn as a resistor across the winding, Rc.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 7 (STEPS[6], 'The simple circuit'), text",
+   "problem": "Missing link: 'The core branch has a far higher impedance than the series parts. So it can move to the supply terminals' does not say why a high impedance lets it move. The steps are: it draws only a small current; the series parts drop only a few per cent; so it sees almost the same voltage at the terminals. A tired reader reads it twice. Also 'Then R1 and R2 add into one R' reads as plain addition, which is the 0.235 Ω mistake the lesson warns about; R2 must be seen from the 440 V side first.",
+   "fix": "Text: 'The core branch has a far higher impedance than the series parts. So it draws only a small current. The series parts drop only a few per cent of the supply voltage. So the core branch sees almost the same voltage at the supply terminals. Move it there, and the answers hardly change.\\n\\nThen R2 joins R1 as one R, seen from the 440 V side. X2 joins X1 as one X.\\n\\nThe rule to remember: a part that carries the load current goes in series. A part the supply voltage sets goes across.' (About 450 px.)"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 8 (STEPS[7], 'Worked: the total resistance'), text",
+   "problem": "'Move R2 to the 440 V side, then add.' Judged: the word 'move' on its own reads as shifting the resistor with its value unchanged (the 0.235 Ω slip). The rule then multiplies by the ratio squared with no reason and no tie to the impedance reflection he learned in i3 (a load seen from the primary). The panel gives it ('with the reflected-impedance rule').",
+   "fix": "Replace 'Move R2 to the 440 V side, then add.' with 'R2 sits on the 115 V side. Seen from the 440 V side, it looks bigger by the turns ratio squared, just like a load. Then add it to R1.' Keep 'The rule: `R = R1 + R2 × (N1 ÷ N2)²`.' (rule, no triangle: right)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7], 'Worked: the total resistance'), text steps",
+   "problem": "'2. Square it' does two actions at once: it divides 440 by 115 and squares. The panel splits them. The formula in step 1 also wraps inside '(440 ÷ / 115)²'.",
+   "fix": "Steps: '1. Put in the ratio: R = 0.22 + 0.015 × (440 ÷ 115)².\\n2. Divide: R = 0.22 + 0.015 × 3.83².\\n3. Square: R = 0.22 + 0.015 × 14.6.\\n4. Multiply: R = 0.22 + 0.22.\\n5. Add: R = **0.44 Ω**.' With the step above this stays near 600 px (now 515); re-measure with heights.mjs."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 10 (STEPS[9], 'The whole drop'), text",
+   "problem": "Bare numbers and a missing link. 'The two drops' are never named, and 22 in V = √(11² + 22²) is never worked on the card: X = 0.88 Ω and its 22 V drop appear only on the picture and in the panel's 'Now you'. 'A quarter of a cycle apart' is stated with no reason.",
+   "fix": "Text: 'At 25 A, R drops 11 V. X adds up the same way: X = 0.44 + 0.03 × 14.6 = 0.88 Ω. So X drops 25 × 0.88 = 22 V. The drop across R is in step with the current. The drop across X is a quarter of a cycle ahead. So add them like the sides of the impedance triangle.\\n1. Write the rule: V = √(11² + 22²).\\n2. Square each: V = √(121 + 484).\\n3. Add: V = √605.\\n4. Take the root: V = **24.6 V**, not 33 V.' Drop 'Every drop grows in step with the load current.' if the card passes 650 px (now 489)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8], 'Now you: a lighter load'); canvas/circuit.js solve()",
+   "problem": "The canvas works from the unrounded R = 0.4396 Ω and X = 0.8791 Ω, while the card and panel write 0.44 Ω and 0.88 Ω. On step 9 the drop over X reads 8.79 V beside 'X 0.88 Ω', and the 8.8 slip says 10 × 0.88. On step 11 the revealed whole drop is 4.91 V, while the hand sum √24.2 gives 4.92 V. Small, but Dan will notice 8.79 next to 0.88.",
+   "fix": "In solve(), round the simple circuit's values to the two decimals the lesson writes: `var R = Math.round((cfg.R1 + cfg.R2 * a2) * 100) / 100, X = Math.round((cfg.X1 + cfg.X2 * a2) * 100) / 100;`. Then every drop matches the hand sums (4.40 V, 8.80 V, 11.0 V, 22.0 V, 24.6 V, 4.92 V), and the K.check lines still pass."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 7 to 11 (simple circuit), canvas layout",
+   "problem": "The working line ('R = 0.22 + 0.015 × 14.6 = 0.44 Ω', 'whole drop = ...') starts about 16 units under 'draws 1 A' and overlaps it from side to side. The two read as one crowded block under the core branch.",
+   "fix": "In drawEq, centre the working lines at x = 330 instead of 280 (or start them at bottom + 16), so they sit under the series parts, clear of 'draws 1 A'."
+  },
+  {
+   "severity": "polish",
+   "where": "practice (practiceSkills)",
+   "problem": "practiceSkills is empty, so i4 has no Practice drills. Every other lesson in the module has one.",
+   "fix": "Add a drill for R = R1 + R2 × (N1 ÷ N2)², the drops I × R and I × X and the whole drop √(VR² + VX²). Until then, set practiceSkills to ['ee-tx-reflect'], the same reflection rule."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "'It shows R = 0.22 + 0.015 × 14.6 = 0.44 Ω, which drops 25 × 0.44 = 11 V at full load. X = 0.88 Ω drops 22 V.' The working line shows only the R sum. The 11 V and 22 V are the drop labels over R and X, and no step shows an X working line.",
+   "fix": "'A working line sits under the picture. It shows R = 0.22 + 0.015 × 14.6 = 0.44 Ω. Over R and X the drops read 11.0 V and 22.0 V at full load. Or the line shows the whole drop, ...' (rest unchanged)."
+  }
+ ],
+ "summary": "A clear lesson on a good canvas. The series parts' drops grow with the slider while the core branch holds 1 A. The leaked-flux loops grow with the load. Each part is labelled with what it stands for. Every number checks: 3.3 V at 15 A, 4.4 V at 10 A, 4.9 V at 5 A, R = 0.44 Ω, 11 V, 24.6 V. The sub-main analogy is honest about where it breaks. The 440 V to 115 V transformer stays a plain example. Rules are written as rules, with no triangle on R = R1 + R2 × (N1 ÷ N2)². The VIR triangle is said in words for the drops, and that is acceptable here: the circuit canvas has no triangle, and the cover move is said every time. Every card is under 650 px (tallest: step 5 after Why?, 625 px). Blocking: step 1's slider gives away step 2's prediction. Three causal links are missing: why leaked flux acts as a coil, why the core branch can move, and why R2 grows when seen from the 440 V side ('move R2' wording). The whole-drop step uses an unworked 22 V. Polish: name the four flaws, round the canvas's R and X to match the hand sums (8.79 V shown beside 0.88 Ω), untangle the working line from 'draws 1 A', and give the lesson a Practice drill."
+}

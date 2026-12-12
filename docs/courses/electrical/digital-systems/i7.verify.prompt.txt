@@ -1,0 +1,652 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Digital circuits and systems
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i7 "Registers, counters and processors" — Flip-flops in a row make registers and counters stepped by the clock, and with an ALU, memory and buses the same parts make a processor. [structure]
+This is the last idea in the course.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London — http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf
+    "A register is a digital electronic device capable of storing several bits of data"
+[R2] Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London — http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf
+    "Data on each data input is stored in the flip-flop on the rising edge of CLOCK"
+[R3] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "At each rising edge of the clock, the register loads the new state, which then appears at the register’s output as the current state for the rest of the clock period."
+[R4] Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London — http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf
+    "On the rising edge of the clock, each bit moves right by one flip-flop"
+[R5] Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London — http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf
+    "The frequency of Q is half the frequency of CLOCK"
+[R6] Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London — http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf
+    "sometimes called a ripple counter because the data "ripples" from the output of one flip-flop to the input of the next"
+[R7] Asynchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters
+    "When the Q output of a flip-flop transitions from 1 to 0, it commands the next flip-flop to toggle."
+[R8] Asynchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters
+    "As you can see, the more bits that toggle with a given clock pulse, the more severe the accumulated delay time from LSB to MSB."
+[R9] ECE 294 - Analog and Digital Lab. Experiment 4: Counters — NJIT — https://ecelabs.njit.edu/ece294/lab4.php
+    "Since each flip-flop has a non-zero propagation delay, ripple counters are relatively slow."
+[R10] Synchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-11/synchronous-counters
+    "is one whose output bits change state simultaneously, with no ripple."
+[R11] Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London — http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf
+    "All flip-flops clocked with the same signal"
+[R12] Counters | Digital Circuits 4: Sequential Circuits | Adafruit Learning System — https://learn.adafruit.com/digital-circuits-4-sequential-circuits/counters
+    "Each flip-flop only toggles when all the flip-flops to the left (i.e. lower place values) have a state of 1."
+[R13] Synchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-11/synchronous-counters
+    "Each of the higher-order flip-flops are made ready to toggle (both J and K inputs “high”) if the Q outputs of all previous flip-flops are “high.”"
+[R14] CS 201: Computer Architecture — Yale University — https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html
+    "The ALU can be thought of as a collection of combinational circuits to perform operations on data like addition, subtraction, comparison, logical operations, and the like."
+[R15] Computer System — NCERT — https://ncert.nic.in/textbook/pdf/kecs101.pdf
+    "ALU performs all the arithmetic and logic operations that need to be done as per the instruction in a program."
+[R16] CS 201: Computer Architecture — Yale University — https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html
+    "There is a CPU register called the "instruction counter" or "program counter", which holds the address of the next instruction to execute."
+[R17] CS 201: Computer Architecture — Yale University — https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html
+    "Usually after an instruction is executed, the program counter is increased by 1, and the whole "fetch-execute" cycle is repeated to execute the next instruction in memory."
+[R18] Introduction to Computing – Embedded system — INFLIBNET — https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing
+    "The function of the Program Counter(PC) is to point to the address of the next instruction that is to be executed."
+[R19] Sec — KFUPM — http://faculty.kfupm.edu.sa/COE/ashraf/RichFilesTeaching/COE_062_202/Lesson6_2.pdf
+    "RAMs are volatile memories that will only retain the stored data as long as power is ON but will lose this data when power is turned OFF."
+[R20] Introduction to Computing – Embedded system — INFLIBNET — https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing
+    "RAM (Random Access Memory) – It is a temporary storage of programs when the computer is running. The data is lost when the computer is off."
+[R21] hod83653_ch08.qxd — McGraw-Hill (Hodges, Jackson, Saleh) — https://highered.mheducation.com/sites/dl/free/0072283653/109342/hodge_chapt08.pdf
+    "random-access memories (RAM) may store information in flip-flop style circuits, or simply as charge on capacitors."
+[R22] hod83653_ch08.qxd — McGraw-Hill (Hodges, Jackson, Saleh) — https://highered.mheducation.com/sites/dl/free/0072283653/109342/hodge_chapt08.pdf
+    "Static RAMs hold the stored value in flip-flop circuits as long as the power is on."
+[R23] hod83653_ch08.qxd — McGraw-Hill (Hodges, Jackson, Saleh) — https://highered.mheducation.com/sites/dl/free/0072283653/109342/hodge_chapt08.pdf
+    "Dynamic RAMs store values on capacitors."
+[R24] LECTURE #14: RAM & ROM — University of Florida — https://mil.ufl.edu/3701/classes/joel/14%20Lecture.pdf
+    "Each register is indexed by an address (a number, usually in hexadecimal)."
+[R25] Sec — KFUPM — http://faculty.kfupm.edu.sa/COE/ashraf/RichFilesTeaching/COE_062_202/Lesson6_2.pdf
+    "Read Only Memory (ROM) is memory whose stored data can only be read but cannot be re-written (altered)."
+[R26] Sec — KFUPM — http://faculty.kfupm.edu.sa/COE/ashraf/RichFilesTeaching/COE_062_202/Lesson6_2.pdf
+    "Unlike RAMs, ROMs do not have data input lines, because they do not have a write operation."
+[R27] hod83653_ch08.qxd — McGraw-Hill (Hodges, Jackson, Saleh) — https://highered.mheducation.com/sites/dl/free/0072283653/109342/hodge_chapt08.pdf
+    "Read-only memories (ROMs) store information according to the presence or absence of transistors joining rows to columns."
+[R28] Introduction to Computing – Embedded system — INFLIBNET — https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing
+    "The CPU is connected to memory and I/O through strips of wires called a bus. It carries information from place to place."
+[R29] Introduction to Computing – Embedded system — INFLIBNET — https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing
+    "Address bus will communicate the address for memory locations. It is unidirectional and is used to identify the devices and memory connected to CPU"
+[R30] Introduction to Computing – Embedded system — INFLIBNET — https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing
+    "The grouping of data lines is called data bus. It is bidirectional, since the CPU must use it either to receive or to send data."
+[R31] Computer System — NCERT — https://ncert.nic.in/textbook/pdf/kecs101.pdf
+    "Control bus to communicate control signals between different components of a computer."
+[R32] Computer System — NCERT — https://ncert.nic.in/textbook/pdf/kecs101.pdf
+    "System bus is used to transfer data, addresses and control signals between components of the computer system."
+[R33] Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University — https://e115.engr.ncsu.edu/hardware/binary
+    "A single switch has 2 states. Two switches together have 4 states:"
+[R34] Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University — https://e115.engr.ncsu.edu/hardware/binary
+    "With 5 bits you can represent 32 numbers between 0 (00000) and 31 (11111)."
+[R35] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "One bit can present two values only: 1 and 0. Two bits can present four values: 00, 01, 10, and 11 which correspond to 0, 1, 2, and 3. Three bits can present eight values."
+[R36] Digital Electronics Module 01 — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "Each column value is now twice the value of the column to its right."
+[R37] Digital Electronics — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "Giving each column twice the value of the previous column as you move left."
+[R38] Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits — http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration
+    "Octal and hexadecimal numeration systems would be pointless if not for their ability to be easily converted to and from binary notation."
+[R39] Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits — http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration
+    "Because the bases of octal (eight) and hexadecimal (sixteen) are even multiples of binary’s base (two), binary bits can be grouped together and directly converted to or from their respective octal or hexadecimal digits."
+[R40] Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits — http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration
+    "Incidentally, hexadecimal notation is more popular, because binary bit groupings in digital equipment are commonly multiples of eight (8, 16, 32, 64, and 128 bit), which are also multiples of 4."
+[R41] Digital Electronics — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "In this version the numbers 0 to 9 are represented by their pure binary equivalents, 4 bits per decimal number, in consecutive order."
+[R42] Digital Lab - 7-segment LED Display | Digital IC Projects | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/experiments/chpt-7/7-segment-display
+    "In the BCD code, there is no real meaning for 1010, 1011, 1100, 1101, 1110, or 1111."
+[R43] Digital Electronics — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "When calculations are carried out electronically they will usually be in binary or twos complement notation, but the result will very probably need to be displayed in decimal form."
+[R44] Fundamentals of Binary-Coded Decimal (BCD) - Technical Articles — All About Circuits — https://www.allaboutcircuits.com/technical-articles/fundamentals-of-binary-coded-decimal-bcd
+    "This application highlights one of BCD’s advantages: it handles numerical data in a way that simplifies conversion to human-readable forms."
+[R45] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "which is obtained by flipping each 1 in the original number to 0 and each 0 to 1."
+[R46] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "The two’s complement of a binary number is simply the one’s complement with 1 added to the result."
+[R47] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "Look at the most significant bit. If it is 0, the number is positive, and the decimal equivalent can be calculated as if the number is unsigned."
+[R48] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "the subtraction is nothing but an addition; that is, A – B is the same as A + two’s complement of B."
+[R49] Lecture 4 – Number representations (Digital Systems) - Spivey's Corner — https://spivey.oriel.ox.ac.uk/corner/Lecture_4_%E2%80%93_Number_representations_(Digital_Systems)
+    "This two's-complement binary representation of numbers is typical of every modern computer: the vital factor is that the same addition circuit can be used for both signed and unsigned numbers."
+[R50] Two’s complement – Clayton Cafiero — https://www.uvm.edu/~cbcafier/cs2210/content/03_bits_bytes_words/twos_complement.html
+    "With this representation, we don’t need two different circuits to perform addition and subtraction."
+[R51] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "Since we have only one presentation of 0, we can see from the figure that with three bits, the two’s complement method can present up to –4"
+[R52] "Modular Electronics Learning (ModEL) project" — Tony Kuphaldt — http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf
+    "Each input channel has its own optocoupler, writing to its own unique memory register bit inside the PLC’s memory."
+[R53] "Modular Electronics Learning (ModEL) project" — Tony Kuphaldt — http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf
+    "Each cycle begins with the PLC’s processor reading the electrical states at the input terminals and updating input registers in its memory to reflect those electrical states."
+[R54] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "if biased alternately in the saturation and cut-off regions, then it is being used as a switch, allowing current to flow or not to flow in other parts of the circuit."
+[R55] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "Driving it in either cutoff or saturation mode, the transistor can create the binary on/off effect of a switch."
+[R56] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "Here a high voltage into the base will turn the transistor on, which will effectively connect the collector to the emitter."
+[R57] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "Either input can turn on the load but both need to be off for the load to be off. This is referred to as an “OR” logic function."
+[R58] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "Either input can turn off the load but both need to be on for the load to be on. This is referred to as an “AND” logic function."
+[R59] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "If either transistor is turned off, then the output at the second transistor's collector will be pulled low."
+[R60] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Parallel contacts are equivalent to an OR gate."
+[R61] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Series contacts are equivalent to an AND gate."
+[R62] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Normally-closed contacts are equivalent to a NOT gate (inverter)."
+[R63] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "If we take our OR function and invert each “input” through the use of normally-closed contacts, we will end up with a NAND function."
+[R64] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Likewise, if we take our AND function and invert each “input” through the use of normally-closed contacts, we will end up with a NOR function:"
+[R65] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "In the NAND circuit, the two nMOS transistors are in series. When the inputs are both HIGH, both of the nMOS transistors are ON, providing a low-resistance path from the output to ground, as desired."
+[R66] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "Opposite the definition of the AND gate, the NAND gate has a LOW output when both of its inputs are HIGH, and a HIGH output when either of its inputs is LOW."
+[R67] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "A true AND or OR gate is constructed by driving an inverter circuit with the output of a NAND or NOR gate, respectively."
+[R68] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "The NAND gate can be created by putting a NOT gate on the output side of an AND gate"
+[R69] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "A NOR gate can be made by putting a NOT gate on the output side of an OR gate"
+[R70] Gates & Logic - CS 3410 - Cornell: Computer Science — https://www.cs.cornell.edu/courses/cs3410/2025sp/notes/logic.html
+    "Truth tables have one column per input, and they have one row for every combination of input values."
+[R71] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "A NOT gate simply inverts the logical value of its input."
+[R72] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An AND gate outputs a 0 unless both its inputs are 1."
+[R73] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An OR gate outputs a 1 whenever either, or both, of its inputs are 1."
+[R74] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An XOR gate outputs a 1 whenever either, but not both, of its inputs is a 1."
+[R75] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "As the equivalence name implies, this gate outputs 1 only when both inputs match."
+[R76] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "NAND and NOR gates possess a special property: they are universal. That is, given enough gates, either type of gate is able to mimic the operation of any other gate type."
+[R77] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "First, we construct a NOT gate. To do this, simply connect the signal to both inputs of a NAND gate"
+[R78] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "To make the AND function from NAND gates, all that is needed is an inverter (NOT) stage on the output of a NAND gate."
+[R79] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "For example, it is possible to build a circuit exhibiting the OR function using three interconnected NAND gates."
+[R80] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "One of the interesting properties about NAND gates is that it is possible to build AND, OR, and NOT gates from them."
+[R81] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "That is, the NAND gate is sufficient to implement any Boolean function."
+[R82] Logic circuits | IEEE Technology Navigator — http://technav.ieee.org/topic/logic-circuits
+    "Combinational logic circuits produce outputs that depend only on the current input values, with no memory of previous states."
+[R83] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "A combinational device can’t exhibit this behavior since its outputs depends only on the current values of the input."
+[R84] Adder Circuits - CMSC 250 — University of Maryland — https://www.math.umd.edu/~immortal/CMSC250/notes/adders.pdf
+    "Observe that the result in the 1’s place is the same as XORing the starting bits and the result in the 2’s place is the same as ANDing the starting bits."
+[R85] Binary Adders — KFUPM — http://faculty.kfupm.edu.sa/COE/amindin/eCOE200/Lesson3_2.pdf
+    "Thus, the HA can be implemented using one XOR gate and one AND gate as shown in the Figure."
+[R86] Combinational Logic Circuits — Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-clogic.html
+    "The sum is simply the XOR of the two inputs, and the carry is the AND of the two inputs."
+[R87] Binary Adders — KFUPM — http://faculty.kfupm.edu.sa/COE/amindin/eCOE200/Lesson3_2.pdf
+    "Thus the full adder can be implemented using two half adders and an OR gate as shown in the Figure."
+[R88] Combinational Logic Circuits — Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-clogic.html
+    "You can see that it is implemented using two half adders and an OR gate."
+[R89] Combinational Logic Circuits — Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-clogic.html
+    "Thus, each full adder handles one bit (often referred to as a “slice”) of the total width of the values being added, and the carry “ripples” from the lowest-order place to the highest-order."
+[R90] Binary Adders — KFUPM — http://faculty.kfupm.edu.sa/COE/amindin/eCOE200/Lesson3_2.pdf
+    "The disadvantage of the ripple-carry adder is that it can get very slow when one needs to add many bits."
+[R91] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "An electronic multiplexer can be considered as a multiple-input, single-output switch i.e. digitally controlled multi-position switch."
+[R92] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "Demultiplexers take one data input and a number of selection inputs, and they have several outputs."
+[R93] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "They forward the data input to one of the outputs depending on the values of the selection inputs."
+[R94] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "Decoder with enable input can function as demultiplexer."
+[R95] Lecture Notes - Unit 5 — Oakland University — https://www.secs.oakland.edu/~llamocca/Courses/ECE2700/Notes%20-%20Unit%205.pdf
+    "A demultiplexer performs the opposite operation of the multiplexers."
+[R96] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "Decoding is necessary in applications such as data multiplexing, 7 segment display and memory address decoding."
+[R97] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "Encoders perform exactly reverse operation than decoder."
+[R98] Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyap… — https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2
+    "An encoder has M input and N output lines. Out of M input lines only one is activated at a time and produces equivalent code on output N lines."
+[R99] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "Devices that remember something about the history of their inputs are said to have state."
+[R100] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "The behavior when the button is pushed depends on what has happened in the past: odd numbered pushes turn the light on, even numbered pushes turn the light off."
+[R101] Sequential Logic – Stephen Marz — https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic
+    "When we make S=1, the output becomes 1. When we make R=1, the output becomes 0. If S=0 and R=0, then the output remembers the previous operation."
+[R102] The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch
+    "Otherwise, making S=1 and R=0 “sets” the multivibrator so that Q=1 and not-Q=0. Conversely, making R=1 and S=0 “resets” the multivibrator in the opposite state."
+[R103] The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch
+    "When S and R are both equal to 0, the multivibrator’s outputs “latch” in their prior states."
+[R104] The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch
+    "I say “supposed to” because making both the S and R inputs equal to 1 results in both Q and not-Q being 0."
+[R105] The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch
+    "Notice, however, that this circuit performs much the same function as the S-R latch."
+[R106] The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch
+    "Note how the same multivibrator function can be implemented in ladder logic, with the same results:"
+[R107] Motor Control Circuits | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/motor-control-circuits
+    "Continuous motor operation with a momentary “start” switch is possible if a normally-open “seal-in” contact from the contactor is connected in parallel with the start switch"
+[R108] Motor Control Circuits | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/motor-control-circuits
+    "Now, if either forward or reverse circuits are latched, they may be “unlatched” by momentarily pressing the “Stop” pushbutton"
+[R109] Sequential Logic – Stephen Marz — https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic
+    "When E=0, the latch remembers the previous value regardless of D. When E=1, the latch takes whatever value is in D."
+[R110] Sequential Logic – Stephen Marz — https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic
+    "A flip-flop requires a certain transition from 0 to 1 (rising edge) or from 1 to 0 (falling edge)."
+[R111] Sequential Logic – Stephen Marz — https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic
+    "A rising-edge means that a pin went from 0 to 1. A falling-edge means that a pin went from 1 to 0."
+[R112] Edge-triggered Latches: Flip-Flops | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/edge-triggered-latches-flip-flops
+    "Whenever we enable a multivibrator circuit on the transitional edge of a square-wave enable signal, we call it a flip-flop instead of a latch."
+[R113] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "The overall operation of the register is simple: At the rising 0-to-1 transition of the clock input, the register samples the value of the D input and stores that value until the next rising clock edge."
+[R114] Edge-triggered Latches: Flip-Flops | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/edge-triggered-latches-flip-flops
+    "it only responds to the D input during that brief moment of time when the enable signal changes, or transitions, from low to high."
+[R115] ECE 394 Lab 3: Sequential Circuits — NJIT — http://ecelabs.njit.edu/ece394/lab3.php
+    "Hence the edge-triggered D flip-flop senses the input data present at the rising edge of the clock and provides a corresponding output."
+[R116] ECE 394 Lab 3: Sequential Circuits — NJIT — http://ecelabs.njit.edu/ece394/lab3.php
+    "The output can only change at the rising clock edge."
+[R117] Edge-triggered Latches: Flip-Flops | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/edge-triggered-latches-flip-flops
+    "Let’s compare timing diagrams for a normal D latch versus one that is edge-triggered:"
+[R118] The J-K Flip-Flop | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/j-k-flip-flop
+    "Essentially, this is a modified version of an S-R flip-flop with no “invalid” or “illegal” output state."
+[R119] The J-K Flip-Flop | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/j-k-flip-flop
+    "When both J and K inputs are activated, and the clock input is pulsed, the outputs (Q and not-Q) will swap states."
+[R120] Digital Logic And Computing Systems — University of Florida — https://eel3701.ece.ufl.edu/assets/lecture/DL3701-Fall-2025-04-Sequential-Circuits-FlipFlops-Register-Memory.pdf
+    "J = K = 1 cause Q to toggle (0->1 and vice-versa)"
+[R121] The J-K Flip-Flop | Multivibrators | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-10/j-k-flip-flop
+    "There is no such thing as a J-K latch, only J-K flip-flops."
+[R122] Digital Logic And Computing Systems — University of Florida — https://eel3701.ece.ufl.edu/assets/lecture/DL3701-Fall-2025-04-Sequential-Circuits-FlipFlops-Register-Memory.pdf
+    "A circuit is called sequential synchronous if all flipflops are triggered with the same clock"
+[R123] 250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah — https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf
+    "Two voltage levels – high and low (1 and 0, true and false) Hence, the use of binary arithmetic/logic in all computers"
+[R124] 250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah — https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf
+    "A transistor is a 3-terminal device that acts as a switch"
+[R125] Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University — https://e115.engr.ncsu.edu/hardware/binary
+    "Think of a computer memory as a whole bunch of electronic switches that are either off or on. When a switch is off, this represents the number 0, or the condition “false”."
+[R126] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "Circuits that include both combinational logic and memory components are called sequential logic."
+Notes (claims, and the sources that support them):
+- A register is a row of flip-flops sharing a clock; on each rising clock edge every one loads its own input, so the whole word is stored together. [R1][R2][R3]
+- In a shift register each flip-flop feeds the next, so on every rising clock edge each bit moves one place along. [R4]
+- A flip-flop toggling on each clock gives half the clock frequency; chaining them gives a binary counter, and in a ripple counter each stage's change clocks the next. [R5][R6][R7]
+- In a ripple counter the delays add up from the least to the most significant bit, so ripple counters are slow; a synchronous counter clocks every flip-flop together. [R8][R9][R10][R11][R12][R13]
+- The ALU is a collection of combinational circuits that does addition, subtraction, comparison and logic. [R14][R15]
+- The program counter holds the address of the next instruction; after each instruction it normally goes up by one and the fetch-execute cycle repeats. [R16][R17][R18]
+- RAM is read-write memory that loses its data when power goes off; static RAM holds each bit in flip-flop circuits, dynamic RAM on capacitors, and each location is reached by an address. [R19][R20][R21][R22][R23][R24]
+- A ROM can only be read, has no data input lines or write operation, and keeps its data when power is off. [R25][R26][R27]
+- Buses carry the signals: an address bus carries the address of a memory location (one way), a data bus carries data (both ways), and a control bus carries control signals. [R28][R29][R30][R31][R32]
+- One switch has two states, two switches have four, and five have 32, so a longer row of switches can hold many more numbers. [R33][R34][R35]  (from an idea this one builds on)
+- Each column of a binary number is worth twice the one to its right, so you add the column values that hold a 1. [R36][R37]  (from an idea this one builds on)
+- Octal and hexadecimal are shorthand for binary: bits group in threes for octal and in fours for hexadecimal, and each group converts directly to one digit. [R38][R39][R40]  (from an idea this one builds on)
+- In BCD each decimal digit is its own 4-bit group, 0 to 9, and the codes 1010 to 1111 are not used. [R41][R42]  (from an idea this one builds on)
+- BCD suits decimal displays: calculations run in binary, but a result usually has to be shown in decimal. [R43][R44]  (from an idea this one builds on)
+- To make a negative number in two's complement, flip every bit and add one; the most significant bit then shows the sign. [R45][R46][R47]  (from an idea this one builds on)
+- In two's complement, subtraction is just addition of the negative, so the same adder circuit does both. With three bits it reaches down to minus 4. [R48][R49][R50][R51]  (from an idea this one builds on)
+- A PLC input is a single bit in the PLC's memory: on is 1, off is 0. [R52][R53]  (from an idea this one builds on)
+- A transistor used as a switch is driven between saturation and cut-off, so current either flows or it does not. [R54][R55][R56]  (from an idea this one builds on)
+- Two transistor switches in parallel make an OR (either one turns the load on); in series they make an AND (both must be on). [R57][R58][R59]  (from an idea this one builds on)
+- In relay contacts, parallel contacts act as OR, series contacts as AND, and a normally-closed contact as NOT. [R60][R61][R62]  (from an idea this one builds on)
+- Inverting each input with normally-closed contacts turns an OR into a NAND and an AND into a NOR. [R63][R64]  (from an idea this one builds on)
+- In a CMOS NAND gate two nMOS transistors sit in series, so the output is pulled low only when both inputs are high. [R65][R66]  (from an idea this one builds on)
+- An AND gate is a NAND followed by an inverter, and an OR gate is a NOR followed by an inverter. [R67][R68][R69]  (from an idea this one builds on)
+- A truth table has one row for every combination of inputs; NOT, AND, OR, XOR and XNOR each have a one-line rule. [R70][R71][R72][R73][R74][R75]  (from an idea this one builds on)
+- NAND is universal: a NAND with its inputs joined is a NOT, a NAND then a NOT is an AND, and three NANDs make an OR. [R76][R77][R78][R79][R80][R81]  (from an idea this one builds on)
+- A combinational circuit's outputs depend only on its present inputs and it has no memory. [R82][R83]  (from an idea this one builds on)
+- A half adder gives the sum with an XOR gate and the carry with an AND gate. [R84][R85][R86]  (from an idea this one builds on)
+- A full adder also takes the carry from the column before; it can be built from two half adders and an OR gate. [R87][R88]  (from an idea this one builds on)
+- Each full adder handles one bit slice of the numbers being added, and its carry ripples from the lowest place to the highest, so a row of them adds longer numbers. [R89]  (from an idea this one builds on)
+- A ripple-carry adder can get slow when many bits are added, because a carry may have to pass through every stage. [R90]  (from an idea this one builds on)
+- A multiplexer is a digitally controlled multi-position switch; a demultiplexer sends one input to one of several outputs, and a decoder with an enable input can act as one. [R91][R92][R93][R94][R95]  (from an idea this one builds on)
+- A decoder turns a binary code into one active line (used for 7-segment displays and memory addressing); an encoder does the reverse. [R96][R97][R98]  (from an idea this one builds on)
+- Subtraction can use the same adder, because subtracting B is the same as adding the two's complement of B. [R48][R50]  (from an idea this one builds on)
+- A device that remembers the history of its inputs has state; the light that turns on at odd pushes and off at even pushes is an example. [R99][R100][R83]  (from an idea this one builds on)
+- An S-R latch is set by S (output 1), reset by R (output 0), and holds its last value when both are 0; S and R both 1 is not allowed. [R101][R102][R103][R104]  (from an idea this one builds on)
+- A relay seal-in circuit does much the same job as an S-R latch: the contact in parallel with the start button latches the coil on, and Stop unlatches it. [R105][R106][R107][R108]  (from an idea this one builds on)
+- A D latch follows D while its enable is high and holds its value when the enable is low. [R109]  (from an idea this one builds on)
+- A flip-flop responds only to an edge, a rising edge being a change from 0 to 1. [R110][R111][R112]  (from an idea this one builds on)
+- A positive-edge D flip-flop picks up the input at the instant the clock goes from low to high, and its output can only change at that rising edge. [R113][R114][R115][R116][R117]  (from an idea this one builds on)
+- A J-K flip-flop has no invalid state and toggles when J and K are both 1 on a clock pulse. [R118][R119][R120][R121]  (from an idea this one builds on)
+- A circuit is synchronous when all its flip-flops share one clock. [R122]  (from an idea this one builds on)
+- Digital circuits work with two voltage levels, high and low, called 1 and 0, which is why computers use binary. [R123]  (whole topic)
+- A transistor acts as a switch, and driven fully on or fully off it gives the on/off effect of a switch. [R124][R54][R55]  (whole topic)
+- A computer's memory can be pictured as many electronic switches, each off (0) or on (1). [R125]  (whole topic)
+- A combinational circuit's output depends only on its current inputs; a sequential circuit keeps a history of its inputs, its state. [R82][R99][R126][R83]  (whole topic)
+- A PLC reads each input into one bit of its memory, then each scan runs the program and updates the outputs. [R52][R53]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i7",
+ "title": "Registers, counters and processors",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is each flip-flop toggling as the one before it falls from 1 to 0, so the four outputs count up in binary, when you step the clock pulse by pulse.",
+  "title": "Flip-flops that count",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "The card steps through one canvas in four scenes.\n\nFirst, a row of four D flip-flops on one clock. Each has an input switch above it and its output lit below. Set the inputs and press Clock. All four outputs change together at the rising edge, and the stored number is shown in binary and in decimal. One step rewires the row as a shift register, each output feeding the next input. A 1 then moves one place along at each edge.\n\nSecond, a 4-bit ripple counter. Four flip-flops sit in a row, each one toggling on a falling edge. The clock feeds the first, and each output feeds the next one’s clock. A Clock button steps it one pulse at a time. The four outputs are read as a binary number, first flip-flop on the right. The count is shown in decimal too. Under it, a timing diagram draws the clock and the four outputs, one line under another. Each output line goes up and down half as often as the line above it. On a quiz step the counter stops before a pulse, with a ? on the next count.\n\nThird, memory as a stack of numbered places. Two address wires light one of 4 places. A third wire doubles the stack to 8. A power switch shows RAM clearing and ROM keeping its contents.\n\nFourth, a block diagram of a processor: the program counter, the ALU, memory and three buses. Pick a part by name to light it and the parts that depend on it. Arrows show the address bus going one way, out to memory, and the data bus going both ways. A Step button walks one fetch. The address goes out and the instruction comes back. Then the ALU acts and the program counter goes up by 1.\n\nThe rule, step by step. Each flip-flop in the counter toggles when the one before it falls from 1 to 0. So the first output changes every pulse and the second every 2 pulses. The third changes every 4 and the fourth every 8. Read together, they count 0 to 15 in binary, then start again at 0. Each stage halves the frequency, so the fourth output runs at the clock ÷ 16.",
+  "ignores": "The counter’s outputs are drawn changing at the same moment. In a real ripple counter, each stage changes a moment after the one before it. The clock is stepped by hand, where a real one runs by itself. The memory shows only a few places, and the processor only the parts named here. A real processor has more parts. The fetch is drawn as four separate steps. It does not show how instructions are coded.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Flip-flops in the register and the counter",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Register example: bits loaded",
+    "value": "1011",
+    "kind": "assumed"
+   },
+   {
+    "label": "Register example: 8 + 2 + 1, in decimal",
+    "value": 11,
+    "kind": "computed"
+   },
+   {
+    "label": "Shift register example: the bits after each edge",
+    "value": "1000, 0100, 0010, 0001",
+    "kind": "assumed"
+   },
+   {
+    "label": "Counter: count after pulses 1 to 4",
+    "value": "001, 010, 011, 100",
+    "kind": "computed"
+   },
+   {
+    "label": "Counter clock example, in hertz",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Stage outputs, in hertz",
+    "value": "25, 12.5, 6.25 and 3.125",
+    "kind": "computed"
+   },
+   {
+    "label": "2 to the power 4",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Counts of a 4-bit counter",
+    "value": "0 to 15",
+    "kind": "computed"
+   },
+   {
+    "label": "Address wires and places: 2, 3 and 4 wires",
+    "value": "4, 8 and 16 places",
+    "kind": "computed"
+   },
+   {
+    "label": "Fetch example: program counter before and after",
+    "value": "0101, then 0110",
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: counts with 3 flip-flops",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: reset code for ten",
+    "value": "1010",
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: decade counter restarts per second at 50 Hz",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: the decade counter runs from, to",
+    "value": "0000 to 1001",
+    "kind": "computed"
+   },
+   {
+    "label": "BCD codes with no meaning",
+    "value": "1010 to 1111",
+    "kind": "constant",
+    "source": 1
+   }
+  ]
+ },
+ "explain": {
+  "text": "Line up flip-flops on one clock and they hold a whole number. That row is a register. Let each flip-flop toggle the next and the row counts. Add your adders, some memory and a few sets of wires, and you have a processor.\n\n**1. A register holds a whole number**\nHow do you store a number, not just one bit? Put several D flip-flops side by side on one clock. That row is a [[register]], a store for several bits.[^2] At each rising edge, every flip-flop copies its own input.[^3] They share the clock, so the whole number loads at once. It then sits at the outputs until the next edge.[^4]\nThe rule to remember: one clock edge loads the whole number.\nSay a 4-bit register sees 1011 at an edge. It now holds 1011, which is 8 + 2 + 1 = 11 in decimal.\nNow wire each flip-flop’s output into the next one’s input. That is a shift register. At each rising edge, every bit moves one place along.[^5] So 1000 becomes 0100, then 0010, then 0001.\n\n**2. A counter: each flip-flop toggles the next**\nHow can flip-flops count pulses? Use the JK toggle: with J and K both at 1, a flip-flop flips at each clock edge. Here they act on the falling edge, 1 to 0. The clock feeds the first one. Each of the others is clocked by the output before it, so it toggles when that output falls.[^6] The change ripples along the row, so this is a ripple counter.[^7]\nRead the outputs as a binary number, first flip-flop on the right. Start at 000.\n1. Pulse 1: the first flips to 1. Count: 001.\n2. Pulse 2: the first falls to 0, so the second flips to 1. Count: 010.\n3. Pulse 3: the first flips to 1. Count: 011.\n4. Pulse 4: the first falls, so the second falls, so the third flips. Count: 100.\nThat is 0 to 4 in binary. Each fall from 1 to 0 is a carry into the next column, as in your adder.\nThe rule to remember: each flip-flop toggles when the one before it falls from 1 to 0.\n\n**3. Dividing a frequency, and how far it counts**\nWhat frequency comes out of each stage? A toggling flip-flop’s Q goes up and down once for every two pulses it is fed. So its frequency is half the frequency it is fed.[^8] Each stage halves it again. The rule to remember: n stages divide the clock by 2ⁿ, read as 2 to the power n.\nSay a 50 Hz square wave clocks a 4-stage counter.\n1. Halve it at stage 1: 50 ÷ 2 = 25 Hz.\n2. Halve it at stage 2: 25 ÷ 2 = 12.5 Hz.\n3. Halve it at stage 3: 12.5 ÷ 2 = 6.25 Hz.\n4. Halve it at stage 4: 6.25 ÷ 2 = 3.125 Hz.\nThat is 50 ÷ 16, because 2⁴ = 16. The same four flip-flops give 16 counts, 0 to 15, then start again.\nRipple counters are fairly slow, because each stage adds its own small delay.[^9] A synchronous counter feeds the clock to every flip-flop at once.[^10] Each one toggles only when all the ones before it are at 1.[^11] So all its bits change together.[^12]\n\n**4. Memory: numbered places, reached by an address**\nWhere does a processor keep lots of numbers? In memory. Picture a stack of registers. Each place is reached by its own number, its address.[^13] A [[bus]] is a set of wires that carries information from place to place.[^14] The address bus carries the address, one bit on each wire.[^15]\nHow many places can those wires reach? Two wires carry two bits, so four patterns: 00, 01, 10 and 11.[^16] Each extra wire doubles the count, as each extra column did in binary.\n1. Start with 2 wires: 4 places.\n2. Add a third wire: 4 × 2 = 8 places.\n3. Add a fourth wire: 8 × 2 = 16 places, 0 to F in hex.\nThe rule to remember: n address wires reach 2ⁿ places.\nRAM can be read and written, but loses its data when the power goes off.[^17] ROM can only be read.[^18] Its bits are built in, as transistors that are there or not.[^19] So they stay when the power goes off.\n\n**5. A processor: fetch, carry out, count on**\nWhat does a processor do? It fetches an instruction from memory and carries it out, then fetches the next.[^20] A register called the program counter, PC, holds the address of the next instruction.[^21] The [[ALU]], the arithmetic and logic unit, does the sums. It is a set of combinational circuits that add, subtract, compare and do logic.[^22] Your full adders sit in there.\nThe data bus carries data both ways, in and out.[^23] The control bus carries control signals.[^24] You need only the loop here, not how instructions are coded.\nSay PC holds address 0101.\n1. Send the address: 0101 goes out on the address bus. PC = 0101.\n2. Fetch: the instruction at 0101 comes back on the data bus. PC = 0101.\n3. Carry it out: if it says add, the ALU adds. PC = 0101.\n4. Count on: the program counter normally goes up by 1.[^20] PC = 0110.\n\n**6. From switches to a processor**\nHow do on-off switches become all this? One step at a time.\n1. Transistor switches make gates.\n2. Gates make adders, and adders go into the ALU.[^22]\n3. Gates in a loop make a flip-flop.\n4. Flip-flops in a row make registers and counters. Some RAM holds its bits in flip-flops too.[^25]\n5. A clock tells the flip-flops when to change.\nNothing new appears at any step. Each part is built only from the parts before it.\nThat answers the calculator puzzle: gates in adders work out the sum, and gates in loops hold the answer.\n\n**Flip-flops in a row make registers and counters, and with an ALU, memory and buses they make a processor.**"
+ },
+ "analogy": {
+  "text": "Think of the rolling number wheels on an older electricity meter. Each wheel moves on one step when the wheel to its right rolls from 9 back to 0. A ripple counter works the same way, in twos. Each flip-flop toggles when the one before it falls from 1 back to 0.[^6] So the count carries along the row, one place at a time.",
+  "breaks": "A meter wheel has ten positions, 0 to 9. A flip-flop has two, 0 and 1. So the counter carries on every second count, where the meter carries on every tenth."
+ },
+ "practice": {
+  "text": "- Count the flip-flops: call it n.\n- The counter has 2ⁿ counts, from 0 up to 2ⁿ − 1. Double 1, n times, to get 2ⁿ.\n- The last stage’s frequency is the clock ÷ 2ⁿ. Halve once for each stage.\n- After k pulses from zero, the count is k in binary. After 2ⁿ pulses it is back at 0.\n- For N counts, take the fewest flip-flops that give at least N. Then reset when the count reaches N.\n\n**Rules of thumb:** Each extra flip-flop doubles the counts and halves the frequency again. Each extra address wire doubles the places. Four flip-flops or four address wires make one hex digit, 0 to F.\n\n**Worked example:** say you want a counter for one decimal digit on a display, 0 to 9.\n1. Try 3 flip-flops: 2³ = 8 counts, 0 to 7. Too few.\n2. Try 4 flip-flops: 2⁴ = 16 counts, 0 to 15. Enough.\n3. Reset at ten. Textbooks add that a gate can spot 1010, which is ten, and clear the count to 0000.\n4. Read the result: it counts 0000 to 1001, which is 0 to 9, then starts again.\nTextbooks call a counter with N counts a mod-N counter, so this is a mod-10 counter. Those ten codes are BCD, one decimal digit in four bits. The codes 1010 to 1111 have no meaning in BCD.[^1] If a 50 Hz clock drives it, the count starts again 50 ÷ 10 = 5 times a second.\n\n**Common mistakes**\n- Thinking n flip-flops count to n. They give 2ⁿ counts: 4 flip-flops give 16.\n- Counting up to 2ⁿ. The top count is 2ⁿ − 1, because the first count is 0.\n- Halving once for the whole counter. Each stage halves again, so 4 stages divide by 16.\n- Expecting a ripple counter’s bits to change at the same instant. The change runs along the row, stage by stage.[^26]\n- Mixing up the buses. The address goes one way, out to memory. Data goes both ways.\n- Expecting RAM to keep its data with the power off. It loses it.[^17] ROM keeps it."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-counter"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Digital Lab - 7-segment LED Display | Digital IC Projects | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/experiments/chpt-7/7-segment-display",
+   "quote": "In the BCD code, there is no real meaning for 1010, 1011, 1100, 1101, 1110, or 1111."
+  },
+  {
+   "n": 2,
+   "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+   "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+   "quote": "A register is a digital electronic device capable of storing several bits of data"
+  },
+  {
+   "n": 3,
+   "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+   "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+   "quote": "Data on each data input is stored in the flip-flop on the rising edge of CLOCK"
+  },
+  {
+   "n": 4,
+   "title": "5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1",
+   "quote": "At each rising edge of the clock, the register loads the new state, which then appears at the register’s output as the current state for the rest of the clock period."
+  },
+  {
+   "n": 5,
+   "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+   "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+   "quote": "On the rising edge of the clock, each bit moves right by one flip-flop"
+  },
+  {
+   "n": 6,
+   "title": "Asynchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters",
+   "quote": "When the Q output of a flip-flop transitions from 1 to 0, it commands the next flip-flop to toggle."
+  },
+  {
+   "n": 7,
+   "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+   "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+   "quote": "sometimes called a ripple counter because the data \"ripples\" from the output of one flip-flop to the input of the next"
+  },
+  {
+   "n": 8,
+   "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+   "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+   "quote": "The frequency of Q is half the frequency of CLOCK"
+  },
+  {
+   "n": 9,
+   "title": "ECE 294 - Analog and Digital Lab. Experiment 4: Counters — NJIT",
+   "url": "https://ecelabs.njit.edu/ece294/lab4.php",
+   "quote": "Since each flip-flop has a non-zero propagation delay, ripple counters are relatively slow."
+  },
+  {
+   "n": 10,
+   "title": "Microsoft PowerPoint - Lecture11-Counters.ppt — Imperial College London",
+   "url": "http://www.ee.ic.ac.uk/pcheung/teaching/ee1_digital/Lecture11-Counters.pdf",
+   "quote": "All flip-flops clocked with the same signal"
+  },
+  {
+   "n": 11,
+   "title": "Counters | Digital Circuits 4: Sequential Circuits | Adafruit Learning System",
+   "url": "https://learn.adafruit.com/digital-circuits-4-sequential-circuits/counters",
+   "quote": "Each flip-flop only toggles when all the flip-flops to the left (i.e. lower place values) have a state of 1."
+  },
+  {
+   "n": 12,
+   "title": "Synchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/synchronous-counters",
+   "quote": "is one whose output bits change state simultaneously, with no ripple."
+  },
+  {
+   "n": 13,
+   "title": "LECTURE #14: RAM & ROM — University of Florida",
+   "url": "https://mil.ufl.edu/3701/classes/joel/14%20Lecture.pdf",
+   "quote": "Each register is indexed by an address (a number, usually in hexadecimal)."
+  },
+  {
+   "n": 14,
+   "title": "Introduction to Computing – Embedded system — INFLIBNET",
+   "url": "https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing",
+   "quote": "The CPU is connected to memory and I/O through strips of wires called a bus. It carries information from place to place."
+  },
+  {
+   "n": 15,
+   "title": "Introduction to Computing – Embedded system — INFLIBNET",
+   "url": "https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing",
+   "quote": "Address bus will communicate the address for memory locations. It is unidirectional and is used to identify the devices and memory connected to CPU"
+  },
+  {
+   "n": 16,
+   "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+   "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+   "quote": "One bit can present two values only: 1 and 0. Two bits can present four values: 00, 01, 10, and 11 which correspond to 0, 1, 2, and 3. Three bits can present eight values."
+  },
+  {
+   "n": 17,
+   "title": "Sec — KFUPM",
+   "url": "http://faculty.kfupm.edu.sa/COE/ashraf/RichFilesTeaching/COE_062_202/Lesson6_2.pdf",
+   "quote": "RAMs are volatile memories that will only retain the stored data as long as power is ON but will lose this data when power is turned OFF."
+  },
+  {
+   "n": 18,
+   "title": "Sec — KFUPM",
+   "url": "http://faculty.kfupm.edu.sa/COE/ashraf/RichFilesTeaching/COE_062_202/Lesson6_2.pdf",
+   "quote": "Read Only Memory (ROM) is memory whose stored data can only be read but cannot be re-written (altered)."
+  },
+  {
+   "n": 19,
+   "title": "hod83653_ch08.qxd — McGraw-Hill (Hodges, Jackson, Saleh)",
+   "url": "https://highered.mheducation.com/sites/dl/free/0072283653/109342/hodge_chapt08.pdf",
+   "quote": "Read-only memories (ROMs) store information according to the presence or absence of transistors joining rows to columns."
+  },
+  {
+   "n": 20,
+   "title": "CS 201: Computer Architecture — Yale University",
+   "url": "https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html",
+   "quote": "Usually after an instruction is executed, the program counter is increased by 1, and the whole \"fetch-execute\" cycle is repeated to execute the next instruction in memory."
+  },
+  {
+   "n": 21,
+   "title": "CS 201: Computer Architecture — Yale University",
+   "url": "https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html",
+   "quote": "There is a CPU register called the \"instruction counter\" or \"program counter\", which holds the address of the next instruction to execute."
+  },
+  {
+   "n": 22,
+   "title": "CS 201: Computer Architecture — Yale University",
+   "url": "https://zoo.cs.yale.edu/classes/cs201/Spring_2021/lectures/Architecture.html",
+   "quote": "The ALU can be thought of as a collection of combinational circuits to perform operations on data like addition, subtraction, comparison, logical operations, and the like."
+  },
+  {
+   "n": 23,
+   "title": "Introduction to Computing – Embedded system — INFLIBNET",
+   "url": "https://ebooks.inflibnet.ac.in/csp13/chapter/introduction-to-computing",
+   "quote": "The grouping of data lines is called data bus. It is bidirectional, since the CPU must use it either to receive or to send data."
+  },
+  {
+   "n": 24,
+   "title": "Computer System — NCERT",
+   "url": "https://ncert.nic.in/textbook/pdf/kecs101.pdf",
+   "quote": "Control bus to communicate control signals between different components of a computer."
+  },
+  {
+   "n": 25,
+   "title": "hod83653_ch08.qxd — McGraw-Hill (Hodges, Jackson, Saleh)",
+   "url": "https://highered.mheducation.com/sites/dl/free/0072283653/109342/hodge_chapt08.pdf",
+   "quote": "random-access memories (RAM) may store information in flip-flop style circuits, or simply as charge on capacitors."
+  },
+  {
+   "n": 26,
+   "title": "Asynchronous Counters | Sequential Circuits | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters",
+   "quote": "As you can see, the more bits that toggle with a given clock pulse, the more severe the accumulated delay time from LSB to MSB."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

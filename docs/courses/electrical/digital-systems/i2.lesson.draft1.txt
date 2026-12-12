@@ -1,0 +1,252 @@
+{
+  "iid": "i2",
+  "title": "Gates from switches",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the lamp light only with both contacts closed when you switch A and B in series.",
+    "title": "Contacts, gates and NAND",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "On the first steps, a rung runs from the supply on the left to a lamp on the right. Contacts A and B sit on it, in series or in parallel. You open or close each one. A wire carrying a 1 is lit, and a wire carrying a 0 is dark. So you can watch the 1 reach the lamp, or stop at an open contact.\n\nBeside the picture is the truth table, one row for each pattern of A and B. The row for the present pattern is marked, and its output fills in as you switch.\n\nLater steps swap the rung for gate symbols. Each gate is a rectangle, as on an IEC drawing: & for AND, ≥1 for OR, 1 for NOT and =1 for XOR. A small circle on an output means that output is flipped, so NAND is & with a circle. Inputs come in on the left and the output leaves on the right.\n\nThe NAND steps show one, two or three NAND gates wired as a NOT, an AND or an OR. Their truth table fills in the same way. So you can check it row by row against the gate it copies.",
+    "ignores": "The rung and lamp are there so you can see the 1s and 0s. A real gate does not drive a lamp. Its output is a voltage, high or low, that sets the next gate's input. The transistors are treated as perfect on-off switches that change at once. Real ones take a tiny time to switch. The resistor that holds the output high is a simple picture. Most modern chips use a second set of transistors to do that job.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Inputs to each gate, A and B",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Truth table rows for two inputs",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Truth table rows for three inputs",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "AND outputs, rows 00 to 11",
+        "value": "0, 0, 0, 1",
+        "kind": "computed"
+      },
+      {
+        "label": "OR outputs, rows 00 to 11",
+        "value": "0, 1, 1, 1",
+        "kind": "computed"
+      },
+      {
+        "label": "NAND gates to make a NOT",
+        "value": 1,
+        "kind": "computed",
+        "source": 24
+      },
+      {
+        "label": "NAND gates to make an AND",
+        "value": 2,
+        "kind": "computed",
+        "source": 25
+      },
+      {
+        "label": "NAND gates to make an OR",
+        "value": 3,
+        "kind": "constant",
+        "source": 26
+      },
+      {
+        "label": "Practice: pump outputs, rows 00 to 11",
+        "value": "0, 0, 1, 0",
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A logic gate is a few switches wired so that one output depends on the inputs. You already wire them: every control rung is one. Inside a chip, transistors do the switching. One kind of gate, the NAND, can be wired into all the others.\n\n**1. Contacts you already wire are logic**\nWhen does the lamp on a rung light? Call a closed contact 1 and an open one 0. Call a lit lamp 1 and a dark one 0.\nPut contacts A and B in series. The lamp lights only when A and B are both closed. That is an AND.[^8]\nPut them in parallel. Either one closed lights the lamp. That is an OR.[^7]\nNow take a stop button's contact, which is normally closed. The rung is made until you press it.\nSo pressed, a 1, gives a dark lamp, a 0. That is a NOT: it flips 1 to 0 and 0 to 1.[^9]\nEach of these is a [[logic gate]]. Its output, 1 or 0, is set by its inputs alone.\n\n**2. The truth table: one row for every pattern**\nHow do you write down what a gate does? List every pattern of inputs, with the output for each.\nThat list is a [[truth table]]. It has one column per input and one row per pattern.[^17]\nTwo inputs give 4 rows, because each input doubles the patterns, just like bits. Three inputs give 8 rows.\nEach gate has a one-line rule:\n- AND: the output is 0 unless both inputs are 1.[^19]\n- OR: the output is 1 when either input is 1, or both.[^20]\n- NOT: the output is the opposite of the input.[^18]\nFill in the AND table like this.\n1. List the patterns of A and B in binary order: 00, 01, 10, 11.\n2. Apply the rule to each row: 0, 0, 0, 1.\n3. Read the result: only A = 1 with B = 1 gives a 1.\n\n**3. Transistor switches make the gates in a chip**\nA chip does the same job with transistors as its switches. Each one is driven fully on or fully off.[^2]\nA high voltage on its base turns it on. That connects its collector to its emitter.[^3]\nTwo transistor switches in series run a load only when both are on: AND.[^5] In parallel, either one runs it: OR.[^4]\nLogic chips often wire their switches between the output and 0 V instead.\nOne way to picture it: a resistor from the supply holds the output high, and the switches can pull it down.\nPut two switches in series there. When both inputs are high, both are on, and the output is pulled low.[^12]\nWhen either input is low, the path is broken, and the output stays high.[^13]\nThat is AND turned upside down, so it is called NAND, short for NOT AND.\n\n**4. NAND, NOR, XOR and XNOR**\nPut a NOT after a gate and you flip every output in its table.\nNAND is AND then NOT.[^15] Its output is 1 unless both inputs are 1.\nNOR is OR then NOT.[^16] Its output is 1 only when both inputs are 0.\nA chip makes a true AND by putting an inverter after a NAND.[^14]\nYou can wire both with contacts. Two normally closed contacts in parallel make a NAND.[^10] Two in series make a NOR.[^11]\nXOR gives 1 when either input is 1, but not both.[^21] XNOR gives 1 only when the inputs match.[^22]\nTwo-way lighting on a stair is one of these. Call strapper L1 a 1 and L2 a 0.\nThe lamp is lit when both switches pick the same strapper. So it follows XNOR.\n\n**5. NAND can build every other gate**\nWhy does NAND matter so much? Given enough of them, NAND gates can copy any other gate.[^23]\nThe rule to remember: NOT, AND and OR can all be built from NANDs alone.[^27]\n1. Make a NOT: join a NAND's two inputs.[^24] Both inputs are then the same, so 1 gives 0 and 0 gives 1.\n2. Make an AND: put that NOT after a NAND.[^25] The second flip undoes the first.\n3. Make an OR from three NANDs:[^26] flip A, flip B, then NAND the two results.\nCheck the OR. With A = 0 and B = 0, the flips give 1 and 1, and the NAND gives 0.\nWith either input at 1, one flip gives a 0, so the NAND gives 1.\nSo the OR's table comes out 0, 1, 1, 1, as it should.\nNOR gates can do the same.[^23]\n\nSo a calculator's switches, wired in small groups, make every gate it needs.\n\n**Switches in series make AND and in parallel make OR, and NAND gates alone can build any logic function.[^28]**"
+  },
+  "analogy": {
+    "text": "A logic gate is a control rung shrunk onto a chip. Its transistors are the contacts, and its output line is the lamp. Series switches still make AND, and parallel switches still make OR.",
+    "breaks": "A rung's contacts carry the lamp's current. A gate's output drives no lamp. It is a voltage, high or low, that sets the next gate's input. And a transistor has no moving parts to wear or bounce."
+  },
+  "practice": {
+    "text": "- To check a rung's logic with a meter, isolate it and prove it dead first. Then test each contact for continuity.\n- Name each input, and decide what 1 means for it: closed, pressed or energised.\n- Read the rung. Series contacts are AND, parallel contacts are OR, and a normally closed contact is NOT.\n- Write the truth table. Give each input a column, and list the patterns in binary order.\n- Fill in the output row by row from the gate's rule.\n- Check one or two rows on the real circuit.\n\n**Rules of thumb:** For AND, any 0 makes the output 0. For OR, any 1 makes the output 1. A small circle on a gate's output means NOT, so NAND is AND with a circle. Two inputs need 4 rows, and three inputs need 8.\n\n**Worked example:** say a pump should run when its float switch is up and the stop button is not pressed. Write the logic and its table.\n1. Name the inputs: F is 1 when the float is up. S is 1 when stop is pressed.\n2. Turn the words into logic: run when F AND NOT S.\n3. Wire it: F's contact in series with the stop button's normally closed contact.\n4. List the patterns of F and S in binary order: 00, 01, 10, 11.\n5. Fill in the output: 0, 0, 1, 0.\n6. Read the result: only float up with stop released runs the pump.\n\n**Common mistakes**\n- Missing a row. Two inputs need 4 rows, and three need 8.\n- Mixing up NAND and NOR. NAND is 0 only when both inputs are 1. NOR is 1 only when both are 0.\n- Reading OR as XOR. With both inputs at 1, OR gives 1, but XOR gives 0.\n- Treating a normally closed contact as off. It conducts until its relay is energised or its button is pressed.\n- Forgetting that a drawing shows each contact in its normal state, with its relay off."
+  },
+  "practiceSkills": [],
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "sources": [
+    {
+      "n": 2,
+      "title": "Transistors - SparkFun Learn",
+      "url": "https://learn.sparkfun.com/tutorials/transistors/applications-i-switches",
+      "quote": "Driving it in either cutoff or saturation mode, the transistor can create the binary on/off effect of a switch."
+    },
+    {
+      "n": 3,
+      "title": "Transistors - SparkFun Learn",
+      "url": "https://learn.sparkfun.com/tutorials/transistors/applications-i-switches",
+      "quote": "Here a high voltage into the base will turn the transistor on, which will effectively connect the collector to the emitter."
+    },
+    {
+      "n": 4,
+      "title": "Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki]",
+      "url": "https://wiki.analog.com/university/courses/alm1k/alm-lab-4s",
+      "quote": "Either input can turn on the load but both need to be off for the load to be off. This is referred to as an “OR” logic function."
+    },
+    {
+      "n": 5,
+      "title": "Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki]",
+      "url": "https://wiki.analog.com/university/courses/alm1k/alm-lab-4s",
+      "quote": "Either input can turn off the load but both need to be on for the load to be on. This is referred to as an “AND” logic function."
+    },
+    {
+      "n": 7,
+      "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+      "quote": "Parallel contacts are equivalent to an OR gate."
+    },
+    {
+      "n": 8,
+      "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+      "quote": "Series contacts are equivalent to an AND gate."
+    },
+    {
+      "n": 9,
+      "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+      "quote": "Normally-closed contacts are equivalent to a NOT gate (inverter)."
+    },
+    {
+      "n": 10,
+      "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+      "quote": "If we take our OR function and invert each “input” through the use of normally-closed contacts, we will end up with a NAND function."
+    },
+    {
+      "n": 11,
+      "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+      "quote": "Likewise, if we take our AND function and invert each “input” through the use of normally-closed contacts, we will end up with a NOR function:"
+    },
+    {
+      "n": 12,
+      "title": "Building gates from transistors — Dartmouth ENGS 31",
+      "url": "https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html",
+      "quote": "In the NAND circuit, the two nMOS transistors are in series. When the inputs are both HIGH, both of the nMOS transistors are ON, providing a low-resistance path from the output to ground, as desired."
+    },
+    {
+      "n": 13,
+      "title": "Building gates from transistors — Dartmouth ENGS 31",
+      "url": "https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html",
+      "quote": "Opposite the definition of the AND gate, the NAND gate has a LOW output when both of its inputs are HIGH, and a HIGH output when either of its inputs is LOW."
+    },
+    {
+      "n": 14,
+      "title": "Building gates from transistors — Dartmouth ENGS 31",
+      "url": "https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html",
+      "quote": "A true AND or OR gate is constructed by driving an inverter circuit with the output of a NAND or NOR gate, respectively."
+    },
+    {
+      "n": 15,
+      "title": "Common Gates - Dr. Mike Murphy",
+      "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+      "quote": "The NAND gate can be created by putting a NOT gate on the output side of an AND gate"
+    },
+    {
+      "n": 16,
+      "title": "Common Gates - Dr. Mike Murphy",
+      "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+      "quote": "A NOR gate can be made by putting a NOT gate on the output side of an OR gate"
+    },
+    {
+      "n": 17,
+      "title": "Gates & Logic - CS 3410 - Cornell: Computer Science",
+      "url": "https://www.cs.cornell.edu/courses/cs3410/2025sp/notes/logic.html",
+      "quote": "Truth tables have one column per input, and they have one row for every combination of input values."
+    },
+    {
+      "n": 18,
+      "title": "Common Gates - Dr. Mike Murphy",
+      "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+      "quote": "A NOT gate simply inverts the logical value of its input."
+    },
+    {
+      "n": 19,
+      "title": "Common Gates - Dr. Mike Murphy",
+      "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+      "quote": "An AND gate outputs a 0 unless both its inputs are 1."
+    },
+    {
+      "n": 20,
+      "title": "Common Gates - Dr. Mike Murphy",
+      "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+      "quote": "An OR gate outputs a 1 whenever either, or both, of its inputs are 1."
+    },
+    {
+      "n": 21,
+      "title": "Common Gates - Dr. Mike Murphy",
+      "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+      "quote": "An XOR gate outputs a 1 whenever either, but not both, of its inputs is a 1."
+    },
+    {
+      "n": 22,
+      "title": "Common Gates - Dr. Mike Murphy",
+      "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+      "quote": "As the equivalence name implies, this gate outputs 1 only when both inputs match."
+    },
+    {
+      "n": 23,
+      "title": "Gate Universality | Logic Gates | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality",
+      "quote": "NAND and NOR gates possess a special property: they are universal. That is, given enough gates, either type of gate is able to mimic the operation of any other gate type."
+    },
+    {
+      "n": 24,
+      "title": "6.3 NAND and NOR Gates - Robert G. Plantz",
+      "url": "https://bob.cs.sonoma.edu/testing/sec-nand.html",
+      "quote": "First, we construct a NOT gate. To do this, simply connect the signal to both inputs of a NAND gate"
+    },
+    {
+      "n": 25,
+      "title": "Gate Universality | Logic Gates | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality",
+      "quote": "To make the AND function from NAND gates, all that is needed is an inverter (NOT) stage on the output of a NAND gate."
+    },
+    {
+      "n": 26,
+      "title": "Gate Universality | Logic Gates | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality",
+      "quote": "For example, it is possible to build a circuit exhibiting the OR function using three interconnected NAND gates."
+    },
+    {
+      "n": 27,
+      "title": "6.3 NAND and NOR Gates - Robert G. Plantz",
+      "url": "https://bob.cs.sonoma.edu/testing/sec-nand.html",
+      "quote": "One of the interesting properties about NAND gates is that it is possible to build AND, OR, and NOT gates from them."
+    },
+    {
+      "n": 28,
+      "title": "6.3 NAND and NOR Gates - Robert G. Plantz",
+      "url": "https://bob.cs.sonoma.edu/testing/sec-nand.html",
+      "quote": "That is, the NAND gate is sufficient to implement any Boolean function."
+    }
+  ]
+}

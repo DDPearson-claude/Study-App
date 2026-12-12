@@ -1,0 +1,64 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 5,
+  "tradeHonest": 4,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 7 (Step 8 of 12, 'A shunt motor’s field')",
+   "problem": "The runaway chain misses two links. 'E must still nearly match the supply' gives no reason (only a little is lost in Ra), and nothing on the card says E grows with the field as well as the speed (step 2 says only 'It grows with the speed'). Without those, 'With only a weak field left, the armature must spin far faster to make it' does not follow. Explain part 5 has both links ('Remember e = Blv ... Ia × Ra is small, so E must stay close to the supply voltage'). Step 9's why leans on the same chain, so this one fix serves both.",
+   "fix": "Replace the second paragraph of `text` with: 'Now say the field circuit breaks. Ia × Ra is small, so E must stay close to the 220 V. E grows with the field and with the speed. With only a weak field left, the armature must spin far faster to make that E. So the speed climbs, and it can run away.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 and canvas dc.js (the brief's question)",
+   "problem": "Checked: as built, Dan sees nothing wrong on this step. Nothing is asked and no control is shown, so draw() takes its first branch: the red break in the shunt field, 'Field lost: the speed climbs / and it can run away', and the speed readout 'runs away', all right at 10% load. The bug is real but latent: I rebuilt the step as a quiz with ask 'N' in a scratch copy, and the canvas then printed 'Field lost: the current soars' at light load, which is wrong. So the canvas fix is not needed for i5 as built; it is needed only before any step asks the speed with the field open.",
+   "fix": "No card change. When dc.js is free (not while other lessons build on it), in draw() change `} else if (s.fieldOpen && ask !== 'Ia') {` to `} else if (s.fieldOpen && !o.run && ask !== 'Ia') {`."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (Step 3 of 12, 'A voltage that pushes back')",
+   "problem": "'At full load: 220 − 20 × 1 = 200 V.' The numbers do not say what they are: 20 A, the full-load current, appears nowhere before this, and Ia is never named in words. They are named as example values only on step 3's footnote.",
+   "fix": "Replace the last sentence of `text` with: 'Ia is the armature current. Say this motor runs on 220 V, with Ra = 1 Ω, and draws 20 A at full load. Then E = 220 − 20 × 1 = 200 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (Step 2 of 12, 'Why flip the current?'), option 'To keep the back-EMF at zero'",
+   "problem": "The option uses 'back-EMF' one step before the card teaches it (step 2).",
+   "fix": "label: 'To stop the coil making a voltage'; why: 'Nothing stops the spinning coil making a voltage. You will meet it next, as the back-EMF. The reversal is there to keep the push one way.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 0 (Step 1 of 12, 'Pushed round') text",
+   "problem": "'Watch the dot and the cross as each side passes between the poles.' does not say what to watch for. The `read` version does.",
+   "fix": "'Watch each side pass between the poles: its dot turns to a cross, or its cross to a dot.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (Step 5 of 12, 'Switch on') and step 5 (Step 6 of 12, 'Load it')",
+   "problem": "Two phrases a tired reader stops on: 'It keeps the rush safe until E builds up' and 'watch the working redo itself'.",
+   "fix": "Step 4: 'It holds the current down until E builds up.' Step 5: 'Slide the load and watch the sum under the circuit change.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (Step 9 of 12, 'The series motor')",
+   "problem": "'Remember F = BIl' is not in backticks, so in the text face the I and the l look the same ('BII'). CARD.md asks for the monospace face here.",
+   "fix": "'Remember `F = BIl`: the push grows with the field and with the current.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (Step 11 of 12, 'Three connections') foot; interactive.whatAmILookingAt",
+   "problem": "The readout 'Speed (% of no-load)' shows 111% for the compound motor at half load and 127% for the series motor, because speeds are a % of the shunt motor's no-load speed. This step's footnote does not say so, and whatAmILookingAt says 'a % of the no-load speed'. A number over 100% at half load looks wrong.",
+   "fix": "foot: 'Speeds are a % of the shunt motor’s no-load speed. The compound field is split 60 : 40, shunt to series, an example value.' In whatAmILookingAt: 'A readout shows the speed, as a % of the shunt motor’s no-load speed, and on one step the armature current.'"
+  }
+ ],
+ "summary": "A clear DC machines lesson. The canvas shows the cause: Fleming's left hand pushes drawn the right way (down under N, up under S, anticlockwise), the commutator flipping each side's dot and cross, and the working E = V − Ia × Ra redone live as the load moves. The checks Dan asked for hold: half load 11 A gives E = 209 V; the switch-on current is 220 A by the VIR triangle, drawn with I covered ('one over: divide'), and E = V − Ia × Ra stays a plain rule, never a triangle; 209 ÷ 218 = 96%; shunt, series and compound are each shown; the series motor's runaway is asked and the safety line 'Large series motors must never run with no mechanical load.' is there; the 60 : 40 split and the tenth of the field are named as example values. No answer is given away; no card is taller than 647 px; every wrong option names its own slip. One blocking gap: the broken-shunt-field step says E must still nearly match the supply without saying why (Ia × Ra is small) and never says E grows with the field. The dc.js fieldOpen bug does not show as built (confirmed in a scratch test that it does show if the speed is asked); the canvas fix is not needed now. Polish: name the 20 A, keep 'back-EMF' out of step 1's options, monospace F = BIl, and say what the speed % is of on the three-connections step."
+}

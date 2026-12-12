@@ -1,0 +1,103 @@
+{
+  "lesson": "i7",
+  "drafts": 3,
+  "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md, as RUNBOOK section 3 lists it)",
+    "brief.md lesson 7: every VFD and online UPS as three blocks (rectifier, DC link, PWM inverter); what each block does and where faults show; harmonics named only",
+    "WRITE.md: Plain words, the first rule (Dan, 12 Dec); format steps; 3 to 6 numbered parts of about 120 words; practiceSkills []; the module canvas (not yet built: described from brief.md section 3, the three-phase VFD/UPS block diagram with scope traces at every stage)",
+    "CLAUDE.md: How to explain (Dan, 7 Dec), the easiest method (Dan, 8 Dec: scaling a ratio for volts per hertz), Explain in your own words (Dan, 20 Oct), the laptop lesson format",
+    "the prompt's structure-idea rule: a labelled diagram where he switches a part off (cuts the mains) and sees what depends on it; one sentence on the course puzzle before the takeaway",
+    "coordinator's notes: fault-finding gives only where a drive usually fails (rectifier diodes, DC bus capacitors, inverter semiconductors), no ripple thresholds; no UPS battery-charging or hydrogen figures; Module 10's induction motor linked (V/f keeps the flux steady) without re-teaching; DC bus about 540 V on average from 400 V, near 564 V on a light load (kept at 1.41 × 400 = 564 V to match i4); nothing about submarines or the Navy",
+    "prior lessons: --prior i1, i4 and i6 (the finalised ones when this lesson was started); i4's three-phase bridge, 1.35 rule and 564 V light-load figure reused, not re-taught; i6's PWM (narrower pulses for fewer volts, pattern repeat for hertz) reused in the worked example",
+    "validator: ok, no problems, no warnings, on every draft"
+  ],
+  "rounds": [
+    {
+      "draft": 1,
+      "faults": [
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 2",
+          "finding": "'The DC sits near the peak, so the diodes conduct only for a short time at each peak' left out why: the supply rises above the DC only near its peak.",
+          "fix": "'The DC sits near the peak. So the supply climbs above it only briefly, and the diodes conduct only then.'"
+        },
+        {
+          "fault": "How to explain: state the rule directly, as a rule to remember",
+          "where": "explain part 1",
+          "finding": "The lesson's one rule, the order of the three blocks, was spread over the steps and never stated in one line.",
+          "fix": "'The rule to remember: AC in, then rectifier, DC link and inverter, then AC out.'"
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 5",
+          "finding": "'Empty capacitors act much like a short circuit' was left hanging with no consequence.",
+          "fix": "'So a drive must hold back that first rush of current.'"
+        },
+        {
+          "fault": "claims that stay true",
+          "where": "explain part 6",
+          "finding": "'Those gulps are a mix of harmonics' leaves out the 50 Hz current itself; 'six-pulse' was used without saying why.",
+          "fix": "'Those gulps are the normal 50 Hz current plus harmonics: extra currents at whole multiples of 50 Hz.' and 'The three-phase bridge gives six bumps a cycle, so it is a six-pulse rectifier.'"
+        },
+        {
+          "fault": "false absolute",
+          "where": "practice",
+          "finding": "'An overvoltage trip points at energy coming back from the motor' and 'Only the rectifier does' overstate: a high supply can also trip a drive, and some drives share a DC bus.",
+          "fix": "'One cause of an overvoltage trip is energy coming back from the motor.' and 'In this drive, only the rectifier does.'"
+        },
+        {
+          "fault": "consistency with an earlier lesson",
+          "where": "explain part 5; practice",
+          "finding": "'Expect between about 540 V and 565 V' sat beside part 2's computed 564 V, the figure i4 also gives.",
+          "fix": "'expect near 564 V on a light load, a little lower under a heavy one' in both places."
+        },
+        {
+          "fault": "Plain words: sentence over 20 words",
+          "where": "explain part 3 result (24), takeaway (22), analogy breaks (21), ignores (28)",
+          "finding": "Four sentences over the limit.",
+          "fix": "Each split in two or cut; the takeaway cut to 16 words."
+        },
+        {
+          "fault": "practice: an untaught part named",
+          "where": "practice worked example, step 4",
+          "finding": "'the circuit at switch-on' named a part the lesson never teaches.",
+          "fix": "'Look there first. In that block, the rectifier diodes are the usual suspect.' [^17]"
+        }
+      ]
+    },
+    {
+      "draft": 2,
+      "faults": [
+        {
+          "fault": "Plain words: a new word unexplained",
+          "where": "explain part 4",
+          "finding": "'static bypass' was named with no word on what it is.",
+          "fix": "'It is an electronic switch that feeds the load straight from the mains.'"
+        },
+        {
+          "fault": "Plain words: read twice",
+          "where": "explain parts 1, 2 and 4; practice",
+          "finding": "'the DC supply you saw the inverter switch', 'bare DC' with no gloss, 'goes out of limits', 'It tells you how the diodes are'.",
+          "fix": "'the DC supply that the inverter switches'; 'bare DC, before smoothing'; 'goes outside set limits'; 'It shows the condition of the diodes.'"
+        },
+        {
+          "fault": "one name for each thing",
+          "where": "whatAmILookingAt",
+          "finding": "'DC with small bumps on top' did not match i4's 'six bumps each cycle'.",
+          "fix": "'The rectifier gives DC in six bumps a cycle.'"
+        }
+      ]
+    },
+    {
+      "draft": 3,
+      "faults": [],
+      "note": "Read through as Dan would: every part opens on a plain question or a concrete case, the worked example follows the volts through all three blocks with one action per step and a 'Now you', faults are given only as where a drive usually fails, and harmonics are named, not taught. No sentence over 20 words; three new terms (DC link, static bypass, harmonics). Kept as i7.lesson.json."
+    }
+  ],
+  "sourceGaps": [
+    "No source gives drive or UPS ripple limits, DC link discharge times or UPS battery figures, so none are given; the safety line says to wait for the time the maker gives.",
+    "The definition of a harmonic (a whole multiple of the supply frequency) and a drive's inrush-limiting circuit are stated as standard, without a footnote.",
+    "12-pulse rectifiers and the 80% current distortion figure are in the research but left out: the brief asks only for harmonics to be named."
+  ]
+}

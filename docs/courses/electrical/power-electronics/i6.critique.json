@@ -1,0 +1,120 @@
+{
+  "lesson": "i6",
+  "drafts": 3,
+  "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md, as RUNBOOK section 3 lists it)",
+    "brief.md lesson 6: building AC from DC with switches; PWM to shape a sine; the filtered current under the pulses",
+    "WRITE.md: Plain words, the first rule (Dan, 12 Dec); format steps; 3 to 6 numbered parts of about 120 words; practiceSkills []; a plain rule, never a triangle, for the duty-cycle rule; the module canvas (not yet built: described from brief.md section 3, the PWM pulses with the filtered sine current laid over them)",
+    "CLAUDE.md: How to explain (Dan, 7 Dec), the easiest method (Dan, 8 Dec), Explain in your own words (Dan, 20 Oct), the laptop lesson format",
+    "coordinator's notes: unipolar versus bipolar PWM left out; nothing about submarines or the Navy",
+    "prior lessons: none of i1 to i5 had an i*.lesson.final.json when this lesson was started, so no --prior; i3 (IGBT turns off on command) and i5 (duty cycle, buck rule) are referred to briefly and not re-taught",
+    "validator: ok, no problems, no warnings, on every draft"
+  ],
+  "rounds": [
+    {
+      "draft": 1,
+      "faults": [
+        {
+          "fault": "Plain words: parts too long for one screen",
+          "where": "explain parts 1, 3, 4 and 5",
+          "finding": "Five parts ran to 145 to 151 words. Part 3 carried both the duty-cycle rule and the sine-triangle comparison, two ideas on one screen.",
+          "fix": "Split into six parts: 3 'Each pulse's width sets its average' (the rule) and 4 'Make the widths follow a sine' (sinusoidal PWM). Trimmed the battery story and the worked example."
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 5 (the motor smoothing)",
+          "finding": "'The winding passes the slow sine and blocks most of the fast pulsing' jumped from 'reactance is 100 times bigger' to the result. The link that a bigger reactance means less current for the pulses was missing.",
+          "fix": "'So the fast pulsing drives only a little current. The slow sine drives most of it.'"
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain worked example, step 2",
+          "finding": "D = 50% at the zero crossing was stated, not explained.",
+          "fix": "'The sine sits halfway up the triangle there, so the top switch is on half the time: D = 50%.'"
+        },
+        {
+          "fault": "How to explain: show the rule straight away on the example's own terms",
+          "where": "explain part 3",
+          "finding": "The rule average = D × Vdc was stated and read out, but not shown on numbers until the worked example two screens later.",
+          "fix": "Added at once: 'On a 600 V supply, a pulse on for a quarter of the time averages 0.25 × 600 = 150 V.'"
+        },
+        {
+          "fault": "Plain words: sentence over 20 words",
+          "where": "interactive.brief (30 words), whatAmILookingAt (21), ignores (21)",
+          "finding": "Three sentences over the limit.",
+          "fix": "Brief cut to 19 words naming the cause and the effect; the other two split in two."
+        },
+        {
+          "fault": "false absolute",
+          "where": "explain part 1; part 2",
+          "finding": "'Each one is only ever hard on or hard off' and 'nothing in between' are not literally true during a switching edge.",
+          "fix": "Removed. Part 2 now says what the output does with the top switch on and with the bottom switch on."
+        }
+      ]
+    },
+    {
+      "draft": 2,
+      "faults": [
+        {
+          "fault": "false absolute",
+          "where": "explain opening",
+          "finding": "'An inverter makes AC from a DC supply, using only switches' ignores the control circuit, diodes and capacitors.",
+          "fix": "'using fast switches'."
+        },
+        {
+          "fault": "Plain words: a term used before it is set up",
+          "where": "explain opening",
+          "finding": "'A motor smooths the pulses' named pulses that had not been mentioned.",
+          "fix": "'The switches also turn on and off many times in each cycle. Changing how long each one stays on shapes the average voltage into a sine.'"
+        },
+        {
+          "fault": "one name for each thing",
+          "where": "whatAmILookingAt",
+          "finding": "'the controller' there, 'the control circuit' in the explanation.",
+          "fix": "'the control circuit' everywhere."
+        },
+        {
+          "fault": "Plain words: a bare sum as a sentence",
+          "where": "explain part 6",
+          "finding": "'5,000 ÷ 50 = 100.' stood alone with no words saying what it is.",
+          "fix": "'The pulse rate is 5,000 ÷ 50 = 100 times the sine's. So the winding's reactance is 100 times bigger for the pulses.'"
+        },
+        {
+          "fault": "tie each step to something he knows",
+          "where": "explain part 1",
+          "finding": "IGBTs were named with no reason for choosing them over a thyristor.",
+          "fix": "'Unlike a thyristor, an IGBT turns off on command.' [^31], the i3 point, not re-taught."
+        },
+        {
+          "fault": "skipped link",
+          "where": "explain part 4",
+          "finding": "Frequency was said to be set by the pattern's repeat, with no number on it.",
+          "fix": "'Repeat it 50 times a second, and you get 50 Hz.'"
+        },
+        {
+          "fault": "Plain words: semicolon and odd phrasing",
+          "where": "practice, rules of thumb and mistakes",
+          "finding": "'The pulse height stays at the DC supply voltage; only the width changes' and 'shorter in height'.",
+          "fix": "Two sentences; 'Expecting lower pulses at a low output voltage.'"
+        },
+        {
+          "fault": "Plain words: rule read-out over 20 words",
+          "where": "explain part 3",
+          "finding": "The read-out sentence with 'with D as a decimal' ran to 23 words.",
+          "fix": "Split: 'D goes in as a decimal, so 50% is 0.5.'"
+        }
+      ]
+    },
+    {
+      "draft": 3,
+      "faults": [],
+      "note": "Read through as Dan would: each part opens on an everyday question, the rule is stated once and read out, the worked example has one action per step with the sum written out, and it ends on a 'Now you'. No sentence over 20 words; three new terms (H-bridge, dead time, sinusoidal PWM). Kept as i6.lesson.json."
+    }
+  ],
+  "sourceGaps": [
+    "No source gives a DC link voltage for this lesson's own sources, so the worked examples use an assumed 600 V DC supply (named as 'say').",
+    "The rule 'top switch on while the sine sits above the triangle' and the 120 degrees between the three sines are stated as standard, without a footnote.",
+    "No source gives the output-terminal behaviour of a meter on PWM, so the practice gives none."
+  ]
+}

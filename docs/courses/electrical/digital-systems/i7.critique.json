@@ -1,0 +1,121 @@
+{
+  "draft": "i7.lesson.draft1.txt",
+  "validator": "passes with no problems, no soft problems, no warnings",
+  "faults": [
+    {
+      "fault": "causal step skipped",
+      "where": "explain, part 2",
+      "finding": "The first flip-flop toggles 'at each clock edge' (the rising edge, as lesson 6 drew), but the later ones toggle when the one before falls from 1 to 0. The lesson never says these flip-flops act on the falling edge, so the two rules seem to clash.",
+      "fix": "Say once: 'Here each flip-flop acts on the falling edge, 1 to 0.' Then: the clock feeds the first; each of the others is clocked by the output before it, so it toggles when that output falls."
+    },
+    {
+      "fault": "causal step skipped",
+      "where": "explain, part 3",
+      "finding": "'A synchronous counter clocks every flip-flop together' leaves the obvious question open: if they all get the same clock, why do they not all toggle every pulse?",
+      "fix": "Add the rule that makes it count: 'Each one toggles only when all the ones before it are at 1.'"
+    },
+    {
+      "fault": "qualifier dropped",
+      "where": "explain, part 3",
+      "finding": "'A ripple counter is slow' drops the source's 'relatively'.",
+      "fix": "'Ripple counters are fairly slow, because each stage adds its own small delay.'"
+    },
+    {
+      "fault": "riddle or loose phrasing (Plain words)",
+      "where": "opening; part 6",
+      "finding": "'Let each flip-flop nudge the next' is a metaphor for toggling; 'Each part is many copies of the part before' is not quite true of the ALU.",
+      "fix": "'Let each flip-flop toggle the next and the row counts.' and 'Each part is built only from the parts before it.'"
+    },
+    {
+      "fault": "claim wider than the sources",
+      "where": "explain, part 6, the puzzle sentence",
+      "finding": "'in a calculator, the adders work out the sum and the flip-flops hold the answer' describes a real calculator's insides, which no source covers.",
+      "fix": "State the principle: 'That answers the calculator puzzle: gates in adders work out the sum, and gates in loops hold the answer.'"
+    },
+    {
+      "fault": "parts too long",
+      "where": "explain, parts 2, 4 and 5",
+      "finding": "162, 157 and 151 words of prose against about 120.",
+      "fix": "Part 4: fold the bus definition into the address-bus sentence, replace the static and dynamic RAM pair with one sentence (static RAM goes into part 6's chain), shorten ROM to one sentence. Part 5: cut 'Then the loop starts again from 0110', merge the flag about instruction codes into one line. Part 2: tighten the ripple sentence."
+    },
+    {
+      "fault": "number without its meaning",
+      "where": "explain, part 1",
+      "finding": "'which is 8 + 2 + 1 = 11' does not say 11 is the decimal value.",
+      "fix": "'which is 8 + 2 + 1 = 11 in decimal.'"
+    },
+    {
+      "fault": "sentences over 20 words (Plain words)",
+      "where": "whatAmILookingAt (5)",
+      "finding": "Five scene sentences run to 21 to 25 words.",
+      "fix": "Split each into two."
+    },
+    {
+      "fault": "semicolon chain",
+      "where": "ignores",
+      "finding": "'drawn as four separate steps; it does not show...'",
+      "fix": "Two sentences."
+    }
+  ],
+  "checked_and_kept": [
+    "How to explain: six numbered parts with plain headings, each opening on an everyday question; rules in one line ('one clock edge loads the whole number'; 'each flip-flop toggles when the one before it falls from 1 to 0'; 'n stages divide the clock by 2ⁿ'; 'n address wires reach 2ⁿ places'); worked steps with the count, the frequency, the number of places and the program counter written again after each step.",
+    "Shortcuts: binary place values doubling (8 + 2 + 1); one hex digit is four bits (four address wires reach 0 to F); the carry from the adder lesson reused as the reason a counter counts.",
+    "2ⁿ shown only by small worked examples (2 wires give 4 places, 3 give 8, 4 give 16) as plain doubling, with the four patterns 00, 01, 10, 11 cited; no superscript claims beyond that.",
+    "Address bus one way, data bus both ways, control bus carries control signals: kept to the sources' words.",
+    "Mod-N and early reset named only as 'textbooks call' and 'they add', with no numbers beyond the arithmetic; the decade counter in practice ties to BCD and its unused codes.",
+    "No claim about any real processor's size or speed; the fetch loop follows the source's order (carry out, then the program counter normally goes up by 1).",
+    "The puzzle sentence sits just before the takeaway, as the prompt asks.",
+    "Analogy from his trade (the number wheels on an older electricity meter) reproduces the ripple carry, with an honest break (ten positions against two).",
+    "Practice suits the ee-counter drill: counts from n flip-flops, frequency after n stages, count after k pulses, flip-flops needed for N counts; common mistakes include 2ⁿ against 2ⁿ − 1 and halving only once.",
+    "Three new terms only: register, bus, ALU."
+  ],
+  "after_draft1": "draft2 rewrote parts 2 to 6 with every fix above; validator ok.",
+  "second_pass": {
+    "drafts": "i7.lesson.draft2.txt to draft4",
+    "faults": [
+      {
+        "fault": "parts still too long",
+        "where": "explain, parts 2 to 4",
+        "finding": "Moving the halving reason was needed: part 2 carried the frequency point that part 3 then repeated.",
+        "fix": "The 'Q goes up and down once for every two pulses, so half the frequency' reason moves to part 3, where it is the why of the halving rule; mod-N moves to practice, beside the decade counter that uses it."
+      },
+      {
+        "fault": "citation wider than its quote",
+        "where": "explain, part 4",
+        "finding": "'the address bus, a set of wires' was footnoted to the address-bus quote, which says nothing about wires.",
+        "fix": "Define the bus on its own line with the bus quote, then the address bus with its own."
+      },
+      {
+        "fault": "causal step skipped",
+        "where": "explain, part 4",
+        "finding": "'Two wires carry four patterns' does not say why: each wire carries one bit. 'Each extra wire doubles the count' gives no reason.",
+        "fix": "'Two wires carry two bits, so four patterns' and 'as each extra column did in binary'."
+      },
+      {
+        "fault": "reasoning hidden under a footnote",
+        "where": "explain, part 4",
+        "finding": "'so they stay with the power off' sat under the ROM transistor quote, which does not say it.",
+        "fix": "Split: the quote's point with its footnote, then 'So they stay when the power goes off.' as plain reasoning."
+      },
+      {
+        "fault": "wrong base for halving",
+        "where": "explain, part 3",
+        "finding": "'half the clock's' is true only of the first stage; later stages are fed by the stage before.",
+        "fix": "'half the frequency it is fed'."
+      },
+      {
+        "fault": "step reads as a design fact",
+        "where": "practice, worked example step 3",
+        "finding": "The reset gate is not in the research.",
+        "fix": "'Textbooks add that a gate can spot 1010, which is ten, and clear the count to 0000.'"
+      },
+      {
+        "fault": "parts too long",
+        "where": "explain, part 4",
+        "finding": "The static and dynamic RAM sentence pushed part 4 to 157 words.",
+        "fix": "Dropped from part 4; part 6's chain says 'Some RAM holds its bits in flip-flops too', footnoted."
+      }
+    ],
+    "result": "draft5: validator ok, no sentence over 20 words outside the brief (36 words, within its 40), prose 101 to 151 words a part (the counter part carries four counting steps); copied to i7.lesson.json and finalised."
+  }
+}

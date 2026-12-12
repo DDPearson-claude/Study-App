@@ -1,0 +1,75 @@
+{
+  "lesson": "i3",
+  "draft": 1,
+  "checkedAgainst": [
+    "WRITE.md 'Plain words: the first rule' (Dan, 12 Dec): one idea per sentence, most 8 to 15 words, none over 20; everyday words; no idioms or metaphors doing the work; no semicolon chains; every number says what it is",
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape: idea in one line, rule in words, one worked example with real numbers, the misconception shown failing, a trade analogy with where it breaks, Put it into practice, a recap",
+    "brief.md lesson 3: the thyristor latches on when fired and stays on until the current falls to zero; the TRIAC for AC; the IGBT, the switch inside modern drives. The firing angle is left to i4 (controlled rectifiers): here only 'fire it later, less of the wave gets through'",
+    "WRITE.md: format steps, 3 to 6 numbered parts, practiceSkills [] for i3; no submarine or Navy content",
+    "CLAUDE.md How to explain, the easiest method (T = 1 / f and a subtraction, nothing more), Explain in your own words; i1 and i2 (prior) not re-taught: the diode and the bipolar transistor recalled in a clause each, i2's terms used as introduced",
+    "validator: ok, no problems, no warnings, every draft"
+  ],
+  "faults": [
+    {
+      "fault": "talks about the lessons instead of teaching",
+      "where": "explain parts 1 and 5",
+      "finding": "'Remember the bipolar transistor from the last lesson' and 'two things you met in the last lesson' point at the app's structure, close to 'the course'.",
+      "fix": "'Remember the bipolar transistor: a small current controls a bigger one.' 'It mixes the two kinds of transistor.'"
+    },
+    {
+      "fault": "false absolute / source scope",
+      "where": "explain part 1; practice checklist",
+      "finding": "'The gate cannot turn it off' and 'turns off only when its current falls near zero' drop the quote's qualifier: it is the basic thyristor whose gate cannot turn it off.",
+      "fix": "'So the gate cannot turn a basic thyristor off again.' 'Only' removed from the practice checklist. 'Only one way' is kept unfootnoted, with [1] on the anode-to-cathode current."
+    },
+    {
+      "fault": "plain words",
+      "where": "parts 1, 2, 5; practice",
+      "finding": "'It waits, blocking, until its gate gets a pulse' was poetic. 'That gives you a handle on AC' is an idiom. 'They sit at the heart of the inverters' is a metaphor. 'Gate on, it conducts; gate off, it stops' is a semicolon chain. 'Treating an IGBT's missing diode as optional' was hard to read. One rules-of-thumb sentence ran to 22 words.",
+      "fix": "'Until its gate gets a pulse, it blocks both ways.' 'That lets you control the power on AC.' 'They are a central part of the inverters in drives and battery chargers.' Three short sentences for the gate. 'Leaving out the diode across an IGBT. The IGBT needs it for protection.' The rule of thumb split in two."
+    },
+    {
+      "fault": "skipped step / number that does not say where it came from",
+      "where": "explain part 3, step 3",
+      "finding": "'Fire at the top, 5 ms in' gave 5 ms without saying why.",
+      "fix": "'Fire at the top, halfway through the half: 10 ÷ 2 = 5 ms.' Each step now restates the current: from 5 ms, still flowing, 5 to 10 ms, blocked until 20 ms."
+    },
+    {
+      "fault": "footnote on words its quote does not say",
+      "where": "explain part 5",
+      "finding": "'IGBTs handle high voltage and high current. MOSFETs switch faster [18]' put the speed claim on the application quote.",
+      "fix": "'IGBTs suit high voltage and high current [18]. MOSFETs switch faster [19].'"
+    },
+    {
+      "fault": "interactive shows the effect, not the cause",
+      "where": "interactive",
+      "finding": "Draft 1 drew the gate and current traces only. The 'because' (two transistors keeping each other on; the current falling below the holding current) was not on the picture.",
+      "fix": "Inside the thyristor's box two transistors light up when it latches, each keeping the other on. A dashed line just above zero on the current trace marks the holding current. The settings where the cause has no effect are kept: Fire in the thyristor's negative half does nothing, and the IGBT stops as soon as Fire is let go."
+    },
+    {
+      "fault": "analogy",
+      "where": "analogy",
+      "finding": "A direct-on-line starter from his trade: Start = gate pulse, hold-in contact = the two transistors keeping each other on, no-volt drop-out = current below the holding current. It reproduces the main result (on with one press, stays on, drops out when the supply falls). Breaks: a starter has a Stop button; a basic thyristor's gate cannot turn it off, and the IGBT is the switch with a working Stop. 'Hold-in contact' is now named as an auxiliary contact before it is used.",
+      "fix": "Named the hold-in contact once."
+    },
+    {
+      "fault": "How to explain: question, rule, steps, now you",
+      "where": "parts 1 to 5; practice",
+      "finding": "Each part opens on a question. The rules are stated plainly (latches above the latching current, stays on until below the holding current, holding always below latching). The worked example uses only T = 1 / f and halving, each step one action with the current state restated, and a Now you (fire at 2.5 ms: 7.5 ms in every 20). The practice example is a different case (a TRIAC dimmer at 7.5 ms: 2.5 ms in each half). No fault.",
+      "fix": "None."
+    },
+    {
+      "fault": "thin or decorative research",
+      "where": "all footnotes",
+      "finding": "Each [^n] sits on words its quote supports: anode-to-cathode current, latching and holding [1]; gate pulse removed after the latching current, SCR stays on [2]; on until below the holding current [3]; holding current defined [4]; holding always less than latching [5]; regeneration of the two transistors [6]; basic thyristor not turned off by the gate [7]; turns off just before the current zero and is fired again next cycle [8]; control over when it latches [9]; TRIAC as two SCRs in reverse parallel with a common gate [10]; one always forward biased [11]; conducts until below the holding threshold near zero [12]; TRIAC low power, dimmers, fan speed [14]; IGBT combines bipolar current and voltage with near zero-power MOSFET control [15]; IGBT keeps gate control, does not latch [16]; over 600 V dominated by IGBTs [17]; IGBTs for high voltage and current [18]; slower than MOSFETs [19]; central in drive and charger inverters [20]; no built-in diode, one needed [21]. UK 230 V and 50 Hz are textbook constants, unfootnoted. No fault.",
+      "fix": "None."
+    }
+  ],
+  "verdict": "Draft 3 kept.",
+  "rounds": [
+    { "draft": 1, "result": "validator ok; the findings above" },
+    { "draft": 2, "result": "validator ok; 'last lesson' removed; 'basic' qualifier kept; idioms and the semicolon chain removed; [19] on speed; worked steps restate the current" },
+    { "draft": 3, "result": "validator ok, no problems or warnings, no sentence over 20 words; 5 ms derived; cause drawn on the picture; kept as i3.lesson.json and finalised" }
+  ]
+}

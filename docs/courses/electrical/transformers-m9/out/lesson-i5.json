@@ -1,0 +1,747 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:48:33.875Z",
+ "startedAt": "2026-12-12T23:48:33.875Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i5",
+  "title": "Losses, tests and efficiency",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is efficiency peak where copper loss meets iron loss when you slide the load.",
+   "title": "Losses, tests and the efficiency peak",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Next.\n\nThe transformer is an example: 10 kVA, 440 V to 115 V, feeding a load at a power factor of 1.\n\nOn some steps there are two test benches. Each has a wattmeter (W), an ammeter (A) and a voltmeter (V). On the open-circuit bench, rated voltage, 115 V, feeds the 115 V winding. The 440 V winding is left open, and it is marked live in red, because it sits at its full voltage. The wattmeter reads 60 W, the iron loss. The ammeter reads the no-load current, 4.35 A. That is 5% of the rated 87 A, a figure the lesson assumes.\n\nOn the short-circuit bench, a link shorts the 115 V winding. A low voltage feeds the 440 V winding, turned up from 0 V with a slider. At 22 V, 5% of 440 V, rated current flows, 22.7 A. The wattmeter then reads 240 W, the full-load copper loss. Here the current rises in step with the voltage. So a quarter of the voltage, 5.5 V, drives 5.68 A, and the wattmeter reads 0.25² × 240 = 15 W. The open-circuit bench shows a ? for which loss it reads, until you answer. The short-circuit bench is named when it first appears.\n\nBeside the benches, or on their own, are two graphs, against the load from 0 to 100% of full load. The top one is the efficiency. Its scale runs from 90% to 100%, so the gentle peak shows. Very near no load the efficiency is below 90%, so the curve starts off the bottom. Under it, the iron loss is a flat line at 60 W, because the supply voltage sets the flux, not the load. The copper loss is a curve rising to 240 W at full load. That is because copper loss = x² × full-load copper loss, where x is the share of full load.\n\nA load slider moves a marker along the curves. Under the graphs, the working at the marker shows efficiency = output ÷ (output + iron + copper), in watts. At full load it is 10,000 ÷ 10,300 = 97.1%. The peak sits at half load. There the copper loss is 0.5² × 240 = 60 W, equal to the iron loss, and the efficiency is 5,000 ÷ 5,120 = 97.7%. At 75% load, the copper loss is 0.75² × 240 = 135 W, and the efficiency is 7,500 ÷ 7,695 = 97.5%.\n\nThe last two steps show the simple equivalent circuit from the lesson before, without its values or the core branch’s current. The load current flows through R, the copper, and X, the leakage, in series. Their drops grow with the load, so the output voltage falls under load. Voltage regulation itself is not drawn. It is worked in words. Say the output falls from 115 V with no load to 111 V at full load. The fall is 4 V. On the no-load basis that is 4 ÷ 115 = 3.5%. On the full-load basis it is 4 ÷ 111 = 3.6%.\n\nOn a question, a ? marks what is asked, and nothing shows the answer until you reply.",
+   "ignores": "The iron loss is drawn perfectly flat. In a real transformer the flux falls a little under load, so the iron loss changes slightly. The power factor is held at 1. At a lower power factor the same current delivers fewer watts, so the efficiency is a little lower. The open-circuit test's small copper loss and the short-circuit test's small iron loss are left out. Copper's resistance rises as it warms. So a hot transformer's copper loss is a little higher than a cold test shows. The short-circuit reading also holds small stray losses, from leaked flux heating nearby metal. The picture counts it all as copper loss.",
+   "numbers": [
+    {
+     "label": "Step (the stepper), opening setting",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Transformer rating, in kVA",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "High-voltage winding, in volts",
+     "value": 440,
+     "kind": "assumed"
+    },
+    {
+     "label": "Low-voltage winding, in volts",
+     "value": 115,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load slider, lowest setting, % of full load",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Load slider, highest setting, % of full load",
+     "value": 100,
+     "kind": "control"
+    },
+    {
+     "label": "Load power factor",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Open-circuit reading: iron loss, in watts",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Short-circuit reading: full-load copper loss, in watts",
+     "value": 240,
+     "kind": "assumed"
+    },
+    {
+     "label": "Efficiency scale on the graph, lowest, %",
+     "value": 90,
+     "kind": "assumed"
+    },
+    {
+     "label": "Efficiency scale on the graph, highest, %",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Copper loss when the current doubles, times as big",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Copper loss when the current halves, share",
+     "value": 0.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Half load as a share of full load",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "No-load current taken for the sum, % of rated",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "0.05 squared",
+     "value": 0.0025,
+     "kind": "computed"
+    },
+    {
+     "label": "Short-circuit test voltage, % of rated voltage",
+     "value": "4 to 7",
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Test voltage taken for the sum, % of rated",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Gap between input and output power, %",
+     "value": "1 to 3",
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Full-load output, in watts",
+     "value": 10000,
+     "kind": "computed"
+    },
+    {
+     "label": "Total losses at full load, in watts",
+     "value": 300,
+     "kind": "computed"
+    },
+    {
+     "label": "Input at full load, in watts",
+     "value": 10300,
+     "kind": "computed"
+    },
+    {
+     "label": "Efficiency at full load, %",
+     "value": 97.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Iron loss over full-load copper loss",
+     "value": 0.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Best load share",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Copper loss at half load, in watts",
+     "value": 60,
+     "kind": "computed"
+    },
+    {
+     "label": "Output at half load, in watts",
+     "value": 5000,
+     "kind": "computed"
+    },
+    {
+     "label": "Input at half load, in watts",
+     "value": 5120,
+     "kind": "computed"
+    },
+    {
+     "label": "Efficiency at half load, the peak, %",
+     "value": 97.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: iron loss, in watts",
+     "value": 36,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: full-load copper loss, in watts",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: best load share",
+     "value": 0.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Regulation: no-load output, in volts",
+     "value": 115,
+     "kind": "assumed"
+    },
+    {
+     "label": "Regulation: full-load output, in volts",
+     "value": 112,
+     "kind": "assumed"
+    },
+    {
+     "label": "Regulation: the fall, in volts",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Regulation on the no-load basis, %",
+     "value": 2.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Regulation on the full-load basis, %",
+     "value": 2.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: short-circuit current at full voltage, times rated",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: supply 10% high, voltage ratio",
+     "value": 1.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: iron loss ratio, 1.1 squared",
+     "value": 1.21,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: transformer rating, in kVA",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: load power factor",
+     "value": 0.8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: open-circuit reading, in watts",
+     "value": 64,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: short-circuit reading, in watts",
+     "value": 400,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: full-load output, in watts",
+     "value": 16000,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: input at full load, in watts",
+     "value": 16464,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: efficiency at full load, %",
+     "value": 97.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: best load share",
+     "value": 0.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: best load, in kVA",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: output at best load, in watts",
+     "value": 6400,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: input at best load, in watts",
+     "value": 6528,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: efficiency at best load, %",
+     "value": 98,
+     "kind": "computed"
+    },
+    {
+     "label": "Last step",
+     "value": 11,
+     "kind": "control"
+    },
+    {
+     "label": "Rated current on the 115 V side, in amps",
+     "value": 87,
+     "kind": "computed"
+    },
+    {
+     "label": "No-load current on the open-circuit bench, in amps (5% of 87 A)",
+     "value": 4.35,
+     "kind": "computed"
+    },
+    {
+     "label": "Rated current on the 440 V side, in amps",
+     "value": 22.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Short-circuit test voltage for rated current, in volts (5% of 440 V)",
+     "value": 22,
+     "kind": "computed"
+    },
+    {
+     "label": "Short-circuit test voltage slider, lowest, in volts",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Card question: test voltage turned down to a quarter, in volts",
+     "value": 5.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: current at 5.5 V, in amps",
+     "value": 5.68,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: current share at 5.5 V",
+     "value": 0.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: 0.25 squared",
+     "value": 0.0625,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: wattmeter reading at 5.5 V, in watts",
+     "value": 15,
+     "kind": "computed"
+    },
+    {
+     "label": "Card mistake: a quarter of 240 W, in watts",
+     "value": 60,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: load share for the efficiency, % of full load",
+     "value": 75,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: output at 75% load, in watts",
+     "value": 7500,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: copper loss at 75% load, in watts",
+     "value": 135,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: input at 75% load, in watts",
+     "value": 7695,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: efficiency at 75% load, %",
+     "value": 97.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Card mistake: copper loss at 75% scaled in a straight line, in watts",
+     "value": 180,
+     "kind": "computed"
+    },
+    {
+     "label": "Card mistake: efficiency with that straight-line copper loss, %",
+     "value": 96.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: regulation, no-load output, in volts",
+     "value": 115,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: regulation, full-load output, in volts",
+     "value": 111,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: regulation, the fall, in volts",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: regulation on the no-load basis, %",
+     "value": 3.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: regulation on the full-load basis, %",
+     "value": 3.6,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A transformer wastes a little power as heat, in two places. The core's loss stays about the same at any load. The windings' loss grows with the load squared. Two simple tests measure each one. From them you can find the efficiency at any load, and the load where it is best.\n\n**1. Two losses: one steady, one growing**\nWhere does the lost power go? Into heat, in the core and in the windings.\nThe core heats up from hysteresis and eddy currents.[^3] This is the [[iron loss]], also called core loss. Rc stands for it in the equivalent circuit. It depends on the flux swinging to and fro. The supply voltage sets that flux, and the load hardly changes it. So the iron loss stays practically the same from no load to full load.[^4] It changes with the supply voltage instead, as the voltage squared.[^5]\nThe windings heat up as current flows through their resistance. This is the [[copper loss]]: I² × R, the current squared times the resistance. It changes with the square of the load current.[^6] Double the current, and it goes up four times. Halve it, and it falls to a quarter.\nThe rule to remember: copper loss = x² × full-load copper loss. Read it as \"the load share, squared, times the full-load copper loss\". Half load is x = 0.5.\n\n**2. The open-circuit test finds the iron loss**\nHow do you measure the iron loss on its own? Put rated voltage on one winding, and leave the other open. A wattmeter reads the power going in. Nothing comes out of the open winding, so every watt going in is lost as heat.\nRated voltage gives the normal flux. So the core has its full iron loss.\nWith no load, only the small no-load current flows. Take it as 5% of rated current, inside the usual few per cent. Copper loss goes with the current squared: 0.05² = 0.0025. So the copper loss is a quarter of one per cent of its full-load value. That is tiny.\nSo the wattmeter reads practically the iron loss.[^7] The test also measures the no-load current.[^8]\n\n**3. The short-circuit test finds the copper loss**\nNow the other way round. Short the low-voltage winding with a link.[^1] Feed the high-voltage winding from a low voltage, turned up from zero. Stop when rated current flows, its full-load current. That takes only about 4 to 7% of rated voltage.[^1] The short delivers no power, so every watt going in is loss.\nRated current flows, so the windings have their full-load copper loss. It is I² × R for the series resistance, R, in the equivalent circuit.\nThe voltage is low, so the flux is low too.[^9] Iron loss goes with the voltage squared. At 5% of rated voltage, that is 0.05² = 0.0025 of its normal value. Again, tiny.\nSo the wattmeter reads the full-load copper loss.[^10]\nA memory hook: open circuit, full volts, iron loss. Short circuit, full amps, copper loss.\n\n**4. Efficiency, and the load where it is best**\nEfficiency is output power ÷ input power.[^11] Why not just meter both? They differ by only about 1 to 3%.[^2] A small error in either meter could be as big as the gap. So use the losses from the tests: efficiency = output ÷ (output + losses).\nThe output is the load's kVA × its power factor, in kW.\nEfficiency is best where the copper loss equals the iron loss.[^12] One way to picture it: work out the loss for each watt delivered. The steady iron loss is shared over more watts as the load rises, so its share falls. The copper loss grows faster than the output, so its share rises. The total is lowest where the two losses are equal.\nTo find that load, ask what share of the full-load copper loss equals the iron loss. Then take the square root, because copper loss goes with the load squared. The rule to remember: x = √(iron loss ÷ full-load copper loss).\n\n**5. Worked example: efficiency from the two tests**\nSay a 10 kVA, 440 V to 115 V transformer is tested. The open-circuit test reads 60 W, the iron loss. The short-circuit test reads 240 W, the full-load copper loss. The load's power factor is 1, so at full load the output is 10 kW, or 10 000 W.\n1. Write the rule: efficiency = 10 000 ÷ (10 000 + 60 + 240).\n2. Add the losses: efficiency = 10 000 ÷ (10 000 + 300).\n3. Add the bottom: efficiency = 10 000 ÷ 10 300.\n4. Divide: efficiency = 0.971, or 97.1%.\nWhere is it best?\n1. Write the rule: x = √(60 ÷ 240).\n2. Divide: x = √0.25.\n3. Take the square root: x = 0.5, so half load.\nCheck: the copper loss there is 0.5² × 240 = 60 W, the same as the iron loss. Half load gives 5000 W out, so the efficiency is 5000 ÷ (5000 + 60 + 60) = 5000 ÷ 5120 = 97.7%.\nNow you: the iron loss is 36 W and the full-load copper loss is 100 W. Then x = √(36 ÷ 100) = √0.36 = 0.6. So the best load is 60% of full load.\n\n**6. Voltage regulation**\nHow much does the output voltage fall under load? The load current flows through R and X in series, and their drops grow with the load. So the full-load voltage tends to be lower than the no-load voltage.[^13] That fall, as a percentage, is the [[voltage regulation]].\nThere are two ways to work out the percentage, and both are in use. One divides the fall by the no-load voltage.[^14] The other divides it by the full-load voltage.[^15] So check which one a figure uses, and compare like with like.[^16]\nSay the output is 115 V with no load and 112 V at full load. The fall is 3 V.\n1. Divide by the no-load voltage: 3 ÷ 115 = 0.026, or 2.6%.\n2. Divide by the full-load voltage: 3 ÷ 112 = 0.027, or 2.7%.\nLower is not always better. Some transformers have a high impedance on purpose, to keep fault currents down.[^17]\n\n**Efficiency peaks where the copper loss, growing with the load squared, equals the steady iron loss.[^12]**"
+  },
+  "analogy": {
+   "text": "Think of pricing a day's job per socket. The van, the drive and the setting up cost the same for two sockets or twenty. Shared over more sockets, that fixed cost shrinks per socket, like the iron loss. But a long job runs into overtime, and overtime grows faster than the work, like the copper loss. So the cost per socket is lowest at a middle-sized job, where the two costs match.",
+   "breaks": "Overtime does not grow in a neat square law. So on a real job, the two costs only roughly match at the cheapest point. In a transformer the match is exact, because copper loss goes with the current squared."
+  },
+  "practice": {
+   "text": "**Safety first:** in the open-circuit test, the open winding is live at its full voltage. Treat its terminals as live. The short-circuit test shorts a winding, so feed it only from a variable low-voltage supply, turned up from zero. Rated current needs only about 4 to 7% of rated voltage.[^1] Say rated current takes 5%. Current rises in step with voltage, so full voltage could drive about 1 ÷ 0.05 = 20 times rated current.\n\n**Finding the efficiency from the two tests**\n- Open-circuit test: rated voltage on one winding, usually the low-voltage one, and the other open. The wattmeter reads the iron loss.\n- Short-circuit test: short the low-voltage winding, and raise the voltage on the other until rated current flows. The wattmeter reads the full-load copper loss.\n- Find the load share: x = load kVA ÷ rated kVA.\n- Find the copper loss at that load: x² × full-load copper loss.\n- Find the output: load kVA × power factor, in kW.\n- Efficiency = output ÷ (output + iron loss + copper loss).\n- For the best load: x = √(iron loss ÷ full-load copper loss).\n\n**Rules of thumb:** the iron loss is there all the time the transformer is energised, load or no load.[^4] Half load means a quarter of the full-load copper loss. A supply 10% high raises the iron loss by about 21%, because 1.1² = 1.21.[^5] Input and output differ by only about 1 to 3%, so work from the losses.[^2]\n\n**Worked example:** a 20 kVA, 440 V to 115 V transformer feeds a load at a power factor of 0.8. Its open-circuit test read 64 W. Its short-circuit test, at rated current, read 400 W. Find its efficiency at full load, and its best load.\n1. Find the output at full load: 20 × 0.8 = 16 kW, or 16 000 W.\n2. Write the rule: efficiency = 16 000 ÷ (16 000 + 64 + 400).\n3. Add the bottom: efficiency = 16 000 ÷ 16 464.\n4. Divide: efficiency = 0.972, or 97.2%.\n5. Find the best load share: x = √(64 ÷ 400) = √0.16 = 0.4. That is 40% of full load, or 8 kVA.\n6. Find the efficiency there. The output is 8 × 0.8 = 6.4 kW, and the copper loss is 0.4² × 400 = 64 W. So efficiency = 6400 ÷ (6400 + 64 + 64) = 6400 ÷ 6528 = 98.0%.\n\n**Common mistakes**\n- Using kVA as if it were kW. Multiply by the power factor first.\n- Scaling copper loss in a straight line. At half load it is a quarter, not a half.\n- Thinking the open-circuit wattmeter also reads copper loss. The no-load current is so small that its copper loss is tiny.\n- Feeding the short-circuit test from full voltage.\n- Comparing two regulation figures that divide by different voltages.\n- Expecting the best efficiency at full load. It comes where copper loss equals iron loss, which may be well below full load."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "contested",
+  "contested": {
+   "views": [
+    {
+     "label": "Some textbooks: the no-load basis",
+     "text": "Voltage regulation is the change in output voltage from no load to full load, as a share of the no-load voltage."
+    },
+    {
+     "label": "Other textbooks: the full-load basis",
+     "text": "Voltage regulation is the same change, given as a percentage of the full-load voltage."
+    }
+   ]
+  },
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-tx-eff"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Chapter 5",
+    "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+    "quote": "the low-voltage side of the transformer is shorted and voltage is applied to the high-voltage side, because it only takes about 4%-7% of rated voltage to cause rated current to flow in the winding."
+   },
+   {
+    "n": 2,
+    "title": "Transformer Losses and Efficiency | Iron & Copper Losses in Transformer",
+    "url": "https://electricalacademia.com/transformer/transformer-losses-efficiency",
+    "quote": "A transformer normally has a high efficiency, therefore the difference between the output and input readings is very small (typically 1–3%)"
+   },
+   {
+    "n": 3,
+    "title": "Lesson – 24 : Practical Transformer",
+    "url": "https://archive.nptel.ac.in/content/storage2/courses/108105053/pdf/L-24%28TB%29%28ET%29%20%28%28EE%29NPTEL%29.pdf",
+    "quote": "The transformer core being subjected to an alternating field at supply frequency will have hysteresis and eddy losses and should be appropriately taken into account in the equivalent circuit."
+   },
+   {
+    "n": 4,
+    "title": "Lesson – 24 : Practical Transformer",
+    "url": "https://archive.nptel.ac.in/content/storage2/courses/108105053/pdf/L-24%28TB%29%28ET%29%20%28%28EE%29NPTEL%29.pdf",
+    "quote": "Hence magnitude of the core loss will be practically independent of the degree of loading and this loss must be drawn from the supply."
+   },
+   {
+    "n": 5,
+    "title": "BEST PRACTICE MANUAL",
+    "url": "https://nredcap.in/PDFs/BEE_manuals/BEST_PRACTICE_MANUAL_TRANSFORMERS.pdf",
+    "quote": "The iron loss measured by no load test is constant for a given applied voltage. These losses vary as the square of the voltage."
+   },
+   {
+    "n": 6,
+    "title": "Transformer Losses and Efficiency | Iron & Copper Losses in Transformer",
+    "url": "https://electricalacademia.com/transformer/transformer-losses-efficiency",
+    "quote": "The copper losses are not constant, but change according to the square of the load current."
+   },
+   {
+    "n": 7,
+    "title": "[PDF] Chapter # 2 Transformers",
+    "url": "https://feng.stafpu.bu.edu.eg/Electrical%20Engineering/3106/crs-15063/Files/Chapter2%20Transformers.pdf",
+    "quote": "Hence, the wattmeter reading represents practically the core loss under no-load."
+   },
+   {
+    "n": 8,
+    "title": "Single Phase Transformers",
+    "url": "https://www.philadelphia.edu.jo/academics/fobeidat/uploads/Electric%20machines%20I/2%20single%20phase%20transformers.pdf",
+    "quote": "The main objectives of the open circuit test are to determine the no-load current and iron loss."
+   },
+   {
+    "n": 9,
+    "title": "[PDF] Chapter # 2 Transformers",
+    "url": "https://feng.stafpu.bu.edu.eg/Electrical%20Engineering/3106/crs-15063/Files/Chapter2%20Transformers.pdf",
+    "quote": "Since, in this test, the applied voltage is a small percentage of the normal voltage, the mutual flux Φ produced is also a small percentage of its normal value."
+   },
+   {
+    "n": 10,
+    "title": "Single Phase Transformers",
+    "url": "https://www.philadelphia.edu.jo/academics/fobeidat/uploads/Electric%20machines%20I/2%20single%20phase%20transformers.pdf",
+    "quote": "Under this condition, the wattmeter will measure the full load copper loss"
+   },
+   {
+    "n": 11,
+    "title": "Single Phase Transformers",
+    "url": "https://www.philadelphia.edu.jo/academics/fobeidat/uploads/Electric%20machines%20I/2%20single%20phase%20transformers.pdf",
+    "quote": "The efficiency (η), of the transformer can be defined as the ratio of its output power to the input power."
+   },
+   {
+    "n": 12,
+    "title": "Unit-3 Transformer Transformer Voltage regulation, losses and efficiency Voltage regulation: When a transformer is loaded, with a constant supply voltage,",
+    "url": "https://jcboseust.ac.in/assets/electrical/images/notes/bee_voltage_regulation_efficiency.pdf",
+    "quote": "Thus, the efficiency of a transformer will be maximum when copper (or variable) losses are equal to iron (or constant) losses."
+   },
+   {
+    "n": 13,
+    "title": "Transformer Losses and Efficiency | Iron & Copper Losses in Transformer",
+    "url": "https://electricalacademia.com/transformer/transformer-losses-efficiency",
+    "quote": "Because of these losses the full-load voltage will tend to be less than the no-load voltage."
+   },
+   {
+    "n": 14,
+    "title": "Unit-3 Transformer Transformer Voltage regulation, losses and efficiency Voltage regulation: When a transformer is loaded, with a constant supply voltage,",
+    "url": "https://jcboseust.ac.in/assets/electrical/images/notes/bee_voltage_regulation_efficiency.pdf",
+    "quote": "The change in terminal voltage from no-load to full-load at constant supply voltage with respect to no-load voltage is known as voltage regulation of the transformer."
+   },
+   {
+    "n": 15,
+    "title": "Single Phase Transformers",
+    "url": "https://www.philadelphia.edu.jo/academics/fobeidat/uploads/Electric%20machines%20I/2%20single%20phase%20transformers.pdf",
+    "quote": "The voltage regulation (VR) of a transformer is defined as the difference between the no-load terminal voltage (V2NL) to full load terminal voltage (V2FL) and is expressed as a percentage of full load terminal voltage."
+   },
+   {
+    "n": 16,
+    "title": "Transformer Losses and Efficiency | Iron & Copper Losses in Transformer",
+    "url": "https://electricalacademia.com/transformer/transformer-losses-efficiency",
+    "quote": "Care must be exercised when using a regulation value as a basis for comparison with another transformer."
+   },
+   {
+    "n": 17,
+    "title": "Single Phase Transformers",
+    "url": "https://www.philadelphia.edu.jo/academics/fobeidat/uploads/Electric%20machines%20I/2%20single%20phase%20transformers.pdf",
+    "quote": "It is not always a good idea to have a low-voltage regulation, sometimes high-impedance and high-voltage regulation transformers are deliberately used to reduce the fault currents in a circuit."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: circuit -->\n<style>\n/* The transformer core's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .let { font-size: 18px; font-weight: 700; fill: var(--k-accent2); }\n#scene .rd { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .rdw { font-size: 17px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .big { font-size: 20px; font-weight: 800; fill: var(--k-accent2); }\n/* The core: laminated steel, drawn as a frame with its plates' edges. */\n#scene .core { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 2; }\n#scene .lam { stroke: var(--k-line); stroke-width: 1.2; }\n/* Flux, the main thing (navy), with its arrowheads. */\n#scene .fl { fill: none; stroke: var(--k-accent2); stroke-width: 2; stroke-linejoin: round; }\n#scene .ah { fill: var(--k-accent2); }\n/* Windings, wires, parts. */\n#scene .turn { stroke: var(--k-ink); stroke-width: 3.2; stroke-linecap: round; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .sine { fill: none; stroke: var(--k-ink); stroke-width: 2; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .warm { fill: var(--k-fill2); }\n#scene .meter { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2.4; }\n#scene .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .node { fill: var(--k-ink); }\n#scene .cur { fill: var(--k-accent); }\n/* The flux trace. */\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .curve { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n#scene .pen { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n/* Power bars. */\n#scene .hbox { fill: none; stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .hfill { fill: var(--k-fill1); }\n/* The rule's triangle. */\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .tlet { font-size: 26px; font-weight: 800; fill: var(--k-ink); }\n#scene .tlet2 { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .cover { fill: var(--k-accent2); }\n#scene .trule { font-size: 20px; font-weight: 700; fill: var(--k-accent2); font-family: var(--k-mono); }\n#scene .panel { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.5; }\n/* The equivalent circuit and the test benches. */\n#scene .ind { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .corel { stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .lk { fill: none; stroke: var(--k-accent); stroke-width: 2; }\n#scene .lkh { fill: var(--k-accent); }\n#scene .link { stroke: var(--k-ink); stroke-width: 5; stroke-linecap: round; }\n#scene .open { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .varr { stroke: var(--k-ink); stroke-width: 1.8; }\n#scene .curve2 { fill: none; stroke: var(--k-accent); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .curve3 { fill: none; stroke: var(--k-ink); stroke-width: 2.6; }\n#scene .opt { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .opt2 { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 2; }\n#scene .opt3 { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 2; }\n#scene .tt { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .ti { font-size: 16px; font-weight: 600; fill: var(--k-ink); }\n#scene .bench { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The loss bench: Module 9's second canvas (Transformers and magnetism), lessons i4 and i5 =====\n   Two views.\n     'eq' (i4): at the top, a laminated core with the primary on its left limb and the secondary on its right. Navy\n       lines are the shared flux, round the core through both windings; teal loops round each winding are its leaked\n       flux, going back mostly through the air. They grow with the load current (none at no load). Below, the\n       equivalent circuit, drawn left to right with IEC symbols (rectangular resistors, an inductor as humps):\n       'full': the 440 V supply, R1 and X1 in series, the core branch Rc and Xm side by side across the primary, the\n         ideal transformer, X2 and R2 in series, the load.\n       'simple': the core branch moved to the supply terminals, then R = R1 + R2 × (N1 ÷ N2)² and\n         X = X1 + X2 × (N1 ÷ N2)², seen from the 440 V side, then the ideal transformer and the load.\n       Each part carries its symbol, its value and the physical thing it stands for (\"R1, 0.22 Ω, copper\"). Over each\n       series part, its volt drop at the load slider's current, I × R or I × X (the secondary's at its own, larger\n       current); under the core branch its steady current (\"draws 1 A\"). A working line, under the series parts, can\n       add R and X up, or the whole drop. The simple circuit's R and X are rounded to two decimals (0.44 Ω,\n       0.88 Ω), as the lesson writes them, so its drops match the hand sums (8.80 V at 10 A, 4.92 V whole at 5 A).\n     'test' (i5): two benches for a 10 kVA, 440 V to 115 V transformer, each with a wattmeter (W), an ammeter (A) and\n       a voltmeter (V). Open circuit: rated voltage on the 115 V winding, the 440 V winding open (and live). Short\n       circuit: a link across the 115 V winding, a low voltage on the 440 V winding turned up until rated current\n       flows. Each bench's name for what its wattmeter reads (iron loss, copper loss) is a \"?\" until named. On the\n       right, against the load from 0 to 100%: the efficiency (its scale 90 to 100%) and, under it, the iron loss\n       (flat) and the copper loss (rising with the load squared), with a marker at the load slider, the peak, and\n       where the two losses are equal. Under it all, the working at the marker: output ÷ (output + iron + copper).\n   No triangles here: R = R1 + R2 × (N1 ÷ N2)², copper loss = x² × full-load copper loss and the efficiency are rules.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file; a slider's range is fixed when it is made):\n     'eq':  V1, V2 (440, 115: the turns ratio is V1 ÷ V2), R1, R2, X1, X2 (0.22, 0.015, 0.44, 0.03 Ω), Ic (the core\n            branch's current, 1 A, an example), I: {min, max, step, value} (the load slider, the current on the 440 V\n            side: default 0 to 25 A in 1 A steps, opening on 25 A, full load)\n     'test': kVA (10), V1, V2 (440, 115), Pfe (the open-circuit reading, 60 W), Pcu (the short-circuit reading, the\n            full-load copper loss, 240 W), pf (the load's power factor, 1), effMin (the efficiency scale's foot, 90%),\n            i0 (the no-load current as a share of rated, 0.05), scShare (the short-circuit test voltage as a share\n            of rated, 0.05: 22 V on 440 V), x: {min, max, step, value} (the load slider in % of full load: default 0 to 100 in 5 steps,\n            opening on 100; it snaps to 50)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     view       'eq' (default) | 'test'\n     I          'eq': the load current on entering (left out: kept)\n     circuit    'eq': 'full' (default) | 'simple' | 'none' (the core alone, drawn bigger)\n     core       'eq': false hides the core picture at the top (default shown; with circuit 'none' it always shows)\n     values     'eq': false hides each part's value in ohms and the core branch's current (default shown)\n     drops      'eq': false hides the volt drops (default shown)\n     coreI      'eq': false hides the core branch's current, \"draws 1 A\" (default shown): for an opening step whose\n                slider must not answer the next step's question about that current\n     work       'eq': 'R' (R = 0.22 + 0.015 × 14.6 = 0.44 Ω, 14.6 being (440 ÷ 115)²) | 'X' (the same for X) | 'RX' (both) | 'V' (the whole\n                drop: √(11.0² + 22.0²) = 24.6 V, the two drops being a quarter of a cycle apart) | none (default)\n     x          'test': the load share in % on entering (left out: kept)\n     vsc        'test': the short-circuit test voltage in V on entering (left out: kept, opening at the voltage that\n                drives rated current); the slider shows the current and watts climbing to rated\n     bench      'test': 'both' (default) | 'oc' | 'sc' | 'none'. With graph false, a lone 'oc' or 'sc' bench is drawn 1.4 times\n                as big, to fill the column\n     graph      'test': false hides the graphs and the working (default shown)\n     named      'test': the benches whose wattmeter is named on the canvas: [] (default: both show \"?\"), ['oc'],\n                ['sc'] or ['oc', 'sc']. A bench the step's question asks about is named once it is answered.\n     peak       'test': false hides the peak and the \"equal\" marks (default shown)\n     controls   what Dan may use: 'I' (eq), 'x', 'vsc' (test). Defaults: eq ['I'], test ['x']. Two sliders at most.\n     ask        what the open question asks; its place shows \"?\" and nothing that gives it away shows:\n                eq: 'R' | 'X' (the simple circuit's value and its working) | 'VR' | 'VX' (its drop) | 'VR1' | 'VX1' |\n                  'VR2' | 'VX2' (the full circuit's drops) | 'V' (the whole drop) | 'Ic' (the core branch's current) | 'R1' | 'X1' | 'Rc' | 'Xm' | 'R2' | 'X2' | 'Rs' | 'Xs'\n                  (that part's word: what it stands for; Rs and Xs are the simple circuit's R and X)\n                test: 'ocLoss' | 'scLoss' (which loss that bench's wattmeter reads: its watts and the loss graph hide) |\n                  'ocW' | 'scW' (a wattmeter's watts) | 'ocA' (the no-load current) | 'scV' (the test voltage) |\n                  'eff' (the efficiency at the marker: its curve, dot and result hide, and so do the copper loss's\n                  curve, dot and term, which the answer's working needs) | 'Pcu' (the copper loss at the\n                  marker: its curve, dot and term hide) | 'best' (the best load: both curves, the peak and the\n                  crossing hide)\n*/\nconst CANVAS = (function () {\n  var cfg, card, svg, cI, cX, cV;\n  var last = null;\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function viewOf(s) { return s.view === 'test' ? 'test' : 'eq'; }\n\n  // ---- numbers as the canvas writes them ----\n  var PRE = [[1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm']];\n  function si(v, unit) {   // three figures and a prefix: 5.50 V, 22.7 A\n    if (!isFinite(v)) return '—';\n    if (Math.abs(v) < 1e-9) return '0 ' + unit;\n    var a = Math.abs(v), k = PRE[PRE.length - 1];\n    for (var i = 0; i < PRE.length; i++) if (a >= PRE[i][0] * 0.9995) { k = PRE[i]; break; }\n    return (v < 0 ? '−' : '') + (a / k[0] * (1 + 1e-9)).toPrecision(3) + ' ' + k[1] + unit;\n  }\n  function ohm(v) { return String(+(+v).toPrecision(2)) + ' Ω'; }   // 0.44 Ω, 0.015 Ω: as the lesson writes them\n  function pct(v) { return K.fmt(v * 100, { decimals: 1 }) + '%'; }\n  function watts(v) { return K.fmt(Math.round(v)); }                 // 5,000\n\n  // ---- the model ----\n  function solve(p) {\n    var a = cfg.V1 / cfg.V2, a2 = a * a, I = +p.I, I2 = I * a;\n    // R and X rounded to the two decimals the lesson writes (0.44 Ω, 0.88 Ω), so every drop matches the hand sums.\n    var R = Math.round((cfg.R1 + cfg.R2 * a2) * 100) / 100, X = Math.round((cfg.X1 + cfg.X2 * a2) * 100) / 100;\n    var o = { a: a, VR1: I * cfg.R1, VX1: I * cfg.X1, VR2: I2 * cfg.R2, VX2: I2 * cfg.X2, R: R, X: X, VR: I * R, VX: I * X };\n    o.V = Math.hypot(o.VR, o.VX);\n    var x = +p.x / 100, out = x * cfg.kVA * 1000 * cfg.pf, cu = x * x * cfg.Pcu;\n    o.out = out; o.cu = cu; o.eff = out > 0 ? out / (out + cfg.Pfe + cu) : 0;\n    o.best = Math.sqrt(cfg.Pfe / cfg.Pcu);\n    var vr = cfg.Vsc > 0 ? +p.vsc / cfg.Vsc : 0;\n    o.scI = vr * cfg.kVA * 1000 / cfg.V1; o.scW = vr * vr * cfg.Pcu;\n    o.ocI = cfg.i0 * cfg.kVA * 1000 / cfg.V2;\n    return o;\n  }\n  function effAt(x) { var out = x * cfg.kVA * 1000 * cfg.pf; return out > 0 ? out / (out + cfg.Pfe + x * x * cfg.Pcu) : 0; }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 30;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 8), 'text-anchor': 'middle' }, text);\n  }\n  function display(g, x, y, w, text) {\n    add(g, 'rect', { class: 'disp', x: r1(x - w / 2), y: r1(y - 16), width: w, height: 32, rx: 6 });\n    add(g, 'text', { class: 'rd', x: r1(x), y: r1(y + 6), 'text-anchor': 'middle' }, text);\n  }\n  function meter(g, x, y, letter, r) {\n    r = r || 15;\n    add(g, 'circle', { class: 'meter', cx: x, cy: y, r: r });\n    add(g, 'text', { class: 'let', x: x, y: y + 6.5, 'text-anchor': 'middle' }, letter);\n  }\n  function head(g, x, y, ang, size, cls) {\n    var c = Math.cos(ang), s = Math.sin(ang), L = size * 1.5, Wd = size * 0.85;\n    add(g, 'path', { class: cls || 'ah', d: 'M' + r1(x + L * 0.5 * c) + ' ' + r1(y + L * 0.5 * s) + 'L' + r1(x - L * 0.5 * c - Wd * s) + ' ' + r1(y - L * 0.5 * s + Wd * c) + 'L' + r1(x - L * 0.5 * c + Wd * s) + ' ' + r1(y - L * 0.5 * s - Wd * c) + 'Z' });\n  }\n  function acSource(g, x, y, r, variable) {   // IEC: a circle with a sine; variable: an arrow through it\n    r = r || 16;\n    add(g, 'circle', { class: 'src', cx: x, cy: y, r: r });\n    var k = r / 18;\n    add(g, 'path', { class: 'sine', d: 'M' + r1(x - 10 * k) + ' ' + y + 'c' + r1(3 * k) + ' ' + r1(-11 * k) + ' ' + r1(7 * k) + ' ' + r1(-11 * k) + ' ' + r1(10 * k) + ' 0s' + r1(7 * k) + ' ' + r1(11 * k) + ' ' + r1(10 * k) + ' 0' });\n    if (variable) {\n      add(g, 'line', { class: 'varr', x1: r1(x - r - 4), y1: r1(y + r + 4), x2: r1(x + r + 2), y2: r1(y - r - 2) });\n      head(g, x + r + 4, y - r - 4, -Math.PI / 4, 4.5, 'solid');\n    }\n  }\n  function resH(g, x, y, w) { add(g, 'rect', { class: 'res', x: r1(x - w / 2), y: y - 9, width: w, height: 18 }); }\n  function resV(g, x, y, h) { add(g, 'rect', { class: 'res', x: x - 9, y: r1(y - h / 2), width: 18, height: h }); }\n  function indH(g, x, y, w) {   // an inductor along a wire: four humps above it\n    var n = 4, s = w / n, d = 'M' + r1(x - w / 2) + ' ' + y;\n    for (var i = 0; i < n; i++) d += 'a' + r1(s / 2) + ' ' + r1(s / 2) + ' 0 0 1 ' + r1(s) + ' 0';\n    add(g, 'path', { class: 'ind', d: d });\n  }\n  function indV(g, x, y, h, side, n) {   // an upright inductor, humps to the right (side 1) or left (−1)\n    n = n || 4;\n    var s = h / n, d = 'M' + x + ' ' + r1(y - h / 2);\n    for (var i = 0; i < n; i++) d += 'a' + r1(s / 2) + ' ' + r1(s / 2) + ' 0 0 ' + (side > 0 ? 1 : 0) + ' 0 ' + r1(s);\n    add(g, 'path', { class: 'ind', d: d });\n  }\n  function node(g, x, y) { add(g, 'circle', { class: 'node', cx: x, cy: y, r: 3.4 }); }\n\n  // ================= i4: the core and the equivalent circuit =================\n  // The core picture: shared flux round the core, leaked flux round each winding (more loops with more load).\n  function drawCoreBand(g, o, p, top, big) {\n    var sc = big ? 1.25 : 1, X0 = big ? 170 : 196, W = 26 * sc, X1 = X0 + 170 * sc, Y0 = top + 6, Y1 = Y0 + 132 * sc;\n    var back = add(g, 'g', {}), front = add(g, 'g', {});\n    var outer = 'M' + X0 + ' ' + Y0 + 'H' + r1(X1) + 'V' + r1(Y1) + 'H' + X0 + 'Z';\n    var inner = 'M' + r1(X0 + W) + ' ' + r1(Y0 + W) + 'V' + r1(Y1 - W) + 'H' + r1(X1 - W) + 'V' + r1(Y0 + W) + 'Z';\n    add(back, 'path', { class: 'core', 'fill-rule': 'evenodd', d: outer + inner });\n    [W / 3, 2 * W / 3].forEach(function (d) {\n      add(back, 'path', { class: 'lam', fill: 'none', d: 'M' + r1(X0 + d) + ' ' + r1(Y0 + d) + 'H' + r1(X1 - d) + 'V' + r1(Y1 - d) + 'H' + r1(X0 + d) + 'Z' });\n    });\n    // Shared flux: three lines round the middle of the core, clockwise.\n    var Xa = X0 + W / 2, Xb = X1 - W / 2, Ya = Y0 + W / 2, Yb = Y1 - W / 2;\n    [-7, 0, 7].forEach(function (d) {\n      add(back, 'path', { class: 'fl', d: 'M' + r1(Xa + d) + ' ' + r1(Ya + d) + 'H' + r1(Xb - d) + 'V' + r1(Yb - d) + 'H' + r1(Xa + d) + 'Z' });\n    });\n    head(front, (X0 + X1) / 2, Ya, 0, 6.5);\n    head(front, (X0 + X1) / 2, Yb, Math.PI, 6.5);\n    // Leaked flux: loops round each winding, through the air; more of them, and wider, as the load grows.\n    var share = cfg.I.max > 0 ? K.clamp(+p.I / cfg.I.max, 0, 1) : 0, nl = Math.round(3 * share);\n    var cy = (Y0 + Y1) / 2, ry = (Y1 - Y0) / 2 - W - 2;\n    for (var k = 0; k < nl; k++) {\n      var rx = W / 2 + 18 + 9 * k, ryk = ry + 4 * k;\n      [[Xa, 1], [Xb, -1]].forEach(function (c) {\n        add(back, 'ellipse', { class: 'lk', cx: r1(c[0]), cy: r1(cy), rx: r1(rx), ry: r1(ryk) });\n        head(front, c[0] - c[1] * rx, cy, c[1] > 0 ? Math.PI / 2 : -Math.PI / 2, 5.5, 'lkh');\n      });\n    }\n    // The windings: front strokes across each limb.\n    var turns = function (x0, x1, n, ya, yb) {\n      for (var i = 0; i < n; i++) { var y = ya + (yb - ya) * i / (n - 1); add(front, 'line', { class: 'turn', x1: r1(x0 - 6), y1: r1(y + 3), x2: r1(x1 + 6), y2: r1(y - 3) }); }\n    };\n    turns(X0, X0 + W, 8, Y0 + W + 8, Y1 - W - 8);\n    turns(X1 - W, X1, 4, Y0 + W + 26 * sc, Y1 - W - 26 * sc);\n    add(g, 'text', { class: 't', x: r1(Xa), y: r1(Y1 + 20), 'text-anchor': 'middle' }, 'primary');\n    add(g, 'text', { class: 't', x: r1(Xb), y: r1(Y1 + 20), 'text-anchor': 'middle' }, 'secondary');\n    // The key, right of the core.\n    var kx = r1(X1 + 44);\n    add(g, 'line', { class: 'fl', x1: kx, y1: Y0 + 28, x2: kx + 22, y2: Y0 + 28 });\n    add(g, 'text', { class: 'tn', x: kx + 28, y: Y0 + 33 }, 'shared flux');\n    add(g, 'line', { class: 'lk', x1: kx, y1: Y0 + 56, x2: kx + 22, y2: Y0 + 56 });\n    add(g, 'text', { class: 'tt', x: kx + 28, y: Y0 + 61 }, 'leaked flux');\n    if (nl === 0) add(g, 'text', { class: 'tm', x: kx + 28, y: Y0 + 81 }, 'none at 0 A');\n    return Y1 + 30;\n  }\n\n  function word(g, ask, id, x, y, text, anchor) {   // the physical thing a part stands for, or \"?\" when asked\n    if (ask === id) askTag(g, x + (anchor === 'start' ? 26 : 0), y - 6, 52, '?', 26);\n    else add(g, 'text', { class: 'tm', x: x, y: y, 'text-anchor': anchor || 'middle' }, text);\n  }\n  function seriesLabels(g, s, ask, id, x, yT, sym, val, what) {\n    add(g, 'text', { class: 'tn', x: x, y: yT + 28, 'text-anchor': 'middle' }, sym);\n    var y = yT + 48;\n    if (s.values !== false) {\n      if (ask === sym && (sym === 'R' || sym === 'X')) askTag(g, x, y - 6, 52, '?', 26);\n      else add(g, 'text', { class: 't', x: x, y: y, 'text-anchor': 'middle' }, val);\n      y += 20;\n    }\n    word(g, ask, id, x, y, what);\n  }\n  function coreAmps(g, ask, x, y) {   // the core branch's steady current, under its words\n    if (ask === 'Ic') askTag(g, x, y - 6, 56, '?', 26);\n    else add(g, 'text', { class: 'ta', x: x, y: y, 'text-anchor': 'middle' }, 'draws ' + String(cfg.Ic) + ' A');\n  }\n  function dropLabel(g, s, ask, id, x, y, v) {\n    if (s.drops === false) return;\n    if (ask === id) askTag(g, x, y - 6, 56, '?', 26);\n    else add(g, 'text', { class: 'tb', x: x, y: y, 'text-anchor': 'middle' }, si(v, 'V'));\n  }\n\n  function drawEq(g, s, p, o, ask) {\n    var circ = s.circuit === 'simple' || s.circuit === 'none' ? s.circuit : 'full';\n    var top = 4, bottom = 0;\n    if (s.core !== false || circ === 'none') top = drawCoreBand(g, o, p, 4, circ === 'none');\n    if (circ === 'none') return { bottom: top, words: 'A laminated core: the shared flux runs round it through both windings; leaked flux loops round each winding through the air.' };\n    var parts = add(g, 'g', {}), labels = add(g, 'g', {});\n    var yT = top + 34, yB = yT + 116, ym = (yT + yB) / 2, xs = 30;\n    // The supply and its current.\n    acSource(parts, xs, ym, 16);\n    add(labels, 'text', { class: 'tb', x: xs - 4, y: yT - 12, 'text-anchor': 'middle' }, si(cfg.V1, 'V'));\n    head(parts, 58, yT, 0, 6.5, 'cur');\n    add(labels, 'text', { class: 'ta', x: 58, y: yT + 24, 'text-anchor': 'middle' }, 'I');\n    var d = 'M' + xs + ' ' + (ym - 16) + 'V' + yT, db = 'M' + xs + ' ' + (ym + 16) + 'V' + yB;\n    var xT, xLoad = 526;\n    if (circ === 'full') {\n      var xR1 = 98, xX1 = 168, xRc = 214, xXm = 252; xT = 316;\n      var xX2 = 390, xR2 = 462;\n      resH(parts, xR1, yT, 40); indH(parts, xX1, yT, 44);\n      d += 'H' + (xR1 - 20) + 'M' + (xR1 + 20) + ' ' + yT + 'H' + (xX1 - 22) + 'M' + (xX1 + 22) + ' ' + yT + 'H' + (xT - 10);\n      // The core branch, Rc and Xm side by side across the primary.\n      add(parts, 'path', { class: 'wire', d: 'M' + xRc + ' ' + yT + 'V' + (ym - 22) + 'M' + xRc + ' ' + (ym + 22) + 'V' + yB + 'M' + xXm + ' ' + yT + 'V' + (ym - 22) + 'M' + xXm + ' ' + (ym + 22) + 'V' + yB });\n      resV(parts, xRc, ym, 44); indV(parts, xXm, ym, 44, 1);\n      node(parts, xRc, yT); node(parts, xXm, yT); node(parts, xRc, yB); node(parts, xXm, yB);\n      head(parts, xRc, yT + 14, Math.PI / 2, 5, 'cur');\n      if (s.values !== false && s.coreI !== false) coreAmps(labels, ask, (xRc + xXm) / 2, yB + 68);\n      seriesLabels(labels, s, ask, 'R1', xR1, yT, 'R1', ohm(cfg.R1), 'copper');\n      seriesLabels(labels, s, ask, 'X1', xX1, yT, 'X1', ohm(cfg.X1), 'leakage');\n      dropLabel(labels, s, ask, 'VR1', xR1, yT - 12, o.VR1);\n      dropLabel(labels, s, ask, 'VX1', xX1, yT - 12, o.VX1);\n      // Under the bottom wire: what the core branch stands for.\n      add(labels, 'text', { class: 'tn', x: xRc - 8, y: yB + 24, 'text-anchor': 'end' }, 'Rc');\n      word(labels, ask, 'Rc', xRc + 2 - 10, yB + 44, 'core heat', 'end');\n      add(labels, 'text', { class: 'tn', x: xXm + 8, y: yB + 24 }, 'Xm');\n      word(labels, ask, 'Xm', xXm + 8, yB + 44, 'magnetising', 'start');\n      // The secondary side.\n      resH(parts, xR2, yT, 40); indH(parts, xX2, yT, 44);\n      d += 'M' + (xT + 30) + ' ' + yT + 'H' + (xX2 - 22) + 'M' + (xX2 + 22) + ' ' + yT + 'H' + (xR2 - 20) + 'M' + (xR2 + 20) + ' ' + yT + 'H' + xLoad + 'V' + (ym - 24);\n      seriesLabels(labels, s, ask, 'X2', xX2, yT, 'X2', ohm(cfg.X2), 'leakage');\n      seriesLabels(labels, s, ask, 'R2', xR2, yT, 'R2', ohm(cfg.R2), 'copper');\n      dropLabel(labels, s, ask, 'VX2', xX2, yT - 12, o.VX2);\n      dropLabel(labels, s, ask, 'VR2', xR2, yT - 12, o.VR2);\n    } else {\n      var xRc2 = 78, xXm2 = 116, xR = 196, xX = 270; xT = 340;\n      add(parts, 'path', { class: 'wire', d: 'M' + xRc2 + ' ' + yT + 'V' + (ym - 22) + 'M' + xRc2 + ' ' + (ym + 22) + 'V' + yB + 'M' + xXm2 + ' ' + yT + 'V' + (ym - 22) + 'M' + xXm2 + ' ' + (ym + 22) + 'V' + yB });\n      resV(parts, xRc2, ym, 44); indV(parts, xXm2, ym, 44, 1);\n      node(parts, xRc2, yT); node(parts, xXm2, yT); node(parts, xRc2, yB); node(parts, xXm2, yB);\n      head(parts, xRc2, yT + 14, Math.PI / 2, 5, 'cur');\n      if (s.values !== false && s.coreI !== false) coreAmps(labels, ask, (xRc2 + xXm2) / 2 + 10, yB + 68);\n      add(labels, 'text', { class: 'tn', x: xRc2 - 8, y: yB + 24, 'text-anchor': 'end' }, 'Rc');\n      word(labels, ask, 'Rc', xRc2 - 8, yB + 44, 'heat', 'end');\n      add(labels, 'text', { class: 'tn', x: xXm2 + 8, y: yB + 24 }, 'Xm');\n      word(labels, ask, 'Xm', xXm2 + 8, yB + 44, 'magnetising', 'start');\n      resH(parts, xR, yT, 44); indH(parts, xX, yT, 48);\n      d += 'H' + (xR - 22) + 'M' + (xR + 22) + ' ' + yT + 'H' + (xX - 24) + 'M' + (xX + 24) + ' ' + yT + 'H' + (xT - 10) + 'M' + (xT + 30) + ' ' + yT + 'H' + xLoad + 'V' + (ym - 24);\n      seriesLabels(labels, s, ask, 'Rs', xR, yT, 'R', ohm(o.R), 'copper');\n      seriesLabels(labels, s, ask, 'Xs', xX, yT, 'X', ohm(o.X), 'leakage');\n      dropLabel(labels, s, ask, 'VR', xR, yT - 12, o.VR);\n      dropLabel(labels, s, ask, 'VX', xX, yT - 12, o.VX);\n    }\n    // The ideal transformer: two windings facing each other across a core of two lines.\n    db += 'H' + (xT - 10) + 'M' + (xT + 30) + ' ' + yB + 'H' + xLoad + 'V' + (ym + 24);\n    add(parts, 'path', { class: 'wire', d: d });\n    add(parts, 'path', { class: 'wire', d: db });\n    add(parts, 'path', { class: 'wire', d: 'M' + (xT - 10) + ' ' + yT + 'V' + (ym - 26) + 'M' + (xT - 10) + ' ' + (ym + 26) + 'V' + yB + 'M' + (xT + 30) + ' ' + yT + 'V' + (ym - 26) + 'M' + (xT + 30) + ' ' + (ym + 26) + 'V' + yB });\n    indV(parts, xT - 10, ym, 52, 1); indV(parts, xT + 30, ym, 52, -1);\n    add(parts, 'line', { class: 'corel', x1: xT + 6, y1: ym - 30, x2: xT + 6, y2: ym + 30 });\n    add(parts, 'line', { class: 'corel', x1: xT + 14, y1: ym - 30, x2: xT + 14, y2: ym + 30 });\n    add(labels, 'text', { class: 'tm', x: xT + 10, y: yT - 12, 'text-anchor': 'middle' }, 'ideal');\n    // The load.\n    add(parts, 'rect', { class: 'res', x: xLoad - 10, y: ym - 24, width: 20, height: 48 });\n    add(labels, 'text', { class: 't', x: xLoad, y: yB + 24, 'text-anchor': 'middle' }, 'load');\n    bottom = yB + 76;\n    // The working.\n    var lines = [];\n    var w = s.work;\n    var a2t = K.fmt(o.a * o.a, { decimals: 1 });   // the turns ratio squared, 14.6 for 440 V to 115 V\n    if ((w === 'R' || w === 'RX') && ask !== 'R' && ask !== 'Rs') lines.push('R = ' + String(cfg.R1) + ' + ' + String(cfg.R2) + ' × ' + a2t + ' = ' + ohm(o.R));\n    if ((w === 'X' || w === 'RX') && ask !== 'X' && ask !== 'Xs') lines.push('X = ' + String(cfg.X1) + ' + ' + String(cfg.X2) + ' × ' + a2t + ' = ' + ohm(o.X));\n    if (w === 'V') lines.push(ask === 'V' ? 'whole drop = √(VR² + VX²) = ?' : 'whole drop = √(' + si(o.VR, '').trim() + '² + ' + si(o.VX, '').trim() + '²) = ' + si(o.V, 'V'));\n    lines.forEach(function (t, i) { add(labels, 'text', { class: 'tn', x: 340, y: bottom + 14 + i * 24, 'text-anchor': 'middle' }, t); });   // under the series parts, clear of 'draws 1 A'\n    if (lines.length) bottom += 14 + lines.length * 24;\n    var words = 'The ' + (circ === 'full' ? 'equivalent circuit: supply, R1 and X1 in series, the core branch Rc and Xm across the primary, the ideal transformer, X2 and R2, the load.' : 'simple equivalent circuit: the core branch across the supply, then R and X in series, the ideal transformer and the load.') +\n      ' The drops across the series parts grow with the load current; the core branch draws the same small current.';\n    return { bottom: bottom, words: words };\n  }\n\n  // ================= i5: the test benches and the efficiency =================\n  function named(s, b, ask) {\n    var n = Array.isArray(s.named) ? s.named : [];\n    return n.indexOf(b) >= 0 || (s.ask === b + 'Loss' && !ask);\n  }\n  // One bench, 268 wide and 196 tall, its top-left corner at (ox, oy).\n  function drawBench(g, s, o, ask, kind, ox, oy) {\n    var parts = add(g, 'g', {}), labels = add(g, 'g', {});\n    var oc = kind === 'oc', yT = oy + 82, yB = oy + 148, ym = (yT + yB) / 2;\n    add(labels, 'text', { class: 'ta', x: ox + 4, y: oy + 20 }, oc ? 'Open-circuit test' : 'Short-circuit test');\n    var isNamed = named(s, kind, ask), lossAsk = ask === kind + 'Loss';\n    if (lossAsk || !isNamed) askTag(labels, ox + 238, oy + 15, 52, '?', 26);\n    else add(labels, 'text', { class: 'tn', x: ox + 266, y: oy + 20, 'text-anchor': 'end' }, oc ? 'iron loss' : 'copper loss');\n    // Fed side: the supply, the wattmeter and ammeter in the top lead, the voltmeter across.\n    var xs = ox + 22, xw = ox + 62, xa = ox + 104, xv = ox + 132, xp = ox + 158, xq = ox + 192;\n    acSource(parts, xs, ym, 15, !oc);\n    add(parts, 'path', { class: 'wire', d: 'M' + xs + ' ' + (ym - 15) + 'V' + yT + 'H' + (xw - 15) + 'M' + (xw + 15) + ' ' + yT + 'H' + (xa - 15) + 'M' + (xa + 15) + ' ' + yT + 'H' + xp + 'V' + (ym - 24) });\n    add(parts, 'path', { class: 'wire', d: 'M' + xs + ' ' + (ym + 15) + 'V' + yB + 'H' + xp + 'V' + (ym + 24) });\n    add(parts, 'path', { class: 'wire', d: 'M' + xv + ' ' + yT + 'V' + (ym - 15) + 'M' + xv + ' ' + (ym + 15) + 'V' + yB });\n    node(parts, xv, yT); node(parts, xv, yB);\n    meter(parts, xw, yT, 'W'); meter(parts, xa, yT, 'A'); meter(parts, xv, ym, 'V');\n    // The transformer: two windings and a core.\n    indV(parts, xp, ym, 48, 1); indV(parts, xq, ym, oc ? 48 : 30, -1, oc ? 4 : 3);\n    add(parts, 'line', { class: 'corel', x1: xp + 13, y1: ym - 28, x2: xp + 13, y2: ym + 28 });\n    add(parts, 'line', { class: 'corel', x1: xp + 21, y1: ym - 28, x2: xp + 21, y2: ym + 28 });\n    add(labels, 'text', { class: 'tm', x: xp - 4, y: yB + 22, 'text-anchor': 'middle' }, oc ? 'LV' : 'HV');\n    add(labels, 'text', { class: 'tm', x: xq + 8, y: yB + 22, 'text-anchor': 'middle' }, oc ? 'HV' : 'LV');\n    var hq = oc ? 24 : 15, xe = ox + 226;\n    add(parts, 'path', { class: 'wire', d: 'M' + xq + ' ' + (ym - hq) + 'V' + yT + 'H' + xe + 'M' + xq + ' ' + (ym + hq) + 'V' + yB + 'H' + xe });\n    if (oc) {\n      add(parts, 'circle', { class: 'open', cx: xe + 4, cy: yT, r: 4 }); add(parts, 'circle', { class: 'open', cx: xe + 4, cy: yB, r: 4 });\n      add(labels, 'text', { class: 't', x: xe - 4, y: ym - 2 }, 'open');\n      add(labels, 'text', { class: 'tw', x: xe - 4, y: ym + 18 }, 'live');\n    } else {\n      add(parts, 'line', { class: 'link', x1: xe, y1: yT, x2: xe, y2: yB });\n      add(labels, 'text', { class: 't', x: xe + 8, y: ym + 6 }, 'link');\n    }\n    // The readings: W and A over their meters, V under the bottom wire.\n    var W = oc ? cfg.Pfe : o.scW, A = oc ? o.ocI : o.scI, V = oc ? cfg.V2 : +last.p.vsc;\n    var hideW = lossAsk || ask === kind + 'W';\n    if (hideW) askTag(labels, xw - 4, oy + 48, 62, '?', 28); else display(labels, xw - 4, oy + 48, 72, si(W, 'W'));\n    if (ask === kind + 'A') askTag(labels, xa + 36, oy + 48, 62, '?', 28); else display(labels, xa + 36, oy + 48, 76, si(A, 'A'));\n    if (ask === kind + 'V') askTag(labels, xv - 54, yB + 28, 62, '?', 28); else display(labels, xv - 54, yB + 28, 76, si(V, 'V'));\n  }\n\n  function clippedPath(fn, x0, x1, ylo, yhi, n) {   // polylines of y = fn(x) kept inside ylo..yhi (screen y), so no clip-path\n    var out = [], cur = [];\n    for (var k = 0; k <= n; k++) {\n      var x = x0 + (x1 - x0) * k / n, y = fn(x);\n      if (y >= ylo - 0.01 && y <= yhi + 0.01) cur.push(r1(x) + ' ' + r1(y));\n      else if (cur.length) { if (cur.length > 1) out.push(cur); cur = []; }\n    }\n    if (cur.length > 1) out.push(cur);\n    return out.map(function (c) { return 'M' + c.join('L'); });\n  }\n\n  function drawGraphs(g, s, o, ask, X0, X1, top, x) {\n    var lab = add(g, 'g', {});\n    var E0 = top + 26, E1 = E0 + 108, L0 = E1 + 44, L1 = L0 + 108;\n    var sx = function (u) { return X0 + u * (X1 - X0); };\n    var emin = cfg.effMin / 100, sy = function (e) { return E1 - (e - emin) / (1 - emin) * (E1 - E0); };\n    var Pmax = Math.max(cfg.Pfe, cfg.Pcu) * 1.25, nice = Pmax <= 100 ? 100 : Pmax <= 200 ? 200 : Pmax <= 300 ? 300 : Pmax <= 400 ? 400 : Math.ceil(Pmax / 200) * 200;\n    var ly = function (w) { return L1 - w / nice * (L1 - L0); };\n    var hideAll = ask === 'best', hideLoss = ask === 'ocLoss' || ask === 'scLoss' || hideAll, hideEff = ask === 'eff' || hideAll, hideCu = ask === 'Pcu' || ask === 'eff' || hideLoss;\n    // Efficiency.\n    add(lab, 'text', { class: 'ta', x: X0, y: E0 - 10 }, 'efficiency');\n    add(lab, 'rect', { class: 'gbox', x: X0, y: E0, width: X1 - X0, height: E1 - E0 });\n    [cfg.effMin, (cfg.effMin + 100) / 2, 100].forEach(function (v) {\n      add(lab, 'text', { class: 'tm', x: X0 - 6, y: r1(sy(v / 100) + 5), 'text-anchor': 'end' }, K.fmt(v) + '%');\n    });\n    if (!hideEff) {\n      clippedPath(function (px) { return sy(effAt((px - X0) / (X1 - X0))); }, X0, X1, E0, E1, 120).forEach(function (d) { add(lab, 'path', { class: 'curve', d: d }); });\n    }\n    // Losses.\n    add(lab, 'text', { class: 'ta', x: X0, y: L0 - 10 }, 'losses');\n    add(lab, 'rect', { class: 'gbox', x: X0, y: L0, width: X1 - X0, height: L1 - L0 });\n    [0, nice / 2, nice].forEach(function (v) { add(lab, 'text', { class: 'tm', x: X0 - 6, y: r1(ly(v) + 5), 'text-anchor': 'end' }, K.fmt(v) + ' W'); });\n    [0, 50, 100].forEach(function (v) { add(lab, 'text', { class: 'tm', x: r1(sx(v / 100)), y: L1 + 20, 'text-anchor': 'middle' }, v + '%'); });\n    add(lab, 'text', { class: 'tm', x: X1, y: L1 + 40, 'text-anchor': 'end' }, 'load, % of full load');\n    if (hideLoss) askTag(lab, (X0 + X1) / 2, (L0 + L1) / 2, 52, '?', 28);\n    else {\n      add(lab, 'line', { class: 'curve3', x1: X0, y1: r1(ly(cfg.Pfe)), x2: X1, y2: r1(ly(cfg.Pfe)) });\n      add(lab, 'text', { class: 'ti', x: X0 + 6, y: r1(ly(cfg.Pfe) - 8) }, 'iron');\n      if (!hideCu) {\n        clippedPath(function (px) { var u = (px - X0) / (X1 - X0); return ly(u * u * cfg.Pcu); }, X0, X1, L0, L1, 80).forEach(function (d) { add(lab, 'path', { class: 'curve2', d: d }); });\n        add(lab, 'text', { class: 'tt', x: r1(sx(0.74)), y: r1(ly(cfg.Pfe) - 7) }, 'copper');\n      }\n    }\n    // The peak and where the losses are equal.\n    var b = o.best;\n    if (s.peak !== false && !hideAll && b <= 1) {\n      var bx = r1(sx(b));\n      add(lab, 'line', { class: 'guide', x1: bx, y1: E0, x2: bx, y2: hideLoss ? E1 : L1 });\n      if (!hideEff) add(lab, 'text', { class: 'tm', x: bx + 6, y: r1(sy(effAt(b)) + 22) }, 'peak');\n      if (!hideLoss && !hideCu) add(lab, 'text', { class: 'tm', x: bx + 6, y: r1(ly(cfg.Pfe) + 22) }, 'equal');\n    }\n    // The marker at the slider's load.\n    var mx = r1(sx(x));\n    if (!hideEff && o.eff >= emin) add(lab, 'circle', { class: 'opt', cx: mx, cy: r1(sy(o.eff)), r: 6 });\n    if (!hideLoss) {\n      add(lab, 'circle', { class: 'opt3', cx: mx, cy: r1(ly(cfg.Pfe)), r: 5.5 });\n      if (!hideCu) add(lab, 'circle', { class: 'opt2', cx: mx, cy: r1(ly(o.cu)), r: 5.5 });\n    }\n    return L1 + 46;\n  }\n\n  function drawTest(g, s, p, o, ask) {\n    var bench = s.bench === 'oc' || s.bench === 'sc' || s.bench === 'none' ? s.bench : 'both', graph = s.graph !== false;\n    var bottom = 0, x = +p.x / 100;\n    if (graph) {\n      if (bench === 'both') { drawBench(g, s, o, ask, 'oc', 0, 0); drawBench(g, s, o, ask, 'sc', 0, 206); bottom = 400; }\n      else if (bench !== 'none') { drawBench(g, s, o, ask, bench, 0, 0); bottom = 196; }\n      var gx0 = bench === 'none' ? 90 : 344;\n      bottom = Math.max(bottom, drawGraphs(g, s, o, ask, gx0, 530, 0, x));\n      // The working at the marker.\n      var lab = add(g, 'g', {}), y = bottom + 16;\n      var outT = watts(o.out), fe = watts(cfg.Pfe), cuT = (ask === 'Pcu' || ask === 'eff') ? '?' : watts(o.cu);\n      var res = ask === 'eff' ? '?' : (o.out > 0 ? pct(o.eff) : '0%');\n      add(lab, 'text', { class: 'tn', x: 280, y: y, 'text-anchor': 'middle' }, 'efficiency = ' + outT + ' ÷ (' + outT + ' + ' + fe + ' + ' + cuT + ') = ' + res);\n      add(lab, 'text', { class: 'tm', x: 280, y: y + 22, 'text-anchor': 'middle' }, 'output + iron + copper, in watts, at the marker');\n      bottom = y + 30;\n    } else {\n      if (bench === 'both') { drawBench(g, s, o, ask, 'oc', 0, 0); drawBench(g, s, o, ask, 'sc', 288, 0); }\n      else if (bench !== 'none') { drawBench(add(g, 'g', { transform: 'translate(92 0) scale(1.4)' }), s, o, ask, bench, 0, 0); }   // a lone bench fills the column\n      bottom = bench === 'both' ? 196 : bench === 'none' ? 196 : r1(196 * 1.4);\n    }\n    var words = 'Test benches for a ' + K.fmt(cfg.kVA) + ' kVA transformer' + (graph ? ', and its efficiency and losses against the load, with a marker at ' + K.fmt(+p.x) + '% load.' : '.');\n    return { bottom: bottom, words: words };\n  }\n\n  // ---- the redraw ----\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, o = last.o, s = S(), ask = askOf(), view = viewOf(s);\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var g = add(svg, 'g', {});\n    var r = view === 'eq' ? drawEq(g, s, p, o, ask) : drawTest(g, s, p, o, ask);\n    svg.setAttribute('viewBox', '0 0 560 ' + Math.ceil(r.bottom + 4));\n    svg.setAttribute('aria-label', r.words);\n  }\n\n  var DEF = { eq: ['I'], test: ['x'] };\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), view = viewOf(s), want = s.controls || DEF[view];\n    var on = function (id, v) { return want.indexOf(id) >= 0 && view === v && ask !== id; };\n    vis(cI, on('I', 'eq'));\n    vis(cX, on('x', 'test') && s.graph !== false && ask !== 'best');\n    vis(cV, on('vsc', 'test') && (s.bench || 'both') !== 'oc' && s.bench !== 'none' && ask !== 'scV' && ask !== 'scW' && ask !== 'scA');\n    card.controls.style.display = [cI, cX, cV].some(function (c) { return c.el.style.display !== 'none'; }) ? '' : 'none';\n    card.readouts.style.display = 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      V1: lesson.V1 || 440, V2: lesson.V2 || 115,\n      R1: lesson.R1 != null ? lesson.R1 : 0.22, R2: lesson.R2 != null ? lesson.R2 : 0.015,\n      X1: lesson.X1 != null ? lesson.X1 : 0.44, X2: lesson.X2 != null ? lesson.X2 : 0.03, Ic: lesson.Ic || 1,\n      I: deep({ min: 0, max: 25, step: 1, value: 25 }, lesson.I),\n      kVA: lesson.kVA || 10, Pfe: lesson.Pfe || 60, Pcu: lesson.Pcu || 240, pf: lesson.pf || 1, effMin: lesson.effMin || 90,\n      i0: lesson.i0 || 0.05, vscShare: lesson.scShare || 0.05,\n      x: deep({ min: 0, max: 100, step: 5, value: 100 }, lesson.x),\n    };\n    cfg.Vsc = cfg.vscShare * cfg.V1;   // the test voltage that drives rated current\n    var vmax = Math.round(cfg.Vsc * 2) / 2;\n\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 400', width: '100%', role: 'img', 'aria-label': 'A transformer and its equivalent circuit' });\n    card.fig.appendChild(svg);\n    cI = K.control({ id: 'I', label: 'Load current, 440 V side', min: cfg.I.min, max: cfg.I.max, step: cfg.I.step, value: cfg.I.value, unit: 'A', into: card.controls });\n    cX = K.control({ id: 'x', label: 'Load', min: cfg.x.min, max: cfg.x.max, step: cfg.x.step, value: cfg.x.value, fmt: function (v) { return K.fmt(v) + '% of full load'; }, snap: [50], into: card.controls });\n    cV = K.control({ id: 'vsc', label: 'Short-circuit test voltage', min: 0, max: vmax, step: 0.5, value: vmax, unit: 'V', into: card.controls });\n    K.model(solve);\n    K.update(function (p, o) { last = { p: p, o: o }; arrange(); draw(); });\n\n    var base = { I: 25, x: 100, vsc: vmax };\n    var at2 = function (q) { var r = {}; Object.keys(base).forEach(function (k) { r[k] = base[k]; }); Object.keys(q || {}).forEach(function (k) { r[k] = q[k]; }); return K.at(r); };\n    K.check('Seen from the 440 V side, R = 0.22 + 0.015 × 3.83² ≈ 0.44 Ω and X ≈ 0.88 Ω; at 25 A they drop about 11 V and 22 V, 24.6 V together', function () {\n      var o = at2(); return Math.abs(o.R - 0.44) < 0.001 && Math.abs(o.X - 0.88) < 0.002 && Math.abs(o.VR - 11) < 0.02 && Math.abs(o.VX - 22) < 0.05 && Math.abs(o.V - 24.6) < 0.05;\n    });\n    K.check('R and X are the rounded 0.44 Ω and 0.88 Ω, so the drops match the hand sums: X drops 8.8 V at 10 A; at 5 A the whole drop is √(2.2² + 4.4²) ≈ 4.92 V', function () {\n      var t = at2({ I: 10 }), f = at2({ I: 5 }); return K.near(t.VX, 8.8, 1e-9) && K.near(f.VR, 2.2, 1e-9) && Math.abs(f.V - 4.919) < 0.001;\n    });\n    K.check('With no load the series drops are all 0 V; they grow in step with the current', function () {\n      var z = at2({ I: 0 }), h = at2({ I: 12.5 }); return z.VR === 0 && z.VX1 === 0 && K.near(h.VR * 2, at2().VR, 1e-9);\n    });\n    K.check('10 kVA, 60 W iron, 240 W copper at pf 1: 97.1% at full load; best at √(60 ÷ 240) = half load, 97.7%', function () {\n      var o = at2(); return Math.abs(o.eff - 0.97087) < 1e-4 && K.near(o.best, 0.5, 1e-12) && Math.abs(at2({ x: 50 }).eff - 0.97656) < 1e-4 && K.near(at2({ x: 50 }).cu, 60, 1e-9);\n    });\n    K.check('Efficiency is highest where copper loss equals iron loss, lower either side', function () {\n      return effAt(0.5) > effAt(0.45) && effAt(0.5) > effAt(0.55) && effAt(0.5) > effAt(1);\n    });\n    K.check('The short-circuit test drives rated current, 10 000 ÷ 440 ≈ 22.7 A, at 5% of 440 V (22 V); half that voltage, a quarter of the watts', function () {\n      var o = at2(), h = at2({ vsc: vmax / 2 }); return Math.abs(o.scI - 22.73) < 0.01 && K.near(o.scW, 240, 1e-9) && K.near(h.scW, 60, 1e-9);\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!cI) return;\n    if (state.I != null) cI.set(state.I, true);\n    if (state.x != null) cX.set(state.x, true);\n    if (state.vsc != null) cV.set(state.vsc, true);\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: circuit\n// Lesson i5: Losses, tests and efficiency. The lesson's example: a 10 kVA, 440 V to 115 V transformer, open-circuit\n// reading 60 W (iron loss), short-circuit reading 240 W (full-load copper loss), power factor 1 (example values, as the\n// lesson says). The open-circuit test feeds the 115 V winding: 4.35 A is the lesson's assumed 5% of the rated 87 A. The\n// short-circuit test needs 22 V (5% of 440 V) for rated current, 22.7 A. The panel works full load (97.1%), half load\n// (97.7%) and a 36 W / 100 W \"now you\", so the card asks about 5.5 V on the short-circuit test (15 W) and 75% load\n// (97.5%). Voltage regulation (part 6) is not drawn: its steps show the simple equivalent circuit, whose R and X carry\n// the load current, and work an example in words. Its values and the core branch's current are hidden there\n// (values: false), so the 1 A of the lesson before does not reappear unexplained.\nconst LESSON = { kVA: 10, V1: 440, V2: 115, Pfe: 60, Pcu: 240, pf: 1, effMin: 90, i0: 0.05, scShare: 0.05 };\nconst STEPS = [\n  { name: 'Two losses', mode: 'explore', section: 1,\n    text: 'Where does a transformer\\'s lost power go? Into heat, in two places.\\n\\nThe core heats up, from hysteresis and eddy currents. That is the [[iron loss]]. The supply voltage sets the core\\'s flux, so the iron loss stays about the same at any load. The windings heat up too. That is the [[copper loss]], I² × R. So it grows with the load current squared.\\n\\nThe rule: `copper loss = x² × full-load copper loss`. Here x is the share of full load, so half load is x = 0.5. Slide the load. The iron line stays flat, and the copper curve climbs.',\n    read: 'Where does a transformer\\'s lost power go? Into heat, in two places.\\n\\nThe core heats up, from hysteresis and eddy currents. That is the [[iron loss]]. The supply voltage sets the core\\'s flux, so the iron loss stays about the same at any load. The windings heat up too. That is the [[copper loss]], I² × R. So it grows with the load current squared.\\n\\nThe rule: `copper loss = x² × full-load copper loss`. Here x is the share of full load, so half load is x = 0.5. As the load rises, the iron line stays flat, and the copper curve climbs.',\n    state: { view: 'test', bench: 'none', peak: false, x: 100, controls: ['x'] },\n    foot: 'The top graph is the efficiency. Its scale starts at 90%, so near no load the curve starts off the bottom.' },\n\n  { name: 'Predict: the open circuit', mode: 'quiz', section: 1,\n    task: 'Rated voltage, 115 V, goes on the 115 V winding. The 440 V winding is left open. Which loss does the wattmeter read?',\n    state: { view: 'test', bench: 'oc', graph: false, ask: 'ocLoss' },\n    options: [\n      { label: 'Practically the iron loss', right: true, why: 'Right. Full voltage gives the normal flux, so the core has its full iron loss. The current is tiny, so the copper loss is tiny.' },\n      { label: 'Practically the copper loss', why: 'Copper loss needs current, and only the small no-load current flows here. At 5% of rated current, the copper loss is 0.05² = 0.0025 of its full-load value. That is tiny.' },\n      { label: 'Nothing, as no power comes out', why: 'No power comes out, but power still goes in. The core still heats up with its normal flux. Every watt going in is that heat.' },\n    ],\n    why: 'Nothing comes out, so every watt going in is loss. Rated voltage gives the normal flux, so the core has its full iron loss. Only the small no-load current flows, so the copper loss is tiny. So the wattmeter reads practically the **iron loss**.',\n    foot: 'The transformer is an example: 10 kVA, 440 V to 115 V.' },\n\n  { name: 'The open-circuit test', mode: 'explore', section: 2,\n    text: 'Nothing comes out of the open winding. So every watt going in is lost as heat. Rated voltage gives the normal flux, so the core has its full iron loss. Here that is 60 W.\\n\\nOnly the no-load current flows, 4.35 A. That is 5% of the 115 V winding\\'s rated current, 87 A, an example figure. Copper loss goes with the current squared: 0.05² = 0.0025. So the copper loss is a quarter of one per cent of its full-load value. That is tiny.',\n    state: { view: 'test', bench: 'oc', graph: false, named: ['oc'], controls: [] },\n    foot: 'Safety: the open winding is live at its full 440 V. Treat its terminals as live.' },\n\n  { name: 'The short-circuit test', mode: 'explore', section: 3,\n    text: 'Now the other way round. A link shorts the 115 V winding. Feed the 440 V winding from a low voltage, turned up from zero. Stop when rated current flows, 22.7 A. That takes only about 4 to 7% of rated voltage. Here it is 5%, just 22 V.\\n\\nThe link delivers no power, so every watt going in is loss. Full current gives the full-load copper loss, 240 W. The low voltage means low flux, so the iron loss is tiny. Turn it up from 0 V.',\n    read: 'Now the other way round. A link shorts the 115 V winding. Feed the 440 V winding from a low voltage, turned up from zero. Stop when rated current flows, 22.7 A. That takes only about 4 to 7% of rated voltage. Here it is 5%, just 22 V.\\n\\nThe link delivers no power, so every watt going in is loss. Full current gives the full-load copper loss, 240 W. The low voltage means low flux, so the iron loss is tiny.',\n    state: { view: 'test', bench: 'sc', graph: false, named: ['oc', 'sc'], vsc: 0, controls: ['vsc'] },\n    foot: 'Safety: never use full voltage here. If 5% of rated voltage drives rated current, full voltage drives about 20 times it.' },\n\n  { name: 'Turn it down', mode: 'quiz', section: 3,\n    task: 'At 22 V the wattmeter reads 240 W. Turn the voltage down to 5.5 V, a quarter of that. What does the wattmeter read now?',\n    state: { view: 'test', bench: 'sc', graph: false, named: ['oc', 'sc'], vsc: 5.5, ask: 'scW', controls: ['vsc'] },\n    answer: { value: 15, unit: 'W', decimals: 0, slips: [\n      { value: 60, why: 'That takes a quarter of 240 W, a straight line. A quarter of the voltage drives a quarter of the current. Copper loss goes with the current squared: 0.25² × 240.' },\n      { value: 240, why: 'That is the reading at rated current. Less voltage drives less current, so the copper loss falls: 0.25² × 240.' },\n      { value: 120, why: 'That halves the loss. The current falls to a quarter, and the loss goes with its square: 0.25² = 0.0625 of 240 W.' },\n    ] },\n    hint: 'A quarter of the voltage drives a quarter of the current. Use copper loss = x² × 240 W, with x = 0.25.',\n    why: '1. A quarter of the voltage drives a quarter of the current, so x = 0.25.\\n2. Write the rule: copper loss = 0.25² × 240.\\n3. Square: copper loss = 0.0625 × 240.\\n4. Multiply: copper loss = **15 W**.',\n    foot: 'Here the current rises and falls in step with the voltage, so 5.5 V drives 5.68 A.' },\n\n  { name: 'Efficiency from the losses', mode: 'explore', section: 4,\n    text: 'Efficiency is output power ÷ input power. Why not just meter both? They differ by only about 1 to 3%. A small meter error could be as big as the gap.\\n\\nSo use the two test readings instead. The input is just the output plus the two losses: `efficiency = output ÷ (output + iron + copper)`. The working under the graphs follows the load slider.',\n    state: { view: 'test', bench: 'both', named: ['oc', 'sc'], peak: false, x: 100, vsc: 22, controls: ['x'] },\n    foot: 'Output is the load\\'s kVA × its power factor. Here the power factor is 1, so 10 kVA gives 10 kW.' },\n\n  { name: 'Where is it best?', mode: 'quiz', section: 4,\n    task: 'The iron loss is 60 W. The full-load copper loss is 240 W. At what load is the efficiency best?',\n    state: { view: 'test', bench: 'none', x: 100, ask: 'best' },\n    options: [\n      { label: 'Half load', right: true, why: 'Right. x = √(60 ÷ 240) = √0.25 = 0.5. There the copper loss is 60 W, equal to the iron loss.' },\n      { label: 'Full load', why: 'That expects a transformer to work best when it works hardest. But at full load the copper loss is 240 W, four times the iron loss. A lighter load wastes a smaller share.' },\n      { label: 'A quarter load', why: 'That is 60 ÷ 240 = 0.25, without the square root. Copper loss goes with the load squared, so take the root: √0.25 = 0.5, half load.' },\n    ],\n    why: 'It is best where the copper loss equals the iron loss.\\n1. Write the rule: x = √(60 ÷ 240).\\n2. Divide: x = √0.25.\\n3. Take the root: x = **0.5**, half load.',\n    foot: 'The power factor is 1 throughout.' },\n\n  { name: 'Worked: full load', mode: 'explore', section: 5,\n    text: 'What is the efficiency at full load? The output is 10 kW, or 10,000 W.\\n1. Write the rule: efficiency = 10,000 ÷ (10,000 + 60 + 240).\\n2. Add the losses: efficiency = 10,000 ÷ (10,000 + 300).\\n3. Add the bottom: efficiency = 10,000 ÷ 10,300.\\n4. Divide: efficiency = 0.971, or **97.1%**.',\n    state: { view: 'test', bench: 'none', named: ['oc', 'sc'], x: 100, controls: [] },\n    foot: 'At half load, the peak, both losses are 60 W: 5,000 ÷ 5,120 = 97.7%.' },\n\n  { name: 'Now you: three-quarter load', mode: 'quiz', section: 5,\n    task: 'Now the load is 75% of full load. What is the efficiency?',\n    state: { view: 'test', bench: 'none', named: ['oc', 'sc'], x: 75, ask: 'eff' },\n    answer: { value: 97.5, unit: '%', decimals: 1, slips: [\n      { value: 97.1, why: 'That is the efficiency at full load. At 75% the output is 7,500 W and the copper loss is 0.75² × 240 = 135 W.' },\n      { value: 97.7, why: 'That is the peak, at half load. At 75% the copper loss is 0.75² × 240 = 135 W, more than the iron loss.' },\n      { value: 96.9, why: 'That scales the copper loss in a straight line, 0.75 × 240 = 180 W. It goes with the load squared: 0.75² × 240 = 135 W.' },\n      { value: 0.975, why: 'That is the efficiency as a fraction. Times 100 to give it as a percentage.' },\n    ] },\n    hint: 'The output is 7,500 W. Find the copper loss: 0.75² × 240 W. Then efficiency = output ÷ (output + iron + copper).',\n    why: '1. Find the output: 0.75 × 10,000 = 7,500 W.\\n2. Find the copper loss: 0.75² × 240 = 135 W.\\n3. Write the rule: efficiency = 7,500 ÷ (7,500 + 60 + 135).\\n4. Add the bottom: efficiency = 7,500 ÷ 7,695.\\n5. Divide: efficiency = **97.5%**.',\n    foot: 'The power factor is 1, so the output is 0.75 × 10 kW = 7.5 kW.' },\n\n  { name: 'Put it together', mode: 'synthesise', section: 5,\n    text: 'Put it together. Open circuit, full volts: iron loss. Short circuit, full amps: copper loss. Those two readings give the efficiency at any load.\\n\\nSlide the load. The efficiency peaks where the copper loss equals the iron loss, here at half load.',\n    read: 'Put it together. Open circuit, full volts: iron loss. Short circuit, full amps: copper loss. Those two readings give the efficiency at any load.\\n\\nThe efficiency peaks where the copper loss equals the iron loss, here at half load.',\n    state: { view: 'test', bench: 'both', named: ['oc', 'sc'], x: 50, vsc: 22, controls: ['x'] },\n    foot: 'The iron loss is there whenever the transformer is energised, load or no load.' },\n\n  { name: 'Voltage regulation', mode: 'explore', section: 6,\n    text: 'How much does the output voltage fall under load? The load current flows through R and X in series. Their drops grow with the load. So the full-load voltage is usually lower than the no-load voltage.\\n\\nThat fall, as a percentage, is the [[voltage regulation]]. Two rules are in use: `fall ÷ no-load voltage × 100` and `fall ÷ full-load voltage × 100`. So check which one a figure uses.',\n    state: { view: 'eq', circuit: 'simple', core: false, values: false, drops: false, controls: [] },\n    foot: 'A lower regulation is not always better: some transformers have a high impedance on purpose, to keep fault currents down.' },\n\n  { name: 'Last one: regulation', mode: 'quiz', section: 6,\n    task: 'Say a transformer gives 115 V with no load and 111 V at full load. Divide by the no-load voltage. What is its regulation?',\n    state: { view: 'eq', circuit: 'simple', core: false, values: false, drops: false, controls: [], ask: 'none' },\n    answer: { value: 3.5, unit: '%', decimals: 1, slips: [\n      { value: 3.6, why: 'That divides by the full-load voltage, 111 V. The question asks for the no-load basis: 4 ÷ 115.' },\n      { value: 4, why: 'That is the fall in volts, 115 − 111. Regulation is the fall as a percentage: divide by 115 V, then times 100.' },\n      { value: 96.5, why: 'That is 111 ÷ 115, the share of the voltage that is left. Regulation is the share lost: the 4 V fall ÷ 115.' },\n      { value: 0.035, why: 'That is the fall as a fraction. Times 100 to give it as a percentage.' },\n    ] },\n    hint: 'Find the fall: 115 − 111. Divide it by the no-load voltage, 115 V. Then times 100 for a percentage.',\n    why: '1. Find the fall: 115 − 111 = 4 V.\\n2. Divide by the no-load voltage: 4 ÷ 115 = 0.035.\\n3. Times 100: regulation = **3.5%**.\\nOn the full-load basis it is 4 ÷ 111 = 3.6%.',\n    foot: 'The 115 V and 111 V are example figures.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Losses, tests and the efficiency peak",
+  "brief": "The one thing you should see is efficiency peak where copper loss meets iron loss when you slide the load.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Seen from the 440 V side, R = 0.22 + 0.015 × 3.83² ≈ 0.44 Ω and X ≈ 0.88 Ω; at 25 A they drop about 11 V and 22 V, 24.6 V together",
+     "ok": true
+    },
+    {
+     "label": "R and X are the rounded 0.44 Ω and 0.88 Ω, so the drops match the hand sums: X drops 8.8 V at 10 A; at 5 A the whole drop is √(2.2² + 4.4²) ≈ 4.92 V",
+     "ok": true
+    },
+    {
+     "label": "With no load the series drops are all 0 V; they grow in step with the current",
+     "ok": true
+    },
+    {
+     "label": "10 kVA, 60 W iron, 240 W copper at pf 1: 97.1% at full load; best at √(60 ÷ 240) = half load, 97.7%",
+     "ok": true
+    },
+    {
+     "label": "Efficiency is highest where copper loss equals iron loss, lower either side",
+     "ok": true
+    },
+    {
+     "label": "The short-circuit test drives rated current, 10 000 ÷ 440 ≈ 22.7 A, at 5% of 440 V (22 V); half that voltage, a quarter of the watts",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "I",
+    "x",
+    "vsc"
+   ],
+   "readouts": [],
+   "outputs": [
+    "a",
+    "VR1",
+    "VX1",
+    "VR2",
+    "VX2",
+    "R",
+    "X",
+    "VR",
+    "VX",
+    "V",
+    "out",
+    "cu",
+    "eff",
+    "best",
+    "scI",
+    "scW",
+    "ocI"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Two losses",
+      "Predict: the open circuit",
+      "The open-circuit test",
+      "The short-circuit test",
+      "Turn it down",
+      "Efficiency from the losses",
+      "Where is it best?",
+      "Worked: full load",
+      "Now you: three-quarter load",
+      "Put it together",
+      "Voltage regulation",
+      "Last one: regulation"
+     ],
+     "value": 0
+    },
+    {
+     "id": "I",
+     "kind": "control",
+     "label": "Load current, 440 V side",
+     "min": 0,
+     "max": 25,
+     "step": 1,
+     "log": false,
+     "value": 25,
+     "shown": false
+    },
+    {
+     "id": "x",
+     "kind": "control",
+     "label": "Load",
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "log": false,
+     "value": 100,
+     "shown": true,
+     "snap": [
+      50
+     ]
+    },
+    {
+     "id": "vsc",
+     "kind": "control",
+     "label": "Short-circuit test voltage",
+     "min": 0,
+     "max": 22,
+     "step": 0.5,
+     "log": false,
+     "value": 22,
+     "shown": false
+    }
+   ],
+   "actions": [],
+   "answers": [
+    {
+     "id": "kc5",
+     "answer": 15,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc9",
+     "answer": 97.5,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc12",
+     "answer": 3.5,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:48:33.875Z",
+  "applied": [
+   {
+    "path": "practice.text",
+    "problem": "\"Up to 20 times\" reads as a ceiling and skips the link: the 20 comes from current rising in step with voltage at a chosen 5% test voltage (a 4% transformer would give 25 times). Also the open-circuit test is usually fed from the low-voltage winding."
+   },
+   {
+    "path": "explain.text",
+    "problem": "\"Would be as big as the gap\" overstates: a meter error of about 1% could match a 1 to 3% gap, but need not."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "On a 90 to 100% scale the efficiency curve cannot start at no load: below about 5% load the efficiency is under 90% (zero at no load), so the curve enters from the bottom of the scale."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

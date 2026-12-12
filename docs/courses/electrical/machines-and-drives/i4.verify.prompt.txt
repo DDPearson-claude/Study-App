@@ -1,0 +1,620 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Electrical machines and drives
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i4 "Variable frequency drives" — A drive changes the supply frequency and keeps volts in step with it, sliding the motor's whole torque-speed curve to a new speed. [quantity]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i5 DC machines — A DC motor generates a voltage as it spins, and that back voltage sets how much current it draws and how fast it runs.
+- i6 Synchronous machines — A synchronous machine turns exactly with the rotating field, and the angle between its rotor and the field sets how much power it passes.
+- i7 Single-phase motors — A single winding makes a field that pulses instead of turning, so a single-phase motor needs a second winding or a trick to start.
+- i8 Protection, duty and thermal limits — Heat is what limits a motor, so duty cycle, insulation class and protection are all ways of keeping it from getting too hot.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Facts Worth Knowing about AC Drives — Danfoss — https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf
+    "The rotational speed of the magnetic field and hence the rotor speed changes with the frequency."
+[R2] Facts Worth Knowing about AC Drives — Danfoss — https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf
+    "With a constant ratio of motor supply voltage to frequency, the magnetization in the rated motor operating range is also constant."
+[R3] V/Hz Control and Variable Frequency Drives — KEB America — https://www.kebamerica.com/blog/v-hz-control-variable-frequency-drives/
+    "If the ratio V/f is constant, the magnetic flux will also be constant."
+[R4] Technical note What is A VFD? — ABB — https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf
+    "An induction motor connected to a 460V, 60 Hz source has a ratio of 7.67. As long as this ratio stays in proportion, the motor will develop rated torque."
+[R5] Facts Worth Knowing about AC Drives — Danfoss — https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf
+    "Ideally the ratio 8 V/Hz means that each 1 Hz change in the output frequency will result in an 8 V change in the output voltage."
+[R6] Induction Motor Speed Torque Characteristics — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf
+    "a 460 volt Yaskawa drive would typically be adjusted (i.e. programmed) to provide 460 volts output at 60 Hertz and 230 volts at 30 Hertz."
+[R7] Technical note What is A VFD? — ABB — https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf
+    "At any given frequency output of the drive, you get a new torque curve."
+[R8] EE3501, Experiment 10 Motor Drives — Missouri S&T — https://ece.mst.edu/media/academic/ece/documents/coursenotes/ee3501electromechanics-new/EE3501_10.pdf
+    "the motor can produce torque equal to its rating at any speed below base speed."
+[R9] EE3501, Experiment 10 Motor Drives — Missouri S&T — https://ece.mst.edu/media/academic/ece/documents/coursenotes/ee3501electromechanics-new/EE3501_10.pdf
+    "Above base speed, the voltage is too low to produce rated flux, so the motor enters “field weakening” and its capability follows a curve of constant power."
+[R10] Technical guide No. 7 Dimensioning of a drive system — ABB — https://library.e.abb.com/public/e555e5106a3c44e882f48b75a44f6807/Technical_guide_No_7_3AFE64362569_RevD_EN_lowres.pdf
+    "The frequency range below the nominal frequency is called a constant flux range. Above the nominal frequency/ speed the motor operates in the field weakening range."
+[R11] Facts Worth Knowing about AC Drives — Danfoss — https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf
+    "At low speed the ratio must be adjusted to compensate for the ohmic losses."
+[R12] V/Hz Control and Variable Frequency Drives — KEB America — https://www.kebamerica.com/blog/v-hz-control-variable-frequency-drives/
+    "At low speeds, the voltage drop caused by the stator resistance is significant."
+[R13] Induction Motor Speed Torque Characteristics — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf
+    "By starting the motor with low voltage and low frequency, the inrush current associated with across-the-line starting is completely eliminated."
+[R14] VFDs and maximum inrush current — ABB — https://library.e.abb.com/public/3d9b27aa5bbe4f1e8fb738c584f5eaa9/LVD-EOTN151U-EN_VFDs_And_Maximum-Inrush-Current.pdf
+    "constant torque can be maintained below the base speed of the motor while limiting the need to provide the high starting currents"
+[R15] V/Hz Control and Variable Frequency Drives — KEB America — https://www.kebamerica.com/blog/v-hz-control-variable-frequency-drives/
+    "the motor itself will experience a very high current spike – typically six times the rated current – during startup"
+[R16] Adjustable Speed Drive Part-Load Efficiency — U.S. Department of Energy — https://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/motor_tip_sheet11.pdf
+    "The input power requirement varies as the cube or third power of the speed ratio, as shown in Figure 1."
+[R17] Adjustable Speed Drive Part-Load Efficiency — U.S. Department of Energy — https://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/motor_tip_sheet11.pdf
+    "reducing rotating equipment speed (flow) by 20% can reduce input power requirements by approximately 50%."
+[R18] Energy saving with pumps+fans — Danfoss Discover Drives — https://discover-drives.danfoss.com/en/danfoss-discover-drives-tech-insights/danfoss-discover-drives-tech-insight-energy-efficiency-pumps-and-fans
+    "Fans, for example, require only one-eighth of the power at half speed."
+[R19] Supplementary Specification to IEC 60034-1 for Low-voltage Three-phase Cage Induction Motors — IOGP — http://jip33.iogp.org/wp-content/uploads/2024/08/S-703Jv2024-08-TRS-with-Justification.pdf
+    "Converter duty motors can experience higher motor surface temperature due to reduced motor self-cooling as the shaft-mounted cooling fan runs at speed lower than the rated speed."
+[R20] Low voltage motors Motor guide — ABB — https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf
+    "If the product catalog indicates that class F temperature rise applies on sinusoidal supply, in frequency converter use the motor can only be dimensioned according to the temperature rise class B curve."
+[R21] Module PE2 — Iowa State University — https://home.engineering.iastate.edu/jdm/OldClasses/ee303_spring2019/EE.PSE.PE2.pdf
+    "When a three-phase voltage is applied to the stator winding, a rotating magnetic field of constant magnitude is produced."
+[R22] Module PE2 — Iowa State University — https://home.engineering.iastate.edu/jdm/OldClasses/ee303_spring2019/EE.PSE.PE2.pdf
+    "This rotating field is produced by the contributions of space-displaced phase windings carrying appropriate time displaced currents."
+[R23] Module PE2 — Iowa State University — https://home.engineering.iastate.edu/jdm/OldClasses/ee303_spring2019/EE.PSE.PE2.pdf
+    "These currents, which are time displaced by 120 electrical degrees, are shown in Figure PE2.1."
+[R24] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "when 3-phase supply is given to a 3-phase wound stator, a resultant field is produced which revolves at a constant speed, called synchronous speed ( Ns = 120 f / P )"
+[R25] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "It will be seen that greater the number of poles, the lower is the speed and vice-versa"
+[R26] Induction Motor Speed Torque Characteristics — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf
+    "for 60 Hertz power, a two pole motor would operate at 3600 RPM, a four pole motor at 1800 RPM, and a six pole motor at 1200 RPM."
+[R27] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "Thus, to reverse the direction of rotation of rotating field the connections of any two supply terminals are inter changed."
+[R28] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "if the rotor attains the synchronous speed then the relative speed between revolving stator field and rotor will be zero, no emf will be induced in rotor conductors."
+[R29] MOTOR CHARACTERISTICS – Applied Industrial Electricity — Iowa State University — https://iastate.pressbooks.pub/electriccircuits/chapter/motor-characteristics
+    "If the rotor were to run at synchronous speed, there would be no stator flux cutting the rotor, no current induced in the rotor, no torque."
+[R30] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "The difference between the speed of revolving field (Ns) and the rotor speed (N) is called slip. The slip is usually expressed as a percentage of synchronous speed ( Ns )"
+[R31] Unit- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf
+    "The value of slip at full load varies from about 6% for small motors to about 2% for large motors."
+[R32] Induction Motor Speed Torque Characteristics — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf
+    "The torque the motor produces is also a function of slip; more slip, more torque. A NEMA Design B motor generally operates at 3% slip, or 50 RPM of slip."
+[R33] MOTOR CHARACTERISTICS – Applied Industrial Electricity — Iowa State University — https://iastate.pressbooks.pub/electriccircuits/chapter/motor-characteristics
+    "The frequency of the current induced into the rotor conductors is only as high as the line frequency at the motor start, decreasing as the rotor approaches synchronous speed."
+[R34] MOTOR CHARACTERISTICS – Applied Industrial Electricity — Iowa State University — https://iastate.pressbooks.pub/electriccircuits/chapter/motor-characteristics
+    "The stator magnetic field rotates at 50 Hz. The rotor speed is 5% less. The rotating magnetic field is only cutting the rotor at 2.5 Hz."
+[R35] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "When load on the shaft increases, the rotor rpm will decrease and thus rotor slip increases. Increased rotor slip results in increased induced rotor current which is necessary to increase the additional shaft torque necessary to power the load."
+[R36] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "This is the torque produced by the motor at the instant voltage is applied to the motor."
+[R37] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "As the rotor accelerates from its resting position, a slight dip in torque often occurs."
+[R38] Induction Motor Speed Torque Characteristics — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf
+    "If additional load torque is required, the motor slows down or slips and develops more torque by moving up toward the breakdown torque point."
+[R39] Induction Motor Speed Torque Characteristics — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf
+    "The motor can slip further, with resultant increase in torque. This would continue until the breakdown peak, at which time the motor would stall."
+[R40] Technical guide No. 7 Dimensioning of a drive system — ABB — https://library.e.abb.com/public/e555e5106a3c44e882f48b75a44f6807/Technical_guide_No_7_3AFE64362569_RevD_EN_lowres.pdf
+    "maximum torque (Tmax, also called pull-out torque and breakdown torque) is typically 2 to 3 times the nominal torque."
+[R41] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "If the motor is overloaded, when breakdown torque is reached the motor will stall and the shaft will stop turning."
+[R42] MOTOR CHARACTERISTICS – Applied Industrial Electricity — Iowa State University — https://iastate.pressbooks.pub/electriccircuits/chapter/motor-characteristics
+    "Any motor torque load above the breakdown torque will stall the motor."
+[R43] MOTOR CHARACTERISTICS – Applied Industrial Electricity — Iowa State University — https://iastate.pressbooks.pub/electriccircuits/chapter/motor-characteristics
+    "The current is high because this is analogous to a shorted secondary on a transformer."
+[R44] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "The faster the rotor turns the greater the reverse voltage in the stator winding causing the current flow in the stator winding to decrease until it reaches full-load operating current."
+[R45] Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University — https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf
+    "For example an induction motor generally draws from five to eight times as much current when it is starting as it does when it is running at full operating speed."
+[R46] SOFT-STARTER APPLICATION GUIDE — WEG — https://static.weg.net/medias/downloadcenter/hc0/he9/WEG-soft-starter-manual-usass11-brochure-english.pdf
+    "In this start, the motor is connected to the power supply directly through a contactor"
+[R47] SOFT-STARTER APPLICATION GUIDE — WEG — https://static.weg.net/medias/downloadcenter/hc0/he9/WEG-soft-starter-manual-usass11-brochure-english.pdf
+    "the starting current of an induction motor is 5 to 6 times greater than the rated current when directly connected to the power supply voltage."
+[R48] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf
+    "With normal industrial motors this operation results in a heavy rush of current of the order of five to seven times of the normal full load current."
+[R49] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf
+    "This will adversely affect the operation of other electrical equipment connected to the same lines."
+[R50] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf
+    "Thus, it concludes that when a 3-phase motor is started by a star/delta starter, the current drawn by it is limited to 1/3rd of the value that it would draw without starter."
+[R51] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf
+    "The starting torque developed by the motor when started by star-delta starter is also reduced to one-third of the starting torque developed by direct on line switching."
+[R52] Electric Motors: Energy Efficiency Reference Guide — Natural Resources Canada — https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide
+    "The starting current and torque are 33% of their full voltage ratings, limiting applications to loads requiring very low starting torque."
+[R53] Soft Starters — Nidec Netherlands — https://cdn-static.nidec-netherlands.nl/media/2783-an-engineering-guide-to-softstarters-iss1x-0704-0008-01x.pdf
+    "This results in the current and torque being one third of the full DOL voltage current and torque whilst in star configuration."
+[R54] Softstarters PSR, PSE and PSTX — ABB — https://library.e.abb.com/public/941176117e8046dca51dd8ee80ee4ea7/SoftstarterCatalog_1SFC132012C0201_RevE_Lowres.pdf
+    "The starting current is about one third compared to direct-on-line starting, although it also reduces the starting torque to about 25 percent."
+[R55] Comparison of Induction Motor Starting Methods Using Diesel-Generator Power — University of Nebraska–Lincoln — https://digitalcommons.unl.edu/cgi/viewcontent.cgi?params=%2Fcontext%2Felecengtheses%2Farticle%2F1008%2F&path_info=Thesis_AdamWigington_Full_v3_3.pdf
+    "the current is reduced to 1/3 of the current at full voltage, but the starting torque is also reduced 1/3 to 1/5 of the DOL starting torque"
+[R56] Unit-4- Electrical Machines — J.C. Bose University of Science and Technology — https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf
+    "All the six terminals of the stator winding are to be brought out to starter through six leads and the motor has to be operated in delta."
+[R57] SOFT-STARTER APPLICATION GUIDE — WEG — https://static.weg.net/medias/downloadcenter/hc0/he9/WEG-soft-starter-manual-usass11-brochure-english.pdf
+    "A star-delta start can be used when the motor torque curve is high enough to guarantee the acceleration of the machine with a reduced current"
+[R58] Softstarters PSR, PSE and PSTX — ABB — https://library.e.abb.com/public/941176117e8046dca51dd8ee80ee4ea7/SoftstarterCatalog_1SFC132012C0201_RevE_Lowres.pdf
+    "Star-delta is not adjustable, so if the torque is reduced too much, the motor will not start. Current peaks will happen when switching from star to delta connection."
+[R59] Comparison of Induction Motor Starting Methods Using Diesel-Generator Power — University of Nebraska–Lincoln — https://digitalcommons.unl.edu/cgi/viewcontent.cgi?params=%2Fcontext%2Felecengtheses%2Farticle%2F1008%2F&path_info=Thesis_AdamWigington_Full_v3_3.pdf
+    "The star-delta starter is electrically equivalent to an autotransformer tapped at 57.7%."
+[R60] Comparison of Induction Motor Starting Methods Using Diesel-Generator Power — University of Nebraska–Lincoln — https://digitalcommons.unl.edu/cgi/viewcontent.cgi?params=%2Fcontext%2Felecengtheses%2Farticle%2F1008%2F&path_info=Thesis_AdamWigington_Full_v3_3.pdf
+    "IEEE Standard 399-1997 provides a table describing the currents at the typical 50%, 65%, and 80% of full voltage as 25%, 42%, and 64% of the current realized at full voltage during startup, respectively."
+[R61] Comparison of Induction Motor Starting Methods Using Diesel-Generator Power — University of Nebraska–Lincoln — https://digitalcommons.unl.edu/cgi/viewcontent.cgi?params=%2Fcontext%2Felecengtheses%2Farticle%2F1008%2F&path_info=Thesis_AdamWigington_Full_v3_3.pdf
+    "Therefore, the current can be reduced during startup; however the torque is also reduced as the square of the voltage"
+[R62] Softstarter Handbook — ABB — https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf
+    "By allowing more and more of the voltage to pass through the thyristors, this can be seen as a ramping up of the voltage from something called the initial voltage to the full voltage."
+[R63] Softstarter Handbook — ABB — https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf
+    "if the voltage is decreased to 50% of the full voltage, the current will be decreased to about 50% of the maximum current at that speed and the torque will be decreased to about 25% of the maximum torque."
+[R64] Comparison of Induction Motor Starting Methods Using Diesel-Generator Power — University of Nebraska–Lincoln — https://digitalcommons.unl.edu/cgi/viewcontent.cgi?params=%2Fcontext%2Felecengtheses%2Farticle%2F1008%2F&path_info=Thesis_AdamWigington_Full_v3_3.pdf
+    "The important tradeoff among these methods is the reduced inrush current to the reduced starting torque."
+[R65] Low voltage motors Motor guide — ABB — https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf
+    "ABB uses class F insulation, which, with temperature rise class B, is the most commonly required insulation system for industrial motors."
+[R66] Low voltage motors Motor guide — ABB — https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf
+    "The use of class F insulation with class B temperature rise gives ABB products a 25 °C safety margin."
+Notes (claims, and the sources that support them):
+- Changing the supply frequency changes the speed of the rotating field and so the rotor speed. [R1]
+- Keeping the ratio of voltage to frequency constant keeps the magnetic flux, and with it the torque, constant. [R2][R3][R4]
+- A constant ratio means the voltage follows the frequency, for example 8 V per hertz for a 400 V, 50 Hz motor, or 230 V at 30 Hz for a 460 V, 60 Hz motor. [R5][R6]
+- Each drive output frequency gives the motor a new torque curve, so the curve moves with the frequency. [R7]
+- Below base frequency the motor can produce its rated torque at any speed; above it the voltage cannot rise further, so flux falls and capability follows constant power. [R8][R9][R10]
+- At low speed the voltage drop across the stator resistance matters, so the voltage is raised a little to make up for it. [R11][R12]
+- Starting on a drive at low voltage and frequency avoids the inrush current of an across-the-line start while keeping torque. [R13][R14][R15]
+- On fans and pumps, power varies as the cube of speed: a 20% speed cut cuts power by about 50%, and half speed needs one eighth of the power. [R16][R17][R18]
+- A motor on a drive at low speed has less cooling from its own fan, so it can run hotter; one maker says a class F rise motor on a drive is dimensioned on the class B curve. [R19][R20]
+- A three-phase voltage on the stator winding produces a rotating magnetic field of constant magnitude. [R21]  (from an idea this one builds on)
+- The turning field comes from windings placed apart in space and fed by currents displaced in time by 120 electrical degrees. [R22][R23]  (from an idea this one builds on)
+- The speed of the field, the synchronous speed, is Ns = 120 f / P rpm, set by the supply frequency and the number of poles. [R24]  (from an idea this one builds on)
+- The more poles the winding has, the lower the field speed. [R25]  (from an idea this one builds on)
+- At 60 Hz the field of a two-pole winding turns at 3600 rpm, a four-pole at 1800 rpm and a six-pole at 1200 rpm; the same rule at 50 Hz gives 3000 and 1500 rpm for two and four poles. [R26][R24]  (from an idea this one builds on)
+- Interchanging the connections of any two supply leads reverses the direction of the rotating field. [R27]  (from an idea this one builds on)
+- The rotor of an induction motor cannot reach synchronous speed: at that speed there would be no relative motion with the field, no emf in the rotor conductors and no torque. [R28][R29]  (from an idea this one builds on)
+- Slip is the difference between field speed and rotor speed, usually shown as a percentage of synchronous speed, so s = (Ns − N) ÷ Ns. [R30]  (from an idea this one builds on)
+- Full-load slip is small: about 2% for large motors to about 6% for small ones in one source, and about 3% for a NEMA Design B motor in another. [R31][R32]  (from an idea this one builds on)
+- The rotor current frequency is the slip times the supply frequency: it equals the line frequency at start, and at 5% slip on 50 Hz it is 2.5 Hz. [R33][R34]  (from an idea this one builds on)
+- More load slows the rotor, so slip rises, more current is induced in the rotor, and the motor makes more torque. [R35][R32]  (from an idea this one builds on)
+- At standstill the motor makes its locked-rotor (starting) torque, which can dip a little as the rotor accelerates. [R36][R37]  (from an idea this one builds on)
+- In running, extra load slows the motor and it moves up the curve toward the breakdown torque. [R38]  (from an idea this one builds on)
+- The torque keeps rising as slip grows until the breakdown (pull-out) torque, typically 2 to 3 times nominal torque; beyond that the motor stalls. [R39][R40][R41][R42]  (from an idea this one builds on)
+- At the instant of starting the rotor is still, so the current is high, like a shorted transformer secondary; it falls as the rotor speeds up and its reverse voltage in the stator winding grows. [R43][R44]  (from an idea this one builds on)
+- Starting current is typically five to eight times the full-load current. [R45]  (from an idea this one builds on)
+- Direct on line connects the motor straight to the supply through a contactor; sources put the starting current at 5 to 6, or five to seven, times the rated current. [R46][R47][R48]  (from an idea this one builds on)
+- The heavy starting current can disturb other equipment on the same lines, so reduced-voltage starting methods are used. [R49]  (from an idea this one builds on)
+- Star-delta starting limits the starting current to about one third of the direct-on-line value, and the starting torque is also cut to about one third. [R50][R51][R52][R53]  (from an idea this one builds on)
+- Sources differ on how far star-delta cuts torque: one third in several, about 25 percent in one maker catalogue, one third to one fifth in a university thesis. [R51][R54][R55]  (from an idea this one builds on)
+- Star-delta needs all six winding ends brought out and the motor wound to run in delta. [R56]  (from an idea this one builds on)
+- A star-delta start works if the motor torque in star is enough to accelerate the load; it cannot be adjusted, so too little torque and the motor will not start, and there is a current peak at the changeover. [R57][R58]  (from an idea this one builds on)
+- The star-delta starter is electrically equivalent to an autotransformer tapped at 57.7%. [R59]  (from an idea this one builds on)
+- An autotransformer starter gives 25%, 42% or 64% of the direct starting current on its 50%, 65% and 80% taps, and torque falls as the square of the voltage. [R60][R61]  (from an idea this one builds on)
+- A soft starter ramps the motor voltage up using thyristors; at half voltage the current falls to about half and the torque to about a quarter. [R62][R63]  (from an idea this one builds on)
+- Star-delta and autotransformer starting trade a lower starting current for a lower starting torque, so the torque left must still be enough to accelerate the load. [R64][R57]  (from an idea this one builds on)
+- Three-phase currents in the stator make a rotating field whose speed, the synchronous speed, is Ns = 120 f / P, where f is the supply frequency in hertz and P is the number of poles. [R24]  (whole topic)
+- At 60 Hz, a two-pole motor field turns at 3600 rpm, a four-pole at 1800 rpm and a six-pole at 1200 rpm. [R26]  (whole topic)
+- An induction motor generally draws five to eight times as much current when starting as when running at full speed. [R45]  (whole topic)
+- Class F insulation with class B temperature rise is the most common industrial motor choice, leaving a 25 °C safety margin. [R65][R66]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i4",
+ "title": "Variable frequency drives",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the whole torque-speed curve sliding along when you change the frequency.",
+  "title": "Sliding the torque-speed curve",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left is an end-on view of a four-pole induction motor fed by a drive. An arrow shows the stator’s turning field. The squirrel-cage rotor turns just behind it.\n\nOn the right is the torque-speed plot. Torque goes up the side, and speed in rpm goes along the bottom. The motor’s curve is a sketch with the usual shape. It starts at the locked-rotor torque and rises to a peak, the breakdown torque. Then it drops to zero at the synchronous speed. A second line shows the torque the fan needs, which rises with speed. The motor runs where the two lines cross.\n\nA frequency slider sets the drive’s output. The drive gives 8 V for each hertz, up to 400 V at 50 Hz. Above 50 Hz the volts stay at 400 V. Readouts show the frequency, the volts, the synchronous speed and the rotor speed. The synchronous speed comes from Ns = 120 × f ÷ 4.\n\nTurn the frequency down, and the curve slides left with the same shape. Above 50 Hz it slides right, but its peak gets lower, because the flux falls.",
+  "ignores": "The curves are sketches. Their shapes are right, but they are not drawn from a real motor’s data. Below 50 Hz the flux is held exactly steady. A real drive also adds a small voltage boost at low speed, which the picture leaves out. The drive’s output is drawn as a smooth sine wave. A real drive builds it from fast on-off pulses. The motor’s heating and its own cooling fan are not shown.",
+  "numbers": [
+   {
+    "label": "Step (the stepper), opening setting",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Constant in the synchronous speed rule",
+    "value": 120,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Poles on the example motors",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "UK supply frequency, in hertz",
+    "value": 50,
+    "kind": "constant"
+   },
+   {
+    "label": "Four-pole synchronous speed on 50 Hz, in rpm",
+    "value": 1500,
+    "kind": "computed"
+   },
+   {
+    "label": "Half frequency, in hertz",
+    "value": 25,
+    "kind": "assumed"
+   },
+   {
+    "label": "Four-pole synchronous speed on 25 Hz, in rpm",
+    "value": 750,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan motor rated voltage, in volts",
+    "value": 400,
+    "kind": "assumed"
+   },
+   {
+    "label": "Volts per hertz, 400 V on 50 Hz",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan drive set frequency, in hertz",
+    "value": 40,
+    "kind": "assumed"
+   },
+   {
+    "label": "Frequency ratio, 40 Hz over 50 Hz",
+    "value": 0.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Drive volts at 40 Hz",
+    "value": 320,
+    "kind": "computed"
+   },
+   {
+    "label": "Synchronous speed at 40 Hz, in rpm",
+    "value": 1200,
+    "kind": "computed"
+   },
+   {
+    "label": "Real drive: rated volts",
+    "value": 460,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Real drive: rated frequency, in hertz",
+    "value": 60,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Real drive: volts at 30 Hz",
+    "value": 230,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Real drive: half frequency, in hertz",
+    "value": 30,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Now you: drive volts at 25 Hz",
+    "value": 200,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan motor slip at full-load torque, in rpm",
+    "value": 60,
+    "kind": "assumed"
+   },
+   {
+    "label": "Fan motor speed on 50 Hz at full-load torque, rpm",
+    "value": 1440,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan motor speed on 40 Hz at same torque, rpm",
+    "value": 1140,
+    "kind": "computed"
+   },
+   {
+    "label": "Direct-on-line starting current, times full-load current",
+    "value": 6,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Slip at standstill",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Drive starting frequency, in hertz",
+    "value": 2.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Rotor frequency on 50 Hz at 5% slip, in hertz",
+    "value": 2.5,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Slip in that normal running case, in percent",
+    "value": 5,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Fan power share at 0.8 of full speed",
+    "value": 0.51,
+    "kind": "computed"
+   },
+   {
+    "label": "Speed cut, in percent",
+    "value": 20,
+    "kind": "constant",
+    "source": 5
+   },
+   {
+    "label": "Input power cut for that speed cut, in percent",
+    "value": 50,
+    "kind": "constant",
+    "source": 5
+   },
+   {
+    "label": "Fan power share at half speed",
+    "value": 0.125,
+    "kind": "constant",
+    "source": 6
+   },
+   {
+    "label": "Pump motor rated voltage, in volts",
+    "value": 440,
+    "kind": "assumed"
+   },
+   {
+    "label": "Pump motor rated frequency, in hertz",
+    "value": 60,
+    "kind": "assumed"
+   },
+   {
+    "label": "Pump drive set frequency, in hertz",
+    "value": 45,
+    "kind": "assumed"
+   },
+   {
+    "label": "Frequency ratio, 45 Hz over 60 Hz",
+    "value": 0.75,
+    "kind": "computed"
+   },
+   {
+    "label": "Pump drive volts at 45 Hz",
+    "value": 330,
+    "kind": "computed"
+   },
+   {
+    "label": "Four-pole synchronous speed on 60 Hz, in rpm",
+    "value": 1800,
+    "kind": "constant",
+    "source": 7
+   },
+   {
+    "label": "Pump synchronous speed at 45 Hz, in rpm",
+    "value": 1350,
+    "kind": "computed"
+   },
+   {
+    "label": "Pump power share at 45 Hz",
+    "value": 0.42,
+    "kind": "computed"
+   },
+   {
+    "label": "Pump power at 45 Hz, percent of full-speed power",
+    "value": 42,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A drive changes the frequency it feeds the motor, so the field turns faster or slower. It changes the volts in step, to keep the flux steady. Then the whole torque-speed curve slides to the new speed.\n\n**1. Change the frequency, change the speed**\nHow do you slow an induction motor down? Change the frequency you feed it. The rotating field’s speed follows the frequency, and the rotor follows the field.[^8]\nRemember the synchronous speed: Ns = 120 × f ÷ P.[^1] Halve f and you halve Ns. So a four-pole motor’s field turns at 1500 rpm on 50 Hz, and at 750 rpm on 25 Hz.\nThe mains gives you one fixed frequency. A [[variable frequency drive]], or VFD, makes a new one. Inside, it turns the mains into DC, then switches it back to AC at the frequency you set.\n\n**2. Why the volts must follow the frequency**\nWhy not change the frequency and leave the volts alone? Because the motor’s flux would change.\nRemember from transformers: a winding’s voltage grows with its flux and its frequency. So for a given winding, the flux follows the volts divided by the frequency.\nHalve the frequency at full volts, and the flux tries to double. The iron is nearly full already. Forcing in more flux takes far more current, and the motor overheats. Cut the volts by more than the frequency, and the flux falls. Then the motor loses torque.\nThe rule to remember: keep V ÷ f constant. Read it as “the volts per hertz stay the same at every speed”. Then the flux holds,[^9] and the motor can give its rated torque.[^10]\nFor a 400 V, 50 Hz motor, that is 400 ÷ 50 = 8 V per hertz.[^11]\n\n**3. Worked example: a slower fan**\nSay a fan has a 400 V, 50 Hz, four-pole motor, and you set its drive to 40 Hz. Find the volts and the synchronous speed. Keeping V ÷ f constant just means scaling the volts by the frequency ratio. So scale everything by that one ratio.\n1. Find the frequency ratio: 40 ÷ 50 = 0.8.\n2. Scale the volts: V = 0.8 × 400 = 320 V.\n3. Scale the synchronous speed: Ns = 0.8 × 1500 = 1200 rpm.\nSo the drive gives 320 V, and the field turns at 1200 rpm. Real drives are set up the same way. A 460 V, 60 Hz drive typically gives 230 V at 30 Hz.[^2]\nNow you: the same fan at 25 Hz. You should get 200 V and 750 rpm.\n\n**4. The whole curve slides**\nWhat happens to the torque-speed curve? Each frequency gives the motor a new curve.[^12] With the flux held, it keeps its shape and slides to the new synchronous speed.\nWhy the same shape? The rotor makes torque because it slips behind the field. The faster the field sweeps past the rotor bars, the more current it induces in them. That sweep speed is the slip in rpm. So the same torque needs the same slip in rpm, at any frequency.\nSay the fan motor slips 60 rpm at full-load torque. At that torque it runs at 1440 rpm on 50 Hz, and 1140 rpm on 40 Hz.\nBelow 50 Hz, rated torque is on offer at any speed.[^13] Above 50 Hz the volts cannot rise any further, so the flux falls. Then the torque on offer falls as the speed rises.[^14] This is called [[field weakening]].[^15]\n\n**5. Starting gently on a drive**\nWhy does a drive start a motor so gently? Started direct on line, a motor draws about six times its full-load current.[^3]\nRemember the rule: rotor frequency = s × f. At standstill the slip, s, is 1, so the rotor sees the full 50 Hz. The field races past the still rotor bars, and a huge current flows.\nA drive starts at a low frequency and low volts instead.[^16] Start at 2.5 Hz, and the rotor sees just 1 × 2.5 = 2.5 Hz. That is what it sees running normally on 50 Hz at 5% slip.[^4] So the current stays near its full-load value, and the motor still has its torque.[^17] Then the drive raises the frequency, and the motor follows.\nA soft starter is different. It cuts only the volts, so it cuts the torque too.\nAt very low speed the volts are small, so the drop across the winding’s resistance takes a big share.[^18] So a drive adds a little extra voltage there.[^19]\n\n**6. Saving energy, and a catch**\nWhere does a drive save the most energy? On fans and pumps. Their power goes with the cube of the speed.[^20]\nThe rule to remember: new power = full power × (speed ratio)³. Read it as “the power falls with the speed ratio, cubed”.\nTake the fan at 40 Hz, at about 0.8 of full speed. Its power is 0.8 × 0.8 × 0.8 = 0.51 of full power. So a 20% cut in speed roughly halves the power.[^5] At half speed, a fan needs one-eighth of the power.[^6]\nThe catch: a standard motor is cooled by a fan on its own shaft. Slow the motor, and that fan slows too, so the motor can run hotter.[^21]\n\n**A drive sets the speed with the frequency and keeps V ÷ f constant, so the whole curve slides.[^12]**"
+ },
+ "analogy": {
+  "text": "Picture a tug towing a barge on a stretchy rope. The tug is the turning field, and the barge is the rotor. The rope pulls only when it stretches, and that stretch is the slip. Ease the tug down to a slower speed, and the barge slows with it. For the same pull, the rope stretches the same amount at any speed. That is the curve sliding. Now start from rest. Set off at full speed, and the rope jerks tight with a huge pull. That is a direct-on-line start. A drive sets off at a crawl and speeds up, so the rope never jerks.",
+  "breaks": "A rope pulls harder the more it stretches, until it snaps. A motor’s torque rises with slip only up to its breakdown torque. Past that, it falls. And the rope has nothing like the flux. A drive must also cut the volts with the frequency, or the motor’s flux changes."
+ },
+ "practice": {
+  "text": "**Safety first:** a drive holds charge in its capacitors after you isolate it. Wait the time the maker gives, then prove it dead before you work inside.\n\n- Read the rating plate: rated volts, rated frequency, and the poles or rated speed.\n- Find the volts per hertz: rated volts ÷ rated frequency.\n- For a new speed, scale the frequency by the speed ratio you want.\n- Scale the volts by the same ratio, up to the rated volts.\n- Work out the synchronous speed: Ns = 120 × f ÷ P.\n- For a fan or pump, estimate the power: full power × (speed ratio)³.\n- Running slow on a heavy load for a long time? Check the motor’s cooling with the maker.\n\n**Rules of thumb:** half the frequency gives half the volts and half the speed. On a fan, that needs one-eighth of the power.[^6] Below rated frequency, rated torque is on offer.[^13] Above it, the torque on offer falls as the speed rises.\n\n**Worked example:** a pump has a 440 V, 60 Hz, four-pole motor. You set its drive to 45 Hz. Find the volts, the synchronous speed and the power.\n1. Find the frequency ratio: 45 ÷ 60 = 0.75.\n2. Scale the volts: V = 0.75 × 440 = 330 V.\n3. A four-pole field on 60 Hz turns at 1800 rpm.[^7] Scale it: Ns = 0.75 × 1800 = 1350 rpm.\n4. Cube the ratio for the power: 0.75 × 0.75 × 0.75 = 0.42.\nSo the drive gives 330 V, and the field turns at 1350 rpm. The pump needs about 42% of its full-speed power.\n\n**Common mistakes**\n- Changing the frequency but not the volts. At low frequency and full volts, the flux climbs and the motor overheats.\n- Thinking slower means weaker. Below rated frequency, a drive keeps rated torque on offer.\n- Expecting full torque above rated frequency. The volts cannot rise further, so the torque on offer falls.[^14]\n- Using the cube rule on a load that needs the same torque at every speed, such as a conveyor. Its power falls only in step with the speed.\n- Forgetting that the motor’s own cooling fan slows down with it.[^21]"
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-vf"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Unit- Electrical Machines — J.C. Bose University of Science and Technology",
+   "url": "https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture1.pdf",
+   "quote": "when 3-phase supply is given to a 3-phase wound stator, a resultant field is produced which revolves at a constant speed, called synchronous speed ( Ns = 120 f / P )"
+  },
+  {
+   "n": 2,
+   "title": "Induction Motor Speed Torque Characteristics — Yaskawa",
+   "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf",
+   "quote": "a 460 volt Yaskawa drive would typically be adjusted (i.e. programmed) to provide 460 volts output at 60 Hertz and 230 volts at 30 Hertz."
+  },
+  {
+   "n": 3,
+   "title": "V/Hz Control and Variable Frequency Drives — KEB America",
+   "url": "https://www.kebamerica.com/blog/v-hz-control-variable-frequency-drives/",
+   "quote": "the motor itself will experience a very high current spike – typically six times the rated current – during startup"
+  },
+  {
+   "n": 4,
+   "title": "MOTOR CHARACTERISTICS – Applied Industrial Electricity — Iowa State University",
+   "url": "https://iastate.pressbooks.pub/electriccircuits/chapter/motor-characteristics",
+   "quote": "The stator magnetic field rotates at 50 Hz. The rotor speed is 5% less. The rotating magnetic field is only cutting the rotor at 2.5 Hz."
+  },
+  {
+   "n": 5,
+   "title": "Adjustable Speed Drive Part-Load Efficiency — U.S. Department of Energy",
+   "url": "https://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/motor_tip_sheet11.pdf",
+   "quote": "reducing rotating equipment speed (flow) by 20% can reduce input power requirements by approximately 50%."
+  },
+  {
+   "n": 6,
+   "title": "Energy saving with pumps+fans — Danfoss Discover Drives",
+   "url": "https://discover-drives.danfoss.com/en/danfoss-discover-drives-tech-insights/danfoss-discover-drives-tech-insight-energy-efficiency-pumps-and-fans",
+   "quote": "Fans, for example, require only one-eighth of the power at half speed."
+  },
+  {
+   "n": 7,
+   "title": "Induction Motor Speed Torque Characteristics — Yaskawa",
+   "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf",
+   "quote": "for 60 Hertz power, a two pole motor would operate at 3600 RPM, a four pole motor at 1800 RPM, and a six pole motor at 1200 RPM."
+  },
+  {
+   "n": 8,
+   "title": "Facts Worth Knowing about AC Drives — Danfoss",
+   "url": "https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf",
+   "quote": "The rotational speed of the magnetic field and hence the rotor speed changes with the frequency."
+  },
+  {
+   "n": 9,
+   "title": "V/Hz Control and Variable Frequency Drives — KEB America",
+   "url": "https://www.kebamerica.com/blog/v-hz-control-variable-frequency-drives/",
+   "quote": "If the ratio V/f is constant, the magnetic flux will also be constant."
+  },
+  {
+   "n": 10,
+   "title": "Technical note What is A VFD? — ABB",
+   "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+   "quote": "An induction motor connected to a 460V, 60 Hz source has a ratio of 7.67. As long as this ratio stays in proportion, the motor will develop rated torque."
+  },
+  {
+   "n": 11,
+   "title": "Facts Worth Knowing about AC Drives — Danfoss",
+   "url": "https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf",
+   "quote": "Ideally the ratio 8 V/Hz means that each 1 Hz change in the output frequency will result in an 8 V change in the output voltage."
+  },
+  {
+   "n": 12,
+   "title": "Technical note What is A VFD? — ABB",
+   "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+   "quote": "At any given frequency output of the drive, you get a new torque curve."
+  },
+  {
+   "n": 13,
+   "title": "EE3501, Experiment 10 Motor Drives — Missouri S&T",
+   "url": "https://ece.mst.edu/media/academic/ece/documents/coursenotes/ee3501electromechanics-new/EE3501_10.pdf",
+   "quote": "the motor can produce torque equal to its rating at any speed below base speed."
+  },
+  {
+   "n": 14,
+   "title": "EE3501, Experiment 10 Motor Drives — Missouri S&T",
+   "url": "https://ece.mst.edu/media/academic/ece/documents/coursenotes/ee3501electromechanics-new/EE3501_10.pdf",
+   "quote": "Above base speed, the voltage is too low to produce rated flux, so the motor enters “field weakening” and its capability follows a curve of constant power."
+  },
+  {
+   "n": 15,
+   "title": "Technical guide No. 7 Dimensioning of a drive system — ABB",
+   "url": "https://library.e.abb.com/public/e555e5106a3c44e882f48b75a44f6807/Technical_guide_No_7_3AFE64362569_RevD_EN_lowres.pdf",
+   "quote": "The frequency range below the nominal frequency is called a constant flux range. Above the nominal frequency/ speed the motor operates in the field weakening range."
+  },
+  {
+   "n": 16,
+   "title": "Induction Motor Speed Torque Characteristics — Yaskawa",
+   "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf",
+   "quote": "By starting the motor with low voltage and low frequency, the inrush current associated with across-the-line starting is completely eliminated."
+  },
+  {
+   "n": 17,
+   "title": "VFDs and maximum inrush current — ABB",
+   "url": "https://library.e.abb.com/public/3d9b27aa5bbe4f1e8fb738c584f5eaa9/LVD-EOTN151U-EN_VFDs_And_Maximum-Inrush-Current.pdf",
+   "quote": "constant torque can be maintained below the base speed of the motor while limiting the need to provide the high starting currents"
+  },
+  {
+   "n": 18,
+   "title": "V/Hz Control and Variable Frequency Drives — KEB America",
+   "url": "https://www.kebamerica.com/blog/v-hz-control-variable-frequency-drives/",
+   "quote": "At low speeds, the voltage drop caused by the stator resistance is significant."
+  },
+  {
+   "n": 19,
+   "title": "Facts Worth Knowing about AC Drives — Danfoss",
+   "url": "https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf",
+   "quote": "At low speed the ratio must be adjusted to compensate for the ohmic losses."
+  },
+  {
+   "n": 20,
+   "title": "Adjustable Speed Drive Part-Load Efficiency — U.S. Department of Energy",
+   "url": "https://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/motor_tip_sheet11.pdf",
+   "quote": "The input power requirement varies as the cube or third power of the speed ratio, as shown in Figure 1."
+  },
+  {
+   "n": 21,
+   "title": "Supplementary Specification to IEC 60034-1 for Low-voltage Three-phase Cage Induction Motors — IOGP",
+   "url": "http://jip33.iogp.org/wp-content/uploads/2024/08/S-703Jv2024-08-TRS-with-Justification.pdf",
+   "quote": "Converter duty motors can experience higher motor surface temperature due to reduced motor self-cooling as the shaft-mounted cooling fan runs at speed lower than the rated speed."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

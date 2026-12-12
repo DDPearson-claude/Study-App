@@ -1,0 +1,209 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "500 turns × 0.6 A = 300 At; the core's S = 0.3 ÷ (1.0 × 10⁻⁶) = 300,000 At/Wb; Φ = 300 ÷ 300,000 = 1 mWb",
+        "ok": true
+      },
+      {
+        "label": "A 1 mm gap adds 1,000,000 At/Wb, so S = 1,300,000 At/Wb and Φ = 300 ÷ 1,300,000 ≈ 0.23 mWb; 2 mm gives about 0.13 mWb",
+        "ok": true
+      },
+      {
+        "label": "With the 1 mm gap, 2.6 A on 500 turns (1300 At) puts the 1 mWb back",
+        "ok": true
+      },
+      {
+        "label": "230 V, 50 Hz on 500 turns: Φmax = 230 ÷ (4.44 × 50 × 500) ≈ 2.07 mWb; 0.46 V a turn, so 100 turns give 46 V; on DC 0 V and 230 ÷ 2 = 115 A",
+        "ok": true
+      },
+      {
+        "label": "440 V to 115 V: ratio 3.83; a 5 Ω heater draws 23 A, the supply about 6.0 A, the same VA both sides, and the supply sees 5 × 3.83² ≈ 73 Ω",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "gap",
+      "I",
+      "supply",
+      "f",
+      "R"
+    ],
+    "readouts": [],
+    "outputs": [
+      "mmf",
+      "Si",
+      "Sg",
+      "S",
+      "phi",
+      "sat",
+      "phimax",
+      "vt",
+      "E2",
+      "Iid",
+      "a",
+      "I2",
+      "I1",
+      "P1",
+      "P2",
+      "Z1"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "steps": [
+          "Volts go with the turns",
+          "The turns ratio",
+          "Amps go the other way",
+          "Add load",
+          "The 5 Ω heater, worked",
+          "Now you: a 20 Ω heater",
+          "What the supply sees",
+          "Now you: seen from the supply",
+          "Put it together",
+          "Halve the heater"
+        ],
+        "value": 0
+      },
+      {
+        "id": "gap",
+        "kind": "control",
+        "label": "Air gap",
+        "min": 0,
+        "max": 2,
+        "step": 0.5,
+        "log": false,
+        "value": 0,
+        "shown": false,
+        "snap": [
+          1
+        ]
+      },
+      {
+        "id": "I",
+        "kind": "control",
+        "label": "Coil current I",
+        "min": 0,
+        "max": 3,
+        "step": 0.1,
+        "log": false,
+        "value": 0.6,
+        "shown": false,
+        "snap": [
+          0.6,
+          2.6
+        ]
+      },
+      {
+        "id": "supply",
+        "kind": "choice",
+        "label": "Supply",
+        "options": [
+          "ac",
+          "dc"
+        ],
+        "labels": [
+          "AC",
+          "DC"
+        ],
+        "value": "ac",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "f",
+        "kind": "choice",
+        "label": "Frequency",
+        "options": [
+          "50",
+          "60"
+        ],
+        "labels": [
+          "50 Hz",
+          "60 Hz"
+        ],
+        "value": "50",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "R",
+        "kind": "control",
+        "label": "Heater resistance",
+        "min": 2.5,
+        "max": 50,
+        "step": 0.5,
+        "log": false,
+        "value": 5,
+        "shown": true,
+        "snap": [
+          5,
+          10
+        ]
+      }
+    ],
+    "actions": [
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc2",
+        "answer": 3.83,
+        "accept": [
+          3.8
+        ],
+        "ok": true
+      },
+      {
+        "id": "kc6",
+        "answer": 1.5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc8",
+        "answer": 293,
+        "accept": [
+          292
+        ],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

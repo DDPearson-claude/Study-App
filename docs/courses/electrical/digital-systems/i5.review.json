@@ -1,0 +1,52 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 3,
+  "canvasShowsCause": 5,
+  "tradeHonest": 4,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 4 (STEPS[3], 'Adding three bits'), text",
+   "problem": "The chain of cause has a missing step. The card says 'Two half adders and an OR gate make a full adder.' and stops. It never says how: the first half adder adds A and B, the second adds Cin to that sum, and either can make a carry, so the OR passes it on. Without that, Dan cannot say back why the picture is built that way. The panel's part 3 has these sentences; the card drops them.",
+   "fix": "text: 'What if a carry comes in from the column before? Then three bits add: A, B and the carry in, Cin. They add to 0, 1, 2 or 3, which is 00, 01, 10 or 11.\\n\\nThe right-hand bit is the sum, S. The left-hand bit is the carry out, Cout. A [[full adder]] does this with two half adders. The first adds A and B. The second adds Cin to that sum. Either one can make a carry, so an OR gate passes it on.' (398 px now; about 450 after.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7], 'Taking away by adding'), text",
+   "problem": "A worked example told as prose, not numbered steps (CLAUDE.md rule 7). 'Make −3 the usual way' is vague: name two's complement, which he met in lesson 1 (flip and add 1, the left column worth −8). The 5-bit total is never written, so the 'drop it' step happens off the page.",
+   "fix": "text: 'The same adder can take away. To work out 7 − 3, it adds −3.\\n1. Make −3 in two\\'s complement: flip 0011 to 1100, then add 1. That gives 1101.\\n2. Add 0111 + 1101 as before: 10100.\\n3. Drop the fifth bit, the carry out of the 8s column: 0100.\\nSo 7 − 3 = **4**.' The foot stays. (328 px now.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9], 'A selector made of gates'), text",
+   "problem": "'Switch the view to Gates to see how it is built.' The gates view (a decoder turns on one AND gate, an OR joins the four) is never explained for the multiplexer, yet step 12's quiz is asked on that view. Step 11 explains the AND only for the demultiplexer.",
+   "fix": "Replace 'Switch the view to Gates to see how it is built.' with 'Switch the view to Gates. A decoder turns on one AND gate, and an OR joins all four.' (550 px now.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9]), foot; and interactive.ignores",
+   "problem": "Trade comparison slightly too absolute: 'A panel selector switch passes any voltage.' It passes any voltage up to its rating.",
+   "fix": "foot: 'This one passes only 0s and 1s. A panel selector switch passes any voltage up to its rating.' interactive.ignores: '...while a panel selector switch passes any voltage up to its rating.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6], 'Now you: count the carries'), foot",
+   "problem": "'picked so the carry travels a long way' hints at the answer (many carries) while the question is open.",
+   "fix": "foot: '3 + 5: example numbers, small enough to check by hand.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "The card's quiz values are missing from the numbers list.",
+   "fix": "Add: {\"label\": \"Full adder quiz: A, B and Cin\", \"value\": \"1, 0, 1\", \"kind\": \"assumed\"}, {\"label\": \"Its total, 1 + 0 + 1, in binary\", \"value\": \"10\", \"kind\": \"computed\"}, {\"label\": \"Now you: 3 + 5 as 0011 + 0101\", \"value\": \"0011, 0101\", \"kind\": \"assumed\"}, {\"label\": \"Columns that pass a carry in 0011 + 0101\", \"value\": 3, \"kind\": \"computed\"}, {\"label\": \"Sum of 0011 + 0101\", \"value\": \"1000\", \"kind\": \"computed\"}, {\"label\": \"Multiplexer quiz: select bits\", \"value\": \"01\", \"kind\": \"assumed\"}."
+  }
+ ],
+ "summary": "Clear and well built. Combinational is taught as a plain test (no memory), with the vote passing it and the start-stop rung failing it in words only. Half adder (XOR sum, AND carry, tied to 5 + 5), full adder with its two half adders boxed, the full-adder quiz 1 + 0 + 1 giving Cout 1, S 0, the ripple adder 7 + 3 with 'adds to' under each column, the carry count for 0011 + 0101 (3, worked column by column in the Why, sum 1000), 7 − 3 by adding 1101 with the fifth bit dropped (column shown as −8), the decoder (encoder in words only), the multiplexer in selector and gates views, and the demultiplexer; select 01 gives D1, with a foot that rules out reading it off Y. The `ask: 'sum'` adder card is clean: carry lines, sum bits, the carry-out box and the sum value all show ?, no 'null'. Every number checks. One blocking fault: step 4 says two half adders and an OR make a full adder without the one-line how (first adds A and B, second adds Cin, either carry goes through the OR). Every step measures under 650 px (max 631 after Why? on step 12). The 'moved'/'end' harness shots were not used."
+}

@@ -1,0 +1,241 @@
+{
+  "iid": "i2",
+  "title": "The ideal transformer",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the secondary going dead when you switch the supply from AC to DC.",
+    "title": "Two windings, one changing flux",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "The closed iron core again, now with two windings. The primary, on the left, has 500 turns and is fed from the supply. The secondary, on the right, has 100 turns and a voltmeter across it. A switch picks the supply: 230 V AC at 50 Hz, or 230 V DC. These are example values. Arrows in the core show the flux, and a trace below plots it against time.\n\nOn AC, the flux rises, falls and reverses, through 50 cycles a second. The same flux passes through every turn of both windings. So each turn gets the same EMF, 0.46 V. The primary's EMF is 230 V, matching the supply. The secondary's is 46 V. The peak flux follows from E = 4.44 × f × N × Φmax: about 2.1 mWb.\n\nSwitch to DC and the flux settles at one steady value, so its trace goes flat. A steady flux induces nothing, so the secondary reads 0 V. The primary has no back-EMF either. Only its 2 Ω of copper holds the current, so it reads 115 A, in red.",
+    "ignores": "The windings have no resistance on AC, and nothing is lost in the core. That is the ideal transformer. On DC the 2 Ω winding resistance comes back, because it is all that is left. The DC current is shown at its final value. It takes a moment to climb there, as the back-EMF holds it while the flux builds. On DC a real core also saturates as the current climbs. Real flux also leaks a little round each winding.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Example supply voltage, in volts",
+        "value": 230,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example supply frequency, in hertz",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example primary turns",
+        "value": 500,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example secondary turns",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "The number in the EMF equation",
+        "value": 4.44,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Form factor of a sine wave",
+        "value": 1.11,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "4.44 × 50 × 500",
+        "value": 111000,
+        "kind": "computed"
+      },
+      {
+        "label": "Peak flux, in webers",
+        "value": 0.00207,
+        "kind": "computed"
+      },
+      {
+        "label": "Peak flux, in milliwebers, rounded",
+        "value": 2.1,
+        "kind": "computed"
+      },
+      {
+        "label": "EMF in each turn, in volts",
+        "value": 0.46,
+        "kind": "computed"
+      },
+      {
+        "label": "Secondary EMF, in volts",
+        "value": 46,
+        "kind": "computed"
+      },
+      {
+        "label": "Secondary voltage on DC, in volts",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "Example primary winding resistance, in ohms",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Primary current on 230 V DC, in amps",
+        "value": 115,
+        "kind": "computed"
+      },
+      {
+        "label": "Example design peak flux, in milliwebers",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "The same design flux, in webers",
+        "value": 0.002,
+        "kind": "computed"
+      },
+      {
+        "label": "Example control circuit voltage, in volts",
+        "value": 110,
+        "kind": "assumed"
+      },
+      {
+        "label": "Volts per turn at 2 mWb and 50 Hz",
+        "value": 0.444,
+        "kind": "computed"
+      },
+      {
+        "label": "Secondary turns for 110 V, rounded",
+        "value": 248,
+        "kind": "computed"
+      },
+      {
+        "label": "Example other supply frequency, in hertz",
+        "value": 60,
+        "kind": "assumed"
+      },
+      {
+        "label": "60 Hz over 50 Hz",
+        "value": 1.2,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A transformer is two windings on one iron core. AC in the first makes a changing flux, and that flux induces a voltage in both windings. DC makes a steady flux, which induces nothing. So DC passes nothing on, and just heats the winding.\n\n**1. Two windings, one changing flux**\nHow can two coils that never touch pass power across? Remember the magnetic circuit? Wind a second coil on the same core. The [[primary]] is the winding fed from the supply. The [[secondary]] is the winding that feeds the load.\nFeed the primary with AC. Its current rises, falls and reverses, so its flux does the same. The iron keeps almost all that flux inside, so it passes through both windings.[^2]\nRemember, a changing flux induces an EMF. So the secondary gets a voltage too, from the primary's flux. This only works on AC, because the flux must keep changing.[^1]\n\n**2. Every turn gets the same volts**\nWhy does a winding with more turns give more volts? The same flux passes through every turn of both windings. So every turn gets the same EMF, whichever winding it is on.[^3]\nThe turns of a winding add up, like cells in series. So a winding's EMF is the volts in one turn, times its number of turns. Double the turns and you double the volts.\nSo the volts per turn are the same for both windings.[^4]\n\n**3. The EMF equation**\nWhat sets the volts in each turn? Remember, the EMF depends on how fast the flux changes. So a bigger flux swing gives more volts. A higher frequency swings it faster, which gives more volts too.\nThe rule to remember: E = 4.44 × f × N × Φmax.[^5] Read it as \"EMF equals 4.44, times frequency, times turns, times peak flux\". E is the rms EMF in volts. f is the frequency in hertz. N is the winding's turns. Φmax is the peak flux in webers.\nThe 4.44 holds for a sine wave. Part of it is the form factor you have met: rms is 1.11 times the average.[^7]\nFour things multiply here, so there is no triangle. Rearranged for the flux, it reads Φmax = E ÷ (4.44 × f × N).\n\n**4. The supply sets the flux**\nWhat decides how big the flux gets? Look at the primary. Its changing flux makes a back-EMF that pushes against the supply.[^8]\nNow picture an [[ideal transformer]]. Its windings have no resistance, its core loses nothing and no flux leaks out. None can be built, but it makes the sums easy.[^17]\nGo round the primary circuit, as Kirchhoff's voltage law does. The supply is balanced by the back-EMF and the volt drop in the wire. With no resistance there is no drop. So the back-EMF equals the supply.[^9]\nSo the supply fixes the flux. The supply's voltage and frequency, and the primary's turns, set Φmax.\n\n**5. Worked example: the flux from a 230 V supply**\nSay a 500-turn primary sits on a 230 V, 50 Hz supply. What peak flux does it set up? You need only the volts, the frequency and the turns. The size of the core does not come into it.\n1. Match the back-EMF to the supply: E = 230 V.\n2. Put the numbers in the flux rule: Φmax = 230 ÷ (4.44 × 50 × 500).\n3. Multiply the bottom: Φmax = 230 ÷ 111,000.\n4. Divide: Φmax ≈ 0.002 07 Wb, about 2.1 mWb.\nSo the flux peaks at about 2.1 mWb. Each turn gets 230 ÷ 500 = 0.46 V.\nNow you: a 100-turn secondary sits in the same flux. What EMF does it get? You should get 46 V.\n\n**6. Why DC passes nothing on and burns the winding**\nWhat happens on 230 V DC? The primary's current is steady, so the flux in the core is steady too.[^11] A steady flux induces nothing, so the secondary gets no voltage.[^12]\nThe primary loses its back-EMF too. On AC, that back-EMF held the current down. On DC there is none, so the winding has no reactance. Only the copper's resistance is left.[^14]\nSay the winding's resistance is 2 Ω, an example value. Use the VIR triangle and cover I: I = V ÷ R = 230 ÷ 2 = 115 A.\nThe winding draws a very high current, so it overheats and can burn out.[^15]\n\nSo a transformer on DC passes nothing on and overheats, because its flux stays steady.\n\nThis is the ideal transformer. A real one has some winding resistance, core loss and leaked flux.\n\n**A changing flux induces E = 4.44 × f × N × Φmax in each winding, and a steady flux induces none.[^12]**"
+  },
+  "analogy": {
+    "text": "Think of a motor that stalls. While it runs, its back-EMF pushes against the supply and holds its current down. Jam the shaft and that back-EMF is gone. Only the winding's resistance is left, so the current shoots up and the winding overheats. A transformer on AC is the running motor. On DC it is the stalled one.",
+    "breaks": "A motor's back-EMF comes from its rotor turning. A transformer has no moving parts: its back-EMF comes from the AC itself. And a stalled motor at least still pushes on its shaft, while a transformer on DC gives its secondary nothing."
+  },
+  "practice": {
+    "text": "**Safe way first:** feed a transformer only from an AC supply at its rated voltage and frequency. Check both on its rating plate.\n\n- Write down E, the rms volts; f, the frequency; N, that winding's turns; and Φmax.\n- Put the flux in webers: 2 mWb is 0.002 Wb.\n- Given the peak flux density instead, find the flux first: Φmax = Bmax × A.[^6]\n- For a winding fed from the supply, take E as the supply voltage.\n- Rearrange in one line for the one you want, such as N = E ÷ (4.44 × f × Φmax).\n- Work out the bottom first, then divide.\n\n**Rules of thumb:** every turn on the core gets very nearly the same volts. At the same flux, a 60 Hz supply gives 1.2 times the volts per turn of 50 Hz. Turn that round. A transformer built for 60 Hz needs 1.2 times the flux on 50 Hz, at the same voltage. That can push its core towards saturation.\n\n**Worked example:** say a control transformer's core is designed for a peak flux of 2 mWb at 50 Hz. How many secondary turns give 110 V?\n1. Rearrange for the turns: N = E ÷ (4.44 × f × Φmax).\n2. Put in the numbers: N = 110 ÷ (4.44 × 50 × 0.002).\n3. Multiply the bottom, which is the volts per turn: N = 110 ÷ 0.444.\n4. Divide: N ≈ 248 turns.\n\n**Common mistakes**\n- Leaving the flux in milliwebers. Convert to webers first.\n- Putting in the peak voltage for E. The rule gives the rms value, so use rms.\n- Using 4.44 on a waveform that is not a sine wave. The number holds only for a sine.\n- Thinking more primary turns give more flux. On a fixed supply voltage they give less, because each turn needs fewer volts.\n- Expecting a transformer to step DC down. A steady flux induces nothing."
+  },
+  "practiceSkills": [
+    "ee-tx-emf"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "DC MACHINES AND TRANSFORMERS",
+      "url": "http://iare.ac.in/sites/default/files/lecture_notes/DC%20M%26T%20_%20LECTURE_NOTES_0.pdf",
+      "quote": "It works on the alternating current only because an alternating flux is required for mutual induction between the two windings."
+    },
+    {
+      "n": 2,
+      "title": "Transformer Basics and Transformer Principles",
+      "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html",
+      "quote": "This magnetic flux links the turns of both windings as it increases and decreases in opposite directions under the influence of the AC supply."
+    },
+    {
+      "n": 3,
+      "title": "Transformer Basics and Transformer Principles",
+      "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html",
+      "quote": "Then we can see that the same voltage is induced in each coil turn of both windings because the same magnetic flux links the turns of both the windings together."
+    },
+    {
+      "n": 4,
+      "title": "Chapter 5",
+      "url": "https://pages.mtu.edu/~avsergue/EET2233/Lectures/CHAPTER5.pdf",
+      "quote": "in an ideal transformer, the ratio of the primary and secondary voltages is equal to the ratio of the number of turns in their windings, or alternatively, the voltage per turn is the same for both windings"
+    },
+    {
+      "n": 5,
+      "title": "Course: DC Machines and Transformers ...",
+      "url": "https://annamacharyauniversity.edu.in/wp-content/uploads/2025/10/2.-DC-Machines-and-Transformers.pdf",
+      "quote": "RMS value of EMF in primary winding (E1) = 4.44 Φm f N1 volts"
+    },
+    {
+      "n": 6,
+      "title": "Course: DC Machines and Transformers ...",
+      "url": "https://annamacharyauniversity.edu.in/wp-content/uploads/2025/10/2.-DC-Machines-and-Transformers.pdf",
+      "quote": "if Bm is maximum flux density, A is area of the transformer core, then flux Φm = Bm A and EMF (E) = 4.44 Bm A f N"
+    },
+    {
+      "n": 7,
+      "title": "Media Image",
+      "url": "https://miet.ac.in/media_image/resourses/2024_01_16_12_05_55_3492.pdf",
+      "quote": "Since, flux ϕ varies sinusoidally, EMF induced will be sinusoidal and form factor for sinusoidal wave is 1.11 i.e. the RMS or effective value is 1.11 times the average value."
+    },
+    {
+      "n": 8,
+      "title": "DC MACHINES AND TRANSFORMERS",
+      "url": "http://iare.ac.in/sites/default/files/lecture_notes/DC%20M%26T%20_%20LECTURE_NOTES_0.pdf",
+      "quote": "The direction of this induced emf is opposite to the applied voltage V1, this is because of the Lenz’s law"
+    },
+    {
+      "n": 9,
+      "title": "23.7 Transformers - College Physics | OpenStax",
+      "url": "https://openstax.org/books/college-physics/pages/23-7-transformers",
+      "quote": "Assuming negligible coil resistance, Kirchhoff’s loop rule tells us that the induced emf exactly equals the input voltage."
+    },
+    {
+      "n": 11,
+      "title": "Media Image",
+      "url": "https://miet.ac.in/media_image/resourses/2024_01_16_12_05_55_3492.pdf",
+      "quote": "Because with a DC primary current, the flux produced in the core is not alternating but it is of constant value."
+    },
+    {
+      "n": 12,
+      "title": "Transformers",
+      "url": "https://farside.ph.utexas.edu/teaching/316/lectures/node106.html",
+      "quote": "transformers do not work for DC electricity, because the magnetic flux generated by the primary coil does not vary in time, and, therefore, does not induce an emf in the secondary coil"
+    },
+    {
+      "n": 14,
+      "title": "Transformer Basics and Transformer Principles",
+      "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html",
+      "quote": "the inductive reactance of the winding would be zero as DC has no frequency, so the effective impedance of the winding will therefore be very low and equal only to the resistance of the copper used"
+    },
+    {
+      "n": 15,
+      "title": "Transformer Basics and Transformer Principles",
+      "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html",
+      "quote": "Thus the winding will draw a very high current from the DC supply causing it to overheat and eventually burn out"
+    },
+    {
+      "n": 17,
+      "title": "Media Image",
+      "url": "https://miet.ac.in/media_image/resourses/2024_01_16_12_05_55_3492.pdf",
+      "quote": "Actually, it is impossible to have such a transformer in practice, but ideal transformer model makes problems easier."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

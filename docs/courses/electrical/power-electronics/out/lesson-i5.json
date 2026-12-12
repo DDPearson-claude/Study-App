@@ -1,0 +1,631 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:56:04.961Z",
+ "startedAt": "2026-12-12T23:56:04.961Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i5",
+  "title": "DC-DC converters",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the output follow the duty cycle when you move the duty slider.",
+   "title": "Buck converter and duty cycle",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Next.\n\nAt the top is a buck converter. A 24 V DC supply feeds a switch. After the switch come a coil in series and a capacitor across the load. A diode runs from the negative line to the point between the switch and the coil. The switch is drawn closed while it is on. The wires and parts carrying current at that moment are drawn heavier, on a pale band.\n\nBelow the circuit, a scope draws three traces over four switching cycles. The top trace is the pulses after the switch: 24 V, then nothing, with a dashed line at their average. The middle trace is the coil's current, drawn as a shape with no scale. It ramps up while the switch is on and ramps down while it is off. The bottom trace is the output voltage, nearly steady. A thin line sweeps across the scope to mark the moment shown. Each trace's scale is a round figure that fits the duty cycle.\n\nOn some steps a duty slider sets the share of each cycle the switch is on, from 10% to 90%. Wider pulses raise their average, so the output climbs with them. On other steps, a line above the scope puts the step's numbers into its rule, and a readout gives the output voltage. The buck rule is Vout = D × Vin: the duty cycle, as a decimal, times the 24 V input. At 25% it gives 6 V. To find the duty for 5 V, divide: 5 ÷ 24 = 0.21.\n\nLater, the same parts are rearranged. In the boost, the coil moves to the input side, the switch sits across the line, and the input is 5 V. Its rule is Vout = Vin ÷ (1 − D): at 80% it gives 25 V. In the buck-boost, the coil sits across the line, the diode is turned round, and the output comes out the other way up. Its rule is Vout = −Vin × D ÷ (1 − D): from 24 V at 25% it gives −8 V. A choice of Buck, Boost or Buck-boost compares all three at 50%: 12 V, 10 V and −24 V.",
+   "ignores": "The scope is slowed right down, so you can see each pulse. Real converters switch far faster. The switch, coil, diode and capacitor are ideal, so nothing is lost and the rules come out exact. A real converter loses a little in each part.\nHere the coil's current never falls to zero, which the rules need. At a light load it can, and then a buck's output rises above D × Vin. The control loop that trims the duty to hold the output steady is left out. You set the duty by hand. Near 100% duty, the boost rule climbs without limit. A real boost tops out well before that, because of its own losses.",
+   "numbers": [
+    {
+     "label": "Step (the stepper), opening setting",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Resistor example: supply, in volts",
+     "value": 10,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Resistor example: load voltage, in volts",
+     "value": 5,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Resistor example: load current, in amps",
+     "value": 10,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Resistor example: heat in the resistor, in watts",
+     "value": 50,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Duty cycle, lowest and highest",
+     "value": "0 to 1",
+     "kind": "constant"
+    },
+    {
+     "label": "Picture: buck input, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Duty slider range, in percent",
+     "value": "10 to 90",
+     "kind": "control"
+    },
+    {
+     "label": "Average at 25% duty from 24 V, in volts",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Average at 50% duty from 24 V, in volts",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: board voltage, in volts",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: duty cycle",
+     "value": 0.21,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: output wanted from 24 V, in volts",
+     "value": 18,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: duty cycle",
+     "value": 0.75,
+     "kind": "computed"
+    },
+    {
+     "label": "Boost example: input, in volts",
+     "value": 5,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Boost example: duty cycle",
+     "value": 0.8,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Boost example: output at 80%, in volts",
+     "value": 25,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Boost from 5 V at 50%, in volts",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Buck-boost example: duty cycle",
+     "value": 0.25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Buck-boost from 24 V at 25%, in volts",
+     "value": -8,
+     "kind": "computed"
+    },
+    {
+     "label": "Typical converter efficiency, in percent",
+     "value": "70 to 95",
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Practice: load current, in amps",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: converter efficiency",
+     "value": 0.9,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: load power, in watts",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: power taken in, in watts",
+     "value": 11.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: heat in the converter, in watts",
+     "value": 1.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: current from the battery, in amps",
+     "value": 0.46,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: volts a series resistor would drop",
+     "value": 19,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: heat in a series resistor, in watts",
+     "value": 38,
+     "kind": "computed"
+    },
+    {
+     "label": "Picture: boost input, in volts",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Duty slider step, in percent",
+     "value": 1,
+     "kind": "control"
+    },
+    {
+     "label": "Card question: duty cycle",
+     "value": 0.35,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: buck output at 35% from 24 V, in volts",
+     "value": 8.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: load voltage wanted from 24 V, in volts",
+     "value": 14.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: duty cycle for 14.4 V, 14.4 ÷ 24",
+     "value": 0.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: boost duty cycle",
+     "value": 0.75,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: boost output from 5 V at 75%, in volts",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: buck-boost duty cycle",
+     "value": 0.75,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: buck-boost output from 24 V at 75%, in volts",
+     "value": -72,
+     "kind": "computed"
+    },
+    {
+     "label": "Buck from 24 V at 50%, in volts",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Buck-boost from 24 V at 50%, in volts",
+     "value": -24,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A DC-DC converter turns one DC voltage into another. A switch flicks on and off very fast. The share of time it is on sets the output voltage. A coil stores energy while the switch is on and hands it over while it is off. So far less is wasted as heat than with a resistor.\n\n**1. Why switch at all?**\nRemember the 10 A load that needs 5 V from a 10 V supply? A resistor dropping the spare 5 V wastes 50 W, half the power.[^1] A switch run fully on or fully off wastes very little.[^4] Fully on, it has almost no voltage across it. Fully off, almost no current flows through it.\nBut on its own, a switch gives all or nothing: 10 V or none. So how do you get a steady 5 V from it?\n\n**2. Switch fast, and the load sees the average**\nFlick the switch on and off very fast. The output is a row of pulses: full voltage, then none. Smooth the pulses, and you get their average.[^5]\nThe [[duty cycle]], D, is the share of each cycle the switch is on. It is the on-time divided by the whole cycle time.[^5] D runs from 0, always off, to 1, always on.\nThe average is D times the full voltage. With 24 V in and the switch on 25% of the time, the average is 0.25 × 24 = 6 V. At 50%, you get half the input: 5 V from 10 V.[^6]\nChanging the on-time to set the output is called [[pulse width modulation]], or PWM. A converter's control loop does this to hold its output steady.[^7]\n\n**3. The coil keeps the current flowing**\nHow do you smooth the pulses without wasting power? Put a coil in series with the load, and a capacitor across the load.[^8] You know a coil fights any change in its current.\nSwitch on: the input pushes current through the coil to the load. Its current ramps up, and it stores energy.[^9]\nSwitch off: the coil's current cannot stop at once.[^10] Its voltage swings round to keep the current going. A diode from the negative line lets the current loop round, through the load and back into the coil. The coil gives up its energy, and its current ramps down.[^11]\nSo the current rises and falls a little, but at full load it usually keeps flowing.[^12] The load gets its average, a steady current.[^11] The capacitor soaks up the small up-and-down that is left.\n\n**4. The buck rule**\nA converter that steps DC down this way is a [[buck converter]].[^13] The pulses' voltage is shared between the coil and the load. Each cycle, the coil's current climbs, then falls back to where it started. So its push up and its push down cancel out.[^14] On average the coil takes no volts, so the load gets the whole average.\nThe rule to remember: Vout = D × Vin.[^5] Read it as: output volts equal the duty cycle times the input volts. The coil's size does not come into it.\nSay a 24 V supply must feed a 5 V control board. What duty cycle?\n1. Turn the rule round for the duty: D = Vout ÷ Vin.\n2. Put in the numbers: D = 5 ÷ 24.\n3. Divide: D = 0.21. So the switch is on about 21% of the time.\nThe rule holds while the coil's current never drops to zero.\nNow you: what duty cycle gives 18 V from 24 V? You should get 0.75, or 75%.\n\n**5. The boost: stepping DC up**\nCan a switch and a coil give more than the input? Yes: move the coil to the input side. This is a boost converter.\nSwitch on: the switch puts the coil straight across the input. Its current ramps up, and it stores energy.[^15] Switch off: the coil's current must keep flowing.[^10] The coil sits in series with the input, so its voltage adds to the input's. Together they push current through a diode into the output capacitor. So the output sits above the input.[^16]\nThe rule to remember: Vout = Vin ÷ (1 − D).[^17] Read it as: output volts equal input volts, divided by one minus the duty cycle.\nSay 5 V in, at 80% duty.\n1. Put in the numbers: Vout = 5 ÷ (1 − 0.8).\n2. Take D from 1: Vout = 5 ÷ 0.2.\n3. Divide: Vout = 25 V.[^2]\n\n**6. Buck-boost: up or down, the other way up**\nWhat if you need either more or less than the input? A buck-boost converter does both. Switch on, and the coil stores energy from the input. Switch off, and it keeps its current going, up through the load from bottom to top. So the output comes out negative. The basic one's output comes out the other way up, negative where the input is positive.[^18]\nThe rule to remember: Vout = −Vin × D ÷ (1 − D).[^19] Read it as: output volts equal minus the input volts, times D, divided by one minus D.\nAt 50%, D ÷ (1 − D) = 1, so you get the input's size, flipped. Below 50% you get less, and above it more. From 24 V at 25%: Vout = −24 × 0.25 ÷ 0.75 = −8 V.\nAll three use the same parts: a switch, a coil, a diode and a capacitor. Only the layout changes, and the duty cycle sets the output.[^20]\n\n**A buck converter switches fully on and off, and its output is the duty cycle times the input.[^5]**"
+  },
+  "analogy": {
+   "text": "A buck converter works like a step-down transformer, but for DC. The volts go down, the amps go up, and the power stays nearly the same. The duty cycle plays the part of the turns ratio. So a buck feeding 5 V at 2 A from 24 V takes well under 2 A in.",
+   "breaks": "A transformer works only on AC, and its windings fix its ratio. A buck works on DC, and you change its ratio just by changing the duty cycle, even while it runs. Its output also carries a small ripple at the switching rate."
+  },
+  "practice": {
+   "text": "**Safety first:** isolate a converter before you work on it. Its capacitors can stay charged after the supply is off. Give them time to discharge, then prove them dead with a meter.\n\n- Pick the converter. Lower volts out: a buck. Higher: a boost. Either, or the other way up: a buck-boost.[^21]\n- Work out the duty cycle. Buck: D = Vout ÷ Vin. Boost: D = 1 − Vin ÷ Vout.\n- Work out the power the load takes: P = V × I.\n- Divide by the efficiency to get the power taken in. Typical converters run at 70% to 95%.[^3]\n- The heat in the converter is the power in, less the power out.\n- The current taken in is the power in divided by the supply volts.\n\n**Rules of thumb:** a buck at 50% gives half the input.[^6] A boost at 50% doubles it.[^16] A basic buck-boost at 50% gives the same size, the other way up. A buck that steps the voltage well down takes far fewer amps in than it gives out. A higher switching rate allows a smaller coil and capacitor. It also brings more switching loss and more electrical noise.[^22]\n\n**Worked example:** a 24 V battery must feed a 5 V control board that takes 2 A. The buck is 90% efficient, inside the usual range.\n1. Find the duty cycle: D = 5 ÷ 24 = 0.21.\n2. Find the load's power: P = 5 × 2 = 10 W.\n3. Find the power taken in: P = 10 ÷ 0.9 = 11.1 W.\n4. Find the heat in the converter: 11.1 − 10 = 1.1 W.\n5. Find the current taken from the battery. In the P = IV triangle, cover I: P sits over V, so divide: I = 11.1 ÷ 24 = 0.46 A.\nA series resistor would drop the other 19 V at the full 2 A. That is 19 × 2 = 38 W of heat, against 1.1 W.\n\n**Common mistakes**\n- Using the buck rule on a boost. A boost's output is never below its input.[^16]\n- Forgetting that a basic buck-boost's output is negative.\n- Putting D in as a percentage. Use 0.21, not 21.\n- Expecting the input current to match the output current. Power in and out are nearly equal. So a buck that steps well down takes fewer amps in than it gives out.\n- Thinking the duty cycle sets the current. It sets the voltage. The load sets the current."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-dcdc"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Advantages of Switching Regulators Over Linear Regulation | Analog Devices",
+    "url": "https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html",
+    "quote": "However, imagine a 5V load at 10A from a DC source of 10V. In this scenario, the power loss through the resistor is 50W, with a conversion efficiency of only 50%."
+   },
+   {
+    "n": 2,
+    "title": "Activity: DC-DC Boost Converter - ADALM1000 [Analog Devices Wiki]",
+    "url": "https://wiki.analog.com/university/courses/alm1k/circuits1/alm-cir-15a",
+    "quote": "The following are screenshots show the output voltage at 20% duty cycle(expected output of 6.25V) and 80% duty cycle(expected output of 25V)."
+   },
+   {
+    "n": 3,
+    "title": "DC–DC Power Converters - Erickson - Major Reference Works - Wiley Online Library",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1002/047134608X.W5808.pub2",
+    "quote": "The ideal dc–dc converter exhibits 100% efficiency; in practice, efficiencies of 70% to 95% are typically obtained."
+   },
+   {
+    "n": 4,
+    "title": "Advantages of Switching Regulators Over Linear Regulation | Analog Devices",
+    "url": "https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html",
+    "quote": "When ON, a switch drops very little voltage across it, and when OFF, it passes very little or no current. As a result, the power dissipated is low in either condition."
+   },
+   {
+    "n": 5,
+    "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+    "quote": "The series of square wave pulses is filtered and provides a DC output voltage that is equal to the peak pulse amplitude multiplied times the duty cycle (duty cycle is defined as the switch ON time divided by the total period)."
+   },
+   {
+    "n": 6,
+    "title": "Activity: Buck Converter Basics [Analog Devices Wiki]",
+    "url": "https://wiki.analog.com/university/courses/electronics/buck_converter_basics",
+    "quote": "So for a 50% duty cycle, the output voltage is half of the input voltage."
+   },
+   {
+    "n": 7,
+    "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+    "quote": "Put simply, the feedback loop adjusts (corrects) the output voltage by changing the ON time of the switching element in the converter."
+   },
+   {
+    "n": 8,
+    "title": "8.4: Switching Regulators - Engineering LibreTexts",
+    "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/08:_Voltage_Regulation/8.04:_Switching_Regulators",
+    "quote": "Some way of smoothing out the pulses into a constant DC level is needed. One way to do this is through an inductor/capacitor arrangement."
+   },
+   {
+    "n": 9,
+    "title": "How to Apply DC-to-DC Step-Up (Boost) Regulators Successfully | Analog Devices",
+    "url": "https://www.analog.com/media/en/technical-documentation/application-notes/AN-1132.pdf",
+    "quote": "When charging, the inductor acts as a load and stores energy; when discharging, it acts as an energy source."
+   },
+   {
+    "n": 10,
+    "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+    "quote": "because the current in an inductor can not change instantly, the voltage across the inductor will adjust to hold the current constant."
+   },
+   {
+    "n": 11,
+    "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+    "quote": "As explained, the current through the inductor ramps up when the switch is on, and ramps down when the switch is off. The DC load current from the regulated output is the average value of the inductor current."
+   },
+   {
+    "n": 12,
+    "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+    "quote": "In most Buck regulator applications, the inductor current never drops to zero during full-load operation (this is defined as continuous mode operation)."
+   },
+   {
+    "n": 13,
+    "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+    "quote": "The most commonly used switching converter is the Buck, which is used to down-convert a DC voltage to a lower DC voltage of the same polarity."
+   },
+   {
+    "n": 14,
+    "title": "DC to DC Buck Converter Tutorial & Diagram | Analog Devices",
+    "url": "https://www.analog.com/en/resources/technical-articles/dc-to-dc-buck-converter-tutorial.html",
+    "quote": "In a steady-state operating condition, the average voltage across the inductor over the entire switching cycle is zero."
+   },
+   {
+    "n": 15,
+    "title": "Switching regulator fundamentals (Rev. C) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/snva559c/snva559c.pdf",
+    "quote": "Whenever the switch is on, the input voltage is forced across the inductor which causes the current through it to increase (ramp up)."
+   },
+   {
+    "n": 16,
+    "title": "Activity: DC-DC Boost Converter - ADALM1000 [Analog Devices Wiki]",
+    "url": "https://wiki.analog.com/university/courses/alm1k/circuits1/alm-cir-15a",
+    "quote": "the average output voltage is always equal or larger than the input voltage, a basic property of a boost converter, and at a 50% duty cycle, the output voltage is double the input voltage."
+   },
+   {
+    "n": 17,
+    "title": "Jumping into Boost, Inverter, and Flyback Cases: Part 5 of 6 - The Engineering Mind - EZ Blogs - EngineerZone — Analog Devices",
+    "url": "https://ez.analog.com/ez-blogs/b/engineering-mind/posts/exploring-dcm-and-ccm-in-smps-jumping-into-boost-inverter-and-flyback-cases-part-5-of-6",
+    "quote": "In solving the equation, Vout = Vin/(1-d), which gives Vout > Vin."
+   },
+   {
+    "n": 18,
+    "title": "DC–DC Power Converters - Erickson - Major Reference Works - Wiley Online Library",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1002/047134608X.W5808.pub2",
+    "quote": "In the buck-boost converter, the switch alternately connects the inductor across the power input and output voltages. This converter inverts the polarity of the voltage and can either increase or decrease the voltage magnitude."
+   },
+   {
+    "n": 19,
+    "title": "Jumping into Boost, Inverter, and Flyback Cases: Part 5 of 6 - The Engineering Mind - EZ Blogs - EngineerZone — Analog Devices",
+    "url": "https://ez.analog.com/ez-blogs/b/engineering-mind/posts/exploring-dcm-and-ccm-in-smps-jumping-into-boost-inverter-and-flyback-cases-part-5-of-6",
+    "quote": "We get Vout = -Vin*d/(1-d)."
+   },
+   {
+    "n": 20,
+    "title": "DC to DC Buck Converter Tutorial & Diagram | Analog Devices",
+    "url": "https://www.analog.com/en/resources/technical-articles/dc-to-dc-buck-converter-tutorial.html",
+    "quote": "From the derivations for the boost, buck, and inverter (flyback), it can be seen that changing the duty cycle controls the steady-state output with respect to the input voltage."
+   },
+   {
+    "n": 21,
+    "title": "DC–DC Power Converters - Erickson - Major Reference Works - Wiley Online Library",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1002/047134608X.W5808.pub2",
+    "quote": "Basic converter circuits can reduce the voltage (buck converter), increase the voltage (boost converter) or both (buck-boost, Cuk, and SEPIC converters)."
+   },
+   {
+    "n": 22,
+    "title": "Understanding How a Voltage Regulator Works | Analog Devices",
+    "url": "https://www.analog.com/en/resources/technical-articles/how-voltage-regulator-works.html",
+    "quote": "Higher switching frequencies mean the voltage regulator can use smaller inductors and capacitors. It also means higher switching losses and greater noise in the circuit."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: converter -->\n<style>\n/* The converter bench's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ts { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 600; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 24px; font-weight: 800; fill: var(--k-ink); }\n#scene .trule { font-size: 19px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tlet { font-size: 28px; font-weight: 800; fill: var(--k-ink); }\n#scene .pill { fill: var(--k-bg); }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .wire.on { stroke: var(--k-accent2); stroke-width: 3.4; }\n#scene .lead { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .warm { fill: var(--k-fill2); }\n#scene .glow { fill: var(--k-fill2); }\n#scene .heatw { fill: none; stroke: var(--k-amber-line); stroke-width: 2.4; stroke-linecap: round; }\n#scene .lampx { stroke: var(--k-ink); stroke-width: 2.2; stroke-linecap: round; }\n#scene .solid { fill: var(--k-ink); }\n#scene .hollow { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; stroke-linejoin: round; }\n#scene .sym { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }\n#scene .sym.on { stroke: var(--k-accent2); stroke-width: 3; }\n#scene .symf { fill: var(--k-ink); }\n#scene .symf.on { fill: var(--k-accent2); }\n#scene .node { fill: var(--k-ink); }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .arr { fill: var(--k-accent); }\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .tick { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .curve { fill: none; stroke: var(--k-accent2); stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }\n#scene .curve2 { fill: none; stroke: var(--k-accent); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }\n#scene .faint { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 5 4; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n#scene .hold { stroke: var(--k-accent); stroke-width: 1.6; stroke-dasharray: 6 4; }\n#scene .opt { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .cursor { stroke: var(--k-accent2); stroke-width: 1.6; }\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .cover { fill: var(--k-accent2); }\n#scene .halo { stroke: var(--k-bg); stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }\n#scene .avg { stroke: var(--k-ink); stroke-width: 1.8; stroke-dasharray: 7 5; }\n#scene .curve3 { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-linejoin: round; }\n#scene .capp { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: butt; }\n#scene .capp.on { stroke: var(--k-accent2); }\n#scene .res.on { stroke: var(--k-accent2); stroke-width: 3; }\n#scene .coil { fill: none; stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }\n#scene .coil.on { stroke: var(--k-accent2); stroke-width: 3.2; }\n#scene .wire.bad { stroke: var(--k-warn); stroke-width: 3.4; }\n#scene .band { fill: var(--k-fill2); fill-opacity: 0.55; }\n#scene .seg { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }\n#scene .tri2 { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-linejoin: round; }\n#scene .motor { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n/* Lit parts (12 Dec): a wide pale band behind each lit wire and part, the heavier line on top. */\n#scene .lith { fill: none; stroke: var(--k-fill1); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }\n#scene .lithf { fill: var(--k-fill1); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The converter bench: Module 11's canvas for lessons i5 and i6 (Electronics and power electronics) =====\n   Switches, a coil and a scope. Five circuits, each over a scope whose playhead sweeps it; the parts carrying\n   current at the playhead's moment light up, and a switch is drawn closed while it is on.\n   DC-DC (four switching cycles on the scope, slowed right down): the buck (24 V in: switch, diode from the negative\n   line, series coil, capacitor and load; Vout = D × Vin), the boost (5 V in: the coil on the input side, the switch\n   across the line, a diode to the output; Vout = Vin ÷ (1 − D)) and the buck-boost (24 V in: the coil across the\n   line, the diode reversed, the output the other way up; Vout = −Vin × D ÷ (1 − D)). Traces: the pulses after the\n   switch (the buck's dashed average), the coil's current (its shape: up while the switch is on, down while off),\n   and the output voltage, nearly steady.\n   Inverters (two cycles at 50 Hz on the scope): an H-bridge of four IGBTs (drawn as switches) on a 540 V DC supply\n   with a motor winding across the middle, and one inverter leg (two switches, its output to the winding, which\n   returns to the middle of the DC supply). The scope shows the sine the control circuit wants against a fast\n   triangle (or a flat level for a fixed duty), the leg's pulses (each as high as the DC supply), each pulse's average\n   joined into a line, and the motor current smoothing into a near-sine with a small ripple. Optional gate traces\n   show the dead time; one leg can be shown shorted plus to minus.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file). Sliders take {min, max, step, value}:\n     D       the duty cycle in % (default 10 to 90 in 5 steps, opening on 50)\n     m       inverter: how far the pulse widths swing, in % (default 0 to 100 in 5 steps, opening on 60: widths 20 to 80 %)\n     fo      inverter: the output frequency in Hz, how often the pattern repeats (default 10 to 100 in 5 steps, opening 50)\n   and plain numbers: Vin (buck and buck-boost input, default 24 V), VinB (boost input, default 5 V), Vdc (the\n   inverter's DC supply, default 540 V: a three-phase bridge on 400 V), fc (the drawn pulse rate in Hz, default 600:\n   12 pulses each 50 Hz cycle, far fewer than a real drive's), tau (the winding's L ÷ R in ms, default 15.9).\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     topo       'buck' (default) | 'boost' | 'buckboost' | 'hbridge' | 'leg'\n     D, m, fo   set on entering the step (left out: kept as they were)\n     controls   what Dan may use (two sliders at most): any of 'D', 'm', 'fo', 'topo' (Buck / Boost / Buck-boost),\n                'pair' (H-bridge, manual: which switches are on). Defaults: DC-DC ['D']; leg ['m'] (['D'] with pwm\n                'fixed'); H-bridge ['pair'] when manual, else ['fo']. The first step must show at least one control.\n     readouts   the card's readouts (they show \"?\" while a question is open): DC-DC 'Vout' (output voltage, by the\n                rule); inverter 'Dat' (the duty of the pulse at the marked moment), 'avg' (its average, D × Vdc, from\n                the DC minus), 'swing' (that average above or below the middle, Vdc ÷ 2), 'n' (pulses in each cycle).\n                Default none. (The DC-DC traces' scales fit each duty: a round figure above the largest voltage.)\n     rule       a rule line above the scope with this step's numbers put in (its result is a readout): 'buck'\n                (Vout = D × Vin), 'boost' (Vout = Vin ÷ (1 − D)), 'buckboost' (Vout = −Vin × D ÷ (1 − D)), 'leg'\n                (average = D × Vdc, at the marked moment). While a question is open: the rule alone with \"= ?\".\n     scope      false: the circuit alone (a short picture). 'ask': the scope hides only while a question is open (so\n                the pulses' width cannot give D away), then shows. Default true.\n     hold       DC-DC: where the playhead rests while a question is open or motion is off (the still pictures):\n                'on' (default: the middle of the switch's on-time) | 'off' (the middle of its off-time, when the coil's\n                current loops round through the diode and the load)\n     still      true: the playhead stays at its resting point (DC-DC: `hold`; inverters: `at`), a frozen moment, so a\n                step can show the switch on without showing what happens when it opens. Default false: it sweeps.\n     inverter keys:\n     drive      H-bridge: 'manual' (a pair stays on, chosen by `pair`), 'square' (it swaps every half-cycle, no change\n                of width: the winding gets a square wave and its current zigzags) or 'spwm' (default: the widths follow a\n                sine, plus and minus the DC supply)\n     pair       H-bridge, manual: 'a' (top left and bottom right: current left to right through the winding, default)\n                | 'b' (top right and bottom left: right to left)\n     pwm        leg: 'sine' (default: sinusoidal PWM, sine against triangle) | 'fixed' (every pulse the same width, D:\n                a flat level against the triangle)\n     three      leg: true draws three legs (six switches) feeding a motor's U, V and W, and the three sines 120° apart\n     gates      leg: true shows the two gate signals (top, bottom) in place of the sine and triangle, with the dead time\n                after each change drawn wider than real so it can be seen; the playhead opens both switches there\n     avgs       true: each pulse's average drawn as a short bar, joined by a line (default false)\n     current    true: the motor current drawn over the pulses (shape only, no scale) (default false)\n     at         the marked moment in ms (0 to 40): the readouts read its pulse, which is shaded when `at` is set or a\n                'Dat', 'avg' or 'swing' readout or question is on the step (default 5, the top of\n                the sine at 50 Hz; 0 or 10 a zero crossing, 15 the bottom). The playhead rests there while a question\n                is open or motion is off.\n     short      true: both switches of one leg on at once, the DC supply shorted plus to minus, drawn red with a warning\n     ask        what the open question asks, shown as \"?\" (all readouts show \"?\" too): DC-DC 'Vout' (the output trace,\n                the average line and the scales' figures hide; for a boost or buck-boost the pulses hide too) | 'iL'\n                (the coil current hides) | 'pulses'; inverter 'avg' | 'Dat' | 'swing' (the averages hide; the marked\n                pulse stays shaded) | 'current' (the current hides) | 'dir' (the winding's current arrow hides) |\n                'short' (the short's path and warning hide); any slider's id hides that slider.\n   Fitting a laptop (about 650 px): the picture is about 560 × 400 with the scope (DC-DC three traces, inverters two),\n   about 560 × 180 without; with the scope show two controls and one row of readouts at most.\n   Lit parts (12 Dec, after review): in the app --k-accent2 resolves to the ink colour, so a heavier line alone shows\n   nothing. Every lit wire, coil, closed switch, conducting diode, capacitor and load gets a wide pale band in --k-fill1\n   drawn behind it (a 17-unit stroke under wires, coils and closed switch blades; a rounded box behind a diode, the\n   capacitor and the load), with the heavier --k-accent2 line on top. Only the real path lights: in the boost and the\n   buck-boost, while the switch is on, the capacitor alone feeds the load, so the run from the diode to the capacitor\n   is dark; in the buck, the run from the switch to the diode's node is dark while the coil's current loops round. The bands live in one group drawn first, so they\n   never cover a symbol. This holds for the inverters too (W, blade, coilH, capV); a shorted path stays red, unbanded.\n   The inverter traces are thinned before drawing (Ramer-Douglas-Peucker, within 0.15 units of every sample): the same\n   picture with far fewer points, so a lesson's still guide stays under the 250 KB document limit (i6, 12 Dec). The\n   DC-DC traces are drawn unthinned, as before.\n*/\nconst CANVAS = (function () {\n  var NP = 4, NDC = 400;          // DC-DC: four switching cycles, 400 samples\n  var TW = 40, DT = 0.02;         // inverters: 40 ms (two cycles at 50 Hz), sampled every 0.02 ms\n  var PLAY_DC = 8, PLAY_INV = 12; // seconds the playhead takes to cross (drawing pace only)\n  var RIP = 1.44;                 // the coil current's ripple: R × T ÷ L, so the current never falls to zero at 10 %\n  var DEAD = 0.08;                // the dead time drawn, as a share of a pulse period (far wider than real)\n\n  var cfg, card, svg, art, anim, last = null;\n  var C = {}, RO = {};\n  var tcur = 0;\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  // The circuit: the Converter choice holds the DC-DC three; an inverter comes from the step's state (or p.inv in a check:\n  // 'hbridge', 'leg', or 'dc' to read the choice alone).\n  function topoOf(p) {\n    var st = p.inv ? (p.inv === 'dc' ? '' : p.inv) : S().topo;\n    if (st === 'hbridge' || st === 'leg') return st;\n    return ['buck', 'boost', 'buckboost'].indexOf(p.topo) >= 0 ? p.topo : 'buck';\n  }\n  function isDC(t) { return t === 'buck' || t === 'boost' || t === 'buckboost'; }\n  function quiet() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('k-testing'); }\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function polyline(pts) { return pts.map(function (q, i) { return (i ? 'L' : 'M') + r1(q[0]) + ' ' + r1(q[1]); }).join(''); }\n  // The inverter traces are sampled far finer than they are drawn (2000 samples across a 410-unit scope), so each one\n  // keeps only the points it needs to stay within 0.15 units of every sample (Ramer-Douglas-Peucker): a flat run keeps\n  // its ends, a jump keeps both sides. The picture looks the same and a dossier still of a step stays small. The DC-DC\n  // traces (400 samples) are drawn as they were.\n  function thin(pts, eps) {\n    var n = pts.length;\n    if (n < 3) return pts;\n    var keep = new Array(n), stack = [[0, n - 1]];\n    keep[0] = keep[n - 1] = true;\n    while (stack.length) {\n      var s = stack.pop(), i0 = s[0], i1 = s[1], a = pts[i0], b = pts[i1];\n      var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1e-9, best = -1, at = -1;\n      for (var i = i0 + 1; i < i1; i++) {\n        var d = Math.abs(dy * (pts[i][0] - a[0]) - dx * (pts[i][1] - a[1])) / L;\n        if (d > best) { best = d; at = i; }\n      }\n      if (best > eps) { keep[at] = true; stack.push([i0, at], [at, i1]); }\n    }\n    return pts.filter(function (q, i) { return keep[i]; });\n  }\n  function invLine(pts) { return polyline(thin(pts, 0.15)); }\n  function num(v) { return String(+(+v).toPrecision(3)).replace('-', '−'); }\n  function vfmt(v) { var a = Math.abs(v) < 0.05 ? 0 : v; return K.fmt(a, { decimals: Math.abs(a) < 100 && Math.abs(a - Math.round(a)) > 0.05 ? 1 : 0 }) + ' V'; }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 36;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 8), 'text-anchor': 'middle' }, text);\n  }\n  function head(g, x, y, ang, size, cls) {\n    var c = Math.cos(ang), sn = Math.sin(ang), L = size * 1.5, Wd = size * 0.8;\n    add(g, 'path', { class: cls || 'arr', d: 'M' + r1(x) + ' ' + r1(y) + 'L' + r1(x - L * c - Wd * sn) + ' ' + r1(y - L * sn + Wd * c) + 'L' + r1(x - L * c + Wd * sn) + ' ' + r1(y - L * sn - Wd * c) + 'Z' });\n  }\n\n  // ================= the model =================\n  function nice(x) { var e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; }\n  function vout(t, D) { return t === 'boost' ? cfg.VinB / (1 - D) : t === 'buckboost' ? -cfg.Vin * D / (1 - D) : cfg.Vin * D; }\n  function atOf(p) { return p.at != null ? +p.at : S().at != null ? +S().at : 5; }\n  function pwmOf(p) { return p.pwm || S().pwm || 'sine'; }\n  // The duty of the pulse at the marked moment: the reference at the middle of that pulse period.\n  function dutyAt(p) {\n    var Tc = 1000 / cfg.fc, tc = Math.round(atOf(p) / Tc) * Tc;\n    return pwmOf(p) === 'fixed' ? +p.D / 100 : 0.5 + 0.5 * (+p.m / 100) * Math.sin(2 * Math.PI * (+p.fo) * tc / 1000);\n  }\n  function solve(p) {\n    var D = +p.D / 100, t = topoOf(p), Dat = dutyAt(p);\n    return { Vout: vout(t === 'boost' || t === 'buckboost' ? t : 'buck', D), Dat: Dat, avg: Dat * cfg.Vdc, swing: Dat * cfg.Vdc - cfg.Vdc / 2, n: cfg.fc / (+p.fo) };\n  }\n  // DC-DC over NP switching cycles: the switch, the voltage after it, the coil's current (its own scale, average 1)\n  // and the output's small ripple (its own scale, −1 to 1).\n  function simDC(t, D) {\n    var r = t === 'boost' ? RIP * D * (1 - D) * (1 - D) : t === 'buckboost' ? RIP * (1 - D) * (1 - D) : RIP * (1 - D), out = [], vo = vout(t, D), vin = t === 'boost' ? cfg.VinB : cfg.Vin;\n    var q = 0, qs = [];\n    var SP = NDC / NP, Dn = Math.round(D * SP);   // samples a cycle, and how many of them the switch is on\n    for (var k = 0; k <= NDC; k++) {\n      var x = k / SP, kk = k % SP, u = kk / SP, on = kk < Dn;\n      if (k === NDC) { u = 1; on = false; }\n      var iL = on ? 1 - r / 2 + r * u / D : 1 + r / 2 - r * (u - D) / (1 - D);\n      var ic = t === 'buck' ? iL - 1 : on ? -1 : D / (1 - D);   // what the capacitor takes, in shape\n      if (k) q += ic;\n      qs.push(q);\n      out.push({ x: x, on: on, vx: t === 'buck' ? (on ? vin : 0) : t === 'boost' ? (on ? 0 : vo) : (on ? vin : vo), iL: iL });\n    }\n    var mean = qs.reduce(function (a, b) { return a + b; }, 0) / qs.length, mx = 0;\n    qs.forEach(function (v) { mx = Math.max(mx, Math.abs(v - mean)); });\n    out.forEach(function (o, k) { o.rip = mx > 0 ? (qs[k] - mean) / mx : 0; });\n    return out;\n  }\n  // The inverter over TW ms: the reference(s), the triangle, the leg's switch states and pulses, the motor current.\n  function simInv(p, s) {\n    var hb = topoOf(p) === 'hbridge', drive = hb ? (s.drive || 'spwm') : 'leg', fixed = !hb && pwmOf(p) === 'fixed';\n    var m = +p.m / 100, fo = +p.fo, D = +p.D / 100, Tc = 1000 / cfg.fc, w = 2 * Math.PI * fo / 1000, n = Math.round(TW / DT), dl = Math.round(DEAD * Tc / DT);\n    var cmpOf = function (t) {\n      if (hb && drive === 'manual') return (s.pair || 'a') === 'a';\n      if (hb && drive === 'square') return Math.sin(w * t) >= 0;\n      var u = t / Tc - Math.round(t / Tc), tri = 4 * Math.abs(u) - 1;\n      return (fixed ? 2 * D - 1 : m * Math.sin(w * t)) > tri;\n    };\n    var i = 0, warm = 3 * n, out = [], cm = [];\n    for (var k = -warm; k <= n; k++) {\n      var t = k * DT, c = cmpOf(t), v = hb ? (c ? 1 : -1) : (c ? 0.5 : -0.5);\n      i += (v - i) * DT / cfg.tau;\n      if (k < 0) continue;\n      var u2 = t / Tc - Math.round(t / Tc);\n      cm.push(c);\n      out.push({ t: t, c: c, i: i, ref: fixed ? 2 * D - 1 : m * Math.sin(w * t), tri: 4 * Math.abs(u2) - 1 });\n    }\n    var mx = 0; out.forEach(function (q) { mx = Math.max(mx, Math.abs(q.i)); });\n    out.forEach(function (q, k) {\n      q.i = mx > 0 ? q.i / mx : 0;\n      var before = k >= dl ? cm[k - dl] : cmpOf(q.t - dl * DT);\n      q.top = q.c && before; q.bot = !q.c && !before;\n    });\n    return out;\n  }\n\n  // ================= the symbols =================\n  // Lit parts carry a wide pale band in --k-fill1 drawn behind them (the halo group HG, the picture's first child), with\n  // the heavier --k-accent2 line on top. In the app --k-accent2 is the ink colour, so the band is what shows the current.\n  var HG = null;\n  function band(d) { if (HG) add(HG, 'path', { class: 'lith', d: d }); }\n  function bandBox(x, y, w, h, rx) { if (HG) add(HG, 'rect', { class: 'lithf', x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: rx == null ? 10 : rx }); }\n  function coilH(g, x0, x1, y, lit) {   // a coil (IEC: humps) along a horizontal wire\n    var n = 4, rr = (x1 - x0) / (2 * n), d = 'M' + x0 + ' ' + y;\n    for (var k = 0; k < n; k++) d += 'a' + rr + ' ' + rr + ' 0 0 1 ' + 2 * rr + ' 0';\n    if (lit) band(d);\n    add(g, 'path', { class: 'coil' + (lit ? ' on' : ''), d: d });\n  }\n  function coilV(g, x, y0, y1, lit) {\n    var n = 4, rr = (y1 - y0) / (2 * n), d = 'M' + x + ' ' + y0;\n    for (var k = 0; k < n; k++) d += 'a' + rr + ' ' + rr + ' 0 0 1 0 ' + 2 * rr;\n    if (lit) band(d);\n    add(g, 'path', { class: 'coil' + (lit ? ' on' : ''), d: d });\n  }\n  // A switch (a make contact): pivot to contact along a line; open, the blade lifts off.\n  function blade(g, ax, ay, bx, by, closed, cls) {\n    add(g, 'circle', { class: 'term', cx: ax, cy: ay, r: 3.5 });\n    add(g, 'circle', { class: 'term', cx: bx, cy: by, r: 3.5 });\n    var L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, ang = 0.5;\n    var ex = closed ? bx : ax + L * (ux * Math.cos(ang) + uy * Math.sin(ang)), ey = closed ? by : ay + L * (uy * Math.cos(ang) - ux * Math.sin(ang));\n    if (closed && / on\\b/.test(cls || '')) band('M' + ax + ' ' + ay + 'L' + bx + ' ' + by);\n    add(g, 'line', { class: cls || 'wire', x1: ax, y1: ay, x2: r1(ex), y2: r1(ey) });\n  }\n  function diodeAt(g, x, y, ang, lit) {   // a diode whose current flows along ang (radians), centred on (x, y)\n    var c = Math.cos(ang), s = Math.sin(ang), h = 13, w = 14;\n    var P = function (a, b) { return r1(x + a * c - b * s) + ' ' + r1(y + a * s + b * c); };\n    if (lit) bandBox(x - 24, y - 24, 48, 48);\n    add(g, 'path', { class: 'symf' + (lit ? ' on' : ''), d: 'M' + P(-h, -w) + 'L' + P(-h, w) + 'L' + P(h, 0) + 'Z' });\n    add(g, 'path', { class: 'sym' + (lit ? ' on' : ''), d: 'M' + P(h, -16) + 'L' + P(h, 16) });\n  }\n  function cell(g, x, y, label) {\n    add(g, 'line', { class: 'plate', x1: x - 18, y1: y - 6, x2: x + 18, y2: y - 6, 'stroke-width': 2.4 });\n    add(g, 'line', { class: 'plate', x1: x - 9, y1: y + 6, x2: x + 9, y2: y + 6, 'stroke-width': 6 });\n    add(g, 'text', { class: 'tb', x: x + 24, y: y + 6 }, label);\n  }\n  function capV(g, x, y, lit, flip) {\n    if (lit) bandBox(x - 22, y - 13, 44, 26, 8);\n    add(g, 'line', { class: 'capp' + (lit ? ' on' : ''), x1: x - 16, y1: y - 6, x2: x + 16, y2: y - 6 });\n    add(g, 'line', { class: 'capp' + (lit ? ' on' : ''), x1: x - 16, y1: y + 6, x2: x + 16, y2: y + 6 });\n    add(g, 'text', { class: 'tb', x: x - 22, y: flip ? y + 24 : y - 8, 'text-anchor': 'end' }, '+');\n  }\n  function W(g, d, lit, bad) { if (lit && !bad) band(d); add(g, 'path', { class: 'wire' + (bad ? ' bad' : lit ? ' on' : ''), d: d }); }\n  function node(g, x, y) { add(g, 'circle', { class: 'node', cx: x, cy: y, r: 3.6 }); }\n\n  // ================= the DC-DC circuits =================\n  function drawDCcircuit(g, t, p, o, ask, on) {\n    var T = 40, B = 150, M = 95, vin = t === 'boost' ? cfg.VinB : cfg.Vin, lit = !ask || ask === 'Vout';\n    var A = lit && on, F = lit && !on;   // the switch's path, the diode's path\n    var vinL = num(vin) + ' V';\n    if (t === 'buck') {\n      cell(g, 40, M, vinL);\n      W(g, 'M40 ' + (M - 6) + 'V' + T + 'H92', A); W(g, 'M128 ' + T + 'H170', A); W(g, 'M170 ' + T + 'H200', A || F); W(g, 'M290 ' + T + 'H450V' + (M - 28), lit);\n      W(g, 'M450 ' + (M + 28) + 'V' + B + 'H170', lit); W(g, 'M170 ' + B + 'H40V' + (M + 6), A);\n      W(g, 'M170 ' + T + 'V' + (M - 13) + 'M170 ' + (M + 13) + 'V' + B, F);\n      blade(g, 92, T, 128, T, on, 'wire' + (A ? ' on' : ''));\n      diodeAt(g, 170, M, -Math.PI / 2, F);\n      coilH(g, 200, 290, T, lit);\n      W(g, 'M360 ' + T + 'V' + (M - 6) + 'M360 ' + (M + 6) + 'V' + B, lit); capV(g, 360, M, lit);\n      node(g, 170, T); node(g, 170, B); node(g, 360, T); node(g, 360, B);\n      add(g, 'text', { class: 'tm', x: 110, y: T - 20, 'text-anchor': 'middle' }, 'switch');\n      add(g, 'text', { class: 'tm', x: 184, y: M + 6 }, 'diode');\n      add(g, 'text', { class: 'tm', x: 245, y: T - 20, 'text-anchor': 'middle' }, 'coil');\n    } else if (t === 'boost') {\n      cell(g, 40, M, vinL);\n      W(g, 'M40 ' + (M - 6) + 'V' + T + 'H80', lit); W(g, 'M170 ' + T + 'H190', lit);\n      W(g, 'M190 ' + T + 'V60', A); W(g, 'M190 96V' + B, A);\n      W(g, 'M190 ' + T + 'H222', F); W(g, 'M250 ' + T + 'H340', F); W(g, 'M340 ' + T + 'H430V' + (M - 28), lit); W(g, 'M430 ' + (M + 28) + 'V' + B + 'H340', lit); W(g, 'M340 ' + B + 'H190', F); W(g, 'M190 ' + B + 'H40V' + (M + 6), lit);\n      coilH(g, 80, 170, T, lit);\n      blade(g, 190, 96, 190, 60, on, 'wire' + (A ? ' on' : ''));\n      diodeAt(g, 236, T, 0, F);\n      W(g, 'M340 ' + T + 'V' + (M - 6) + 'M340 ' + (M + 6) + 'V' + B, lit); capV(g, 340, M, lit);\n      node(g, 190, T); node(g, 190, B); node(g, 340, T); node(g, 340, B);\n      add(g, 'text', { class: 'tm', x: 125, y: T - 20, 'text-anchor': 'middle' }, 'coil');\n      add(g, 'text', { class: 'tm', x: 176, y: 84, 'text-anchor': 'end' }, 'switch');\n      add(g, 'text', { class: 'tm', x: 236, y: T + 30, 'text-anchor': 'middle' }, 'diode');\n    } else {\n      cell(g, 40, M, vinL);\n      W(g, 'M40 ' + (M - 6) + 'V' + T + 'H92', A); W(g, 'M128 ' + T + 'H170', A);\n      W(g, 'M170 ' + T + 'V' + 52, lit); W(g, 'M170 ' + 138 + 'V' + B, lit);\n      W(g, 'M170 ' + T + 'H216', F); W(g, 'M244 ' + T + 'H340', F); W(g, 'M340 ' + T + 'H430V' + (M - 28), lit); W(g, 'M430 ' + (M + 28) + 'V' + B + 'H340', lit); W(g, 'M340 ' + B + 'H170', F); W(g, 'M170 ' + B + 'H40V' + (M + 6), A);\n      blade(g, 92, T, 128, T, on, 'wire' + (A ? ' on' : ''));\n      coilV(g, 170, 52, 138, lit);\n      diodeAt(g, 230, T, Math.PI, F);\n      W(g, 'M340 ' + T + 'V' + (M - 6) + 'M340 ' + (M + 6) + 'V' + B, lit); capV(g, 340, M, lit, true);\n      node(g, 170, T); node(g, 170, B); node(g, 340, T); node(g, 340, B);\n      add(g, 'text', { class: 'tm', x: 110, y: T - 20, 'text-anchor': 'middle' }, 'switch');\n      add(g, 'text', { class: 'tm', x: 186, y: M + 6 }, 'coil');\n      add(g, 'text', { class: 'tm', x: 230, y: T + 30, 'text-anchor': 'middle' }, 'diode');\n    }\n    var xl = t === 'buck' ? 450 : 430;\n    if (lit) bandBox(xl - 17, M - 34, 34, 68, 8);\n    add(g, 'rect', { class: 'res' + (lit ? ' on' : ''), x: xl - 11, y: M - 28, width: 22, height: 56 });\n    add(g, 'text', { class: 't', x: xl + 20, y: M + 6 }, 'load');\n    add(g, 'text', { class: 't', x: (t === 'buck' ? 360 : 340) + 24, y: M + 6 }, 'C');\n    if (t === 'buckboost') { add(g, 'text', { class: 'tm', x: xl + 20, y: T + 4 }, 'out −'); }\n  }\n  function drawDCscope(g, s, t, p, o, ask, tr, y0, px) {\n    var X0 = 96, X1 = 512, sx = function (x) { return X0 + x / NP * (X1 - X0); }, D = +p.D / 100;\n    // Each trace's scale fits this duty: a round figure above the largest voltage (like a scope's volts per division).\n    var vin = t === 'boost' ? cfg.VinB : cfg.Vin, sc = nice(1.25 * Math.max(t === 'buck' ? vin : 0, Math.abs(o.Vout))), hideV = ask === 'Vout';\n    var lo = t === 'buckboost' ? -sc : 0, hi = t === 'boost' ? sc : vin;\n    var H = 56, gap = 12, y = y0;\n    // 1: the pulses after the switch\n    var sy1 = function (v) { return y + H - 4 - (v - lo) / (hi - lo) * (H - 8); };\n    add(g, 'rect', { class: 'gbox', x: X0, y: y, width: X1 - X0, height: H });\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: y + H / 2 + 6, 'text-anchor': 'end' }, 'pulses');\n    [lo, hi].forEach(function (v) { var yy = r1(sy1(v)); add(g, 'line', { class: 'tick', x1: X1, y1: yy, x2: X1 + 4, y2: yy }); if (!hideV || v === vin) add(g, 'text', { class: 'ts', x: X1 + 7, y: yy + 5 }, num(v)); });\n    if (ask === 'pulses' || (hideV && t !== 'buck')) askTag(g, (X0 + X1) / 2, y + H / 2, 52, '?', 32);\n    else {\n      add(g, 'path', { class: 'curve', d: polyline(tr.map(function (q) { return [sx(q.x), sy1(q.vx)]; })) });\n      if (t === 'buck' && ask !== 'Vout') {\n        var ya = r1(sy1(D * vin));\n        add(g, 'line', { class: 'avg', x1: X0, y1: ya, x2: X1, y2: ya });\n        add(g, 'text', { class: 'ts halo', x: X1 - 6, y: ya - 6, 'text-anchor': 'end' }, 'average');\n      }\n    }\n    var y1 = y + H; y = y1 + gap;\n    // 2: the coil's current (shape only)\n    add(g, 'rect', { class: 'gbox', x: X0, y: y, width: X1 - X0, height: H });\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: y + H / 2 - 3, 'text-anchor': 'end' }, 'coil');\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: y + H / 2 + 15, 'text-anchor': 'end' }, 'current');\n    var imax = 0; tr.forEach(function (q) { imax = Math.max(imax, q.iL); });\n    var sy2 = function (i) { return y + H - 4 - i / Math.max(imax, 1.2) * (H - 8); };\n    add(g, 'line', { class: 'axis', x1: X0, y1: r1(sy2(0)), x2: X1, y2: r1(sy2(0)) });\n    if (ask === 'iL') askTag(g, (X0 + X1) / 2, y + H / 2, 52, '?', 32);\n    else add(g, 'path', { class: 'curve2', d: polyline(tr.map(function (q) { return [sx(q.x), sy2(q.iL)]; })) });\n    var y2 = y + H; y = y2 + gap;\n    // 3: the output voltage, nearly steady\n    var olo = t === 'buckboost' ? -sc : 0, ohi = t === 'buckboost' ? 0 : t === 'buck' ? vin : sc;\n    var sy3 = function (v) { return y + H - 4 - (v - olo) / (ohi - olo) * (H - 8); };\n    add(g, 'rect', { class: 'gbox', x: X0, y: y, width: X1 - X0, height: H });\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: y + H / 2 + 6, 'text-anchor': 'end' }, 'output');\n    [olo, ohi].forEach(function (v) { var yy = r1(sy3(v)); add(g, 'line', { class: 'tick', x1: X1, y1: yy, x2: X1 + 4, y2: yy }); if (!hideV || v === 0 || v === vin) add(g, 'text', { class: 'ts', x: X1 + 7, y: yy + 5 }, num(v)); });\n    if (ask === 'Vout') askTag(g, (X0 + X1) / 2, y + H / 2, 52, '?', 32);\n    else add(g, 'path', { class: 'curve', d: polyline(tr.map(function (q) { return [sx(q.x), sy3(o.Vout) - 2.5 * q.rip]; })) });\n    var y3 = y + H;\n    if (!ask || ask === 'D') {\n      var xc = r1(sx(px));\n      add(g, 'line', { class: 'cursor', x1: xc, y1: y0, x2: xc, y2: y3 });\n    }\n    return y3;\n  }\n\n  // ================= the inverter circuits =================\n  function sw(g, x, y0, y1, closed, lit, bad) { blade(g, x, y1, x, y0, closed, 'wire' + (bad ? ' bad' : lit ? ' on' : '')); }\n  function drawInvCircuit(g, s, p, o, ask, at) {\n    var hb = topoOf(p) === 'hbridge', T = 30, B = 160, M = 95, short = !!s.short && ask !== 'short';\n    var top = at.top, bot = at.bot, manual = hb && (s.drive === 'manual');\n    var curOn = !ask || ask === 'avg' || ask === 'Dat' || ask === 'swing';\n    var dirSign = manual ? ((s.pair || 'a') === 'a' ? 1 : -1) : s.current ? (at.i >= 0 ? 1 : -1) : (at.c ? 1 : -1);\n    cell(g, 40, M, num(cfg.Vdc) + ' V');\n    if (hb) {\n      var xl = 200, xr = 360, aOn = manual ? (s.pair || 'a') === 'a' : top, bOn = manual ? (s.pair || 'a') === 'b' : bot;\n      if (short) { aOn = true; }\n      var tl = aOn, br = aOn && !short, tr2 = bOn && !short, bl = bOn || short;\n      W(g, 'M40 ' + (M - 6) + 'V' + T + 'H' + xl, curOn && (tl || tr2) && !short, false);\n      W(g, 'M' + xl + ' ' + T + 'H' + xr, curOn && tr2 && !short, false);\n      W(g, 'M40 ' + (M + 6) + 'V' + B + 'H' + xl, curOn && (br || bl) && !short, false);\n      W(g, 'M' + xl + ' ' + B + 'H' + xr, curOn && br && !short, false);\n      if (short) { W(g, 'M40 ' + (M - 6) + 'V' + T + 'H' + xl + 'V44', false, true); W(g, 'M40 ' + (M + 6) + 'V' + B + 'H' + xl + 'V146', false, true); }\n      [[xl, tl, bl], [xr, tr2, br]].forEach(function (L, k) {\n        var x = L[0];\n        W(g, 'M' + x + ' ' + T + 'V44M' + x + ' 76V' + M, curOn && L[1] && !short, short && k === 0);\n        W(g, 'M' + x + ' ' + M + 'V114M' + x + ' 146V' + B, curOn && L[2] && !short, short && k === 0);\n        sw(g, x, 44, 76, L[1], curOn && L[1], short && k === 0);\n        sw(g, x, 114, 146, L[2], curOn && L[2], short && k === 0);\n        node(g, x, M); node(g, x, T); node(g, x, B);\n      });\n      W(g, 'M' + xl + ' ' + M + 'H230M330 ' + M + 'H' + xr, curOn && !short, false);\n      coilH(g, 230, 330, M, curOn && !short);\n      add(g, 'text', { class: 'tm', x: 280, y: M + 30, 'text-anchor': 'middle' }, 'motor winding');\n      if (!short) {\n        if (ask === 'dir') askTag(g, 280, M - 32, 52, '?', 30);\n        else if (curOn) { add(g, 'line', { class: 'seg', x1: 262, y1: M - 22, x2: 298, y2: M - 22 }); head(g, dirSign > 0 ? 306 : 254, M - 22, dirSign > 0 ? 0 : Math.PI, 6, 'symf on'); }\n      }\n      add(g, 'text', { class: 'tm', x: xr + 22, y: 64 }, 'IGBTs,');\n      add(g, 'text', { class: 'tm', x: xr + 22, y: 84 }, 'drawn as');\n      add(g, 'text', { class: 'tm', x: xr + 22, y: 104 }, 'switches');\n      if (short) add(g, 'text', { class: 'tw', x: 280, y: M - 22, 'text-anchor': 'middle' }, 'short: + to −');\n      return;\n    }\n    // One leg (or three), returning to the middle of the DC supply.\n    var three = !!s.three, legs = three ? [150, 210, 270] : [170];\n    var lt = curOn && !short && !three && top, lb = curOn && !short && !three && bot;\n    W(g, 'M40 ' + (M - 6) + 'V' + T + 'H' + legs[0], lt, short);\n    W(g, 'M' + legs[0] + ' ' + T + 'H' + (three ? legs[2] : 360), false, false);\n    W(g, 'M40 ' + (M + 6) + 'V' + B + 'H' + legs[0], lb, short);\n    W(g, 'M' + legs[0] + ' ' + B + 'H' + (three ? legs[2] : 360), false, false);\n    legs.forEach(function (x, k) {\n      var tp = short && k === 0 ? true : top, bt = short && k === 0 ? true : bot;\n      if (three && k > 0) { tp = false; bt = false; }\n      W(g, 'M' + x + ' ' + T + 'V44M' + x + ' 76V' + M, k === 0 && lt, short && k === 0);\n      W(g, 'M' + x + ' ' + M + 'V114M' + x + ' 146V' + B, k === 0 && lb, short && k === 0);\n      sw(g, x, 44, 76, tp, curOn && tp && k === 0, short && k === 0);\n      sw(g, x, 114, 146, bt, curOn && bt && k === 0, short && k === 0);\n      node(g, x, M); if (k > 0 || !three) { node(g, x, T); node(g, x, B); }\n      if (three) {\n        add(g, 'line', { class: 'wire', x1: x, y1: M, x2: x + 18, y2: M });\n        add(g, 'circle', { class: 'term', cx: x + 22, cy: M, r: 4 });\n        add(g, 'text', { class: 'tb', x: x + 30, y: M + 6 }, 'UVW'[k]);\n      }\n    });\n    if (three) {\n      add(g, 'circle', { class: 'motor', cx: 420, cy: M, r: 36 });\n      add(g, 'text', { class: 'tb', x: 420, y: M - 2, 'text-anchor': 'middle' }, 'M');\n      add(g, 'text', { class: 'tm', x: 420, y: M + 18, 'text-anchor': 'middle' }, '3~');\n      [['U', -26], ['V', 0], ['W', 26]].forEach(function (q) { add(g, 'circle', { class: 'term', cx: 380, cy: M + q[1], r: 4 }); add(g, 'text', { class: 'tb', x: 372, y: M + q[1] + 6, 'text-anchor': 'end' }, q[0]); });\n      add(g, 'text', { class: 'tm', x: 470, y: 40, 'text-anchor': 'end' }, 'motor');\n      if (short) add(g, 'text', { class: 'tw', x: 360, y: B + 22, 'text-anchor': 'middle' }, 'short: + to −');\n      return;\n    }\n    var xm = 360;\n    W(g, 'M170 ' + M + 'H220', curOn && !short && (top || bot), false); W(g, 'M310 ' + M + 'H' + xm, curOn && !short && (top || bot), false);\n    coilH(g, 220, 310, M, curOn && !short && (top || bot));\n    W(g, 'M' + xm + ' ' + T + 'V' + (62 - 6) + 'M' + xm + ' ' + (62 + 6) + 'V' + (128 - 6) + 'M' + xm + ' ' + (128 + 6) + 'V' + B, false, false);\n    capV(g, xm, 62, false); capV(g, xm, 128, false);\n    node(g, xm, M);\n    add(g, 'text', { class: 'tm', x: xm + 22, y: M + 6 }, 'middle');\n    add(g, 'text', { class: 'tm', x: 265, y: M + 30, 'text-anchor': 'middle' }, 'motor winding');\n    add(g, 'text', { class: 'tm', x: 156, y: 66, 'text-anchor': 'end' }, 'top');\n    add(g, 'text', { class: 'tm', x: 156, y: 136, 'text-anchor': 'end' }, 'bottom');\n    if (!short && (top || bot) && curOn) {\n      if (ask === 'dir') askTag(g, 265, M - 30, 52, '?', 30);\n      else { add(g, 'line', { class: 'seg', x1: 248, y1: M - 22, x2: 284, y2: M - 22 }); head(g, dirSign > 0 ? 292 : 240, M - 22, dirSign > 0 ? 0 : Math.PI, 6, 'symf on'); }\n    }\n    if (short) add(g, 'text', { class: 'tw', x: 258, y: M - 22, 'text-anchor': 'middle' }, 'short: + to −');\n    if (!top && !bot && !short) add(g, 'text', { class: 'ta', x: 265, y: M - 18, 'text-anchor': 'middle' }, 'both off');\n  }\n  function drawInvScope(g, s, p, o, ask, tr, y0, tp) {\n    var hb = topoOf(p) === 'hbridge', X0 = 96, X1 = 506, sx = function (t) { return X0 + t / TW * (X1 - X0); };\n    var Tc = 1000 / cfg.fc, at = atOf(p), tc = Math.round(at / Tc) * Tc, y = y0, manual = hb && s.drive === 'manual';\n    var H1 = 64, H2 = 104, gap = 12;\n    // 1: the sine against the triangle, or the two gate signals\n    if (s.gates && !hb) {\n      add(g, 'rect', { class: 'gbox', x: X0, y: y, width: X1 - X0, height: H1 });\n      add(g, 'text', { class: 'ta', x: X0 - 10, y: y + 20, 'text-anchor': 'end' }, 'top gate');\n      add(g, 'text', { class: 'ta', x: X0 - 10, y: y + 52, 'text-anchor': 'end' }, 'bottom');\n      add(g, 'path', { class: 'curve', d: invLine(tr.filter(function (q, k) { return k % 2 === 0; }).map(function (q) { return [sx(q.t), q.top ? y + 8 : y + 26]; })) });\n      add(g, 'path', { class: 'curve2', d: invLine(tr.filter(function (q, k) { return k % 2 === 0; }).map(function (q) { return [sx(q.t), q.bot ? y + 38 : y + 56]; })) });\n      // Point at one dead time: the first fall of the top gate after the marked moment's start.\n      for (var k = Math.round((tc - Tc / 2) / DT) + 1; k < tr.length; k++) {\n        if (tr[k - 1].c && !tr[k].c) { var xd = r1(sx(tr[k].t + DEAD * Tc / 2)); add(g, 'text', { class: 'ts halo', x: xd, y: y - 6, 'text-anchor': 'middle' }, 'dead time'); add(g, 'line', { class: 'guide', x1: xd, y1: y + 2, x2: xd, y2: y + H1 - 2 }); break; }\n      }\n      y += H1 + gap;\n    } else if (!manual) {\n      add(g, 'rect', { class: 'gbox', x: X0, y: y, width: X1 - X0, height: H1 });\n      var my = y + H1 / 2, ra = H1 / 2 - 5, sq = hb && s.drive === 'square';\n      add(g, 'text', { class: 'ta', x: X0 - 10, y: my - 3, 'text-anchor': 'end' }, sq ? 'swap' : 'sine and');\n      add(g, 'text', { class: 'ta', x: X0 - 10, y: my + 15, 'text-anchor': 'end' }, sq ? 'each half' : 'triangle');\n      if (!sq) add(g, 'path', { class: 'tri2', d: invLine(tr.filter(function (q, k) { return k % 5 === 0 || Math.abs(Math.abs(q.tri) - 1) < 0.02; }).map(function (q) { return [sx(q.t), my - ra * q.tri]; })) });\n      if (s.three && !hb) [1, 2].forEach(function (k) {\n        add(g, 'path', { class: 'curve3', d: invLine(tr.filter(function (q, j) { return j % 10 === 0; }).map(function (q) { return [sx(q.t), my - ra * (+p.m / 100) * Math.sin(2 * Math.PI * (+p.fo) * q.t / 1000 - k * 2 * Math.PI / 3)]; })) });\n      });\n      add(g, 'path', { class: 'curve', d: invLine(tr.filter(function (q, k) { return k % 5 === 0; }).map(function (q) { return [sx(q.t), my - ra * (sq ? (Math.sin(2 * Math.PI * (+p.fo) * q.t / 1000) >= 0 ? 0.8 : -0.8) : q.ref)]; })) });\n      if (s.three && !hb) add(g, 'text', { class: 'tn halo', x: X0 + 6, y: y + 16 }, 'U');\n      y += H1 + gap;\n    }\n    // 2: the leg's pulses (or the winding's volts), their averages and the motor current\n    var lo = hb ? -cfg.Vdc : 0, hi = cfg.Vdc, Y0 = y, Y1 = y + H2;\n    var sy = function (v) { return Y1 - 5 - (v - lo) / (hi - lo) * (H2 - 10); };\n    var marked = S().at != null || ['avg', 'Dat', 'swing'].some(function (k) { return ask === k || (s.readouts || []).indexOf(k) >= 0; });\n    if (!manual && ask !== 'current' && marked) {   // the marked pulse\n      add(g, 'rect', { class: 'band', x: r1(sx(Math.max(0, tc - Tc / 2))), y: Y0, width: r1(sx(Math.min(TW, tc + Tc / 2)) - sx(Math.max(0, tc - Tc / 2))), height: H2 });\n    }\n    add(g, 'rect', { class: 'gbox', x: X0, y: Y0, width: X1 - X0, height: H2 });\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: (Y0 + Y1) / 2 - 3, 'text-anchor': 'end' }, hb ? 'winding' : 'leg');\n    add(g, 'text', { class: 'ta', x: X0 - 10, y: (Y0 + Y1) / 2 + 15, 'text-anchor': 'end' }, 'volts');\n    (hb ? [-cfg.Vdc, 0, cfg.Vdc] : [0, cfg.Vdc / 2, cfg.Vdc]).forEach(function (v) { var yy = r1(sy(v)); add(g, 'line', { class: 'tick', x1: X1, y1: yy, x2: X1 + 4, y2: yy }); add(g, 'text', { class: 'ts', x: X1 + 7, y: yy + 5 }, num(v)); });\n    var mid = hb ? 0 : cfg.Vdc / 2;\n    add(g, 'line', { class: 'guide', x1: X0, y1: r1(sy(mid)), x2: X1, y2: r1(sy(mid)) });\n    if (ask === 'pulses') askTag(g, (X0 + X1) / 2, (Y0 + Y1) / 2, 52, '?', 32);\n    else add(g, 'path', { class: 'curve', d: invLine(tr.map(function (q) { return [sx(q.t), sy(hb ? (q.c ? cfg.Vdc : -cfg.Vdc) : (q.c ? cfg.Vdc : 0))]; })) });\n    var hideAvg = ask === 'avg' || ask === 'Dat' || ask === 'swing';\n    if (s.avgs && !hideAvg) {\n      var pts = [];\n      for (var c = 0; c <= TW + 1e-9; c += Tc) {\n        var a0 = Math.max(0, c - Tc / 2), a1 = Math.min(TW, c + Tc / 2), sum = 0, nn = 0;\n        tr.forEach(function (q) { if (q.t >= a0 && q.t < a1) { sum += hb ? (q.c ? 1 : -1) : (q.c ? 1 : 0); nn++; } });\n        if (!nn) continue;\n        var v = sum / nn * cfg.Vdc;\n        add(g, 'line', { class: 'seg', x1: r1(sx(a0) + 2), y1: r1(sy(v)), x2: r1(sx(a1) - 2), y2: r1(sy(v)) });\n        pts.push([sx(c), sy(v)]);\n      }\n      add(g, 'path', { class: 'avg', d: invLine(pts), fill: 'none' });\n    }\n    if (s.current) {\n      if (ask === 'current') askTag(g, (X0 + X1) / 2, (Y0 + Y1) / 2, 52, '?', 32);\n      else add(g, 'path', { class: 'curve2', d: invLine(tr.filter(function (q, k) { return k % 2 === 0; }).map(function (q) { return [sx(q.t), (Y0 + Y1) / 2 - q.i * (H2 / 2 - 12)]; })) });\n    }\n    if (hideAvg) askTag(g, r1(sx(K.clamp(tc, Tc, TW - Tc))), Y0 - 2, 44, '?', 30);\n    var labs = [];\n    if (s.avgs && !hideAvg) labs.push(['averages', 'seg']);\n    if (s.current && ask !== 'current') labs.push(['motor current', 'curve2']);\n    labs.forEach(function (L, k) {   // a key under the panel\n      var x = X0 + 10 + k * 180, yy = Y1 + 20;\n      add(g, 'line', { class: L[1], x1: x, y1: yy - 5, x2: x + 26, y2: yy - 5 });\n      add(g, 'text', { class: 'ts', x: x + 34, y: yy }, L[0]);\n    });\n    if (!ask) {\n      var xc = r1(sx(K.clamp(tp, 0, TW)));\n      add(g, 'line', { class: 'cursor', x1: xc, y1: y0, x2: xc, y2: Y1 });\n    }\n    return Y1 + (labs.length ? 26 : 0);\n  }\n\n  // ================= draw =================\n  var RULES = {\n    buck: function (o, p) { return ['Vout = D × Vin', ' = ' + num(p.D / 100) + ' × ' + num(cfg.Vin)]; },\n    boost: function (o, p) { return ['Vout = Vin ÷ (1 − D)', ' = ' + num(cfg.VinB) + ' ÷ (1 − ' + num(p.D / 100) + ')']; },\n    buckboost: function (o, p) { return ['Vout = −Vin × D ÷ (1 − D)', ' = −' + num(cfg.Vin) + ' × ' + num(p.D / 100) + ' ÷ ' + num(1 - p.D / 100)]; },\n    leg: function (o, p) { return ['average = D × Vdc', ' = ' + num(Math.round(o.Dat * 100) / 100) + ' × ' + num(cfg.Vdc)]; },\n  };\n  function draw() {\n    if (!svg || !last) return;\n    var s = S(), ask = askOf(), p = last.p, o = last.o, t = topoOf(p), dc = isDC(t);\n    var held = card.asking() || quiet() || !!s.still, y = 176, bottom = 176;\n    while (art.firstChild) art.removeChild(art.firstChild);\n    var g = add(art, 'g', {});\n    HG = add(g, 'g', {});\n    var showScope = s.scope !== false && !(s.scope === 'ask' && ask);\n    if (dc) {\n      var Dd = +p.D / 100, tr = simDC(t, Dd), px = held ? (s.hold === 'off' ? Dd + (1 - Dd) / 2 : 0.5 * Dd) : tcur, q = tr[Math.round(K.clamp(px, 0, NP) / NP * NDC)];\n      drawDCcircuit(g, t, p, o, ask, q.on);\n      bottom = 170;\n      if (s.rule && RULES[s.rule]) { var rl = RULES[s.rule](o, p); add(g, 'text', { class: 'trule', x: 290, y: 196, 'text-anchor': 'middle' }, rl[0] + (ask ? ' = ?' : rl[1])); y = 214; bottom = 204; }\n      if (showScope) bottom = drawDCscope(g, s, t, p, o, ask, tr, y, px);\n    } else {\n      var tri = simInv(p, s), tp = held ? atOf(p) : tcur, qi = tri[Math.round(K.clamp(tp, 0, TW) / DT)];\n      drawInvCircuit(g, s, p, o, ask, qi);\n      bottom = 178;\n      if (s.rule && RULES[s.rule]) { var rl2 = RULES[s.rule](o, p); add(g, 'text', { class: 'trule', x: 290, y: 200, 'text-anchor': 'middle' }, rl2[0] + (ask ? ' = ?' : rl2[1])); y = 216; bottom = 208; }\n      else y = 190;\n      if (showScope) bottom = drawInvScope(g, s, p, o, ask, tri, y, tp);\n    }\n    var top = dc ? 2 : 12;\n    svg.setAttribute('viewBox', '0 ' + top + ' 560 ' + Math.ceil(bottom + 6 - top));\n    var names = { buck: 'a buck converter: a ' + num(cfg.Vin) + ' V supply, a switch, a diode, a coil, a capacitor and a load', boost: 'a boost converter: a ' + num(cfg.VinB) + ' V supply, a coil, a switch across the line, a diode, a capacitor and a load',\n      buckboost: 'a buck-boost converter: a ' + num(cfg.Vin) + ' V supply, a switch, a coil across the line, a reversed diode, a capacitor and a load', hbridge: 'an H-bridge of four switches on a ' + num(cfg.Vdc) + ' V DC supply with a motor winding across the middle',\n      leg: (s.three ? 'three inverter legs feeding a motor' : 'one inverter leg feeding a motor winding that returns to the middle of the DC supply') + ', on ' + num(cfg.Vdc) + ' V DC' };\n    svg.setAttribute('aria-label', 'The circuit is ' + names[t] + '. ' + (!showScope ? '' : dc ? 'Below, a scope shows the pulses after the switch, the coil\\'s current and the output over four switching cycles.' :\n      'Below, a scope shows the sine the control circuit wants against a fast triangle, and the pulses it makes' + (s.current ? ', with the motor current drawn over them.' : '.')) + (ask ? ' Part of it is the question.' : ''));\n  }\n\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange(p) {\n    var s = S(), ask = askOf(), t = topoOf(p);\n    var def = isDC(t) ? ['D'] : t === 'leg' ? (pwmOf(p) === 'fixed' ? ['D'] : ['m']) : (s.drive === 'manual' ? ['pair'] : ['fo']);\n    var want = s.controls || def;\n    Object.keys(C).forEach(function (k) { vis(C[k], want.indexOf(k) >= 0 && k !== ask); });\n    var rs = s.readouts || [], any = false;\n    Object.keys(RO).forEach(function (k) { var on = rs.indexOf(k) >= 0; RO[k].el.style.display = on ? '' : 'none'; any = any || on; });\n    card.readouts.style.display = any ? '' : 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      D: deep({ min: 10, max: 90, step: 5, value: 50 }, lesson.D),\n      m: deep({ min: 0, max: 100, step: 5, value: 60 }, lesson.m),\n      fo: deep({ min: 10, max: 100, step: 5, value: 50 }, lesson.fo),\n      Vin: lesson.Vin || 24, VinB: lesson.VinB || 5, Vdc: lesson.Vdc || 540, fc: lesson.fc || 600, tau: lesson.tau || 15.9,\n    };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 12 560 390', width: '100%', role: 'img', 'aria-label': 'A converter' });\n    art = add(svg, 'g', {});\n    card.fig.appendChild(svg);\n    var pct = function (v) { return K.fmt(v, { decimals: 0 }) + '%'; };\n    C.D = K.control({ id: 'D', label: 'Duty cycle D', min: cfg.D.min, max: cfg.D.max, step: cfg.D.step, value: cfg.D.value, fmt: pct, into: card.controls });\n    C.m = K.control({ id: 'm', label: 'Width swing', min: cfg.m.min, max: cfg.m.max, step: cfg.m.step, value: cfg.m.value, fmt: pct, into: card.controls });\n    C.fo = K.control({ id: 'fo', label: 'Pattern repeats', min: cfg.fo.min, max: cfg.fo.max, step: cfg.fo.step, value: cfg.fo.value, fmt: function (v) { return K.fmt(v, { decimals: 0 }) + ' Hz'; }, into: card.controls });\n    C.topo = K.choice({ id: 'topo', label: 'Converter', options: [{ value: 'buck', label: 'Buck' }, { value: 'boost', label: 'Boost' }, { value: 'buckboost', label: 'Buck-boost' }], value: 'buck', into: card.controls });\n    C.pair = K.choice({ id: 'pair', label: 'Switches on', options: [{ value: 'a', label: 'Top left, bottom right' }, { value: 'b', label: 'Top right, bottom left' }], value: 'a', into: card.controls });\n    [['Vout', 'Output voltage', vfmt], ['Dat', 'Duty of this pulse', function (v) { return K.fmt(v * 100, { decimals: 0 }) + '%'; }], ['avg', 'Its average', vfmt],\n      ['swing', 'From the middle', function (v) { return (v > 0.05 ? '+' : '') + vfmt(v); }], ['n', 'Pulses each cycle', function (v) { return K.fmt(v, { decimals: 0 }); }]].forEach(function (x) {\n      RO[x[0]] = K.readout({ id: x[0], label: x[1], fmt: x[2], into: card.readouts });\n    });\n    K.model(solve);\n    anim = K.anim({\n      button: false, into: card.controls,\n      step: function (dt) {\n        if (!last || card.asking() || S().still) return false;\n        var dc = isDC(topoOf(last.p)), span = dc ? NP : TW;\n        tcur += dt * span / (dc ? PLAY_DC : PLAY_INV);\n        if (tcur > span) tcur -= span;\n        draw();\n      },\n    });\n    K.update(function (p, o) {\n      last = { p: p, o: o };\n      arrange(p);\n      draw();\n      if (!card.asking() && !S().still && !quiet() && !anim.playing()) anim.play();\n    });\n\n    // Known answers, worked by hand.\n    var base = { topo: 'buck', inv: 'dc', D: 50, m: 60, fo: 50, pair: 'a', at: 5, pwm: 'sine' };\n    var at2 = function (x) { var q = {}; Object.keys(base).forEach(function (k) { q[k] = base[k]; }); Object.keys(x || {}).forEach(function (k) { q[k] = x[k]; }); return K.at(q); };\n    K.check('A buck from 24 V gives D × Vin: 6 V at 25 %, 12 V at 50 %; 5 V needs D = 5 ÷ 24 = 0.21, 18 V needs 0.75', function () {\n      return K.near(at2({ D: 25 }).Vout, 6, 1e-9) && K.near(at2().Vout, 12, 1e-9) && Math.abs(5 / cfg.Vin - 0.21) < 0.005 && K.near(at2({ D: 75 }).Vout, 18, 1e-9);\n    });\n    K.check('A boost from 5 V gives Vin ÷ (1 − D): 10 V at 50 %, 25 V at 80 %; a buck-boost from 24 V at 25 % gives −8 V, at 50 % −24 V', function () {\n      return K.near(at2({ topo: 'boost' }).Vout, 10, 1e-9) && K.near(at2({ topo: 'boost', D: 80 }).Vout, 25, 1e-9) && K.near(at2({ topo: 'buckboost', D: 25 }).Vout, -8, 1e-9) && K.near(at2({ topo: 'buckboost' }).Vout, -24, 1e-9);\n    });\n    K.check('The buck\\'s pulses average D × 24 V, and its coil current rises while the switch is on, falls while it is off, and never reaches zero (10 % to 90 %)', function () {\n      var ok = true;\n      [10, 50, 90].forEach(function (d) {\n        var tr = simDC('buck', d / 100), sum = 0, lo = Infinity;\n        tr.slice(0, NDC).forEach(function (q) { sum += q.vx; lo = Math.min(lo, q.iL); });\n        ok = ok && Math.abs(sum / NDC - d / 100 * cfg.Vin) < 0.1 && lo > 0 && tr[5].iL > tr[1].iL === (d / 100 > 5 / NDC * NP);\n      });\n      return ok;\n    });\n    K.check('On 540 V the leg averages D × 540: 50 % at a zero crossing gives 270 V (the middle), 80 % at the top 432 V (162 V above), 20 % at the bottom 108 V; a quarter of the time gives 135 V; 70 % gives 378 V', function () {\n      var z = at2({ inv: 'leg', at: 0 }), tp = at2({ inv: 'leg', at: 5 }), bt = at2({ inv: 'leg', at: 15 });\n      return K.near(z.Dat, 0.5, 1e-9) && K.near(z.avg, 270, 1e-9) && K.near(tp.Dat, 0.8, 1e-9) && K.near(tp.avg, 432, 1e-9) && K.near(tp.swing, 162, 1e-9) && K.near(bt.avg, 108, 1e-9) &&\n        K.near(at2({ inv: 'leg', pwm: 'fixed', D: 25 }).avg, 135, 1e-9) && K.near(at2({ inv: 'leg', pwm: 'fixed', D: 70 }).avg, 378, 1e-9) && K.near(at2().n, 12, 1e-9);\n    });\n    K.check('Sine-shaped widths give the winding a near-sine current (a lagging 50 Hz sine fits it, leaving only a small ripple), while swapping each half-cycle gives a zigzag that turns at each swap; the two switches in a leg are never on together', function () {\n      var sp = simInv({ inv: 'hbridge', m: 60, fo: 50, D: 50 }, { drive: 'spwm' }), sq = simInv({ inv: 'hbridge', m: 60, fo: 50, D: 50 }, { drive: 'square' }), lg = simInv({ inv: 'leg', m: 60, fo: 50, D: 50, pwm: 'sine' }, {});\n      // The best-fitting 50 Hz sine (least squares): what is left over is the small ripple.\n      var a = 0, b = 0, ss = 0, rr = 0, n = sp.length;\n      sp.forEach(function (q) { var w = 2 * Math.PI * 50 * q.t / 1000; a += q.i * Math.sin(w); b += q.i * Math.cos(w); ss += q.i * q.i; });\n      a *= 2 / n; b *= 2 / n;\n      sp.forEach(function (q) { var w = 2 * Math.PI * 50 * q.t / 1000, e = q.i - a * Math.sin(w) - b * Math.cos(w); rr += e * e; });\n      var turns = []; for (var k = 2; k < sq.length; k++) if ((sq[k].i - sq[k - 1].i) * (sq[k - 1].i - sq[k - 2].i) < 0) turns.push(sq[k - 1].t);\n      var onSwaps = turns.every(function (t) { return Math.abs(t / 10 - Math.round(t / 10)) < 0.05; });\n      return Math.sqrt(rr / ss) < 0.2 && b < 0 && turns.length >= 3 && turns.length <= 5 && onSwaps && lg.every(function (q) { return !(q.top && q.bot); });\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.D) return;\n    ['D', 'm', 'fo'].forEach(function (k) { if (state[k] != null) C[k].set(state[k], true); });\n    var t = state.topo || 'buck';\n    C.topo.set(isDC(t) ? t : 'buck', true);\n    C.pair.set(state.pair === 'b' ? 'b' : 'a', true);\n    tcur = isDC(t) ? 0 : state.at != null ? +state.at : 5;\n    if (!quiet() && !state.still && !(card && card.asking())) Promise.resolve().then(function () { if (anim && !anim.playing()) anim.play(); });\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: converter\n// Lesson i5, DC-DC converters: the buck and buck-boost from 24 V, the boost from 5 V (the canvas's defaults). The duty\n// slider moves in 1% steps here, so the panel's worked D = 0.21 (5 V from 24 V) sits on it. The panel works 25% → 6 V,\n// D = 5 ÷ 24 = 0.21 (now you 18 V → 0.75), 80% → 25 V on the boost and 25% → −8 V on the buck-boost. So the card asks\n// 35% → 8.4 V, 14.4 V → D = 0.6, the boost at 75% → 20 V and the buck-boost at 75% → −72 V. No step before a typed\n// question shows a readout its slider could drive to that answer: the duty slider shows on step 1, with no readout,\n// and on step 7 only once it is answered; the last step's buck-boost cannot be set from the topology step, held at 50%. The duty question\n// hides the scope, since the pulses' width would show D. The converter canvas draws no triangle: Vout = D × Vin is\n// three single values, so \"cover D\" is said in words. Efficiency, input current and the transformer analogy stay in the\n// panel and the practice: the canvas draws none of them.\n// Fixes after review (12 Dec): lit parts sit on a pale band (canvas); step 4 no longer shows the trace step 5 asks\n// about, and holds the switch on (`still`), so its lit path cannot show the diode loop before step 5 asks; step 5's still rests in the off-time (`hold: 'off'`) so after Why the band runs diode, coil, load and back;\n// step 7's scope shows once answered (`scope: 'ask'`), so the duty slider drives it.\nconst LESSON = { D: { min: 10, max: 90, step: 1, value: 50 } };\nconst STEPS = [\n  { name: 'Why switch?', mode: 'explore', section: 1,\n    text: 'How do you get a lower DC voltage without wasting power? A resistor can drop the spare volts, but it turns their power into heat. Dropping 5 V at 10 A wastes 50 W.\\n\\nPower is volts times amps. Fully on, a switch has almost no volts across it. Fully off, almost no current flows. So either way, a switch wastes very little. Slide D, the share of time it is on, and watch the output follow.',\n    read: 'How do you get a lower DC voltage without wasting power? A resistor can drop the spare volts, but it turns their power into heat. Dropping 5 V at 10 A wastes 50 W.\\n\\nPower is volts times amps. Fully on, a switch has almost no volts across it. Fully off, almost no current flows. So either way, a switch wastes very little. Here a switch flicks on and off, and the output follows how long it stays on.',\n    state: { topo: 'buck', D: 50, controls: ['D'] },\n    foot: 'The switching is slowed right down. Real converters switch far faster.' },\n\n  { name: 'The load sees the average', mode: 'explore', section: 2,\n    text: 'What does the load get from a fast switch? A row of pulses: full volts, then none. Smooth them, and the load gets their average.\\n\\nThe [[duty cycle]], D, is the share of each cycle the switch is on. The average is D times the input: 0.25 × 24 = **6 V**.',\n    state: { topo: 'buck', D: 25, rule: 'buck', readouts: ['Vout'], controls: [] },\n    foot: 'D runs from 0, always off, to 1, always on. Here it is 0.25, or 25%.' },\n\n  { name: 'Now you: 35%', mode: 'quiz', section: 2,\n    task: 'The switch is now on 35% of each cycle, still from 24 V. What output voltage does the load get?',\n    state: { topo: 'buck', D: 35, rule: 'buck', ask: 'Vout', readouts: ['Vout'], controls: [] },\n    answer: { value: 8.4, unit: 'V', decimals: 1, slips: [\n      { value: 15.6, why: 'That uses 0.65, the share the switch is off. D is the share it is on: 0.35.' },\n      { value: 840, why: 'That puts D in as 35. Use the decimal: 35% is 0.35.' },\n      { value: 24, why: 'That is the height of each pulse. The load gets the pulses\\' average, so it is less.' }] },\n    hint: 'Change 35% to a decimal. Then multiply it by the 24 V input.',\n    why: '1. Change D to a decimal: D = 0.35.\\n2. Put in the numbers: Vout = 0.35 × 24.\\n3. Multiply: Vout = **8.4 V**.',\n    foot: 'An example duty. A control circuit sets D to hold the output steady.' },\n\n  { name: 'The coil keeps it flowing', mode: 'explore', section: 3,\n    text: 'How do you smooth the pulses without wasting power? Put a coil in series with the load, and a capacitor across the load. You know a coil fights any change in its current.\\n\\nSwitch on: the input pushes current through the coil to the load. The coil\\'s current ramps up, and it stores energy. When the switch opens, what will the coil\\'s current do? Choose on the next step.',\n    read: 'How do you smooth the pulses without wasting power? Put a coil in series with the load, and a capacitor across the load. You know a coil fights any change in its current.\\n\\nSwitch on: the input pushes current through the coil to the load. The coil\\'s current ramps up, and it stores energy. The next step asks what happens when the switch opens.',\n    state: { topo: 'buck', D: 50, scope: false, still: true, controls: [] },\n    foot: 'The coil\\'s current is drawn as a shape only, with no scale.' },\n\n  { name: 'The switch opens', mode: 'quiz', section: 3,\n    task: 'The switch is on, and the coil\\'s current is ramping up. What does it do once the switch opens?',\n    state: { topo: 'buck', D: 50, hold: 'off', ask: 'iL', controls: [] },\n    options: [\n      { label: 'Keeps flowing, ramping down', right: true, why: 'Right. The coil keeps its current going, round through the diode. It gives up its energy, so the current slowly falls.' },\n      { label: 'Stops at once', why: 'A coil fights any change in its current, and stopping dead is the biggest change. Its voltage swings round to keep the current going.' },\n      { label: 'Turns round and flows back', why: 'Nothing pushes it backwards. The coil keeps it going the same way, round through the diode and the load.' }],\n    why: 'A coil fights any change, so its current cannot stop at once. The diode lets it loop round through the load. The coil gives up its energy, so the current **ramps down but keeps flowing**.',\n    foot: 'Ideal parts: nothing is lost in the switch, the coil or the diode.' },\n\n  { name: 'The buck rule', mode: 'explore', section: 4,\n    text: 'Why does the load get the whole average? The pulses\\' volts are shared between the coil and the load. Each cycle, the coil\\'s current climbs, then falls back to where it started. So its push up and its push down cancel out. On average the coil takes no volts. This is a [[buck converter]], and its rule is `Vout = D × Vin`.\\n\\nWhat D gives 5 V from 24 V? Cover D: Vout sits over Vin, so divide.\\n1. Write the rule for D: D = Vout ÷ Vin.\\n2. Put in the numbers: D = 5 ÷ 24.\\n3. Divide: D = **0.21**, on about 21% of the time.',\n    state: { topo: 'buck', D: 21, rule: 'buck', readouts: ['Vout'], controls: [] },\n    foot: 'The rule holds while the coil\\'s current never falls to zero.' },\n\n  { name: 'Now you: 14.4 V', mode: 'quiz', section: 4,\n    task: 'Now you. A 24 V supply must feed a 14.4 V load. What duty cycle does the buck need?',\n    state: { topo: 'buck', D: 60, scope: 'ask', rule: 'buck', readouts: ['Vout'], ask: 'D', controls: ['D'] },\n    answer: { value: 0.6, decimals: 2, accept: [60], slips: [\n      { value: 1.67, why: 'That divides the wrong way: 24 ÷ 14.4. Cover D, and Vout sits over Vin: 14.4 ÷ 24.' },\n      { value: 0.4, why: 'That is the share the switch is off. D is the share it is on: 14.4 ÷ 24.' },\n      { value: 40, why: 'That is the off-time as a percentage. D is the on-time share: 14.4 ÷ 24 = 0.6, or 60%.' }] },\n    hint: 'Cover D in Vout = D × Vin: D = Vout ÷ Vin.',\n    why: '1. Cover D: D = Vout ÷ Vin.\\n2. Put in the numbers: D = 14.4 ÷ 24.\\n3. Divide: D = **0.6**, on 60% of the time.',\n    foot: 'Give D as a decimal or as a percentage.' },\n\n  { name: 'The boost', mode: 'explore', section: 5,\n    text: 'Can a switch and a coil give more than the input? Move the coil to the input side: a [[boost converter]]. Switch on, and the coil stores energy from the input. Switch off, and the coil keeps its current flowing. Now it sits in series with the input, so their voltages add. The output sits above the input.\\n\\nThe rule: `Vout = Vin ÷ (1 − D)`. From 5 V at 80%:\\n1. Put in the numbers: Vout = 5 ÷ (1 − 0.8).\\n2. Take D from 1: Vout = 5 ÷ 0.2.\\n3. Divide: Vout = **25 V**.',\n    read: 'Can a switch and a coil give more than the input? Put the coil on the input side instead: a [[boost converter]]. Switch on, and the coil stores energy from the input. Switch off, and the coil keeps its current flowing. Now it sits in series with the input, so their voltages add. The output sits above the input.\\n\\nThe rule: `Vout = Vin ÷ (1 − D)`. From 5 V at 80%:\\n1. Put in the numbers: Vout = 5 ÷ (1 − 0.8).\\n2. Take D from 1: Vout = 5 ÷ 0.2.\\n3. Divide: Vout = **25 V**.',\n    state: { topo: 'boost', D: 80, rule: 'boost', readouts: ['Vout'], controls: [] },\n    foot: 'Near 100%, the rule climbs without limit. A real boost tops out well before that.' },\n\n  { name: 'Now you: a boost at 75%', mode: 'quiz', section: 5,\n    task: 'Now you. The same boost runs from 5 V at 75%. What output voltage comes out?',\n    state: { topo: 'boost', D: 75, rule: 'boost', ask: 'Vout', readouts: ['Vout'], controls: [] },\n    answer: { value: 20, unit: 'V', decimals: 0, slips: [\n      { value: 3.75, why: 'That is the buck rule, 0.75 × 5. A boost steps up, so its output is above its 5 V input.' },\n      { value: 6.67, why: 'That divides by D, 0.75. The rule divides by 1 − D, the share the switch is off: 0.25.' },\n      { value: 1.25, why: 'That multiplies 5 by 0.25. The rule divides 5 by it.' }] },\n    hint: 'Take D from 1 first. Then divide 5 V by what is left.',\n    why: '1. Put in the numbers: Vout = 5 ÷ (1 − 0.75).\\n2. Take D from 1: Vout = 5 ÷ 0.25.\\n3. Divide: Vout = **20 V**.',\n    foot: 'An example duty, on the same 5 V supply.' },\n\n  { name: 'Buck-boost', mode: 'explore', section: 6,\n    text: 'What if you need either more or less than the input? A [[buck-boost converter]] does both. Switch on, and the coil stores energy. Switch off, and the coil keeps its current going. It pushes that current up through the load, from bottom to top. So the output comes out the other way up.\\n\\nThe rule: `Vout = −Vin × D ÷ (1 − D)`. From 24 V at 25%:\\n1. Put in the numbers: Vout = −24 × 0.25 ÷ 0.75.\\n2. Multiply the top: Vout = −6 ÷ 0.75.\\n3. Divide: Vout = **−8 V**.',\n    state: { topo: 'buckboost', D: 25, rule: 'buckboost', readouts: ['Vout'], controls: [] },\n    foot: 'All three use the same parts: a switch, a coil, a diode and a capacitor.' },\n\n  { name: 'Put it together', mode: 'synthesise', section: 6,\n    text: 'Put it together. Same parts, three layouts, all at 50%. A buck halves its input. A boost doubles it. A buck-boost gives the same size, the other way up.\\n\\nSo for lower volts out, use a buck. For higher, use a boost. For either, with the output the other way up, use a buck-boost.',\n    state: { topo: 'buck', D: 50, controls: ['topo'], readouts: ['Vout'] },\n    foot: 'A buck works like a DC step-down transformer: volts down, amps up.' },\n\n  { name: 'Which rule?', mode: 'quiz', section: 6,\n    task: 'Last one. The buck-boost runs from 24 V at 75%. What output voltage comes out?',\n    state: { topo: 'buckboost', D: 75, rule: 'buckboost', ask: 'Vout', readouts: ['Vout'], controls: [] },\n    answer: { value: -72, unit: 'V', decimals: 0, slips: [\n      { value: 72, why: 'That forgets the minus sign. A basic buck-boost\\'s output comes out the other way up.' },\n      { value: 18, why: 'That is the buck rule, 0.75 × 24. A buck-boost also divides by 1 − D, and flips the sign.' },\n      { value: 96, why: 'That is the boost rule, 24 ÷ 0.25. A buck-boost also multiplies by D, and flips the sign.' }] },\n    hint: 'Use Vout = −Vin × D ÷ (1 − D). Multiply the top first.',\n    why: '1. Put in the numbers: Vout = −24 × 0.75 ÷ 0.25.\\n2. Multiply the top: Vout = −18 ÷ 0.25.\\n3. Divide: Vout = **−72 V**.',\n    foot: 'An example duty, on the same 24 V supply.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Buck converter and duty cycle",
+  "brief": "The one thing you should see is the output follow the duty cycle when you move the duty slider.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "A buck from 24 V gives D × Vin: 6 V at 25 %, 12 V at 50 %; 5 V needs D = 5 ÷ 24 = 0.21, 18 V needs 0.75",
+     "ok": true
+    },
+    {
+     "label": "A boost from 5 V gives Vin ÷ (1 − D): 10 V at 50 %, 25 V at 80 %; a buck-boost from 24 V at 25 % gives −8 V, at 50 % −24 V",
+     "ok": true
+    },
+    {
+     "label": "The buck's pulses average D × 24 V, and its coil current rises while the switch is on, falls while it is off, and never reaches zero (10 % to 90 %)",
+     "ok": true
+    },
+    {
+     "label": "On 540 V the leg averages D × 540: 50 % at a zero crossing gives 270 V (the middle), 80 % at the top 432 V (162 V above), 20 % at the bottom 108 V; a quarter of the time gives 135 V; 70 % gives 378 V",
+     "ok": true
+    },
+    {
+     "label": "Sine-shaped widths give the winding a near-sine current (a lagging 50 Hz sine fits it, leaving only a small ripple), while swapping each half-cycle gives a zigzag that turns at each swap; the two switches in a leg are never on together",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "D",
+    "m",
+    "fo",
+    "topo",
+    "pair"
+   ],
+   "readouts": [
+    "Vout",
+    "Dat",
+    "avg",
+    "swing",
+    "n"
+   ],
+   "outputs": [
+    "Vout",
+    "Dat",
+    "avg",
+    "swing",
+    "n"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Why switch?",
+      "The load sees the average",
+      "Now you: 35%",
+      "The coil keeps it flowing",
+      "The switch opens",
+      "The buck rule",
+      "Now you: 14.4 V",
+      "The boost",
+      "Now you: a boost at 75%",
+      "Buck-boost",
+      "Put it together",
+      "Which rule?"
+     ],
+     "value": 0
+    },
+    {
+     "id": "D",
+     "kind": "control",
+     "label": "Duty cycle D",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "log": false,
+     "value": 50,
+     "shown": true
+    },
+    {
+     "id": "m",
+     "kind": "control",
+     "label": "Width swing",
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "log": false,
+     "value": 60,
+     "shown": false
+    },
+    {
+     "id": "fo",
+     "kind": "control",
+     "label": "Pattern repeats",
+     "min": 10,
+     "max": 100,
+     "step": 5,
+     "log": false,
+     "value": 50,
+     "shown": false
+    },
+    {
+     "id": "topo",
+     "kind": "choice",
+     "label": "Converter",
+     "options": [
+      "buck",
+      "boost",
+      "buckboost"
+     ],
+     "labels": [
+      "Buck",
+      "Boost",
+      "Buck-boost"
+     ],
+     "value": "buck",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "pair",
+     "kind": "choice",
+     "label": "Switches on",
+     "options": [
+      "a",
+      "b"
+     ],
+     "labels": [
+      "Top left, bottom right",
+      "Top right, bottom left"
+     ],
+     "value": "a",
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc3",
+     "answer": 8.4,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc7",
+     "answer": 0.6,
+     "accept": [
+      60
+     ],
+     "ok": true
+    },
+    {
+     "id": "kc9",
+     "answer": 20,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc12",
+     "answer": -72,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 5
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:56:04.961Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "The quote says the coil current stays above zero at full load in 'most' buck applications, not always; and only the basic buck-boost inverts, since non-inverting buck-boost converters are common too."
+   },
+   {
+    "path": "practice.text",
+    "problem": "'The power triangle' is Dan's name for the kW, kVAr and kVA triangle, so the P = IV step is renamed; the buck-boost lines are narrowed to the basic inverting kind; the safety line now says to let the capacitors discharge and prove dead with a meter."
+   }
+  ],
+  "notes": [
+   {
+    "path": "interactive.numbers",
+    "problem": "The boost example's 5 V input is marked constant with source 2, but the quote gives only 80% to 25 V and 20% to 6.25 V; 5 V follows from those (25 × 0.2). Frozen, so left as is."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

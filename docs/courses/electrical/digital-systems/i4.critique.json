@@ -1,0 +1,125 @@
+{
+  "lesson": "i4",
+  "rounds": [
+    {
+      "draft": 1,
+      "checkedAgainst": [
+        "the seven faults (RUNBOOK section 3)",
+        "the recommended shape (docs/research/how-to-teach-pre-built-courses.md): idea in one line, rule in words, one worked example, the misconception failing, an analogy from his trade with where it breaks, practice, a recap",
+        "brief.md lesson 4: grouping ones for 3 and 4 variables; a two-out-of-three vote or an interlock as the example",
+        "WRITE.md: plain words first rule (one idea a sentence, none over 20 words, every number says what it is); format steps; 3 to 6 numbered parts, about 120 words a part; the K-map shortcut (groups of 1, 2, 4 or 8, as big as possible); practiceSkills []; outputs []; one step control",
+        "CLAUDE.md How to explain (everyday question, symbols read out, rule in one line, shown at once on the example, numbered steps with the expression rewritten, tie to what he knows, a similar problem to end), the easiest method",
+        "research notes from the caller: the vote sourced for process-safety trips (compressor sensors) and gas detection (Draeger redundancy), not fire alarms; the interlock sourced as a relay circuit only, so mapped as my own labelled example",
+        "prior lessons: none finalised when this lesson started; i1 finalised during draft 4 and was added as --prior (its term 'bit' and 'three switches give 8 patterns' reused)",
+        "validator: ok, no problems, no warnings"
+      ],
+      "faults": [
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 3",
+          "finding": "'Each input you drop doubles the cells a term covers. That is why a group of 3 can never be one term.' skips the start of the chain: a term keeping every input covers one cell.",
+          "fix": "'A term that keeps all three inputs covers one cell. Each input you drop doubles that, to 2, then 4, then 8. So a group of 3 can never be one term.'"
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 2",
+          "finding": "'Both B and C change there, and the map stops working' does not say why one-input neighbours matter; 'stops working' is vague.",
+          "fix": "'It means touching cells differ in one input only. That is what lets two touching 1s merge into one term.' and 'So the labels must go in this order, or the map does not work.' on the source's own claim."
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 5, steps 4 to 6",
+          "finding": "Draft 1 reused cell 111 without saying so, and steps 5 and 6 gave only 'B changes' with no link to the new term.",
+          "fix": "Step 5 says 'using cell 111 again' and each step names the merge ('AB'C becomes AC'); a sentence after the steps gives the reason: OR gives 1 when either or both inputs are 1."
+        },
+        {
+          "fault": "thin research / one footnote carrying two claims",
+          "where": "explain part 5, contacts sentence",
+          "finding": "'three pairs of series contacts, wired in parallel' carried both the AND and the OR claim on the OR quote alone.",
+          "fix": "Split: 'each AND is two contacts in series' [series = AND] and 'The OR wires the three pairs in parallel' [parallel = OR]."
+        },
+        {
+          "fault": "false absolute",
+          "where": "analogy.breaks",
+          "finding": "'The map always puts them side by side' is untrue of the wrap: end columns are apart on the page.",
+          "fix": "'The map puts them side by side, or at opposite edges that count as touching.'"
+        },
+        {
+          "fault": "false absolute",
+          "where": "explain parts 2 and 6, common mistakes",
+          "finding": "'The two end columns touch' and 'the top row touches the bottom row' are literally false on the page.",
+          "fix": "'count as touching' each time."
+        },
+        {
+          "fault": "term used before it is explained",
+          "where": "explain part 3",
+          "finding": "Part 3 spoke of a term's 'letters' before part 4 shows terms written as letters.",
+          "fix": "Part 3 speaks of inputs kept and dropped; letters arrive with the shorthand in part 4."
+        },
+        {
+          "fault": "How to explain: symbols not read out",
+          "where": "explain part 1",
+          "finding": "Cells were later called 011 and 111 without saying how a cell is named or where it sits.",
+          "fix": "'Name each cell by its three bits, A then B then C. Cell 011 is A = 0, B = 1 and C = 1, so it sits in the top row under 11.' and 'Cell 111 sits right below 011.'"
+        },
+        {
+          "fault": "plain words: sentences over 20 words",
+          "where": "explain opening, part 5 step 2, part 6; practice rules of thumb, worked example rule and step 5; whatAmILookingAt (three); ignores",
+          "finding": "Nine sentences of 21 to 24 words.",
+          "fix": "Each split into two plain sentences; the lint now finds none over 20."
+        },
+        {
+          "fault": "honesty of the own example",
+          "where": "practice worked example",
+          "finding": "The starter rung must be labelled as my own example, and a real forward coil also has an overload contact; the seal-in is feedback, which is memory, not this lesson.",
+          "fix": "'here is an example of my own'; 'The overload contact is left out, to keep it to four inputs.'; 'A later lesson shows how that loop gives memory.' The rung K = (F + H)SR' is checked against the standard forward circuit: start and seal-in in parallel, in series with stop and the reverse contactor's NC interlock contact."
+        },
+        {
+          "fault": "false absolute (checked, kept)",
+          "where": "practice reading the vote back",
+          "finding": "'One false trip alone cannot trip the plant, so two devices must fail at once' ran two claims together and read as if every trip needs two failures.",
+          "fix": "'One sensor failing alone cannot cause a false trip. Two must fail at the same time.' on the 2oo3 quote; a dead sensor case added from the rule itself (C = 0 leaves T = AB)."
+        }
+      ],
+      "kept": [
+        "Every worked answer re-derived: the vote's 1s at 011, 101, 110, 111; no group of four exists (row A = 1 has 00 = 0; both 2 x 2 squares hold a 0); pairs give BC, AC, AB. 'Now you' A + BC: bottom row is a group of four (A), column 11 a pair (BC). Corners of a 4 x 4 map read B'D'. Starter: 1s at FH = 01, 11, 10 in column SR = 10; pairs give HSR' and FSR'; factor gives (F + H)SR'.",
+        "Gate count: long form four 3-input ANDs, three NOTs (A', B', C') and an OR = 8; short form three 2-input ANDs and an OR = 4."
+      ]
+    },
+    {
+      "draft": 7,
+      "checkedAgainst": [
+        "i2 and i3, finalised after i4 was first finalised, added as --prior (the prompt was regenerated: the source numbering is unchanged)",
+        "validator: ok, no problems, no warnings"
+      ],
+      "faults": [
+        {
+          "fault": "consistency with earlier lessons",
+          "where": "explain parts 4 to 6, practice",
+          "finding": "Drafts 1 to 6 wrote NOT with a prime, A'; i3 writes a bar, read 'A bar'. The shorthand was taught again as new.",
+          "fix": "Every NOT is now a bar, and part 4 recalls the shorthand 'from Boolean algebra' instead of teaching it."
+        },
+        {
+          "fault": "consistency with earlier lessons",
+          "where": "explain parts 1 and 2, common mistakes",
+          "finding": "i2 calls a truth table's order 'binary order' and its rows 'patterns'; i4 said 'counting order' and 'mix'.",
+          "fix": "'That is not binary order, the order a truth table uses'; 'one row for every pattern of inputs'."
+        },
+        {
+          "fault": "tie to what he knows",
+          "where": "explain part 3",
+          "finding": "The why of a pair was given in words only, though i3 has just taught A + A-bar = 1.",
+          "fix": "One line of algebra: A-bar BC + ABC = BC(A-bar + A) = BC, since A-bar + A = 1."
+        },
+        {
+          "fault": "analogy wording",
+          "where": "analogy",
+          "finding": "i3 pictures a normally open and a normally closed contact of one relay in parallel; the analogy now uses the same words (relays, normally open/closed) so the two lessons agree.",
+          "fix": "Analogy reworded with relays A, B and C."
+        }
+      ]
+    }
+  ],
+  "final": "draft7",
+  "validator": "ok, no problems, no warnings (draft7)"
+}

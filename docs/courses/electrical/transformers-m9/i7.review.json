@@ -1,0 +1,64 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "practice (practiceSkills ['ee-ct'], app/src/js/56-drill.js)",
+   "problem": "The Practice tab opens on Medium, the default level. There, half the ee-ct problems ask for a CT's burden ('A 200/5 CT feeds a relay of 0.2 Ω through leads of 0.1 Ω ... Find its burden'). On Hard, every problem is about burden (VA = I² × Z, the most lead resistance, the burden now). Neither the card nor the explanation ever says what burden is, and research.json has no source for it. So most of the lesson's practice asks for an idea it never taught. ee-ct is used by this lesson only.",
+   "fix": "In skill 'ee-ct', rename it 'Current transformers: the ratio' and drop the burden branches, plus 'Burden VA = I² × Z' from its hint. New L2: the line passes once through a ring CT rated pri/sec; how many secondary turns? (answer pri ÷ sec; working: 'The line is one turn. Amps go the other way to turns, so the secondary has pri ÷ sec turns.'). Or: given N turns and a line current, the meter reading (line current × 1 ÷ N). New L3: a pri1/sec CT's ammeter reads Is; the CT is swapped for a pri2/sec one on the same line; what does the ammeter read now? (Is × k1 ÷ k2, worked as: line current = Is × k1, then ÷ k2). Keep L1 as it is. The other way out is a short burden part in i7, researched and fact-checked first."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 ('Put a load on')",
+   "problem": "The payoff, that the shared turns can be thinner wire, is only in the footnote. The canvas's two VA lines ('top part: 100 V × 10 A = 1,000 VA', 'shared part: ...') appear with no word on the card about them.",
+   "fix": "Add to text after step 3: \"An ordinary transformer's 100 V winding would carry all 20 A. So the shared turns can be thinner wire.\" foot: \"Each part handles 100 V × 10 A = 1,000 VA. So only half the 2,000 VA is transformed.\" (explain part 2, source 15)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 ('Now you: a tap at 160 V'), canvas/special.js",
+   "problem": "While the question is open, the picture shows the supply current (10 A, twice), the top part's 10 A and the load's 12.5 A. That turns the sum into one subtraction read off the picture, and two of the three slips (12.5 and 10) are just numbers on it. Not the answer itself, but the working is given away.",
+   "fix": "In drawAuto, when ask is 'Ishared', draw the current arrows but no values on the supply, top-part and load arrows (skip value() and the two return-lead labels for Isup, Itop and Iload), so he works 2,000 ÷ 160 and 2,000 ÷ 200 himself, as the hint says."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 text, step 11 foot (and explain part 3)",
+   "problem": "'Amps go the other way to turns' is a riddle-like phrase that a tired reader decodes twice.",
+   "fix": "Step 3: \"More turns means less current: 40 turns give a fortieth of the line current.\" Step 11 foot: \"The line is 1 turn and the secondary 40, so the line always carries the bigger current.\" Explain part 3: \"More turns means less current.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 ('Why the core stays calm')",
+   "problem": "'A CT is the other way round' is a twist; the plain fact is that a CT gets a fixed current. 'and so does the voltage' does not say which voltage.",
+   "fix": "\"A CT gets a fixed current instead.\" and \"So the core flux stays small, and so does the secondary voltage.\" (same in read)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 why ('Predict: the meter comes off')",
+   "problem": "'Near each zero' does not say the zero of what.",
+   "fix": "\"3. Near each zero of the line current, the flux flips fast: **tall, sharp voltage peaks**.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 foot",
+   "problem": "'an opened CT's core' is ambiguous: it sounds like the CT itself was opened up.",
+   "fix": "foot: \"A CT opened on a live line may stay magnetised, even if closed again at once.\""
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 5",
+   "problem": "One sentence runs to 22 words: 'It steps the line voltage down to a standard low voltage, such as 115 or 120 V, for the meter or relay.'",
+   "fix": "\"It steps the line voltage down to a standard low voltage, such as 115 or 120 V. The meter or relay reads that.\""
+  }
+ ],
+ "summary": "A strong, safe lesson. Safety checks, none blocking: opening a live CT secondary appears only as the dangerous mistake. It is step 6's predict question, whose answer shows the saturated core, the red peaks and the red warning, and on steps 7 and 10 any wrong order on the toggles shows the same warning. The safe sequence is right everywhere: short first, then the meter off (step 7), and to refit, the meter on, then the short off (step 7 foot and practice). The VT rule is right too: fuses kept in, secondary never shorted (steps 9 and 10). Tagging the two predict steps (steps 6 and 8, Dan's 'Step 7' and 'Step 9 of 12') with the part before the one that explains them is a good call. Their panels (CT basics; the open-CT rule) set the question up without giving the answer, and the order stays 1,2,2,3,3,3,3,4,4,5,5,5. The VT is drawn at 115 V, matching '115 or 120 V' (source 4). The CT figures are right: 200 × 1 ÷ 40 = 5 A; 120 ÷ 40 = 3 A; 4 × 40 = 160 A; at a 160 V tap, 12.5 − 10 = 2.5 A. The generalised self-check passes for N2 = 40, though its label still cites '1,000 A on 1,000 turns'; harmless, as Dan never sees it. The P = IV triangle (three single values) is used to find I. The turns rule is worked as numbered steps, not a triangle. Every wrong option and slip names its misconception, and no question is worked in the panel part beside it. All steps are 589 px tall at 1440 px. The interactive fields match the card. One blocking point, in the Practice tab: the ee-ct drill's default (Medium) and Hard levels ask for CT burden, which the lesson never teaches. Rest is plain-words polish."
+}

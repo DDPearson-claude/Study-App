@@ -1,0 +1,234 @@
+{
+  "iid": "i5",
+  "title": "Combinational circuits",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is a carry pass left from adder to adder, through every column that adds up to 2 or more, when you switch on bits of the two numbers.",
+    "title": "Adders and steering circuits",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "The card steps through one gate canvas, a circuit at a time. Inputs are switches. A line carrying 1 is lit and labelled 1. A line carrying 0 is dim and labelled 0. Beside each circuit, its truth table updates, and the row for the inputs now is marked.\n\nThe half adder: switches A and B feed two gates. An XOR gate gives the sum S, and an AND gate gives the carry C. With both switches on, S is 0 and C is 1, because 1 + 1 is binary 10.\n\nThe full adder: switches A, B and Cin. Two half adders and an OR gate give the sum and Cout. Cout lights whenever two or three inputs are 1.\n\nThe 4-bit adder: two rows of four bit switches, number A on top and number B under it. Each row shows its value in ordinary numbers. Four full adder boxes sit in a row, the 1s column on the right. A carry line runs from each box to the one on its left. It lights when that column adds up to 2 or more. The four sum bits sit underneath, with their value. A fifth bit on the left shows the last carry out. It opens on 0111 + 0011, which is 7 + 3. Every column passes a carry except the left-hand one, and the answer is 1010, which is 10. Change a bit so that a column adds up to 0 or 1, and its carry line goes dark. The ripple stops there.\n\nThe decoder: code switches A and B, and four outputs numbered 0 to 3. Only the output whose number matches the code is lit. The encoder is the same drawing the other way round. It has four inputs, one on at a time, and two output bits give its number.\n\nThe multiplexer: four data switches, D0 to D3, two select switches and one output. The path from the chosen input to the output is lit. The demultiplexer: one data switch, two select switches and four outputs. Only the chosen output copies the data.",
+    "ignores": "The lit lines change at once, but each gate takes a tiny time to switch. In a real ripple adder, the left-hand sum bits are the last to settle, after the carry reaches them. Real adders in a processor usually have more columns. Faster designs look ahead at the carries instead of waiting. The multiplexer here passes only 0s and 1s, while a panel selector switch passes any voltage.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Half adder: 1 + 1, in binary",
+        "value": "10",
+        "kind": "computed"
+      },
+      {
+        "label": "Full adder: largest total of three bits",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Bits in each number on the adder",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Full adders in the chain, one per column",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Column values, right to left",
+        "value": "1, 2, 4, 8",
+        "kind": "computed"
+      },
+      {
+        "label": "Opening first number, 7, in binary",
+        "value": "0111",
+        "kind": "assumed"
+      },
+      {
+        "label": "Opening second number, 3, in binary",
+        "value": "0011",
+        "kind": "assumed"
+      },
+      {
+        "label": "Opening answer, 10, in binary",
+        "value": "1010",
+        "kind": "computed"
+      },
+      {
+        "label": "Largest number four bits hold",
+        "value": 15,
+        "kind": "computed"
+      },
+      {
+        "label": "Decoder code inputs",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Decoder outputs, 2 × 2",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Multiplexer data inputs, 2 × 2",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Multiplexer select inputs",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Encoder inputs",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Encoder output bits",
+        "value": 2,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A combinational circuit is a set of gates with no memory. Its outputs depend only on its inputs right now.[^1] Gates like this can add binary numbers and steer signals. Four small adders in a row can add two 4-bit numbers.\n\n**1. What makes a circuit combinational**\nHere is a quick test. Look only at the inputs as they are now. Can you say what every output is? If you always can, it is a [[combinational circuit]]. Its outputs depend on the inputs now, with no memory of before.[^1]\nThe gates you have met pass this test, since a gate's output is set by its inputs alone. So does the two-out-of-three vote. Set the same inputs, and you get the same outputs every time.\nYour start-stop rung fails the test. With no button pressed, the motor may be running or stopped. It depends on which button you pressed last. A combinational circuit cannot do that.[^2] That needs memory, which comes in the next lesson.\n\n**2. Adding two bits: the half adder**\nWhat is 1 + 1 in binary? It is 2, which is written 10. So you write 0 in this column and carry 1 to the next. It is like 5 + 5 in ordinary numbers: write 0, carry 1.\nNow add two bits, A and B, every way. Write each answer as two bits: 0 + 0 = 00, 0 + 1 = 01, 1 + 0 = 01, 1 + 1 = 10. The right-hand bit is the sum, S. The left-hand bit is the carry, C.\nRead down the sums: 0, 1, 1, 0. That is XOR, which gives 1 when either input is 1, but not both.[^3] Read down the carries: 0, 0, 0, 1. That is AND, which gives 1 only when both are 1.\nThe rule to remember: sum = A XOR B, and carry = A AND B.[^4] Those two gates together are called a half adder.[^5]\n\n**3. Adding three bits: the full adder**\nWhat happens in the next column, where a carry comes in? Now there are three bits to add: one from each number, and the carry in, Cin.\nThree bits add up to 0, 1, 2 or 3, which is 00, 01, 10 or 11 in binary. The right-hand bit is the sum. The left-hand bit is the carry out, Cout. So 1 + 1 + 1 = 3, which is 11 in binary, gives sum 1 and Cout 1.\nCout is 1 when the total is 2 or 3, so when at least two inputs are 1. That is the two-out-of-three vote again: Cout = AB + ACin + BCin. Here ACin means A AND Cin.\nThe rule to remember: a [[full adder]] adds A, B and Cin, giving a sum and Cout. It is two half adders and an OR gate.[^6] The first adds A and B, and the second adds Cin to that sum. Either can make a carry, so the OR passes it on.\n\n**4. Worked example: four full adders add 7 + 3**\nTreat each full adder as a box that adds one column.[^7] You do not need to look inside it now. The rule to remember: each Cout feeds the Cin of the column to its left. So the carry ripples from the right-hand column to the left.[^7] Here 7 is 0111 and 3 is 0011.\n1. Add the 1s column, with no carry in: 1 + 1 = 2. Sum 0, carry 1. Answer so far: 0.\n2. Add the 2s column and the carry: 1 + 1 + 1 = 3. Sum 1, carry 1. Answer so far: 10.\n3. Add the 4s column and the carry: 1 + 0 + 1 = 2. Sum 0, carry 1. Answer so far: 010.\n4. Add the 8s column and the carry: 0 + 0 + 1 = 1. Sum 1, carry 0. Answer: 1010.\nCheck it: 1010 is 8 + 2 = 10. Each column waits for the carry from its right. So with many bits, a ripple adder can get slow.[^8]\nNow you: add 0101 and 0110, which is 5 + 6. You should get 1011, which is 11.\n\n**5. Decoders and encoders: a code in, one line out**\nHow do you turn a binary number into one live wire out of several? Use a decoder. The rule to remember: a decoder turns a code into one line.\nTake two code inputs, A and B, and four outputs, 0 to 3. The output whose number matches the code switches on. The rest stay off. Code 10 is 2, so output 2 switches on.\nEach output is on for one code only. So on a Karnaugh map it is a lone 1, which is one AND term. With AND gates, output 2 is AB̄, which is on only when A is 1 and B is 0.\nDecoding is needed to pick out memory addresses and to light a 7-segment display.[^9]\nAn encoder does the reverse: one line in, its code out.[^10] It expects one input on at a time, and gives that input's number in binary.[^11] Turn on input 3, and the outputs read 11.\n\n**6. Multiplexers and demultiplexers: steering a signal**\nHow do you send one of four signals down one wire? On a panel, you turn a selector switch. A [[multiplexer]] is a selector switch made of gates.[^12] The rule to remember: the select bits make a number, and that number picks the input.\nIt has four data inputs, D0 to D3, two select inputs and one output. Set the select bits to 10, which is 2, and D2 reaches the output.\nOne way to build it: give each data input an AND gate. An AND passes its data only while its other input is 1.[^13] A decoder on the select bits turns on just one of the AND gates. An OR joins the four gates, so only the chosen input gets through.\nA demultiplexer does the opposite.[^14] It sends one input to whichever output the select bits pick.[^15]\n\n**With no memory, outputs depend only on the inputs now, and one full adder per column adds longer numbers.[^7]**"
+  },
+  "analogy": {
+    "text": "Think of adding a long sum on paper. You start at the right-hand column. You write down one digit and carry the rest to the next column. Each full adder is you doing one column. The carry you pencil in above the next column is the wire from one adder to the next.",
+    "breaks": "On paper you can make the sum as long as you like. A hardware adder has a fixed number of columns. A sum too big for them spills into the last carry out. And each adder waits only nanoseconds or less for its carry, not the seconds you take."
+  },
+  "practice": {
+    "text": "- To test for memory, bring the inputs to the same values by two different routes. For a start-stop rung, release the buttons once after Start and once after Stop. If the outputs differ, the circuit has memory, so it is not combinational.\n- To add binary as the adder does, line the numbers up on the right.\n- Add one column at a time, from the right, with the carry from the column before.\n- In each column, write the right-hand bit of the total and carry the left-hand bit.\n- Check by turning both numbers and the answer into ordinary numbers.\n- To read a multiplexer, decoder or demultiplexer, turn its select or code bits into a number. That number is the input or output it picks.\n\n**Rules of thumb:** A column's carry out is 1 when two or more of its three bits are 1. A decoder with an enable input can work as a demultiplexer.[^16] The enable must be 1 before any output can switch on. Feed the data into it, and the chosen output copies the data. Each extra select bit doubles the choices: 1 bit picks from 2, 2 bits from 4, 3 bits from 8. A 4-bit adder holds 0 to 15. A carry out of its left-hand column means the answer needs a fifth bit.\n\n**Worked example:** a general example, 7 − 3 on the same 4-bit adder. To take away 3, the adder adds −3, made with two's complement.[^17]\n1. Write 7 in four bits: 0111.\n2. Make −3: flip 0011 to 1100, then add 1. So −3 is 1101.\n3. Add the 1s column: 1 + 1 = 2. Sum 0, carry 1. Answer so far: 0.\n4. Add the 2s column and the carry: 1 + 0 + 1 = 2. Sum 0, carry 1. Answer so far: 00.\n5. Add the 4s column and the carry: 1 + 1 + 1 = 3. Sum 1, carry 1. Answer so far: 100.\n6. Add the 8s column and the carry: 0 + 1 + 1 = 2. Sum 0, carry 1. Answer: 0100.\n7. Drop the last carry, as there is no fifth switch. 0100 is 4.\nSo one adder does both jobs. There is no need for a separate subtracting circuit.[^18]\n\n**Common mistakes**\n- Forgetting the carry in. Every column after the first adds three bits, not two.\n- Writing 2 in a column. In binary, 1 + 1 is 0 with 1 carried.\n- Starting from the left. The carry moves right to left, so add from the right.\n- Mixing up the two steering circuits. A multiplexer picks one of many inputs. A demultiplexer sends one input to one of many outputs.\n- Expecting a combinational circuit to hold a value. Change its inputs, and its outputs follow."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-adder"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Logic circuits | IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/logic-circuits",
+      "quote": "Combinational logic circuits produce outputs that depend only on the current input values, with no memory of previous states."
+    },
+    {
+      "n": 2,
+      "title": "5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1",
+      "quote": "A combinational device can’t exhibit this behavior since its outputs depends only on the current values of the input."
+    },
+    {
+      "n": 3,
+      "title": "Adder Circuits - CMSC 250 — University of Maryland",
+      "url": "https://www.math.umd.edu/~immortal/CMSC250/notes/adders.pdf",
+      "quote": "Observe that the result in the 1’s place is the same as XORing the starting bits and the result in the 2’s place is the same as ANDing the starting bits."
+    },
+    {
+      "n": 4,
+      "title": "Combinational Logic Circuits — Robert G. Plantz",
+      "url": "https://bob.cs.sonoma.edu/testing/sec-clogic.html",
+      "quote": "The sum is simply the XOR of the two inputs, and the carry is the AND of the two inputs."
+    },
+    {
+      "n": 5,
+      "title": "Binary Adders — KFUPM",
+      "url": "http://faculty.kfupm.edu.sa/COE/amindin/eCOE200/Lesson3_2.pdf",
+      "quote": "Thus, the HA can be implemented using one XOR gate and one AND gate as shown in the Figure."
+    },
+    {
+      "n": 6,
+      "title": "Binary Adders — KFUPM",
+      "url": "http://faculty.kfupm.edu.sa/COE/amindin/eCOE200/Lesson3_2.pdf",
+      "quote": "Thus the full adder can be implemented using two half adders and an OR gate as shown in the Figure."
+    },
+    {
+      "n": 7,
+      "title": "Combinational Logic Circuits — Robert G. Plantz",
+      "url": "https://bob.cs.sonoma.edu/testing/sec-clogic.html",
+      "quote": "Thus, each full adder handles one bit (often referred to as a “slice”) of the total width of the values being added, and the carry “ripples” from the lowest-order place to the highest-order."
+    },
+    {
+      "n": 8,
+      "title": "Binary Adders — KFUPM",
+      "url": "http://faculty.kfupm.edu.sa/COE/amindin/eCOE200/Lesson3_2.pdf",
+      "quote": "The disadvantage of the ripple-carry adder is that it can get very slow when one needs to add many bits."
+    },
+    {
+      "n": 9,
+      "title": "Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyapeetham Virtual Lab",
+      "url": "https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2",
+      "quote": "Decoding is necessary in applications such as data multiplexing, 7 segment display and memory address decoding."
+    },
+    {
+      "n": 10,
+      "title": "Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyapeetham Virtual Lab",
+      "url": "https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2",
+      "quote": "Encoders perform exactly reverse operation than decoder."
+    },
+    {
+      "n": 11,
+      "title": "Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyapeetham Virtual Lab",
+      "url": "https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2",
+      "quote": "An encoder has M input and N output lines. Out of M input lines only one is activated at a time and produces equivalent code on output N lines."
+    },
+    {
+      "n": 12,
+      "title": "Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyapeetham Virtual Lab",
+      "url": "https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2",
+      "quote": "An electronic multiplexer can be considered as a multiple-input, single-output switch i.e. digitally controlled multi-position switch."
+    },
+    {
+      "n": 13,
+      "title": "Common Gates - Dr. Mike Murphy",
+      "url": "https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/",
+      "quote": "An AND gate outputs a 0 unless both its inputs are 1."
+    },
+    {
+      "n": 14,
+      "title": "Lecture Notes - Unit 5 — Oakland University",
+      "url": "https://www.secs.oakland.edu/~llamocca/Courses/ECE2700/Notes%20-%20Unit%205.pdf",
+      "quote": "A demultiplexer performs the opposite operation of the multiplexers."
+    },
+    {
+      "n": 15,
+      "title": "Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyapeetham Virtual Lab",
+      "url": "https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2",
+      "quote": "They forward the data input to one of the outputs depending on the values of the selection inputs."
+    },
+    {
+      "n": 16,
+      "title": "Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer (Theory) : Physical Chemistry Virtual Lab : Chemical Sciences : Amrita Vishwa Vidyapeetham Virtual Lab",
+      "url": "https://vlab.amrita.edu/?brch=190&cnt=1&sim=609&sub=2",
+      "quote": "Decoder with enable input can function as demultiplexer."
+    },
+    {
+      "n": 17,
+      "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+      "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+      "quote": "the subtraction is nothing but an addition; that is, A – B is the same as A + two’s complement of B."
+    },
+    {
+      "n": 18,
+      "title": "Two’s complement – Clayton Cafiero",
+      "url": "https://www.uvm.edu/~cbcafier/cs2210/content/03_bits_bytes_words/twos_complement.html",
+      "quote": "With this representation, we don’t need two different circuits to perform addition and subtraction."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+ "scores": {
+  "plainWords": 3,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "explain part 5",
+   "problem": "\"Textbooks add that a PTC thermistor's resistance jumps at a set temperature, while an RTD's rises steadily.\" narrates a source. \"RTD\" is also used three times and never said in words.",
+   "fix": "Replace \"RTDs on the stator give a reading of it.[^27] Textbooks add that a PTC thermistor's resistance jumps at a set temperature, while an RTD's rises steadily.\" with \"RTDs on the stator give a reading of it.[^27] An RTD is a resistance temperature detector. A PTC thermistor's resistance jumps at a set temperature, so it can trip the motor. An RTD's resistance rises steadily, so it gives a reading.\""
+  },
+  {
+   "severity": "blocking",
+   "where": "practice",
+   "problem": "\"Textbooks add that the polarisation index is the 10-minute reading divided by the 1-minute reading.\" narrates a source.",
+   "fix": "\"The polarisation index is the 10-minute reading divided by the 1-minute reading.\""
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 7 of 12, 'Now you: one star-delta start' (STEPS[6])",
+   "problem": "The card never says why star-delta heats the winding a third as much. The why, the hint and the slips just assert \"a third\" (\"Heating ratio = 36 ÷ 3 = 12, a third of DOL\"). The 0.9 slip says \"That heat falls to a third\" with no reason, so Dan cannot see why squaring the line current (2² = 4) is wrong. The plain reason is two links: each winding's current is 1 ÷ √3 of its DOL current, and heat goes with current squared.",
+   "fix": "why: \"1. In delta, each winding gets the full line voltage. In star, it gets the line voltage ÷ √3.\\n2. So its current is 1 ÷ √3 of its DOL current.\\n3. Heat goes with current squared: (1 ÷ √3)² = 1 ÷ 3.\\n4. So each start adds a third of 8 K: 8 ÷ 3 = about **2.7 K**.\" hint: \"Star: the volts get √3. So each winding's current is 1 ÷ √3 of its DOL current. Square that for the heat, then take that share of 8 K.\" slip 8: \"That is a direct-on-line start. In star, each winding's current is 1 ÷ √3 of its DOL current. So it heats a third as much: 8 ÷ 3.\" slip 0.9: \"That squares the line current: 2² = 4. But heat follows each winding's own current. In star that is 1 ÷ √3 of its DOL current, so the heat is a third of 8 K.\" slip 24: \"That is three direct-on-line starts, 3 × 8 K. Star-delta goes the other way. Each winding gets less current, so it heats a third as much.\" foot: \"The 5 s start is an example value. The model keeps it the same for both starters.\""
+  },
+  {
+   "severity": "blocking",
+   "where": "explain part 4 (the star-delta now-you)",
+   "problem": "Step 1 gives \"in star it is 1 ÷ √3 of the direct-on-line value\" with no reason, though the star shortcut gives it at once. The closing lines \"The line current falls to 2 times full load, but 2² = 4 is too low. In star, each winding carries the whole line current. In delta, it carries only part of it.\" skip the link from the last two sentences to why 4 is too low.",
+   "fix": "Step 1: \"1. Find the winding's current share. In star, each winding gets the line voltage ÷ √3. Remember: star, the volts get √3. So its current is 1 ÷ √3 of the direct-on-line value.\" Replace the closing lines with: \"Do not square the line current instead. It falls to 2 times full load, but 2² = 4 is too low. The heat follows each winding's own current. At full load, in delta, a winding carries only part of the line current. In star, it carries all of it. So its own current rises more than the line current shows.\""
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 2 of 12, 'Class F with a class B rise' (STEPS[1]); explain part 2; interactive.ignores; and every 'into the margin' (canvas zone, options on STEPS[4] and STEPS[11], STEPS[7] text)",
+   "problem": "\"Margin\" means two things. The card's rule is `hot spot = air + rise + margin`, where margin is the 10 K hot-spot allowance. But the canvas zone \"into the margin\" and the options \"Into the margin\" mean the 25 °C band from 130 to 155 °C, which the card calls \"spare\" and never names. The explanation does the same in two lines running (\"hot-spot margin\", then \"margin = 155 − 130 = 25 °C\"). Dan will read the zone as the 10 K.",
+   "fix": "Call the 10 K the hot-spot allowance and name the band once. STEPS[1] text: \"How close to its limit does a motor run? The usual choice is class F insulation, rated 155 °C. It runs with a class B rise: 80 K above 40 °C air. Add 10 K for the [[hot spot]], the hottest point inside.\\nThe rule: `hot spot = air + rise + 10`.\\n1. Hot spot = 40 + 80 + 10 = **130 °C**.\\n2. Spare = 155 − 130 = **25 °C**. This band, from 130 to 155 °C, is the [[margin]].\" (This also splits the 21-word sentence.) Explain part 2: \"Class B allows 80 K over 40 °C air, plus a 10 K hot-spot allowance. The [[hot spot]] is the hottest point inside.[^4]\", \"The rule: hot spot = air + rise + hot-spot allowance.\", and step 3: \"Take it from the class F limit: margin = 155 − 130 = 25 °C.[^5] This band, from 130 to 155 °C, is the margin.\" interactive.ignores: \"The hot-spot margin is drawn as a fixed 10 K\" becomes \"The hot-spot allowance is drawn as a fixed 10 K\". Re-measure STEPS[1] (now 447 px)."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 1",
+   "problem": "\"Duty definitions call this thermal equilibrium.\" points at where the word comes from.",
+   "fix": "\"Its proper name is thermal equilibrium.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 of 12, 'Starts heat fastest' (STEPS[5]) foot",
+   "problem": "\"each 5 s start adds about 8 K\": the 8 K is the model's result (36 times full-load heating for 5 s), but nothing on the card says where it comes from.",
+   "fix": "foot: \"The starting current and the 5 s are example values. The 8 K comes from the example model. Let it cool clears the starts.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 of 12, 'Now you: a hot engine room' (STEPS[2]) foot",
+   "problem": "\"The rise stays the same in hotter air.\" is a simplification of the model (interactive.ignores says a warmer winding has a little more resistance), stated as fact. The engine room itself is fine: generic, nothing about a boat.",
+   "fix": "\"45 °C is an example value. In this model, the rise stays the same in hotter air.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 of 12, 'Predict: S3 at 120%' (STEPS[4]), option 'Into the margin'",
+   "problem": "\"That allows for S3 peaking lower, but not by enough.\" has to be read twice.",
+   "fix": "\"S3 does peak lower, but far lower than that. Each 2-minute run warms it only a little. Then it cools for 8 minutes, so it never gets near 130 °C.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 of 12, 'Put it together' (STEPS[10])",
+   "problem": "\"On S2 and S3, even 130% stays well inside.\" Inside what is not said.",
+   "fix": "\"On S2 and S3, even 130% stays well below 155 °C.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 of 12, 'Reset and restart' (STEPS[11])",
+   "problem": "While the question is open, the canvas label reads \"2 starts: +16.0 K\", half of the working.",
+   "fix": "Canvas: while asking, show \"2 starts: ?\" and the figure only with the answer."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 of 12, 'Now you: correct the reading' (STEPS[9]) foot",
+   "problem": "45 °C and 6 MΩ are not named as example values.",
+   "fix": "foot: \"45 °C and 6 MΩ are example values. The plot shows a winding cooling after it stops, so note its temperature when you test.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 of 12, 'Watch the trend' (STEPS[8])",
+   "problem": "The picture is step 1's S1 warm-up at full load, with no controls. It teaches nothing about the three checks on this screen.",
+   "fix": "Use the cooling state (duty 'S2', as on the next step) and add: \"On the plot, the winding stays warm long after it stops.\" Or drop the plot on this step (plot: false)."
+  }
+ ],
+ "summary": "Heat as the limit, the class F with class B rise sum, duty types, start heating and the relay's blind spot are right, and every card number checks: 40 + 80 + 10 = 130 °C with 25 °C spare; 45 °C air leaves 20 °C (a generic engine room, nothing about a boat); S3 at 120% peaks near 68 °C; 6² = 36 and about 8 K a DOL start; star-delta 12 times, 8 ÷ 3 ≈ 2.7 K with a 2² = 4 slip (0.9 K); the relay at full-load current ÷ √3 'as the maker says'; one maker's insulation-resistance rule (6 MΩ at 45 °C to 12 MΩ) with 'Other makers and standards differ'; disconnect drives and soft starters before the test; 147 + 2 × 8 = 163 °C. P = I²R has a square in it and gets no triangle, rightly. All steps are under 650 px (tallest 623). Blocking: two 'Textbooks add that' sentences (explain part 5, practice); the card never says why star-delta heats a third as much, and the explanation's star-delta working skips its reason; and 'margin' means both the 10 K hot-spot allowance and the 130 to 155 °C band. The 'moved' and 'end' harness shots were not judged as card faults."
+}

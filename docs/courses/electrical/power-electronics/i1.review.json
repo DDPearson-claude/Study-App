@@ -1,0 +1,70 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 2 (STEPS[1] 'Turn it round'), with explain part 1 beside it",
+   "problem": "This gives the answer away. The step is tagged section 1, and explain part 1, in view beside it, ends 'The empty layer grows, so almost no current flows. So a diode is a one-way valve.' The right option is 'Almost none gets through', almost word for word. Part 1 is the first part, so the step cannot be re-tagged. The why also leans on three words the card never introduced ('free charges', 'the join', 'the empty layer') and skips the link that an empty layer has nothing to carry current.",
+   "fix": "Ask the diode's volts instead. Part 1 says nothing about the volts across a reversed diode, and this question checks the link step 6 leaves out. task: 'The diode is turned round to face the reverse way. The supply stays at 12 V. How many volts sit across the diode?' state: {view: 'diode', V: 12, dir: 'reverse', part: 'diode', ask: 'Vd', controls: ['dir'], readouts: ['Vd', 'Id']}. options: [{label: 'All 12 V', right: true, why: 'Right. Reversed, it blocks, so almost no current flows. With no current, the resistor drops nothing. So the diode has the whole supply.'}, {label: 'About 0.7 V', why: 'That is the forward drop, when the diode conducts. Turned round, it blocks. So it takes the whole supply, like an open switch.'}, {label: 'None, 0 V', why: 'That pictures a blocking diode as dead. An open switch still has the supply across it. With almost no current, the resistor drops nothing, so the diode has all 12 V.'}, {label: 'Half, 6 V', why: 'That shares the supply evenly, as two equal resistors would. The resistor drops volts only while current flows. With almost none, the diode has all 12 V.'}]. why: 'Turned round, the diode blocks, so almost no current flows. With no current, the resistor drops nothing: 0 × 290 = 0 V. So **all 12 V** sits across the diode, as across an open switch.' Keep the name and foot."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'A one-way valve'), text and read",
+   "problem": "'Where its two halves meet' uses the two halves before saying what they are. Explain part 1 has it (one piece of silicon in two halves), but the card is read first. The step's question, why one way only, is answered across this step and the next, which is fine once step 2's why is plain (finding 1).",
+   "fix": "In text and read, replace 'Where its two halves meet, a small voltage holds current back. This is the barrier, about 0.6 to 0.7 V in silicon.' with 'It is one piece of silicon made in two halves. Where they meet, a small voltage holds current back. This is the barrier, about 0.6 to 0.7 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4] 'The rule: about 0.7 V'), state.readouts",
+   "problem": "The rule is 'a silicon diode carrying 10 mA or more drops about 0.7 V', but the step shows no current, so Dan cannot see that this loop carries more than 10 mA (about 39 mA).",
+   "fix": "state.readouts: ['Vd', 'VR', 'Id']. The step has no controls and measures 396 px, so a second readout row (about 75 px) keeps it near 470 px."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5] 'Push the reverse way'), text",
+   "problem": "'Almost nothing flows, so the diode takes the whole supply.' skips a link: with no current the resistor drops nothing, so the diode is left with all of it.",
+   "fix": "In text, replace it with 'Almost nothing flows, so the resistor drops nothing. The diode takes the whole supply.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6] 'A Zener, the reverse way'), foot",
+   "problem": "'Breakdown does a Zener no harm while its current stays low.' is looser than explain part 3 and source 15: no harm as long as the current does not overheat it. 'Low' gives no test.",
+   "fix": "foot: 'Breakdown does a Zener no harm, as long as its current is too small to overheat it.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9] 'Now you: a 15 V supply'), why",
+   "problem": "The worked answer says 'I = 0.030 A, which is 30 mA', while the readout beside it shows 30.3 mA (8.8 ÷ 290 = 0.0303 A). The two disagree on the page.",
+   "fix": "why, line 4: '4. Divide: I = 0.0303 A, which is about **30 mA**.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10] 'Both ways at once'), text and read",
+   "problem": "'Put it together with the Zener.' is a vague opener. Put what together?",
+   "fix": "In text and read, replace 'Put it together with the Zener.' with 'Now try the Zener both ways.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11] 'Fitted the wrong way'), foot",
+   "problem": "'Fitted right, the cathode goes to the positive.' is right for a Zener regulator but the opposite of an ordinary diode passing current, which Dan has just met on the same card.",
+   "fix": "foot: 'On the symbol, the bar marks the cathode. Fitted right, a Zener's cathode goes to the positive.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas (lit state, diode view)",
+   "problem": "The words rely on seeing current flow on steps 1 ('current flows round the loop'), 3 ('watch the dot climb'), 8 ('They push more current') and 11. In light mode the lit wire and diode (--k-accent2, #17324D) look the same as the unlit ink wire, only a little thicker. Dan can still tell: the 'no current' label disappears, two small teal arrowheads appear on the wire, and the readouts and the graph's dot move. The arrowheads are small and easy to miss. No card words claim the wires light up, and whatAmILookingAt says arrows show the current, which is true.",
+   "fix": "Apply the planned canvas fix: a pale --k-fill1 halo under a heavier --k-accent2 line on .wire.on, .sym.on and .symf.on. No card change needed."
+  }
+ ],
+ "summary": "A clear, well-built lesson. The one-way valve, the 0.7 V knee and the Zener holding 6.2 V all land, and the V–I sketch with its moving dot shows the cause, not just the readout. The Zener resistor is worked the simplest way, with the VIR triangle drawn and R covered. The now-you at 15 V and the Zener fitted forward on 18 V check the two rules on new numbers, not ones worked in the panel. Every wrong option names its own slip. Numbers are cited (0.5 V, 0.6 to 0.7 V, 10 mA, red LED 2 V), named as the example (6.2 V, 20 mA) or computed (290 Ω, 11.3 V, 23.3 V, 30 mA, 17.3 V). One blocking point: step 2's answer, 'almost none gets through', sits almost word for word in explain part 1 beside it. The fix asks the reversed diode's volts instead, which also teaches the link step 6 skips. The rest is polish: two halves used before they are explained, one rounding mismatch with the readout, a vague opener, a foot that should say a Zener's cathode, and a current readout for the 10 mA rule. Every step measures under 650 px (largest 639 px with the Why? open). Safety lines are right: an ordinary diode past breakdown is destroyed unless a big resistance limits it. On the lit state: Dan can tell current flows from the 'no current' label, arrowheads and readouts, but not from the wire colour; the planned halo fix covers it."
+}

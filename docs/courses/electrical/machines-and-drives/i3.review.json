@@ -1,0 +1,76 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 6 ('Left in star'), canvas ? for ask 'N'",
+   "problem": "The plot's ? sits on the dashed direct-on-line curve, at about 960 rpm and 2.6 × full load, right against the 'direct on line' label. The question is about the star curve, where it meets the pump's line near 1256 rpm. A ? beside 'direct on line' points at the wrong curve and leans towards the wrong option 'At full speed, 1440 rpm, as direct on line'. The ? must not move to the meeting point either: that would give the answer away.",
+   "fix": "In canvas/stator.js drawTorque, for asks 'N', 's', 'fr' and 'T' on a step that lists that readout, draw no ? on the plot. The Rotor speed N readout's ? carries the question. This is the same fix as i2 step 12."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 ('A load that needs full torque'), canvas ? for ask 'stall'",
+   "problem": "The ? again sits on the dashed direct-on-line curve, beside its label, though the question is about the star curve and the flat load line.",
+   "fix": "In canvas/stator.js, put the 'stall' ? under the stator, where 'Will not start' shows. This is the same fix as i2 step 10."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 ('Why a third'), working step 3",
+   "problem": "'In star, it carries just one winding's: line current share = (1 ÷ √3) × (1 ÷ √3).' The second 1 ÷ √3 appears without a word on where it comes from: star loses delta's √3 on the line. A tired reader has to read it twice.",
+   "fix": "'3. In delta, a line carries √3 times a winding's current. In star, it carries just one winding's. So star loses that √3 too: line current share = (1 ÷ √3) × (1 ÷ √3).' The card is 591 px now; measure it again (one more line should still fit under 650)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 ('Why a third') foot",
+   "problem": "'Star-delta works the same as an autotransformer on a 57.7% tap' names the autotransformer two steps before it is taught (step 7).",
+   "fix": "foot: '1 ÷ √3 is about 0.58. So each winding gets about 58% of the line voltage.' The 57.7% tap stays in explain part 4."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 ('Autotransformer starter') text",
+   "problem": "'The transformer then steps the line current down by the same share again' gives no reason. Explain part 4 gives it: a transformer trades volts for amps.",
+   "fix": "'The transformer then steps the line current down by the same share again. A transformer trades volts for amps.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 ('Soft starter') text",
+   "problem": "'thyristors' is used with no word on what they are. Power electronics comes in a later module.",
+   "fix": "'A [[soft starter]] uses thyristors, electronic switches, to let through more and more of the voltage.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 ('Left in star') why; interactive.whatAmILookingAt and interactive.numbers",
+   "problem": "The why says 'near 1260 rpm', while the Rotor speed N readout beside it shows 1,256 rpm.",
+   "fix": "why: 'In star, the two meet **short of full speed**, at about 1256 rpm.' whatAmILookingAt: 'in star, the pump stops near 1256 rpm'. numbers: the star-start speed value 1256."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 ('Direct on line') text",
+   "problem": "'That rush dips the voltage for other kit on the same lines' skips the cause: the rush drops volts in the supply cables.",
+   "fix": "'That rush drops volts in the supply cables. So the voltage dips for other kit on the same lines.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 ('Now you: the 50% tap'), slip 7.5",
+   "problem": "'That takes the share three times' is vague: which share?",
+   "fix": "'That halves the 60 A three times. The tap cuts the motor's current once, and the line current once more.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 ('Now you: the 50% tap') and explain part 4",
+   "problem": "The panel beside this question (part 4) lists the three taps' figures, '25%, 42% and 64% of the direct starting current'. So the 50% tap's share is given, and the question comes down to 60 × 0.25. Optional.",
+   "fix": "Keep it, as the skill is applying the share. Or ask the 50% tap's starting torque as a multiple of full-load torque (0.25 × 2 = 0.5), which the panel does not list. The why and the slips would then change to match."
+  }
+ ],
+ "summary": "A clear lesson on the trade every starter makes: less current, less torque. I re-ran the canvas model and every figure checks. Direct on line, the motor draws 60 A (6 × the example 10 A) with 2 × full-load torque. At 70% voltage the torque share is 0.49, so 0.98 × full load, and the current is 42 A. Star-delta gives 20 A and 0.67 ×. The 65% tap gives 0.4225, so 25 A and 0.85 ×. The 50% tap gives 15 A line current from the 60 A direct figure; the question asks for line current, and the meter reads line current. A 40% soft start gives 0.16 × 2 = 0.32 × with 24 A. Left in star on the pump, the motor stops at 1256 rpm on the readout. On a flat load of 1 in star, it will not start (0.67 < 1). The torque-goes-as-voltage-squared rule is stated plainly, and 'why a third' is four numbered steps with no detour. The contested star-delta torque (a third, about a quarter, down to a fifth) is taught as contested in the foot and the panel. Every wrong option names its misconception. Nothing describes Navy or boat practice. Heights at 1440 px are 404 to 619, all under 650. Blocking: the ? on 'Left in star' sits beside 'direct on line' on the dashed curve, so it points at the wrong curve. Fix it in the canvas: no plot ? when the readout carries the question. The rest is polish."
+}

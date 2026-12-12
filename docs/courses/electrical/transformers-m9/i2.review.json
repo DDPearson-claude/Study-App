@@ -1,0 +1,58 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 6 (STEPS[5], 'The supply sets the flux'), with the ammeter on every AC step; explain part 4; interactive.ignores",
+   "problem": "On AC the ammeter reads '0 A' ('ideal, no load') on every AC step, while step 1 says 'AC in the primary makes a flux' and the flux lines swell and reverse. Dan has just learned in the lesson before that flux = MMF ÷ S and MMF = turns × current. So 0 A should give 0 flux. Nothing on the card or in the panel says why an ideal transformer makes its flux with no current: its core has no reluctance, so it needs no ampere-turns. Without that link, the meter contradicts the rule he just learned.",
+   "fix": "STEPS[5] text (this also carries the next finding's fix): 'What decides how big the flux gets? The primary\\'s changing flux makes a back-EMF. It pushes against the supply.\\n\\nPicture an [[ideal transformer]]: no resistance, no losses, no leaked flux. Its core has no reluctance, so it takes no current to make the flux. Go round the primary circuit with Kirchhoff\\'s voltage law. With no resistance there is no volt drop. So the back-EMF must equal the supply. The back-EMF comes from the flux\\'s swing. So the flux swings just enough to match the supply.'\nSTEPS[5] foot: 'So with no load, the ideal primary draws 0 A. None can be built, but it makes the sums easy.'\nSTEPS[0] text: 'AC in the primary makes a flux' becomes 'The AC on the primary makes a flux' (in text and read).\nExplain part 4: after 'None can be built, but it makes the sums easy.[^8]' add 'Its core has no reluctance, so it takes no current to make the flux.'\ninteractive.ignores: add 'The ideal core takes no current to make its flux, so the ammeter reads 0 A on AC with no load. A real core needs a small magnetising current.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 6 (STEPS[5], 'The supply sets the flux') and explain part 4",
+   "problem": "The step's key sentence skips a link: 'So the back-EMF equals the supply, and the supply fixes the flux.' Why does a fixed back-EMF fix the flux? Because the back-EMF is made by the flux's swing (step 5's rule), so the flux must swing just enough to make a back-EMF equal to the supply. The card never says the back-EMF comes from the flux. The panel has the same gap: 'So the back-EMF equals the supply.[^9] So the supply fixes the flux.' Also 'as Kirchhoff's voltage law does' gives a law an action.",
+   "fix": "Card: the STEPS[5] text in the finding above ('...So the back-EMF must equal the supply. The back-EMF comes from the flux\\'s swing. So the flux swings just enough to match the supply.').\nExplain part 4: replace 'So the supply fixes the flux.' with 'The back-EMF comes from the flux\\'s swing. So the flux swings just enough to match the supply.' Keep the next sentence, 'The supply\\'s voltage and frequency, and the primary\\'s turns, set Φmax.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 5 (STEPS[4], 'The EMF equation'), text",
+   "problem": "'What sets the volts in each turn? A bigger flux swing gives more volts. So does a higher frequency, which swings it faster.' The cause is missing: the volts come from how fast the flux changes. Without it, 'a bigger swing gives more volts' is a bare claim, and 'faster' has nothing to hang on. The panel's part 3 has the link ('Remember, the EMF depends on how fast the flux changes.').",
+   "fix": "text: 'What sets the volts in each turn? The volts come from how fast the flux changes. So a bigger flux swing gives more volts. A higher frequency swings it faster, which gives more volts too.\\n\\nThe rule: `E = 4.44 × f × N × Φmax`. Read it as EMF equals 4.44, times frequency, times turns, times peak flux. Four things multiply, so there is no triangle. For the flux: `Φmax = E ÷ (4.44 × f × N)`.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7], 'Now you: 60 Hz'), why and hint",
+   "problem": "Not the simplest method. Step 7 just worked 2.07 mWb at 50 Hz. At the same volts, 60 Hz needs 1.2 times less flux: 2.07 ÷ 1.2 = 1.73 in one line. The why redoes the whole rule in four steps, and the 2.48 slip even names the scaling route. The module's own drill teaches this as Φ2 = Φ1 × f1 ÷ f2.",
+   "fix": "why: 'Quick way: 60 Hz is 1.2 times 50 Hz. The volts stay at 230 V, so the flux is 1.2 times smaller.\\n1. Scale the 50 Hz flux: Φmax = 2.07 ÷ 1.2.\\n2. Divide: Φmax ≈ **1.73 mWb**.\\nThe rule gives the same: Φmax = 230 ÷ (4.44 × 60 × 500) = 230 ÷ 133,200 ≈ 0.001 73 Wb.'\nhint: 'At the same volts, a higher frequency needs less flux. Divide the 50 Hz flux by 60 ÷ 50 = 1.2.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 5 (and interactive.numbers 'Peak flux, in milliwebers, rounded')",
+   "problem": "The panel rounds the worked flux to 'about 2.1 mWb', while card step 7 and the canvas say 2.07 mWb. If Dan scales the panel's 2.1 for the 60 Hz question, 2.1 ÷ 1.2 = 1.75, which the card marks wrong with no slip message (it accepts 1.73 and 1.7).",
+   "fix": "Explain part 5, step 4: '4. Divide: Φmax ≈ 0.002 07 Wb, which is 2.07 mWb.' and the next line: 'So the flux peaks at about 2.07 mWb.' Change the numbers entry 'Peak flux, in milliwebers, rounded' from 2.1 to 2.07 (or remove it: 'Peak flux at 50 Hz, in milliwebers, to three figures' already holds 2.07)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1], 'Now on DC'), answered in explain part 1",
+   "problem": "The panel beside this question (section 1) ends part 1 with 'This only works on AC, because the flux must keep changing.[^4]'. That answers 'what does the secondary read on DC?' before he thinks. Part 6 is where DC is taught.",
+   "fix": "Explain: move the sentence 'This only works on AC, because the flux must keep changing.[^4]' from the end of part 1 to part 6, straight after 'A steady flux induces nothing, so the secondary gets no voltage.[^11]'. Footnote 4 moves with it."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0], 'Two coils, one flux'), foot",
+   "problem": "The step offers the 50 Hz / 60 Hz choice and says 'Try 60 Hz', but the foot says 'Really it goes through 50 cycles a second.' At 60 Hz that is wrong.",
+   "fix": "foot: 'The flux is drawn slowed down. Really it goes through 50 or 60 cycles a second.'"
+  }
+ ],
+ "summary": "A good lesson with three gaps in its chain of cause. It moves well from two coils on one flux, to the same volts in every turn (cells in series), to the EMF equation as a rule with 'four things multiply, so there is no triangle', to a numbered worked example and a 60 Hz 'now you'. The DC steps are right and vivid: steady flux, 0 V on the secondary, and 230 ÷ 2 = 115 A by the VIR triangle, with the ammeter and 'overheats' in red. The 60 Hz peak flux is 1.73 mWb, 60 Hz is never put 'at sea', and every number is an example, a computed value or cited. Blocking: (1) the AC ammeter reads 0 A while the flux swings, and nothing says an ideal core needs no current, which contradicts the MMF rule from the lesson before; (2) 'the supply fixes the flux' skips 'the back-EMF comes from the flux's swing'; (3) the EMF equation step skips 'the volts come from how fast the flux changes'. One rewrite of step 6, one sentence on step 5 and two panel sentences fix all three. Polish: teach 60 Hz by scaling 2.07 ÷ 1.2 first, align the panel's 2.1 mWb with the card's 2.07, move 'This only works on AC' out of part 1, and the 50 or 60 cycles foot. Every step is under 650 px (tallest 639 px)."
+}

@@ -1,0 +1,64 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 3,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "canvas (canvas/converter.js): the lit state, card steps 1, 4, 5, 8, 10, 11",
+   "problem": "Measured in the app's sandbox with getComputedStyle: --k-accent2 resolves to the ink colour itself, #1D1F22 in light mode and #ECEDEE in dark. So a lit part differs only in width (wires 2.4 to 3.4 px, the coil 3.2 px, symbols 3 px); filled symbols do not change at all. On the sheet, Dan cannot tell which path carries current on any step that relies on it. Step 1 and step 4 (switch on: input, switch, coil, load): only the closed switch drawing shows it. Step 5 after Why (the coil's current loops round through the diode and the load: the key cause of the lesson): only the open switch shows it; the diode loop looks the same as the dead battery side, so the 'loops round' in the Why has no picture. Step 8 (boost: through the switch while on, through the diode while off), step 10 (buck-boost) and step 11 (all three): not visible.",
+   "fix": "Apply the planned fix, knowing the colour change adds nothing because --k-accent2 equals --k-ink in the app: the pale --k-fill1 band (light #D6E0EB, dark #2E4763) carries it all. Draw it as a wide stroke (about 10 to 12 px, round caps) under every lit wire, the coil, the capacitor and the load, and as a rounded band behind a conducting diode or closed switch. Keep the heavier line on top. Then, in the verified lesson's interactive.whatAmILookingAt, change 'are drawn with a heavier line' to 'are drawn heavier, on a pale band'. Re-run the sheet and check step 5 after Why: the band must run diode, coil, load and back, with the battery side bare."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 6 (STEPS[5] 'The buck rule'), text; explain part 4",
+   "problem": "The step asks 'Why does the load get the whole average?' and answers with an assertion: 'Over each cycle, the coil's share averages out to zero.' The reason is missing: the coil's current ends each cycle where it began, so its push up and its push down cancel. A tired reader has to take it on trust or read it twice. Explain part 4 has the same gap. The worked steps also skip writing the rule for D as a line (the quiz Why on step 7 has it: '1. Cover D: D = Vout ÷ Vin').",
+   "fix": "text: 'Why does the load get the whole average? The pulses\\' volts are shared between the coil and the load. Each cycle, the coil\\'s current climbs, then falls back to where it started. So its push up and its push down cancel out. On average the coil takes no volts. This is a [[buck converter]], and its rule is `Vout = D × Vin`.\\n\\nWhat D gives 5 V from 24 V? Cover D: Vout sits over Vin, so divide.\\n1. Write the rule for D: D = Vout ÷ Vin.\\n2. Put in the numbers: D = 5 ÷ 24.\\n3. Divide: D = **0.21**, on about 21% of the time.' Re-measure (488 px now).\nExplain part 4: replace 'The pulses\\' voltage is shared between the coil and the load. Over each cycle, the coil\\'s share averages out to zero.[^14] So the load gets the whole average.' with 'The pulses\\' voltage is shared between the coil and the load. Each cycle, the coil\\'s current climbs, then falls back to where it started. So its push up and its push down cancel out.[^14] On average the coil takes no volts, so the load gets the whole average.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'Why switch?'), text and read",
+   "problem": "'it turns that power into heat' – 'that power' points at nothing named. 'A switch wastes very little. Fully on… Fully off…' leaves out the link Dan already knows: power is volts times amps, so near zero either way.",
+   "fix": "text: 'How do you get a lower DC voltage without wasting power? A resistor can drop the spare volts, but it turns their power into heat. Dropping 5 V at 10 A wastes 50 W.\\n\\nPower is volts times amps. Fully on, a switch has almost no volts across it. Fully off, almost no current flows. So either way, a switch wastes very little. Slide D, the share of time it is on, and watch the output follow.' read: the same, ending 'Here a switch flicks on and off, and the output follows how long it stays on.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 4 and 5 (STEPS[3] 'The coil keeps it flowing', STEPS[4] 'The switch opens')",
+   "problem": "Step 4 ends 'Now watch its trace when the switch opens', with the coil trace ramping down on screen, and explain part 3 (shown beside step 5) says 'its current ramps down'. So step 5's question checks what he has just watched and can read beside it, rather than asking him to predict.",
+   "fix": "Step 4: replace 'Now watch its trace when the switch opens.' with 'When the switch opens, what will the coil\\'s current do? Choose on the next step.' and give its state scope: false and controls: [] (the switch still flicks on the circuit). Step 5's after-Why picture then shows the trace for the first time. Re-measure step 4 (it gets shorter)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6] 'Now you: 14.4 V'), state; canvas/converter.js",
+   "problem": "The scope is rightly hidden while he answers, since the pulses' width would show D. But it stays hidden after the answer, and the duty slider then appears with nothing to drive: no scope, no readout. A dead control.",
+   "fix": "In canvas/converter.js, let `scope: 'ask'` hide the scope only while a question is open. Step state: { topo: 'buck', D: 60, scope: 'ask', rule: 'buck', readouts: ['Vout'], ask: 'D', controls: ['D'] }. After the answer he sees 60% pulses, the rule line 0.6 × 24 and 14.4 V. Re-measure the answered state (it stays near step 1's 488 px)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7] 'The boost'), text and read",
+   "problem": "'Switch off, and its voltage adds to the input\\'s.' skips why the coil has a voltage at switch-off: its current must keep flowing, as in the buck (explain part 5 has it).",
+   "fix": "text: 'Can a switch and a coil give more than the input? Move the coil to the input side: a [[boost converter]]. Switch on, and the coil stores energy from the input. Switch off, and the coil keeps its current flowing. Now it sits in series with the input, so their voltages add. The output sits above the input.\\n\\nThe rule: `Vout = Vin ÷ (1 − D)`. From 5 V at 80%:\\n1. Put in the numbers: Vout = 5 ÷ (1 − 0.8).\\n2. Take D from 1: Vout = 5 ÷ 0.2.\\n3. Divide: Vout = **25 V**.' read: the same with 'Put the coil on the input side instead' for 'Move the coil to the input side'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9] 'Buck-boost'), text; explain part 6",
+   "problem": "'The basic one\\'s output comes out the other way up.' is stated with no reason, on the card and in the panel. He will ask why. In this layout (coil across the line, diode reversed), at switch-off the coil keeps its current going down through itself, so it pulls current up through the load from bottom to top: the top of the load goes negative.",
+   "fix": "text: 'What if you need either more or less than the input? A [[buck-boost converter]] does both. Switch on, and the coil stores energy. Switch off, and the coil keeps its current going. It pushes that current up through the load, from bottom to top. So the output comes out the other way up.\\n\\nThe rule: `Vout = −Vin × D ÷ (1 − D)`. From 24 V at 25%:\\n1. Put in the numbers: Vout = −24 × 0.25 ÷ 0.75.\\n2. Multiply the top: Vout = −6 ÷ 0.75.\\n3. Divide: Vout = **−8 V**.' (The 50% point stays in step 11.) Re-measure (519 px now).\nExplain part 6: after 'A buck-boost converter does both.' add 'Switch on, and the coil stores energy from the input. Switch off, and it keeps its current going, up through the load from bottom to top. So the output comes out negative.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10] 'Put it together'), text",
+   "problem": "'For either, the other way up, use a buck-boost.' is clipped; it needs reading twice.",
+   "fix": "Replace with 'For either, with the output the other way up, use a buck-boost.'"
+  }
+ ],
+ "summary": "A strong, plain lesson. The switch-versus-resistor opening, 'the load sees the average' with the pulses and their dashed average on the scope, the coil that keeps the current going, then the buck, boost and buck-boost rules each stated in one line and worked in numbered steps with the expression rewritten. Numbers check: 0.25 × 24 = 6 V; 0.35 × 24 = 8.4 V; D = 5 ÷ 24 = 0.21 and 14.4 ÷ 24 = 0.6 (cover D said in words; this canvas draws no triangle, and Vout = D × Vin is three single values, so that is right); boost from the 5 V input, 5 ÷ 0.2 = 25 V and 5 ÷ 0.25 = 20 V; buck-boost from 24 V, −24 × 0.25 ÷ 0.75 = −8 V and −24 × 0.75 ÷ 0.25 = −72 V. Every slip is a real mistake (off-share, D as 35, pulse height, inverted divide, buck rule on a boost, divide by D, missing minus sign, boost rule on a buck-boost). No triangle with a product in a corner. The 14.4 V question hides the scope. Heights 351 to 609 px. Blocking: the lit state is invisible (accent2 is the ink colour in the app, both modes), so the diode loop at switch-off, the lesson's key cause, has no picture; and the buck rule's 'the coil's share averages out to zero' is asserted without its reason. Polish: the missing P = V × I link, a say-it-back quiz the panel answers, a dead slider after the 14.4 V answer, and the boost and buck-boost whys."
+}

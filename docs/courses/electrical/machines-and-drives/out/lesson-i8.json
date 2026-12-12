@@ -1,0 +1,848 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:50:57.709Z",
+ "startedAt": "2026-12-12T23:50:57.709Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i8",
+  "title": "Protection, duty and thermal limits",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the hot spot crossing 155 °C when you raise the load.",
+   "title": "How hot is the winding?",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Continue.\n\nThe picture shows a motor's winding as a tall thermometer. It reads the hot spot, the hottest point inside the winding, on a scale from 20 °C to 220 °C. Dashed lines across it mark 130 °C, the class B limit, and 155 °C, the class F limit. Under it are the reading and the zone it is in. The zones are within class B, into the margin, and over the class F limit. The margin is the band from 130 °C to 155 °C.\n\nThe motor is an example model with class F insulation and a class B rise. At full load its winding rises 80 K above the air, and the hot spot sits 10 K above that, the hot-spot allowance. The heat goes with the current squared, so the rise at the balance temperature does too. The model's rule is: hot spot = air + 80 × (load ÷ 100%)² + 10. On some steps this line is written under the plot, with the numbers in.\n\nAt 100% load in 40 °C air, that is 40 + 80 + 10 = 130 °C, within class B, with 25 °C to spare. In 45 °C air it is 135 °C, with 20 °C to spare. In 60 °C air it is 150 °C, into the margin. At 110%, the rise is 80 × 1.1² = 80 × 1.21 = 96.8 K. So the hot spot is near 147 °C. Near 115%, it crosses 155 °C. At 120%, the rise is 80 × 1.2² = 80 × 1.44 = 115.2 K. So the hot spot is near 165 °C.\n\nA Load slider sets the motor current, from 0 to 130% of full-load current. An Air temperature slider runs from 20 °C to 60 °C. Readouts show the winding's rise above the air, in K, and the spare below 155 °C.\n\nBeside the thermometer, on the same scale, a plot shows the hot spot against time over three hours. The winding warms along a curve that flattens as it nears its balance temperature. The time scale is an example: the curve gets about two thirds of the way in 30 minutes. A Duty choice sets S1, S2 or S3. S1 runs at the set load all the time and levels off at the balance temperature. S2 runs for 20 minutes, then stops and cools back towards the air. S3 runs for 2 minutes in every 10, over and over. These run times are examples. On some steps the other two duties are drawn dashed behind. The thermometer shows the highest point on the plot. On S2 and S3 that peak is lower: at full load in 40 °C air, about 84 °C on S2 and 60 °C on S3. On S3 at 120% load it is about 68 °C, within class B. So the same motor can take more load before the peak reaches 155 °C.\n\nOn the starting steps the plot is left off. A start button adds a start lasting 5 seconds, an example. A direct-on-line (DOL) start draws 6 times full-load current. So the winding makes heat 6² = 36 times as fast as at full load. With this time scale, full load from cold first warms the winding about 0.044 K a second. Thirty-six times that is about 1.6 K a second, so 5 seconds of starting adds about 8 K. A star-delta start cuts the line current to 2 times full load. Each winding then carries 1 ÷ √3 of its DOL current, so its heat falls to a third: 36 ÷ 3 = 12 times as fast. That adds 8 ÷ 3, about 2.7 K, a start. Each start's heat stacks on the last, shown as a dashed piece on top of the fluid with its total above. On a question about the reading, that total shows only with the answer. It does not fade within a step. A Let it cool button clears the starts, like a long rest. Two more readouts show the line current and the heating rate while starting, each as times full load. After hours at 110% load, two DOL starts take the hot spot from about 147 °C to about 163 °C, over the class F limit.\n\nThe winding's insulation resistance, its vibration and its temperature sensors are not drawn.",
+   "ignores": "The rise is drawn going with the current squared, as if all the heat came from the copper. A real motor also makes heat in its iron and its bearings, which changes less with load. The hot-spot allowance is drawn as a fixed 10 K at every load. The rise is drawn the same whatever the air temperature, though a warmer winding has a little more resistance. The time scale and the S2 and S3 run times are examples. A start's heat is drawn staying put within a step; a real winding loses it slowly. During a start, the rotor also heats up, and a stopped fan gives no cooling. Neither is drawn. The thermometer gives one temperature for a winding that is hotter in some places than others.",
+   "numbers": [
+    {
+     "label": "Step (the stepper), opening setting",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Steps in the lesson",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Breakdown torque, times full-load torque, low end",
+     "value": 2,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Breakdown torque, times full-load torque, high end",
+     "value": 3,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Ten degrees cooler matters, in K",
+     "value": 10,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Class F insulation rating, in °C",
+     "value": 155,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Class B limit, thermal class 130, in °C",
+     "value": 130,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Class B rise allowed, in K",
+     "value": 80,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Air temperature for the class B rise, in °C",
+     "value": 40,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Hot-spot allowance, in K",
+     "value": 10,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Margin, class F with class B rise, in °C",
+     "value": 25,
+     "kind": "constant",
+     "source": 5
+    },
+    {
+     "label": "Now you: plant room air, in °C",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: hot spot in 50 °C air, in °C",
+     "value": 140,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: margin in 50 °C air, in °C",
+     "value": 15,
+     "kind": "computed"
+    },
+    {
+     "label": "Duty types named, S1 to S10",
+     "value": 10,
+     "kind": "constant",
+     "source": 6
+    },
+    {
+     "label": "Starting current, times full-load, low end",
+     "value": 5,
+     "kind": "constant",
+     "source": 7
+    },
+    {
+     "label": "Starting current, times full-load, high end",
+     "value": 8,
+     "kind": "constant",
+     "source": 7
+    },
+    {
+     "label": "Worked example: starting current, times full-load",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: heating ratio during the start",
+     "value": 36,
+     "kind": "computed"
+    },
+    {
+     "label": "Star-delta starting current, share of direct",
+     "value": "1/3",
+     "kind": "constant",
+     "source": 8
+    },
+    {
+     "label": "Now you: star-delta start, line current, times full-load",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: heating ratio with star-delta",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Hot spot allowance below the class F rating, in °C",
+     "value": 10,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Highest RTD trip for class F, in °C",
+     "value": 145,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Lowest RTD trip given for class F, in °C",
+     "value": 140,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Insulation resistance check value, one maker's rule, in MΩ",
+     "value": 10,
+     "kind": "constant",
+     "source": 9
+    },
+    {
+     "label": "Test voltages, in volts DC",
+     "value": "500 or 1000",
+     "kind": "constant",
+     "source": 9
+    },
+    {
+     "label": "Temperature readings are corrected to, in °C",
+     "value": 25,
+     "kind": "constant",
+     "source": 9
+    },
+    {
+     "label": "Insulation resistance halves for each rise of, in °C",
+     "value": 20,
+     "kind": "constant",
+     "source": 9
+    },
+    {
+     "label": "Satisfactory polarisation index, at least",
+     "value": 2,
+     "kind": "constant",
+     "source": 10
+    },
+    {
+     "label": "Share of motor faults that are mechanical, about, in %",
+     "value": 50,
+     "kind": "constant",
+     "source": 11
+    },
+    {
+     "label": "Polarisation index: longer reading, in minutes",
+     "value": 10,
+     "kind": "constant"
+    },
+    {
+     "label": "Polarisation index: shorter reading, in minutes",
+     "value": 1,
+     "kind": "constant"
+    },
+    {
+     "label": "Ageing rule recalled: life halves per, in °C",
+     "value": "8 to 10",
+     "kind": "constant"
+    },
+    {
+     "label": "Analogy: PVC cable insulation limit, in °C",
+     "value": 70,
+     "kind": "constant"
+    },
+    {
+     "label": "Load slider, lowest, in % of full-load current",
+     "value": 0,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load slider, highest, in % of full-load current",
+     "value": 130,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load, opening setting, in % of full-load current",
+     "value": 100,
+     "kind": "control"
+    },
+    {
+     "label": "Air temperature slider, lowest, in °C",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Air temperature slider, highest, in °C",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Air temperature, opening setting, in °C",
+     "value": 40,
+     "kind": "control"
+    },
+    {
+     "label": "Hot spot at full load in 40 °C air, in °C",
+     "value": 130,
+     "kind": "computed"
+    },
+    {
+     "label": "Rise at 110% load, in K",
+     "value": 96.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Hot spot at 110% load, about, in °C",
+     "value": 147,
+     "kind": "computed"
+    },
+    {
+     "label": "Load where the hot spot crosses 155 °C, near, in %",
+     "value": 115,
+     "kind": "computed"
+    },
+    {
+     "label": "Rise at 120% load, in K",
+     "value": 115.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Hot spot at 120% load, about, in °C",
+     "value": 165,
+     "kind": "computed"
+    },
+    {
+     "label": "Plot length, in hours",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Time to warm two thirds of the way, example, in minutes",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "S2 run time, example, in minutes",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "S3 run time in each cycle, example, in minutes",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "S3 cycle length, example, in minutes",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Start length on the picture, example, in seconds",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Full load from cold: first warming, in K per second",
+     "value": 0.044,
+     "kind": "computed"
+    },
+    {
+     "label": "During a start: warming, about, in K per second",
+     "value": 1.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Jump in hot spot per start, about, in K",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Rule of thumb: 10% overload, heat ratio",
+     "value": 1.21,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: winding temperature at test, in °C",
+     "value": 65,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: reading at 65 °C, in MΩ",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: degrees above 25 °C",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: 20 °C steps",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: corrected reading, in MΩ",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: engine room air, example, in °C",
+     "value": 45,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: hot spot in 45 °C air, in °C",
+     "value": 135,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: spare in 45 °C air, in °C",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Hot spot at full load in 60 °C air, in °C",
+     "value": 150,
+     "kind": "computed"
+    },
+    {
+     "label": "S2 peak at full load in 40 °C air, about, in °C",
+     "value": 84,
+     "kind": "computed"
+    },
+    {
+     "label": "S3 peak at full load in 40 °C air, about, in °C",
+     "value": 60,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: S3 peak at 120% load in 40 °C air, about, in °C",
+     "value": 68,
+     "kind": "computed"
+    },
+    {
+     "label": "Star-delta: each winding's current, share of its DOL value",
+     "value": "1 ÷ √3",
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: heat one star-delta start adds, about, in K",
+     "value": 2.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: winding temperature at test, example, in °C",
+     "value": 45,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: reading at 45 °C, example, in MΩ",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: corrected reading, in MΩ",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: load before the trip, example, in % of full-load current",
+     "value": 110,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: DOL restarts, example",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card question: heat two DOL starts add, about, in K",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Card question: hot spot after two restarts, about, in °C",
+     "value": 163,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "An induction motor's peak torque is typically two to three times its full-load torque.[^1] So why can't it carry more than its full-load torque all day? Heat. Current heats the winding, and heat wears out the winding's insulation. Duty types, insulation classes and protection are all ways to keep the winding below its temperature limit.\n\n**1. Heat is the real limit**\nWhere does the heat come from, and why does it matter?\nRemember from Slip and torque: more load means more slip, and more current.[^12] That current heats the copper. You know the rule: P = I²R, so the heat goes with the current squared.\nA winding warms like a loaded cable. It settles at its balance temperature, where heat escapes as fast as it is made. Its proper name is thermal equilibrium.\nMore current, or poorer cooling, means a hotter balance temperature.[^13]\nThat heat slowly harms the winding's insulation. Running just 10 K cooler makes a real difference to its life.[^2] A rise of 1 K is a rise of 1 °C.\nRemember from Ageing and degradation: insulation life roughly halves for every 8 to 10 °C of extra heat.\n\n**2. Insulation class and temperature rise: where the margin goes**\nHow close to its limit does a motor run, and what does a hot room do?\nRemember the thermal classes from Insulating materials? Class F is rated 155 °C.[^3] The usual industrial choice is class F insulation with a class B temperature rise.[^14]\nThe rise is how far the winding heats above the air. Class B allows 80 K over 40 °C air, plus a 10 K hot-spot allowance. The [[hot spot]] is the hottest point inside.[^4]\nThe rule: hot spot = air + rise + hot-spot allowance.\n1. Put in the numbers: hot spot = 40 + 80 + 10.\n2. Add up: hot spot = 130 °C.\n3. Take it from the class F limit: margin = 155 − 130 = 25 °C.[^5] This band, from 130 to 155 °C, is the margin.\nNow you: the same motor in a 50 °C plant room, with the same rise. Hot spot = 50 + 80 + 10 = 140 °C. Margin = 155 − 140 = 15 °C. Each degree of hotter air takes a degree off the margin.\n\n**3. Duty types: how long it runs sets how hot it gets**\nDoes a motor that runs for a few minutes need the same rating as one that runs all day? No. A winding takes time to warm up to its balance temperature. A short run can end before it gets there.\nIEC 60034-1 names ten [[duty type]]s, S1 to S10.[^6] Here are the first four.\nS1, continuous: a steady load, long enough to reach its balance temperature.[^15] With no duty type stated, assume S1.[^16]\nS2, short-time: it stops before reaching balance, then rests until it cools to the air temperature.[^17]\nS3, intermittent: identical cycles of running and rest, each too short to reach balance.[^18]\nS4: like S3, but each cycle includes a significant period of starting.[^19]\nOn S2 or S3 the winding rises less. So the motor can usually give more output than on S1.[^20]\n\n**4. Starts and stalls heat the winding fastest**\nWhy do repeated starts overheat a winding? Remember the direct-on-line rush from Starting induction motors: generally five to eight times full-load current.[^7]\nThe rule: heating goes with current squared. So heating ratio = (current ratio)².\nSay a start draws 6 times full-load current.\n1. Write the rule: heating ratio = (current ratio)².\n2. Put in 6: heating ratio = 6².\n3. Square it: heating ratio = 6 × 6 = 36.\nSo while it starts, the winding makes heat about 36 times as fast as at full load.\nRepeated starts build up heat unless it has time to escape.[^21] A stalled rotor keeps that current flowing. So locked-rotor protection must trip before the stator insulation is damaged.[^22]\nNow you: star-delta cuts the line current to a third.[^8] What does it do to the winding's heat? Careful: heat goes with the winding's own current.\n1. Find the winding's current share. In star, each winding gets the line voltage ÷ √3. Remember: star, the volts get √3. So its current is 1 ÷ √3 of the direct-on-line value.\n2. Square it for heat: heat share = (1 ÷ √3) × (1 ÷ √3) = 1 ÷ 3.\n3. Apply it to the 36: heating ratio = 36 ÷ 3 = 12.\nDo not square the line current instead. It falls to 2 times full load, but 2² = 4 is too low. The heat follows each winding's own current. At full load, in delta, a winding carries only part of the line current. In star, it carries all of it. So its own current rises more than the line current shows.\n\n**5. Protection: watch the current, or watch the heat**\nHow does protection know the winding is too hot?\nA thermal overload relay, with its contactor, protects against overload and phase failure.[^23] It stops the insulation ageing early.[^24] It judges the heat from the motor current alone.\nBut poorer cooling also raises the temperature.[^13] Blocked vents can do it. So can a drive running a motor slowly, because its shaft fan slows too.[^25] The current can look normal while the winding runs hot.\nSo some motors carry sensors in the winding itself. PTC thermistors there detect the rise in temperature.[^26] RTDs on the stator give a reading of it.[^27] An RTD is a resistance temperature detector. A PTC thermistor's resistance jumps at a set temperature, so it can trip the motor. An RTD's resistance rises steadily, so it gives a reading.\nA class F motor's RTD trip can be set at 140 to 145 °C.[^3] The top, 145 °C, is 155 °C less 10 °C for the hot spot.\n\n**6. Condition monitoring: temperature, vibration and insulation resistance**\nHow do you spot trouble before it trips? Watch three things over time, and look at the trend.\nTemperature: log the winding sensors. A winding running hotter than usual at the same load needs a look.\nVibration: about half of motor faults are mechanical, so vibration checks matter.[^11]\nInsulation resistance: your usual test, winding to earth. A warmer winding reads lower, so correct each reading to one temperature.[^9] Makers and standards set their own rule and pass value. One maker's check for its low-voltage motors: over 10 MΩ at 500 or 1000 V DC, corrected to 25 °C.[^9] Its rule halves the reading for each 20 °C warmer. So you double it for each 20 °C above 25 °C. Other rules halve it every 10 °C, and other minimums apply. Use the figures for your motor.\nA low reading warns of insulation breakdown.[^28] A good reading alone cannot prove the motor is healthy.[^29] A [[polarisation index]] of 2 or more is usually satisfactory.[^10]\n\nStarting is where heat builds fastest. A drive's gentle start avoids the heavy starting current,[^30] so it adds far less heat.\n\n**Heat in the winding is what limits a motor. Duty types, insulation class and protection all keep the winding below its temperature limit.[^24]**"
+  },
+  "analogy": {
+   "text": "Think of a cable's current rating. It is set by the hottest its insulation may run, 70 °C for PVC. Group it with other cables, or wrap it in thermal insulation, and its rating drops. A brief overload is fine, because the cable takes time to heat up. A motor is rated the same way. Its winding insulation sets the limit, poor cooling lowers what it can carry, and short runs let it carry more.",
+   "breaks": "A cable's heat comes almost all from its copper, and its cooling stays the same at any current. A motor also makes heat in its iron and bearings. Its cooling fan sits on its own shaft, so slowing the motor cuts its cooling."
+  },
+  "practice": {
+   "text": "- Safety first: isolate the motor, lock off and prove it dead before an insulation resistance test. Disconnect any drive or soft starter first, as the test voltage can damage it. Discharge the winding afterwards. Keep guards on, and keep clear of turning parts when you take readings.\n- Read the nameplate: the insulation class, the duty type and the full-load current. No duty type shown means S1.[^16]\n- Set the thermal overload relay to the nameplate full-load current for the voltage it runs on. On a star-delta starter, the relay often sits in the winding circuit. Then set it to full-load current ÷ √3, as the starter's maker says.\n- Keep the cooling clear: vents, fan cowl and the air around the motor. Poorer cooling raises the temperature at the same current.[^13]\n- Leave time to cool between starts, as the maker allows. Repeated starts build up heat.[^21]\n- On a drive, watch long runs at low speed. The motor's shaft fan slows too, so it can run hotter.[^25]\n- Log temperature, vibration and corrected insulation resistance readings, and compare each with the ones before.\n\n**Rules of thumb:** heat goes with current squared. So 10% over full-load current gives 1.1² = 1.21, about 21% more heat in the copper. A winding 10 K cooler makes a real difference to its insulation life.[^2] Class F insulation with a class B rise leaves 25 °C to spare in 40 °C air.[^5] One maker's insulation resistance check is over 10 MΩ, corrected to 25 °C.[^9] Others set other values. A polarisation index of 2 or more is usually satisfactory.[^10] The polarisation index is the 10-minute reading divided by the 1-minute reading.\n\n**Worked example:** you test a motor straight after it stops, with the winding at 65 °C. It reads 4 MΩ at 500 V DC. Use the 20 °C rule and 10 MΩ check from above. Does it pass? The reading is an example value.\n1. Find how far above 25 °C it is: 65 − 25 = 40 °C.\n2. Count the 20 °C steps: 40 ÷ 20 = 2 steps.\n3. Double once for each step: 4 × 2 × 2 = 16 MΩ.\n4. Compare with the check value: 16 MΩ is more than 10 MΩ, so it passes.\n5. Set it beside the earlier corrected readings. A steady fall is a warning, even while it passes.\nThe raw 4 MΩ looks like a failure. Corrected to 25 °C by this rule, it is a pass. A 10 °C rule would correct it higher still, so always use your motor's own rule.\n\n**Common mistakes**\n- Setting the overload relay well above full-load current to stop it tripping. Then the winding can overheat with nothing to stop it.\n- Trusting the overload relay alone when the cooling is poor. It sees only the current.\n- Resetting a tripped motor and restarting it again and again. Each start adds heat.[^21]\n- Assuming one correction rule or pass value fits every motor. Steps of 10 °C and 20 °C are both used, so use your motor's own figures.[^9]\n- Taking one good insulation resistance reading as proof the motor is healthy.[^29]\n- Reading an S2 or S3 rating as if it were a continuous rating."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Technical guide No. 7 Dimensioning of a drive system — ABB",
+    "url": "https://library.e.abb.com/public/e555e5106a3c44e882f48b75a44f6807/Technical_guide_No_7_3AFE64362569_RevD_EN_lowres.pdf",
+    "quote": "maximum torque (Tmax, also called pull-out torque and breakdown torque) is typically 2 to 3 times the nominal torque."
+   },
+   {
+    "n": 2,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "For instance, already a 10 K temperature reduction has a relevant effect on insulation lifetime."
+   },
+   {
+    "n": 3,
+    "title": "Motor Protection Fundamentals 2013 — ABB",
+    "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+    "quote": "a motor with class F insulation that has a temperature rating of 155°C could have the Stator RTD Trip level be set between 140°C to 145°C, with 145° C being the maximum (155°C - 10°C hot spot)"
+   },
+   {
+    "n": 4,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "Thermal class 130 (B) • Nominal ambient temperature 40°C • Max. permissible temperature rise 80 K • Hot spot temperature margin 10 K"
+   },
+   {
+    "n": 5,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "The use of class F insulation with class B temperature rise gives ABB products a 25 °C safety margin."
+   },
+   {
+    "n": 6,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "The duty types are indicated by S1...S10 according to IEC 60034-1 and VDE 0530 Part 1."
+   },
+   {
+    "n": 7,
+    "title": "Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University",
+    "url": "https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf",
+    "quote": "For example an induction motor generally draws from five to eight times as much current when it is starting as it does when it is running at full operating speed."
+   },
+   {
+    "n": 8,
+    "title": "Unit-4- Electrical Machines — J.C. Bose University of Science and Technology",
+    "url": "https://jcboseust.ac.in/assets/electrical/images/notes/bee_unit4_lecture3.pdf",
+    "quote": "Thus, it concludes that when a 3-phase motor is started by a star/delta starter, the current drawn by it is limited to 1/3rd of the value that it would draw without starter."
+   },
+   {
+    "n": 9,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "Resistance, corrected to 25 °C, must exceed the reference value, 10 MΩ (measured with 500 V or 1000 V DC). The insulation resistance is halved for each 20°C rise in winding temperature."
+   },
+   {
+    "n": 10,
+    "title": "The missing link in motor condition monitoring — Megger",
+    "url": "https://www.megger.com/en-us/et-online/may-2020/the-missing-link-in-motor-condition-monitoring",
+    "quote": "A PI test result of two or more is usually considered satisfactory."
+   },
+   {
+    "n": 11,
+    "title": "What Are the Essential Steps in Electrical Motor Testing? — Megger",
+    "url": "https://www.megger.com/en-us/blog/sep-2025/essential-steps-electrical-motor-testing",
+    "quote": "Approximately 50% of motor faults are mechanical, making vibration analysis an essential part of the motor testing process."
+   },
+   {
+    "n": 12,
+    "title": "Electrical Tech Note 314: Induction Motor Characteristics — Michigan State University",
+    "url": "https://www.maec.msu.edu/application/files/5316/4555/7425/Tech_Note_314_ac_Motor_Characteristics.pdf",
+    "quote": "When load on the shaft increases, the rotor rpm will decrease and thus rotor slip increases. Increased rotor slip results in increased induced rotor current which is necessary to increase the additional shaft torque necessary to power the load."
+   },
+   {
+    "n": 13,
+    "title": "Motor Protection Fundamentals 2013 — ABB",
+    "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+    "quote": "Reduced cooling or an abnormal rise in the motor running current results in an increase in the motor's thermal dissipation (conversion of electric energy into heat) and temperature"
+   },
+   {
+    "n": 14,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "ABB uses class F insulation, which, with temperature rise class B, is the most commonly required insulation system for industrial motors."
+   },
+   {
+    "n": 15,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "S1 Continuous running duty Operation on constant load of sufficient duration for thermal equilibrium to be reached."
+   },
+   {
+    "n": 16,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "In the absence of an indication of the rated duty type, continuous running duty is assumed when considering motor operation."
+   },
+   {
+    "n": 17,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "S2 Short-time duty Time shorter than that required to reach thermal equilibrium, followed by a rest and a de-energized period of sufficient duration to allow motor temperature to reach ambient termperature or cooling temperature."
+   },
+   {
+    "n": 18,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "S3 Intermittent duty A sequence of identical duty cycles, each including a period of operation at constant load, a rest and a de-energized period. The duty cycle is too short for thermal equilibrium to be reached."
+   },
+   {
+    "n": 19,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "S4 Intermittent duty with starting A sequence of identical duty cycles, each cycle including a significant period of starting, operation at constant load, a rest and a de-energized period."
+   },
+   {
+    "n": 20,
+    "title": "Low voltage motors Motor guide — ABB",
+    "url": "https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf",
+    "quote": "Because of the lower temperature rise in the motor in short-time or intermittent duty, it is usually possible to take higher output from the motor in these types of duty than in continuous duty, S1."
+   },
+   {
+    "n": 21,
+    "title": "Motor Protection Fundamentals 2013 — ABB",
+    "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+    "quote": "Repeated starts can build up temperatures to dangerously high values in stator or rotor windings or both, unless enough time is provided to allow the heat to dissipate."
+   },
+   {
+    "n": 22,
+    "title": "Motor Protection Fundamentals 2013 — ABB",
+    "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+    "quote": "To provide locked-rotor or failure-to-accelerate protection, the protective device must be set to disconnect the motor before the stator insulation suffers thermal damage, or the rotor conductors melt or suffer damage from repeated stress and deformation."
+   },
+   {
+    "n": 23,
+    "title": "Thermal overload relays — ABB",
+    "url": "https://new.abb.com/low-voltage/products/motor-protection/3-pole-contactors-and-overload-relays-for-motor-starting/thermal-overload-relays",
+    "quote": "In combination with contactors, they provide reliable protection against overloads and phase failures for motors."
+   },
+   {
+    "n": 24,
+    "title": "Motor Protection Fundamentals 2013 — ABB",
+    "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+    "quote": "Thermal overload protection prevents premature degradation of the insulation and further damage to the motor"
+   },
+   {
+    "n": 25,
+    "title": "Supplementary Specification to IEC 60034-1 for Low-voltage Three-phase Cage Induction Motors — IOGP",
+    "url": "http://jip33.iogp.org/wp-content/uploads/2024/08/S-703Jv2024-08-TRS-with-Justification.pdf",
+    "quote": "Converter duty motors can experience higher motor surface temperature due to reduced motor self-cooling as the shaft-mounted cooling fan runs at speed lower than the rated speed."
+   },
+   {
+    "n": 26,
+    "title": "Supplementary Specification to IEC 60034-1 for Low-voltage Three-phase Cage Induction Motors — IOGP",
+    "url": "http://jip33.iogp.org/wp-content/uploads/2024/08/S-703Jv2024-08-TRS-with-Justification.pdf",
+    "quote": "Monitoring devices (PTC thermistors) installed on winding ensure uniform detection of the rise in temperature."
+   },
+   {
+    "n": 27,
+    "title": "Motor Protection Fundamentals 2013 — ABB",
+    "url": "https://library.e.abb.com/public/58a0805ce1960f3885257be9004eec35/Motor%20Protection%20Fundamentals%202013.pdf",
+    "quote": "A simple method to determine the heating within the motor is to monitor the stator with RTDs."
+   },
+   {
+    "n": 28,
+    "title": "What Are the Essential Steps in Electrical Motor Testing? — Megger",
+    "url": "https://www.megger.com/en-us/blog/sep-2025/essential-steps-electrical-motor-testing",
+    "quote": "The instrument measures the resistance between the windings and earth (or ground). A low resistance value indicates potential insulation breakdown."
+   },
+   {
+    "n": 29,
+    "title": "The missing link in motor condition monitoring — Megger",
+    "url": "https://www.megger.com/en-us/et-online/may-2020/the-missing-link-in-motor-condition-monitoring",
+    "quote": "An insulation resistance test cannot, however, confirm that a motor is in good condition, as it does not test the entire insulation system."
+   },
+   {
+    "n": 30,
+    "title": "Induction Motor Speed Torque Characteristics — Yaskawa",
+    "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AR.MOTOR.01&documentName=AR.MOTOR.01.pdf",
+    "quote": "By starting the motor with low voltage and low frequency, the inrush current associated with across-the-line starting is completely eliminated."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: heat -->\n<style>\n/* The thermal canvas's drawing roles: every colour is a kit role, so dark mode follows. The winding's heat is amber\n   (heat), the time curve navy, the class limits dashed ink; red only for \"over the class F limit\"; amber also for\n   the asked tag. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .rd { font-size: 18px; font-weight: 800; fill: var(--k-ink); }\n#scene .q { font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .tube { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 2; }\n#scene .fluid { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 1.4; }\n#scene .extra { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 2; stroke-dasharray: 3 2; }\n#scene .tick { stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .lim { stroke: var(--k-ink); stroke-width: 1.6; stroke-dasharray: 7 5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .air { stroke: var(--k-accent); stroke-width: 1.6; stroke-dasharray: 2 4; }\n#scene .curve { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linejoin: round; }\n#scene .other { fill: none; stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 6 5; stroke-linejoin: round; }\n#scene .opt { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The hot spot: Module 10's canvas for lesson i8 (Protection, duty and thermal limits) =====\n   On the left, a motor's winding as a tall thermometer reading the hot spot, the hottest point inside the winding,\n   on a scale from 20 °C to 220 °C. Dashed lines across mark 130 °C, the class B limit, and 155 °C, the class F\n   limit. Under it the reading and the zone it is in: \"within class B\" (up to 130 °C), \"into the margin\" (130 to\n   155 °C) or \"over the class F limit\" (red). The motor is drawn with class F insulation and a class B rise: at full\n   load the winding rises 80 K above the air, and the hot spot sits 10 K above that. Heat goes with current squared, so\n     hot spot = air + 80 × (load ÷ 100%)² + 10      (at its balance temperature, on S1)\n   100% load in 40 °C air: 130 °C, 25 °C to spare; 110%: 147 °C; near 115%: 155 °C; 120%: 165 °C; 50 °C air: 140 °C.\n   On the right, on the same scale, the hot spot against time over three hours for the duty picked: the winding warms\n   along a curve that flattens as it nears its balance temperature, two thirds of the way in 30 minutes (an example\n   time scale). S1: the set load all the time. S2: 20 minutes on, then off, cooling back towards the air. S3: 2 minutes\n   in every 10, over and over (both examples). The thermometer shows the curve's highest point (on S1, the balance\n   temperature itself): lower on S2 and S3, so the same motor takes more load before it reaches 155 °C.\n   A start button adds a start: 5 s (an example) at the starting current. Direct on line, 6 times full-load current,\n   the winding heats 6² = 36 times as fast as at full load: 36 × 0.044 K a second × 5 s ≈ 8 K a start. Star-delta: the\n   line current falls to 2 times full load, but each winding carries 1 ÷ √3 of its direct-on-line current, so its heat\n   falls to a third: 36 ÷ 3 = 12 times as fast, about 2.7 K a start. Each start's heat stacks on the last (it has not\n   gone in the few seconds between presses), shown on top of the fluid as a dashed segment, its total named above.\n   While a question about the reading is open ('hot', 'zone', 'spare'), that name drops its figure (\"2 starts: ?\"):\n   the starts' total is half the working, so it shows only with the answer.\n\n   LESSON (optional `const LESSON = {...}`):\n     load: {min, max, step, value}   the load slider, % of full-load current (default 0 to 130 in 1% steps, opening on\n                                     100; snaps to 100, 110, 115 and 120)\n     air: {min, max, step, value}    the air temperature slider, °C (default 20 to 60 in 1 °C steps, opening on 40;\n                                     snaps to 40 and 50)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     load, air  the sliders on entering (left out: kept)\n     duty       'S1' (default) | 'S2' | 'S3'; also a choice (controls 'duty')\n     plot       false: the thermometer alone (default true: the time plot beside it)\n     compare    true: the other two duties' curves dashed behind the one picked\n     starter    'dol' (default) | 'stardelta': what the start button does (its label says which)\n     starts     how many starts are stacked on entering (default 0); the button adds one, \"Let it cool\" clears them\n     working    true (S1): the rule and its numbers under the plot, \"= 40 + 80 × 1.00² + 10 = 130 °C\" (then the\n                reading under the thermometer is left off: the working line is its home)\n     controls   what Dan may use: 'load', 'air' (sliders), 'duty', 'start' (the start button and Let it cool)\n                (default ['load', 'air']). Two sliders at most; the first step must show one.\n     readouts   the card's readouts (default none): 'rise' (the winding's rise above the air, 80 × (load ÷ 100%)², K),\n                'spare' (°C below 155 °C at the reading; \"over by 10 °C\" past it), 'Iline' (the line current while\n                starting, × full load: 6 direct on line, 2 star-delta), 'heat' (how many times faster than at full load\n                the winding heats while starting: 36 direct on line, 12 star-delta). The canvas never prints these.\n     ask        what the open question asks; its place shows \"?\": 'hot' | 'zone' | 'spare' (the fluid, the reading,\n                the zone, the time curve and the starts' total hide) | 'jump' (the starts' heat: its segment, total and the reading hide) | 'duty'\n                (the time curves hide) | 'rise' | 'Iline' | 'heat' (readouts)\n*/\nconst CANVAS = (function () {\n  var TAU_MIN = 30, RISE = 80, MARGIN = 10, LIM_B = 130, LIM_F = 155;   // the lesson's figures\n  var START_S = 5, DOL = 6;                                               // a start's length (s) and current (× full load), examples\n  var S2_ON = 20, S3_ON = 2, S3_CYC = 10, HOURS = 3;                     // minutes: example run times; the plot's length\n  var T0 = 20, T1 = 220, TX = 140, TY0 = 34, TY1 = 226;                  // the scale (°C) and the tube (drawing units)\n  var PX0 = 238, PX1 = 548;\n  var cfg, card, svg, C = {}, RO_ = {}, vals = {}, startBtn = null, coolBtn = null, starts = 0, last = null;\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function ys(T) { return TY1 - (TY1 - TY0) * (Math.min(Math.max(T, T0), T1) - T0) / (T1 - T0); }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 32;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 7), 'text-anchor': 'middle' }, text);\n  }\n\n  // ---- the model ----\n  function riseOf(load) { return RISE * Math.pow(load / 100, 2); }                  // K above the air, at balance\n  function balance(load, air) { return air + riseOf(load) + MARGIN; }               // the rule\n  function curve(load, air, duty) {   // the hot spot over three hours, one point a half minute: [[minutes, °C], ...]\n    var R = riseOf(load) + MARGIN, T = air, pts = [[0, air]], dt = 0.5;\n    for (var t = dt; t <= HOURS * 60 + 1e-9; t += dt) {\n      var on = duty === 'S2' ? t <= S2_ON + 1e-9 : duty === 'S3' ? ((t - dt / 2) % S3_CYC) < S3_ON : true;\n      var target = on ? air + R : air;\n      T = target + (T - target) * Math.exp(-dt / TAU_MIN);\n      pts.push([t, T]);\n    }\n    return pts;\n  }\n  function heatRatio(st) { return st === 'stardelta' ? DOL * DOL / 3 : DOL * DOL; }   // the winding's current squared\n  function lineI(st) { return st === 'stardelta' ? DOL / 3 : DOL; }\n  function jumpOf(st) { return heatRatio(st) * (RISE / (TAU_MIN * 60)) * START_S; }   // K a start: ratio × 0.044 K/s × 5 s\n  function solve(p, s) {\n    s = s || {};\n    var load = +p.load, air = +p.air, duty = p.duty || 'S1', st = s.starter === 'stardelta' ? 'stardelta' : 'dol';\n    var peak = duty === 'S1' ? balance(load, air) : curve(load, air, duty).reduce(function (m, q) { return Math.max(m, q[1]); }, -Infinity);\n    var hot = peak + (s.nStarts || 0) * jumpOf(st);\n    return { hot: hot, peak: peak, rise: riseOf(load), spare: LIM_F - hot, Iline: lineI(st), heat: heatRatio(st) };\n  }\n  function zoneOf(T) { return T <= LIM_B + 1e-9 ? 'within class B' : T <= LIM_F + 1e-9 ? 'into the margin' : 'over the class F limit'; }\n\n  // ---- drawing ----\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, o = last.o, s = S(), ask = askOf(), st = s.starter === 'stardelta' ? 'stardelta' : 'dol';\n    var hide = ask === 'hot' || ask === 'zone' || ask === 'spare', plotOn = s.plot !== false;\n    TX = plotOn ? 140 : 270;   // alone, the thermometer stands in the middle\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var g = add(svg, 'g', {});\n    // The limits, across the thermometer and the plot.\n    [[LIM_F, 'class F 155 °C'], [LIM_B, 'class B 130 °C']].forEach(function (x) {\n      add(g, 'line', { class: 'lim', x1: TX - 18, y1: r1(ys(x[0])), x2: plotOn ? PX1 : TX + 26, y2: r1(ys(x[0])) });\n      add(g, 'text', { class: 'tb', x: TX - 24, y: r1(ys(x[0]) + 5), 'text-anchor': 'end' }, x[1]);\n    });\n    [20, 60, 100, 180, 220].forEach(function (T) {\n      add(g, 'line', { class: 'tick', x1: TX - 18, y1: r1(ys(T)), x2: TX - 12, y2: r1(ys(T)) });\n      add(g, 'text', { class: 'tm', x: TX - 24, y: r1(ys(T) + 5), 'text-anchor': 'end' }, T + ' °C');\n    });\n    // The thermometer.\n    add(g, 'rect', { class: 'tube', x: TX - 11, y: TY0 - 8, width: 22, height: TY1 - TY0 + 14, rx: 11 });\n    add(g, 'circle', { class: 'tube', cx: TX, cy: TY1 + 20, r: 18 });\n    var nS = starts;\n    if (!hide) {\n      var yTop = ys(o.peak);\n      add(g, 'rect', { class: 'fluid', x: TX - 6, y: r1(yTop), width: 12, height: r1(TY1 + 14 - yTop), rx: 4 });\n      add(g, 'circle', { class: 'fluid', cx: TX, cy: TY1 + 20, r: 13 });\n      if (nS && ask !== 'jump' && o.hot > o.peak) add(g, 'rect', { class: 'extra', x: TX - 6, y: r1(ys(o.hot)), width: 12, height: r1(yTop - ys(o.hot)) });\n    }\n    if (nS) {\n      var j = jumpOf(st), txt = nS + (nS === 1 ? ' start' : ' starts') + (ask === 'jump' ? '' : hide ? ': ?' : ': +' + K.fmt(nS * j, { decimals: 1 }) + ' K');   // asking the reading: the total would give half of it\n      add(g, 'text', { class: 'tb', x: TX + 20, y: 20 }, txt);\n      if (ask === 'jump') askTag(g, TX + 110, 14, 40, '?', 26);\n    }\n    // The reading and its zone, under the bulb.\n    var y = TY1 + 62;\n    if (hide) askTag(g, TX - 40, y - 6, 52, '?');\n    else {\n      var z = zoneOf(o.hot);\n      if (!s.working && ask !== 'jump') add(g, 'text', { class: 'rd', x: TX - 40, y: y, 'text-anchor': 'middle' }, 'hot spot ' + K.fmt(o.hot, { decimals: 0 }) + ' °C');   // asking the starts' heat: the reading would give it\n      add(g, 'text', { class: z.indexOf('over') === 0 ? 'tw' : 'tb', x: TX - 40, y: y + (s.working ? 0 : 24), 'text-anchor': 'middle' }, z);\n    }\n    var bottom = y + 30;\n    if (plotOn) bottom = Math.max(bottom, drawPlot(g, p, o, s, ask, hide));\n    svg.setAttribute('viewBox', '0 0 560 ' + Math.ceil(bottom + 6));\n    svg.setAttribute('aria-label', 'A thermometer for the winding\\'s hot spot, with lines at 130 and 155 degrees' + (hide ? '; its reading is the question.' : ask === 'jump' ? '; the heat the starts add is the question.' : ', reading ' + Math.round(o.hot) + ' degrees, ' + zoneOf(o.hot) + '.') +\n      (plotOn ? ' Beside it, the hot spot against time over three hours on duty ' + (p.duty || 'S1') + '.' : ''));\n  }\n  function drawPlot(g, p, o, s, ask, hide) {\n    var xs = function (m) { return PX0 + (PX1 - PX0) * m / (HOURS * 60); }, duty = p.duty || 'S1';\n    add(g, 'line', { class: 'axis', x1: PX0, y1: TY1, x2: PX1, y2: TY1 });\n    add(g, 'line', { class: 'axis', x1: PX0, y1: TY0 - 6, x2: PX0, y2: TY1 });\n    for (var h = 0; h <= HOURS; h++) add(g, 'text', { class: 'tm', x: r1(xs(h * 60)), y: TY1 + 21, 'text-anchor': h === 0 ? 'start' : h === HOURS ? 'end' : 'middle' }, h ? h + ' h' : '0');\n    add(g, 'text', { class: 'tm', x: (PX0 + PX1) / 2, y: TY1 + 44, 'text-anchor': 'middle' }, 'time (hours)');\n    var names = { S1: 'S1: runs all the time', S2: 'S2: 20 min on, then off', S3: 'S3: 2 min in every 10' };\n    add(g, 'text', { class: 'tn', x: PX0 + 10, y: TY0 + 6 }, names[duty]);\n    add(g, 'line', { class: 'air', x1: PX0, y1: r1(ys(+p.air)), x2: PX1, y2: r1(ys(+p.air)) });\n    var line = function (d) { return curve(+p.load, +p.air, d).map(function (q) { return r1(xs(q[0])) + ',' + r1(ys(q[1])); }).join(' '); };\n    if (ask === 'duty' || hide) askTag(g, (PX0 + PX1) / 2, TY1 - 40, 44, '?');\n    else {\n      if (s.compare) ['S1', 'S2', 'S3'].forEach(function (d) { if (d !== duty) add(g, 'polyline', { class: 'other', points: line(d) }); });\n      add(g, 'polyline', { class: 'curve', points: line(duty) });\n      var pk = curve(+p.load, +p.air, duty).reduce(function (m, q) { return q[1] > m[1] ? q : m; }, [0, -Infinity]);\n      add(g, 'circle', { class: 'opt', cx: r1(xs(pk[0])), cy: r1(ys(duty === 'S1' ? o.peak : pk[1])), r: 6 });\n    }\n    var bottom = TY1 + 50;\n    if (s.working && duty === 'S1') {\n      add(g, 'text', { class: 't', x: PX0 - 6, y: TY1 + 72 }, 'hot spot = air + 80 × (load ÷ 100%)² + 10');\n      if (hide || ask === 'rise') askTag(g, PX0 + 60, TY1 + 90, 44, '?', 28);\n      else add(g, 'text', { class: 'tn', x: PX0 + 4, y: TY1 + 96 }, '= ' + K.fmt(+p.air, { decimals: 0 }) + ' + 80 × ' + K.fmt(+p.load / 100, { decimals: 2 }) + '² + 10 = ' + K.fmt(o.peak, { decimals: 0 }) + ' °C');\n      bottom = TY1 + 104;\n    }\n    return bottom;\n  }\n\n  // ---- what the card shows around the canvas ----\n  function vis(el, on) { if (el) el.style.display = on ? '' : 'none'; }\n  function want(s) { return s.controls || ['load', 'air']; }\n  function arrange() {\n    var s = S(), ask = askOf(), w = want(s), hideQ = ask === 'hot' || ask === 'zone' || ask === 'spare';\n    vis(C.load && C.load.el, w.indexOf('load') >= 0);\n    vis(C.air && C.air.el, w.indexOf('air') >= 0);\n    vis(C.duty && C.duty.el, w.indexOf('duty') >= 0 && ask !== 'duty');\n    vis(startBtn && startBtn.el, w.indexOf('start') >= 0 && ask !== 'jump' && !hideQ);\n    vis(coolBtn && coolBtn.el, w.indexOf('start') >= 0 && ask !== 'jump' && !hideQ);\n    if (startBtn) startBtn.setLabel(s.starter === 'stardelta' ? 'Star-delta start' : 'DOL start');\n    var asked = s.readouts || [], any = false;\n    Object.keys(RO_).forEach(function (id) { var on = asked.indexOf(id) >= 0; RO_[id].el.style.display = on ? '' : 'none'; any = any || on; });\n    card.readouts.style.display = any ? '' : 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = { load: deep({ min: 0, max: 130, step: 1, value: 100 }, lesson.load), air: deep({ min: 20, max: 60, step: 1, value: 40 }, lesson.air) };\n    vals = { load: cfg.load.value, air: cfg.air.value, duty: 'S1' };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 320', width: '100%', role: 'img', 'aria-label': 'A thermometer for a motor winding' });\n    card.fig.appendChild(svg);\n    var used = {}, list = typeof STEPS !== 'undefined' && Array.isArray(STEPS) ? STEPS : [];\n    list.forEach(function (d) { want((d && d.state) || {}).forEach(function (id) { used[id] = true; }); });\n    var into = card.controls;\n    if (used.load) C.load = K.control({ id: 'load', label: 'Load (% of full-load current)', min: cfg.load.min, max: cfg.load.max, step: cfg.load.step, value: cfg.load.value, snap: [100, 110, 115, 120], fmt: function (v) { return Math.round(v) + '%'; }, into: into });\n    if (used.air) C.air = K.control({ id: 'air', label: 'Air temperature', min: cfg.air.min, max: cfg.air.max, step: cfg.air.step, value: cfg.air.value, snap: [40, 50], fmt: function (v) { return Math.round(v) + ' °C'; }, into: into });\n    if (used.duty) C.duty = K.choice({ id: 'duty', label: 'Duty', options: [{ value: 'S1', label: 'S1' }, { value: 'S2', label: 'S2' }, { value: 'S3', label: 'S3' }], value: 'S1', into: into });\n    if (used.start) {\n      startBtn = K.button({ label: 'DOL start', into: into, press: function () { if (card.asking()) return; starts++; K.refresh(); } });\n      coolBtn = K.button({ label: 'Let it cool', secondary: true, into: into, press: function () { if (card.asking()) return; starts = 0; K.refresh(); } });\n    }\n    var dec = function (d, u) { return function (v) { return K.fmt(v, { decimals: d }) + u; }; };\n    RO_.rise = K.readout({ id: 'rise', label: 'Rise above the air', fmt: dec(1, ' K'), into: card.readouts });\n    RO_.spare = K.readout({ id: 'spare', label: 'Spare below 155 °C', fmt: function (v) { return v < 0 ? 'over by ' + K.fmt(-v, { decimals: 0 }) + ' °C' : K.fmt(v, { decimals: 0 }) + ' °C'; }, into: card.readouts });\n    RO_.Iline = K.readout({ id: 'Iline', label: 'Line current (× full load)', fmt: dec(0, ''), into: card.readouts });\n    RO_.heat = K.readout({ id: 'heat', label: 'Heating rate (× full load)', fmt: dec(0, ''), into: card.readouts });\n    var merged = function (p) { var q = { load: vals.load, air: vals.air, duty: vals.duty }; Object.keys(C).forEach(function (k) { if (p[k] != null) q[k] = p[k]; }); return q; };\n    var withStarts = function (s) { var o = {}; Object.keys(s || {}).forEach(function (k) { o[k] = s[k]; }); o.nStarts = starts; return o; };\n    K.model(function (p) { var o = solve(merged(p), withStarts(S())); return { rise: o.rise, spare: o.spare, Iline: o.Iline, heat: o.heat }; });\n    K.update(function (p) { p = merged(p); Object.keys(C).forEach(function (k) { vals[k] = p[k]; }); last = { p: p, o: solve(p, withStarts(S())) }; arrange(); draw(); });\n\n    // Known answers, worked by hand.\n    var at = function (load, air, duty, s) { return solve({ load: load, air: air, duty: duty || 'S1' }, s || {}); };\n    K.check('hot spot = air + 80 × (load ÷ 100%)² + 10: 40 + 80 + 10 = 130 °C at full load in 40 °C air (25 °C to spare); 147 °C at 110%; 165 °C at 120%; 140 °C in 50 °C air', function () {\n      return K.near(at(100, 40).hot, 130, 1e-9) && K.near(at(100, 40).spare, 25, 1e-9) && K.near(at(110, 40).rise, 96.8, 1e-9) && Math.round(at(110, 40).hot) === 147 &&\n        K.near(at(120, 40).rise, 115.2, 1e-9) && Math.round(at(120, 40).hot) === 165 && K.near(at(100, 50).hot, 140, 1e-9);\n    });\n    K.check('The hot spot crosses 155 °C near 115% load in 40 °C air; the zones read within class B at 130 °C, into the margin at 147 °C and over the limit at 165 °C', function () {\n      return at(114, 40).hot < 155 && at(116, 40).hot > 155 && zoneOf(130) === 'within class B' && zoneOf(147) === 'into the margin' && zoneOf(165).indexOf('over') === 0;\n    });\n    K.check('The winding warms two thirds of the way in 30 minutes, first at 80 ÷ 1800 = 0.044 K a second from cold at full load; S2 and S3 peak lower than S1', function () {\n      var c = curve(100, 40, 'S1'), at30 = c[60][1], R = 90;\n      return K.near((at30 - 40) / R, 1 - Math.exp(-1), 1e-9) && K.near(80 / 1800, 0.0444, 1e-4) && at(100, 40, 'S2').peak < at(100, 40, 'S1').peak && at(100, 40, 'S3').peak < at(100, 40, 'S2').peak;\n    });\n    K.check('A direct-on-line start at 6 times full-load current heats the winding 36 times as fast: 5 s adds about 8 K; star-delta: line current 2 times, heat 36 ÷ 3 = 12 times as fast', function () {\n      return heatRatio('dol') === 36 && K.near(jumpOf('dol'), 8, 1e-9) && K.near(36 * 0.0444 * 5, 8, 0.01) && K.near(lineI('stardelta'), 2, 1e-12) && K.near(heatRatio('stardelta'), 12, 1e-12) &&\n        K.near(Math.pow(1 / Math.sqrt(3), 2) * 36, 12, 1e-9) && K.near(at(100, 40, 'S1', { nStarts: 3 }).hot, 154, 1e-9);\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!cfg) return;\n    vals.duty = state.duty === 'S2' || state.duty === 'S3' ? state.duty : 'S1';\n    if (C.duty) C.duty.set(vals.duty, true);\n    if (state.load != null) { vals.load = +state.load; if (C.load) C.load.set(vals.load, true); }\n    if (state.air != null) { vals.air = +state.air; if (C.air) C.air.set(vals.air, true); }\n    starts = state.starts != null ? +state.starts : 0;\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: heat\n// Lesson i8, Protection, duty and thermal limits, on the hot-spot canvas: an example model of one motor with class F\n// insulation and a class B rise, hot spot = air + 80 × (load ÷ 100%)² + 10 (°C, at its balance temperature on S1).\n// The panel works 40 + 80 + 10 = 130 °C (25 °C spare) and its now-you 50 °C air (140 °C, 15 °C spare); it works the\n// direct-on-line heating ratio 6² = 36 and its now-you the star-delta ratio 36 ÷ 3 = 12. The card's own questions use\n// other figures: 45 °C air (135 °C, 20 °C spare); S3 at 120% load (about 68 °C, within class B); one star-delta start\n// (8 ÷ 3, about 2.7 K); one maker's insulation-resistance rule at 45 °C (6 MΩ corrected to 12 MΩ); and 110% load with\n// two direct-on-line starts (147 + 16, about 163 °C). Start heat does not fade within a step (the canvas cools over\n// 30 minutes); \"Let it cool\" stands for a long rest. Insulation resistance, vibration and the winding sensors have no\n// picture, so they are words or typed questions only.\n// Fixes after review: the 10 K is the hot-spot allowance and the 130 to 155 °C band is named the margin on step 2;\n// step 7 says why star-delta heats a third as much (star: the volts get √3, heat goes with current squared); the\n// canvas hides the starts' total on the last question until he answers; Watch the trend shows S2's cooling.\nfunction cardPress(labels) {\n  labels.forEach(function (t) {\n    var b = Array.prototype.find.call(document.querySelectorAll('.kc-controls button'), function (e) { return e.textContent === t && e.offsetParent !== null; });\n    if (b) b.click();\n  });\n}\nconst STEPS = [\n  { name: 'Heat is the real limit', mode: 'explore', section: 1,\n    text: 'Why can\\'t a motor carry its peak torque all day? Heat. More load means more current, and copper heat goes with current squared: `P = I²R`.\\n\\nSlide the load. The winding warms, then levels off at its [[balance temperature]]. There, heat escapes as fast as it is made. That heat slowly wears out the insulation.',\n    read: 'Why can\\'t a motor carry its peak torque all day? Heat. More load means more current, and copper heat goes with current squared: `P = I²R`.\\n\\nThe winding warms, then levels off at its [[balance temperature]]. There, heat escapes as fast as it is made. More load levels off higher. That heat slowly wears out the insulation.',\n    still: { load: 110 },\n    state: { load: 100, air: 40, controls: ['load'], readouts: ['rise'] },\n    foot: 'A rise of 1\\u00a0K is a rise of 1\\u00a0°C. Insulation life roughly halves for every 8 to 10\\u00a0°C more.' },\n\n  { name: 'Class F with a class B rise', mode: 'explore', section: 2,\n    text: 'How close to its limit does a motor run? The usual choice is class F insulation, rated 155\\u00a0°C. It runs with a class B rise: 80\\u00a0K above 40\\u00a0°C air. Add 10\\u00a0K for the [[hot spot]], the hottest point inside.\\nThe rule: `hot spot = air + rise + 10`.\\n1. Hot spot = 40 + 80 + 10 = **130\\u00a0°C**.\\n2. Spare = 155 − 130 = **25\\u00a0°C**. This band, from 130 to 155\\u00a0°C, is the [[margin]].',\n    state: { load: 100, air: 40, working: true, controls: [], readouts: ['spare'] },\n    foot: 'The line under the plot is an example model: in it, the rise grows with the load squared.' },\n\n  { name: 'Now you: a hot engine room', mode: 'quiz', section: 2,\n    task: 'Now you: the same motor runs at full load in a 45\\u00a0°C engine room. How many degrees are left below 155\\u00a0°C?',\n    state: { load: 100, air: 45, working: true, ask: 'spare', controls: [], readouts: ['spare'] },\n    answer: { value: 20, unit: '°C', decimals: 0, slips: [\n      { value: 25, why: 'That is the spare in 40\\u00a0°C air. Here the air is 5\\u00a0°C hotter. Each degree of hotter air takes a degree off the spare.' },\n      { value: 135, why: 'That is the hot spot itself. The question asks what is left below the limit: 155 − 135.' },\n      { value: 30, why: 'That leaves out the 10\\u00a0K for the hot spot. The hot spot is 45 + 80 + 10 = 135\\u00a0°C.' },\n      { value: 110, why: 'That takes only the air from 155\\u00a0°C. The winding also rises 80\\u00a0K, and the hot spot adds 10\\u00a0K.' }] },\n    hint: 'Find the hot spot first: 45 + 80 + 10. Then take it from 155\\u00a0°C.',\n    why: '1. Hot spot = 45 + 80 + 10 = 135\\u00a0°C.\\n2. Spare = 155 − 135 = **20\\u00a0°C**.\\nEach degree of hotter air takes a degree off the spare.',\n    foot: '45\\u00a0°C is an example value. In this model, the rise stays the same in hotter air.' },\n\n  { name: 'Duty: how long it runs', mode: 'explore', section: 3,\n    text: 'Does a motor that runs for minutes need the same rating as one that runs all day? No. The winding takes time to warm up. Each [[duty type]] says how it runs:\\nS1: a steady load, long enough to level off.\\nS2: one short run, then a rest to cool.\\nS3: short runs and rests, over and over.\\nPick each one. S2 and S3 peak lower.',\n    read: 'Does a motor that runs for minutes need the same rating as one that runs all day? No. The winding takes time to warm up. Each [[duty type]] says how it runs:\\nS1: a steady load, long enough to level off.\\nS2: one short run, then a rest to cool.\\nS3: short runs and rests, over and over.\\nS2 and S3 peak lower.',\n    still: { duty: 'S3' },\n    state: { load: 100, air: 40, duty: 'S1', compare: true, controls: ['duty'], readouts: ['spare'] },\n    foot: 'The run times are examples: S2 runs 20 minutes, S3 runs 2 minutes in every 10.' },\n\n  { name: 'Predict: S3 at 120%', mode: 'quiz', section: 3,\n    task: 'On S3, 2 minutes in every 10, the motor carries 120% load in 40\\u00a0°C air. Which zone does its hot spot reach?',\n    state: { load: 120, air: 40, duty: 'S3', compare: true, ask: 'zone', controls: [] },\n    options: [\n      { label: 'Within class B', right: true, why: 'Right. It runs only a fifth of the time, and it cools between runs. So it peaks near 68\\u00a0°C.' },\n      { label: 'Into the margin', why: 'S3 does peak lower, but far lower than that. Each 2-minute run warms it only a little. Then it cools for 8 minutes, so it never gets near 130\\u00a0°C.' },\n      { label: 'Over the class F limit', why: 'That is S1, running all the time: 40 + 80 × 1.2² + 10 = 165\\u00a0°C. On S3 it cools between runs. So it peaks far lower.' }],\n    why: 'On S1, 120% load would reach 165\\u00a0°C. On S3 it runs 2 minutes in every 10, and cools between runs. So it peaks near 68\\u00a0°C, **within class B**.',\n    foot: 'The figures come from the example model. A real motor\\'s maker rates it for its duty.' },\n\n  { name: 'Starts heat fastest', mode: 'explore', section: 4,\n    text: 'Why do repeated starts overheat a winding? A direct-on-line (DOL) start draws about 6 times full-load current. Heat goes with current squared.\\n1. Heating ratio = (current ratio)².\\n2. Heating ratio = 6² = 6 × 6 = **36**.\\nPress DOL start: each 5 s start adds about 8\\u00a0K. Press it again. The heat stacks, as it has no time to escape.',\n    read: 'Why do repeated starts overheat a winding? A direct-on-line (DOL) start draws about 6 times full-load current. Heat goes with current squared.\\n1. Heating ratio = (current ratio)².\\n2. Heating ratio = 6² = 6 × 6 = **36**.\\nEach 5 s start adds about 8\\u00a0K. Two in a row add 16\\u00a0K: the heat stacks, as it has no time to escape.',\n    still: function () { cardPress(['DOL start', 'DOL start']); },\n    state: { load: 100, air: 40, plot: false, starter: 'dol', controls: ['start'], readouts: ['Iline', 'heat'] },\n    foot: 'The starting current and the 5 s are example values. The 8\\u00a0K comes from the example model. Let it cool clears the starts.' },\n\n  { name: 'Now you: one star-delta start', mode: 'quiz', section: 4,\n    task: 'Now you: the same motor starts star-delta, for 5 s. How much does one start add to the hot spot?',\n    state: { load: 100, air: 40, plot: false, starter: 'stardelta', starts: 1, ask: 'jump', controls: ['start'], readouts: ['Iline', 'heat'] },\n    answer: { value: 2.7, unit: 'K', decimals: 1, slips: [\n      { value: 8, why: 'That is a direct-on-line start. In star, each winding\\'s current is 1 ÷ √3 of its DOL current. So it heats a third as much: 8 ÷ 3.' },\n      { value: 0.9, why: 'That squares the line current: 2² = 4. But heat follows each winding\\'s own current. In star that is 1 ÷ √3 of its DOL current, so the heat is a third of 8\\u00a0K.' },\n      { value: 24, why: 'That is three direct-on-line starts, 3 × 8\\u00a0K. Star-delta goes the other way. Each winding gets less current, so it heats a third as much.' },\n      { value: 12, why: 'That is how many times faster than full load it heats. The question asks for the heat one start adds, in K.' }] },\n    hint: 'Star: the volts get √3. So each winding\\'s current is 1 ÷ √3 of its DOL current. Square that for the heat, then take that share of 8\\u00a0K.',\n    why: '1. In delta, each winding gets the full line voltage. In star, it gets the line voltage ÷ √3.\\n2. So its current is 1 ÷ √3 of its DOL current.\\n3. Heat goes with current squared: (1 ÷ √3)² = 1 ÷ 3.\\n4. So each start adds a third of 8\\u00a0K: 8 ÷ 3 = about **2.7\\u00a0K**.',\n    foot: 'The 5 s start is an example value. The model keeps it the same for both starters.' },\n\n  { name: 'Protection: current or heat?', mode: 'explore', section: 5,\n    text: 'How does protection know the winding is too hot? A [[thermal overload relay]] judges the heat from the current alone.\\n\\nSlide the air up. The current stays at full load, so the relay sees nothing wrong. Yet the hot spot climbs into the margin. Blocked vents do the same. So some motors carry temperature sensors in the winding itself.',\n    read: 'How does protection know the winding is too hot? A [[thermal overload relay]] judges the heat from the current alone.\\n\\nIn hotter air, the current stays at full load, so the relay sees nothing wrong. Yet the hot spot climbs into the margin. Blocked vents do the same. So some motors carry temperature sensors in the winding itself.',\n    still: { air: 60 },\n    state: { load: 100, air: 40, controls: ['air'], readouts: ['spare'] },\n    foot: 'Set the relay to the full-load current for the voltage it runs on. With star-delta and the relay in the winding circuit, use full-load current ÷ √3, as the maker says.' },\n\n  { name: 'Watch the trend', mode: 'explore', section: 6,\n    text: 'How do you spot trouble before it trips? Log three things, and watch the trend.\\nTemperature: hotter than usual at the same load needs a look.\\nVibration: about half of motor faults are mechanical.\\nInsulation resistance: a warmer winding reads lower. On the plot, the winding stays warm long after it stops. So correct each reading to one temperature. A steady fall is a warning.',\n    state: { load: 100, air: 40, duty: 'S2', controls: [] },\n    foot: 'Before an insulation test, isolate and prove dead. Disconnect any drive or soft starter: the test voltage can damage it.' },\n\n  { name: 'Now you: correct the reading', mode: 'quiz', section: 6,\n    task: 'One maker\\'s rule: the reading halves for each 20\\u00a0°C warmer, and you correct it to 25\\u00a0°C. Other makers and standards differ. A winding at 45\\u00a0°C reads 6 MΩ. What is it at 25\\u00a0°C?',\n    state: { load: 100, air: 40, duty: 'S2', ask: 'rise', controls: [] },\n    answer: { value: 12, unit: 'MΩ', decimals: 0, slips: [\n      { value: 3, why: 'That halves it. A warm winding reads low, so at 25\\u00a0°C it reads higher. Double it for each 20\\u00a0°C step.' },\n      { value: 6, why: 'That is the raw reading at 45\\u00a0°C. It is 20\\u00a0°C above 25\\u00a0°C: one step. So double it once.' },\n      { value: 24, why: 'That doubles it twice. 45 − 25 = 20\\u00a0°C is one 20\\u00a0°C step. So double it once.' }] },\n    hint: 'Find how far above 25\\u00a0°C it is: 45 − 25. Double once for each 20\\u00a0°C.',\n    why: '1. Find the gap: 45 − 25 = 20\\u00a0°C.\\n2. Count the steps: 20 ÷ 20 = 1.\\n3. Double once: 6 × 2 = **12 MΩ**.\\nThat clears this maker\\'s 10 MΩ check. Use your own motor\\'s rule.',\n    foot: '45\\u00a0°C and 6 MΩ are example values. The plot shows a winding cooling after it stops, so note its temperature when you test.' },\n\n  { name: 'Put it together', mode: 'synthesise', section: 6,\n    text: 'Put it together. Load, air and duty all set the hot spot, and every start adds to it. Slide the load and pick a duty.\\n\\nOn S1, the hot spot reaches 155\\u00a0°C near 115% load. On S2 and S3, even 130% stays well below 155\\u00a0°C. Heat in the winding is what limits a motor.',\n    read: 'Put it together. Load, air and duty all set the hot spot, and every start adds to it.\\n\\nOn S1, the hot spot reaches 155\\u00a0°C near 115% load. On S2 and S3, even 130% stays well below 155\\u00a0°C. Heat in the winding is what limits a motor.',\n    still: { load: 115 },\n    state: { load: 100, air: 40, duty: 'S1', compare: true, controls: ['load', 'duty'], readouts: ['spare'] },\n    foot: 'These curves come from the example model of one motor. Use your own motor\\'s data.' },\n\n  { name: 'Reset and restart', mode: 'quiz', section: 6,\n    task: 'A motor has run for hours at 110% load in 40\\u00a0°C air. It trips, and someone restarts it DOL twice, straight away. Which zone does the hot spot reach?',\n    state: { load: 110, air: 40, duty: 'S1', plot: false, starter: 'dol', starts: 2, ask: 'zone', controls: [] },\n    options: [\n      { label: 'Over the class F limit', right: true, why: 'Right. 110% load alone gives about 147\\u00a0°C. Two starts add about 8\\u00a0K each, so it reaches about 163\\u00a0°C.' },\n      { label: 'Into the margin', why: 'That is 110% load alone: about 147\\u00a0°C. Each start adds about 8\\u00a0K on top, before the last has gone. Two take it to about 163\\u00a0°C.' },\n      { label: 'Within class B', why: 'A trip does not cool the winding at once. It is still near its running heat, about 147\\u00a0°C. Two starts add about 16\\u00a0K on top.' }],\n    why: '1. Running heat: 40 + 80 × 1.1² + 10 = about 147\\u00a0°C.\\n2. Add two starts: 147 + 2 × 8 = 163\\u00a0°C.\\n3. That is **over the class F limit**.',\n    foot: '110% load and the two starts are example values.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "How hot is the winding?",
+  "brief": "The one thing you should see is the hot spot crossing 155 °C when you raise the load.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "hot spot = air + 80 × (load ÷ 100%)² + 10: 40 + 80 + 10 = 130 °C at full load in 40 °C air (25 °C to spare); 147 °C at 110%; 165 °C at 120%; 140 °C in 50 °C air",
+     "ok": true
+    },
+    {
+     "label": "The hot spot crosses 155 °C near 115% load in 40 °C air; the zones read within class B at 130 °C, into the margin at 147 °C and over the limit at 165 °C",
+     "ok": true
+    },
+    {
+     "label": "The winding warms two thirds of the way in 30 minutes, first at 80 ÷ 1800 = 0.044 K a second from cold at full load; S2 and S3 peak lower than S1",
+     "ok": true
+    },
+    {
+     "label": "A direct-on-line start at 6 times full-load current heats the winding 36 times as fast: 5 s adds about 8 K; star-delta: line current 2 times, heat 36 ÷ 3 = 12 times as fast",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "load",
+    "air",
+    "duty"
+   ],
+   "readouts": [
+    "rise",
+    "spare",
+    "Iline",
+    "heat"
+   ],
+   "outputs": [
+    "rise",
+    "spare",
+    "Iline",
+    "heat"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Heat is the real limit",
+      "Class F with a class B rise",
+      "Now you: a hot engine room",
+      "Duty: how long it runs",
+      "Predict: S3 at 120%",
+      "Starts heat fastest",
+      "Now you: one star-delta start",
+      "Protection: current or heat?",
+      "Watch the trend",
+      "Now you: correct the reading",
+      "Put it together",
+      "Reset and restart"
+     ],
+     "value": 0
+    },
+    {
+     "id": "load",
+     "kind": "control",
+     "label": "Load (% of full-load current)",
+     "min": 0,
+     "max": 130,
+     "step": 1,
+     "log": false,
+     "value": 100,
+     "shown": true,
+     "snap": [
+      100,
+      110,
+      115,
+      120
+     ]
+    },
+    {
+     "id": "air",
+     "kind": "control",
+     "label": "Air temperature",
+     "min": 20,
+     "max": 60,
+     "step": 1,
+     "log": false,
+     "value": 40,
+     "shown": false,
+     "snap": [
+      40,
+      50
+     ]
+    },
+    {
+     "id": "duty",
+     "kind": "choice",
+     "label": "Duty",
+     "options": [
+      "S1",
+      "S2",
+      "S3"
+     ],
+     "labels": [
+      "S1",
+      "S2",
+      "S3"
+     ],
+     "value": "S1",
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "DOL start",
+    "Let it cool"
+   ],
+   "answers": [
+    {
+     "id": "kc3",
+     "answer": 20,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc7",
+     "answer": 2.7,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc10",
+     "answer": 12,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 4
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:50:57.709Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Star-delta heating: heat goes with the winding current, which falls to 1/√3, so heat falls to a third: 36 ÷ 3 = 12, not 2² = 4. The 10 MΩ and 20 °C rule are one maker's commissioning check, taught as universal; 10 °C steps are also common."
+   },
+   {
+    "path": "practice.text",
+    "problem": "10 MΩ and 20 °C taught as universal and the 10 °C rule called wrong; overload setting misses the star-delta winding-circuit case (FLC ÷ √3) and the voltage; IR test with a drive connected can damage it; 1.21 is copper heat only."
+   }
+  ],
+  "notes": [
+   {
+    "path": "interactive.numbers",
+    "problem": "Frozen numbers 'Now you: heating ratio with star-delta' = 4 is wrong: the winding heats 36 ÷ 3 = 12 times as fast; 'star-delta start, times full-load current' = 2 is the line current, not the winding's. Change them before the canvas is built."
+   },
+   {
+    "path": "interactive.numbers",
+    "problem": "Frozen 'Insulation resistance check value' 10 MΩ and 'halves for each rise of' 20 °C are one maker's (ABB) commissioning rule for its LV motors, not general constants; label them so wherever the canvas or cards show them."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

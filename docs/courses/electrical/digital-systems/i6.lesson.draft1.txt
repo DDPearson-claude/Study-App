@@ -1,0 +1,214 @@
+{
+  "iid": "i6",
+  "title": "Flip-flops and clocks",
+  "format": "steps",
+  "practiceSkills": [],
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is Q copying D only at the instant the clock rises from 0 to 1, and staying flat in between, when you change D and step the clock.",
+    "title": "Clock edges and a held bit",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "The card steps through one canvas in four scenes.\n\nFirst, a light with one push-button and a count of pushes. The light comes on at odd pushes and goes off at even ones.\n\nSecond, a start-stop rung beside an SR latch. The rung has Start and Stop buttons, a contactor coil, and its seal-in contact in parallel with Start. The latch is two NOR gates, each one’s output wired to an input of the other. Lines carrying 1 are lit and labelled 1. Lines carrying 0 are dim and labelled 0. Press S and not-Q drops to 0 first, then Q rises to 1. Let go and the lit line from Q back into the bottom gate holds it, just as the seal-in contact holds the coil.\n\nThird, a timing diagram. The clock, D and Q are drawn as lines against time, one under another. Each rising edge of the clock has a small arrow. A switch sets D to 0 or 1, and a Clock button steps the clock on by one cycle. Q copies D only at a rising edge, so flipping D between edges leaves Q flat. One step shows a D latch instead, with an enable line E in place of the clock: while E is 1, Q follows every change of D. On a quiz step the diagram stops just before a rising edge, with a ? on Q.\n\nFourth, the same diagram with J and K switches in place of D. With both at 1, Q flips at every rising edge.\n\nThe rule, step by step. At each rising edge, the flip-flop looks at its inputs once. A D flip-flop sets Q to D. A JK flip-flop sets Q to 1 if only J is 1, to 0 if only K is 1, keeps it if both are 0, and flips it if both are 1. Between edges, nothing the inputs do reaches Q. In the worked example, Q starts at 0 and D is 1, 1 and 0 at three rising edges, with a dip between the first two. So Q goes 0, 1, 1, 0.",
+    "ignores": "Every line switches from 0 to 1 at once. Real signals take a short time to rise and fall, and real gates take a short time to respond. Textbooks add that D must stay steady for a moment either side of the edge, or Q may not be what you expect. The clock is stepped by hand here. A real clock runs by itself at a steady rate. The rung is drawn as logic, so contact bounce and the time a coil takes to pull in are left out.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Logic levels, low and high",
+        "value": "0 and 1",
+        "kind": "constant",
+        "source": 72
+      },
+      {
+        "label": "Latch at the start, Q and not-Q",
+        "value": "0 and 1",
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: rising edges read",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: Q at the start",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: D at the three rising edges",
+        "value": "1, 1 and 0",
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: Q after each edge",
+        "value": "0, 1, 1, 0",
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: Q after both edges",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "JK example: J and K",
+        "value": "1 and 1",
+        "kind": "assumed"
+      },
+      {
+        "label": "JK example: Q after three edges",
+        "value": "0, 1, 0, 1",
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A circuit can remember one bit, a single 0 or 1, if part of its output loops back to its input. Your start-stop circuit works this way. Add a clock, and the circuit changes its bit only at one instant: a clock edge.\n\n**1. A circuit that remembers**\nThink of a light with one push-button. Push once and it comes on. Push again and it goes off. Odd pushes turn it on, even pushes turn it off.[^2]\nEvery push is the same press. So the button alone cannot say on or off. The circuit has to remember what the light is doing now.\nThe gates and adders you have met cannot do that. Their output depends only on their inputs at this moment.[^3]\nGates can be made to remember with a loop. Part of the output is fed back in, so the circuit holds what happened before. A circuit with gates and memory together is called sequential.[^75]\n\n**2. Your start-stop circuit already remembers**\nWhy does a contactor stay in after you let go of Start? Its own normally-open contact is wired in parallel with the Start button.[^10] Press Start and the coil pulls in. That contact closes, so the coil now feeds itself. Let go of Start and the coil stays in. Press Stop and the feed breaks, so the coil drops out.[^11]\nA circuit that holds a 1 or a 0 like this is a [[latch]]. Its output is called Q. Its two inputs are named for their jobs. S, for set, makes Q = 1. R, for reset, makes Q = 0. With S and R both at 0, Q stays as it was.[^4]\nSo Start is S and Stop is R. Your circuit does much the same job as an SR latch.[^8]\nThe rule to remember: S sets, R resets, neither holds.\n\n**3. The same loop, built from two gates**\nHow can gates hold a bit? Textbooks use two NOR gates, each one feeding an input of the other. A NOR gate gives 1 only when both its inputs are 0. The top gate gives Q, and R goes into it. The bottom gate gives not-Q, the opposite of Q, and S goes into it.\nStart reset: Q = 0, not-Q = 1.\n1. Press S. The bottom gate now has a 1 in, so its output drops: Q = 0, not-Q = 0.\n2. Let the top gate react. It sees two 0s, so it gives 1: Q = 1, not-Q = 0.\n3. Let go of S. The bottom gate still sees Q = 1, so it stays at 0: Q = 1, not-Q = 0.\nQ feeding back is your seal-in contact. R does the same in reverse.[^5] S and R both at 1 make both outputs 0.[^7] Q and not-Q should be opposites, so that input is not allowed.\n\n**4. A clock says when to change**\nA latch acts the moment its inputs change. A D latch shows the catch. It has a data input, D, and an enable, E. While E is 1, Q follows D. While E is 0, Q holds.[^12] So while E is 1, every wiggle on D goes straight through to Q.\nA [[flip-flop]] takes its input at one instant only: an edge of the clock.[^13] The clock is a square wave that steps 0, 1, 0, 1 at a steady rate. The step from 0 up to 1 is a [[rising edge]].[^14] Acting on the edge is what makes it a flip-flop, not a latch.[^15] Some flip-flops use the falling edge, 1 to 0, instead.[^13] The ones here use the rising edge.\nWhen all the flip-flops share one clock, the circuit is synchronous.[^25] They all change together, at the same edge.\n\n**5. Worked example: a D flip-flop on a timing diagram**\nWhat does Q do as the clock runs? The rule to remember: at each rising edge, Q takes the value of D.[^18] Between edges, Q cannot change.[^19]\nA timing diagram draws each signal against time, one line under another. Say Q starts at 0. D is 1 at the first two rising edges and 0 at the third. Between the first two, D dips to 0 and back.\n1. Read D at edge 1. D = 1, so Q goes to 1. Q so far: 0, 1.\n2. Skip the dip. It falls between edges, so Q holds. Q so far: 0, 1.\n3. Read D at edge 2. D = 1 again, so Q stays 1. Q so far: 0, 1, 1.\n4. Read D at edge 3. D = 0, so Q goes to 0. Q so far: 0, 1, 1, 0.\nNow you: D goes to 1 just after an edge and back to 0 just before the next. What does Q do? It stays 0, because D is 0 at both edges.\n\n**6. The JK flip-flop can also toggle**\nWhat if you want set and reset with nothing forbidden? A JK flip-flop is an SR flip-flop with no invalid state.[^21] J works like S and K like R, but only at the clock edge. With J and K both at 1, Q swaps over at each clock edge.[^22] That swap is called a toggle.[^23]\nThe rule to remember: J sets, K resets, neither holds, both toggle.\nSay J = 1 and K = 1, and Q starts at 0.\n1. Clock edge 1: Q flips. Q so far: 0, 1.\n2. Clock edge 2: Q flips back. Q so far: 0, 1, 0.\n3. Clock edge 3: Q flips again. Q so far: 0, 1, 0, 1.\nThat is the push-button light from part 1. Each push is a clock edge. Odd pushes turn it on, even pushes turn it off.\n\n**A loop of gates holds one bit, and a flip-flop takes in a new bit only at a clock edge.[^13]**"
+  },
+  "analogy": {
+    "text": "A PLC treats its inputs much as a D flip-flop treats D. At the start of each scan, it reads every input terminal into its memory.[^77] The program then works from those stored bits until the next read. So a button pressed and let go between two reads is never seen. Each read is like a rising edge, and the stored bit is like Q.",
+    "breaks": "A PLC reads many inputs and then runs a program on them, which takes time. A flip-flop holds one bit, takes it in at one instant, and runs no program."
+  },
+  "practice": {
+    "text": "- Find the clock line and mark every rising edge, where it steps from 0 up to 1.\n- At each edge, read the inputs straight above or below it.\n- For a D flip-flop, Q takes D. For a JK, J sets, K resets, neither holds, both toggle.\n- Draw Q flat from that edge to the next one.\n- Ignore whatever the inputs do between edges.\n\n**Rules of thumb:** Look only at the edges. On a rising-edge flip-flop, every step in Q sits on a rising edge. A latch has no clock: it acts the moment S or R changes.\n\n**Worked example:** your start-stop circuit, read as a latch.\n1. Name the inputs: Start is S, Stop is R.\n2. Name the output: Q = 1 means the coil is in. The seal-in contact feeds Q back.\n3. Press Start: S = 1 and R = 0, so Q = 1. The coil pulls in.\n4. Let go: S = 0 and R = 0, so Q holds at 1. The seal-in keeps it there.\n5. Press Stop: S = 0 and R = 1, so Q = 0. The coil drops out.\n6. Press both: Stop is a normally-closed contact in series with the coil, so the feed breaks. Q = 0, so Stop wins.\nIn the two-NOR latch, S and R both at 1 make Q and not-Q both 0, so it is not allowed.[^7] Your circuit is wired so that Stop wins instead.\n\n**Common mistakes**\n- Reading D between edges. Q takes D only at the edge.\n- Expecting Q to change the moment D does. That is a latch with its enable at 1, not a flip-flop.\n- Forgetting where Q started. A toggle’s answer depends on it.\n- Setting S and R both to 1 on a plain SR latch.\n- Using the wrong edge. Check whether your flip-flop acts on the rising or the falling edge."
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 2,
+      "title": "5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1",
+      "quote": "The behavior when the button is pushed depends on what has happened in the past: odd numbered pushes turn the light on, even numbered pushes turn the light off."
+    },
+    {
+      "n": 3,
+      "title": "5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1",
+      "quote": "A combinational device can’t exhibit this behavior since its outputs depends only on the current values of the input."
+    },
+    {
+      "n": 4,
+      "title": "Sequential Logic – Stephen Marz",
+      "url": "https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic",
+      "quote": "When we make S=1, the output becomes 1. When we make R=1, the output becomes 0. If S=0 and R=0, then the output remembers the previous operation."
+    },
+    {
+      "n": 5,
+      "title": "The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch",
+      "quote": "Otherwise, making S=1 and R=0 “sets” the multivibrator so that Q=1 and not-Q=0. Conversely, making R=1 and S=0 “resets” the multivibrator in the opposite state."
+    },
+    {
+      "n": 7,
+      "title": "The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch",
+      "quote": "I say “supposed to” because making both the S and R inputs equal to 1 results in both Q and not-Q being 0."
+    },
+    {
+      "n": 8,
+      "title": "The S-R Latch | Multivibrators | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch",
+      "quote": "Notice, however, that this circuit performs much the same function as the S-R latch."
+    },
+    {
+      "n": 10,
+      "title": "Motor Control Circuits | Ladder Logic | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/motor-control-circuits",
+      "quote": "Continuous motor operation with a momentary “start” switch is possible if a normally-open “seal-in” contact from the contactor is connected in parallel with the start switch"
+    },
+    {
+      "n": 11,
+      "title": "Motor Control Circuits | Ladder Logic | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-6/motor-control-circuits",
+      "quote": "Now, if either forward or reverse circuits are latched, they may be “unlatched” by momentarily pressing the “Stop” pushbutton"
+    },
+    {
+      "n": 12,
+      "title": "Sequential Logic – Stephen Marz",
+      "url": "https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic",
+      "quote": "When E=0, the latch remembers the previous value regardless of D. When E=1, the latch takes whatever value is in D."
+    },
+    {
+      "n": 13,
+      "title": "Sequential Logic – Stephen Marz",
+      "url": "https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic",
+      "quote": "A flip-flop requires a certain transition from 0 to 1 (rising edge) or from 1 to 0 (falling edge)."
+    },
+    {
+      "n": 14,
+      "title": "Sequential Logic – Stephen Marz",
+      "url": "https://marz.utk.edu/my-courses/cosc130/lectures/sequential-logic",
+      "quote": "A rising-edge means that a pin went from 0 to 1. A falling-edge means that a pin went from 1 to 0."
+    },
+    {
+      "n": 15,
+      "title": "Edge-triggered Latches: Flip-Flops | Multivibrators | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/edge-triggered-latches-flip-flops",
+      "quote": "Whenever we enable a multivibrator circuit on the transitional edge of a square-wave enable signal, we call it a flip-flop instead of a latch."
+    },
+    {
+      "n": 18,
+      "title": "ECE 394 Lab 3: Sequential Circuits — NJIT",
+      "url": "http://ecelabs.njit.edu/ece394/lab3.php",
+      "quote": "Hence the edge-triggered D flip-flop senses the input data present at the rising edge of the clock and provides a corresponding output."
+    },
+    {
+      "n": 19,
+      "title": "ECE 394 Lab 3: Sequential Circuits — NJIT",
+      "url": "http://ecelabs.njit.edu/ece394/lab3.php",
+      "quote": "The output can only change at the rising clock edge."
+    },
+    {
+      "n": 21,
+      "title": "The J-K Flip-Flop | Multivibrators | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/j-k-flip-flop",
+      "quote": "Essentially, this is a modified version of an S-R flip-flop with no “invalid” or “illegal” output state."
+    },
+    {
+      "n": 22,
+      "title": "The J-K Flip-Flop | Multivibrators | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/j-k-flip-flop",
+      "quote": "When both J and K inputs are activated, and the clock input is pulsed, the outputs (Q and not-Q) will swap states."
+    },
+    {
+      "n": 23,
+      "title": "Digital Logic And Computing Systems — University of Florida",
+      "url": "https://eel3701.ece.ufl.edu/assets/lecture/DL3701-Fall-2025-04-Sequential-Circuits-FlipFlops-Register-Memory.pdf",
+      "quote": "J = K = 1 cause Q to toggle (0->1 and vice-versa)"
+    },
+    {
+      "n": 25,
+      "title": "Digital Logic And Computing Systems — University of Florida",
+      "url": "https://eel3701.ece.ufl.edu/assets/lecture/DL3701-Fall-2025-04-Sequential-Circuits-FlipFlops-Register-Memory.pdf",
+      "quote": "A circuit is called sequential synchronous if all flipflops are triggered with the same clock"
+    },
+    {
+      "n": 75,
+      "title": "5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1",
+      "quote": "Circuits that include both combinational logic and memory components are called sequential logic."
+    },
+    {
+      "n": 77,
+      "title": "\"Modular Electronics Learning (ModEL) project\" — Tony Kuphaldt",
+      "url": "http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf",
+      "quote": "Each cycle begins with the PLC’s processor reading the electrical states at the input terminals and updating input registers in its memory to reflect those electrical states."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

@@ -1,0 +1,20 @@
+{
+ "issues": [
+  {
+   "path": "practice.text",
+   "severity": "fix",
+   "problem": "The safety line never says to let the capacitor discharge or to prove dead with a meter; and the 100 Hz ripple, 50 Hz fault sign and f = twice the supply rules hold for a single-phase bridge only (a three-phase bridge gives six bumps a cycle).",
+   "now": "**Safety first:** a smoothing capacitor can stay charged after the supply is off. Isolate the supply. Give the capacitor time to discharge, or discharge it safely. Then prove it dead with a meter across it before you touch anything.\n\n- Know what the DC should read. A single-phase bridge with a capacitor and a light load sits near the peak. That is 1.41 × the RMS voltage, less about 1.4 V for the two diodes.\n- A three-phase bridge averages 1.35 × the line voltage without smoothing.[^7] With a capacitor and a light load, it sits nearer 1.41 × the line voltage.[^9]\n- Look at the ripple on a scope. On 50 Hz mains, a healthy single-phase bridge ripples at 100 Hz.[^5]\n- Ripple at 50 Hz from a single-phase bridge usually means one half of the wave is missing. Most often a diode has gone open, so it works as half-wave.\n- To test the diodes, isolate and discharge first. On the meter's diode test, a good diode reads about 0.5 V one way.[^10] The other way it reads open circuit.\n- To size a capacitor, turn the ripple rule round: C = I ÷ (f × ripple).\n\n**Rules of thumb:** double the capacitor and you halve the ripple. Double the load current and you double it. On a single-phase bridge, f is twice the supply frequency. That is 100 Hz on 50 Hz, and 120 Hz on the 60 Hz many ships use. For a thyristor bridge, 60° halves the DC and 90° takes it to zero. The ripple rule errs a little high, which is the safe side when you size a capacitor.\n\n**Worked example:** a transformer and bridge on 50 Hz mains must feed a 3 A control-panel load. The ripple must stay under 1.5 V. What capacitor do you need?\n1. Write the rule turned round: C = I ÷ (f × ripple).\n2. Put in the numbers. A bridge on 50 Hz ripples at 100 Hz: C = 3 ÷ (100 × 1.5).\n3. Multiply out the bottom: C = 3 ÷ 150.\n4. Divide: C = 0.02 F.\n5. Change to microfarads: C = 20 000 µF. Pick the next size up.\n\n**Worked example:** what should a 230 V single-phase bridge read, with a capacitor and a light load? The peak is 1.41 × 230 = 324 V. Take off 1.4 V for the two diodes. So expect about 323 V DC.\n\n**Common mistakes**\n- Using the supply frequency for a single-phase bridge. On 50 Hz mains, f is 100 Hz.\n- Leaving C in microfarads. 10 000 µF is 0.01 F.\n- Expecting 540 V on a smoothed 400 V supply at light load. Near 564 V is normal, because the capacitor holds the peaks.\n- Forgetting the diode drops on a low-voltage supply. 1.4 V matters on 12 V, but hardly on 400 V.\n- Thinking the DC falls in step with the firing angle. It follows cos α: 60° halves it, and 90° takes it to zero."
+  },
+  {
+   "path": "explain.text",
+   "severity": "note",
+   "problem": "Section 5 states the ripple rule, then derives it in three steps from the Q = It and Q = CV triangles before applying it. Each step and the arithmetic are right, but the one-line rule alone is the simplest method; left as is because the picture's steps follow the same working."
+  },
+  {
+   "path": "interactive.numbers",
+   "severity": "note",
+   "problem": "230 V and 325 V are textbook-certain UK mains values with no source; 325 V comes from 1.414 while the practice uses 1.41 × 230 = 324 V. Both are right to their rounding; no change."
+  }
+ ]
+}

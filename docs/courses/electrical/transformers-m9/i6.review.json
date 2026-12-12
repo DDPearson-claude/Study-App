@@ -1,0 +1,94 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 2 ('Why delta turns the LV side', Step 3 of 12)",
+   "problem": "The one 'why' screen skips a link and leans on a clock it has not explained yet. It never says the arrow at 12 is L1's HV voltage to neutral, or that the LV arrow is the LV voltage to neutral (that comes on step 3). 'The LV arrow follows it' skips the step that the LV side is still in star, so its winding carries the LV line-to-neutral voltage. 'Why would the LV side shift?' uses 'shift' before Dan has seen one, and 'From star, you know it sits 30°...' has to be read twice ('it' is the line voltage). 'Set the HV side to delta' also leaves him to choose between two delta buttons.",
+   "fix": "text: \"Pick Delta, L1–L2 for the HV side. The LV arrow swings from 12 to 11. Why?\\n\\nThe arrow at 12 is L1's HV voltage to neutral. The two windings on one leg share one flux, so they keep in step. In delta, each HV winding sits across two lines. So it carries a line voltage: the dashed arrow. You know from star that a line voltage sits 30° from a line-to-neutral voltage. The LV side is still in star, so its winding carries its line-to-neutral voltage. That keeps in step with the dashed arrow, so the LV arrow turns 30° too.\" read: the same, with its first sentence as \"Join the HV side in delta, across L1 and L2.\" (about 100 words; re-measure the height, now 460 px)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 0 ('Read the letters')",
+   "problem": "'Set the HV side to delta' when the control offers two delta buttons, 'Delta, L1–L2' and 'Delta, L1–L3'. A tired reader stops to wonder which one.",
+   "fix": "Last paragraph of text: \"Pick Delta, L1–L2. Watch the capital letter change to D.\" (read unchanged)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 foot",
+   "problem": "'In delta, a real winding gets √3 times the voltage' does not say √3 times what.",
+   "fix": "foot: \"Rejoined in delta, a real HV winding gets √3 times the voltage it had in star. Here the LV arrow keeps its length, to show only the turn.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 ('The clock face')",
+   "problem": "The HV arrow is defined as 'L1's HV voltage to neutral', but from step 4 the HV side is a delta, which has no neutral. An electrician will ask where that neutral is. The verified lesson's interactive.ignores answers it; the card does not.",
+   "fix": "After \"L1's HV voltage to neutral is the arrow at 12.\" add: \"A delta side has no neutral, so take the voltage a star point there would give.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 slip 30",
+   "problem": "'The rule counts clockwise from 12, the way behind' is stiff and reads twice.",
+   "fix": "why: \"That is the short way round, and it runs ahead, not behind. The rule counts clockwise from 12, and clockwise means behind. So multiply: 11 × 30°.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 ('Dyn11 the short way')",
+   "problem": "The last sentence 'A full turn is 360°, so 330° behind lands on 30° ahead' skips the link 360 − 330 = 30.",
+   "fix": "Last line: \"A full turn is 360°. 330° behind is 30° short of a full turn, so it lands on 30° ahead.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 ('Two on one busbar')",
+   "problem": "'so there is no gap' uses 'gap' before it is defined; the red gap first appears on step 8.",
+   "fix": "Last sentence: \"Here both are Dyn11. Their LV arrows sit together, so nothing drives a current round the loop.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 ('A mismatch, worked')",
+   "problem": "'Halve it' could mean the gap or the triangle. The card never says which side is H and which is O before 'Cover O in SOH', and that link is only in the panel. 230 V is an example value, but it reads as a fact about the transformers.",
+   "fix": "text: \"Now T2 is a Yy0 with the same ratio. Say each gives 230 V from line to neutral. Their arrows sit 30° apart. The two arrows and the red gap make a triangle.\\nCut it down the middle into two right-angled halves. In each half, a 230 V arrow is the long side, H. Half the gap sits opposite the 15° angle, so it is O.\\n1. Cover O in SOH: half the gap = sin 15° × 230.\\n2. Half the gap = 0.259 × 230 = 59.6 V.\\n3. Double it: gap = 2 × 59.6 = **119 V**.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 why ('Now you: beside a Dyn1')",
+   "problem": "The simplest method is missing. Two equal sides 60° apart make an equilateral triangle, so the gap is 230 V at sight; the Practice tab's worked example teaches exactly this. The card shows only the three-step SOH route.",
+   "fix": "Add a last line to why: \"Shortcut: two 230 V arrows 60° apart make a triangle with three 60° angles. So all three sides are 230 V.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 ('Before you parallel')",
+   "problem": "T2's choices include Yd11. Beside the Dyn11 it shows 'in step: 0° apart, gap = 0 V, no circulating current', while the checklist under it says 'the same vector group'. Dan can fairly ask whether a Yd11 is fine. 'Need the same code' is the safe practical rule (strictly the clock number decides the gap), and the card should say so in one line.",
+   "fix": "After \"A different one gives a large current, with only the windings to hold it back.\" add: \"A Yd11 points at 11 too, so it shows no gap. The safe rule is still the same vector group.\" Make checklist item 2 \"the same vector group, with the same clock number;\" (as the lesson's part 5 has it). Same in read. Re-measure the height (now 566 px)."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive (canvas/clock.js): card steps 4 and 6 open",
+   "problem": "The '?' box under the clock touches the '6' (box top at y 288, the 6's baseline at 287).",
+   "fix": "In drawClock, non-pair shift readout: change askTag(labels, CX, y - 6, 60, '?', 28) to askTag(labels, CX, y + 2, 60, '?', 28). Leave the pair-mode boxes as they are."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive (canvas/clock.js): card step 8, and step 10 with T2 = Yy0",
+   "problem": "T2's orange arrow lies on the HV arrow at 12. Their heads and their 'HV' and 'T2' names crowd together, and the red gap seems to end on the HV arrow.",
+   "fix": "In pair mode, draw the HV arrow as a thin muted reference: arrow(arrows, 0, LHV + 8, pair ? 'hvp' : 'hv'), with clock.css '#scene .hvp { stroke: var(--k-muted); stroke-width: 2.4; stroke-linecap: round; } #scene .hvph { fill: var(--k-muted); }'. In name(), an arrow at 12 in pair mode puts its name at the tip's y + 34, not + 16, so 'T2' clears 'HV'. Then say in interactive.whatAmILookingAt that the HV arrow is drawn thin and grey when two transformers are shown."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive (canvas/clock.js): card step 2 with the HV side in delta",
+   "problem": "The key '--- HV winding: line L1–L2' starts 10 units right of the LV 'n' terminal label, on the same row. It reads as 'n --- HV winding', as if the neutral joined the HV winding.",
+   "fix": "In drawClock's winding key, when the shift readout is off, put the key below the terminal row: kyy = CY + R + 66, line x1 CX − 100 to x2 CX − 76, text at x CX − 68. Return CY + R + 76 for that case so the viewBox holds it."
+  }
+ ],
+ "summary": "A clear lesson. The letters, the clock rule (clock number × 30°, taught as a rule and never a triangle), Dyn11 as 330° behind or 30° ahead, the 119 V and 230 V gaps (both checked: 2 × 0.259 × 230 = 119 V; sin 30° × 230 × 2 = 230 V) and the four parallel checks all match the verified lesson and its sources. SOH is used on three single values. Only L1 and clock numbers 0, 1 and 11 are drawn, as interactive.ignores says, and no question is worked in the panel part beside it. Every wrong option names its misconception. The step 11 'Dyn11 with another ratio' trap is fair, and its why is backed by the ABB ratio rule. The 'same code' rule is fine as the safe practical rule, but step 10's Yd11 choice shows no gap and needs one line, as above. One blocking point: card step 2, the only 'why' screen, skips the 'LV side is still in star' link and reasons with clock arrows before step 3 explains them. Rewrite given. Canvas polish: the '?' box touches the 6 on steps 4 and 6; the HV and T2 arrows overlap at 12 on step 8; and the delta winding key sits against the 'n' label. All heights are within 650 px (largest 621 px, after Why? on steps 1 and 6). The interactive fields match the card."
+}

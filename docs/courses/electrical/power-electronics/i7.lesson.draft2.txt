@@ -1,0 +1,343 @@
+{
+  "iid": "i7",
+  "title": "Drives and UPS: three blocks in a row",
+  "format": "steps",
+  "practiceSkills": [],
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the UPS output carry on unbroken when you cut the mains.",
+    "title": "Drive and UPS block explorer",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nFour blocks sit in a row, joined by wires, from left to right. The three-phase supply comes in on the left. The rectifier is a bridge of six diodes. The DC link is a bank of capacitors between a plus rail and a minus rail. The inverter is six IGBT switches in three legs. On the right is the load: a motor for a drive, or a rack of equipment for a UPS.\n\nUnder each block is a small scope trace of what leaves it. The supply gives three sine waves. The rectifier gives DC with small bumps on top. The DC link is nearly flat. The inverter gives pulses, with the motor's near-sine current drawn over them.\n\nOn some steps you choose drive or UPS. For a UPS, a battery joins the DC link. A static bypass path is drawn around all the blocks.\n\nOn some steps you cut the mains, and the supply traces go flat. In a drive, the capacitors keep the DC link up for only a short break. Then the output stops. In a UPS, the rectifier shuts off and the battery holds the DC link up. So the inverter's trace carries on with no dip.\n\nOn the drive steps, the DC link voltage and the output volts and hertz are shown. The bare DC averages 1.35 times the line voltage. The output volts stay in step with the hertz: 8 V for each hertz on a 400 V, 50 Hz motor.",
+    "ignores": "The blocks are ideal, and the supply is steady and balanced. The DC link is drawn nearly flat, with only a hint of ripple. The pulses are drawn far fewer than a real drive makes. Real drives and UPS units have parts the picture leaves out, such as filters and fuses. They also have a circuit that limits the first rush of current into the capacitors. How the UPS charges its battery is not shown. The cut-mains step shows a whole break. Real supplies also sag or spike without going out.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "UK three-phase supply, line volts",
+        "value": 400,
+        "kind": "constant"
+      },
+      {
+        "label": "UK supply frequency, in hertz",
+        "value": 50,
+        "kind": "constant"
+      },
+      {
+        "label": "Diodes in a drive's rectifier bridge",
+        "value": 6,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Bare DC from a three-phase bridge, times the line voltage",
+        "value": 1.35,
+        "kind": "constant",
+        "source": 53
+      },
+      {
+        "label": "Bare DC from a 400 V supply, in volts",
+        "value": 540,
+        "kind": "constant",
+        "source": 52
+      },
+      {
+        "label": "Line peak, times the RMS line voltage",
+        "value": 1.41,
+        "kind": "constant",
+        "source": 10
+      },
+      {
+        "label": "DC link on a light load from 400 V, in volts",
+        "value": 564,
+        "kind": "computed"
+      },
+      {
+        "label": "IGBTs in a three-phase inverter",
+        "value": 6,
+        "kind": "constant",
+        "source": 71
+      },
+      {
+        "label": "Example motor rating, in volts",
+        "value": 400,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example motor rating, in hertz",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Volts per hertz for that motor",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Example pump frequency, in hertz",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Motor volts at 30 Hz",
+        "value": 240,
+        "kind": "computed"
+      },
+      {
+        "label": "Now-you frequency, in hertz",
+        "value": 40,
+        "kind": "assumed"
+      },
+      {
+        "label": "Motor volts at 40 Hz",
+        "value": 320,
+        "kind": "computed"
+      },
+      {
+        "label": "Lowest harmonic of a six-pulse bridge",
+        "value": 5,
+        "kind": "constant",
+        "source": 30
+      },
+      {
+        "label": "Next harmonics of a six-pulse bridge",
+        "value": "7th, 11th, 13th",
+        "kind": "constant",
+        "source": 30
+      },
+      {
+        "label": "5th harmonic on 50 Hz, in hertz",
+        "value": 250,
+        "kind": "computed"
+      },
+      {
+        "label": "Bumps a cycle from a three-phase bridge",
+        "value": 6,
+        "kind": "constant",
+        "source": 50
+      }
+    ]
+  },
+  "explain": {
+    "text": "A variable-speed drive and an online UPS are built the same way, from three blocks in a row. A rectifier turns the AC supply into DC.[^3] Capacitors hold that DC steady. An inverter then builds new AC from the DC.[^4] A drive builds AC at whatever frequency the motor needs. A UPS builds steady AC.[^20] A battery stands ready to keep it going if the mains fails.[^22]\n\n**1. Why turn AC into DC and back again?**\nWhy turn AC into DC, only to turn it back into AC? Because the inverter builds its AC from the DC, not from the supply. So the output no longer has to match the supply. It can have its own frequency and its own voltage.[^1]\nThe rule to remember: AC in, then rectifier, DC link and inverter, then AC out.\n1. The rectifier turns the incoming AC into DC.[^3]\n2. Capacitors smooth that DC and store a little energy.[^6] This middle stage is the [[DC link]].[^2] It is the DC supply you saw the inverter switch.\n3. The inverter switches the DC link on and off, with PWM, to build the AC.[^13]\nYou have met every block already. Only the way they are joined is new.\n\n**2. Inside a drive: the volts at each block**\nTake a drive on a 400 V, 50 Hz supply.\nThe rectifier is a bridge of six diodes, the three-phase bridge you know.[^5] Its bare DC averages 1.35 × 400 = 540 V.[^52] The capacitors lift it towards the peak of the supply.[^8] With a light load, that is about 1.41 × 400 = 564 V.[^10]\nThe DC sits near the peak. So the supply climbs above it only briefly, and the diodes conduct only then.[^8]\nThe inverter's IGBTs switch the DC link on and off.[^12] Changing the output frequency changes the motor's speed.[^14] The drive keeps the volts in step with the hertz.[^15] As you saw with the induction motor, that keeps the flux steady.\n\n**3. Worked example: follow the volts through a pump drive**\nA pump motor is rated 400 V, 50 Hz. Its drive runs on a 400 V supply. You slow the pump to 30 Hz. Find the volts at each block.\n1. Find the DC link: 1.35 × 400 = 540 V. That is the rectifier's job.\n2. Find the motor's volts per hertz: 400 ÷ 50 = 8 V per Hz.\n3. Keep that ratio at 30 Hz: 8 × 30 = 240 V.\n4. Let the inverter make it. It narrows its pulses for 240 V. It repeats their pattern 30 times a second for 30 Hz.\nSo 400 V at 50 Hz goes in. About 540 V DC sits in the middle. And 240 V at 30 Hz comes out.\nNow you: what does the drive give the motor at 40 Hz? Answer: 8 × 40 = 320 V.\n\n**4. Inside an online UPS: the same blocks, plus a battery**\nAn online UPS uses the same three blocks, with a battery on the DC side. It converts twice, AC to DC and then DC to AC. So it is also called a double-conversion UPS.[^19]\n1. With the mains healthy, the rectifier charges the battery and feeds the inverter.[^22]\n2. If the mains goes out of limits, the rectifier shuts off. The inverter runs on from the battery.[^23]\nThe load sees no dip, because the inverter was already running from DC.[^24]\nIf the inverter is badly overloaded, or a block fails, a [[static bypass]] switches on fast. It feeds the load straight from the mains.[^25] The load stays on, but without the rectifier and inverter to shield it from the mains.[^26]\n\n**5. Where faults show**\nThe common failures sit one in each block. The rectifier's diodes fail, the DC link's capacitors fail, or an inverter switch breaks down.[^17] So find a fault block by block.\n1. Rectifier: the input current shows the condition of its diodes.[^18]\n2. DC link: it should read near the supply's peak, 1.41 × the RMS line voltage.[^10] On 400 V, expect near 564 V on a light load, a little lower under a heavy one.\n3. Inverter: look for pulses on the output voltage and a near-sine current.\nThe DC link also explains two events. At switch-on, its empty capacitors act much like a short circuit.[^11] So a drive must hold back that first rush of current. And a motor that sends energy back charges the link. If its voltage gets too high, the drive trips on overvoltage.[^16]\n\n**6. Harmonics: the rectifier's side effect**\nWhat does a drive do to the supply? Its diodes conduct only near each peak.[^8] So it draws current in short gulps, not a smooth sine.[^29]\nThose gulps are the normal 50 Hz current plus [[harmonics]]: extra currents at whole multiples of 50 Hz. The three-phase bridge gives six bumps a cycle, so it is a six-pulse rectifier. It makes the 5th, 7th, 11th, 13th and so on.[^30] On 50 Hz, the 5th is 5 × 50 = 250 Hz.\nThey come from the rectifier, not the inverter.[^31] UPS units make them too.[^28] Here you need only their name and where they come from.\n\nThe drive gave the pump 240 V from a 400 V supply without burning off the difference. Like the small control-panel supply, its switches sit hard on or hard off, so they waste little heat.[^81]\n\n**A drive and an online UPS are the same three blocks: rectifier, DC link and inverter.**"
+  },
+  "analogy": {
+    "text": "Think of your bank account. Your pay goes in once a month, in one lump. Your bills go out by direct debit, on their own dates and in their own amounts. The account in the middle lets the two run to different timetables. The rectifier is your pay coming in. The DC link is the balance. The inverter is the direct debits, paid out the way the load needs. An online UPS adds savings. If your pay stops, the bills still get paid for a while.",
+    "breaks": "A bank balance can sit there for years. A drive's DC link holds only enough for a short break in the mains. A UPS battery runs the load for a limited time. And pay comes in now and then. The rectifier tops up the DC link near every peak of the supply."
+  },
+  "practice": {
+    "text": "**Safety first.** The DC link capacitors can stay charged after you isolate a drive or a UPS. A UPS also has its battery. Wait for the time the maker gives, then prove the DC link dead before you touch anything.\n\n**Finding a drive fault, block by block**\n- Supply: check all three lines are present at the drive's input.\n- Rectifier: compare the input current in the three lines. It tells you how the diodes are.[^18]\n- DC link: measure it. From a 400 V supply, expect near 564 V on a light load, a little lower under a heavy one.\n- Inverter: check the output to the motor in all three lines.\n- Read the trip. One cause of an overvoltage trip is energy coming back from the motor into the DC link.[^16]\n\n**Rules of thumb:** three blocks, three usual failures: diodes, DC link capacitors and inverter switches.[^17] The DC link sits near the supply's peak, about 1.41 × the RMS line voltage.[^10] A UPS on bypass is running the load straight from the mains.[^25]\n\n**Worked example:** a pump drive on a 400 V supply will not run. Its DC link reads close to zero. Where do you look?\n1. Ask what feeds the DC link. In this drive, only the rectifier does.\n2. Check the supply at the drive's input. Say all three lines read 400 V.\n3. So the supply is there, but no DC is made. The fault sits between the input terminals and the DC link.\n4. Look there first. In that block, the rectifier diodes are the usual suspect.[^17]\nYou did not need to test the inverter or the motor first. The three blocks told you where to look.\n\n**Common mistakes**\n- Expecting the DC link to read the RMS line voltage. It sits near the peak, so 400 V in gives well over 500 V DC.[^10]\n- Treating an isolated drive as dead. Its capacitors can still hold their charge.\n- Blaming the inverter's pulses for supply harmonics. They come from the input rectifier.[^31]\n- Expecting an online UPS to blink when the mains fails. The inverter is already running from DC, so there is no dip.[^24]\n- Expecting a drive to ride through a long power cut. Its capacitors cover only short breaks.[^6]"
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Siemens Standard Drives Application Handbook — Siemens",
+      "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+      "quote": "Electronic speed controllers for AC motors usually convert the AC supply to DC using a rectifier, and then convert it back to a variable frequency, variable voltage AC supply using an inverter bridge."
+    },
+    {
+      "n": 2,
+      "title": "Siemens Standard Drives Application Handbook — Siemens",
+      "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+      "quote": "The connection between the rectifier and inverter is called the DC link."
+    },
+    {
+      "n": 3,
+      "title": "What is a variable speed drive? | ABB",
+      "url": "https://new.abb.com/drives/what-is-a-drive",
+      "quote": "Inside the drive the input power is run through a rectifier, that converts the incoming AC power to DC power."
+    },
+    {
+      "n": 4,
+      "title": "What is a variable speed drive? | ABB",
+      "url": "https://new.abb.com/drives/what-is-a-drive",
+      "quote": "Power then flows from the capacitors to the inverter, that changes the DC power to the output AC power that goes to the motor."
+    },
+    {
+      "n": 5,
+      "title": "Technical note What is A VFD? — ABB",
+      "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+      "quote": "The input section of the drive is the converter. It contains six diodes, arranged in an electrical bridge. These diodes convert AC power to DC power."
+    },
+    {
+      "n": 6,
+      "title": "Siemens Standard Drives Application Handbook — Siemens",
+      "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+      "quote": "The capacitors reduce the voltage ripple (especially on single phase supplies) and supply energy for short mains breaks."
+    },
+    {
+      "n": 8,
+      "title": "Siemens Standard Drives Application Handbook — Siemens",
+      "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+      "quote": "The inverter converts the AC supply to DC using an uncontrolled diode rectifier bridge. The DC link voltage is close to the peak AC supply voltage, so the diodes only conduct for a short time at the peak of the AC waveform."
+    },
+    {
+      "n": 10,
+      "title": "Troubleshooting Your VFDs | EC&M",
+      "url": "https://www.ecmweb.com/maintenance-repair-operations/article/20885768/troubleshooting-your-vfds",
+      "quote": "The first is the actual DC bus voltage, which should be equal to the line-side peak voltage (rms voltage x 1.41)."
+    },
+    {
+      "n": 11,
+      "title": "VFDs from the inside out - Control Engineering",
+      "url": "https://www.controleng.com/vfds-from-the-inside-out/",
+      "quote": "When line power is first applied to a VFD, the dc bus capacitors are in an uncharged state and behave much like a short circuit."
+    },
+    {
+      "n": 12,
+      "title": "Technical note What is A VFD? — ABB",
+      "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+      "quote": "Today’s inverters use Insulated Gate Bipolar Transistors (IGBTs) to switch the DC bus on and off at specific intervals."
+    },
+    {
+      "n": 13,
+      "title": "Siemens Standard Drives Application Handbook — Siemens",
+      "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+      "quote": "By varying the on and off time of the IGBTs the desired current can be generated, but the output voltage is still a series of square wave pulses."
+    },
+    {
+      "n": 14,
+      "title": "Technical note What is A VFD? — ABB",
+      "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+      "quote": "We can conveniently adjust the speed of a motor by changing the frequency applied to the motor."
+    },
+    {
+      "n": 15,
+      "title": "Technical note What is A VFD? — ABB",
+      "url": "https://library.e.abb.com/public/f08d07a538ca4df98369f12ef69ebdb7/LVD-EOTN01U-EN_REVB.pdf",
+      "quote": "An induction motor connected to a 460V, 60 Hz source has a ratio of 7.67. As long as this ratio stays in proportion, the motor will develop rated torque."
+    },
+    {
+      "n": 16,
+      "title": "Siemens Standard Drives Application Handbook — Siemens",
+      "url": "https://cache.industry.siemens.com/dl/files/430/1160430/att_36835/v1/applications_e.pdf",
+      "quote": "Therefore the current charges the DC link capacitors and if the DC link voltage becomes too high the inverter will protect itself from overvoltage by tripping."
+    },
+    {
+      "n": 17,
+      "title": "Improve Variable Frequency Drive Troubleshooting | Pumps & Systems",
+      "url": "https://www.pumpsandsystems.com/improve-variable-frequency-drive-troubleshooting",
+      "quote": "Among the common failures are diodes in the rectifier section, capacitors’ on the DC bus or breakdown or failure of a semiconductor in the invertor section."
+    },
+    {
+      "n": 18,
+      "title": "Improve Variable Frequency Drive Troubleshooting | Pumps & Systems",
+      "url": "https://www.pumpsandsystems.com/improve-variable-frequency-drive-troubleshooting",
+      "quote": "The input current indicates the diode’s condition in the rectifier section of the drive."
+    },
+    {
+      "n": 19,
+      "title": "Line-interactive vs. online double conversion UPS for IT applications — ABB",
+      "url": "https://library.e.abb.com/public/64ac56bb73754fdabc83aaa476ddf519/White_Paper_LI_vs_Online_Double_Con_UPS.pdf",
+      "quote": "This UPS is also known as the double conversion UPS due to its two conversion stages of AC-DC and DC-AC."
+    },
+    {
+      "n": 20,
+      "title": "White Paper refresh - Picking the Right UPS for your Data Center — Vertiv",
+      "url": "https://www.vertiv.com/4aabcf/globalassets/documents/white-papers/white_paper_refresh_-_picking_the_right_ups_for_your_data_center-rev2_244002_0.pdf",
+      "quote": "With online double-conversion, incoming AC power is rectified to DC power to supply the internal DC bus of the UPS. The output inverter takes the DC power and produces regulated AC power to support the critical load."
+    },
+    {
+      "n": 22,
+      "title": "Line-interactive vs. online double conversion UPS for IT applications — ABB",
+      "url": "https://library.e.abb.com/public/64ac56bb73754fdabc83aaa476ddf519/White_Paper_LI_vs_Online_Double_Con_UPS.pdf",
+      "quote": "When mains power is present, this power block charges the battery and supplies the inverter with a steady voltage supply. During mains failure, the UPS rectifier drops from the circuit, allowing the batteries to maintain constant and uninterrupted power."
+    },
+    {
+      "n": 23,
+      "title": "UPS Basics — Eaton",
+      "url": "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-ferrups-tower-ups/Eaton-UPS-basics-whitepaper-WP1530005EN.pdf",
+      "quote": "If the AC input supply falls out of predefined limits, however, the input rectifier shuts off and the output inverter continues to operate, drawing power from the battery instead."
+    },
+    {
+      "n": 24,
+      "title": "White Paper refresh - Picking the Right UPS for your Data Center — Vertiv",
+      "url": "https://www.vertiv.com/4aabcf/globalassets/documents/white-papers/white_paper_refresh_-_picking_the_right_ups_for_your_data_center-rev2_244002_0.pdf",
+      "quote": "When input power fails, there is no transitional sag in the output voltage because the inverter is already operating on DC input."
+    },
+    {
+      "n": 25,
+      "title": "UPS Basics — Eaton",
+      "url": "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-ferrups-tower-ups/Eaton-UPS-basics-whitepaper-WP1530005EN.pdf",
+      "quote": "In case of a severe overload of the inverter, or a failure of the rectifier or inverter, the static switch bypass path is turned on quickly, to use unconditioned AC source power to support the output loads."
+    },
+    {
+      "n": 26,
+      "title": "Line-interactive vs. online double conversion UPS for IT applications — ABB",
+      "url": "https://library.e.abb.com/public/64ac56bb73754fdabc83aaa476ddf519/White_Paper_LI_vs_Online_Double_Con_UPS.pdf",
+      "quote": "As the load is powered from the inverter during normal operation circumstances, it is protected from power fluctuations and disturbances since the rectifier and inverter act as a “firewall” between the equipment and mains power voltage fluctuations."
+    },
+    {
+      "n": 28,
+      "title": "ABB DRIVES Technical guide No. 6 Guide to harmonics with AC drives — ABB",
+      "url": "https://library.e.abb.com/public/bc35ffb4386c4c039e3a8ec20cef89c5/Technical_guide_No_6_3AFE64292714_RevF_EN.pdf",
+      "quote": "Common non-linear loads include motor starters, variable speed drives, computers and other electronic devices, electronic lighting, welding supplies and uninterrupted power supplies."
+    },
+    {
+      "n": 29,
+      "title": "Facts Worth Knowing about AC Drives — Danfoss",
+      "url": "https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf",
+      "quote": "Non-linear loads (such as diode rectifiers) draw a non-sinusoidal current."
+    },
+    {
+      "n": 30,
+      "title": "Facts Worth Knowing about AC Drives — Danfoss",
+      "url": "https://assets.danfoss.com/documents/latest/242341/AV446558536912en-000101.pdf",
+      "quote": "In three-phase systems only harmonics with the order v = k × p ± 1 exist. For a 6-pulse system these are the 5th, 7th, 11th, 13th etc."
+    },
+    {
+      "n": 31,
+      "title": "A guide to supply harmonics and other low frequency disturbances — Nidec Control Techniques",
+      "url": "https://www.nidec-netherlands.nl/media/2926-engineering-documentatie-a-guide-to-supply-harmonics-andother-low-frequency-disturbances-iss6-0704-0002.pdf",
+      "quote": "Supply harmonics do not however originate in the inverter stage or its controller, but in the input rectifier."
+    },
+    {
+      "n": 50,
+      "title": "Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki]",
+      "url": "http://wiki.analog.com/university/courses/electronics/text/chapter-6",
+      "quote": "For three-phase inputs a three-phase bridge will give six peaks per cycle"
+    },
+    {
+      "n": 52,
+      "title": "Three Phase Bridge Rectifier - an overview | ScienceDirect Topics — Elsevier",
+      "url": "https://www.sciencedirect.com/topics/engineering/three-phase-bridge-rectifier",
+      "quote": "If the line voltage is 3 x 230 V then we find V di = 310 V. At 3 x 400 V becomes V di = 540 V."
+    },
+    {
+      "n": 53,
+      "title": "VACON NX AFE ARFIFF02 Appl. Manual — Danfoss",
+      "url": "https://assets.danfoss.com/documents/272949/AB361177485746en-000201.pdf",
+      "quote": "Nominal DC voltage = 1.35 * Supply voltage"
+    },
+    {
+      "n": 71,
+      "title": "Pulse width modulation inverters | IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/pulse-width-modulation-inverters",
+      "quote": "The three-phase voltage source inverter (VSI) consists of six semiconductor switches, typically IGBTs or silicon carbide MOSFETs, arranged in three half-bridge legs connected to a common DC bus."
+    },
+    {
+      "n": 81,
+      "title": "Advantages of Switching Regulators Over Linear Regulation | Analog Devices",
+      "url": "https://www.analog.com/en/resources/technical-articles/advantages-of-switching-regulators-over-linear-regulation.html",
+      "quote": "When ON, a switch drops very little voltage across it, and when OFF, it passes very little or no current. As a result, the power dissipated is low in either condition."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

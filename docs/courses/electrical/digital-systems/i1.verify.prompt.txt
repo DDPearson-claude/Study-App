@@ -1,0 +1,499 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Digital circuits and systems
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i1 "Numbers in binary" — Each place in a binary number is worth double the one before, so a row of switches can hold any whole number, negatives too. [quantity]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i2 Gates from switches — A few transistor switches wired together make a logic gate, and the NAND gate on its own can be wired into every other gate.
+- i3 Boolean algebra — A few simple rules rewrite a logic expression so fewer gates do the same job, and De Morgan's theorems link AND to OR.
+- i4 Karnaugh maps — A truth table drawn as a grid shows the simplest expression: circle neighbouring ones in groups of two, four or eight, and each group is one term.
+- i5 Combinational circuits — Gates with no memory can add numbers and steer signals, so their outputs depend only on the inputs now, and full adders chain to any width.
+- i6 Flip-flops and clocks — A loop of gates can hold one bit, and a clock makes a flip-flop copy its input only at the rising edge.
+- i7 Registers, counters and processors — Flip-flops in a row make registers and counters stepped by the clock, and with an ALU, memory and buses the same parts make a processor.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University — https://e115.engr.ncsu.edu/hardware/binary
+    "A single switch has 2 states. Two switches together have 4 states:"
+[R2] Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University — https://e115.engr.ncsu.edu/hardware/binary
+    "With 5 bits you can represent 32 numbers between 0 (00000) and 31 (11111)."
+[R3] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "One bit can present two values only: 1 and 0. Two bits can present four values: 00, 01, 10, and 11 which correspond to 0, 1, 2, and 3. Three bits can present eight values."
+[R4] Digital Electronics Module 01 — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "Each column value is now twice the value of the column to its right."
+[R5] Digital Electronics — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "Giving each column twice the value of the previous column as you move left."
+[R6] Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits — http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration
+    "Octal and hexadecimal numeration systems would be pointless if not for their ability to be easily converted to and from binary notation."
+[R7] Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits — http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration
+    "Because the bases of octal (eight) and hexadecimal (sixteen) are even multiples of binary’s base (two), binary bits can be grouped together and directly converted to or from their respective octal or hexadecimal digits."
+[R8] Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits — http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration
+    "Incidentally, hexadecimal notation is more popular, because binary bit groupings in digital equipment are commonly multiples of eight (8, 16, 32, 64, and 128 bit), which are also multiples of 4."
+[R9] Digital Electronics — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "In this version the numbers 0 to 9 are represented by their pure binary equivalents, 4 bits per decimal number, in consecutive order."
+[R10] Digital Lab - 7-segment LED Display | Digital IC Projects | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/experiments/chpt-7/7-segment-display
+    "In the BCD code, there is no real meaning for 1010, 1011, 1100, 1101, 1110, or 1111."
+[R11] Digital Electronics — learnabout-electronics.org — https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf
+    "When calculations are carried out electronically they will usually be in binary or twos complement notation, but the result will very probably need to be displayed in decimal form."
+[R12] Fundamentals of Binary-Coded Decimal (BCD) - Technical Articles — All About Circuits — https://www.allaboutcircuits.com/technical-articles/fundamentals-of-binary-coded-decimal-bcd
+    "This application highlights one of BCD’s advantages: it handles numerical data in a way that simplifies conversion to human-readable forms."
+[R13] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "which is obtained by flipping each 1 in the original number to 0 and each 0 to 1."
+[R14] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "The two’s complement of a binary number is simply the one’s complement with 1 added to the result."
+[R15] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "Look at the most significant bit. If it is 0, the number is positive, and the decimal equivalent can be calculated as if the number is unsigned."
+[R16] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "the subtraction is nothing but an addition; that is, A – B is the same as A + two’s complement of B."
+[R17] Lecture 4 – Number representations (Digital Systems) - Spivey's Corner — https://spivey.oriel.ox.ac.uk/corner/Lecture_4_%E2%80%93_Number_representations_(Digital_Systems)
+    "This two's-complement binary representation of numbers is typical of every modern computer: the vital factor is that the same addition circuit can be used for both signed and unsigned numbers."
+[R18] Two’s complement – Clayton Cafiero — https://www.uvm.edu/~cbcafier/cs2210/content/03_bits_bytes_words/twos_complement.html
+    "With this representation, we don’t need two different circuits to perform addition and subtraction."
+[R19] 5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax — https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation
+    "Since we have only one presentation of 0, we can see from the figure that with three bits, the two’s complement method can present up to –4"
+[R20] "Modular Electronics Learning (ModEL) project" — Tony Kuphaldt — http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf
+    "Each input channel has its own optocoupler, writing to its own unique memory register bit inside the PLC’s memory."
+[R21] "Modular Electronics Learning (ModEL) project" — Tony Kuphaldt — http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf
+    "Each cycle begins with the PLC’s processor reading the electrical states at the input terminals and updating input registers in its memory to reflect those electrical states."
+[R22] 250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah — https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf
+    "Two voltage levels – high and low (1 and 0, true and false) Hence, the use of binary arithmetic/logic in all computers"
+[R23] 250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah — https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf
+    "A transistor is a 3-terminal device that acts as a switch"
+[R24] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "if biased alternately in the saturation and cut-off regions, then it is being used as a switch, allowing current to flow or not to flow in other parts of the circuit."
+[R25] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "Driving it in either cutoff or saturation mode, the transistor can create the binary on/off effect of a switch."
+[R26] Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University — https://e115.engr.ncsu.edu/hardware/binary
+    "Think of a computer memory as a whole bunch of electronic switches that are either off or on. When a switch is off, this represents the number 0, or the condition “false”."
+[R27] Logic circuits | IEEE Technology Navigator — http://technav.ieee.org/topic/logic-circuits
+    "Combinational logic circuits produce outputs that depend only on the current input values, with no memory of previous states."
+[R28] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "Devices that remember something about the history of their inputs are said to have state."
+[R29] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "Circuits that include both combinational logic and memory components are called sequential logic."
+[R30] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "A combinational device can’t exhibit this behavior since its outputs depends only on the current values of the input."
+Notes (claims, and the sources that support them):
+- One switch has two states, two switches have four, and five have 32, so a longer row of switches can hold many more numbers. [R1][R2][R3]
+- Each column of a binary number is worth twice the one to its right, so you add the column values that hold a 1. [R4][R5]
+- Octal and hexadecimal are shorthand for binary: bits group in threes for octal and in fours for hexadecimal, and each group converts directly to one digit. [R6][R7][R8]
+- In BCD each decimal digit is its own 4-bit group, 0 to 9, and the codes 1010 to 1111 are not used. [R9][R10]
+- BCD suits decimal displays: calculations run in binary, but a result usually has to be shown in decimal. [R11][R12]
+- To make a negative number in two's complement, flip every bit and add one; the most significant bit then shows the sign. [R13][R14][R15]
+- In two's complement, subtraction is just addition of the negative, so the same adder circuit does both. With three bits it reaches down to minus 4. [R16][R17][R18][R19]
+- A PLC input is a single bit in the PLC's memory: on is 1, off is 0. [R20][R21]
+- Digital circuits work with two voltage levels, high and low, called 1 and 0, which is why computers use binary. [R22]  (whole topic)
+- A transistor acts as a switch, and driven fully on or fully off it gives the on/off effect of a switch. [R23][R24][R25]  (whole topic)
+- A computer's memory can be pictured as many electronic switches, each off (0) or on (1). [R26]  (whole topic)
+- A combinational circuit's output depends only on its current inputs; a sequential circuit keeps a history of its inputs, its state. [R27][R28][R29][R30]  (whole topic)
+- A PLC reads each input into one bit of its memory, then each scan runs the program and updates the outputs. [R20][R21]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i1",
+ "title": "Numbers in binary",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the total jump by that switch's column value when you turn it on.",
+  "title": "Eight switches, one number",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A row of eight switches runs across the picture, each with a lamp above it. A lit lamp is a 1, and a dark lamp is a 0.\n\nOver each lamp is its column value. From the right they read 1, 2, 4, 8, 16, 32, 64 and 128. Each is double the one to its right. That is because each switch added doubles the patterns. Under the row, the total adds up the column values whose lamps are lit. With every lamp lit, that is 255, the biggest number eight bits can hold.\n\nOn the hex steps, the eight bits split into two groups of four. Under each group is its value, 0 to 15, and its hex digit.\n\nOn the BCD steps, each group of four drives one digit of a two-digit display. A group worth 10 to 15 has no digit, because BCD does not use those patterns.\n\nOn the negative steps, the left column's value reads −128 instead of 128. The total counts that column as minus, so the row runs from −128 to +127. Some steps use only four switches. Their columns read 8, 4, 2 and 1, or −8, 4, 2 and 1 for negatives.",
+  "ignores": "Each bit is drawn as a lamp so you can see it. A real circuit holds each bit as a voltage, high or low, with no lamp. The row has eight bits to keep it readable. Real kit often works in 16, 32 or 64 bits. The picture shows what a pattern means, not how the bits are stored or added. The same eight bits can mean a plain number, a negative number or two BCD digits. Nothing in the bits says which. The circuit that uses them decides.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Switches in the row",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Switches on some steps",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Right-hand column value",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Left-hand column value, eight bits",
+    "value": 128,
+    "kind": "computed"
+   },
+   {
+    "label": "Patterns from two switches",
+    "value": 4,
+    "kind": "computed",
+    "source": 1
+   },
+   {
+    "label": "Patterns from three switches",
+    "value": 8,
+    "kind": "computed",
+    "source": 2
+   },
+   {
+    "label": "Patterns from five switches",
+    "value": 32,
+    "kind": "computed",
+    "source": 3
+   },
+   {
+    "label": "Patterns from eight switches",
+    "value": 256,
+    "kind": "computed"
+   },
+   {
+    "label": "Biggest number in eight bits, all lamps lit",
+    "value": 255,
+    "kind": "computed"
+   },
+   {
+    "label": "Binary 1011 as a number",
+    "value": 11,
+    "kind": "computed"
+   },
+   {
+    "label": "Binary 111 as a number",
+    "value": 7,
+    "kind": "computed"
+   },
+   {
+    "label": "45 in binary",
+    "value": "101101",
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: 100 in binary",
+    "value": "1100100",
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: binary 1101 as a number",
+    "value": 13,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: 0011 1100 in hex",
+    "value": "3C",
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: −3 in four-bit two's complement",
+    "value": "1101",
+    "kind": "computed"
+   },
+   {
+    "label": "Hex digit range, as a number",
+    "value": "0 to 15",
+    "kind": "computed"
+   },
+   {
+    "label": "11010110 in hex",
+    "value": "D6",
+    "kind": "computed"
+   },
+   {
+    "label": "Group values of 1101 and 0110",
+    "value": "13 and 6",
+    "kind": "computed"
+   },
+   {
+    "label": "59 in BCD",
+    "value": "0101 1001",
+    "kind": "computed"
+   },
+   {
+    "label": "59 in plain binary",
+    "value": "111011",
+    "kind": "computed"
+   },
+   {
+    "label": "Unused BCD patterns",
+    "value": "1010 to 1111",
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "−5 in four-bit two's complement",
+    "value": "1011",
+    "kind": "computed"
+   },
+   {
+    "label": "5 + 11, the sum of 0101 and 1011",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Signed left column value, eight bits",
+    "value": -128,
+    "kind": "computed"
+   },
+   {
+    "label": "Signed left column value, four bits",
+    "value": -8,
+    "kind": "computed"
+   },
+   {
+    "label": "Four-bit two's complement range",
+    "value": "−8 to +7",
+    "kind": "computed"
+   },
+   {
+    "label": "Eight-bit two's complement range",
+    "value": "−128 to +127",
+    "kind": "computed"
+   },
+   {
+    "label": "Analogy: heater elements, in kW",
+    "value": "1, 2, 4 and 8",
+    "kind": "assumed"
+   },
+   {
+    "label": "Analogy: heater totals, in kW",
+    "value": "0 to 15",
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: PLC input byte, hex",
+    "value": "2C",
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: inputs on",
+    "value": "2, 3 and 5",
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: patterns from sixteen bits",
+    "value": 65536,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: 101101 in hex",
+    "value": "2D",
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: 0101 1001 in plain binary",
+    "value": 89,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: 1101 in four-bit two's complement",
+    "value": -3,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: 1010 in four-bit two's complement",
+    "value": -6,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: −5 in eight-bit two's complement",
+    "value": "11111011",
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A long enough row of on-off switches can hold any whole number. Each switch is a 1 or a 0. Each place in the row is worth double the place to its right.[^5]\n\n**1. Why a machine counts in twos**\nA transistor used as a switch is driven fully on or fully off.[^6]\nSo a digital circuit works with just two voltage levels: high, called 1, and low, called 0.[^7]\nThat is why computers count in binary, which has only two digits.\nOne switch holds one [[bit]], a single 0 or 1.\nA PLC input is a bit too. Each input terminal writes to its own bit in memory.[^8]\nHow many numbers can a row of switches hold? One switch has 2 states. Two switches have 4.[^1]\nA new switch can be off or on for each old pattern. So each switch you add doubles the count.\nThree switches give 8 patterns.[^2] Five give 32, the numbers 0 to 31.[^3] Eight give 256, the numbers 0 to 255.\n\n**2. Reading binary: each column is worth double**\nWhat is binary 1011 worth?\nIn an ordinary number, each column is worth ten times the one to its right.\nIn binary, each column is worth twice the one to its right.[^5]\nSo from the right, the columns are worth 1, 2, 4, 8, 16, 32, 64 and 128.\nIt works like the prefix ladder. There each rung is × 1000. Here each rung is just × 2.\nThe rule to remember: add up the column values that hold a 1.\n1. Put the column values over the bits: 8, 4, 2, 1 over 1, 0, 1, 1.\n2. Keep each value that has a 1 under it: 8 + 0 + 2 + 1.\n3. Add them up: 8 + 0 + 2 + 1 = 11.\nSo binary 1011 is 11. The 0 still counts. Without it, 111 is only 7.\nNow you: what is binary 1101? You should get 13.\n\n**3. Writing a number in binary: take off the biggest column that fits**\nHow do you write 45 in binary? Go down the columns, biggest first.\nThe rule to remember: if a column fits into what is left, write 1 and take it off. If not, write 0.\n1. List the columns up to 45: 32, 16, 8, 4, 2, 1.\n2. Take off 32: 45 − 32 = 13 left. Bits so far: 1.\n3. Skip 16, as it will not fit into 13. Bits so far: 10.\n4. Take off 8: 13 − 8 = 5 left. Bits so far: 101.\n5. Take off 4: 5 − 4 = 1 left. Bits so far: 1011.\n6. Skip 2, as it will not fit into 1. Bits so far: 10110.\n7. Take off 1: 1 − 1 = 0 left. Bits: 101101.\nCheck by adding the columns with a 1: 32 + 8 + 4 + 1 = 45.\nNow you: write 100 in binary. You should get 1100100.\n\n**4. Hexadecimal: one digit for every four bits**\nHow do you read a long row of bits without losing your place? Write it in groups.\n[[Hexadecimal]], or hex, counts in sixteens. Its digits are 0 to 9, then A to F for 10 to 15.\nThe shortcut: one hex digit is four bits.\nFour bits hold 0 to 15, so each group of four turns straight into one hex digit.[^9]\nThere is no need to work out the whole number first.\n1. Split 11010110 into fours, from the right: 1101 0110.\n2. Read each group with 8, 4, 2, 1: 1101 is 13, and 0110 is 6.\n3. Swap each value for its hex digit: 13 and 6 become D6.\nOctal does the same with groups of three. Hex is more popular.\nKit usually groups bits in 8s, 16s or 32s, and each splits evenly into fours.[^10]\nNow you: turn 0011 1100 into hex. You should get 3C.\n\n**5. BCD: four bits for each decimal digit**\nHow does a digital meter show a binary answer as decimal digits?\nInside, the sums usually run in binary. But the display needs decimal digits.[^11]\nBinary-coded decimal, or BCD, makes that step simpler.[^12]\nThe rule to remember: each decimal digit gets its own four bits, holding 0 to 9.[^13]\nThe patterns 1010 to 1111 mean nothing in BCD.[^4]\n1. Split 59 into its digits: 5 and 9.\n2. Write each digit in four bits: 0101 and 1001.\n3. Set them side by side: 59 is 0101 1001 in BCD.\nIn plain binary, 59 is 111011. So before you read a device's bits, check which code it uses.\n\n**6. Negative numbers: flip every bit, then add 1**\nA row of switches has no minus sign. So how does it hold −5? It uses [[two's complement]].\nThe rule to remember: to make a number negative, flip every bit, then add 1.[^14]\n1. Write +5 in four bits: 0101.\n2. Flip every bit:[^15] 1010.\n3. Add 1: 1010 + 1 = 1011. So −5 is 1011.\nA 0 in the left bit means positive.[^16] A 1 there means negative.\nTo read it, count the left column as minus: 1011 is −8 + 2 + 1 = −5.\nWhy this way? Add 0101 and 1011 as plain numbers: 5 + 11 = 16, which is 10000.\nThe fifth bit has no switch, so four bits read 0000.\nSo to take away 5, the circuit just adds −5.[^17] One adder does both jobs.[^18]\nHalf of the 16 patterns start with 1: −1 to −8. The rest are 0 to +7.\nIn the same way, eight bits run from −128 to +127.\nNow you: make −3 in four bits. You should get 1101.\n\nSo every number in a calculator, negatives too, is just a row of switches.\n\n**Each binary column is worth twice the one to its right: add up the columns that hold a 1.[^5]**"
+ },
+ "analogy": {
+  "text": "Picture a heater with four elements of 1, 2, 4 and 8 kW. Each has its own switch. Each element is double the one to its right, like the columns. Add up the elements that are on, and you have the heater's power. The right switches make any whole number of kilowatts from 0 to 15.",
+  "breaks": "A heater's total is real power you could measure. A row of bits has nothing to measure. Its total is only what the pattern means. The same four bits, 1011, mean 11 in plain binary and −5 in two's complement."
+ },
+ "practice": {
+  "text": "- To read binary, write 1, 2, 4, 8 and so on over the bits. Start from the right. Add up the columns that hold a 1.\n- To write a number in binary, take off the biggest column that fits, and write a 1. Write a 0 for each column that does not fit.\n- To turn binary into hex, split it into fours from the right. Pad the left group with zeros. Swap each group for one hex digit.\n- To make a negative in two's complement, write the positive number first. Use the full number of bits. Then flip every bit, and add 1.\n- Check every answer by turning it back the other way.\n\n**Rules of thumb:** Each bit doubles the patterns. Four bits give 16, eight bits give 256 and sixteen bits give 65,536. One hex digit is four bits, so two hex digits are eight bits. In two's complement, a 1 in the left bit means the number is negative.\n\n**Worked example:** say a PLC's software shows eight inputs as hex 2C. Which inputs are on? Count the right-hand bit as input 0.\n1. Write each hex digit as four bits: 2 is 0010. C is 12, which is 1100.\n2. Set them side by side: 2C is 0010 1100.\n3. Number the bits from the right, starting at 0. Bits 2, 3 and 5 hold a 1.\n4. So inputs 2, 3 and 5 are on, and the other five are off.\n5. Check: 1100 is 8 + 4 = 12, which is C.\n\n**Common mistakes**\n- Reading the columns from the wrong end. The right-hand bit is always worth 1.\n- Dropping a 0. Binary 1011 is 11, but 111 is only 7.\n- Grouping hex from the left. Split 101101 from the right as 10 1101, then pad it: 0010 1101 is 2D.\n- Mixing up BCD and binary. 0101 1001 is 59 in BCD, but 89 in plain binary.\n- Treating the left bit as a plain minus sign. In four bits, 1101 is −8 + 4 + 1 = −3, not −5.\n- Forgetting to add 1. Flipping 0101 alone gives 1010, which is −6, not −5.\n- Padding a negative with zeros. In eight bits, −5 is 11111011, not 00001011."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-binary",
+  "ee-twos"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University",
+   "url": "https://e115.engr.ncsu.edu/hardware/binary",
+   "quote": "A single switch has 2 states. Two switches together have 4 states:"
+  },
+  {
+   "n": 2,
+   "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+   "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+   "quote": "One bit can present two values only: 1 and 0. Two bits can present four values: 00, 01, 10, and 11 which correspond to 0, 1, 2, and 3. Three bits can present eight values."
+  },
+  {
+   "n": 3,
+   "title": "Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University",
+   "url": "https://e115.engr.ncsu.edu/hardware/binary",
+   "quote": "With 5 bits you can represent 32 numbers between 0 (00000) and 31 (11111)."
+  },
+  {
+   "n": 4,
+   "title": "Digital Lab - 7-segment LED Display | Digital IC Projects | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/experiments/chpt-7/7-segment-display",
+   "quote": "In the BCD code, there is no real meaning for 1010, 1011, 1100, 1101, 1110, or 1111."
+  },
+  {
+   "n": 5,
+   "title": "Digital Electronics Module 01 — learnabout-electronics.org",
+   "url": "https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf",
+   "quote": "Each column value is now twice the value of the column to its right."
+  },
+  {
+   "n": 6,
+   "title": "Transistors - SparkFun Learn",
+   "url": "https://learn.sparkfun.com/tutorials/transistors/applications-i-switches",
+   "quote": "Driving it in either cutoff or saturation mode, the transistor can create the binary on/off effect of a switch."
+  },
+  {
+   "n": 7,
+   "title": "250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah",
+   "url": "https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf",
+   "quote": "Two voltage levels – high and low (1 and 0, true and false) Hence, the use of binary arithmetic/logic in all computers"
+  },
+  {
+   "n": 8,
+   "title": "\"Modular Electronics Learning (ModEL) project\" — Tony Kuphaldt",
+   "url": "http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf",
+   "quote": "Each input channel has its own optocoupler, writing to its own unique memory register bit inside the PLC’s memory."
+  },
+  {
+   "n": 9,
+   "title": "Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits",
+   "url": "http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration",
+   "quote": "Because the bases of octal (eight) and hexadecimal (sixteen) are even multiples of binary’s base (two), binary bits can be grouped together and directly converted to or from their respective octal or hexadecimal digits."
+  },
+  {
+   "n": 10,
+   "title": "Octal and Hexadecimal Numeration | Numeration Systems | Electronics Textbook — All About Circuits",
+   "url": "http://www.allaboutcircuits.com/textbook/digital/chpt-1/octal-and-hexadecimal-numeration",
+   "quote": "Incidentally, hexadecimal notation is more popular, because binary bit groupings in digital equipment are commonly multiples of eight (8, 16, 32, 64, and 128 bit), which are also multiples of 4."
+  },
+  {
+   "n": 11,
+   "title": "Digital Electronics — learnabout-electronics.org",
+   "url": "https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf",
+   "quote": "When calculations are carried out electronically they will usually be in binary or twos complement notation, but the result will very probably need to be displayed in decimal form."
+  },
+  {
+   "n": 12,
+   "title": "Fundamentals of Binary-Coded Decimal (BCD) - Technical Articles — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/technical-articles/fundamentals-of-binary-coded-decimal-bcd",
+   "quote": "This application highlights one of BCD’s advantages: it handles numerical data in a way that simplifies conversion to human-readable forms."
+  },
+  {
+   "n": 13,
+   "title": "Digital Electronics — learnabout-electronics.org",
+   "url": "https://learnabout-electronics.org/Downloads/Digital-Electronics-Module-01.pdf",
+   "quote": "In this version the numbers 0 to 9 are represented by their pure binary equivalents, 4 bits per decimal number, in consecutive order."
+  },
+  {
+   "n": 14,
+   "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+   "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+   "quote": "The two’s complement of a binary number is simply the one’s complement with 1 added to the result."
+  },
+  {
+   "n": 15,
+   "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+   "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+   "quote": "which is obtained by flipping each 1 in the original number to 0 and each 0 to 1."
+  },
+  {
+   "n": 16,
+   "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+   "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+   "quote": "Look at the most significant bit. If it is 0, the number is positive, and the decimal equivalent can be calculated as if the number is unsigned."
+  },
+  {
+   "n": 17,
+   "title": "5.3 Machine-Level Information Representation - Introduction to Computer Science | OpenStax",
+   "url": "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation",
+   "quote": "the subtraction is nothing but an addition; that is, A – B is the same as A + two’s complement of B."
+  },
+  {
+   "n": 18,
+   "title": "Two’s complement – Clayton Cafiero",
+   "url": "https://www.uvm.edu/~cbcafier/cs2210/content/03_bits_bytes_words/twos_complement.html",
+   "quote": "With this representation, we don’t need two different circuits to perform addition and subtraction."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

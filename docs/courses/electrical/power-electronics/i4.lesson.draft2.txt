@@ -1,0 +1,412 @@
+{
+  "iid": "i4",
+  "title": "Rectifiers and smoothing",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the dips fill in when you make the smoothing capacitor bigger.",
+    "title": "Bridge rectifier and smoothing",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left is the circuit. An AC supply feeds a rectifier, and the rectifier feeds a load. A smoothing capacitor can be switched in across the load. The rectifier changes as the steps go on. It starts as one diode. Then it becomes a bridge of four diodes, then a three-phase bridge of six. Last, the six diodes become thyristors. The diodes carrying current light up, so you can follow the path.\n\nOn the right, a scope draws two traces against time. The top trace is the AC going in. The bottom trace is the voltage across the load.\n\nWith one diode, only the positive halves reach the load, so the bottom trace shows bumps with gaps. With the bridge, both halves come out the same way up, so the gaps fill. With six diodes, the output rides along the tops of the three phases, six bumps each cycle.\n\nOn the smoothing steps, a slider sets the capacitor's size. Each bump charges the capacitor. Between bumps, its voltage sags as the load drains it. A bigger capacitor sags less, because the same charge drops its voltage less. The working beside the picture uses ripple = I ÷ (f × C). That is the load current in amps, divided by the ripple frequency in hertz times the capacitance in farads. On the worked step, the bridge runs on 50 Hz with a 2 A load and a 10 000 µF capacitor. It shows 2 V of ripple.\n\nOn the last steps, a slider sets the firing angle, α, from 0° to 90°. Each thyristor now waits α degrees before it conducts, so each bump starts later. The working uses Vdc = 1.35 × 400 × cos α. That gives 540 V at 0°, 270 V at 60° and zero at 90°.",
+    "ignores": "The scope is slowed right down, so you can see each bump. The diodes are ideal apart from their 0.7 V drop. The supply is a pure sine wave that can give any current. So the capacitor charges right up to each peak. In a real supply, the charging current comes in short, tall pulses near each peak. The transformer that usually steps the mains down first is left out.\nThe sag is drawn as a straight slope. With a resistor load it is a gentle curve, a little smaller, so the ripple rule slightly overstates it. The thyristor bridge assumes the load holds its current steady. With a plain resistor load, the output is not exactly 1.35 × VL × cos α above 60°.",
+    "numbers": [
+      {
+        "label": "Step (the stepper), opening setting",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Silicon diode drop, in volts",
+        "value": 0.7,
+        "kind": "constant",
+        "source": 2
+      },
+      {
+        "label": "Mains supply, RMS volts",
+        "value": 230,
+        "kind": "constant"
+      },
+      {
+        "label": "Mains peak, in volts",
+        "value": 325,
+        "kind": "constant"
+      },
+      {
+        "label": "Half-cycle average of a sine, share of peak",
+        "value": 0.637,
+        "kind": "constant",
+        "source": 8
+      },
+      {
+        "label": "Half-wave average, share of peak",
+        "value": 0.318,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "Half-wave average on mains, in volts",
+        "value": 103,
+        "kind": "computed"
+      },
+      {
+        "label": "Two diode drops in a bridge, in volts",
+        "value": 1.4,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "Mains frequency, in hertz",
+        "value": 50,
+        "kind": "constant"
+      },
+      {
+        "label": "Bridge ripple frequency on 50 Hz, in hertz",
+        "value": 100,
+        "kind": "constant",
+        "source": 9
+      },
+      {
+        "label": "Bumps per cycle, three-phase bridge",
+        "value": 6,
+        "kind": "constant",
+        "source": 15
+      },
+      {
+        "label": "Three-phase bridge average over line voltage",
+        "value": 1.35,
+        "kind": "constant",
+        "source": 18
+      },
+      {
+        "label": "Three-phase line voltage, in volts",
+        "value": 400,
+        "kind": "constant",
+        "source": 17
+      },
+      {
+        "label": "Three-phase bridge average on 400 V, in volts",
+        "value": 540,
+        "kind": "computed"
+      },
+      {
+        "label": "Peak over RMS voltage",
+        "value": 1.41,
+        "kind": "constant",
+        "source": 26
+      },
+      {
+        "label": "Smoothed, lightly loaded DC on 400 V, in volts",
+        "value": 564,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: load current, in amps",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: capacitor, in microfarads",
+        "value": 10000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: capacitor, in farads",
+        "value": 0.01,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap between peaks at 100 Hz, in seconds",
+        "value": 0.01,
+        "kind": "computed"
+      },
+      {
+        "label": "Charge taken between peaks, in coulombs",
+        "value": 0.02,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: ripple, in volts",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: load current, in amps",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: capacitor, in microfarads",
+        "value": 4700,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: ripple, in volts",
+        "value": 2.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Firing angle slider range, in degrees",
+        "value": "0 to 90",
+        "kind": "control"
+      },
+      {
+        "label": "cos 0°",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "cos 60°",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "cos 90°",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "Controlled bridge at 60°, in volts",
+        "value": 270,
+        "kind": "computed"
+      },
+      {
+        "label": "Controlled bridge at 90°, in volts",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "Good diode on a meter's diode test, in volts",
+        "value": 0.5,
+        "kind": "constant",
+        "source": 57
+      },
+      {
+        "label": "Ripple frequency on a 60 Hz bridge, in hertz",
+        "value": 120,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: load current, in amps",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: largest ripple allowed, in volts",
+        "value": 1.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: capacitor needed, in farads",
+        "value": 0.02,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: capacitor needed, in microfarads",
+        "value": 20000,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: 230 V peak, in volts",
+        "value": 324,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: smoothed single-phase DC, in volts",
+        "value": 323,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A rectifier turns AC into DC. Its diodes steer the current so it always flows the same way through the load. The DC comes out in bumps. A capacitor across the load fills up at each peak and feeds the load between them. What is left is a small, regular dip.\n\n**1. One diode: half the wave gets through**\nHow do you get DC from AC? Start with one diode in series with the load. A diode lets current through one way only. On the positive half of each cycle, it conducts. On the negative half, it blocks. So the load gets a bump, then a gap, then a bump.[^1] This is a half-wave rectifier.\nEach bump peaks about 0.7 V below the supply's peak. That 0.7 V is the diode's own drop.[^2]\nYou know a sine wave averages 0.637 of its peak over half a cycle. Here every other half is missing, so the average halves to 0.318 of the peak.[^3] On 230 V mains, which peaks at 325 V, that is an average of about 0.318 × 325 = 103 V.\n\n**2. The bridge: four diodes, two at a time**\nHow do you use the negative half too? Use four diodes in a square, called a [[bridge rectifier]]. On each half-cycle, two of them carry the current. One carries it from whichever supply terminal is positive to the + end of the load. The other brings it back from the − end to the other terminal. The other two face the wrong way, so they block. On the next half, the pairs swap.\nSo the current flows the same way through the load on both halves.[^5] The bumps follow each other with no gaps.[^4]\nEach path goes through two diodes in series.[^6] So you lose two diode drops, about 1.4 V.[^7] The average doubles to 0.637 of the peak.[^8]\n\n**3. Three phases: six diodes, six bumps**\nA three-phase bridge uses six diodes, a pair on each line. One of each pair feeds the + side of the load, the other the − side.[^10]\nWhich two conduct? At any moment, the diode on the highest line feeds the + side.[^11] The diode on the lowest line takes the current back from the − side. Only those two conduct.[^12] So the load sits across the two lines furthest apart, and gets the biggest line-to-line voltage.\nAs the phases turn, conduction hands on to the next pair before each wave falls far. So you get six bumps each cycle, each just the top of a wave.[^15] The dips are shallow, so they need less smoothing.[^16]\nThe rule to remember: the average DC is 1.35 times the line voltage.[^18] So a 400 V supply gives 1.35 × 400 = 540 V DC.[^17]\n\n**4. Smoothing: a capacitor fills the dips**\nHow do you turn bumps into steady DC? Put a capacitor across the load.[^19] Near each peak, the supply charges it up. After the peak, the supply falls below the capacitor's voltage, so the diodes stop. The capacitor now feeds the load on its own. Its voltage sags until the next peak tops it up. That sag is the [[ripple]].[^20]\nMore load current drains the capacitor faster, so it sags more. A bigger capacitor sags less. More peaks a second leave less time to sag.[^24]\nA capacitor also lifts the DC. On 400 V, the bare bumps of a three-phase bridge average 540 V, because they dip. A capacitor fills the dips. With a light load, the DC then sits near the peak: 1.41 times the RMS line voltage.[^26] That is 1.41 × 400 = 564 V.\n\n**5. Working out the ripple**\nHow big is the sag? No curves needed: two rules you know give it.\nThe rule to remember: ripple ≈ I ÷ (f × C). Read it as: the ripple volts are about the load current, divided by the ripple frequency times the capacitance in farads.[^23]\nSay a bridge on 50 Hz mains feeds a 2 A load from a 10 000 µF capacitor. That is 0.01 F.\n1. Find the gap between peaks. A bridge on 50 Hz gives 100 bumps a second,[^9] so t = 1 ÷ 100 = 0.01 s.\n2. Find the charge the load takes. In the Q = It triangle, I and t sit side by side, so multiply: Q = 2 × 0.01 = 0.02 C.\n3. Find the sag. In the Q = CV triangle, cover V. Q sits over C, so divide: ripple = 0.02 ÷ 0.01 = 2 V.\nThe rule gives the same: 2 ÷ (100 × 0.01) = 2 V. Now you: a 1 A load on 4700 µF gives 1 ÷ (100 × 0.0047) = 2.1 V of ripple.\n\n**6. Controlled rectifiers: fire later, get less DC**\nHow do you turn the DC up and down? Swap the diodes for thyristors.[^28] A thyristor blocks until a pulse on its gate fires it. Then it conducts until its current falls to nearly zero.\nThe [[firing angle]], α, is how long you wait before firing, in degrees. You count from the moment the thyristor could first conduct.[^31] Fire later, and each bump starts later. The load then gets more of the low part of the waves, so the average DC falls.[^32]\nThe rule to remember, for a three-phase bridge: Vdc = 1.35 × VL × cos α.[^33] Read it as: DC volts equal 1.35, times the line voltage, times cos alpha. It holds when the load keeps its current steady, as a big coil does.\nOn 400 V: at 0°, cos α = 1, giving the full 540 V. At 60°, cos α = 0.5, giving 270 V. At 90°, cos α = 0, so the average is zero.[^34]\n\n**A diode bridge turns AC into bumps of DC, and a capacitor smooths them into nearly steady DC.[^19]**"
+  },
+  "analogy": {
+    "text": "Picture a hand pump topping up a header tank, with a tap below letting water out. Each stroke of the pump refills the tank. Between strokes, the tap keeps running, so the level drops a little. A wider tank drops less for the same water drawn. A bigger draw drops it faster. Quicker strokes leave less time for it to drop. The tank is the capacitor, each stroke is a peak, and the dip in level is the ripple.",
+    "breaks": "A pump only ever pushes. AC pushes and pulls in turn, and the bridge is what turns each pull into a push. A tank also fills whenever you make a stroke. A capacitor only takes charge near each peak, when the supply climbs above its voltage."
+  },
+  "practice": {
+    "text": "**Safety first:** a smoothing capacitor can stay charged after the supply is off. Isolate it, then prove it dead across the capacitor before you touch anything.\n\n- Know what the DC should read. A single-phase bridge with a capacitor and a light load sits near the peak. That is 1.41 × the RMS voltage, less about 1.4 V for the two diodes.\n- A three-phase bridge averages 1.35 × the line voltage without smoothing.[^18] With a capacitor and a light load, it sits nearer 1.41 × the line voltage.[^26]\n- Look at the ripple on a scope. On 50 Hz mains, a healthy bridge ripples at 100 Hz.[^9]\n- Ripple at 50 Hz from a bridge usually means one half of the wave is missing. Most often a diode has gone open, so it works as half-wave.\n- To test the diodes, isolate and discharge first. On the meter's diode test, a good diode reads about 0.5 V one way.[^57] The other way it reads open circuit.\n- To size a capacitor, turn the ripple rule round: C = I ÷ (f × ripple).\n\n**Rules of thumb:** double the capacitor and you halve the ripple. Double the load current and you double it. On a bridge, f is twice the supply frequency. That is 100 Hz on 50 Hz, and 120 Hz on the 60 Hz many ships use. For a thyristor bridge, 60° halves the DC and 90° takes it to zero. The ripple rule errs a little high, which is the safe side when you size a capacitor.\n\n**Worked example:** a transformer and bridge on 50 Hz mains must feed a 3 A control-panel load. The ripple must stay under 1.5 V. What capacitor do you need?\n1. Write the rule turned round: C = I ÷ (f × ripple).\n2. Put in the numbers. A bridge on 50 Hz ripples at 100 Hz: C = 3 ÷ (100 × 1.5).\n3. Multiply out the bottom: C = 3 ÷ 150.\n4. Divide: C = 0.02 F.\n5. Change to microfarads: C = 20 000 µF. Pick the next size up.\n\n**Worked example:** what should a 230 V single-phase bridge read, with a capacitor and a light load? The peak is 1.41 × 230 = 324 V. Take off 1.4 V for the two diodes. So expect about 323 V DC.\n\n**Common mistakes**\n- Using the supply frequency for a bridge. On 50 Hz mains, f is 100 Hz.\n- Leaving C in microfarads. 10 000 µF is 0.01 F.\n- Expecting 540 V on a smoothed 400 V supply at light load. Near 564 V is normal, because the capacitor holds the peaks.\n- Forgetting the diode drops on a low-voltage supply. 1.4 V matters on 12 V, but hardly on 400 V.\n- Thinking the DC falls in step with the firing angle. It follows cos α: 60° halves it, and 90° takes it to zero."
+  },
+  "practiceSkills": [
+    "ee-rectifier"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+      "quote": "The simplest kind of rectifier circuit is the half-wave rectifier. It only allows one half of an AC waveform to pass through to the load."
+    },
+    {
+      "n": 2,
+      "title": "Lecture 2 Half-wave Rectifier — Tishk International University",
+      "url": "https://lecture-notes.tiu.edu.iq/wp-content/uploads/2025/10/Lecture-2-Half-wave-Rectifier.pdf",
+      "quote": "The half-wave output with a peak value that is 0.7 V less than the peak value of the input"
+    },
+    {
+      "n": 3,
+      "title": "Lecture 2 Half-wave Rectifier — Tishk International University",
+      "url": "https://lecture-notes.tiu.edu.iq/wp-content/uploads/2025/10/Lecture-2-Half-wave-Rectifier.pdf",
+      "quote": "This equation shows that VAVG is approximately 31.8% of Vp for a half-wave rectified voltage."
+    },
+    {
+      "n": 4,
+      "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+      "quote": "A full-wave rectifier is a circuit that converts both half-cycles of the AC voltage waveform to an unbroken series of voltage pulses of the same polarity."
+    },
+    {
+      "n": 5,
+      "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+      "quote": "Note that regardless of the polarity of the input, the current flows in the same direction through the load. That is, the negative half-cycle of source is a positive half-cycle at the load."
+    },
+    {
+      "n": 6,
+      "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+      "quote": "The current flow is through two diodes in series for both polarities."
+    },
+    {
+      "n": 7,
+      "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+      "quote": "Thus, two diode drops of the source voltage are lost (0.7·2=1.4 V for Si) in the diodes."
+    },
+    {
+      "n": 8,
+      "title": "Full Wave Rectifier and Bridge Rectifier Theory — Electronics Tutorials",
+      "url": "https://www.electronics-tutorials.ws/diode/diode_6.html",
+      "quote": "The full-wave bridge rectifier however, gives us a greater mean DC value (0.637 Vmax) with less superimposed ripple while the output waveform is twice that of the frequency of the input supply frequency."
+    },
+    {
+      "n": 9,
+      "title": "Chapter 7: Mains Power Supply Systems — WJEC",
+      "url": "https://resource.download.wjec.co.uk/vtc/2016-17/16-17_1-9/gce-electronics-book-chapter-7.pdf",
+      "quote": "The ripple frequency, fr, is 50 Hz for half-wave rectification and 100 Hz for full-wave rectification."
+    },
+    {
+      "n": 10,
+      "title": "Rectifier Circuits | Diodes and Rectifiers | Electronics Textbook — All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits",
+      "quote": "Each three-phase line connects between a pair of diodes: one to route power to the positive (+) side of the load, and the other to route power to the negative (-) side of the load."
+    },
+    {
+      "n": 11,
+      "title": "Three Phase Rectification of a 3-phase Supply Using Diodes — Electronics Tutorials",
+      "url": "https://www.electronics-tutorials.ws/power/three-phase-rectification.html",
+      "quote": "In 3-phase power rectifiers, conduction always occurs in the most positive diode and the corresponding most negative diode."
+    },
+    {
+      "n": 12,
+      "title": "ALC Template — Glasgow Caledonian University",
+      "url": "https://edshare.gcu.ac.uk/4217/2/wk_5/index.html",
+      "quote": "The circuit operates such that only two diodes are conducting at any given instant, the ones connected to the two lines with the highest voltage between them."
+    },
+    {
+      "n": 15,
+      "title": "Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki]",
+      "url": "http://wiki.analog.com/university/courses/electronics/text/chapter-6",
+      "quote": "For three-phase inputs a three-phase bridge will give six peaks per cycle"
+    },
+    {
+      "n": 16,
+      "title": "Three Phase Bridge Rectifier - an overview | ScienceDirect Topics — Elsevier",
+      "url": "https://www.sciencedirect.com/topics/engineering/three-phase-bridge-rectifier",
+      "quote": "Furthermore, as the load voltage waveform shows six pulses per source cycle, this rectifier needs smaller filter size."
+    },
+    {
+      "n": 17,
+      "title": "Three Phase Bridge Rectifier - an overview | ScienceDirect Topics — Elsevier",
+      "url": "https://www.sciencedirect.com/topics/engineering/three-phase-bridge-rectifier",
+      "quote": "If the line voltage is 3 x 230 V then we find V di = 310 V. At 3 x 400 V becomes V di = 540 V."
+    },
+    {
+      "n": 18,
+      "title": "VACON NX AFE ARFIFF02 Appl. Manual — Danfoss",
+      "url": "https://assets.danfoss.com/documents/272949/AB361177485746en-000201.pdf",
+      "quote": "Nominal DC voltage = 1.35 * Supply voltage"
+    },
+    {
+      "n": 19,
+      "title": "Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki]",
+      "url": "http://wiki.analog.com/university/courses/electronics/text/chapter-6",
+      "quote": "In order to produce a steady DC voltage from a rectified AC source, a filter or smoothing circuit is needed. In the simplest form this can be just a capacitor placed across the DC output of the rectifier."
+    },
+    {
+      "n": 20,
+      "title": "Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki]",
+      "url": "http://wiki.analog.com/university/courses/electronics/text/chapter-6",
+      "quote": "The amplitude of the remaining ripple depends on how much the load discharges the capacitor between the peaks of the waveform."
+    },
+    {
+      "n": 23,
+      "title": "Full Wave Rectifier and Bridge Rectifier Theory — Electronics Tutorials",
+      "url": "https://www.electronics-tutorials.ws/diode/diode_6.html",
+      "quote": "Where: I is the DC load current in amps. ƒ is the frequency of the ripple or twice the input frequency in Hertz. And C is the capacitance in Farads."
+    },
+    {
+      "n": 24,
+      "title": "64.58 -- Full-wave rectifier — UC Santa Barbara Physics Lecture Demonstrations",
+      "url": "https://www.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/64.58.html",
+      "quote": "for a given frequency, increasing the capacitance reduces the magnitude of the ripple, and whatever the capacitance, increasing the frequency of oscillation of the input voltage also decreases the size of the ripple."
+    },
+    {
+      "n": 26,
+      "title": "Troubleshooting Your VFDs | EC&M",
+      "url": "https://www.ecmweb.com/maintenance-repair-operations/article/20885768/troubleshooting-your-vfds",
+      "quote": "The first is the actual DC bus voltage, which should be equal to the line-side peak voltage (rms voltage x 1.41)."
+    },
+    {
+      "n": 28,
+      "title": "Lesson – 10: Operation and Analysis of single phase fully controlled converter — NPTEL",
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/108105066/PDF/L-10(DK)(PE)%20((EE)NPTEL).pdf",
+      "quote": "Single phase fully controlled converters are obtained by replacing the diodes of an uncontrolled converter with thyristors."
+    },
+    {
+      "n": 31,
+      "title": "EN 206 - Power Electronics and Machines — IIT Bombay",
+      "url": "https://www.ese.iitb.ac.in/~suryad/lectures/EN206/actodcconverter-2.pdf",
+      "quote": "It is also defined as the angle measured from the instant SCR is forward biased to the instant it is triggered."
+    },
+    {
+      "n": 32,
+      "title": "DESIGN A THREE PHASE CONTROLLED RECTIFIER FOR USE IN THE LABORATORY — University of Nairobi",
+      "url": "https://eie.uonbi.ac.ke/sites/default/files/cae/engineering/eie/DESIGN%20A%20THREE%20PHASE%20CONTROLLED%20RECTIFIER%20FOR%20USE%20IN%20THE%20LABORATORY.pdf",
+      "quote": "Equation (2.4) shows that the average output voltage is reduced as the delay angle increases."
+    },
+    {
+      "n": 33,
+      "title": "DESIGN A THREE PHASE CONTROLLED RECTIFIER FOR USE IN THE LABORATORY — University of Nairobi",
+      "url": "https://eie.uonbi.ac.ke/sites/default/files/cae/engineering/eie/DESIGN%20A%20THREE%20PHASE%20CONTROLLED%20RECTIFIER%20FOR%20USE%20IN%20THE%20LABORATORY.pdf",
+      "quote": "Compared to Vo of the three-phase diode rectifier the factor cosα is present here."
+    },
+    {
+      "n": 34,
+      "title": "UNIT II PHASE-CONTROLLED CONVERTERS — St. Anne's College of Engineering",
+      "url": "https://www.stannescet.ac.in/cms/staff/qbank/EEE/Notes/300691213.POWER%20ELECTRONICS%20UNIT%20II.pdf",
+      "quote": "Therefore as the firing angle is increased the average DC output voltage is zero when α=90º."
+    },
+    {
+      "n": 57,
+      "title": "Troubleshooting VFDs 101 — with no-power checks — Design World",
+      "url": "https://www.designworldonline.com/troubleshooting-vfds-101-no-power-checks",
+      "quote": "A good diode should read around 0.5 Vdc in the forward-bias direction."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

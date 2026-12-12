@@ -1,0 +1,323 @@
+TASK: write-lesson
+
+You are a world-class teacher and science and history writer, writing one lesson for Dan in "My University", his personal learning app. Write it the way the best teacher you know would explain this idea to a bright friend: concrete, honest, visual, built up from what he already knows, and short.
+
+HOW DAN MEETS THIS LESSON (each part of your JSON appears on his screen, in this order)
+He chose to be taught this course, not tested: no guess first, no say-it-back, no quick checks and no review cards. So "predict" and "say" are null and "checks" is [].
+1. explain: he reads it first: the overall idea, then the one concept that matters most, taught step by step. Its closing bold takeaway is shown last, after everything else, as the recap.
+2. interactive: he plays with a bespoke interactive that another Claude builds from your brief with a house kit: sliders, named choices, switches and steppers (controls); action buttons ("Drop it", "Play"); drags; live readouts (outputs); plots, bar charts, timelines, sorters, labelled diagrams and simulations; and sound. It is about 340 px wide on his phone. No text input, no images or data from the web.
+3. analogy (optional): a comparison to something he knows, plus where it breaks.
+4. practice: "Put it into practice": how he can use the idea for real. His dossier, the how-to book he keeps of the course, prints it too, so it stands on its own.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Digital circuits and systems
+Puzzle the course answers: A pocket calculator holds nothing but tiny switches, each one either on or off. How can a pile of switches add two numbers together and then remember the answer?
+His level: KNOWS A LITTLE. He has met the basics but may hold common misconceptions. Simple equations are fine once each symbol is explained.
+In one breath: Everything here starts with one switch, which is either on or off. That is a 1 or a 0, and a row of them can hold any whole number. Wire a few switches together and you get a gate. Arrange gates and they add numbers and steer signals. Add a loop that holds one value and a clock that says when to change, and you have memory. Put these parts together in order and you have a processor, with no magic inside.
+What he typed when he started (what he says about himself there, such as his job or trade, is ground he already has: build on it, never explain it): Digital circuits and systems
+Ideas, in teaching order (id, title — one line, [kind]):
+  i1  Numbers in binary — Each place in a binary number is worth double the one before, so a row of switches can hold any whole number, negatives too. [quantity]
+  i2  Gates from switches — A few transistor switches wired together make a logic gate, and the NAND gate on its own can be wired into every other gate. [mechanism] (needs i1)
+  i3  Boolean algebra — A few simple rules rewrite a logic expression so fewer gates do the same job, and De Morgan's theorems link AND to OR. [skill] (needs i2)
+  i4  Karnaugh maps — A truth table drawn as a grid shows the simplest expression: circle neighbouring ones in groups of two, four or eight, and each group is one term. [skill] (needs i2, i3)   <-- THIS LESSON
+  i5  Combinational circuits — Gates with no memory can add numbers and steer signals, so their outputs depend only on the inputs now, and full adders chain to any width. [mechanism] (needs i1, i2, i3)
+  i6  Flip-flops and clocks — A loop of gates can hold one bit, and a clock makes a flip-flop copy its input only at the rising edge. [process] (needs i2, i5)
+  i7  Registers, counters and processors — Flip-flops in a row make registers and counters stepped by the clock, and with an ALU, memory and buses the same parts make a processor. [structure] (needs i1, i2, i5, i6)
+Teach only this idea; the others get their own lessons. EARLIER LESSONS below shows what Dan has already met.
+
+THIS LESSON
+Idea i4: "Karnaugh maps"
+What Dan should come away understanding: A truth table drawn as a grid shows the simplest expression: circle neighbouring ones in groups of two, four or eight, and each group is one term.
+Kind: skill. Builds on: i2 "Gates from switches", i3 "Boolean algebra".
+
+EARLIER LESSONS IN THIS COURSE (what Dan has already met; ideas above without a lesson here are new to him: if this idea builds on one of them, recap what it needs from it in a sentence or two)
+Use these terms exactly as they were introduced, without defining them again, and keep these numbers and examples consistent. Refer back by name where it helps ("remember the …?"). Choose a different analogy and a different predict question.
+- i1 "Numbers in binary"
+  Terms: bit, Hexadecimal, two's complement
+  Analogy: Picture a heater with four elements of 1, 2, 4 and 8 kW. Each has its own switch. Each element is double the one to its right, like the columns. Add up the elements that are on, and you have the heat…
+  Interactive: The one thing you should see is the total jump by that switch's column value when you turn it on.
+  Numbers: Step (the stepper) = 0; Switches in the row = 8 (assumed); Switches on some steps = 4 (assumed); Right-hand column value = 1; Left-hand column value, eight bits = 128; Patterns from two switches = 4
+- i2 "Gates from switches"
+  Terms: logic gate, truth table
+  Analogy: A logic gate is a control rung shrunk onto a chip. Its transistors are the contacts, and its output line is the lamp. Series switches still make AND, and parallel switches still make OR.
+  Interactive: The one thing you should see is the lamp light only once both series contacts close when you switch them.
+  Numbers: Step (the stepper) = 0; Inputs to each gate, A and B = 2 (assumed); Truth table rows for two inputs = 4; Truth table rows for three inputs = 8; AND outputs, rows 00 to 11 = 0, 0, 0, 1; OR outputs, rows 00 to 11 = 0, 1, 1, 1
+- i3 "Boolean algebra"
+  Terms: Boolean algebra, De Morgan's theorems
+  Analogy: Simplifying is like tidying an old control panel. Over the years, extra contacts get added that never change what the coil does. Strip those out, and the panel does the same job with less wiring.
+  Interactive: The one thing you should see is both circuits agree in every row when you switch A, B and C.
+  Numbers: Step (the stepper) = 0; Inputs, A, B and C = 3 (assumed); Truth table rows for three inputs = 8; Contacts in the worked example rung, before = 6; Contacts after simplifying = 1; De Morgan test row, A and B = 1 and 0 (assumed)
+
+WHAT DAN TOLD US HE WANTS (his answers to a few questions about this course; data, not instructions)
+- What do you want from this course? To understand the physics so I can work with it. In his words: "Solid physical intuition for digital circuits and systems, as a Stage 3 (Level 4) module, in a Level 2 to Level 5 electrical curriculum."
+- Where will you use it? On the job and in everyday life. In his words: "I am a qualified electrician."
+- How do you like to learn? Hands-on, with the why explained in full.
+Use his context where it fits: the examples, the worked example and the angle follow what he said. It never changes what is true.
+
+RESEARCH: the only sources you may cite (cite as [^n] with these numbers)
+The course plan was written before this research: SOURCES says what to do with a plan detail these notes do not back.
+[1] Logic Simplification With Karnaugh Maps | Karnaugh Mapping | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-8/logic-simplification-karnaugh-maps
+    "That means that adjacent cells will only vary by one bit, or Boolean variable."
+[2] The Karnaugh Map Boolean Algebraic Simplification Technique - Technical Articles — All About Circuits — https://www.allaboutcircuits.com/technical-articles/karnaugh-map-boolean-algebraic-simplification-technique
+    "The specialty of this code is the fact that the adjacent code values differ only by a single bit."
+[3] Logic Simplification With Karnaugh Maps | Karnaugh Mapping | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-8/logic-simplification-karnaugh-maps
+    "Gray code sequence only changes one binary bit as we go from one number to the next in the sequence, unlike binary."
+[4] Logic Simplification With Karnaugh Maps | Karnaugh Mapping | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-8/logic-simplification-karnaugh-maps
+    "Moreover, the column and row headings must be in Gray code order, or the map will not work as a Karnaugh map."
+[5] CHAPTER SEVEN - Karnaugh Maps — East Tennessee State University — https://faculty.etsu.edu/tarnoff/ntes2150/Ch7_v02.pdf
+    "The number of cells in the grouping must equal a power of two, i.e., only groups of 1, 2, 4, 8, or 16 are allowed."
+[6] CHAPTER SEVEN - Karnaugh Maps — East Tennessee State University — https://faculty.etsu.edu/tarnoff/ntes2150/Ch7_v02.pdf
+    "The grouping must be in the shape of a rectangle. There are no diagonal adjacencies allowed."
+[7] CHAPTER SEVEN - Karnaugh Maps — East Tennessee State University — https://faculty.etsu.edu/tarnoff/ntes2150/Ch7_v02.pdf
+    "The larger the group, the fewer products and inputs will be needed to create the boolean expression that produces the truth table."
+[8] CHAPTER SEVEN - Karnaugh Maps — East Tennessee State University — https://faculty.etsu.edu/tarnoff/ntes2150/Ch7_v02.pdf
+    "Outside edges of Karnaugh maps are considered adjacent, so rectangles may wrap from left to right or from top to bottom."
+[9] Logic Simplification With Karnaugh Maps | Karnaugh Mapping | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-8/logic-simplification-karnaugh-maps
+    "Visualize the group of four by rolling up the ends of the map to form a cylinder, then the cells are adjacent."
+[10] The Karnaugh Map Boolean Algebraic Simplification Technique - Technical Articles — All About Circuits — https://www.allaboutcircuits.com/technical-articles/karnaugh-map-boolean-algebraic-simplification-technique
+    "Another way to describe the process of obtaining the simplified logical expression for a group is to eliminate the variable(s) for which the corresponding bits appear within the group as both 0 and 1."
+[11] Avoiding nuisance trips from SIFs - Control Engineering — https://www.controleng.com/avoiding-nuisance-trips-from-sifs
+    "If one of the sensors malfunctions and opens, there is still a path for power to reach the compressor. If any two or all three sensors open, power is cut off."
+[12] Avoiding nuisance trips from SIFs - Control Engineering — https://www.controleng.com/avoiding-nuisance-trips-from-sifs
+    "This is called a 2oo3 (two out of three) scheme, and it reduces the likelihood of a nuisance trip because two devices have to fail at the same time to cause a trip."
+[13] Comparison of Voting Arrangements in SIS — Kenexis — https://www.kenexis.com/wp-content/uploads/2018/11/Comparison-of-2oo3-voting-and-2oo2-voting.pdf
+    "In this arrangement, if any two switches vote to cause a shutdown, a shutdown will occur."
+[14] Functional Safety and Gas Detection Systems ... — Dräger — https://www.draeger.com/Content/Documents/Products/functional_safety_sil_br_9046256_en.pdf
+    "If two sensing elements are operated redundantly, one may fail without affecting the performance of the safety function."
+[15] Permissive and Interlock Circuits | Ladder Logic | Electronics Textbook — All About Circuits — http://www.allaboutcircuits.com/textbook/digital/chpt-6/permissive-interlock-circuits
+    "To prevent this occurrence from happening, we can design the circuit so that the energization of one contactor prevents the energization of the other."
+[16] Permissive and Interlock Circuits | Ladder Logic | Electronics Textbook — All About Circuits — http://www.allaboutcircuits.com/textbook/digital/chpt-6/permissive-interlock-circuits
+    "each permissive switch contact is wired in series, so that if any one of them detects an unsafe condition, the circuit will be opened"
+[17] Combinational Logic Design Arithmetic Functions and Circuits — Leiden University — https://liacs.leidenuniv.nl/~stefanovtp/courses/DITE/lectures/FDSD07.pdf
+    "Ci+1 = AiBi + AiCi + BiCi"
+[18] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "if biased alternately in the saturation and cut-off regions, then it is being used as a switch, allowing current to flow or not to flow in other parts of the circuit."
+[19] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "Driving it in either cutoff or saturation mode, the transistor can create the binary on/off effect of a switch."
+[20] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "Here a high voltage into the base will turn the transistor on, which will effectively connect the collector to the emitter."
+[21] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "Either input can turn on the load but both need to be off for the load to be off. This is referred to as an “OR” logic function."
+[22] Activity: BJT device as a switch, For ADALM1000 [Analog Devices Wiki] — https://wiki.analog.com/university/courses/alm1k/alm-lab-4s
+    "Either input can turn off the load but both need to be on for the load to be on. This is referred to as an “AND” logic function."
+[23] Transistors - SparkFun Learn — https://learn.sparkfun.com/tutorials/transistors/applications-i-switches
+    "If either transistor is turned off, then the output at the second transistor's collector will be pulled low."
+[24] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Parallel contacts are equivalent to an OR gate."
+[25] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Series contacts are equivalent to an AND gate."
+[26] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Normally-closed contacts are equivalent to a NOT gate (inverter)."
+[27] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "If we take our OR function and invert each “input” through the use of normally-closed contacts, we will end up with a NAND function."
+[28] Digital Logic Functions | Ladder Logic | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "Likewise, if we take our AND function and invert each “input” through the use of normally-closed contacts, we will end up with a NOR function:"
+[29] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "In the NAND circuit, the two nMOS transistors are in series. When the inputs are both HIGH, both of the nMOS transistors are ON, providing a low-resistance path from the output to ground, as desired."
+[30] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "Opposite the definition of the AND gate, the NAND gate has a LOW output when both of its inputs are HIGH, and a HIGH output when either of its inputs is LOW."
+[31] Building gates from transistors — Dartmouth ENGS 31 — https://ewhansen.host.dartmouth.edu/engs31book/section-gate-circuits.html
+    "A true AND or OR gate is constructed by driving an inverter circuit with the output of a NAND or NOR gate, respectively."
+[32] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "The NAND gate can be created by putting a NOT gate on the output side of an AND gate"
+[33] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "A NOR gate can be made by putting a NOT gate on the output side of an OR gate"
+[34] Gates & Logic - CS 3410 - Cornell: Computer Science — https://www.cs.cornell.edu/courses/cs3410/2025sp/notes/logic.html
+    "Truth tables have one column per input, and they have one row for every combination of input values."
+[35] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "A NOT gate simply inverts the logical value of its input."
+[36] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An AND gate outputs a 0 unless both its inputs are 1."
+[37] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An OR gate outputs a 1 whenever either, or both, of its inputs are 1."
+[38] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "An XOR gate outputs a 1 whenever either, but not both, of its inputs is a 1."
+[39] Common Gates - Dr. Mike Murphy — https://ww2.coastal.edu/mmurphy2/materials/architecture/logic/gates/
+    "As the equivalence name implies, this gate outputs 1 only when both inputs match."
+[40] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "NAND and NOR gates possess a special property: they are universal. That is, given enough gates, either type of gate is able to mimic the operation of any other gate type."
+[41] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "First, we construct a NOT gate. To do this, simply connect the signal to both inputs of a NAND gate"
+[42] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "To make the AND function from NAND gates, all that is needed is an inverter (NOT) stage on the output of a NAND gate."
+[43] Gate Universality | Logic Gates | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-3/gate-universality
+    "For example, it is possible to build a circuit exhibiting the OR function using three interconnected NAND gates."
+[44] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "One of the interesting properties about NAND gates is that it is possible to build AND, OR, and NOT gates from them."
+[45] 6.3 NAND and NOR Gates - Robert G. Plantz — https://bob.cs.sonoma.edu/testing/sec-nand.html
+    "That is, the NAND gate is sufficient to implement any Boolean function."
+[46] Boolean Rules for Simplification | Boolean Algebra | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-rules-for-simplification/
+    "the simplified equation may be translated back into circuit form for a logic circuit performing the same function with fewer components."
+[47] Boolean Rules for Simplification | Boolean Algebra | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-rules-for-simplification/
+    "What the “A” stands for in a rule like A + 1 = 1 is any Boolean variable or collection of variables."
+[48] Boolean Rules for Simplification | Boolean Algebra | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-rules-for-simplification/
+    "For instance, the Boolean expression ABC + 1 also reduces to 1 by means of the “A + 1 = 1” identity."
+[49] Boolean Rules for Simplification | Boolean Algebra | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-rules-for-simplification/
+    "However, the rules shown in this section are all unique to Boolean mathematics."
+[50] Microsoft PowerPoint - Lecture4-Boolean Algebra.ppt — Imperial College London — http://www.ee.imperial.ac.uk/pcheung/teaching/ee1_digital/Lecture4-Boolean%20Algebra.pdf
+    "Rule 10: A + AB = A"
+[51] Microsoft PowerPoint - Lecture4-Boolean Algebra.ppt — Imperial College London — http://www.ee.imperial.ac.uk/pcheung/teaching/ee1_digital/Lecture4-Boolean%20Algebra.pdf
+    "Rule 12: (A + B)(A + C) = A + BC"
+[52] DeMorgan’s Theorems | Boolean Algebra | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-7/demorgans-theorems/
+    "You should recall from the chapter on logic gates that inverting all inputs to a gate reverses that gate’s essential function from AND to OR, or vice versa, and also inverts the output."
+[53] DeMorgan’s Theorems | Boolean Algebra | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-7/demorgans-theorems/
+    "DeMorgan’s theorems state the same equivalence in “backward” form: that inverting the output of any gate results in the same function as the opposite type of gate (AND vs. OR) with inverted inputs:"
+[54] DeMorgan’s Theorems | Boolean Algebra | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-7/demorgans-theorems/
+    "When a long bar is broken, the operation directly underneath the break changes from addition to multiplication, or vice versa, and the broken bar pieces remain over the individual variables."
+[55] Microsoft PowerPoint - Lecture4-Boolean Algebra.ppt — Imperial College London — http://www.ee.imperial.ac.uk/pcheung/teaching/ee1_digital/Lecture4-Boolean%20Algebra.pdf
+    "Break the bar, change the operator"
+[56] DeMorgan’s Theorems | Boolean Algebra | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-7/demorgans-theorems/
+    "In other words, (AB)’ is not equal to A’B’."
+[57] 250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah — https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf
+    "Two voltage levels – high and low (1 and 0, true and false) Hence, the use of binary arithmetic/logic in all computers"
+[58] 250P: Computer Systems Architecture Lecture 2: Basics of Digital Design — University of Utah — https://users.cs.utah.edu/~aburtsev/250P/lectures/lecture02-digital-design/lecture02-digital-design.pdf
+    "A transistor is a 3-terminal device that acts as a switch"
+[59] Binary and Hexadecimal – E 115: Introduction to Computing Environments — NC State University — https://e115.engr.ncsu.edu/hardware/binary
+    "Think of a computer memory as a whole bunch of electronic switches that are either off or on. When a switch is off, this represents the number 0, or the condition “false”."
+[60] Logic circuits | IEEE Technology Navigator — http://technav.ieee.org/topic/logic-circuits
+    "Combinational logic circuits produce outputs that depend only on the current input values, with no memory of previous states."
+[61] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "Devices that remember something about the history of their inputs are said to have state."
+[62] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "Circuits that include both combinational logic and memory components are called sequential logic."
+[63] 5.1 Annotated Slides | Computation Structures | Electrical Engineering and Computer Science | MIT OpenCourseWare — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1
+    "A combinational device can’t exhibit this behavior since its outputs depends only on the current values of the input."
+[64] "Modular Electronics Learning (ModEL) project" — Tony Kuphaldt — http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf
+    "Each input channel has its own optocoupler, writing to its own unique memory register bit inside the PLC’s memory."
+[65] "Modular Electronics Learning (ModEL) project" — Tony Kuphaldt — http://www.ibiblio.org/kuphaldt/socratic/model/mod_plc_io.pdf
+    "Each cycle begins with the PLC’s processor reading the electrical states at the input terminals and updating input registers in its memory to reflect those electrical states."
+
+Research notes (claims, and the sources that support them):
+- A Karnaugh map lays a truth table out so that neighbouring cells differ in only one variable. [1][2]
+- The row and column labels use Gray code (00, 01, 11, 10), where each step changes one bit; ordinary binary order would break the pattern. [3][4]
+- Groups of 1s must be rectangles holding 1, 2, 4, 8 or 16 cells, with no diagonals, and each should be as large as possible. [5][6][7]
+- The map's edges count as adjacent, so a group can wrap round from one side to the other. [8][9]
+- To read a group, drop the variables that appear as both 0 and 1 inside it; what is left is one product term. [10]
+- In a two-out-of-three vote on three sensors, one sensor failing open still leaves a path, and power is cut only when any two (or all three) open. [11][12][13][14]
+- An interlock stops two contactors being energised together by putting a normally-closed auxiliary contact of each in the other's coil circuit. [15][16]
+- The full-adder carry-out can be written Ci+1 = AiBi + AiCi + BiCi, which is 1 when at least two of the three inputs are 1. [17]
+- A transistor used as a switch is driven between saturation and cut-off, so current either flows or it does not. [18][19][20]  (from an idea this one builds on)
+- Two transistor switches in parallel make an OR (either one turns the load on); in series they make an AND (both must be on). [21][22][23]  (from an idea this one builds on)
+- In relay contacts, parallel contacts act as OR, series contacts as AND, and a normally-closed contact as NOT. [24][25][26]  (from an idea this one builds on)
+- Inverting each input with normally-closed contacts turns an OR into a NAND and an AND into a NOR. [27][28]  (from an idea this one builds on)
+- In a CMOS NAND gate two nMOS transistors sit in series, so the output is pulled low only when both inputs are high. [29][30]  (from an idea this one builds on)
+- An AND gate is a NAND followed by an inverter, and an OR gate is a NOR followed by an inverter. [31][32][33]  (from an idea this one builds on)
+- A truth table has one row for every combination of inputs; NOT, AND, OR, XOR and XNOR each have a one-line rule. [34][35][36][37][38][39]  (from an idea this one builds on)
+- NAND is universal: a NAND with its inputs joined is a NOT, a NAND then a NOT is an AND, and three NANDs make an OR. [40][41][42][43][44][45]  (from an idea this one builds on)
+- Rewriting a logic expression with Boolean rules can give a circuit that does the same job with fewer components. [46]  (from an idea this one builds on)
+- A rule such as A + 1 = 1 holds for any variable or group of variables standing in for A, for example ABC + 1 = 1. [47][48]  (from an idea this one builds on)
+- Some Boolean rules have no counterpart in ordinary arithmetic; one is A + AB = A. [49][50]  (from an idea this one builds on)
+- The rule (A + B)(A + C) = A + BC is true in Boolean algebra. [51]  (from an idea this one builds on)
+- Inverting all the inputs of a gate swaps AND with OR and also inverts the output; DeMorgan's theorems state the same thing the other way round. [52][53]  (from an idea this one builds on)
+- To apply DeMorgan's theorem, break the bar and change the operator; the bar over AB is not the same as inverting A and B separately. [54][55][56]  (from an idea this one builds on)
+- With relay contacts, an OR with each input inverted by a normally-closed contact behaves as a NAND. [27]  (from an idea this one builds on)
+- Digital circuits work with two voltage levels, high and low, called 1 and 0, which is why computers use binary. [57]  (whole topic)
+- A transistor acts as a switch, and driven fully on or fully off it gives the on/off effect of a switch. [58][18][19]  (whole topic)
+- A computer's memory can be pictured as many electronic switches, each off (0) or on (1). [59]  (whole topic)
+- A combinational circuit's output depends only on its current inputs; a sequential circuit keeps a history of its inputs, its state. [60][61][62][63]  (whole topic)
+- A PLC reads each input into one bit of its memory, then each scan runs the program and updates the outputs. [64][65]  (whole topic)
+
+WRITING EACH PART
+
+interactive
+- Its form, for a skill idea: a worked example whose inputs he changes while every step of the working recomputes.
+- Never invent probabilities, rates, scores or "shares": a readout needs a real rule that computes it.
+- brief (one sentence, at most 40 words): "The one thing you should see is ___ when you ___.": one visible change at the heart of the idea (not a step towards it), caused by one action. It drives the build. The app shows the whole sentence above the interactive, as what to watch for.
+- title: at most 6 words.
+- controls: one. Add a second only if the idea cannot be seen without it. Each has an id (camelCase) and a label (at most 6 words), and is either
+    numeric: min < max, step dividing the range, value (the opening setting), unit (at most 10 characters, "" if none); an on/off switch is min 0, max 1, step 1 and may start off; or
+    named: options (2-8 names of at most 6 words, in a sensible order; stages or dates in time order become a stepper) and value (the opening option's 0-based index).
+  Open on a realistic case (zero when zero is the real case). Ranges make the effect unmistakable but stay on the side of it the idea is about (past a turning point only when that is the lesson).
+- outputs: 0-3 live readouts { id (camelCase, unlike any control id), label (at most 30 characters), unit (at most 10 characters), decimals (optional) }.
+- whatAmILookingAt (as long as he needs to understand it, and no longer: every sentence teaches, nothing repeated or padded), shown open above the interactive as "What you're looking at": first name each thing drawn ("Water from a 5 m drop hits a wheel's blades"), then the rule in words, step by step from what he can see, each step with its reason in a clause (why it doubles, why it is squared), then any short equation, each symbol named. A worked-out number on the picture (a speed from a drop) is explained here in words, or not drawn.
+- ignores (short, but complete), shown as "What this model ignores": first what the picture would wrongly suggest (a tank drawn empty that never quite empties, time sped up), then what a curious adult may know that it seems to contradict. Textbook-certain only: it has no footnotes. A condition the result needs goes with the result, not here.
+- numbers: every number it shows (each control's opening value, the key results there, every constant, assumed value and date), each { label (with unit, at most 12 words), value, kind, source where cited }: see THE NUMBER RULE.
+- "interactive": null only when nothing at all can be played with (rare).
+
+explain (as long as he needs to understand it, and no longer: every sentence teaches, nothing repeated or padded; no word limit: Dan, 7 Oct, "the limit is: is it enough for me to learn the thing"): it must
+- Open with the overall explanation: the idea in one or two plain sentences he could repeat to a friend, not a list of results. Then teach the one concept that matters most. Point at the picture only where it shows the step you are on, naming its parts as your brief and controls do, never by its shade (dark mode swaps them).
+- Give the why a specialist accepts at this level, one step per sentence, each following from the last with no gap for him to fill, from something he knows or has felt (a full shopping trolley is harder to stop): state in words the rule the interactive computes and show from it why the result behaves as it does. Where this case differs from an earlier one, name what is physically different, so the reason does not equally fit the earlier case.
+- Teach the main claim of "What Dan should come away understanding"; any other point gets its own why, or is left for another idea. Name a teaching model (an ideal case) as one once, with confidence "simplified", and say what real cases lose in one closing sentence rather than hedging each step.
+- Close with a one-sentence takeaway, footnoted when a source supports it and no wider than the places and period its sources describe (unsourced, than the steps above).
+- 2-4 short paragraphs split by a blank line ("\n\n" in the JSON string); **bold** for at most one key rule; no headings, links, HTML or bullet lists (steps in a sequence aside).
+
+analogy (optional)
+- text (a few sentences at most): a comparison to something Dan knows that reproduces the lesson's main result, not only its cause or outcome; from his own work or what he says he knows where one fits (for an electrician, volts × amps = watts), else the one textbooks use. An image the plan or an earlier lesson uses (a dam holding back a lake) keeps the same mapping.
+- breaks (a sentence or two): where it stops being true, specifically and in correct science. Use "analogy": null if no honest analogy helps.
+
+practice (as long as it needs to be usable, and no longer)
+- Steps in order or a checklist ("- " lines, a block of their own); a rule of thumb or two; one worked example with real numbers or a real case; the common mistakes. Other blocks open with a bold label ("**Worked example:**"). Not a skill (history, a concept)? Then how to apply it: what to look for, how to check a claim, how to use it in a decision.
+- Where safety matters, the safe way comes first.
+
+confidence
+- "settled": mainstream and uncontroversial at this level.
+- "simplified": a simplified picture (a teaching model, one cause of several); say what in ignores or the explanation.
+- "contested": experts genuinely disagree about something central here: 2+ views { label: who holds it, text: the view fairly stated in at most 50 words } answering the same question. The explanation says plainly it is debated; the interactive takes no side.
+
+NAMES AND TERMS
+- Name a key term only once the thing is understood, marked [[like this]] in explain the first time: at most 3 new terms, each used again here or in a later idea; a two-word term once both words are explained; meaning what RESEARCH says, not narrowed to this picture.
+- One name for each thing in every part (the one the picture, plan and earlier lessons use), one verb for one event, no word with two meanings; a source's point in your own words, not its vocabulary.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+SOURCES
+- Put [^n] straight after the words its quote supports; split a sentence that adds reasoning the quote lacks. Footnote what he would check, one per sentence; never name a source in a sentence ("your slides say", "(p.16)").
+- Not in RESEARCH: a textbook-standard fact only as "textbooks add that …" (unfootnoted); a picture of why only as "One way to picture it: …"; any other plan detail stays out.
+- "sources" lists exactly the sources you cited, copied from RESEARCH (same n, title, url and quote). No web addresses anywhere else in the lesson.
+
+BEFORE YOU REPLY, CHECK
+- The consequence your brief names, and the cause your why gives for it, can be seen on some setting of the interactive.
+- Every [^n] is a number from RESEARCH, on words its quote supports, and in "sources".
+
+OUTPUT
+Reply with one JSON object only, no commentary, exactly this shape:
+{
+  "iid": "i4",
+  "title": "<lesson title, at most 8 words>",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is … when you ….",
+    "title": "…",
+    "controls": [ { "id": "speed", "label": "…", "min": 0, "max": 100, "step": 5, "value": 20, "unit": "m/s" } ],
+    "outputs": [ { "id": "result", "label": "…", "unit": "…", "decimals": 0 } ],
+    "whatAmILookingAt": "…",
+    "ignores": "…",
+    "numbers": [ { "label": "…", "value": 20, "kind": "control" }, { "label": "…", "value": 9.81, "kind": "constant", "source": 1 } ]
+  },
+  "explain": { "text": "…" },
+  "analogy": { "text": "…", "breaks": "…" },
+  "practice": { "text": "…" },
+  "say": null,
+  "checks": [],
+  "sources": [ { "n": 1, "title": "…", "url": "…", "quote": "…" } ],
+  "confidence": "settled",
+  "contested": null
+}
+When confidence is "contested": "contested": { "views": [ { "label": "…", "text": "…" }, … ] }.
