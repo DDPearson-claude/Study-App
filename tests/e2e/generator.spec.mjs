@@ -527,7 +527,7 @@ await test('Electrical engineering: a topic per module, Modules 2 to 16 among th
     'Module 9: Transformers', 'Module 10: Machines and drives', 'Module 11: Power electronics', 'Module 12: Digital systems',
     'Module 13: Engineering maths', 'Module 14: Control and instrumentation', 'Module 15: Power systems', 'Module 16: Design and capstone'], 'a topic per module, in order');
   eq(menu.counts, ['All 9 skills', 'All 7 skills', 'All 9 skills', 'All 7 skills', 'All 9 skills', 'All 8 skills', 'All 5 skills', 'All 6 skills',
-    'All 7 skills', 'All 6 skills', 'All 4 skills', 'All 4 skills', 'All 7 skills', 'All 4 skills', 'All 4 skills', 'All 3 skills'], 'each module says how many skills it holds');
+    'All 7 skills', 'All 6 skills', 'All 5 skills', 'All 4 skills', 'All 7 skills', 'All 4 skills', 'All 5 skills', 'All 3 skills'], 'each module says how many skills it holds');
   eq(menu.ticked, true, 'every module ticked to start');
   await noSideways(app, 'ee menu');
   await shot(app, 'ee-menu-360-light');
@@ -621,7 +621,7 @@ await test('Electrical engineering, Modules 13 to 16: each module\'s problems ar
     'ee-m13': ['Complex numbers: polar form and parallel impedances', 'Determinants and Cramer\'s rule', 'Rates of change: i = C × dv/dt and v = L × di/dt',
       'Areas: average, RMS and energy', 'Switching transients: τ, charging and damping', 'Laplace: the s-domain and partial fractions', 'Harmonics and THD'],
     'ee-m14': ['Op-amp gain and output', 'The 4–20 mA loop', 'Closed-loop gain and steady error', 'Ziegler–Nichols tuning'],
-    'ee-m15': ['The per-unit system', 'Fault current and fault level', 'IDMT relay trip times', 'Grading two relays'],
+    'ee-m15': ['The per-unit system', 'Fault current and fault level', 'IDMT relay trip times', 'Grading two relays', 'Insulated systems: the second earth fault'],
     'ee-m16': ['Maximum demand and line current', 'The adiabatic check', 'MTBF and failures a year'],
   };
   for (const [id, level] of [['ee-m13', 'Hard'], ['ee-m14', 'Medium'], ['ee-m15', 'Hard'], ['ee-m16', 'Easy']]) {
