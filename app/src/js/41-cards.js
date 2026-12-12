@@ -880,7 +880,7 @@
   // "13,33", "20 000", "1,000.5", "−4.2", "13.33 A". A unit after the number is optional, and when
   // one is typed it must be the answer's own ("ohms" for Ω, "u" for µ, "mm2" for mm² are fine).
   var PREFIX = '[pnµumckMG]?', BASE = '(?:A|V|W|Ω|F|H|Hz|s|m|g|t|L|l|J|N|Pa|VA|VAr|var|Wh|h|S|T|Wb|C|K|lx|lm|dB|bar|rad|rpm|min)';
-  var UNIT = new RegExp('^(?:' + PREFIX + BASE + '(?:²|³)?(?:/' + PREFIX + '(?:s|m|h|min|A|V|W|Ω|g|L|K|°C)(?:²|³)?)?|%|°|°C|°F)$');
+  var UNIT = new RegExp('^(?:' + PREFIX + BASE + '(?:²|³)?(?:/' + PREFIX + '(?:s|m|h|min|A|V|W|Ω|g|L|K|°C)(?:²|³)?)?|%|°|°C|°F|£)$');
   // Common spellings of one unit read as one: pu and p.u. for per unit, percent for %, degC for °C,
   // and the Ohm sign (U+2126) for the Greek capital omega.
   function unitKey(u) {
@@ -891,11 +891,13 @@
   }
   function readTyped(text, unit) {
     var str = String(text == null ? '' : text).replace(/[−‒–—]/g, '-').replace(/[  ]/g, ' ').trim();
+    // Money in pounds is written £2.50: the sign may come first, and is the answer's unit.
+    if (unit === '£' && /^[+-]?\s*£/.test(str)) str = str.replace(/£\s*/, '');
     if (!str) return { empty: true };
     var m = /^([+-]?)\s*((?:\d[\d ,]*)?(?:\.\d*)?)\s*(.*)$/.exec(str);
     if (!m || !/\d/.test(m[2])) return { unreadable: true };
     var digits = m[2].trim(), rest = m[3].trim();
-    if (rest && !/^[A-Za-z\u03A9\u2126µμ°%²³\/·.^23 ]+$/.test(rest)) return { unreadable: true };
+    if (rest && !/^[A-Za-z\u03A9\u2126µμ°%²³\/·.^23 £]+$/.test(rest)) return { unreadable: true };
     var exp = 0;
     if (rest && (!unit || unitKey(rest) !== unitKey(unit))) {
       exp = unit ? prefixExp(rest, unit) : null;
@@ -942,6 +944,8 @@
     var str = String(answer == null ? '' : answer).replace(/[−‒–—]/g, '-').replace(/[  ]/g, ' ').trim();
     var about = ABOUT.test(str);
     if (about) str = str.replace(ABOUT, '');
+    // Money written the usual way, £2.50, is the figure 2.50 in £.
+    if (/^£\s*\d/.test(str)) str = str.replace(/^£\s*/, '') + ' £';
     // "per unit", the one unit of two words (the machine courses' per-unit figures: "1.25 per unit").
     var pu = /^(.*\d)\s+per unit$/i.exec(str);
     if (pu) str = pu[1];

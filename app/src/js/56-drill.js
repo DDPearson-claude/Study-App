@@ -2822,6 +2822,8 @@
   // written in again; a triangle for Q = It, W = QV, V = IR, P = VI and E = Pt (cover the one you
   // want: side by side multiplies, one over the other divides); a rule stated in one line where a
   // corner would hold a power (P = I²R, P = V² ÷ R). Each lesson's Practice tab asks these.
+  // Supplies are DC or single-phase only (12, 24, 48, 110, 230 V): on board 440 V and 115 V are
+  // three-phase, where P = VI alone does not hold (Module 7), so they are never used here.
   var STEP_RUNG = { p: -12, n: -9, µ: -6, m: -3, '': 0, k: 3, M: 6, G: 9 };
   function rungs(from, to) { return (STEP_RUNG[from] - STEP_RUNG[to]) / 3; }
   // "4.7 kΩ to Ω" in words: how many rungs, which way, and the sum.
@@ -2865,7 +2867,7 @@
       return number('A source gives ' + num(W) + ' J of energy to ' + num(Q) + ' C of charge. What is its voltage?', V, { unit: 'V', v: 'V', g: { Q: Q, W: W } },
         ['Cover V in the triangle. W sits over Q, so divide: V = W ' + DIV + ' Q.', 'V = ' + num(W) + ' ' + DIV + ' ' + num(Q) + '.', 'V = ' + num(V) + ' V.']);
     }
-    V = R.pick([12, 24, 110, 230, 440]); Q = R.int(2, 40) * 5; W = Q * V;
+    V = R.pick([12, 24, 48, 110, 230]); Q = R.int(2, 40) * 5; W = Q * V;
     return number('A load takes ' + num(W / 1000) + ' kJ of energy from ' + Q + ' C of charge. What voltage is across it?', V, { unit: 'V', v: 'kJ', g: { Q: Q, W: W } },
       ['Turn kilojoules into joules. Going down a rung, multiply by 1000: ' + num(W / 1000) + ' ' + TIMES + ' 1000 = ' + num(W) + ' J.', 'Cover V in the triangle. W sits over Q, so divide: V = W ' + DIV + ' Q.', 'V = ' + num(W) + ' ' + DIV + ' ' + Q + ' = ' + V + ' V.']);
   });
@@ -2935,7 +2937,7 @@
       ['Turn conductance back into resistance: R = 1 ' + DIV + ' G = 1 ' + DIV + ' ' + num(G) + ' = ' + num(1 / G) + ' ' + OHM + '.', 'Cover I in the VIR triangle. V sits over R, so divide: I = ' + V + ' ' + DIV + ' ' + num(1 / G) + '.', 'I = ' + num(G * V) + ' A.']);
   });
   skill('ee-dc', 'ee-power', 'Power three ways', { calc: true, hint: formula('P = VI (the triangle: P on top, V and I side by side).  P = I²R.  P = V² ' + DIV + ' R') }, function (L, R) {
-    var V = R.pick([12, 24, 110, 230, 400, 440]), I, r, P;
+    var V = R.pick([12, 24, 48, 110, 230]), I, r, P;
     if (L === 1) {
       I = R.int(1, 26) / 2; P = V * I;
       return number('A load on ' + V + ' V draws ' + num(I) + ' A. Find its power.', P, { unit: 'W', v: 'VI', g: { V: V, I: I } },
@@ -2952,7 +2954,7 @@
       return number('A ' + r + ' ' + OHM + ' element sits across ' + V + ' V. Find its power.' + dpNote(1), P, { dp: 1, unit: 'W', v: 'V2R', g: { V: V, R: r } },
         ['Use the rule P = V² ' + DIV + ' R: square the voltage, then divide by the resistance.', 'Square the voltage: ' + V + '² = ' + (V * V) + '.', 'Divide by the resistance: ' + (V * V) + ' ' + DIV + ' ' + r + ' = ' + num(P, 1) + ' W.']);
     }
-    P = R.pick([0.5, 1, 1.5, 2, 2.4, 3, 6, 7.5, 9]); V = R.pick([110, 115, 230, 440]);
+    P = R.pick([0.5, 1, 1.5, 2, 2.4, 3, 6, 7.5, 9]); V = R.pick([48, 110, 230]);
     if (R.bool()) return number('A ' + num(P) + ' kW load runs on ' + V + ' V. Find its current.' + dpNote(2), P * 1000 / V, { dp: 2, unit: 'A', v: 'I', g: { P: P, V: V } },
       ['Turn kW into W. Going down a rung, multiply by 1000: ' + num(P) + ' ' + TIMES + ' 1000 = ' + num(P * 1000) + ' W.', 'Cover I in the triangle. P sits over V, so divide: I = P ' + DIV + ' V.', 'I = ' + num(P * 1000) + ' ' + DIV + ' ' + V + ' = ' + num(P * 1000 / V, 2) + ' A.']);
     return number('A ' + num(P) + ' kW heater runs on ' + V + ' V. Find the resistance of its element.' + dpNote(2), V * V / (P * 1000), { dp: 2, unit: OHM, v: 'R', g: { P: P, V: V } },

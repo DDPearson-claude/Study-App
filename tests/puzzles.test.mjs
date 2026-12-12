@@ -242,6 +242,10 @@ test('typed answers are graded to the course\'s rounding: half a unit in the las
   assert.equal(g('2.5 mohm', '2.5 MΩ'), 'wrong');
   // The same unit in another prefix is the same answer (the electrical curriculum, 12 Dec: "accepting e.g. 0.5 A or 500 mA").
   assert.equal(g('500 mA', '0.5 A'), 'right', 'milliamps for amps');
+  assert.equal(g('£2', '£2.00'), 'right', 'money with the sign first');
+  assert.equal(g('2', '£2.00'), 'right');
+  assert.equal(g('2.00 £', '£2.00'), 'right');
+  assert.equal(g('£2.50', '£2.00'), 'wrong');
   assert.equal(g('0.5 A', '500 mA'), 'right', 'amps for milliamps');
   assert.equal(g('0.5 a', '500 mA'), 'right', 'amps in lower case');
   assert.equal(g('4.7 kohm', '4700 Ω'), 'right');

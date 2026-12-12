@@ -2494,11 +2494,13 @@
   // {unreadable, unit?}
   function readTyped(text, unit) {
     var s = String(text == null ? '' : text).replace(/[−‒–—]/g, '-').replace(/ /g, ' ').trim();
+    // Money in pounds is written £2.50: the sign may come first, and is the answer's unit.
+    if (unit === '£' && /^[+-]?\s*£/.test(s)) s = s.replace(/£\s*/, '');
     if (!s) return { empty: true };
     var m = /^([+-]?)\s*((?:\d[\d ,]*)?(?:\.\d*)?)\s*(.*)$/.exec(s);
     if (!m || !/\d/.test(m[2])) return { unreadable: true };
     var digits = m[2].trim(), rest = m[3].trim();
-    if (rest && !/^[A-Za-zΩΩµμ°%²³\/·. ]+$/.test(rest)) return { unreadable: true };
+    if (rest && !/^[A-Za-zΩΩµμ°%²³\/·. £]+$/.test(rest)) return { unreadable: true };
     var exp = 0, typedU = rest.replace(/\s+/g, ''), wantU = String(unit || '').replace(/\s+/g, '');
     if (rest && unit && typedU !== wantU) {
       // Another prefix first (M is mega, m milli), then the unit in other letter case.
@@ -3050,7 +3052,8 @@
           opts.forEach(function (x) { if (x && !x.right && !x.why) fail(who + ': option "' + x.label + '" in "' + (d.name || i + 1) + '" needs a why: the misconception it shows'); });
           if (right[0]) d.want = String(right[0].label);
         } else if (d.answer && isNum(+d.answer.value)) {
-          d.want = fmt(+d.answer.value, { dp: d.answer.decimals != null ? d.answer.decimals : Math.max(0, decimalsOf(+d.answer.value)) }) + (d.answer.unit ? ' ' + d.answer.unit : '');
+          var wn = fmt(+d.answer.value, { dp: d.answer.decimals != null ? d.answer.decimals : Math.max(0, decimalsOf(+d.answer.value)) });
+          d.want = d.answer.unit === '£' ? '£' + wn : wn + (d.answer.unit ? ' ' + d.answer.unit : '');
           if (!d.hint) fail(who + ': quiz step "' + (d.name || i + 1) + '" needs a hint for a wrong figure no slip names');
         } else fail(who + ': quiz step "' + (d.name || i + 1) + '" needs options or an answer');
       } else {

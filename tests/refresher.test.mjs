@@ -69,6 +69,16 @@ test('K.answer.grade: the same unit in another prefix is the same answer (0.5 A 
   assert.equal(st('2400 mm²', { answer: 0.0024, unit: 'm²' }), 'unreadable', 'a squared unit is never rescaled');
 });
 
+test('K.answer.grade: money in pounds, with the sign first or after', () => {
+  const st = (t) => K.answer.grade(t, { answer: 2, unit: '£', decimals: 2 }).state;
+  assert.equal(st('£2'), 'right');
+  assert.equal(st('£ 2.00'), 'right');
+  assert.equal(st('2.00 £'), 'right');
+  assert.equal(st('2'), 'right');
+  assert.equal(st('£3'), 'wrong');
+  assert.equal(K.answer.grade('£2', { answer: 2, unit: 'A' }).state, 'unreadable', 'a pound sign is never another unit');
+});
+
 test('K.answer.grade: decimals, tolerance, grouping and signs', () => {
   assert.equal(K.answer.grade('0.44', { answer: 0.436 }).state, 'wrong', 'an answer with three places is held to three');
   assert.equal(K.answer.grade('0.436', { answer: 0.436 }).state, 'right');
