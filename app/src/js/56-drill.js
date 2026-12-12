@@ -2904,7 +2904,7 @@
           ['Cover I in the triangle. V sits over R, so divide: I = V ' + DIV + ' R.', 'I = ' + V + ' ' + DIV + ' ' + r + '.', 'I = ' + num(V / r, 2) + ' A.']);
       }
       I = R.int(1, 30) / 2;
-      return number('A lamp on ' + V + ' V draws ' + num(I) + ' A. Find its resistance while lit.' + dpNote(2), V / I, { dp: 2, unit: OHM, v: 'R', g: { V: V, I: I } },
+      return number('A load on ' + V + ' V draws ' + num(I) + ' A. Find its resistance.' + dpNote(2), V / I, { dp: 2, unit: OHM, v: 'R', g: { V: V, I: I } },
         ['Cover R in the triangle. V sits over I, so divide: R = V ' + DIV + ' I.', 'R = ' + V + ' ' + DIV + ' ' + num(I) + '.', 'R = ' + num(V / I, 2) + ' ' + OHM + '.']);
     }
     r = R.pick([1, 1.5, 2.2, 3.3, 4.7, 6.8, 10]);
