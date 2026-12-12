@@ -3479,7 +3479,7 @@ a.lw-lesson:hover { background: var(--sunk); }
 // ---- src/js/00-core.js ----
 // Core helpers shared by every module. See docs/ARCHITECTURE.md section 3.
 var U = (window.U = window.U || {});
-U.BUILD = "2026-12-12-cd3de0e";
+U.BUILD = "2026-12-12-0fd93e7";
 // ---------- switches ----------
 // U.flags.puzzleBox: the puzzle box (60-today.js): Today's box, review sessions (#/review), the
 // Library's and a course page's puzzle rows, the finish screen's puzzle line, the daily review
@@ -17697,7 +17697,7 @@ U.interactive = (function () {
     steps.push('So ' + c[0] + ' = ' + xp([n.n, n.d]) + ', and the power is ' + frs(n) + '.');
     return fraction('Write ' + c[0] + ' as one power of x. What is the power?', n, steps, { v: 'x', g: { top: c[1], bot: c[2] } });
   });
-  skill('powers-and-roots', 'pow-sci', 'Standard form', { calc: true, hint: rule('' + TIMES + ' 10^{n} moves the digits n places to the left. ' + TIMES + ' 10^{' + MINUS + 'n} moves them n places to the right.') }, function (L, R) {
+  skill('powers-and-roots', 'pow-sci', 'Standard form', { calc: true, hint: rule('' + TIMES + ' 10^{n} moves the decimal point n places to the right. ' + TIMES + ' 10^{' + MINUS + 'n} moves it n places to the left.') }, function (L, R) {
     var a = R.int(11, 99) / 10, n, value;
     if (a === Math.round(a)) a += 0.1;
     if (L === 1) {
@@ -17708,7 +17708,7 @@ U.interactive = (function () {
     if (L === 2) {
       n = R.int(1, 4); value = a / Math.pow(10, n);
       return number('Write ' + num(a) + ' ' + TIMES + ' ' + pw(10, -n) + ' as an ordinary number.', value, { v: 'neg', dp: n + 1, g: { a: a, n: -n } },
-        ['A power of ' + num(-n) + ' moves the digits ' + n + ' ' + plural(n, 'place', 'places') + ' to the right.', num(a) + ' ' + DIV + ' ' + num(Math.pow(10, n)) + ' = ' + num(value, n + 1) + '.']);
+        ['A power of ' + num(-n) + ' moves the decimal point ' + n + ' ' + plural(n, 'place', 'places') + ' to the left.', num(a) + ' ' + DIV + ' ' + num(Math.pow(10, n)) + ' = ' + num(value, n + 1) + '.']);
     }
     var p = R.int(2, 9), q = R.int(2, 9), m = R.int(2, 6), k = R.nz(-4, 3), mul = R.bool();
     if (!mul) p = p * q;                       // so the division comes out whole
