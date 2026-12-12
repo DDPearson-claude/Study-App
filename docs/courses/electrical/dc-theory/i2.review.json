@@ -1,0 +1,69 @@
+{
+ "scores": {
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 3,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 9",
+   "problem": "This step overstates the rule: 'The resistance sets how many coulombs pass each second.' The supply sets it too. Step 0 showed the counter climbing faster as the supply went up, and this step's own V slider changes the ammeter, which contradicts the sentence. Coming just before Ohm's law, it leaves him thinking resistance alone sets the current. Step 0 also hides the supply-to-current link the explanation states ('Turn the supply up and the voltmeter rises, and more current flows').",
+   "fix": "Step 9 text: 'Put it together. The supply sets the joules each coulomb carries, and the voltmeter shows them handed over. The supply and the resistance together set how many coulombs pass each second: more push or less resistance, more current. The ammeter and counter show that.\\n\\nOpen the switch: the flow stops, but the push waits across the gap.' read: 'Put it together. The supply sets the joules each coulomb carries, and the voltmeter shows them handed over. The supply and the resistance together set how many coulombs pass each second: more push or less resistance, more current. The ammeter and counter show that. With the switch open the flow stops, but the push waits across the gap.' Step 0: change 'Turn the supply up, and every coulomb carries more.' to 'Turn the supply up: every coulomb carries more, and the counter climbs faster.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 1",
+   "problem": "This gives the answer away. The step is tagged section 1, and explanation part 1, in view beside it, says 'a 24 V control supply gives every coulomb 24 J'. The quiz asks exactly that. The right option is also listed first.",
+   "fix": "Ask at 18 V. name: 'Turned up to 18 V'. task: 'The supply is turned up to 18 V. How much energy does each coulomb now hand over in the resistor?' state: {V: 18, R: 6, meter: 'voltmeter', ask: 'V', controls: []}. Options, in this order: {label: '12 J, as before', why: '12 J was the figure at 12 V. The supply sets the energy each coulomb gets, one joule for every volt, so at 18 V each one carries 18 J.'}, {label: '3 J', why: 'That is 18 ÷ 6, which gives the current in amps, not energy. The energy each coulomb carries depends only on the voltage.'}, {label: '18 J', right: true, why: 'One joule per coulomb for every volt, and with perfect wires the resistor takes it all.'}, {label: '18 J in all, shared out among the coulombs', why: 'Voltage is not a store of energy. An 18 V supply gives 18 J to every single coulomb that passes, however many pass.'}. why: 'A volt is one joule per coulomb, so an 18 V supply gives each coulomb 18 J. The resistor takes all of it.' Add to interactive.numbers: {label: 'Card quiz: supply, in volts', value: 18, kind: 'control'}, {label: 'Card quiz: energy each coulomb carries at 18 V, in joules', value: 18, kind: 'computed'}."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 4",
+   "problem": "The answer comes another way. The footnote gives the coil's 0.5 A, and the canvas labels it 48.0 Ω, so Dan gets V = IR = 0.5 × 48 = 24 V without using W = QV. He knows Ohm's law well. The footnote also wraps its last 'Ω.' onto a line of its own.",
+   "fix": "foot: 'With amps and seconds instead of coulombs, find the charge first with Q = It.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 6 and card step 10",
+   "problem": "The right option is listed first, as in every pick quiz in i1, i2 and i4. On step 10 the right option is also the only two-part one and much the longest, which is a second giveaway.",
+   "fix": "Step 6 order: '6 V, as the current halves', '24 V, twice the resistance', '12 V, as before' (right). Keep the whys. Step 10 task: 'The resistance goes up four times, from 6 Ω to 24 Ω, on the same 12 V. How much energy does each coulomb hand over now, and what happens to the conductance?' Options, in this order: {label: '3 J each, and a quarter of the conductance', why: 'The conductance part is right: G = 1 ÷ R. But the energy each coulomb carries is set by the supply, 12 J at 12 V. More resistance means fewer coulombs a second, not less energy for each one.'}, {label: '12 J each, and four times the conductance', why: 'The energy part is right. But conductance is resistance turned upside down: G = 1 ÷ R. Four times the resistance gives a quarter of the conductance.'}, {label: '12 J each, and a quarter of the conductance', right: true, why: 'The supply still gives each coulomb 12 J, and G = 1 ÷ R, so four times the resistance is a quarter of the conductance.'}, {label: '48 J each, and a quarter of the conductance', why: 'A part cannot take more energy from a coulomb than the battery gave it. The battery gives each one 12 J, so the voltmeter stays at 12 V.'}. Keep the why as it is."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6",
+   "problem": "'Twice the resistance' is a predict question asked before the card teaches resistance (step 7). It is tagged section 5, so the panel scrolls to part 5, where 'turn the resistance up at a fixed voltage ... the voltmeter holds steady' answers it.",
+   "fix": "Tag step 6 `section: 4`. The panel then reaches part 5 at step 7 'Resistance', after he has answered."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2",
+   "problem": "The W = QV triangle is described ('W sits on top, with Q and V side by side below. Cover the one you want'), and steps 3 and 4 say 'Cover W' and 'Cover V', but nothing is drawn.",
+   "fix": "Use the formula-triangle overlay asked for in i4's first finding, with W on top and Q and V below. Show it uncovered on step 2, with W covered on step 3, and with V covered after step 4 is answered."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 0, card step 5, card step 7",
+   "problem": "These open with statements. The explanation opens each part with an everyday question, and CLAUDE.md asks for that.",
+   "fix": "Step 0 text starts: 'What does the 12 V on a battery tell you? How much energy it gives each coulomb: 12 joules. A [[volt]] is just one joule per coulomb.' Step 5 text starts: 'Where is the energy put in, and where is it taken out? The [[EMF]] is what the battery gives each coulomb...'. Step 7 text: 'Why does one battery drive a big current through one part and a small one through another? [[Resistance]]: how much a part opposes the flow of charge, in ohms, Ω. In the water pipe, the pump is the battery and the narrow pipe the resistor.\\n\\nTurn the resistance up. The dots slow and the ammeter falls. The voltmeter holds steady, because each coulomb still hands over the same joules.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9",
+   "problem": "Layout: at the laptop width this card is 874 px tall (two sliders, the switch, Pause and the conductance readout stacked on the right). That is far past the ~650 px frame, so Next and the footnote fall below the fold.",
+   "fix": "Drop `readouts: ['G']` from step 9. Conductance is step 8's idea, and step 10 shows it again. If it is still too tall, fix it in the kit: lay two sliders side by side in K.lessonCard's controls box."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.controls",
+   "problem": "Stale: the step control max is 9. The card has 11 steps (0 to 10).",
+   "fix": "Set the max to 10."
+  }
+ ],
+ "summary": "The core idea lands well: a volt is a joule for each coulomb, and the voltmeter holds steady while the resistance changes. The water pipe, with its honest 'breaks' in the footnote, and the continuity and insulation footnote tie it to his trade. The conductance worked steps follow the CLAUDE.md pattern. It falls short in four places. The synthesis step says the resistance alone sets the current, which contradicts its own V slider just before Ohm's law. Step 1's answer (24 J at 24 V) sits in the explanation panel beside it. Step 4's footnote and canvas let him get 24 V by Ohm's law without using W = QV. And every pick quiz puts the right answer first, with step 10's right option also the only long, two-part one. The polish: hold the panel back on the predict quiz, draw the W = QV triangle, open the steps with everyday questions, trim the tall step 9, and update the stale step max."
+}

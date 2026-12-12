@@ -60,4 +60,11 @@ Stage 1 uses no complex numbers or calculus. Starting at Level 2 is Dan's choice
 2. Pilot: Module 1, all lessons. Published for Dan's review: he asks for changes or green-lights the next part.
 3. Modules 2 to 4 finish Stage 1; then Stage 2, Stage 3, Stage 4, one module per build, each stage reviewed before the next.
 
-Status: Phase 0 and Module 1 under way (12 Dec 2026).
+Status (12 Dec 2026): Phase 0 done. Module 1 (DC theory and fundamentals, 7 lessons, topic
+dc-theory-and-fundamentals-vm2s2) published in app version 57 under Stage 1 on the Electrical shelf, for Dan's review.
+Modules 2 to 4 are listed there as coming; nothing else is built until he green-lights the pilot.
+
+Module 1 was built as: research (Sonnet) → seven lessons written (Opus) → fresh fact-check → one shared canvas per
+kind (`canvas/loop.js`, `ladder.js`, `energy.js`) → one card per lesson → fresh review of every screen → fixes →
+an independent confirm. The briefs each stage used are in docs/courses/electrical/dc-theory (WRITE.md, CARDS.md,
+REVIEW.md, FIX.md) and are the template for the next modules.

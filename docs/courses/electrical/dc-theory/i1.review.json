@@ -1,0 +1,75 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 7 and card step 9",
+   "problem": "The right option is listed first in both pick quizzes. K.lessonCard shows options in source order and nothing shuffles them, so the top button is always right. The same holds for every pick quiz in i1, i2 and i4 (8 of 8), so Dan will learn to pick the top one without thinking.",
+   "fix": "Reorder the options. Step 7 'In and out': 'It reads less: the lamp uses some current up', 'It reads the same' (right), 'It reads more: the lamp adds to the flow'. Step 9 'The far side': '15 C', 'Less than 60 C: the lamp keeps some charge', '60 C' (right), '2 C'. Keep each option's why as it is. A fix for every lesson at once: have K.lessonCard order a quiz's options with the kit's existing deterministic pickOrder(labels), the same as shufflePicks does for #picks."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2, card step 5, card step 9 (canvas/loop.js)",
+   "problem": "After a right answer or Why?, the charge counter starts again from 0 and counts up in real time. The sheet shows '3.20 C in 1.6 s' where the answer is 20 C in 10 s. On step 5 (300 s) he would wait five minutes to see 600 C, so the picture never confirms his answer.",
+   "fix": "In canvas/loop.js draw(), on the answer edge (beside `if (meter !== lastMeter || (wasAsking && !ask))`), add: `if (wasAsking && !ask && s.counter && s.time != null) { count.t = +s.time; count.I = o.I; }`. The counter then shows '20 C in 10.0 s', '600 C in 300.0 s' and '60 C in 30.0 s' at once and holds there."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3",
+   "problem": "The text says 'In its triangle, Q sits on top, with I and t side by side below. Cover the one you want', and steps 4 and 5 say 'Cover Q', but no triangle is drawn. There is nothing on screen to cover.",
+   "fix": "Use the formula-triangle overlay asked for in i4's first finding (a `triangle` state key in canvas/loop.js), with Q on top and I and t below. Show it uncovered on step 3, and with Q covered on steps 4 and 5."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1",
+   "problem": "The card never names the coulomb before 'One amp is one coulomb a second'. Only step 0's footnote mentions it. The explanation's part 1 introduces it properly.",
+   "fix": "Step 1 text: 'How much is flowing? Charge is counted in [[coulombs]], C. Stand at one point and count the coulombs passing it each second. That rate is the [[current]], in amps: one amp is one coulomb a second.\\n\\nTurn the supply up. The dots drift faster and the counter climbs faster, but the wire holds no more of them. Open the switch and they stop.' Make `read` match: 'How much is flowing? Charge is counted in coulombs, C. Stand at one point and count the coulombs passing it each second. That rate is the current, in amps: one amp is one coulomb a second. A higher supply makes the dots drift faster and the counter climb faster, but the wire holds no more of them. With the switch open they stop.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 0 and card step 6",
+   "problem": "These open with a statement, not with the everyday question the explanation asks: 'So what moves in a cable?' and 'Which way does current go round a loop?'. CLAUDE.md asks for a new idea to come as a question.",
+   "fix": "Step 0 text: 'What actually moves in a wire? The dots are its [[free electrons]], and the wire is full of them before you switch on.\\n\\nClose the switch. No new ones come in. Every dot just starts to drift, all round the loop at once.' Start `read` with 'What actually moves in a wire?' too. Step 6 text: start with 'Which way does current flow? ' before '[[Conventional current]] runs the way positive charge would...'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7",
+   "problem": "'In and out' is a predict question tagged section 6. The explanation panel beside the card scrolls to part 6, which opens: 'Does a lamp use up some of the current? No. If 2 A flows in, 2 A flows out of its other side.' The answer is in view before he answers.",
+   "fix": "Tag step 7 `section: 5`, so the panel moves to part 6 only at step 8 'Not used up', after he has answered. Or fix it in the app (50-lesson-wide.js): keep the panel on its current part while a card question is open."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9",
+   "problem": "The footnote 'On one single path, the current is the same at every point.' restates the rule the question checks. It does not ground anything.",
+   "fix": "foot: 'The bottom wire is the return path, back into the battery\\'s − terminal.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "Stale: 'The supply slider sets how hard the battery pushes, from 0 to 24 V'. The card caps it at 12 V.",
+   "fix": "Change 'from 0 to 24 V, and opens at 12 V' to 'from 0 to 12 V, the lamp\\'s rating'."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.ignores",
+   "problem": "Stale: 'A real 12 V lamp turned up towards 24 V would be overrun and soon burn out. The slider goes there only to show the current rising.' The slider no longer goes past 12 V.",
+   "fix": "Replace those two sentences with: 'The slider stops at the lamp\\'s 12 V rating, so the lamp is never overrun.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "numbers[2] 'Supply, highest setting, in volts' is still 24. The card's own figures are missing: step 1 opens at 3 V, step 5 is 2 A for 5 minutes = 300 s = 600 C, and step 9 is 2 A for 30 s = 60 C.",
+   "fix": "Set numbers[2].value to 12. Add these: {label: 'Card step 2: supply on entry, in volts', value: 3, kind: 'control'}, {label: 'Card quiz: 5 minutes in seconds', value: 300, kind: 'computed'}, {label: 'Card quiz: 2 A for 300 s, in coulombs', value: 600, kind: 'computed'}, {label: 'Card quiz: counting time on the bottom wire, in seconds', value: 30, kind: 'assumed'}, {label: 'Card quiz: 2 A for 30 s, in coulombs', value: 60, kind: 'computed'}."
+  }
+ ],
+ "summary": "A good opening lesson. The live loop shows the key ideas clearly. The wire is full before you switch on, the dots drift faster as the supply goes up, the counter turns Q = It into something he can see, and the two ammeters agree. Every card claim is backed by the verified lesson, and the trade links are true (the RCD, the amp-hour, AC on the mains). Wrong options name their own misconceptions, and the worked charge sum is numbered with the expression written out again at each step. One blocking fault: the right answer is always the top option. The rest is polish. The counter should show the answer it asked for once he has answered. The Q = It triangle should be drawn, not just described. The coulomb should be named on the card. Two steps should open with the everyday question. And the stale 24 V notes in the interactive fields need updating."
+}

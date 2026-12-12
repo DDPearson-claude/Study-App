@@ -1,0 +1,93 @@
+{
+  "scores": {
+    "idea_lands": 4,
+    "why_complete": 4,
+    "canvas_shows_cause": 4,
+    "trade_comparison_honest": 5,
+    "nothing_invented_or_absolute": 4,
+    "reads_as_pleasure": 4,
+    "broken_down_claude_way": 3,
+    "blueprint": 3
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card step 7",
+      "problem": "While the question is open the value hops from the plain rung down to nano, and the sliding box writes the number on every rung it passes: 0.00047 mF, then 0.47 µF (the review sheet caught it at 0.47 µF, 1.5 s in). The last hop is × 1000, so the picture hands him 470 nF before he types, and 0.47 is one of the step's own slips. Only the arrival rung shows ?.",
+      "fix": "canvas/ladder.js, draw(), line 104: change `if (asking && here === ti && here !== fromIdx) {` to `if (asking && here !== fromIdx) {`. While a question is open the box then shows ? with the rung's prefix and unit (? mF, ? µF, ? nF) on every rung after the start. Only i3 and demo-ladder use the ladder. Rebuild i3 with card.mjs and attempt.mjs."
+    },
+    {
+      "severity": "blocking",
+      "where": "card steps 3, 5, 7 and 11",
+      "problem": "While a question is open the hop arrows keep their × 1000 or ÷ 1000 labels. That label is the very operation every wrong option gets wrong (the wrong way, one place, two rungs), and it is the first line of each Why. So each ladder question is answered by the picture before he thinks: step 3 shows 1 µF, × 1000, ? nF; step 5 shows 4.7 kΩ, × 1000, ? Ω; step 11 shows 5 mΩ, ÷ 1000, ? Ω. Nothing is left to predict.",
+      "fix": "canvas/ladder.js, draw(), line 93, in the hops loop: change `add(layer, 'text', { class: 'ta', x: 290, y: r1(ym + 6) }, dir > 0 ? '× 1000' : '÷ 1000');` to `if (!asking) add(layer, 'text', { class: 'ta', x: 290, y: r1(ym + 6) }, dir > 0 ? '× 1000' : '÷ 1000');`. The arrow still shows the direction, and the line above the ladder still says each rung is 1000 times the one below, so he has to decide multiply or divide himself. The labels come back once he answers."
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 8",
+      "problem": "Part 5 is only half taught on the card. The step states both halves of the rule, but works neither one as numbered steps. Its only example, 10³ × 10³ = 10⁶, has fronts of 1, so 'times the fronts' is never seen. The divide half has no example at all. 'A kilo times a milli is 10³ × 10⁻³ = 10⁰, just 1' gives away the panel's own Now you. The panel's worked division appears in the foot only as a bare result. The ladder cannot ask a multiplication, so the card has no check for part 5. My judgement: once the words are rewritten as numbered working over the picture this step already shows (two × 1000 hops and the 2.2 × 10⁶ Ω readout), the screen holds its part. The panel beside it (the worked division and the Now you) and the Practice tab's pow-sci drill, whose level 3 asks exactly these sums, then carry the check. As it stands, it does not teach part 5.",
+      "fix": "text: 'What if a sum mixes powers? The rule: to multiply, times the fronts and **add the powers**. To divide, divide the fronts and take the powers away.\\n\\nTake 2.2 MΩ down two rungs:\\n1. Each rung is × 10³: R = 2.2 × 10³ × 10³ Ω.\\n2. Add the powers: R = 2.2 × 10³⁺³ = 2.2 × 10⁶ Ω.\\n3. Shift the point six places right: R = **2,200,000 Ω**.' foot: 'Divide the same way: 1 ÷ (1.6 × 10⁻¹⁹) = 0.625 × 10¹⁹, about 6.25 × 10¹⁸ electrons in a coulomb.' The state is unchanged."
+    },
+    {
+      "severity": "blocking",
+      "where": "interactive.whatAmILookingAt",
+      "problem": "It describes an older design that is no longer on the page. It says the card opens on 4.7 kΩ (step 1 opens on 1 Ω), and that 'the working underneath recomputes as you go: how many rungs, multiply or divide' (there is no working panel). It promises an engineering-notation readout (there is only a scientific-notation readout, and only on steps 6, 8 and 10) and a siemens unit (the picker holds A, V, Ω, W, F and Hz). It also speaks of 'a × 1000 tag between each pair of rungs' (the labels sit on the hop arrows only) and leaves out the trail of numbers, the value slider and what a question shows. The dossier shows this text as 'What you're looking at', so Dan would read it beside a picture that does not match.",
+      "fix": "Replace the whole field with: \"A lesson in eleven steps on one picture, the prefix ladder, with Back and Next.\n\nThe ladder has eight rungs. From the top they are G for giga, M for mega and k for kilo. Then comes the plain unit, marked with the unit's own symbol and \"no prefix\". Below it are m for milli, µ for micro, n for nano and p for pico. Each rung shows its letter, its name and its power of ten, from 10⁹ at the top to 10⁻¹² at the bottom, with 1 on the plain rung. The line above the ladder says each rung is 1000 times the one below.\n\nTo the right, under \"written as\", the value sits in a box level with the rung it is written in, and that rung is outlined. Sent to another rung, it hops there one rung at a time. Each hop is an arrow marked × 1000 going down, to a smaller prefix, or ÷ 1000 going up. The number is written again on every rung it lands on, so you see the point move three places for each rung: 1 kΩ one rung down reads 1,000 Ω.\n\nOn the steps that offer them, three controls move it. \"Write it in\" picks the rung, from pico to giga, and you can also drag the value up or down the ladder. \"Unit\" switches between amps, volts, ohms, watts, farads and hertz, and the ladder works the same for each. \"The value, in its plain unit\" sets the amount, from 1 × 10⁻¹² to 1 × 10¹². On some steps a readout under the controls shows the value in scientific notation, such as 4.7 × 10⁻⁷ F.\n\nOn a question, the hops show no × 1000 or ÷ 1000, and the value shows ? on every rung after its start until you answer.\" (The last paragraph assumes the two canvas fixes above. If they are not applied, use: \"On a question, the number on the rung you are asked for shows ? until you answer.\" If the S unit is added (finding on card step 1), write \"amps, volts, ohms, siemens, watts, farads and hertz\".)"
+    },
+    {
+      "severity": "polish",
+      "where": "interactive.controls",
+      "problem": "The step control says max 9, but the card has 11 steps and the built page's step control runs 0 to 10 (the a1 report lists max 10).",
+      "fix": "Set interactive.controls[0].max to 10."
+    },
+    {
+      "severity": "polish",
+      "where": "interactive.numbers",
+      "problem": "The list does not match the card. [8] 'Card's opening value: 4.7 kΩ' is stale: step 1 opens on 1 Ω. [10] 'Part 2: example insulation reading, 1 MΩ' is used nowhere (already known). [11] sits in part 3, not part 2. The card's own figures 1 kΩ → 1000 Ω, 1 µF → 1000 nF, the 5 mΩ question and the value slider's range are missing.",
+      "fix": "Set [8] to {\"label\": \"Card's opening value\", \"value\": \"1 Ω\", \"kind\": \"control\"}. Delete [10]. Relabel [11] 'Part 3: example RCD rating, in milliamps'. Add {\"label\": \"1 kΩ one rung down, in ohms\", \"value\": 1000, \"kind\": \"computed\"}, {\"label\": \"1 µF one rung down, in nanofarads\", \"value\": 1000, \"kind\": \"computed\"}, {\"label\": \"Last question: example value, in milliohms\", \"value\": 5, \"kind\": \"assumed\"}, {\"label\": \"5 mΩ in ohms\", \"value\": 0.005, \"kind\": \"computed\"}, {\"label\": \"Value control, lowest to highest, in the plain unit\", \"value\": \"1 × 10⁻¹² to 1 × 10¹²\", \"kind\": \"control\"}."
+    },
+    {
+      "severity": "polish",
+      "where": "interactive.ignores",
+      "problem": "'The card shows every conversion as exact' is false. The ladder writes each number to at most three significant figures, so a value set on the log slider is rounded (4.7316 kΩ reads 4.73 kΩ). A number longer than 13 characters switches to powers of ten.",
+      "fix": "Replace 'The card shows every conversion as exact. A long decimal on a calculator may be rounded.' with 'The ladder writes each number to at most three significant figures, so a value set on the slider can be rounded. A number too long for one line is written in powers of ten instead.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 7",
+      "problem": "Engineering notation is a new idea, but it is first met inside the quiz task, and the Why is one run-on line rather than numbered steps with the expression rewritten. The ladder cannot show 10⁻⁷, so the words have to carry the move from 10⁻⁷ to 10⁻⁹.",
+      "fix": "why: '1. Make the power a multiple of three: 10⁻⁷ = 100 × 10⁻⁹.\\n2. Rewrite it: 4.7 × 10⁻⁷ F = 4.7 × 100 × 10⁻⁹ F = 470 × 10⁻⁹ F.\\n3. Read the rung: 10⁻⁹ is n, so it is 470 nF.' The task can stay as it is."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 6",
+      "problem": "The new symbol is never read out in words (CLAUDE.md: read each symbol out). The panel reads 10⁻³ aloud, but the card goes straight to 'shifts the point n places'.",
+      "fix": "text: 'How do you write 0.000 000 47 F without counting zeros? Use a power of ten. Read 10⁻⁷ as \"ten to the minus seven\". The rule: × 10ⁿ shifts the point n places right, and × 10⁻ⁿ shifts it n places left.\\n\\nA front number between 1 and 10, times a power of ten, is [[scientific notation]]: **4.7 × 10⁻⁷ F**. Slide the value and both forms change together.' Make read the same without the last sentence."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 2",
+      "problem": "Its opening question, 'Why write 4.7 kΩ, not 4700 Ω?', answers step 5's typed Now you (4.7 kΩ in ohms) three screens early. The panel's part 3 also ends 'You should get 4700 Ω', right beside that quiz.",
+      "fix": "In text and read, change 'Why write 4.7 kΩ, not 4700 Ω?' to 'Why write 4.7 kΩ, and not the long way with all its zeros?'."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 1",
+      "problem": "The words name coulombs, amps, volts and joules, and the foot adds ohms, siemens and watts. The Unit picker offers A, V, Ω, W, F and Hz: no siemens, though siemens is this lesson's part 1 and part 6 unit, while farads and hertz have not been met yet. Picking a unit only relabels '1 Ω', so the control adds little to 'units built from units'.",
+      "fix": "canvas/ladder.js line 134: change `options: ['A', 'V', 'Ω', 'W', 'F', 'Hz']` to `options: ['A', 'V', 'Ω', 'S', 'W', 'F', 'Hz']`, and add 'S' to the unit list in the file's top comment. The label is all the canvas draws, so nothing else changes. Then put siemens in whatAmILookingAt's unit list."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 10",
+      "problem": "Laid out at 1440 × 900, this card measures 858 px tall, against the laptop format's 650 px. The kit stacks the slider, the 7-way unit picker, the value slider and the readout under the picture. The foot also wraps to two lines.",
+      "fix": "controls: ['to', 'value'] (the unit was met on step 1). text: 'Put it together. Every prefix stands for a power of ten, and each rung is × 1000: down a rung multiplies the number by 1000, and up a rung divides it.\\n\\nSet any value, then take it up or down the ladder.' foot: 'A kettle sum mixes kilowatts and small resistances: the ladder keeps the zeros straight.' (This saves about 100 px. Getting under 650 px needs the kit to place controls beside the picture.)"
+    },
+    {
+      "severity": "polish",
+      "where": "practice",
+      "problem": "The pow-sci drill (app/src/js/56-drill.js line 578, shared with the maths course's Standard form) hints '× 10ⁿ moves the digits n places to the left', and its level-2 working says 'a power of −n moves the digits n places to the right'. The card and panel teach the point moving: '× 10ⁿ shifts the point n places right'. Both are correct, but Dan would see opposite directions for the same rule.",
+      "fix": "In app/src/js/56-drill.js, set the pow-sci hint to '× 10^{n} moves the point n places to the right. × 10^{−n} moves it n places to the left.' and the level-2 line to 'A power of −n moves the point n places to the left.' The same wording then reads right in the maths course too."
+    }
+  ],
+  "summary": "The ladder lands well. Each rung's × 1000 is drawn as a hop, the number is rewritten on every rung, and 'smaller pieces, so more of them' gives the why. The 30 mA RCD and 2 kΩ coil working are numbered with the expression rewritten, and every wrong option names its own misconception. The card's facts all match the verified lesson and research; nothing is invented. Two things hold it back. First, the quizzes are answered by the picture: the hop labels show × 1000 or ÷ 1000 while asking, and step 7's sliding box passes through 0.47 µF on its way to ? nF. Both are one-line fixes in canvas/ladder.js. Second, part 5 is only half on the card. Judgement on the two parts the canvas cannot draw: part 6's 0.5 mS example still teaches. Its words carry all three numbered steps, the picture shows the step the part is named for (2 kΩ → 2,000 Ω, plain units in), and the last move is the same one-rung hop he has done four times by then. Part 5 does not teach as it stands: the rule has no numbered working, no fronts and no divide example. With step 8 rewritten over its own picture (2.2 × 10³ × 10³ → 2.2 × 10⁶), the panel's worked division, its Now you and the pow-sci drill can carry the check. The ladder cannot ask a multiplication, and a made-up ask would give the answer away. whatAmILookingAt is rewritten in full above, for the page as built. Also stale: the step control max (9, should be 10), numbers and ignores. Layout: nothing clipped or overlapping. Step 10 is 858 px tall."
+}

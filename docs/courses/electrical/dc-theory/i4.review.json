@@ -1,0 +1,69 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 3,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 3",
+   "problem": "The VIR triangle is never drawn. Step 3 says 'In the VIR triangle, V sits on top, with I and R side by side. Cover the one you want', and steps 4, 6 and 11 say 'Cover I' and 'Cover R'. But the canvas shows only the loop and the graph, so there is nothing to cover. CLAUDE.md: 'Ohm\\'s law is always the VIR triangle'. Dan loves this method, and the Ohm's law lesson of the pilot module is where he will look for it.",
+   "fix": "Add a `triangle` state key to canvas/loop.js that draws the formula triangle in the side panel: {top, left, right, cover}, e.g. {top: 'V', left: 'I', right: 'R', cover: 'I'}, with a filled box over the covered letter so what is left reads as the rule. Reuse build/maths/number-for-electricians/i2.body.final.html (function triangle(cx, top, w, h, p, ca), about line 687: V on top, I and R side by side, a filled box over the covered letter so what is left reads as the rule). In i4, step 3 shows it uncovered, in place of the graph (step 2 has just shown the graph). Step 4 covers I, which needs no graph. Steps 6 and 11 cover R and I once answered, where the side panel has room. i1 (Q over I and t) and i2 (W over Q and V) reuse the same key."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 4",
+   "problem": "This gives the answer away. Explanation part 4's 'Now you' works this exact question through to its answer ('Cover I: 12 ÷ 480 = 0.025 A, which is 25 mA'). The step is tagged section 4, so the panel scrolls to that answer while the card asks it.",
+   "fix": "Ask for the coil on 6 V, so the panel's 12 V answer is a model to follow, not the answer. task: 'Now the same coil on 6 V. What current does it draw?' End `read` with that sentence. state: {V: 6, R: 480, meter: 'ammeter', ask: 'I', controls: ['V']}. answer: {value: 0.0125, unit: 'A', decimals: 4, slips: [{value: 0.05, why: 'That is the current on 24 V. 6 V is a quarter of that push, so a quarter of the current flows.'}, {value: 0.025, why: 'That is the current on 12 V. 6 V is half that push again, so half the current again.'}, {value: 80, why: 'That is 480 ÷ 6, the ohms over the volts. Cover I in the triangle: V sits over R, so I = V ÷ R = 6 ÷ 480.'}, {value: 2880, why: 'That multiplies the volts by the ohms. Cover I in the triangle: V sits over R, one over the other, so divide.'}]}. hint: 'Cover I: I = V ÷ R = 6 ÷ 480, in amps. Add mA after the number to give it in milliamps.' why: 'A quarter of the push through the same 480 Ω gives a quarter of the 50 mA. Cover I: I = 6 ÷ 480 = 0.0125 A, which is **12.5 mA**.' Keep the footnote. Add to interactive.numbers: {label: 'Card quiz: the coil on 6 V, in amps', value: 0.0125, kind: 'computed'}, {label: 'Card quiz: the coil on 6 V, in mA', value: 12.5, kind: 'computed'}."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 6",
+   "problem": "This gives the answer away. Explanation part 5, in view because the step is tagged section 5, works exactly this: '2. At 6 V: R = 6 ÷ 1.32 = 4.55 Ω.' The accept list also refuses 4.54 (6 ÷ 1.32 cut off, not rounded).",
+   "fix": "Make it a fresh 'now you' at 3 V. name: 'A cooler lamp'. task: 'At 6 V the lamp drew 1.32 A, not the 1 A half the push would give: about 4.55 Ω. Turn it down to 3 V and it draws 0.87 A. What is its resistance now?' state: {V: 3, load: 'lamp', graph: true, meter: 'both', readouts: ['R'], ask: 'R', controls: ['V']}. answer: {value: 3.45, unit: 'Ω', decimals: 2, accept: [3.44, 3.4], slips: [{value: 6, why: 'That is its resistance at 12 V, when the filament is hottest. Work it from this dot: cover R, so R = V ÷ I = 3 ÷ 0.87.'}, {value: 4.55, why: 'That is its resistance at 6 V. At 3 V the filament is cooler still, so it resists less. Cover R: R = 3 ÷ 0.87.'}, {value: 0.29, why: 'That is 0.87 ÷ 3, amps over volts: the conductance, in siemens. Ohms are volts over amps, so R = V ÷ I.'}, {value: 2.61, why: 'That multiplies the volts by the amps. Ohms are volts over amps: cover R, and V sits over I, so divide.'}]}. hint: 'Cover R in the triangle: R = V ÷ I = 3 ÷ 0.87.' why: 'Cover R: R = 3 ÷ 0.87 = **3.45 Ω**. At 6 V it was 4.55 Ω, and at 12 V 6 Ω. The cooler the filament, the lower its resistance.' The canvas's lamp sketch already gives 871 mA and an R readout of 3.45 Ω at 3 V (6 × (3/12)^0.4), so the meters agree. Add to interactive.numbers: {label: 'Lamp sketch: current at 3 V, in amps', value: 0.87, kind: 'assumed'}, {label: 'Lamp resistance at 3 V, in ohms', value: 3.45, kind: 'computed'}."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 1, card step 9, card step 11",
+   "problem": "In all three pick quizzes the right option comes first ('2 A', '0 A', 'About 1.9 A'). The same is true in i1 and i2, so the top button is always the answer.",
+   "fix": "Step 1 order: '1 A', '0.5 A', '2 A' (right), '4 A'. Step 9 order: '2 A, the other way', '0 A' (right), 'About 1.9 A, the other way'. Step 11 order: '2 A', 'About 1.9 A' (right), '0 A', 'About 0.12 A'. Keep the whys. Or use the kit-wide fix in i1's first finding (order options with pickOrder in K.lessonCard)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8",
+   "problem": "The step opens at 1 V, where the voltmeter already reads 645 mV across the diode and the ammeter 59.2 mA. So 'Turn the supply up from 1 V: next to nothing flows until about 0.7 V' is not what he sees when he arrives.",
+   "fix": "state V: 0.5 (about 0.2 mA flows there). Text: 'Turn the supply up from 0.5 V: next to nothing flows until about 0.7 V sits across the diode, then the current shoots up.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 0 and card step 2",
+   "problem": "Step 0 opens with a statement, not the explanation's everyday question. Step 2 leaves out 'rise over run', the shortcut the explanation and CLAUDE.md use for a slope.",
+   "fix": "Step 0 text starts: 'What happens to the current when you turn up the push? A 6 Ω resistor sits across a 6 V supply, and the ammeter reads 1 A.' The rest stays as it is. Step 2: 'The slope, rise over run, is amps over volts: the conductance, 1 ÷ R. Turn R up and the line gets flatter.' Change `read` to match."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7",
+   "problem": "'Why it bends' says a hotter filament causes the bend, but the canvas only shows the readout and the curve. The heating, which is the cause, is told and not shown.",
+   "fix": "If the side panel fits it, set the lamp to glow with its power on this step (the canvas's `heat` glow), so it brightens as he turns the supply up and the R readout climbs. If the heat meter clashes with the graph, add a glow-only option to canvas/loop.js."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2, card step 3, card step 10, card step 11",
+   "problem": "Layout: at the laptop width these cards are 808, 727, 920 and 839 px tall, against a ~650 px frame. The V and R sliders, the Load choice, Pause and two readouts stack in the right column, so Next and the footnote fall below the fold.",
+   "fix": "Step 10: `controls: ['V', 'load'], readouts: ['R']`. The R slider and G are not needed to compare the three graphs. Step 11: `controls: ['V', 'load']`. For steps 2 and 3, fix it in the kit: lay two sliders side by side in K.lessonCard's controls box."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "Stale: 'Resistance slider, highest, in ohms' is 48. The card's slider reaches 480 Ω. The slider limits are kind 'assumed', where they are controls.",
+   "fix": "Set that value to 480. Set the kind of the six slider-limit entries to 'control'. Add the card quiz figures from the step 4 and step 6 fixes."
+  }
+ ],
+ "summary": "This is the richest of the three lessons, and it reads well. Ohm's law comes as the straight line he has just watched, and the slope is read as conductance. The relay coil and the cold-lamp meter reading tie it to his trade. The lamp and the diode break the rule in ways the graph makes plain, and each wrong option names a real misconception. Every card claim is backed by the verified lesson. Four things block it. The VIR triangle that CLAUDE.md says Ohm's law must always use is described and 'covered' four times but never drawn. Step 4's answer (25 mA) and step 6's answer (4.55 Ω) are both worked in full in the explanation panel that sits open beside them. And every pick quiz puts the right answer first. The polish: start the diode step below turn-on, open the steps with everyday questions and say 'rise over run', show the filament heating, and make the tall control-heavy steps fit the laptop frame."
+}

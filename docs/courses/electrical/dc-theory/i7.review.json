@@ -1,0 +1,81 @@
+{
+  "scores": {
+    "idea_lands": 5,
+    "why_complete": 4,
+    "canvas_shows_cause": 3,
+    "trade_comparison_honest": 4,
+    "nothing_invented_or_absolute": 4,
+    "reads_as_pleasure": 4,
+    "broken_down_claude_way": 4,
+    "blueprint": 3
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card steps 1, 3, 7 and 9",
+      "problem": "The lesson gives the meter a 10 A fuse, but the series ammeter has no fuse in the model. It reads whatever V ÷ R gives, up to 24 A, on every step that offers both the V and R sliders (1, 3 and 9). Step 7 actively sends him there. 'Turn R down to a few ohms' at its fixed 12 V reaches 12.0 A at 1 Ω, or 10.9 A with the 0.1 Ω counted, through a meter he has just watched blow at 10 A. An electrician will ask why this fuse held. The picture contradicts the lesson's own rule.",
+      "fix": "Card only, no canvas change: step 1 controls: ['V'] (R stays 24 Ω, so at most 1 A). Step 3 controls: ['V'] (the voltmeter and ammeter both follow V). Step 7 state V: 6 in place of 12, controls unchanged ['R', 'burden']: 6 ÷ 24 = 250 mA against 6 ÷ 24.1 = 249 mA, and at 1 Ω 6.00 A against 5.45 A, a clear gap that stays under the fuse. Step 9 controls: ['meter', 'burden'] (12 V on 24 Ω, so 0.5 A in series; the across-supply choice still shows the fuse blow). No step's words change. Add {\"label\": \"Loading step: battery, in V\", \"value\": 6, \"kind\": \"control\"} to interactive.numbers. If the V and R sliders must stay, the alternative is a canvas change instead: an opt-in LESSON.fuse that blows the series ammeter's fuse above 10 A."
+    },
+    {
+      "severity": "blocking",
+      "where": "card steps 4 and 10",
+      "problem": "The fuse now holds while the question is open, as rebuilt: both quiz frames show it whole, and after Why? it blows. But the line under the loop still prints '12.0 V ÷ 0.1 Ω = ?, fuse 10 A' (24.0 V on step 10) before he answers. That is step 1 of each Why and step 4's hint, shown up front. It defeats step 4's slips (12 × 0.1, the 0.5 A loop current) and every wrong option on step 10 ('None: it reads 24 V', the 12 V figure, '10 A, the most the fuse allows'). The held fuse is also drawn 'hot' in amber (--k-fill2), the colour of the ? box, which hints at an overload and reads as part of the question.",
+      "fix": "canvas/loop.js, the ammeter-across-supply block (only i7 and demo-loop use it). (1) Line 435: change `(blown ? ' blown' : playing ? ' hot' : '')` to `(blown ? ' blown' : playing && !ask ? ' hot' : '')`. (2) Line 446: change `si(Math.abs(p.V), 'V') + ' ÷ ' + num(RA) + ' Ω = ' + (ask === 'I' ? '?' : si(surgeOf(p.V), 'A')) + ', fuse ' + num(FUSE) + ' A');` to `(ask === 'I' ? 'fuse ' + num(FUSE) + ' A' : si(Math.abs(p.V), 'V') + ' ÷ ' + num(RA) + ' Ω = ' + si(surgeOf(p.V), 'A') + ', fuse ' + num(FUSE) + ' A'));`. Once answered, the full sum, the surge and the blown fuse show as now. Rebuild i7."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 3",
+      "problem": "'12 ÷ 10 MΩ = 1.2 µA' puts a prefixed value straight into the sum. Lesson i3 has just taught 'turn every value into its plain unit first', and warned that skipping it is a thousand times out. The card gives no working for the jump to µA. The panel uses a mega-to-micro swap; the practice worked example does it the plain way (24 ÷ 10,000,000 = 2.4 µA).",
+      "fix": "text: 'How do you read the push across a part? Compare its two sides. A voltmeter goes **in parallel**: one probe each side, with nothing broken.\\n\\nAny current it takes comes from the circuit, so it needs a very large resistance. Say 10 MΩ: across 12 V it takes I = 12 ÷ 10,000,000 = 0.0000012 A, which is **1.2 µA**. The ammeter still reads 500 mA.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 6",
+      "problem": "The why skips a step the panel has: 'R is V ÷ I, so it needs a current'. Without it, 'it pushes a small current of its own' has no reason. The picture also leaves the resistor joined at both ends, while the foot says 'disconnect one end of the part'. It is right here, because with the supply out the loop is open and nothing sits across the resistor, but the card does not say so.",
+      "fix": "text: 'How does a meter read resistance with nothing driving a current? R is V ÷ I, so it needs a current: it pushes a small one of its own. A live supply would add a push the meter knows nothing about.\\n\\nThe rule: **measure resistance dead**, and isolate the part. Parts in parallel give its current another way round, so it reads low.' foot: 'Here the supply is out, so nothing else sits across the resistor. On a job, prove dead and disconnect one end first.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 9",
+      "problem": "The kettle line drops the meter. The panel settles the kettle with 'a voltmeter across each would show the element taking almost all the volts'. The card just asserts that 'the element takes almost all the volts', so in a meter lesson it reads as a stray fact.",
+      "fix": "text: 'Put it together: **volts across, amps in line, ohms dead**. A reading is honest when the meter barely changes the circuit. Try each meter.\\n\\nThat settles the kettle. Its flex and element carry the same current. A voltmeter across each would show the element taking almost all the volts, so P = VI puts almost all the heat there.' read: the same without 'Try each meter.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 8",
+      "problem": "No foot, so the foot line is blank. The task's 1.5 V cell and 1 Ω resistor are example values but are not named as such.",
+      "fix": "foot: 'A 1.5 V cell and a 1 Ω resistor are example values; the meter is the same say 0.1 Ω.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 1",
+      "problem": "Steps 1, 2, 4, 8 and 10 say 'Cover I', some of them more than once, but the VIR triangle is never in sight (CLAUDE.md: Ohm's law is always the VIR triangle). The loop canvas has just gained a triangle side panel (state `triangle`, `cover`).",
+      "fix": "On step 1, the explore step that first says 'Cover I', add to state: triangle: 'VIR', cover: 'I'. Never on a quiz step, where it would show the method before he answers. Rebuild and check the loop still reads with the side panel beside it."
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 1, 3, 7 and 9 (layout)",
+      "problem": "Laid out at 1440 × 900, the card measures 727 px on steps 1 and 3, 678 px on step 7 and 1001 px on step 9, against the laptop format's 650 px. Step 9's Next button falls below the fold on an 800 to 900 px screen. The kit stacks every slider, the 7-way meter choice and the toggle under the picture. Nothing is clipped or overlapping.",
+      "fix": "The blocking fix for steps 1, 3 and 9 also drops sliders: steps 1 and 3 fall to about 612 px, and step 9 to about 770 px. Step 9 stays over 650 px unless the kit puts controls beside the picture."
+    },
+    {
+      "severity": "polish",
+      "where": "interactive.numbers",
+      "problem": "[32] 'a fraction of a milliohm' is no longer in the text (already known). [22] and [23] 'Error readout ... 0.4 %' and '... 9.1 %' describe an error readout the canvas does not have (the a1 report flagged the missing meterError output, and it was dropped). [16] reads as 'the error is 0.5 %', but it is 0.41 %. The card's own figures 498 mA, the 24 V supply, 240 A and '24 times the fuse' are missing.",
+      "fix": "Delete [22], [23] and [32]. Relabel [16] 'Error with the 0.1 ohm meter in the 24 ohm loop: reads low by less than, in %'. Add {\"label\": \"Ammeter with its 0.1 Ω in the 24 ohm loop, in mA\", \"value\": 498, \"kind\": \"computed\"}, {\"label\": \"Lead-left-in-A question: supply, in V\", \"value\": 24, \"kind\": \"assumed\"}, {\"label\": \"Ammeter across the 24 V supply, in A\", \"value\": 240, \"kind\": \"computed\"}, {\"label\": \"240 A against the 10 A fuse, times\", \"value\": 24, \"kind\": \"computed\"}."
+    },
+    {
+      "severity": "polish",
+      "where": "interactive.whatAmILookingAt",
+      "problem": "The known 'microamps' slip is no longer there. The text now reads 'the 1.2 µA a 10 MΩ meter would take', which matches card step 3 and explain part 2 (12 V ÷ 10 MΩ), and no 0.15 µA figure appears anywhere in i7, so nothing to change there. What is missing is the rebuilt behaviour: the fuse holding on a question. The meter choice also offers None and Two ammeters, not only 'these places'.",
+      "fix": "Replace its last paragraph, 'Near the end, a heat meter shows the resistor's power, P = VI, and a meter choice moves the meter to any of these places. On a question, the reading it asks for shows ? until you answer.', with: 'Near the end, a heat meter shows the resistor's power, P = VI, and a meter choice moves the meter to any of these places, takes it out, or puts in two ammeters that read the same. On a question, the reading it asks for shows ? until you answer. Across the battery, the fuse holds while the question is open and the line underneath shows only its 10 A rating; once you answer, the surge shows and the fuse blows.' (The last clause assumes the steps 4 and 10 canvas fix.)"
+    },
+    {
+      "severity": "polish",
+      "where": "interactive.ignores",
+      "problem": "'The battery is drawn as a steady 12 V' is stale: the battery control runs 1.5 to 24 V, and step 10 uses 24 V.",
+      "fix": "Replace 'The battery is drawn as a steady 12 V that can deliver any current, so the short across it reaches 120 A at once.' with 'The battery is drawn as a steady supply that can deliver any current, so the short across it reaches V ÷ 0.1 Ω at once: 120 A from 12 V.'"
+    }
+  ],
+  "summary": "A strong lesson. Series, parallel and dead are each one screen with an everyday question and a plain rule. Loading is predicted (498 mA) before it is named, and the fuse blowing across the battery is vivid. Every wrong option names its misconception in plain physics, the typed slips are the real ones, the 0.1 Ω, 10 MΩ and 10 A are named as 'say' values, and the card's words agree with the verified lesson and research. Step 10's 24 V and 240 A are computed from the shown rule with the 24 V named in the task. The rebuild works: the misplaced ammeter's fuse holds on steps 4 and 10 while the question is open, then blows after Why?. Two things block it. First, the series ammeter can show 12 to 24 A through its '10 A fuse' on steps 1, 3, 7 and 9, and step 7 tells him to go there. Card-only fix: fewer sliders and 6 V on step 7. Second, the sum line under the loop prints 'V ÷ 0.1 Ω = ?' during the questions, and the held fuse glows amber. Two one-line canvas fixes. The last step returns to section 3 after section 5. That is deliberate (a closing mixed question whose rule lives in part 3), so I left it. Layout: nothing clipped or overlapping, but step 9 is 1001 px tall."
+}

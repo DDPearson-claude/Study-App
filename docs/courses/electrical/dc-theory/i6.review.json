@@ -1,0 +1,75 @@
+{
+  "scores": {
+    "idea_lands": 5,
+    "why_complete": 4,
+    "canvas_shows_cause": 4,
+    "trade_comparison_honest": 5,
+    "nothing_invented_or_absolute": 5,
+    "reads_as_a_pleasure": 4,
+    "broken_down_the_claude_md_way": 4,
+    "blueprint": 4
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card step 9",
+      "problem": "The picture gives away the working. While η shows ?, the efficiency view still prints 'Pout ÷ Pin = 1,700 W ÷ 2,000 W' right under it. He only has to press divide. The step's main slip, 118% from dividing the wrong way up, can never happen.",
+      "fix": "In canvas/energy.js drawFlow, hide that line while η is asked: change `if (ask !== 'Pout' && ask !== 'loss') add(g, 'text', { class: 't', x: 20, y: 60 }, 'Pout ÷ Pin = ' ...` to `if (ask !== 'Pout' && ask !== 'loss' && ask !== 'eta') add(...)`. The line still shows on step 8, where it serves as the worked example, and comes back once he answers."
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 5",
+      "problem": "The question tests turning 30 minutes into hours, and its slips are 60 (30 h) and 0.6 (0.3 h). The canvas answers that part first: the clock reads '0.50 h / 30 min', and the held time slider reads '0.50 h, 30 min'. All that is left is 2 × 0.5.",
+      "fix": "state.controls: ['P'] (hide the time slider on this step). In canvas/energy.js drawMeter, while ask === 'E' and the time is under an hour, write the clock in minutes only: `var minsOnly = ask === 'E' && shown > 0 && shown < 1;` then the 'tb' label at y 166 becomes `minsOnly ? K.fmt(shown * 60, { decimals: 0 }) + ' min' : K.fmt(shown, { decimals: 2 }) + ' h'`, and the 'min' line at y 188 is drawn only `if (!minsOnly && shown > 0 && shown < 1)`. Step 2 then shows '6 min', which its question already states."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 8",
+      "problem": "Part 4 with the bulb in a footnote: the pump motor teaches it well enough, and for Dan it is the better case. The split view shows where the power goes. The rule is plain. The quiz's slips are the real mistakes (wrong way up, the waste share, the decimal). The motor also carries into part 5 and the bill. Two things are lost. First, the panel beside him states part 4 in energy (η = useful energy out ÷ energy in, with a bulb given 200 J). The card jumps straight to power, and the reason that is allowed (the same time cancels) never appears on the card. Second, the footnote is a bare aside about a bulb under a picture of a motor, with none of the bulb's numbers, so the 14% contrast with the motor's 85% is gone.",
+      "fix": "text (and read without the last sentence): 'Of the energy you put in, how much does the job you wanted? That share is the [[efficiency]], η, the Greek letter eta. The rest is wasted, usually as heat.\\n\\nThe rule: `η = useful out ÷ in`, times 100 for a percentage. It works in joules or in watts, as both are counted over the same time. Change η and watch the split.' foot: 'A filament bulb is far worse: given 200 J, it turns only 28 J into light. 28 ÷ 200 = 14%, and the other 172 J is wasted, mostly as heat.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 1",
+      "problem": "The meter shows kWh and '1 kWh = 3.6 MJ' from the first step, three steps before the kilowatt-hour is explained. The words only talk about joules, and the joules box says 'the same energy' without saying the same as what.",
+      "fix": "Second paragraph of text: 'Say it is a 3 kW kettle. Change its power or its time, then run the clock. The meter counts the energy in kWh, the unit on a bill, and the box below counts it in joules.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 3",
+      "problem": "Worked step 2 drops the unit off the 3000 W when it writes the expression again: 'E = 3000 × 180 s'.",
+      "fix": "'2. Turn minutes into seconds: E = 3000 W × 180 s.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 7",
+      "problem": "The cost answer has no unit by the box. An electrician asked for pounds will type '£2', and the kit reads that as unreadable ('Type a number, like 12.5.'). The same applies to step 12.",
+      "fix": "Give both typed answers a label: answer.label: 'In pounds: type just the number, like 3.75'."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 12",
+      "problem": "The foot reads as if the 2 hours were part of a tariff: 'The 2 hours and the 25p per kWh are practice figures, not a real tariff.'",
+      "fix": "foot: 'The 2 hours are an example, and 25p per kWh is a practice price, not a real tariff.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 1",
+      "problem": "Layout on steps 1 to 5, the meter view with no bill. The supply, meter, load and clock strip fills only the top third of the figure. About 150 px of blank space follows before the controls, on the sheet and on the 1280 px laptop shot (i6.a3-1280-light.png). It looks unfinished next to the full i5 loop.",
+      "fix": "In canvas/energy.js drawMeter, when !s.bill, draw the strip about 100 units lower (wrap it in a <g transform=\"translate(0,100)\">) so it sits mid-figure, or crop the svg viewBox to the strip's height in that case so the controls rise under it."
+    },
+    {
+      "severity": "polish",
+      "where": "interactive.numbers",
+      "problem": "These entries are stale or missing. numbers[0] says 10 steps, but the card has 12. The time control (0 to 4 h in 0.05 h steps) and the price control (10p to 60p) are not listed.",
+      "fix": "Set numbers[0].value to 12. Add {label: 'Time control, lowest, in hours', value: 0, kind: 'control'}, {label: 'Time control, highest, in hours', value: 4, kind: 'control'}, {label: 'Time control step, in hours (3 minutes)', value: 0.05, kind: 'control'}, {label: 'Price control, lowest, in pence per kWh', value: 10, kind: 'control'} and {label: 'Price control, highest, in pence per kWh', value: 60, kind: 'control'}."
+    },
+    {
+      "severity": "polish",
+      "where": "interactive.whatAmILookingAt",
+      "problem": "The time range is vague and the price range is missing.",
+      "fix": "Replace 'A time control sets how long it runs, from a few minutes to a few hours.' with 'A time control sets how long it runs, from 0 to 4 hours in 3-minute steps.' Replace 'which opens at 25p' with 'which runs from 10p to 60p and opens at 25p'."
+    }
+  ],
+  "summary": "A clear, well-paced lesson. Energy is power kept up for a time. The kWh is the bill's bigger lump. Cost is kWh times the price. Efficiency is the useful share. Each part gets an everyday question, a plain rule, numbered steps with the expression written again, and a typed \"now you\". The last question mixes the meter and efficiency: price the input, not the shaft output. The steps reach all five parts in order, and every wrong option names its mistake. Two quizzes are given away by the picture. Step 9 prints 'Pout ÷ Pin = 1,700 W ÷ 2,000 W' under the asked η. Step 5 shows 30 min as 0.50 h, which is the very conversion it tests. Both are small canvas fixes. On part 4 with the bulb only in a footnote: it still teaches the idea. The pump motor shows the cause (the power in splitting into shaft and heat). It is the efficiency case an electrician meets, and it carries into part 5 and the bill. The card should add one line that efficiency works the same in joules or watts, because the same time cancels. That matches the panel's energy wording. The footnote should carry the bulb's numbers (28 J of 200 J, 14%), so the card meets the panel's worked example and keeps the contrast with the motor's 85%. Polish: kWh on the meter before it is taught. A dropped unit on step 3. Unit-less pound answers that reject '£2'. A clumsy step-12 footnote. Blank space under the meter strip on steps 1 to 5. Stale interactive.numbers (10 steps, missing time and price ranges). No clipping or overlap. The ? is on the meter register, the bill total and η each time. Step numbers in findings are as the card shows them (\"Step N of 12\", STEPS index N-1)."
+}

@@ -1,0 +1,75 @@
+{
+  "scores": {
+    "idea_lands": 5,
+    "why_complete": 4,
+    "canvas_shows_cause": 4,
+    "trade_comparison_honest": 5,
+    "nothing_invented_or_absolute": 4,
+    "reads_as_a_pleasure": 4,
+    "broken_down_the_claude_md_way": 4,
+    "blueprint": 4
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card step 9",
+      "problem": "The quiz is answered before he sees it. Step 1 already tells him \"the flex stays cool while the element boils the water\", so \"Which one turns more power into heat?\" has only one option that fits what he was told, and the other two contradict it. The puzzle is why, not which, and the card never asks why.",
+      "fix": "Ask why, with the reasons as the options. task: 'Back to the kettle. Its flex and its element carry the same 13 A. So why does the element boil the water while the flex stays cool?' options: [ {label: 'The element has far more resistance, so more of the push is spent crossing it', right: true, why: 'Right. Each coulomb gives up more energy crossing a bigger resistance. Same current, so the heat goes with the resistance: P = I²R.'}, {label: 'The element uses up most of the current, so little is left for the flex', why: 'That treats the current as getting used up on the way round. The same current flows through every part of one loop, out along one core and back along the other. Every charge comes back round; only its energy is handed on.'}, {label: 'They make the same heat, but the flex spreads it along its length', why: 'Same current, yes, but not the same heat. Each coulomb gives up more energy crossing a bigger resistance, because more of the voltage is spent there: V = IR. The flex does spread its heat out, but it makes far less to begin with.'} ]. why: 'In one loop the current is the same everywhere. Each coulomb gives up more energy crossing a bigger resistance, because more of the push is spent there: V = IR. So with P = I²R, the same I means the heat goes with R, and the element's 17.6 Ω is far bigger than the flex's.' Keep state and foot."
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 7",
+      "problem": "The footnote gives the answer away: \"The heat bar is full at 96 W\" sits under a question whose right option is 96 W.",
+      "fix": "foot: 'The resistor is drawn holding its 6 Ω as it warms; a real one drifts a little.' Move the bar note to step 8's foot (see the step 8 finding)."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 1",
+      "problem": "At 230 V across 17.63 Ω the heat bar and the glow are both far past their 96 W scale, so they stay full until the supply is below about 41 V. \"Turn the supply down and watch it fall\" then shows nothing moving but the number for most of the slider, which looks broken. The 230 V cell also stands for mains without a word, and an electrician will notice a 230 V cell.",
+      "fix": "Last sentence of text: 'Turn the supply down and watch the watts fall: the bar is off its scale until you turn it right down.' foot: 'The cell stands in for the 230 V supply. Power is how fast, energy how much: 3 kW is 3000 joules every second.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 6",
+      "problem": "The words say \"the more watts on the heat meter, the brighter it glows\", but controls is [] so he cannot try it, and at 24 W the glow is faint.",
+      "fix": "state.controls: ['V']. Second paragraph of text: 'That is why the resistor glows. Turn the supply up: the more watts on the heat meter, the brighter it glows.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 8",
+      "problem": "It leads with the substitution (\"Swap V for IR in P = VI and you get P = I²R\") and lets the rule follow from it. CLAUDE.md says to state the rule as a rule to remember, with at most one short sentence of why, then show it on the example's own terms. The card never works P = I²R on the loop it shows (4 A, 6 Ω).",
+      "fix": "text: 'Two more rules to remember, for a resistor: `P = I²R`, current squared times resistance, and `P = V²/R`, voltage squared over resistance. Each is just P = VI with V = IR swapped in.\\n\\nThey are not triangles: a squared term cannot sit alone in a corner. On the loop now: P = I²R = 4 × 4 × 6 = **96 W**, as on the meter.' foot: 'P = V²/R agrees: 24 × 24 ÷ 6 = 96 W. The heat bar is full here; past it the reading climbs on.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 11",
+      "problem": "\"Turn R down and the heat climbs\" on a live 12 V, 6 Ω loop invites him to set 3 Ω and read about 48 W. The very next step asks what 12 V across 3 Ω gives, so he may have read the answer off the meter before he predicts it.",
+      "fix": "Second paragraph of text (and read): 'Then watch what stays fixed. In one loop it is the current, so the part with more resistance makes more heat. Across a fixed supply it is the voltage: turn R up and less current flows, so the heat falls. One rule, two cases.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 12",
+      "problem": "The foot \"The supply holds its voltage whatever current it gives\" is stated as a fact. It is the canvas's assumption, and a real supply sags under load.",
+      "fix": "foot: 'The cell is drawn perfect: it holds its voltage whatever current it gives.'"
+    },
+    {
+      "severity": "polish",
+      "where": "interactive.numbers",
+      "problem": "These entries are stale against the card. [2] gives the supply slider's highest as 24 V, but the card's is 230 V. [7] gives the resistance step as 1 Ω, but the card's is 0.01 Ω. The kettle's element resistance and current that the card shows (17.6 Ω, 13.0 A, 3.00 kW) are not listed.",
+      "fix": "Set numbers[2].value to 230 and numbers[7].value to 0.01. Add {label: 'Kettle element resistance, 230 × 230 ÷ 3000, in ohms', value: 17.63, kind: 'computed'}, {label: 'Kettle current on the loop, 230 ÷ 17.63, in amps', value: 13.0, kind: 'computed'} and {label: 'Kettle element heat on the loop, in watts', value: 3000, kind: 'computed'}."
+    },
+    {
+      "severity": "polish",
+      "where": "practice",
+      "problem": "The Practice tab's ee-power drill asks for a heater element's resistance from its kW and volts (R = V² ÷ P). Neither the explanation nor practice.text states that rule. The card only shows it once, in the step 9 footnote.",
+      "fix": "Add to practice.text after the P = V²/R bullet: '- Know P and V, and want a heater element's resistance? Turn P = V²/R round: R = V² ÷ P. The 3 kW kettle on 230 V: 230 × 230 ÷ 3000 = 17.6 Ω.'"
+    },
+    {
+      "severity": "polish",
+      "where": "practice",
+      "problem": "This is in app/src/js/56-drill.js (skill 'ee-power'), outside the lesson files. Levels 1 and 3 pick 400 V and 440 V (and 115 V) and set 'A load on 440 V draws X A. Find its power' or 'A 7.5 kW load runs on 440 V. Find its current', answered with P = VI. To a submariner 440 V and 115 V mean the boat's three-phase AC, where P = VI does not hold (√3 and power factor), so 17.05 A for a 7.5 kW 440 V load would be wrong for the supply he works on.",
+      "fix": "In ee-power, pick V from [12, 24, 110, 230] only, and word level 1 as 'A heating element on V V draws I A' and level 3 as 'A P kW heater runs on V V' (the lesson's own case: a plain heating element on 230 V). Leave 440 V and 115 V for the AC modules."
+    }
+  ],
+  "summary": "A strong lesson. P = VI is built from what he already has: a volt is a joule per coulomb and an amp is a coulomb per second, so their product is joules per second. That comes before any formula. The steps run through all six parts in order. Every wrong option names a real misconception. The kettle and the flex give the lesson a hook and a payoff that an electrician will recognise. Two quiz steps give the answer away. Step 9 asks which part heats more, which step 1 has already told him, so it should ask why. Step 7's footnote names the 96 W answer. Smaller points: the heat bar and glow are far off scale at 230 V on step 1. Step 6 says turn it up with no control to turn. Step 8 leads with the substitution and never works P = I²R on the loop. Step 11 lets him read step 12's answer off the meter first. Step 12's footnote states the ideal cell as fact. interactive.numbers keeps the old 24 V and 1 Ω slider limits. Outside the lesson, the ee-power drill uses 400 V and 440 V loads with P = VI, which is wrong for the three-phase supplies those voltages mean to him. No clipping or overlap on any step. The ? is on the heat meter or the lamp tag each time, and the meters are hidden where they would give the answer. Step numbers in findings are as the card shows them (\"Step N of 12\", STEPS index N-1)."
+}
