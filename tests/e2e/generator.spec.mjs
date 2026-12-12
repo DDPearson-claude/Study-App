@@ -518,7 +518,7 @@ await test('Electrical engineering: a topic per module, Modules 2 to 4 among the
   }));
   eq(menu.sets, ['false', 'false', 'false', 'true'], 'the link opens Electrical engineering');
   eq(menu.topics, ['Module 1: DC theory', 'Module 2: DC networks', 'Module 3: Electromagnetism', 'Module 4: AC fundamentals'], 'a topic per module, in order');
-  eq(menu.counts, ['All 9 skills', 'All 7 skills', 'All 8 skills', 'All 7 skills'], 'each module says how many skills it holds');
+  eq(menu.counts, ['All 9 skills', 'All 7 skills', 'All 9 skills', 'All 7 skills'], 'each module says how many skills it holds');
   eq(menu.ticked, true, 'every module ticked to start');
   await noSideways(app, 'ee menu');
   await shot(app, 'ee-menu-360-light');

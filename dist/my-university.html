@@ -3482,7 +3482,7 @@ a.lw-lesson:hover { background: var(--sunk); }
 // ---- src/js/00-core.js ----
 // Core helpers shared by every module. See docs/ARCHITECTURE.md section 3.
 var U = (window.U = window.U || {});
-U.BUILD = "2026-12-12-33ff7af";
+U.BUILD = "2026-12-12-07aca42";
 // ---------- switches ----------
 // U.flags.puzzleBox: the puzzle box (60-today.js): Today's box, review sessions (#/review), the
 // Library's and a course page's puzzle rows, the finish screen's puzzle line, the daily review
@@ -20487,48 +20487,62 @@ U.interactive = (function () {
     return number('A conductor ' + num(l) + ' m long moves at right angles through a field of ' + num(B) + ' T. How fast must it move to induce ' + num(e) + ' V?' + dpNote(2), v, { dp: 2, unit: 'm/s', v: 'v', g: { e: e, B: B, l: l } },
       ['Turn the rule round: v = e ' + DIV + ' (B ' + TIMES + ' l).', 'Multiply B by l: ' + num(B) + ' ' + TIMES + ' ' + num(l) + ' = ' + num(B * l) + '.', 'Divide: ' + num(e) + ' ' + DIV + ' ' + num(B * l) + ' = ' + num(v, 2) + ' m/s.']);
   });
+  // Energy in a coil: the problems ee-stored-coil (lesson 5, before capacitors) and ee-stored share.
+  var lRule = 'Use the rule E = ½LI²: square the current, multiply by the inductance, then halve it.';
+  function coilH(R) {
+    var Lh = R.pick([0.1, 0.2, 0.4, 0.5, 1, 2, 5]), I = R.int(1, 10), E = 0.5 * Lh * I * I;
+    return number('A ' + num(Lh) + ' H coil carries ' + I + ' A. How much energy is stored in its magnetic field?', E, { unit: 'J', v: 'EL', g: { L: Lh, I: I } },
+      [lRule, 'Square the current: ' + I + '² = ' + (I * I) + '.', 'Multiply by the inductance: ' + (I * I) + ' ' + TIMES + ' ' + num(Lh) + ' = ' + num(I * I * Lh) + '.', 'Halve it: ' + num(I * I * Lh) + ' ' + DIV + ' 2 = ' + num(E) + ' J.']);
+  }
+  function coilMH(R) {
+    var mH = R.pick([10, 20, 47, 50, 100, 150, 220, 470]), I = R.int(1, 20) / 2, E = 0.5 * mH * I * I;
+    return number('A ' + mH + ' mH inductor carries ' + num(I) + ' A. How much energy is stored in it, in mJ?' + dpNote(2), E, { dp: 2, unit: 'mJ', v: 'EL', g: { L: mH / 1000, I: I } },
+      [lRule + ' Keep L in mH: mH times amps squared gives mJ.', 'Square the current: ' + num(I) + '² = ' + num(I * I) + '.', 'Multiply by the inductance: ' + num(I * I) + ' ' + TIMES + ' ' + mH + ' = ' + num(I * I * mH) + '.', 'Halve it: ' + num(I * I * mH) + ' ' + DIV + ' 2 = ' + num(E, 2) + ' mJ.']);
+  }
+  function coilIL(R) {
+    var mh = R.pick([20, 50, 100, 150, 200, 250, 400, 500]), mJ = R.int(2, 80) * 5, x = 2 * mJ / mh, I = Math.sqrt(x);
+    return number('A ' + mh + ' mH coil stores ' + mJ + ' mJ. What current flows in it?' + dpNote(2), I, { dp: 2, unit: 'A', v: 'IL', g: { E: mJ / 1000, L: mh / 1000 } },
+      ['Turn the rule round: I = ' + ROOT + '(2E ' + DIV + ' L).', 'Double the energy: 2 ' + TIMES + ' ' + mJ + ' = ' + (2 * mJ) + '.', 'Divide by the inductance: ' + (2 * mJ) + ' ' + DIV + ' ' + mh + ' = ' + num(x, 6) + '. mJ ' + DIV + ' mH gives amps squared.',
+        'Take the square root: ' + ROOT + num(x, 6) + ' = ' + num(I, 2) + ' A.']);
+  }
+  // The relay coil switched off with a diode across it: its stored energy turns to heat in the coil
+  // and the diode as the current dies away (most of it in the coil's own resistance).
+  function coilKick(R) {
+    var Lh = R.pick([0.2, 0.4, 0.5, 0.8, 1, 1.2, 1.5, 2]), mA = R.pick([50, 80, 100, 120, 150, 200, 250, 300]), Ia = mA / 1000, E = 0.5 * Lh * Ia * Ia * 1000;
+    return number('A relay coil of ' + num(Lh) + ' H, with a diode across it, carries ' + mA + ' mA when it is switched off. How much energy turns to heat in the coil and the diode as its current dies away, in mJ?' + dpNote(2), E, { dp: 2, unit: 'mJ', v: 'EL', g: { L: Lh, I: Ia } },
+      ['Turn mA into A. Going up a rung, divide by 1000: ' + mA + ' ' + DIV + ' 1000 = ' + num(Ia) + ' A.', lRule, 'Square the current: ' + num(Ia) + '² = ' + num(Ia * Ia) + '.',
+        'Multiply by the inductance and halve it: ' + num(Ia * Ia) + ' ' + TIMES + ' ' + num(Lh) + ' ' + DIV + ' 2 = ' + num(E / 1000, 6) + ' J.', 'Turn J into mJ. Going down a rung, multiply by 1000: ' + num(E, 2) + ' mJ.']);
+  }
+  skill('ee-em', 'ee-stored-coil', 'Energy stored in a coil', { calc: true, hint: formula('E = ½LI².  mH ' + TIMES + ' A² gives mJ') }, function (L, R) {
+    if (L === 1) return coilH(R);
+    if (L === 2) return coilMH(R);
+    return R.bool() ? coilIL(R) : coilKick(R);
+  });
   skill('ee-em', 'ee-stored', 'Energy stored in a coil or a capacitor', { calc: true, hint: formula('A coil: E = ½LI².  A capacitor: E = ½CV².  mH ' + TIMES + ' A² gives mJ; ' + MU + 'F ' + TIMES + ' V² gives ' + MU + 'J') }, function (L, R) {
-    var Lh, I, C, V, E;
-    var lRule = 'Use the rule E = ½LI²: square the current, multiply by the inductance, then halve it.';
+    var I, C, V, E;
     var cRule = 'Use the rule E = ½CV²: square the voltage, multiply by the capacitance, then halve it.';
     if (L === 1) {
-      if (R.bool()) {
-        Lh = R.pick([0.1, 0.2, 0.4, 0.5, 1, 2, 5]); I = R.int(1, 10); E = 0.5 * Lh * I * I;
-        return number('A ' + num(Lh) + ' H coil carries ' + I + ' A. How much energy is stored in its magnetic field?', E, { unit: 'J', v: 'EL', g: { L: Lh, I: I } },
-          [lRule, 'Square the current: ' + I + '² = ' + (I * I) + '.', 'Multiply by the inductance: ' + (I * I) + ' ' + TIMES + ' ' + num(Lh) + ' = ' + num(I * I * Lh) + '.', 'Halve it: ' + num(I * I * Lh) + ' ' + DIV + ' 2 = ' + num(E) + ' J.']);
-      }
+      if (R.bool()) return coilH(R);
       C = R.pick([10, 22, 47, 100, 220, 470]); V = R.pick([5, 6, 9, 10, 12, 24]); E = C * V * V / 2;
       return number('A ' + C + ' ' + MU + 'F capacitor is charged to ' + V + ' V. How much energy does it hold, in ' + MU + 'J?', E, { unit: MU + 'J', v: 'EC', g: { C: C * 1e-6, V: V } },
         [cRule, 'Square the voltage: ' + V + '² = ' + (V * V) + '.', 'Multiply by the capacitance in ' + MU + 'F: ' + (V * V) + ' ' + TIMES + ' ' + C + ' = ' + (V * V * C) + '. ' + MU + 'F times volts squared gives ' + MU + 'J.', 'Halve it: ' + (V * V * C) + ' ' + DIV + ' 2 = ' + num(E) + ' ' + MU + 'J.']);
     }
     if (L === 2) {
-      if (R.bool()) {
-        var mH = R.pick([10, 20, 47, 50, 100, 150, 220, 470]); I = R.int(1, 20) / 2; E = 0.5 * mH * I * I;
-        return number('A ' + mH + ' mH inductor carries ' + num(I) + ' A. How much energy is stored in it, in mJ?' + dpNote(2), E, { dp: 2, unit: 'mJ', v: 'EL', g: { L: mH / 1000, I: I } },
-          [lRule + ' Keep L in mH: mH times amps squared gives mJ.', 'Square the current: ' + num(I) + '² = ' + num(I * I) + '.', 'Multiply by the inductance: ' + num(I * I) + ' ' + TIMES + ' ' + mH + ' = ' + num(I * I * mH) + '.', 'Halve it: ' + num(I * I * mH) + ' ' + DIV + ' 2 = ' + num(E, 2) + ' mJ.']);
-      }
+      if (R.bool()) return coilMH(R);
       C = R.pick([100, 220, 330, 470, 680, 1000, 2200]); V = R.pick([48, 110, 230]); var Cf = C / 1e6; E = 0.5 * Cf * V * V;
       return number('A ' + C + ' ' + MU + 'F capacitor is charged to ' + V + ' V. How much energy does it hold, in joules?' + dpNote(2), E, { dp: 2, unit: 'J', v: 'EC', g: { C: Cf, V: V } },
         ['Turn ' + MU + 'F into F. F is two rungs up the ladder, so divide by 1 000 000: ' + C + ' ' + DIV + ' 1 000 000 = ' + num(Cf) + ' F.', cRule, 'Square the voltage: ' + V + '² = ' + (V * V) + '.',
           'Multiply by the capacitance: ' + (V * V) + ' ' + TIMES + ' ' + num(Cf) + ' = ' + num(V * V * Cf) + '.', 'Halve it: ' + num(V * V * Cf) + ' ' + DIV + ' 2 = ' + num(E, 2) + ' J.']);
     }
     var w = R.pick(['IL', 'VC', 'kick']);
-    if (w === 'IL') {
-      var mh = R.pick([20, 50, 100, 150, 200, 250, 400, 500]), mJ = R.int(2, 80) * 5, x = 2 * mJ / mh; I = Math.sqrt(x);
-      return number('A ' + mh + ' mH coil stores ' + mJ + ' mJ. What current flows in it?' + dpNote(2), I, { dp: 2, unit: 'A', v: 'IL', g: { E: mJ / 1000, L: mh / 1000 } },
-        ['Turn the rule round: I = ' + ROOT + '(2E ' + DIV + ' L).', 'Double the energy: 2 ' + TIMES + ' ' + mJ + ' = ' + (2 * mJ) + '.', 'Divide by the inductance: ' + (2 * mJ) + ' ' + DIV + ' ' + mh + ' = ' + num(x, 6) + '. mJ ' + DIV + ' mH gives amps squared.',
-          'Take the square root: ' + ROOT + num(x, 6) + ' = ' + num(I, 2) + ' A.']);
-    }
+    if (w === 'IL') return coilIL(R);
     if (w === 'VC') {
       C = R.pick([100, 220, 470, 1000, 2200, 4700]); var Ej = R.int(1, 40) / 2, Cf3 = C / 1e6, y = 2 * Ej / Cf3; V = Math.sqrt(y);
       return number('A ' + C + ' ' + MU + 'F capacitor holds ' + num(Ej) + ' J. What voltage is it charged to?' + dpNote(1), V, { dp: 1, unit: 'V', v: 'VC', g: { E: Ej, C: Cf3 } },
         ['Turn ' + MU + 'F into F. F is two rungs up the ladder, so divide by 1 000 000: ' + C + ' ' + DIV + ' 1 000 000 = ' + num(Cf3) + ' F.', 'Turn the rule round: V = ' + ROOT + '(2E ' + DIV + ' C).',
           'Double the energy: 2 ' + TIMES + ' ' + num(Ej) + ' = ' + num(2 * Ej) + '.', 'Divide by the capacitance: ' + num(2 * Ej) + ' ' + DIV + ' ' + num(Cf3) + ' = ' + num(y, 4) + '.', 'Take the square root: ' + ROOT + num(y, 4) + ' = ' + num(V, 1) + ' V.']);
     }
-    Lh = R.pick([0.2, 0.4, 0.5, 0.8, 1, 1.2, 1.5, 2]); var mA = R.pick([50, 80, 100, 120, 150, 200, 250, 300]), Ia = mA / 1000; E = 0.5 * Lh * Ia * Ia * 1000;
-    return number('A relay coil of ' + num(Lh) + ' H carries ' + mA + ' mA when it is switched off. How much energy must the diode across it take, in mJ?' + dpNote(2), E, { dp: 2, unit: 'mJ', v: 'EL', g: { L: Lh, I: Ia } },
-      ['Turn mA into A. Going up a rung, divide by 1000: ' + mA + ' ' + DIV + ' 1000 = ' + num(Ia) + ' A.', lRule, 'Square the current: ' + num(Ia) + '² = ' + num(Ia * Ia) + '.',
-        'Multiply by the inductance and halve it: ' + num(Ia * Ia) + ' ' + TIMES + ' ' + num(Lh) + ' ' + DIV + ' 2 = ' + num(E / 1000, 6) + ' J.', 'Turn J into mJ. Going down a rung, multiply by 1000: ' + num(E, 2) + ' mJ.']);
+    return coilKick(R);
   });
   skill('ee-em', 'ee-tau', 'Time constants', { calc: true, hint: formula('τ = RC (the triangle: τ on top, R and C side by side; k' + OHM + ' ' + TIMES + ' ' + MU + 'F gives ms).  τ = L ' + DIV + ' R.  After one τ: 63.2% of the way.  After 5τ: fully charged') }, function (L, R) {
     var E6 = [1, 2.2, 4.7, 10, 22, 47, 100], Rk, C, tau, Lh, r, V;
@@ -20797,7 +20811,7 @@ U.interactive = (function () {
   var EE = [
     ['ee-m1', 'Module 1: DC theory', ['ee-charge', 'ee-volt', 'ee-prefix', 'pow-sci', 'ee-ohm', 'ee-cond', 'ee-power', 'ee-kwh', 'ee-eff']],
     ['ee-m2', 'Module 2: DC networks', ['el-series', 'el-parallel', 'ee-divider', 'me-sp-net', 'ee-kirchhoff', 'me-int-r', 'ee-fault']],
-    ['ee-m3', 'Module 3: Electromagnetism', ['me-flux', 'ee-mmf', 'me-perm', 'me-force', 'ee-induced', 'ee-stored', 'me-cap-comb', 'ee-tau']],
+    ['ee-m3', 'Module 3: Electromagnetism', ['me-flux', 'ee-mmf', 'me-perm', 'me-force', 'ee-induced', 'ee-stored-coil', 'ee-stored', 'me-cap-comb', 'ee-tau']],
     ['ee-m4', 'Module 4: AC fundamentals', ['ee-coil', 'trig-wave', 'ee-freq', 'me-sine-eq', 'ac-rms', 'ee-factors', 'ee-phase']],
   ];
   var sets = [

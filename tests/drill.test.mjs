@@ -216,6 +216,7 @@ const again = {
     const scale = { J: 1, mJ: 1e3, 'µJ': 1e6, A: 1, V: 1 }[p.unit];
     near(p, scale * { EL: g.L * g.I ** 2 / 2, EC: g.C * g.V ** 2 / 2, IL: Math.sqrt(2 * g.E / g.L), VC: Math.sqrt(2 * g.E / g.C) }[p.v], at);
   },
+  'ee-stored-coil': (p, g, at) => again['ee-stored'](p, g, at),
   'ee-tau': (p, g, at) => {
     const one = Math.round((1 - Math.exp(-1)) * 1000) / 1000, s = { s: 1, ms: 1e3 }[p.unit];
     if (/^(V63|V37|I63)$/.test(p.v)) assert.ok(Math.abs(g.t - (p.v === 'I63' ? g.L / g.R : g.R * g.C / 1000)) < 1e-9, at + ': not one time constant');
@@ -463,12 +464,12 @@ test('Electrical engineering, Modules 2 to 4: each module its skills in order, w
   const ee = D.sets.find((x) => x.id === 'ee');
   const mods = Object.fromEntries(ee.groups.map((g) => [g.id, [g.title, [...g.skills.map((s) => s.id)]]]));
   assert.deepEqual(mods['ee-m2'], ['Module 2: DC networks', ['el-series', 'el-parallel', 'ee-divider', 'me-sp-net', 'ee-kirchhoff', 'me-int-r', 'ee-fault']]);
-  assert.deepEqual(mods['ee-m3'], ['Module 3: Electromagnetism', ['me-flux', 'ee-mmf', 'me-perm', 'me-force', 'ee-induced', 'ee-stored', 'me-cap-comb', 'ee-tau']]);
+  assert.deepEqual(mods['ee-m3'], ['Module 3: Electromagnetism', ['me-flux', 'ee-mmf', 'me-perm', 'me-force', 'ee-induced', 'ee-stored-coil', 'ee-stored', 'me-cap-comb', 'ee-tau']]);
   assert.deepEqual(mods['ee-m4'], ['Module 4: AC fundamentals', ['ee-coil', 'trig-wave', 'ee-freq', 'me-sine-eq', 'ac-rms', 'ee-factors', 'ee-phase']]);
   const ids = ee.groups.flatMap((g) => g.skills.map((s) => s.id));
   assert.equal(new Set(ids).size, ids.length, 'a skill in one module only');
   // The new skills, each in its topic on All topics.
-  const fresh = { 'ee-net': ['ee-divider', 'ee-kirchhoff', 'ee-fault'], 'ee-em': ['ee-mmf', 'ee-induced', 'ee-stored', 'ee-tau'], 'ee-ac': ['ee-coil', 'ee-freq', 'ee-factors', 'ee-phase'] };
+  const fresh = { 'ee-net': ['ee-divider', 'ee-kirchhoff', 'ee-fault'], 'ee-em': ['ee-mmf', 'ee-induced', 'ee-stored-coil', 'ee-stored', 'ee-tau'], 'ee-ac': ['ee-coil', 'ee-freq', 'ee-factors', 'ee-phase'] };
   const titles = { 'ee-net': 'DC networks', 'ee-em': 'Electromagnetism', 'ee-ac': 'AC fundamentals' };
   for (const [gid, list] of Object.entries(fresh)) {
     const g = D.groups.find((x) => x.id === gid);
