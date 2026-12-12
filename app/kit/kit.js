@@ -3064,7 +3064,7 @@
 
     // Words with **bold**, [[key terms]] (or *term*) and `formulas`, never as HTML. A number keeps
     // its unit on its line ("96 W", "4.7 kΩ", "13 A"): the space between them does not break.
-    var UNIT_AFTER = /(\d) (?=(?:[pnµμumkMG]?(?:A|V|W|Ω|C|J|S|F|H|Hz|Wh|VA|s|h|min)|%|°)(?![A-Za-z]))/g;
+    var UNIT_AFTER = /(\d) (?=(?:[pnµμumkMG]?(?:A|V|W|Ω|C|J|S|F|H|Hz|Wh|VA|VAr|var|Ah|s|h|min|T|Wb|N|Nm|At|m|rad)|%|°)(?![A-Za-z]))/g;
     function rich(node, s) {
       String(s == null ? '' : s).replace(UNIT_AFTER, '$1\u00a0').split(/\n\s*\n|\n/).forEach(function (para) {
         if (!para.trim()) return;
@@ -3239,6 +3239,14 @@
       figCol.classList.toggle('is-held', !!on);
       Array.prototype.forEach.call(controlsBox.querySelectorAll('input, button, select'), function (x) { x.disabled = !!on; });
     }
+    // A box whose every control (or readout) is hidden on this step takes no room, so a step
+    // with none shows no empty strip under the picture.
+    function bare() {
+      [controlsBox, readoutsBox].forEach(function (b) {
+        var any = Array.prototype.some.call(b.children, function (c) { return !c.hidden && getComputedStyle(c).display !== 'none'; });
+        b.classList.toggle('is-bare', !any);
+      });
+    }
     function go(i) {
       if (i === cur) return;
       cur = i;
@@ -3259,6 +3267,7 @@
       root.setAttribute('data-mode', d.mode);
       if (typeof o.show === 'function') { try { o.show(d.state || {}, d, i); } catch (e) { fault(who + ' show', e); } }
       hold(asking(i));
+      setTimeout(bare, 0);
       heightSoon();
     }
     var card = {
@@ -3275,6 +3284,9 @@
       if (cur < 0) { go(clamp(num(p.step, 0) | 0, 0, N - 1)); Promise.resolve().then(function () { run(); }); }
       else hold(asking(cur));
     });
+    // After the canvas's own redraw (it registers its K.update once the card exists), so the
+    // boxes are judged on the controls the canvas has just shown or hidden.
+    Promise.resolve().then(function () { K.update(function () { bare(); }); });
     return card;
   };
 
