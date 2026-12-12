@@ -1211,7 +1211,7 @@
       I = R.int(2, 60); return number('A delta-connected load has a phase current of ' + I + ' A. Find its line current.' + dpNote(2), I * r3, { dp: 2, unit: 'A', v: 'delta-IL', g: { Iph: I } }, ['In delta, I_L = ' + ROOT + '3 ' + TIMES + ' I_ph = ' + num(r3, 4) + ' ' + TIMES + ' ' + I + ' = ' + num(I * r3, 2) + ' A.']);
     }
     if (L === 2) {
-      if (R.bool()) { V = R.pick([110, 115, 208, 400, 415, 440]); return number('A star-connected supply has a line voltage of ' + V + ' V. Find its phase voltage.' + dpNote(2), V / r3, { dp: 2, unit: 'V', v: 'star-Vph', g: { VL: V } }, ['In star, V_ph = V_L ' + DIV + ' ' + ROOT + '3 = ' + V + ' ' + DIV + ' ' + num(r3, 4) + ' = ' + num(V / r3, 2) + ' V.']); }
+      if (R.bool()) { V = R.pick([110, 400, 415, 440, 690]); return number('A star-connected supply has a line voltage of ' + V + ' V. Find its phase voltage.' + dpNote(2), V / r3, { dp: 2, unit: 'V', v: 'star-Vph', g: { VL: V } }, ['In star, V_ph = V_L ' + DIV + ' ' + ROOT + '3 = ' + V + ' ' + DIV + ' ' + num(r3, 4) + ' = ' + num(V / r3, 2) + ' V.']); }
       I = R.int(5, 120); return number('A delta-connected load takes a line current of ' + I + ' A. Find its phase current.' + dpNote(2), I / r3, { dp: 2, unit: 'A', v: 'delta-Iph', g: { IL: I } }, ['In delta, I_ph = I_L ' + DIV + ' ' + ROOT + '3 = ' + I + ' ' + DIV + ' ' + num(r3, 4) + ' = ' + num(I / r3, 2) + ' A.']);
     }
     V = R.pick([400, 415, 440]); var Z = R.int(5, 60);
