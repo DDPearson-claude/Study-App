@@ -598,8 +598,10 @@ await test('Electrical engineering, Modules 9 to 12: each module\'s problems are
   const m = /^Write (\d+) in binary, as 8 bits\.$/.exec(q);
   assert(m, 'a decimal to binary problem: ' + q);
   const bin = Number(m[1]).toString(2).padStart(8, '0');
-  await type(app, Number(m[1]).toString(2));
-  if (bin[0] === '0') assert(/8 bits/.test(await text(app, '.dr-msg')), 'short of 8 bits is said: ' + await text(app, '.dr-msg'));
+  if (bin[0] === '0') {
+    await type(app, Number(m[1]).toString(2));
+    assert(/8 bits/.test(await text(app, '.dr-msg')), 'short of 8 bits is said: ' + await text(app, '.dr-msg'));
+  }
   await type(app, bin.slice(0, 4) + ' ' + bin.slice(4));
   await page.locator('.dr-verdict.is-right').waitFor({ timeout: 4000 });
   assert(/^1 of \d+ right this sitting$/.test(await text(app, '.dr-count')), 'a right answer counts: ' + await text(app, '.dr-count'));
