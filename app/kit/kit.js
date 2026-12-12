@@ -3069,7 +3069,7 @@
 
     // Words with **bold**, [[key terms]] (or *term*) and `formulas`, never as HTML. A number keeps
     // its unit on its line ("96 W", "4.7 kΩ", "13 A"): the space between them does not break.
-    var UNIT_AFTER = /(\d) (?=(?:[pnµμumkMG]?(?:A|V|W|Ω|C|J|S|F|H|Hz|Wh|VA|VAr|var|Ah|s|h|min|T|Wb|N|Nm|At|m|rad)|%|°)(?![A-Za-z]))/g;
+    var UNIT_AFTER = /(\d) (?=(?:[pnµμumkMG]?(?:A|V|W|Ω|C|J|S|F|H|Hz|Wh|VA|VAr|var|Ah|s|h|min|T|Wb|N|Nm|At|m|rad)|%|°[CF]?)(?![A-Za-z]))/g;
     function rich(node, s) {
       String(s == null ? '' : s).replace(UNIT_AFTER, '$1\u00a0').split(/\n\s*\n|\n/).forEach(function (para) {
         if (!para.trim()) return;
