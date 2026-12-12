@@ -4000,7 +4000,7 @@
     return number(lead + ' ' + an(RL + ' ' + OHM) + ' load is connected to the terminals. Using Thevenin, find the voltage across the load.' + dpNote(2), IL * RL, { dp: 2, unit: 'V', v: 'VL', g: g },
       base.concat(load(), ['Cover V in the triangle. I and R sit side by side, so multiply: V_L = ' + trim(IL, 4) + ' ' + TIMES + ' ' + RL + ' = ' + num(IL * RL, 2) + ' V.']));
   });
-  skill('ee-thm', 'ee-ydelta', 'Star-delta transformation', { calc: true, hint: rule('Delta to star: each star arm = the two delta resistors beside it multiplied, ' + DIV + ' the sum of all three. Star to delta: each delta side = the star arms multiplied in pairs and added, ' + DIV + ' the arm opposite it.') }, function (L, R) {
+  skill('ee-thm', 'ee-ydelta', 'Star-delta transformation', { calc: true, hint: rule('Delta to star: each star arm = the two delta resistors beside it multiplied, ' + DIV + ' the sum of all three. Star to delta: each delta side = the two star arms at its ends added, plus their product ' + DIV + ' the third arm.') }, function (L, R) {
     var E12 = [1, 1.5, 2.2, 3.3, 4.7, 6.8, 10], unit, ab, bc, ca, ra, rb, rc;
     var BESIDE = { A: ['AB', 'CA'], B: ['AB', 'BC'], C: ['BC', 'CA'] }, OPP = { AB: 'C', BC: 'A', CA: 'B' };
     function toStar(dp) {
@@ -4011,11 +4011,15 @@
           'Multiply the two beside ' + X + ': ' + num(d[s1]) + ' ' + TIMES + ' ' + num(d[s2]) + ' = ' + num(Pd) + '.', 'Divide by the sum: R_' + X + ' = ' + num(Pd) + ' ' + DIV + ' ' + num(S) + ' = ' + num(v, dp) + unit + '.']);
     }
     function toDelta(dp) {
-      var side = R.pick(['AB', 'BC', 'CA']), arm = { A: ra, B: rb, C: rc }, o = OPP[side], p1 = round(ra * rb, 6), p2 = round(rb * rc, 6), p3 = round(rc * ra, 6), N = round(p1 + p2 + p3, 6), v = N / arm[o];
+      // The lesson's rule: add the two arms at the side's ends, then add their product divided by the third arm.
+      var side = R.pick(['AB', 'BC', 'CA']), arm = { A: ra, B: rb, C: rc }, o = OPP[side], x = side.charAt(0), y = side.charAt(1), r1 = arm[x], r2 = arm[y], r3 = arm[o];
+      var sum = round(r1 + r2, 6), extra = r1 * r2 / r3, v = sum + extra;
       return number('Three resistors in star have arms R_A = ' + num(ra) + unit + ', R_B = ' + num(rb) + unit + ' and R_C = ' + num(rc) + unit + '. Turn them into a delta: find R_' + side + '.' + dpNote(dp), v,
         { dp: dp, unit: unit.trim(), v: 'delta', g: { ra: ra, rb: rb, rc: rc, side: side } },
-        ['Multiply the star arms in pairs and add: ' + num(ra) + ' ' + TIMES + ' ' + num(rb) + ' + ' + num(rb) + ' ' + TIMES + ' ' + num(rc) + ' + ' + num(rc) + ' ' + TIMES + ' ' + num(ra) + ' = ' + plus([p1, p2, p3]) + ' = ' + num(N) + '.',
-          'R_' + side + ' sits opposite R_' + o + ', the arm that touches neither ' + side.charAt(0) + ' nor ' + side.charAt(1) + '.', 'Divide by it: R_' + side + ' = ' + num(N) + ' ' + DIV + ' ' + num(arm[o]) + ' = ' + num(v, dp) + unit + '.']);
+        ['R_' + side + ' joins ' + x + ' to ' + y + '. The arms at its ends are R_' + x + ' and R_' + y + '; the third arm is R_' + o + '.',
+          'Add the two arms at its ends: ' + num(r1) + ' + ' + num(r2) + ' = ' + num(sum) + unit + '.',
+          'Add their product divided by the third arm: ' + num(r1) + ' ' + TIMES + ' ' + num(r2) + ' ' + DIV + ' ' + num(r3) + ' = ' + trim(extra, 4) + unit + '.',
+          'R_' + side + ' = ' + num(sum) + ' + ' + trim(extra, 4) + ' = ' + num(v, dp) + unit + '.']);
     }
     unit = ' ' + OHM;
     if (L === 1) {
