@@ -1173,25 +1173,25 @@
   });
   skill('ac', 'ac-pf', 'Power factor and the power triangle', { calc: true, hint: formula('P = S ' + TIMES + ' power factor.  S² = P² + Q².  P = VI cos ' + PHI) }, function (L, R) {
     var S = R.int(4, 120), pf = R.int(60, 98) / 100, P, V, I;
-    if (L === 1) return number('A load takes ' + S + ' kVA at a power factor of ' + num(pf) + '. Find its true power.' + dpNote(2), S * pf, { dp: 2, unit: 'kW', v: 'P', g: { S: S, pf: pf } },
-      ['True power = apparent power ' + TIMES + ' power factor.', S + ' ' + TIMES + ' ' + num(pf) + ' = ' + num(S * pf, 2) + ' kW.']);
+    if (L === 1) return number('A load takes ' + S + ' kVA at a power factor of ' + num(pf) + '. Find its real power.' + dpNote(2), S * pf, { dp: 2, unit: 'kW', v: 'P', g: { S: S, pf: pf } },
+      ['Real power = apparent power ' + TIMES + ' power factor.', S + ' ' + TIMES + ' ' + num(pf) + ' = ' + num(S * pf, 2) + ' kW.']);
     if (L === 2) {
       if (R.bool()) {
         P = R.int(2, S - 1);
-        return number('A load takes ' + P + ' kW of true power and ' + S + ' kVA of apparent power. Find its power factor.' + dpNote(2), P / S, { dp: 2, v: 'pf', g: { P: P, S: S } },
-          ['Power factor = true power ' + DIV + ' apparent power.', P + ' ' + DIV + ' ' + S + ' = ' + num(P / S, 2) + '.']);
+        return number('A load takes ' + P + ' kW of real power and ' + S + ' kVA of apparent power. Find its power factor.' + dpNote(2), P / S, { dp: 2, v: 'pf', g: { P: P, S: S } },
+          ['Power factor = real power ' + DIV + ' apparent power.', P + ' ' + DIV + ' ' + S + ' = ' + num(P / S, 2) + '.']);
       }
       V = R.pick([110, 230]); I = R.int(2, 40);
-      return number('A single-phase load takes ' + I + ' A from ' + V + ' V at a power factor of ' + num(pf) + '. Find its true power.' + dpNote(1), V * I * pf, { dp: 1, unit: 'W', v: 'VIpf', g: { V: V, I: I, pf: pf } },
+      return number('A single-phase load takes ' + I + ' A from ' + V + ' V at a power factor of ' + num(pf) + '. Find its real power.' + dpNote(1), V * I * pf, { dp: 1, unit: 'W', v: 'VIpf', g: { V: V, I: I, pf: pf } },
         ['P = VI cos ' + PHI + ', and cos ' + PHI + ' is the power factor.', V + ' ' + TIMES + ' ' + I + ' ' + TIMES + ' ' + num(pf) + ' = ' + num(V * I * pf, 1) + ' W.']);
     }
     if (R.bool()) {
       P = R.int(2, S - 1); var Q = Math.sqrt(S * S - P * P);
-      return number('A load takes ' + S + ' kVA of apparent power and ' + P + ' kW of true power. Find its reactive power.' + dpNote(2), Q, { dp: 2, unit: 'kVAr', v: 'Q', g: { S: S, P: P } },
+      return number('A load takes ' + S + ' kVA of apparent power and ' + P + ' kW of real power. Find its reactive power.' + dpNote(2), Q, { dp: 2, unit: 'kVAr', v: 'Q', g: { S: S, P: P } },
         ['On the power triangle S² = P² + Q², so Q = ' + ROOT + '(S² ' + MINUS + ' P²).', 'S² ' + MINUS + ' P² = ' + (S * S) + ' ' + MINUS + ' ' + (P * P) + ' = ' + (S * S - P * P) + '.', 'Q = ' + ROOT + (S * S - P * P) + ' = ' + num(Q, 2) + ' kVAr.']);
     }
     V = R.pick([110, 230]); P = R.int(2, 60) * 100;
-    return number('A single-phase motor gives a load of ' + P + ' W on ' + V + ' V at a power factor of ' + num(pf) + '. Find its current.' + dpNote(2), P / (V * pf), { dp: 2, unit: 'A', v: 'I', g: { P: P, V: V, pf: pf } },
+    return number('A single-phase motor takes ' + P + ' W on ' + V + ' V at a power factor of ' + num(pf) + '. Find its current.' + dpNote(2), P / (V * pf), { dp: 2, unit: 'A', v: 'I', g: { P: P, V: V, pf: pf } },
       ['Rearrange P = VI cos ' + PHI + ': I = P ' + DIV + ' (V cos ' + PHI + ').', 'I = ' + P + ' ' + DIV + ' (' + V + ' ' + TIMES + ' ' + num(pf) + ') = ' + num(P / (V * pf), 2) + ' A.']);
   });
   skill('ac', 'ac-rms', 'Peak and RMS values', { calc: true, hint: formula('V_rms = V_peak ' + DIV + ' ' + ROOT + '2.  V_peak = V_rms ' + TIMES + ' ' + ROOT + '2') }, function (L, R) {
@@ -3674,15 +3674,15 @@
   function ohmX(V, x, xn, who, I, dp) { return 'Cover I in the triangle, with ' + xn + ' in R\'s place. V sits over ' + xn + ', so divide: ' + who + ' = ' + trim(V, 4) + ' ' + DIV + ' ' + trim(x, 3) + ' = ' + (dp == null ? trim(I, 4) : num(I, dp)) + ' A.'; }
 
   // Module 5: single-phase AC.
-  skill('ee-1ph', 'ee-civil', 'CIVIL: which leads, and by how much', { calc: true, keys: [MINUS], hint: rule('CIVIL: in a C, I leads V; V leads I in an L. In a pure coil or capacitor they are a quarter cycle apart: 90' + DEG + ', which takes T ' + DIV + ' 4, with T = 1 ' + DIV + ' f.') }, function (L, R) {
+  skill('ee-1ph', 'ee-civil', 'CIVIL: which leads, and by how much', { calc: true, keys: [MINUS], hint: rule('CIVIL: in a C, I leads V; V leads I in an L. In an ideal coil or capacitor they are a quarter cycle apart: 90' + DEG + ', which takes T ' + DIV + ' 4, with T = 1 ' + DIV + ' f.') }, function (L, R) {
     var cap = R.bool(), what = cap ? 'capacitor' : 'coil', f, T;
     var civil = cap ? 'CIVIL: in a C, I leads V.' : 'CIVIL: V leads I in an L.';
-    var quarter = 'A pure ' + what + ' puts them a quarter cycle apart, which is 90' + DEG + '.';
+    var quarter = 'An ideal ' + what + ' puts them a quarter cycle apart, which is 90' + DEG + '.';
     var part = cap ? num(R.pick([2.2, 4.7, 10, 22, 47, 100])) + ' ' + MU + 'F capacitor' : R.pick([10, 50, 100, 150, 200, 500]) + ' mH coil';
     var qLine = function (f) { return 'A quarter cycle is T ' + DIV + ' 4: ' + trim(1000 / f, 3) + ' ' + DIV + ' 4 = ' + num(250 / f, 2) + ' ms.'; };
     if (L === 1) {
       var V = R.pick([230, 110]); f = R.pick([50, 60]);
-      var on = an(part) + ' sits on a ' + V + ' V, ' + f + ' Hz supply. Take it as pure.';
+      var on = an(part) + ' sits on a ' + V + ' V, ' + f + ' Hz supply. Take it as ideal.';
       if (R.bool()) return number(on + ' Give the phase of its current relative to its voltage in degrees, negative if it lags.', cap ? 90 : -90, { unit: DEG, v: 'phase', g: { cap: cap } },
         [civil + (cap ? ' So the current leads.' : ' So the current lags.'), quarter, cap ? 'Leading counts as positive: +90' + DEG + '.' : 'Lagging counts as negative: ' + MINUS + '90' + DEG + '.']);
       return number(on + ' How long after its ' + (cap ? 'current' : 'voltage') + ' peaks does its ' + (cap ? 'voltage' : 'current') + ' peak, in ms?' + dpNote(2), 250 / f, { dp: 2, unit: 'ms', v: 'ms', g: { f: f } },
@@ -3693,7 +3693,7 @@
       var tq = 250 / f, given = R.bool() ? 'voltage' : 'current', first = cap ? 'current' : 'voltage', other = given === 'voltage' ? 'current' : 'voltage', later = given === first, t0;
       do { t0 = R.int(1, 30) * (f >= 100 ? 0.1 : 0.5); t0 = round(t0, 1); } while (!later && t0 <= tq + 0.05);
       var ans = later ? t0 + tq : t0 - tq;
-      return number('A pure ' + what + ' is on a ' + f + ' Hz supply. Its ' + given + ' peaks at t = ' + num(t0) + ' ms. ' + (later ? 'When is the next ' + other + ' peak, in ms?' : 'When was the ' + other + ' peak just before it, in ms?') + dpNote(2), ans,
+      return number('An ideal ' + what + ' is on a ' + f + ' Hz supply. Its ' + given + ' peaks at t = ' + num(t0) + ' ms. ' + (later ? 'When is the next ' + other + ' peak, in ms?' : 'When was the ' + other + ' peak just before it, in ms?') + dpNote(2), ans,
         { dp: 2, unit: 'ms', v: 'next', g: { f: f, t0: t0, later: later } },
         [civil + ' So the ' + first + ' peaks first.', quarter, periodLine(f), 'A quarter cycle is T ' + DIV + ' 4: ' + trim(1000 / f, 3) + ' ' + DIV + ' 4 = ' + trim(tq, 4) + ' ms.',
           'The ' + other + ' peaks a quarter cycle ' + (later ? 'later: ' + num(t0) + ' + ' + trim(tq, 4) : 'earlier: ' + num(t0) + ' ' + MINUS + ' ' + trim(tq, 4)) + ' = ' + num(ans, 2) + ' ms.']);
@@ -3708,7 +3708,7 @@
           leads ? 'CIVIL: in a C, I leads V. So the component is a capacitor.' : 'CIVIL: V leads I in an L. So the component is a coil.']);
     }
     var gap = R.pick([5, 2.5, 1.25, 0.625, 4, 2, 1, 0.5, 0.25]);
-    return number('A pure ' + what + '\'s current peaks ' + num(gap) + ' ms ' + (cap ? 'before' : 'after') + ' its voltage. What is the supply frequency?', 250 / gap, { unit: 'Hz', v: 'freq', g: { dt: gap } },
+    return number('An ideal ' + what + '\'s current peaks ' + num(gap) + ' ms ' + (cap ? 'before' : 'after') + ' its voltage. What is the supply frequency?', 250 / gap, { unit: 'Hz', v: 'freq', g: { dt: gap } },
       [civil + ' The gap is a quarter cycle.', 'A whole cycle is four quarters: T = 4 ' + TIMES + ' ' + num(gap) + ' = ' + num(4 * gap) + ' ms, which is ' + num(4 * gap / 1000) + ' s.',
         'Cover f in the triangle. 1 sits over T, so divide: f = 1 ' + DIV + ' ' + num(4 * gap / 1000) + ' = ' + num(250 / gap) + ' Hz.']);
   });
@@ -3719,7 +3719,7 @@
       r = R.int(10, 120); x = R.int(10, 120);
       g = { V: V, R: r, X: x };
       var IR1 = V / r, IX1 = V / x, I1 = Math.hypot(IR1, IX1);
-      return number('A ' + r + ' ' + OHM + ' resistor is in parallel with a pure ' + what + ' whose reactance is ' + x + ' ' + OHM + ', across a ' + V + ' V supply. Find the supply current.' + dpNote(2), I1, { dp: 2, unit: 'A', v: 'I', g: g },
+      return number('A ' + r + ' ' + OHM + ' resistor is in parallel with an ideal ' + what + ' whose reactance is ' + x + ' ' + OHM + ', across a ' + V + ' V supply. Find the supply current.' + dpNote(2), I1, { dp: 2, unit: 'A', v: 'I', g: g },
         [ohmR(V, r, 'I_R', IR1), ohmX(V, x, xn, 'I_X', IX1), addRule, 'I = ' + ROOT + '(' + trim(IR1, 4) + '² + ' + trim(IX1, 4) + '²) = ' + num(I1, 2) + ' A.']);
     }
     f = L === 2 ? 50 : R.pick([50, 60]);
@@ -3730,7 +3730,7 @@
     } while (x < r / 4 || x > r * 4);
     pre = cap ? [xcLine(f, uF)] : [mhLine(mH), xlLine(f, mH / 1000)];
     g = cap ? { V: V, R: r, C: uF, f: f } : { V: V, R: r, L: mH, f: f };
-    var said = an(r + ' ' + OHM, false) + ' resistor is in parallel with a pure ' + (cap ? num(uF) + ' ' + MU + 'F capacitor' : mH + ' mH coil') + ' across a ' + V + ' V, ' + f + ' Hz supply.';
+    var said = an(r + ' ' + OHM, false) + ' resistor is in parallel with an ideal ' + (cap ? num(uF) + ' ' + MU + 'F capacitor' : mH + ' mH coil') + ' across a ' + V + ' V, ' + f + ' Hz supply.';
     var IR = V / r, IX = V / x, I = Math.hypot(IR, IX), phi = dg(Math.atan(IX / IR));
     var branches = pre.concat([ohmR(V, r, 'I_R', IR), ohmX(V, x, xn, 'I_X', IX)]);
     var toa = 'SOH CAH TOA: I_X is opposite the angle and I_R is next to it, so cover T in TOA: tan ' + PHI + ' = I_X ' + DIV + ' I_R.';
