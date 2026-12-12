@@ -2140,7 +2140,7 @@ topics started here are not source-checked); "Not connected." with the steps to 
     prefix of the unit: 0.5 A or 500 mA), Check, New numbers; a wrong answer gets one more go, then
     the answer and the working open; a right one keeps the working folded under "Show the working".
     Each answer is logged as the generator's are (`src: 'gen'`, with the lesson's tid and iid).
-  - The lesson card (kit.js `K.lessonCard`, KIT.md "The lesson card"; docs/courses/electrical/
+  - The lesson card (kit.js `K.lessonCard`, app/kit/CARD.md; docs/courses/electrical/
     CURRICULUM.md): the electrical curriculum's lessons are one card, not a `#stepbox` page, so wide
     mode leaves them alone. A progress bar and "Step n of N" on top; the step's words or question
     (Check and Why?, each wrong option's own misconception) on the left; the canvas with its

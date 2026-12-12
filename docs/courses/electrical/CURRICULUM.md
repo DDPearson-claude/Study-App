@@ -45,7 +45,7 @@ Stage 1 uses no complex numbers or calculus. Starting at Level 2 is Dan's choice
 
 - Each module is one course (topic) on the Electrical shelf, in a folder per stage. Lessons are ready-made steps lessons, so
   they open in the three columns (app/src/js/50-lesson-wide.js).
-- The card is the kit's lesson engine, `K.lessonCard` (app/kit/KIT.md): the module's canvas plus each lesson's step data,
+- The card is the kit's lesson engine, `K.lessonCard` (app/kit/CARD.md): the module's canvas plus each lesson's step data,
   written as the blueprint's contract (name, mode, words or quiz, canvas state, footnote, section).
 - Practice drills are skills in the problem generator (app/src/js/56-drill.js), named by each lesson's `practiceSkills`,
   so they also appear in the generator (set "Electrical engineering", a topic per module) and count on the Strengths page.

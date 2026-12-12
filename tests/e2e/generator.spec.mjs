@@ -118,9 +118,9 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
     h: Math.min(...[...document.querySelectorAll('.dr-tl, .dr-tog')].map((e) => Math.round(e.getBoundingClientRect().height))),
   }));
   eq(menu.topics, ['Fractions', 'Negative numbers', 'Percentages', 'Powers and roots', 'Algebra', 'Equations and graphs', 'Trigonometry', 'Circuits', 'AC and three-phase',
-    'ME180 maths', 'Mechanical principles', 'Electrical and electronic principles'], 'the topics, grouped as the courses are');
-  eq(menu.ticked, [true, false, false, false, false, false, false, false, false, false, false, false], 'the first topic ticked to start');
-  eq(await page.evaluate(() => [...document.querySelectorAll('.dr-sets .chip')].map((c) => [c.textContent, c.getAttribute('aria-pressed')])), [['All topics', 'true'], ['Ready for calculus', 'false'], ['Ready for ME180', 'false']], 'All topics open to start');
+    'ME180 maths', 'Mechanical principles', 'Electrical and electronic principles', 'DC theory'], 'the topics, grouped as the courses are');
+  eq(menu.ticked, [true, false, false, false, false, false, false, false, false, false, false, false, false], 'the first topic ticked to start');
+  eq(await page.evaluate(() => [...document.querySelectorAll('.dr-sets .chip')].map((c) => [c.textContent, c.getAttribute('aria-pressed')])), [['All topics', 'true'], ['Ready for calculus', 'false'], ['Ready for ME180', 'false'], ['Electrical engineering', 'false']], 'All topics open to start');
   eq(menu.counts, ['All 7 skills', '5 skills'], 'each topic says how many skills it holds');
   eq([menu.open, menu.all], [0, 'Tick all'], 'the skills folded away');
   assert(menu.skills >= 40, 'about forty skills: ' + menu.skills);
@@ -146,7 +146,7 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
   eq(await page.locator('.dr-topic[data-group="percentages"] .dr-skill input:checked').count(), 0, 'and cleared whole');
   // Tick all, then Clear all, then Generate with nothing ticked.
   await tap(app, '.dr-all');
-  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [12, 'Clear all'], 'Tick all ticks every topic');
+  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [13, 'Clear all'], 'Tick all ticks every topic');
   await tap(app, '.dr-all');
   eq(await page.locator('.dr-box:checked').count(), 0, 'Clear all clears them');
   await tap(app, '.dr-go');
@@ -401,7 +401,7 @@ await test('Ready for calculus: five topics with their own ticks, and algebra ty
     counts: [...document.querySelectorAll('.dr-n')].map((n) => n.textContent),
     all: document.querySelector('.dr-all').textContent,
   }));
-  eq([menu.sets, menu.focused], [['false', 'true', 'false'], 'calculus'], 'the switch shows the set, and keeps the focus');
+  eq([menu.sets, menu.focused], [['false', 'true', 'false', 'false'], 'calculus'], 'the switch shows the set, and keeps the focus');
   assert(/five topics calculus is built on/.test(menu.lede), 'the set says what it is: ' + menu.lede);
   eq(menu.topics, ['Fractions and negative numbers', 'Powers', 'Algebra', 'Gradient and functions', 'Trigonometry'], 'the five topics');
   eq(menu.counts, ['All 9 skills', 'All 4 skills', 'All 5 skills', 'All 3 skills', 'All 6 skills'], 'every skill ticked to start');
@@ -479,7 +479,7 @@ await test('Ready for ME180: a link opens the set, twelve lessons all ticked, an
     ticked: [...document.querySelectorAll('.dr-tl .dr-box')].every((b) => b.checked),
     all: document.querySelector('.dr-all').textContent,
   }));
-  eq(menu.sets, ['false', 'false', 'true'], 'the link opens Ready for ME180');
+  eq(menu.sets, ['false', 'false', 'true', 'false'], 'the link opens Ready for ME180');
   assert(/ME180 lesson/.test(menu.lede), 'the set says what it is: ' + menu.lede);
   eq(menu.topics, ['1 Algebra', '2 Trigonometry, circles and solids', '3 Statistics', '4 Calculus', '5 Forces, moments and stress', '6 Motion, energy and power',
     '7 Liquids: thrust, floating and flow', '8 Heat and gases', '9 DC networks, Kirchhoff and diodes', '10 Capacitors and the charging curve',

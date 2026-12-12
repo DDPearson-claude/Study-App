@@ -15,7 +15,8 @@ K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', valu
 - A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
   rounded figures the lesson shows; it is accepted within half a unit in its last place
   (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
-  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine, and so is the same unit in another prefix
+  ("500 mA" for an answer of 0.5 A).
 - The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
   read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
 - Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's

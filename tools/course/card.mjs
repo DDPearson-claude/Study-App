@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // A card lesson's page (the electrical curriculum's lesson format: docs/courses/electrical/CURRICULUM.md,
-// K.lessonCard in app/kit/KIT.md) put together from its two parts, so a module's canvas is written once
+// K.lessonCard in app/kit/CARD.md) put together from its two parts, so a module's canvas is written once
 // and every lesson reuses it:
 //   <dir>/canvas/<name>.js   the module's canvas: defines `const CANVAS = { mount(card, lesson), show(state, step, index) }`
 //                            mount draws into card.fig (an <svg id="scene"> first), card.controls and card.readouts,
