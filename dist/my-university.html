@@ -3482,7 +3482,7 @@ a.lw-lesson:hover { background: var(--sunk); }
 // ---- src/js/00-core.js ----
 // Core helpers shared by every module. See docs/ARCHITECTURE.md section 3.
 var U = (window.U = window.U || {});
-U.BUILD = "2026-12-12-4c5a078";
+U.BUILD = "2026-12-12-28f5285";
 // ---------- switches ----------
 // U.flags.puzzleBox: the puzzle box (60-today.js): Today's box, review sessions (#/review), the
 // Library's and a course page's puzzle rows, the finish screen's puzzle line, the daily review
@@ -21677,7 +21677,8 @@ U.interactive = (function () {
           [up(ph, 'mWb', 'Wb'), 'Turn the rule round: N = E ' + DIV + ' (4.44 ' + TIMES + ' f ' + TIMES + ' ' + FLUX + 'max).', 'Multiply the bottom: 4.44 ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + num(Wb) + ' = ' + trim(bot, 6) + '.',
             'Divide: N = ' + E + ' ' + DIV + ' ' + trim(bot, 6) + ' = ' + whole(N, 'turns')]);
       }
-      N = R.int(2, 60) * 10; var b2 = 4.44 * f * N, p2 = E / b2;
+      var b2, p2;
+      do { N = R.int(2, 60) * 10; b2 = 4.44 * f * N; p2 = E / b2; } while (p2 < 0.0005 || p2 > 0.01);
       return number('A winding of ' + N + ' turns gives ' + E + ' V on a ' + f + ' Hz supply. Find the peak flux in its core, in mWb.' + dpNote(2), p2 * 1000, { dp: 2, unit: 'mWb', v: 'phi', g: { f: f, E: E, N: N } },
         ['Turn the rule round: ' + FLUX + 'max = E ' + DIV + ' (4.44 ' + TIMES + ' f ' + TIMES + ' N).', 'Multiply the bottom: 4.44 ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + N + ' = ' + trim(b2, 2) + '.',
           'Divide: ' + FLUX + 'max = ' + E + ' ' + DIV + ' ' + trim(b2, 2) + ' = ' + sig(p2, 6) + ' Wb.', down(p2, 'Wb', 'mWb', 2)]);
