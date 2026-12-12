@@ -65,13 +65,13 @@ const STEPS = [
     foot: 'A 1.5 V cell and a 1 Ω resistor are example values; the meter is the same say 0.1 Ω.' },
 
   { name: 'Volts across, amps in line, ohms dead', mode: 'synthesise', section: 5,
-    text: 'Put it together: **volts across, amps in line, ohms dead**. A reading is honest when the meter barely changes the circuit. Try each meter.\n\nThat settles the kettle. Its flex and element carry the same current. A voltmeter across each would show the element taking almost all the volts, so P = VI puts almost all the heat there.',
+    text: 'Put it together: **volts across, amps in line, ohms dead**. A reading is honest when the meter barely changes the circuit. Count the ammeter\'s own 0.1 Ω: its reading barely moves.\n\nThat settles the kettle. Its flex and element carry the same current. A voltmeter across each would show the element taking almost all the volts, so P = VI puts almost all the heat there.',
     read: 'Put it together: **volts across, amps in line, ohms dead**. A reading is honest when the meter barely changes the circuit.\n\nThat settles the kettle. Its flex and element carry the same current. A voltmeter across each would show the element taking almost all the volts, so P = VI puts almost all the heat there.',
-    state: { V: 12, R: 24, meter: 'both', heat: true, controls: ['meter', 'burden'] },
+    state: { V: 12, R: 24, meter: 'both', heat: true, controls: ['burden'] },
     foot: 'Say 0.1 Ω and a 10 A fuse on A: example figures, not a real meter\'s.' },
 
   { name: 'The lead left in A', mode: 'quiz', section: 3,
-    task: 'You probe a 24 V supply for volts, but the red lead is still in A. Say the meter is 0.1 Ω there, with a 10 A fuse. What current tries to flow?',
+    task: 'You probe 24 V for volts with the red lead still in A. Say it is 0.1 Ω there, with a 10 A fuse. What current tries to flow?',
     state: { V: 24, R: 24, meter: 'ammeter-parallel', ask: 'I', controls: [] },
     options: [
       { label: '240 A', right: true, why: 'Right. In the A socket the probes join through the meter\'s 0.1 Ω: 24 ÷ 0.1 = 240 A, 24 times its 10 A fuse.' },
@@ -79,6 +79,6 @@ const STEPS = [
       { label: '120 A', why: 'That is the 12 V battery\'s figure. This supply is 24 V, twice the push through the same 0.1 Ω, so twice the current.' },
       { label: '10 A, the most the fuse allows', why: 'A fuse does not hold the current to its rating. V ÷ R sets the current, and the fuse blows because that is far too much for it.' },
     ],
-    why: '1. Cover I, with only the meter\'s 0.1 Ω across the supply: I = 24 ÷ 0.1.\n2. Divide: I = 240 A.\nThat is 24 times the 10 A fuse, so it blows.',
+    why: '1. Cover I, with only the meter\'s 0.1 Ω across the supply: I = 24 ÷ 0.1.\n2. Divide: I = 240 A, 24 times the 10 A fuse, so it blows.',
     foot: 'Put the lead back in V straight after any current reading.' },
 ];

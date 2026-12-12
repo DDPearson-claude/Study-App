@@ -1,0 +1,317 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Q = CV: 100 µF at 12 V holds 1.2 mC, and ½CV² = 7.2 mJ",
+        "ok": true
+      },
+      {
+        "label": "In parallel 100 µF and 220 µF make 320 µF; in series 100 × 220 ÷ 320 = 68.75 µF, less than the smaller; three 100 µF in series make 33.3 µF",
+        "ok": true
+      },
+      {
+        "label": "τ = RC = 10 kΩ × 100 µF = 1 s; τ = L ÷ R = 2 H ÷ 10 Ω = 0.2 s",
+        "ok": true
+      },
+      {
+        "label": "Charging from empty: 63.2% of 12 V (7.59 V) after one τ, 99.3% after five; an RL current reaches 63.2% of V ÷ R after one τ",
+        "ok": true
+      },
+      {
+        "label": "Discharging, 36.8% is left after one τ and the current flows the other way; held, it keeps its voltage",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "V",
+      "R",
+      "C",
+      "L",
+      "C1",
+      "C2",
+      "C3",
+      "sw",
+      "circ",
+      "arr",
+      "n"
+    ],
+    "readouts": [
+      "Q",
+      "energy",
+      "tau",
+      "I0",
+      "Ct"
+    ],
+    "outputs": [
+      "tau",
+      "I0",
+      "Q",
+      "energy",
+      "Ct"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Fast, then slow",
+          "Now you: at 9 V",
+          "The pace: τ = RC",
+          "One τ: 63.2%. Five τ: done",
+          "On the way down",
+          "Worked: a one-second τ",
+          "Now you: 6.8 kΩ",
+          "A coil: the current climbs",
+          "Worked: the contactor coil",
+          "Now you: a 24 Ω winding",
+          "What each one holds",
+          "Wait for the bleeder"
+        ],
+        "value": 0
+      },
+      {
+        "id": "V",
+        "kind": "control",
+        "label": "Supply V",
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "log": false,
+        "value": 12,
+        "shown": false
+      },
+      {
+        "id": "R",
+        "kind": "control",
+        "label": "Resistance R",
+        "min": 10,
+        "max": 20000,
+        "step": null,
+        "log": true,
+        "value": 10000,
+        "shown": false,
+        "snap": [
+          10,
+          22,
+          47,
+          100,
+          220,
+          470,
+          1000,
+          2200,
+          4700,
+          10000
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "control",
+        "label": "Capacitance C",
+        "min": 10,
+        "max": 100,
+        "step": 10,
+        "log": false,
+        "value": 100,
+        "shown": false
+      },
+      {
+        "id": "L",
+        "kind": "control",
+        "label": "Inductance L",
+        "min": 1.5,
+        "max": 4,
+        "step": 0.5,
+        "log": false,
+        "value": 2,
+        "shown": false
+      },
+      {
+        "id": "C1",
+        "kind": "control",
+        "label": "C1",
+        "min": 10,
+        "max": 470,
+        "step": 10,
+        "log": false,
+        "value": 100,
+        "shown": false
+      },
+      {
+        "id": "C2",
+        "kind": "control",
+        "label": "C2",
+        "min": 10,
+        "max": 470,
+        "step": 10,
+        "log": false,
+        "value": 220,
+        "shown": false
+      },
+      {
+        "id": "C3",
+        "kind": "control",
+        "label": "C3",
+        "min": 10,
+        "max": 470,
+        "step": 10,
+        "log": false,
+        "value": 100,
+        "shown": false
+      },
+      {
+        "id": "sw",
+        "kind": "choice",
+        "label": "Switch",
+        "options": [
+          "charge",
+          "hold",
+          "discharge"
+        ],
+        "labels": [
+          "Charge",
+          "Neither",
+          "Discharge"
+        ],
+        "value": "charge",
+        "index": 0,
+        "shown": true
+      },
+      {
+        "id": "circ",
+        "kind": "choice",
+        "label": "Circuit",
+        "options": [
+          "RC",
+          "RL"
+        ],
+        "labels": [
+          "R and C",
+          "R and L"
+        ],
+        "value": "RC",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "arr",
+        "kind": "choice",
+        "label": "Joined",
+        "options": [
+          "parallel",
+          "series"
+        ],
+        "labels": [
+          "In parallel",
+          "In series"
+        ],
+        "value": "parallel",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "n",
+        "kind": "choice",
+        "label": "How many",
+        "options": [
+          2,
+          3
+        ],
+        "labels": [
+          "Two",
+          "Three"
+        ],
+        "value": 2,
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc2",
+        "answer": 0.3,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc5",
+        "answer": 4.4,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc7",
+        "answer": 0.68,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc10",
+        "answer": 83,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc12",
+        "answer": 4,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "V = 18.25",
+    "R = 2990.6975624424413",
+    "C = 77.5",
+    "L = 3.375",
+    "C1 = 355",
+    "C2 = 355",
+    "C3 = 355",
+    "sw = \"hold\"",
+    "circ = \"RL\"",
+    "arr = \"series\"",
+    "n = 3",
+    "pressed \"Play\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/electromagnetism/i7.a3-1280-light.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i7.a3-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i7.a3-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i7.a3-1280-dark.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i7.a3-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i7.a3-1280-dark-end.png"
+  ]
+}

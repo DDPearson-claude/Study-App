@@ -67,9 +67,9 @@ const STEPS = [
     foot: 'A siemens is an amp per volt; the readout writes 0.05 S as 50.0 mS.' },
 
   { name: 'Put together', mode: 'synthesise', section: 6,
-    text: 'Put it together. The supply sets the joules each coulomb carries, and the voltmeter shows them handed over. The supply and the resistance together set how many coulombs pass each second: more push or less resistance, more current. The ammeter and counter show that.\n\nOpen the switch: the flow stops, but the push waits across the gap.',
-    read: 'Put it together. The supply sets the joules each coulomb carries, and the voltmeter shows them handed over. The supply and the resistance together set how many coulombs pass each second: more push or less resistance, more current. The ammeter and counter show that. With the switch open the flow stops, but the push waits across the gap.',
-    state: { V: 12, R: 6, meter: 'both', emf: true, view: 'pipe', counter: true, switch: 'closed', controls: ['V', 'R', 'switch'] },
+    text: 'Put it together. The supply sets the joules each coulomb carries, and the voltmeter shows them handed over. The supply and the resistance together set how many coulombs pass each second: more push or less resistance, more current. The ammeter and counter show that.\n\nOpen a switch and the flow stops, but the push waits across the gap.',
+    read: 'Put it together. The supply sets the joules each coulomb carries, and the voltmeter shows them handed over. The supply and the resistance together set how many coulombs pass each second: more push or less resistance, more current. The ammeter and counter show that. Open a switch and the flow stops, but the push waits across the gap.',
+    state: { V: 12, R: 6, meter: 'both', emf: true, view: 'pipe', counter: true, controls: ['V', 'R'] },
     foot: 'Water is only a picture: cut a pipe and it pours out; cut a wire and the flow just stops.' },
 
   { name: 'Four times the resistance', mode: 'quiz', section: 6,

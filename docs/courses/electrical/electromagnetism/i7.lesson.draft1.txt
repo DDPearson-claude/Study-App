@@ -1,0 +1,390 @@
+{
+ "iid": "i7",
+ "title": "RC and RL transients: the time constant",
+ "format": "steps",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the charging curve stretching out to twice the time, still 63.2% of the way up at one τ, when you double the resistance.",
+  "title": "Charging through a resistor",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in ten steps on one picture, the transient, with Back and Continue.\n\nOn the left is the circuit: a DC supply, a switch, a resistor, and a capacitor or a coil as the step needs. On the right is a graph against time. With the capacitor it draws the capacitor's voltage climbing and the current falling. With the coil it draws the current climbing and the coil's voltage falling. Marks along the time axis show one τ to five τ, and a dashed line at 63.2% of the final value meets the curve at the one τ mark.\n\nThe capacitor steps use a 12 V supply. The Resistance slider runs from 1 kΩ to 20 kΩ in steps of 1 kΩ, opening on 10 kΩ. The Capacitance slider runs from 10 µF to 100 µF in steps of 10 µF, opening on 100 µF. The time axis runs from 0 to 10 s.\n\nThe rule is τ = R × C. At 10 kΩ and 100 µF, τ = 1000 ms, which is 1 s, so the five τ mark sits at 5 s. Double the resistance to 20 kΩ and τ doubles to 2 s: the whole curve stretches out, and the five τ mark reaches the end of the axis at 10 s. At one τ the voltage is 63.2% of 12 V, which is 7.58 V, whatever R and C are. The current starts at 12 ÷ 10,000 = 1.2 mA at 10 kΩ, and falls as the capacitor fills, because less voltage is left across the resistor.\n\nThe coil steps use the 2 H contactor coil on a 24 V supply, with its 48 Ω winding drawn as the resistor. The Inductance slider runs from 0.5 H to 4 H in steps of 0.5 H, opening on 2 H, and the time axis runs from 0 to 500 ms. τ = L ÷ R = 2 ÷ 48, about 42 ms. The current climbs from zero towards 24 ÷ 48 = 0.5 A, and reaches 63.2% of it, about 0.32 A, at one τ.\n\nOpen the switch and the curve runs back down. The capacitor empties through the resistor, and the coil's current dies away through a flyback diode across it.",
+  "ignores": "The parts are drawn perfect. The capacitor leaks nothing, the coil's winding resistance is drawn as a separate resistor, and the supply and wires add no resistance of their own. The switch acts in no time and never sparks. The curve on paper never quite reaches its final value, while a real circuit settles to within what a meter can see. A real contactor's inductance changes as its armature pulls in, so its current curve is only roughly this shape.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Capacitor steps: supply voltage, in volts",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Resistance slider, lowest, in kΩ",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Resistance slider, highest, in kΩ",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Resistance slider step, in kΩ",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Resistance, opening setting, in kΩ",
+    "value": 10,
+    "kind": "control"
+   },
+   {
+    "label": "Capacitance slider, lowest, in µF",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Capacitance slider, highest, in µF",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Capacitance slider step, in µF",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Capacitance, opening setting, in µF",
+    "value": 100,
+    "kind": "control"
+   },
+   {
+    "label": "Capacitor steps: time axis, longest, in seconds",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Time constant at 10 kΩ and 100 µF, in ms",
+    "value": 1000,
+    "kind": "computed"
+   },
+   {
+    "label": "Time constant at 10 kΩ and 100 µF, in seconds",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Five τ at 10 kΩ and 100 µF, in seconds",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Time constant at 20 kΩ and 100 µF, in seconds",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Five τ at 20 kΩ and 100 µF, in seconds",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Share of the way after one τ, in %",
+    "value": 63.2,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Share of the way after two τ, in %",
+    "value": 86.5,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Share of the way after three τ, in %",
+    "value": 95,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Share of the way after five τ, more than, in %",
+    "value": 99,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Time constants to call it finished",
+    "value": 5,
+    "kind": "constant",
+    "source": 5
+   },
+   {
+    "label": "Gap left after one τ, in %",
+    "value": 36.8,
+    "kind": "computed"
+   },
+   {
+    "label": "63.2% as a decimal",
+    "value": 0.632,
+    "kind": "computed"
+   },
+   {
+    "label": "Gap closed in the second τ, in %",
+    "value": 23.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Capacitor voltage at one τ, in volts",
+    "value": 7.58,
+    "kind": "computed"
+   },
+   {
+    "label": "Starting current at 12 V and 10 kΩ, in mA",
+    "value": 1.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Halfway: capacitor voltage, in volts",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Halfway: current, in mA",
+    "value": 0.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Prefix ladder: each rung, a factor of",
+    "value": 1000,
+    "kind": "constant"
+   },
+   {
+    "label": "Now you: resistor, in kΩ",
+    "value": 47,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now you: time constant, in ms",
+    "value": 4700,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: time constant, in seconds",
+    "value": 4.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Contactor coil inductance, in henries",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Contactor coil current, in amps",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Coil steps: supply voltage, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Contactor coil resistance, in ohms",
+    "value": 48,
+    "kind": "computed"
+   },
+   {
+    "label": "Contactor coil time constant, in seconds",
+    "value": 0.042,
+    "kind": "computed"
+   },
+   {
+    "label": "Contactor coil time constant, in ms",
+    "value": 42,
+    "kind": "computed"
+   },
+   {
+    "label": "Contactor coil current at one τ, in amps",
+    "value": 0.32,
+    "kind": "computed"
+   },
+   {
+    "label": "Inductance slider, lowest, in henries",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Inductance slider, highest, in henries",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Inductance slider step, in henries",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Inductance, opening setting, in henries",
+    "value": 2,
+    "kind": "control"
+   },
+   {
+    "label": "Coil steps: time axis, longest, in ms",
+    "value": 500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Flyback diode: spike above the supply, roughly, in volts",
+    "value": 1,
+    "kind": "constant",
+    "source": 13
+   },
+   {
+    "label": "Bleeder example: capacitance, in µF",
+    "value": 470,
+    "kind": "assumed"
+   },
+   {
+    "label": "Bleeder example: resistance, in kΩ",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Bleeder example: time constant, in ms",
+    "value": 47000,
+    "kind": "computed"
+   },
+   {
+    "label": "Bleeder example: time constant, in seconds",
+    "value": 47,
+    "kind": "computed"
+   },
+   {
+    "label": "Bleeder example: five τ, in seconds",
+    "value": 235,
+    "kind": "computed"
+   },
+   {
+    "label": "Bleeder example: five τ, in minutes, about",
+    "value": 4,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "Charge a capacitor through a resistor and its voltage does not jump to the supply's. It climbs fast at first, then slower and slower. A coil's current does the same. One number, the [[time constant]], sets the pace: 63.2% of the way after one, more than 99% after five.\n\n**1. Why charging slows down**\nWhy does a capacitor charge fast at first and slowly at the end? Look at the resistor. The supply's voltage is shared between the resistor and the capacitor, and only the resistor's share drives the current.\nAt switch-on the capacitor is empty, so it has no voltage. The whole supply sits across the resistor, and the current is at its biggest. Say 12 V and 10 kΩ. Cover I on the VIR triangle: I = 12 ÷ 10,000 = 1.2 mA.\nAs charge flows in, the capacitor's voltage rises, as Q = CV says. That leaves less across the resistor, so less current, so it fills more slowly. At 6 V only 6 V is left to drive the current, so it is 0.6 mA, half as fast. This settling stretch is a [[transient]].\n\n**2. The time constant: τ = RC**\nHow long does it take? A bigger C needs more charge for each volt. A bigger R lets that charge in more slowly. So the time grows with both, and their product sets the pace.[^1]\nThe rule to remember: τ = RC. Read it as: tau, the time constant in seconds, equals the resistance in ohms times the capacitance in farads. A smaller resistance or capacitance gives a shorter τ, so the circuit responds faster.[^3]\nIt is a triangle: τ on top, R and C side by side.\nA shortcut saves the powers of ten: kΩ times µF gives ms. On the prefix ladder kilo is one rung up and micro two rungs down, so together they land one rung down, on milli.\n\n**3. One τ: 63.2%. Five τ: done**\nWhere is it after one τ? 63.2% of the way to the supply voltage.[^2] After two τ it is about 86.5%, after three about 95%, and after five more than 99%.[^4] So count five τ and call it finished.[^5]\nThe pattern is simple: each τ closes 63.2% of the gap that is left.\n1. After one τ, 63.2% is done, so the gap is 100 − 63.2 = 36.8%.\n2. The next τ closes 63.2% of that gap: 0.632 × 36.8 = 23.3%.\n3. Add it on: 63.2 + 23.3 = 86.5% after two τ.\nEach τ closes most of what is left, never all of it. So on paper it never quite arrives, but after five τ the gap is under 1%.\n\n**4. Worked example: a one-second delay**\nSay a 10 kΩ resistor charges a 100 µF capacitor from 12 V. What is τ, and where is the voltage after one τ?\n1. Write the rule: τ = R × C.\n2. Put in the numbers: τ = 10 kΩ × 100 µF.\n3. Multiply, kΩ times µF gives ms: τ = 1000 ms.\n4. Go up a rung, ÷ 1000: τ = 1 s.\n5. Take 63.2% of the supply: 0.632 × 12 = 7.58 V after 1 s.\nAfter five τ, at 5 s, it is within 1% of 12 V. A circuit that switches when the capacitor reaches a set voltage makes a delay, and τ sets its length.\nNow you: swap in a 47 kΩ resistor. τ = 47 × 100 = 4700 ms, which is 4.7 s.\n\n**5. A coil: the current climbs, τ = L ÷ R**\nWhat changes with a coil in place of the capacitor? Remember the back-EMF: the faster the coil's current changes, the bigger it is. At switch-on no current flows yet,[^11] so the resistor has no voltage and the whole supply sits across the coil. The back-EMF is at its biggest, so the current climbs at its fastest. As it grows, the resistor takes more of the supply, V = IR, leaving the coil less, so the climb slows.\nThe rule to remember: τ = L ÷ R, the inductance in henries divided by the resistance in ohms, in seconds.[^6] One τ gives 63.2% of the final current,[^7] five more than 99%.[^10] A bigger L slows it. A bigger R speeds it up, because the final current is smaller, so the coil has less change to fight.[^9]\nSay the 2 H contactor coil draws 0.5 A from 24 V.\n1. Cover R on the VIR triangle: R = 24 ÷ 0.5 = 48 Ω.\n2. Divide: τ = 2 ÷ 48 = 0.042 s, about 42 ms.\n\n**6. A capacitor holds its voltage, a coil holds its current**\nSo here is the pair to remember. A capacitor resists sudden changes in voltage. Its voltage is Q ÷ C, and only charge flowing in through the wire changes Q, so the voltage changes only as fast as the charge arrives. A coil resists sudden changes in current, because its back-EMF fights any change.\nYou meet both on the job. A smoothing capacitor across a power supply's output holds the voltage up through dips. A camera flash charges its capacitor slowly from a small battery, then empties it through the flash tube. The tube's resistance is far smaller, and a smaller resistance gives a shorter τ.[^3] A relay coil switched off keeps its current flowing. With no path it sparks across the contacts.[^12] With a flyback diode it dies away through the diode, and the spike is cut to roughly 1 V over the supply.[^13]\n\n**A capacitor's voltage and a coil's current each move 63.2% of the way in one time constant, τ = RC or τ = L ÷ R, and are all but finished after five.[^4]**"
+ },
+ "analogy": {
+  "text": "Think of pumping up a tyre from a workshop air line through a thin hose. At first the tyre is soft, the pressure difference is big and air rushes in. As the tyre's pressure nears the line's, the difference shrinks and the flow slows to a trickle. A thinner hose, like a bigger R, or a bigger tyre, like a bigger C, makes it take longer, just as τ = RC grows with both.",
+  "breaks": "Air through a hose does not flow exactly in proportion to the pressure difference, so a tyre only roughly follows the 63.2% pattern. And nothing in the tyre matches a coil, whose current keeps going when you try to stop it, more like a heavy flywheel than a tyre."
+ },
+ "practice": {
+  "text": "- Safety first. A bleeder resistor drains a capacitor over about five τ.[^5] Work out τ, wait at least five τ after isolating, then prove it dead before you touch it.[^41] Some capacitors build charge back up on their own, so check again.[^40]\n- Find R and C, or L and R. Use ohms, farads and henries, or the prefix shortcut.\n- Work out τ: τ = R × C for a capacitor, τ = L ÷ R for a coil.\n- One τ: 63.2% of the way. Two τ: about 86.5%. Three τ: about 95%. Five τ: more than 99%, so treat it as finished.\n- Take the percentage of the change, from where it started to where it is heading.\n\n**Rules of thumb:** kΩ × µF gives ms, and MΩ × µF gives seconds. Five τ and it is done. At switch-on an empty capacitor lets the full V ÷ R flow, while a coil lets no current through yet.\n\n**Worked example:** a 470 µF capacitor has a 100 kΩ bleeder resistor across it. How long until it is essentially empty?\n1. Write the rule: τ = R × C.\n2. Put in the numbers: τ = 100 kΩ × 470 µF.\n3. Multiply, kΩ times µF gives ms: τ = 47,000 ms.\n4. Go up a rung, ÷ 1000: τ = 47 s.\n5. Times by five: 5τ = 235 s, about 4 minutes.\nWait at least that long, then prove it dead.\n\n**Common mistakes**\n- Thinking it is full after one τ. It is only 63.2% of the way.\n- Thinking a bigger resistance slows a coil's current down. In an RL circuit it speeds it up.[^9]\n- Prefix slips. 10 kΩ × 100 µF is 1 s, not 1000 s.\n- Trusting a bleeder without testing. It needs about five τ, and a capacitor can build some charge back up, so prove it dead."
+ },
+ "practiceSkills": [
+  "ee-tau"
+ ],
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "sources": [
+  {
+   "n": 1,
+   "title": "Charging and Discharging a Capacitor - Physics Book",
+   "url": "https://physicsbook.gatech.edu/Charging_and_Discharging_a_Capacitor",
+   "quote": "The time constant of a circuit, with units of time, is the product of R and C. The time constant is the amount of time required for the charge on a charging capacitor to rise to 63% of its final value."
+  },
+  {
+   "n": 2,
+   "title": "DC Circuits Containing Resistors and Capacitors – Introductory Physics for the Health and Life Sciences II",
+   "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/dc-circuits-containing-resistors-and-capacitors-2",
+   "quote": "Thus, after one time constant, the capacitor has reached 63\\.2% of its final voltage."
+  },
+  {
+   "n": 3,
+   "title": "DC Circuits Containing Resistors and Capacitors – Introductory Physics for the Health and Life Sciences II",
+   "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/dc-circuits-containing-resistors-and-capacitors-2",
+   "quote": "A smaller resistance or a smaller capacitance produces a shorter time constant, meaning the circuit responds more quickly."
+  },
+  {
+   "n": 4,
+   "title": "DC Circuits Containing Resistors and Capacitors – Introductory Physics for the Health and Life Sciences II",
+   "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/dc-circuits-containing-resistors-and-capacitors-2",
+   "quote": "After two time constants, it reaches approximately 86.5% of its final value; after three, about 95%; and after five time constants, it is more than 99% charged."
+  },
+  {
+   "n": 5,
+   "title": "Charging and Discharging a Capacitor - Physics Book",
+   "url": "https://physicsbook.gatech.edu/Charging_and_Discharging_a_Capacitor",
+   "quote": "After 5τ both processes are essentially complete."
+  },
+  {
+   "n": 6,
+   "title": "25.3: RL Circuits",
+   "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/25%3A_Inductance/25.03%3A_RL_Circuits",
+   "quote": "The inductive time constant (\\tau = L/R) has units of seconds"
+  },
+  {
+   "n": 7,
+   "title": "RL Circuits – Introductory Physics for the Health and Life Sciences II",
+   "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/rl-circuits-2",
+   "quote": "meaning the current has reached approximately 63\\.2% of its final value."
+  },
+  {
+   "n": 9,
+   "title": "25.3: RL Circuits",
+   "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/25%3A_Inductance/25.03%3A_RL_Circuits",
+   "quote": "A larger inductance slows the rise, since the inductor opposes change more strongly; a larger resistance speeds it up, because the final current, and so the change the inductor must oppose, is smaller."
+  },
+  {
+   "n": 10,
+   "title": "RL Circuits – Introductory Physics for the Health and Life Sciences II",
+   "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/rl-circuits-2",
+   "quote": "after about five time constants it is more than 99% of the final current, which is sufficiently close for nearly all practical applications."
+  },
+  {
+   "n": 11,
+   "title": "RL Circuits – Introductory Physics for the Health and Life Sciences II",
+   "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/rl-circuits-2",
+   "quote": "Initially, no current flows through the circuit because the inductor strongly opposes any sudden increase in current."
+  },
+  {
+   "n": 12,
+   "title": "25.3: RL Circuits",
+   "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/25%3A_Inductance/25.03%3A_RL_Circuits",
+   "quote": "It can reach thousands of volts, enough to ionize the air across the opening switch contacts and drive a spark, through which the current, and the energy stored in the field, find a way to escape."
+  },
+  {
+   "n": 13,
+   "title": "an-misc-032.pdf",
+   "url": "https://support.automationdirect.com/docs/an-misc-032.pdf",
+   "quote": "The most effective protection against transients from a DC coil is a flyback diode. A flyback diode can reduce the transient to roughly 1V over the supply voltage, as shown in this example."
+  },
+  {
+   "n": 40,
+   "title": "Capacitors | Environmental Health and Safety | Virginia Tech",
+   "url": "https://ehs.vt.edu/programs/occupational-safety/electrical-safety-in-research-operations/capacitors.html",
+   "quote": "Capacitors may store hazardous energy even after the equipment has been de-energized, and may build up a dangerous residual charge without an external source."
+  },
+  {
+   "n": 41,
+   "title": "Injury Caused by High Voltage Capacitor Discharge | Office of Environment, Health & Safety",
+   "url": "https://ehs.berkeley.edu/news/injury-caused-high-voltage-capacitor-discharge",
+   "quote": "It is important to ensure that capacitors are discharged prior to working on or near them."
+  }
+ ]
+}

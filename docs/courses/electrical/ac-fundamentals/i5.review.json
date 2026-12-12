@@ -1,0 +1,39 @@
+{
+ "scores": {
+  "idea_lands": 4,
+  "why_complete": 4,
+  "canvas_shows_cause": 3,
+  "trade_comparison_honest": 5,
+  "nothing_invented_or_absolute": 4,
+  "reads_as_pleasure": 4,
+  "broken_down_claude_way": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card steps 4 and 5",
+   "problem": "On 'Reading the height' and 'Now you: 200°', the SOH memory triangle replaces the phasor circle. The arrow, its height and the angle disappear, though the words say 'The arrow is the hypotenuse H, and its height is the opposite side O'. That right-angled triangle is never drawn anywhere in the lesson: the height is only ever carried sideways by the dashed line. So the step that links the arrow to v = sin θ × length shows the memory aid and the answer, but not the cause. On step 5 the slip for 111 says 'Past 180° the arrow points below the flat line', and no arrow or flat line is on screen. The triangle itself is right: O, S (the sine) and H are three single values, and it is drawn where O = S × H is worked.",
+   "fix": "canvas/phasor.js, the triangle: 'soh' mode (used only by i5). Keep the phasor circle and arrow A at the step's angle. Draw the arrow's height as a solid vertical line from its tip to the flat 0° line, and label the arrow H, that vertical O and the arc θ, so the right-angled triangle is on the circle. Draw the SOH memory triangle smaller, about 120 wide, under the circle and axis, in the band the heaters use in i3, with its 'cover O' and 'O = S × H' read-out. The 'peak' triangle in i3 stays as it is. On step 5 the vertical then hangs below the line at 200°, which shows the minus sign the 111 slip is about, without giving the number. Then update interactive.whatAmILookingAt: replace 'On the steps that work the height, the SOH triangle takes the circle's place: O on top, S and H side by side, with O covered, so O = S × H. The arrow is H, its height O, and S the sine of its angle.' with 'On the steps that work the height, the arrow, its height and the flat line make a right-angled triangle, labelled H, O and θ. The SOH triangle sits under the picture: O on top, S and H side by side, with O covered, so O = S × H, with S the sine of the angle.' Re-measure with heights.mjs (now 447 and 499 px), keeping under 650."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2",
+   "problem": "'at 50 Hz, 50 turns a second ... That turning rate is the wave's angular velocity, ω' invites ω = 50. Lesson i2 taught ω = 2πf in rad/s, and explain part 2 beside this step gives ω = 2 × π × 50 = 314 rad/s.",
+   "fix": "STEPS[1].text = 'What sets the arrow\\'s speed and its length? It turns once a cycle: at 50 Hz, 50 turns a second, one every 20 ms. Counted in radians, that turning rate is the angular velocity: ω = 2πf = 2 × π × 50 = 314 rad/s.\\n\\nIts length is the wave\\'s peak, **325 V**. Pointing straight up, the tip gets exactly that high, and never higher.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card (new step after step 2)",
+   "problem": "Three quizzes, the minimum, and none checks parts 1 and 2: that the tip's height is the voltage and the arrow's length is the peak. Every later step uses that idea. A fourth question would help. It is polish, because the lesson's failing score comes from the canvas point above, not from the number of quizzes.",
+   "fix": "Insert after STEPS[1]: { name: 'The lowest point', mode: 'quiz', section: 2, task: 'The mains wave is at its lowest, −325 V. Where does its arrow point?', state: { deg: 0, controls: [], ask: 'none' }, options: [ { label: 'Straight down', right: true, why: 'Right. The height is the voltage. Straight down, the tip is the arrow\\'s whole length below the line: −325 V, the lowest the wave goes.' }, { label: 'Flat, pointing left', why: 'That is half a turn, 180°. Flat, the tip has no height, so the voltage there is zero: the wave crossing on its way down. The lowest point is a quarter turn further on.' }, { label: 'Straight up', why: 'Straight up, the tip is the whole length above the line: the highest point, +325 V. The lowest point is the opposite, straight down.' } ], why: 'The voltage is the tip\\'s height. The lowest height is the whole length below the line, so the arrow points **straight down**: three quarters of a turn, 270°.', foot: 'Three quarters of a turn is 15 ms at 50 Hz.' }. Then set interactive.controls[0].max to 10, and add {\"label\": \"Card quiz: the lowest point, angle turned, in degrees\", \"value\": 270, \"kind\": \"computed\"} and {\"label\": \"Card quiz: time to turn 270° at 50 Hz, in ms\", \"value\": 15, \"kind\": \"computed\"} to interactive.numbers."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "\"Some ships' supply frequency, in hertz\" (60) is kind constant with no source, and i5's sources do not back it. i4 cites it.",
+   "fix": "Add to sources {\"n\": 13, \"title\": \"A new international Standard for utility connections in port\", \"url\": \"https://electrical.theiet.org/media/1419/utility-connections.pdf\", \"quote\": \"some ships operate at 50 Hz and some operate at 60 Hz.\"}, and give that number \"source\": 13."
+  }
+ ],
+ "summary": "The arrow drawing the wave (step 1), two arrows holding their angle (steps 6 to 8) and the RMS view (steps 3 and 9) all teach well. The card is right that nothing in a cable turns. Every figure checks: 325 V peak, 230 V = 0.707 × 325, sin 60° × 325 = 281.5 V, sin 200° × 325 = −111.2 V, the slips −305 (cosine), −284 (radians) and 111 (sign), sin 60 in radians −0.305, 200° in about 11 ms, 120 ÷ 18 = 6.67 ms, 13.33 ms the long way, and 16.7 ms at 60 Hz. The 60 Hz wording follows Dan's rule: 'Some ships run at 60 Hz' and 'At 60 Hz', never 'at sea'. The SOH triangle holds three single values (O, S as the sine, H) and is drawn where O = S × H is worked. But it replaces the phasor, so the right-angled triangle the rule is about, the arrow as H with its height O, is never shown. That pulls the canvas score to 3 and is the one blocking point, fixed in phasor.js's 'soh' mode. On quizzes: three is the minimum, and a fourth on parts 1 and 2 ('where does the arrow point at −325 V?') would help; it is given as polish. Steps follow parts 1 to 5 in order, and every step is under 650 px (tallest 559 px). The panel's big-wheel analogy says honestly where it breaks. Steps are numbered as the card shows them (STEP N OF 10; STEPS index N − 1)."
+}

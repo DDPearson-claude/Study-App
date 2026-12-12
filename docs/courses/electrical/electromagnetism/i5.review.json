@@ -1,0 +1,75 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "practice (practiceSkills ['ee-stored'], app/src/js/56-drill.js)",
+   "problem": "The Practice tab beside this lesson draws from ee-stored, 'Energy stored in a coil or a capacitor'. About half its level 1 and level 2 problems are capacitors ('A 47 µF capacitor is charged to 12 V...', E = ½CV²), and level 3 has the VC variant. Capacitors are first taught in i6, so here Dan is drilled on an idea he has not met.",
+   "fix": "In app/src/js/56-drill.js, add a skill 'ee-stored-coil' ('Energy stored in a coil'). Make it from ee-stored's coil variants only: EL at levels 1 and 2 (the H and the mH problems), and IL and kick at level 3. Add it to the 'ee-m3' list beside ee-stored. Set i5's practiceSkills to [\"ee-stored-coil\"]. i6 keeps 'ee-stored'."
+  },
+  {
+   "severity": "blocking",
+   "where": "practice (ee-stored 'kick' variant, app/src/js/56-drill.js)",
+   "problem": "The problem asks 'How much energy must the diode across it take, in mJ?' and answers ½LI². That is false. As the current dies away, the energy turns to heat in the coil's own resistance and in the diode, and most of it goes into the coil (the diode drops about 0.7 V against the coil's I × R). The fact-check corrected this same claim in practice.text, and the card's last question says 'in the coil and diode'.",
+   "fix": "Question text: 'A relay coil of ' + num(Lh) + ' H, with a diode across it, carries ' + mA + ' mA when it is switched off. How much energy turns to heat in the coil and the diode as its current dies away, in mJ?' The working is unchanged."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (index 9, 'A diode across the coil') foot; explain part 6; practice.text; sources[14]",
+   "problem": "I checked the flagged diode wording against research.json. 'Roughly 1 V over the supply' is backed word for word by source 54 (research.json n 54). But the source says a diode 'can reduce the transient to roughly 1V over the supply voltage, as shown in this example', and that example measures across the switch contacts. The foot's 'holds the spike to' is firmer than that, and it does not say where. Next to the trace, whose diode back-EMF starts near −24.7 V, 'the spike' is ambiguous. 'A relay lets go a little later' is only half backed. Source 51's quote backs the current flowing on, not the relay letting go later. The same Durakool page, in the research tool output (tools/09), says the induced current can 'slow down the contact opening time', from under 2 ms to about 9 or 10 ms. So 'a little' understates it, at about five times as long. The practice's 'the coil lets go' is also loose: a relay lets go, not a coil.",
+   "fix": "Step 10 foot: 'With the diode, the switch sees roughly 1 V over the supply, but the relay lets go later.' Explain part 6: replace 'The cost: the current keeps flowing a little longer,[^14] so a relay lets go a little later.' with 'The cost: the current keeps flowing,[^14] so a relay lets go later.' Sources n 14 (same title and URL) quote: 'This induced coil current is enough to keep the relay in the operated state, slow down the contact opening time or cause a bounce of the armature.' Practice rules of thumb: replace 'but the coil lets go a little later.' with 'but a relay lets go later.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (index 10, 'Put together') text; card step 12 (index 11) foot",
+   "problem": "On safety wording, 'With no diode, it escapes as a spark across the contacts' and 'the same energy would go into a spark' are firmer than the lesson ('can ... spark across the opening contacts') and its source (48: 'It can reach thousands of volts, enough to ... drive a spark'). A small relay's 140 V need not arc every time, and some of the energy heats the coil's own resistance. The other safety lines match the lesson and are no stronger than the sources: step 8's 'can spark across the contacts', and step 11's foot 'Never hold a coil's terminals while its current is switched off', which is the practice's own line.",
+   "fix": "Step 11 text: replace 'With no diode, it escapes as a spark across the contacts.' with 'With no diode, it can escape as a spark across the contacts.' Step 12 foot: 'Without the diode, the same energy could go into a spark at the contacts.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (index 0) foot; every switch step's canvas; interactive.whatAmILookingAt; canvas/induction.js drawSwitch()",
+   "problem": "On the builder's note, a dashed τ mark sits on all 12 traces, though τ is taught in i7. It teaches nothing here. It is an unearned symbol explained only by step 1's 'which comes later'. On the no-diode switch-off traces (steps 8, 9 and 11) it marks a time the current does not follow at all, since the current stops in a tiny fraction of it. Only i5 uses the switch bench (i7 uses canvas/transient.js).",
+   "fix": "In drawSwitch(), draw the τ mark only when a step asks for it. Change `if (SW.kind !== 'none' && tau < tmax) {` to `if (SW.kind !== 'none' && tau < tmax && (s.rule === 'tau' || shownRO('tau') || ask === 'tau')) {`. Step 1 foot: 'The 400 ms trace is played slowly, so you can watch the current climb.' interactive.whatAmILookingAt: delete the last paragraph ('The dashed line marked τ on the trace is the coil's time constant, L ÷ R.')."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (index 1, 'A bigger coil') why",
+   "problem": "On the builder's note, 'Cover I' uses Ohm's law's shortcut without naming the triangle. The switch canvas has no triangle, so nothing is wrong with the canvas. But CLAUDE.md says Ohm's law is always the VIR triangle, read out: one over the other means divide.",
+   "fix": "why: 'A steady current makes no back-EMF, so only resistance limits it. Cover I in the VIR triangle: V over R, so I = 24 ÷ 48 = **0.5 A**.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (index 2, 'Inductance') text and read",
+   "problem": "'Many turns on an iron core give a large L' is stated with no because. The reason is in panel part 2: more flux from each amp, and more turns to feel its change. The foot covers the iron half only.",
+   "fix": "text: 'Why does a relay coil push back far harder than a straight cable? Its [[inductance]], L, in henries, sets how hard it opposes a change in its current. Turn L up: the current climbs more slowly. Many turns give a large L: each amp makes more flux, and every turn feels the change.' read: the same, with 'Turn L up: the current climbs more slowly.' replaced by 'The larger L is, the more slowly the current climbs.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (index 6, 'Now you: 0.3 A') why; card step 12 (index 11, 'Where the energy goes') why",
+   "problem": "In step 7's line 4, 'E = 0.09 J', the step has no action name. Step 12's line 3, 'Halve the inductance: E = 0.04 J', skips the rewritten expression (E = 1 × 0.04). The worked step 6 has both.",
+   "fix": "Step 7 why line 4: '4. Multiply: **E = 0.09 J**, which is 90 mJ.' Step 12 why: 'All the energy the field held turns to heat in the coil and diode.\\n1. Put in what you know: E = ½ × 2 × 0.2².\\n2. Square the current: E = ½ × 2 × 0.04.\\n3. Halve the inductance: E = 1 × 0.04.\\n4. Multiply: **E = 0.04 J**, which is 40 mJ.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 5, 7 and 12 (index 4, 6, 11): canvas/induction.js drawSwitch()",
+   "problem": "At 96, 80 and 120 Ω, the teal back-EMF curve has no label. Its label is placed at 0.3 × 400 ms, and by then the curve has died below 0.4 V, so the label is dropped. On those three questions the curve is unnamed.",
+   "fix": "Place the back-EMF label at a time tied to τ, for example 0.8 τ, for both its x and its y, so it sits beside the curve while the curve is still clearly off the axis. Keep it clear of the current's label, as now."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "Stale entry: 'Bench: coil resistance, in ohms (24 to 120 Ω in steps of 8)', kind control. No step shows an R slider. R is set by each step (48, 96, 80, 120 Ω).",
+   "fix": "Replace it with {\"label\": \"Bench: coil resistance, set by the step (48, 96, 80 or 120 Ω)\", \"value\": 48, \"kind\": \"assumed\"}."
+  }
+ ],
+ "summary": "A clear, well-paced lesson. Switch on, then inductance, then energy in the field, then the worked contactor coil, then switch-off and the kickback, then the diode, then where the energy goes. Each idea is a question first, then the rule in one line, then numbered steps. E = ½LI² and e = L × ΔI ÷ Δt are rules, with no triangle and no calculus. The kickback is drawn 'off scale' with no number. The 140 V appears in words only and is cited. Every voltage is the 24 V bench supply, computed from a shown rule (300 V) or cited. All cards fit (tallest 641 px). The switch and diode toggles work, and the arc shows on reopening. The blocking faults are in the Practice tab beside it. ee-stored serves capacitor problems a lesson before capacitors are taught. Its kick variant also says the diode takes all the energy, which is false: most heats the coil, and the fact-check corrected this in practice.text. Polish: the diode foot's 'holds' and 'a little later' are firmer or vaguer than the sources. Two spark lines are absolute where the lesson says 'can'. An untaught τ mark sits on every trace. 'Cover I' does not name the VIR triangle. The inductance step lacks its because. Two whys skip a rewritten line. The back-EMF curve loses its label at high R. One stale R-slider number."
+}

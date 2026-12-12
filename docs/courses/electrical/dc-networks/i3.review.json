@@ -1,0 +1,63 @@
+{
+ "scores": {
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "polish",
+   "where": "card step 2",
+   "problem": "'In series, or not?' asks yes or no, but its ? sits on R2's current arrow (ask: 'I2'), the only arrow drawn, as if the question were R2's current. Once he answers, the ? and that lone arrow both vanish and nothing takes their place, so the canvas never shows the split the right answer names ('B also feeds R3, so the current splits').",
+   "fix": "state: { net: 'mixed', V: 24, R1: 2, R2: 18, R3: 9, nodes: true, meter: 'A', amps: ['R2'], ask: 'I2', controls: [] }. While he answers, the ammeter shows the 3.00 A that R1 carries and R2's arrow holds the ?; after, R2's arrow reads 1.00 A, so the picture shows only part of R1's current reaching R2. If that crowds the drawing, drop `ask: 'I2'` instead, so no ? marks a yes-or-no question. Re-measure the height with Why? open (623 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3",
+   "problem": "The symbol ∥ is never read out on the card (no earlier lesson introduces it; it first appears, unexplained, on step 0's 'Pair combined' drawing). Product over sum is given only in words, never as the one-line general rule before the numbers go in. CLAUDE.md: read each symbol out in words; state the rule in one line and its general form. The verified lesson's part 3 does both.",
+   "fix": "First paragraph of text and read: 'Which group do you combine first? Any plain pair: here R2 and R3, in parallel. Write the pair as R2 ∥ R3, read \"R2 in parallel with R3\". Product over sum: R2 ∥ R3 = R2 × R3 ÷ (R2 + R3), the two multiplied over the two added.' The numbered steps and the last line stay as they are. Height now 494 px, so there is room."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4",
+   "problem": "After he answers 'Now you: a new pair', the 'R2 ∥ R3 = ?' label just disappears. The canvas never shows the 4 Ω he worked out.",
+   "fix": "Add `readouts: ['Rpair']` to the state. The readout shows ? while the question is open, then 4 Ω once he answers or presses Why?."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5",
+   "problem": "The words say 'Put one 6 Ω block in place of the pair, and the network is a single chain', but the picture shows the fully folded 'RT 8 Ω', not the chain of 2 Ω then 6 Ω. The builder dropped the 'Pair combined' drawing here because it crowds the triangle, so the words should take the reader through both folds.",
+   "fix": "text: 'What does the supply see now? Swap the pair for one 6 Ω block, and the network is a single chain, 2 Ω then 6 Ω. Fold that into one resistor too:\\n1. Add the series part: RT = 2 + 6 = 8 Ω.\\n2. Cover I: I = V ÷ RT.\\n3. Put in the numbers: I = 24 ÷ 8 = **3 A**.\\nAll 3 A passes through R1. Only at the pair does it split.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7",
+   "problem": "In the compact (triangle) figure, R3's drop label '18.0 V' sits directly under R2's name 'R2 18 Ω', 2 to 3 px apart, so the two read as one block ('R2 18 Ω / 18.0 V'), and R3's drop looks like R2's. Nothing overlaps and both drops are 18 V, so nothing reads wrong, but it is the crowding the builder tried to avoid. No other step on the sheet has crowded labels, a clipped label or a stray ?.",
+   "fix": "Canvas (canvas/network.js, the drop label placed where `wantDrop` is set, about line 649): in the compact figure, put the lower rung's drop below its resistor, after its name, or on its wire to the right as the wide figure does. It is a shared canvas, so check i4 step 3's '8.00 V' too, which sits on R3's right-hand wire level with R2's name. Rebuild and re-run the self-test for each lesson that uses `drops` or `kvl` on the mixed net."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 0",
+   "problem": "'The ammeter holds 3 A all the way, so that one resistor is the network's equivalent resistance.' 'That one resistor' has no clear referent, and the reason the folded resistor earns the name is left implied.",
+   "fix": "Second paragraph of text: 'Press the buttons to fold it up. The ammeter holds 3 A all the way. So the one resistor at the end draws just what the whole network draws: it is the network's [[equivalent resistance]].'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1",
+   "problem": "'A wire loses next to no volts' skips the reason, its next to zero resistance, which the verified part 2 gives. The parallel rule is shown only by example: 'both ends on the same two nodes' is never said.",
+   "fix": "text: 'Which parts are in parallel? Colour the wires to see. A wire has next to no resistance, so it loses next to no volts. Each unbroken run sits at one voltage: a [[node]], with its own colour and letter.\\n\\nR2 and R3 both run from B to C, the same two nodes, so they are in parallel. Turn R1: B's voltage moves, but R2 and R3 always share it.' The read changes the same way."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "numbers[40] 'R_2 and R_3 sliders, highest, in ohms' (20) speaks of an R_2 slider, but no step offers one. R_2's top of 20 Ω only bounds the question values.",
+   "fix": "numbers[40].label: 'R_3 slider, highest, in ohms (R_2 has no slider; its top, also 20 Ω, only covers the question values)'."
+  }
+ ],
+ "summary": "Step numbers are 0-based, as in the STEPS array and the sheet captions; Dan sees 'Step N+1 of 11'. A clear, well-ordered lesson. It folds the network a pair at a time with product over sum, finds the supply current with the VIR triangle (I covered), then expands back with V = I × R and I = V ÷ R per branch. That is the simplest method, with no current-divider detour, and the triangle is drawn on every step that works Ohm's law (steps 5 to 8 and 10). Every number on the card is a control, an example value named as such, or computed from a shown rule. Every slip and wrong option names its own misconception. The sections run 1 to 6 in order, and no quiz is worked in the panel part beside it: the questions use the 20 Ω and 5 Ω network, the panel the 18 Ω and 9 Ω one. Card heights are 333 to 623 px (step 2 with Why? open is the tallest), all under 650. The slider tops: R1's 14 Ω gives node B 7.20 V and 1.20 A on steps 1 and 9, and R3's 20 Ω gives a 9.47 Ω pair on step 3. All are computed live, and none looks odd. The 24 Ω total at every top cannot be reached, as R2 has no slider. Nothing blocking. Polish: a ? on a yes-or-no question whose answer state shows nothing; ∥ never read out and product over sum not stated in its general form; two answer states that show nothing; step 5's words describe a chain the picture does not draw; one crowded label pair in the compact figure (a shared canvas fix); two wording tidies; one stale numbers label. Extra sheet with the controls moved (reduce, R1 at 10 and 14 Ω, R3 at 1 and 20 Ω): shots/i3-review-controls.png."
+}

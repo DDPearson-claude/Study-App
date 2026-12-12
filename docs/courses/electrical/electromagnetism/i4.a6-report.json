@@ -1,0 +1,294 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "200 turns, the flux changing by 3 mWb in 0.1 s: e = 200 × 0.003 ÷ 0.1 = 6 V; the slow push, 0.4 s, gives 1.5 V; twice the turns, twice the EMF",
+        "ok": true
+      },
+      {
+        "label": "Pulling out gives the same EMF the other way to pushing in; turning the magnet round reverses it too",
+        "ok": true
+      },
+      {
+        "label": "e = Blv: 0.5 T, 0.2 m and 10 m/s give 1 V; twice the speed, twice the EMF",
+        "ok": true
+      },
+      {
+        "label": "12 V across 24 Ω: the coil settles at 0.5 A; τ = 1.2 ÷ 24 = 50 ms; after one τ it has 63.2%; it holds ½ × 1.2 × 0.5² = 0.15 J",
+        "ok": true
+      },
+      {
+        "label": "Opened with a diode, the coil's voltage never passes 12.7 V and its current stops after τ × ln(1 + 12 ÷ 0.7) = 145 ms; without one it spikes off the scale",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "x",
+      "N",
+      "speed",
+      "pole",
+      "v",
+      "B",
+      "l",
+      "move",
+      "L",
+      "R",
+      "sw",
+      "diode"
+    ],
+    "readouts": [
+      "phi",
+      "avg",
+      "dt",
+      "I0",
+      "tau",
+      "energy"
+    ],
+    "outputs": [
+      "phi",
+      "dt",
+      "avg",
+      "e",
+      "I0",
+      "tau",
+      "energy",
+      "stop"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "A magnet and a coil",
+          "Pull it out",
+          "Faster, bigger",
+          "Half the turns",
+          "Worked: 200 turns",
+          "Now you: 150 turns",
+          "The coil pushes back",
+          "A south pole leaves",
+          "A rod on rails",
+          "The rod's EMF",
+          "Right hand for a generator",
+          "The push back"
+        ],
+        "value": 0
+      },
+      {
+        "id": "x",
+        "kind": "control",
+        "label": "Magnet pushed in",
+        "min": 0,
+        "max": 0.2,
+        "step": 0.01,
+        "log": false,
+        "value": 0,
+        "shown": true
+      },
+      {
+        "id": "N",
+        "kind": "control",
+        "label": "Turns N",
+        "min": 50,
+        "max": 200,
+        "step": 50,
+        "log": false,
+        "value": 200,
+        "shown": false
+      },
+      {
+        "id": "speed",
+        "kind": "choice",
+        "label": "Push",
+        "options": [
+          "slow",
+          "fast"
+        ],
+        "labels": [
+          "Slow, 0.5 m/s",
+          "Fast, 2 m/s"
+        ],
+        "value": "slow",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "pole",
+        "kind": "choice",
+        "label": "Pole facing the coil",
+        "options": [
+          "N",
+          "S"
+        ],
+        "labels": [
+          "North",
+          "South"
+        ],
+        "value": "N",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "v",
+        "kind": "control",
+        "label": "Speed v",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "log": false,
+        "value": 10,
+        "shown": false
+      },
+      {
+        "id": "B",
+        "kind": "control",
+        "label": "Flux density B",
+        "min": 0.1,
+        "max": 1,
+        "step": 0.05,
+        "log": false,
+        "value": 0.5,
+        "shown": false
+      },
+      {
+        "id": "l",
+        "kind": "control",
+        "label": "Length between the rails l",
+        "min": 0.1,
+        "max": 0.5,
+        "step": 0.05,
+        "log": false,
+        "value": 0.2,
+        "shown": false
+      },
+      {
+        "id": "move",
+        "kind": "toggle",
+        "label": "The rod moves",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "L",
+        "kind": "control",
+        "label": "Inductance L",
+        "min": 0.2,
+        "max": 2,
+        "step": 0.1,
+        "log": false,
+        "value": 1.2,
+        "shown": false
+      },
+      {
+        "id": "R",
+        "kind": "control",
+        "label": "Coil resistance R",
+        "min": 12,
+        "max": 120,
+        "step": 6,
+        "log": false,
+        "value": 24,
+        "shown": false
+      },
+      {
+        "id": "sw",
+        "kind": "toggle",
+        "label": "Switch closed",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "diode",
+        "kind": "toggle",
+        "label": "Diode across the coil",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Push in",
+      "Pull out",
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc6",
+        "answer": 4.5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc10",
+        "answer": 0.9,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "x = 0.15000000000000002",
+    "N = 162.5",
+    "speed = \"fast\"",
+    "pole = \"S\"",
+    "v = 7.75",
+    "B = 0.775",
+    "l = 0.4",
+    "move = false",
+    "L = 1.55",
+    "R = 93",
+    "sw = false",
+    "diode = true",
+    "pressed \"Push in\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/electromagnetism/i4.a6-1280-light.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i4.a6-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i4.a6-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i4.a6-1280-dark.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i4.a6-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i4.a6-1280-dark-end.png"
+  ]
+}

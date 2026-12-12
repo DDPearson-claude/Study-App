@@ -1,0 +1,819 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T18:58:31.961Z",
+ "startedAt": "2026-12-12T18:58:31.961Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i7",
+  "title": "RC and RL transients: the time constant",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the charging curve stretching out to twice the time, still 63.2% of the way up at one τ, when you double the resistance.",
+   "title": "Charging through a resistor",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, the transient, with Back and Next.\n\nThe first step shows the plates: a 12 V cell, a two-way switch, a 10 kΩ resistor and a 100 µF capacitor with a voltmeter across it, and the VIR triangle beside them with I covered. Set to charge, the voltmeter climbs and the arrows on the wire, as big as the current, shrink as it fills. A readout gives the starting current, V ÷ R.\n\nThe other steps show the circuit small along the top: the cell, the switch, a resistor, and a capacitor or a coil as the step needs. Below it a graph against time plots the part's voltage in navy and the current in teal, volts on the left scale and amps on the right. Dashed marks, hidden on the first graph before τ is taught, show one τ and five τ, with dots and the share of the way gone: 63.2% at one τ and 99.3% at five while it charges, 36.8% and 0.7% left while it discharges. A rule line shows τ = R × C or τ = L ÷ R.\n\nThe capacitor steps use a 12 V supply and a time axis of 5 s. At 10 kΩ and 100 µF, τ = 10 kΩ × 100 µF = 1000 ms, which is 1 s, so the five τ mark sits at the end of the axis. Double the resistance to 20 kΩ and τ doubles to 2 s: the whole curve stretches out, still 63.2% of the way at its one τ mark, and five τ runs off the axis at 10 s. At one τ the voltage is 0.632 × 12 = 7.58 V. The current starts at 12 ÷ 10,000 = 1.2 mA and falls as the capacitor fills, because less voltage is left across the resistor.\n\nThe coil steps use the 2 H contactor coil on a 24 V supply, its 48 Ω winding drawn as the resistor, on a 500 ms axis. τ = L ÷ R = 2 ÷ 48, about 42 ms. The current climbs from zero towards 24 ÷ 48 = 0.5 A, reaching about 0.32 A at one τ, while the coil's voltage starts at the whole 24 V and falls. Switched off with the resistor across it, the coil's current carries on and dies away, while its voltage flips below zero to keep it going.\n\nThe Resistance R slider, on the τ = RC step, runs from 10 Ω to 20 kΩ on a log scale, opening on 10 kΩ. Its range reaches down so the coil steps can set the 48 Ω and 24 Ω windings. The Inductance L slider runs from 1.5 H to 4 H in steps of 0.5 H, opening on 2 H. The switch charges, holds or discharges through the resistor.",
+   "ignores": "The parts are drawn perfect. The capacitor leaks nothing, the coil's winding resistance is drawn as a separate resistor, and the supply and wires add no resistance of their own. The switch acts in no time and never sparks, and the resistor across the coil stands in for a flyback diode's path. The curve on paper never quite reaches its final value, while a real circuit settles to within what a meter can see. A real contactor's inductance changes as its armature pulls in, so its current curve is only roughly this shape. The plates in the first step fill at a drawing pace; the graphs' time axes are real time.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Capacitor steps: supply voltage, in volts",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Resistance, opening setting, in kΩ",
+     "value": 10,
+     "kind": "control"
+    },
+    {
+     "label": "Capacitor steps: time axis, longest, in seconds",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Time constant at 10 kΩ and 100 µF, in ms",
+     "value": 1000,
+     "kind": "computed"
+    },
+    {
+     "label": "Time constant at 10 kΩ and 100 µF, in seconds",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Five τ at 10 kΩ and 100 µF, in seconds",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Time constant at 20 kΩ and 100 µF, in seconds",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Five τ at 20 kΩ and 100 µF, in seconds",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Share of the way after one τ, in %",
+     "value": 63.2,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Share of the way after two τ, in %",
+     "value": 86.5,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Share of the way after three τ, in %",
+     "value": 95,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Share of the way after five τ, more than, in %",
+     "value": 99,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Time constants to call it finished",
+     "value": 5,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Gap left after one τ, in %",
+     "value": 36.8,
+     "kind": "computed"
+    },
+    {
+     "label": "63.2% as a decimal",
+     "value": 0.632,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap closed in the second τ, in %",
+     "value": 23.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Capacitor voltage at one τ, in volts",
+     "value": 7.58,
+     "kind": "computed"
+    },
+    {
+     "label": "Starting current at 12 V and 10 kΩ, in mA",
+     "value": 1.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Halfway: capacitor voltage, in volts",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Halfway: current, in mA",
+     "value": 0.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Prefix ladder: each rung, a factor of",
+     "value": 1000,
+     "kind": "constant"
+    },
+    {
+     "label": "Now you: wanted time constant, in seconds",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: wanted time constant, in ms",
+     "value": 1000,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: resistor, in kΩ",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: capacitor, in µF",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Contactor coil inductance, in henries",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Contactor coil current, in amps",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Coil steps: supply voltage, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Contactor coil resistance, in ohms",
+     "value": 48,
+     "kind": "computed"
+    },
+    {
+     "label": "Contactor coil time constant, in seconds",
+     "value": 0.042,
+     "kind": "computed"
+    },
+    {
+     "label": "Contactor coil time constant, in ms",
+     "value": 42,
+     "kind": "computed"
+    },
+    {
+     "label": "Contactor coil current at one τ, in amps",
+     "value": 0.32,
+     "kind": "computed"
+    },
+    {
+     "label": "Contactor coil: five τ, in seconds, about",
+     "value": 0.21,
+     "kind": "computed"
+    },
+    {
+     "label": "Inductance slider, highest, in henries",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Inductance slider step, in henries",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Inductance, opening setting, in henries",
+     "value": 2,
+     "kind": "control"
+    },
+    {
+     "label": "Coil steps: time axis, longest, in ms",
+     "value": 500,
+     "kind": "assumed"
+    },
+    {
+     "label": "Flyback diode: spike above the supply, roughly, in volts",
+     "value": 1,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Bleeder example: capacitance, in µF",
+     "value": 470,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bleeder example: resistance, in kΩ",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bleeder example: time constant, in ms",
+     "value": 47000,
+     "kind": "computed"
+    },
+    {
+     "label": "Bleeder example: time constant, in seconds",
+     "value": 47,
+     "kind": "computed"
+    },
+    {
+     "label": "Bleeder example: five τ, in seconds",
+     "value": 235,
+     "kind": "computed"
+    },
+    {
+     "label": "Bleeder example: five τ, in minutes, about",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Resistance slider, lowest, in ohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Resistance slider, highest, in kΩ",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Inductance slider, lowest, in henries",
+     "value": 1.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Capacitor in the capacitor steps, in µF",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Share of the way after five τ, as drawn, in %",
+     "value": 99.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Left after five τ discharging, as drawn, in %",
+     "value": 0.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Card now you: capacitor voltage, in volts",
+     "value": 9,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card now you: voltage left across the resistor, in volts",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Card now you: current, in mA",
+     "value": 0.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Card now you slip: 9 V across 10 kΩ, in mA",
+     "value": 0.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Card now you slip: 21 V across 10 kΩ, in mA",
+     "value": 2.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Left after one τ discharging, as a decimal",
+     "value": 0.368,
+     "kind": "computed"
+    },
+    {
+     "label": "Discharging from 12 V: voltage after one τ, in volts",
+     "value": 4.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Card now you: resistor, in kΩ",
+     "value": 6.8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card now you: time constant, in ms",
+     "value": 680,
+     "kind": "computed"
+    },
+    {
+     "label": "Card now you: time constant, in seconds",
+     "value": 0.68,
+     "kind": "computed"
+    },
+    {
+     "label": "Card coil now you: winding resistance, in ohms",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card coil now you: final current, in amps",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Card coil now you: time constant, in seconds",
+     "value": 0.083,
+     "kind": "computed"
+    },
+    {
+     "label": "Card coil now you: time constant, in ms",
+     "value": 83,
+     "kind": "computed"
+    },
+    {
+     "label": "Card bleeder question: resistor, in kΩ",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card bleeder question: capacitor, in µF",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card bleeder question: time constant, in ms",
+     "value": 800,
+     "kind": "computed"
+    },
+    {
+     "label": "Card bleeder question: time constant, in seconds",
+     "value": 0.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Card bleeder question: five τ, in seconds",
+     "value": 4,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "Charge a capacitor through a resistor and its voltage does not jump to the supply's. It climbs fast at first, then slower and slower. A coil's current does the same. One number, the [[time constant]], sets the pace: 63.2% of the way after one, more than 99% after five.\n\n**1. Why charging slows down**\nWhy does a capacitor charge fast at first and slowly at the end? Look at the resistor. The supply's voltage is shared between the resistor and the capacitor, and only the resistor's share drives the current.\nStart with the capacitor empty, so it has no voltage. At switch-on the whole supply sits across the resistor, and the current is at its biggest. Say 12 V and 10 kΩ. Cover I on the VIR triangle: I = 12 ÷ 10,000 = 1.2 mA.\nAs charge flows in, the capacitor's voltage rises, as Q = CV says. That leaves less across the resistor, so less current, so it fills more slowly. When the capacitor reaches 6 V, only 6 V is left across the resistor: 0.6 mA, so it fills half as fast. This stretch, while the circuit settles from one steady state to the next, is a [[transient]].\n\n**2. The time constant: τ = RC**\nHow long does it take? A bigger C needs more charge for each volt. A bigger R lets that charge in more slowly. So the time grows with both, and their product sets the pace.[^5]\nThe rule to remember: τ = RC. Read it as: tau, the time constant in seconds, equals the resistance in ohms times the capacitance in farads. A smaller resistance or capacitance gives a shorter τ, so the circuit responds faster.[^6]\nIt is a triangle: τ on top, R and C side by side.\nA shortcut saves the powers of ten: kΩ times µF gives ms. On the prefix ladder kilo is one rung up and micro two rungs down, so together they land one rung down, on milli.\n\n**3. One τ: 63.2%. Five τ: done**\nWhere is it after one τ? 63.2% of the way to the supply voltage.[^1] After two τ it is about 86.5%, after three about 95%, and after five more than 99%.[^2] So count five τ and call it finished.[^3]\nThe pattern is simple: each τ closes 63.2% of the gap that is left.\n1. After one τ, 63.2% is done, so the gap is 100 − 63.2 = 36.8%.\n2. The next τ closes 63.2% of that gap: 0.632 × 36.8 = 23.3%.\n3. Add it on: 63.2 + 23.3 = 86.5% after two τ.\nEach τ closes most of what is left, never all of it. So on paper it never quite arrives, but after five τ the gap is under 1%.\n\n**4. Worked example: a one-second delay**\nSay a 10 kΩ resistor charges a 100 µF capacitor from 12 V. What is τ, and where is the voltage after one τ?\n1. Write the rule: τ = R × C.\n2. Put in the numbers: τ = 10 kΩ × 100 µF.\n3. Multiply, kΩ times µF gives ms: τ = 1000 ms.\n4. Go up a rung, ÷ 1000: τ = 1 s.\n5. Take 63.2% of the supply: 0.632 × 12 = 7.58 V after 1 s.\nAfter five τ, at 5 s, it is within 1% of 12 V. A circuit that switches when the capacitor reaches a set voltage makes a delay, and τ sets its scale: double τ and the delay doubles.\nNow you: you want τ = 1 s from a 20 kΩ resistor. Cover C: C = τ ÷ R = 1000 ms ÷ 20 kΩ = 50 µF, as ms over kΩ gives µF.\n\n**5. A coil: the current climbs, τ = L ÷ R**\nWhat changes with a coil? Remember the back-EMF: it is bigger the faster the current changes. At switch-on no current flows yet,[^7] so the resistor drops nothing and the whole supply sits across the coil. So the back-EMF is at its biggest and the current climbs at its fastest. As it grows, the resistor takes more of the supply, the coil gets less, and the climb slows.\nThe rule to remember: τ = L ÷ R, inductance in henries over resistance in ohms, in seconds.[^8] One τ gives 63.2% of the final current,[^9] five more than 99%.[^10] A bigger L slows it, but a bigger R speeds it up: the final current is smaller, so there is less change to fight.[^11]\nSay the 2 H contactor coil draws 0.5 A from 24 V:\n1. Cover R on the VIR triangle: R = 24 ÷ 0.5 = 48 Ω.\n2. Divide: τ = 2 ÷ 48 = 0.042 s, about 42 ms.\n3. Times by five: about 0.21 s to build up fully.\n\n**6. A capacitor holds its voltage, a coil holds its current**\nWhat does each one refuse to do? A capacitor resists sudden changes in voltage. Its voltage is Q ÷ C, and only charge flowing in changes Q, so the voltage moves only as fast as the charge arrives. A coil resists sudden changes in current, because its back-EMF fights any change.\nThat is what you use them for. A smoothing capacitor holds a power supply's output up through dips. A camera flash charges its capacitor slowly from a small battery, then empties it through the flash tube far faster: same C, so a far smaller resistance.[^6] A relay coil switched off tries to keep its current going. With no path it can spark across the contacts.[^12] A flyback diode lets the current die away, and cuts the spike to roughly 1 V over the supply.[^4]\n\n**A capacitor's voltage and a coil's current each move 63.2% of the way in one time constant, τ = RC or τ = L ÷ R, and are all but finished after five.[^2]**"
+  },
+  "analogy": {
+   "text": "Think of pumping up a tyre from a workshop air line through a thin hose. At first the tyre is soft, the pressure difference is big and air rushes in. As the tyre's pressure nears the line's, the difference shrinks and the flow slows to a trickle. A thinner hose, like a bigger R, or a bigger tyre, like a bigger C, makes it take longer, just as τ = RC grows with both.",
+   "breaks": "Air through a hose does not flow exactly in proportion to the pressure difference, so a tyre only roughly follows the 63.2% pattern. And nothing in the tyre matches a coil, whose current keeps going when you try to stop it, like the water moving in a long pipe."
+  },
+  "practice": {
+   "text": "- Safety first. Isolate the supply. A bleeder resistor drains a capacitor over about five τ,[^3] so work out τ and wait at least that long. Then measure it: five τ leaves under 1%, and 1% of a high voltage can still hurt. Discharge what is left with proper discharge equipment, and prove it dead before you touch it.[^13] Some capacitors build charge back up on their own, so check again.[^14]\n- Find R and C, or L and R. Use ohms, farads and henries, or the prefix shortcut.\n- Work out τ: τ = R × C for a capacitor, τ = L ÷ R for a coil.\n- One τ: 63.2% of the way. Two τ: about 86.5%. Three τ: about 95%. Five τ: more than 99%, so treat it as finished.\n- Take the percentage of the change, from where it started to where it is heading.\n\n**Rules of thumb:** kΩ × µF gives ms, and MΩ × µF gives seconds. Five τ and it is done. At switch-on an empty capacitor lets the full V ÷ R flow, while a coil lets no current through yet.\n\n**Worked example:** a 470 µF capacitor has a 100 kΩ bleeder resistor across it. How long until it is essentially empty?\n1. Write the rule: τ = R × C.\n2. Put in the numbers: τ = 100 kΩ × 470 µF.\n3. Multiply, kΩ times µF gives ms: τ = 47,000 ms.\n4. Go up a rung, ÷ 1000: τ = 47 s.\n5. Times by five: 5τ = 235 s, about 4 minutes.\nWait at least that long, then prove it dead.\n\n**Common mistakes**\n- Thinking it is full after one τ. It is only 63.2% of the way.\n- Thinking a bigger resistance makes a coil's current take longer to settle. In an RL circuit it settles sooner, at a smaller current.[^11]\n- Prefix slips. 10 kΩ × 100 µF is 1 s, not 1000 s.\n- Trusting a bleeder without testing. It needs about five τ, and a capacitor can build some charge back up, so prove it dead."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-tau"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "DC Circuits Containing Resistors and Capacitors – Introductory Physics for the Health and Life Sciences II",
+    "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/dc-circuits-containing-resistors-and-capacitors-2",
+    "quote": "Thus, after one time constant, the capacitor has reached 63\\.2% of its final voltage."
+   },
+   {
+    "n": 2,
+    "title": "DC Circuits Containing Resistors and Capacitors – Introductory Physics for the Health and Life Sciences II",
+    "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/dc-circuits-containing-resistors-and-capacitors-2",
+    "quote": "After two time constants, it reaches approximately 86.5% of its final value; after three, about 95%; and after five time constants, it is more than 99% charged."
+   },
+   {
+    "n": 3,
+    "title": "Charging and Discharging a Capacitor - Physics Book",
+    "url": "https://physicsbook.gatech.edu/Charging_and_Discharging_a_Capacitor",
+    "quote": "After 5τ both processes are essentially complete."
+   },
+   {
+    "n": 4,
+    "title": "an-misc-032.pdf",
+    "url": "https://support.automationdirect.com/docs/an-misc-032.pdf",
+    "quote": "The most effective protection against transients from a DC coil is a flyback diode. A flyback diode can reduce the transient to roughly 1V over the supply voltage, as shown in this example."
+   },
+   {
+    "n": 5,
+    "title": "Charging and Discharging a Capacitor - Physics Book",
+    "url": "https://physicsbook.gatech.edu/Charging_and_Discharging_a_Capacitor",
+    "quote": "The time constant of a circuit, with units of time, is the product of R and C. The time constant is the amount of time required for the charge on a charging capacitor to rise to 63% of its final value."
+   },
+   {
+    "n": 6,
+    "title": "DC Circuits Containing Resistors and Capacitors – Introductory Physics for the Health and Life Sciences II",
+    "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/dc-circuits-containing-resistors-and-capacitors-2",
+    "quote": "A smaller resistance or a smaller capacitance produces a shorter time constant, meaning the circuit responds more quickly."
+   },
+   {
+    "n": 7,
+    "title": "RL Circuits – Introductory Physics for the Health and Life Sciences II",
+    "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/rl-circuits-2",
+    "quote": "Initially, no current flows through the circuit because the inductor strongly opposes any sudden increase in current."
+   },
+   {
+    "n": 8,
+    "title": "25.3: RL Circuits",
+    "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/25%3A_Inductance/25.03%3A_RL_Circuits",
+    "quote": "The inductive time constant (\\tau = L/R) has units of seconds"
+   },
+   {
+    "n": 9,
+    "title": "RL Circuits – Introductory Physics for the Health and Life Sciences II",
+    "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/rl-circuits-2",
+    "quote": "meaning the current has reached approximately 63\\.2% of its final value."
+   },
+   {
+    "n": 10,
+    "title": "RL Circuits – Introductory Physics for the Health and Life Sciences II",
+    "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/rl-circuits-2",
+    "quote": "after about five time constants it is more than 99% of the final current, which is sufficiently close for nearly all practical applications."
+   },
+   {
+    "n": 11,
+    "title": "25.3: RL Circuits",
+    "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/25%3A_Inductance/25.03%3A_RL_Circuits",
+    "quote": "A larger inductance slows the rise, since the inductor opposes change more strongly; a larger resistance speeds it up, because the final current, and so the change the inductor must oppose, is smaller."
+   },
+   {
+    "n": 12,
+    "title": "25.3: RL Circuits",
+    "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/25%3A_Inductance/25.03%3A_RL_Circuits",
+    "quote": "It can reach thousands of volts, enough to ionize the air across the opening switch contacts and drive a spark, through which the current, and the energy stored in the field, find a way to escape."
+   },
+   {
+    "n": 13,
+    "title": "Injury Caused by High Voltage Capacitor Discharge | Office of Environment, Health & Safety",
+    "url": "https://ehs.berkeley.edu/news/injury-caused-high-voltage-capacitor-discharge",
+    "quote": "It is important to ensure that capacitors are discharged prior to working on or near them."
+   },
+   {
+    "n": 14,
+    "title": "Capacitors | Environmental Health and Safety | Virginia Tech",
+    "url": "https://ehs.vt.edu/programs/occupational-safety/electrical-safety-in-research-operations/capacitors.html",
+    "quote": "Capacitors may store hazardous energy even after the equipment has been de-energized, and may build up a dangerous residual charge without an external source."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: transient -->\n<style>\n/* The transient's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 600; fill: var(--k-accent2); }\n#scene .tc { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 24px; font-weight: 800; fill: var(--k-ink); }\n#scene .big { font-size: 34px; font-weight: 700; fill: var(--k-muted); }\n#scene .let { font-size: 19px; font-weight: 700; fill: var(--k-accent2); }\n#scene .rd { font-size: 18px; font-weight: 700; fill: var(--k-ink); }\n#scene .trule { font-size: 19px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tlet { font-size: 28px; font-weight: 800; fill: var(--k-ink); }\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .cover { fill: var(--k-accent2); }\n#scene .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .pill { fill: var(--k-bg); }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .lead { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linejoin: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .plateC { fill: var(--k-ink); }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .node { fill: var(--k-ink); }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .coil { fill: none; stroke: var(--k-ink); stroke-width: 2.6; }\n#scene .meter { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2.4; }\n/* Charges on the plates, the field between them, the current's arrows. */\n#scene .chgP, #scene .chgN { fill: none; stroke: var(--k-ink); stroke-width: 2.2; stroke-linecap: round; }\n#scene .efl { stroke: var(--k-accent); stroke-width: 1.8; }\n#scene .efh { fill: var(--k-accent); }\n#scene .iarrh { fill: var(--k-accent2); }\n/* The curves: volts navy, amps teal; the τ marks dashed. */\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .dim { stroke: var(--k-muted); stroke-width: 1.4; }\n#scene .dimh { fill: var(--k-muted); }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n#scene .curveV { fill: none; stroke: var(--k-accent2); stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }\n#scene .curveI { fill: none; stroke: var(--k-accent); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }\n#scene .dotV { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .dotI { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 2; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The transient: Module 3's canvas for lessons i6 and i7 (Electromagnetism and passive components) =====\n   Three views. The plates: a capacitor filling with charge from a cell through a resistor, its plates gaining\n   + and − charges and an electric field between them while a voltmeter across it climbs to the cell's voltage\n   (Q = CV, energy ½CV²); a two-way switch charges it, discharges it through the resistor, or leaves it holding\n   its charge (a warning says it is still charged). The combination: two or three capacitors in series or in\n   parallel, each drawn with plates as big as its capacitance, and the one capacitor they act as. The curves: an\n   RC or RL circuit switched to charge or discharge, its voltage and current drawn together against time with\n   the time constant τ marked, 63.2% of the change at 1τ and about 99% at 5τ.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file). A kit slider's range is fixed when it is\n   made, so the ranges are set once per lesson here. Each is {min, max, step?, value}:\n     V      the supply in V (default 1 to 24 V in 1 V steps, opening on 12 V)\n     R      the resistance in Ω (default 10 Ω to 100 kΩ on a log slider that lands on 10, 22, 47, 100, 220, 470, ...\n            opening on 10 kΩ)\n     C      the capacitance in µF (default 1 to 1000 µF, log, landing on 1, 2.2, 4.7, 10, 22, 47, ..., opening on 100 µF)\n     L      the inductance in H (default 0.5 to 10 H in 0.5 H steps, opening on 2 H)\n     C1, C2, C3   the capacitors combined, in µF (default 10 to 470 µF in 10 µF steps, opening on 100, 220 and 100 µF)\n   and plain numbers:\n     tmax   {RC, RL}: the curve view's time axis in s for each circuit (default {RC: 5, RL: 1})\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     view       'plates' (default) | 'combine' | 'curve'\n     V, R, C, L, C1, C2, C3   set on entering the step (left out: kept as they were)\n     controls   what Dan may use (two sliders at most): any of 'V', 'R', 'C', 'L', 'C1', 'C2', 'C3', 'sw' (the\n                switch: charge, hold or discharge), 'circ' (RC or RL), 'arr' (series or parallel), 'n' (2 or 3).\n                Defaults: plates ['V', 'C', 'sw'], combine ['C1', 'C2', 'arr'], curve ['R', 'C', 'sw'] (['R', 'L',\n                'sw'] for RL). A slider the open question asks about is hidden until it is answered.\n     sw         'charge' (default: from empty, it charges) | 'discharge' (from full, it discharges through R) |\n                'hold' (full, the switch in neither place: it keeps its charge). The motion runs on entering the step\n                (shown at its end at once while a question is open); Dan switching starts again from where it is.\n     circ       curve view: 'RC' (default) | 'RL'\n     arr        combine view: 'parallel' (default) | 'series'\n     n          combine view: 2 (default) | 3\n     triangle   plates view: 'QCV', the three-letter triangle (Q on top, C and V below); cover: the letter he wants\n     size       plates view: true draws the plates wider and closer together as C rises (half-width 40 + 32 × √(C ÷ C.max),\n                gap 74 down to 42), with a small 'plate area' span under them and a 'gap' span beside them. Default false:\n                the plates keep one size and C shows only in the charge they hold.\n     marks      curve view: false hides the 1τ and 5τ guide lines, their labels, dots and % labels (a graph shown before\n                τ is taught). Default true. (An 'ask' of 'tau' or 'pct' needs the marks, so leave it on there.)\n     rule       a rule in one line: 'q' (Q = C × V), 'energyC' (E = ½ × C × V²), 'energyL' (E = ½ × L × I²),\n                'tauRC' (τ = R × C), 'tauRL' (τ = L ÷ R), 'parallel' (C = C1 + C2 + …), 'series' (two: product over\n                sum; three: 1 ÷ C = 1 ÷ C1 + 1 ÷ C2 + 1 ÷ C3)\n     readouts   the card's readouts on this step, any of 'Q' (the charge when full, CV), 'energy' (labelled \"Energy when\n                full\": ½CV², or ½LI² for an RL circuit, at the steady state), 'tau' (the time constant), 'I0' (the starting current V ÷ R), 'Ct'\n                (the combination's total). Default none. The capacitor's voltage lives on the plates view's voltmeter;\n                the curves' values on the curve view's axes.\n     ask        what the open question asks, shown as \"?\": 'V' (the voltmeter) | 'Q' | 'energy' | 'tau' (the τ and 5τ\n                marks; the ? sits at the graph's top centre, or at mid-height for an RL charge, clear of its current) | 'I0' (the current's curve) | 'pct' (the 63.2% and 99% labels) | 'Ct' (the combination's\n                plates and total) | 'C' | 'R' | 'L' | 'C1' | 'C2' (that slider hides)\n   The 1τ and 5τ labels and the % labels sit on a background, so a curve passes behind them.\n   The plates fill at a drawing pace (8τ, full to the eye, in about 4 s); the curve view's time axis is real time, drawn slowly.\n   Fitting a laptop (about 650 px for the whole card): the picture with two sliders and the switch fills it, so on such a\n   step show no readouts; with readouts, use one slider and the switch (or two sliders and no switch).\n*/\nconst CANVAS = (function () {\n  var PLAY = 4;   // seconds the motion takes to draw (drawing pace only)\n  var cfg, card, svg, art, anim, last = null;\n  var C = {}, RO = {};\n  // The latest switching: what it does, where it started (vC for RC, i for RL), and its clock.\n  var EV = { mode: 'charge', x0: 0, t: 0, lastSw: null, lastCirc: null };\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function viewOf(s) { return s.view || 'plates'; }\n  function quiet() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('k-testing'); }\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  var PRE = [[1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n']];\n  function si(v, unit) {\n    if (!isFinite(v)) return '—';\n    if (Math.abs(v) < 1e-15) return '0 ' + unit;\n    var a = +Math.abs(v).toPrecision(3), k = PRE[PRE.length - 1];\n    for (var i = 0; i < PRE.length; i++) if (a >= PRE[i][0] * 0.9995) { k = PRE[i]; break; }\n    return (v < 0 ? '−' : '') + String(+(a / k[0]).toPrecision(3)) + ' ' + k[1] + unit;\n  }\n  function num(v) { return String(+(+v).toPrecision(3)).replace('-', '−'); }\n  function niceUp(x) { var e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }\n\n  // ---- the model ----\n  function tauOf(p) { return p.circ === 'RL' ? +p.L / +p.R : +p.R * +p.C * 1e-6; }\n  function totalC(p) {\n    var cs = [+p.C1, +p.C2].concat(+p.n === 3 ? [+p.C3] : []);\n    if (p.arr === 'series') return 1 / cs.reduce(function (a, c) { return a + 1 / c; }, 0);\n    return cs.reduce(function (a, c) { return a + c; }, 0);\n  }\n  function solve(p) {\n    var V = +p.V, R = +p.R, Cf = +p.C * 1e-6, I0 = V / R;\n    return { tau: tauOf(p), I0: I0, Q: Cf * V, energy: p.circ === 'RL' ? 0.5 * +p.L * I0 * I0 : 0.5 * Cf * V * V, Ct: totalC(p) * 1e-6 };\n  }\n  // The state t seconds after the latest switching: {x (vC, or i for RL), v (the part's voltage), i (the current)}.\n  function at(p, t) {\n    var V = +p.V, R = +p.R, tau = tauOf(p), e = Math.exp(-t / tau), RL = p.circ === 'RL';\n    if (!RL) {\n      var vc = EV.mode === 'charge' ? V + (EV.x0 - V) * e : EV.mode === 'discharge' ? EV.x0 * e : EV.x0;\n      var ic = EV.mode === 'charge' ? (V - vc) / R : EV.mode === 'discharge' ? -vc / R : 0;\n      return { x: vc, v: vc, i: ic };\n    }\n    var I = V / R, il = EV.mode === 'charge' ? I + (EV.x0 - I) * e : EV.mode === 'discharge' ? EV.x0 * e : 0;\n    return { x: il, v: EV.mode === 'charge' ? V - il * R : EV.mode === 'discharge' ? -il * R : 0, i: il };\n  }\n  // The full end of a step (what the curve heads for).\n  function fullOf(p) { return p.circ === 'RL' ? +p.V / +p.R : +p.V; }\n\n  // ---- drawing helpers ----\n  function head(g, x, y, ang, size, cls) {\n    var c = Math.cos(ang), sn = Math.sin(ang), L = size * 1.5, Wd = size * 0.85;\n    add(g, 'path', { class: cls || 'ah', d: 'M' + r1(x + L * 0.5 * c) + ' ' + r1(y + L * 0.5 * sn) + 'L' + r1(x - L * 0.5 * c - Wd * sn) + ' ' + r1(y - L * 0.5 * sn + Wd * c) + 'L' + r1(x - L * 0.5 * c + Wd * sn) + ' ' + r1(y - L * 0.5 * sn - Wd * c) + 'Z' });\n  }\n  var PILL = { trule: 19 };\n  function pill(g, x, y, text, cls, anchor) {\n    var size = PILL[cls] || 16, w = String(text).length * size * 0.56 + 10, h = size + 10;\n    var x0 = anchor === 'start' ? x - 5 : anchor === 'end' ? x - w + 5 : x - w / 2;\n    add(g, 'rect', { class: 'pill', x: r1(x0), y: r1(y - h / 2 - size * 0.32), width: r1(w), height: h, rx: 6 });\n    return add(g, 'text', { class: cls || 't', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, text);\n  }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 36;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 8), 'text-anchor': 'middle' }, text);\n  }\n  function display(g, x, y, w, text) {\n    add(g, 'rect', { class: 'disp', x: r1(x - w / 2), y: y - 18, width: w, height: 36, rx: 6 });\n    add(g, 'text', { class: 'rd', x: r1(x), y: y + 6, 'text-anchor': 'middle' }, text);\n  }\n  function polyline(pts) { return pts.map(function (q, i) { return (i ? 'L' : 'M') + r1(q[0]) + ' ' + r1(q[1]); }).join(''); }\n  // The three-letter triangle (CLAUDE.md: three single values, so Q = CV has one).\n  function drawTriangle(g, s, cx, ty) {\n    var L3 = Array.from(String(s.triangle)).filter(function (ch) { return /\\S/.test(ch); });\n    if (L3.length !== 3) return;\n    var top = L3[0], lf = L3[1], rt = L3[2], cov = s.cover && L3.indexOf(s.cover) >= 0 ? s.cover : '';\n    var w = 146, h = 126, mid = ty + h * 0.52, bot = ty + h;\n    add(g, 'path', { class: 'tri', d: 'M' + cx + ' ' + ty + 'L' + (cx + w / 2) + ' ' + bot + 'L' + (cx - w / 2) + ' ' + bot + 'Z' });\n    add(g, 'line', { class: 'tri', x1: r1(cx - w * 0.27), y1: r1(mid), x2: r1(cx + w * 0.27), y2: r1(mid) });\n    add(g, 'line', { class: 'tri', x1: cx, y1: r1(mid), x2: cx, y2: bot });\n    var spots = {}; spots[top] = [cx, mid - 14]; spots[lf] = [cx - w * 0.2, bot - 18]; spots[rt] = [cx + w * 0.2, bot - 18];\n    [top, lf, rt].forEach(function (k) {\n      var at2 = spots[k];\n      if (k === cov) add(g, 'rect', { class: 'cover', x: r1(at2[0] - 17), y: r1(at2[1] - 24), width: 34, height: 32, rx: 6 });\n      else add(g, 'text', { class: 'tlet', x: r1(at2[0]), y: r1(at2[1]), 'text-anchor': 'middle' }, k);\n    });\n    var rule = !cov || cov === top ? top + ' = ' + lf + ' × ' + rt : cov === lf ? lf + ' = ' + top + ' ÷ ' + rt : rt + ' = ' + top + ' ÷ ' + lf;\n    add(g, 'text', { class: 'ta', x: cx, y: ty - 18, 'text-anchor': 'middle' }, cov ? 'cover ' + cov : 'the triangle');\n    add(g, 'text', { class: 'trule', x: cx, y: bot + 36, 'text-anchor': 'middle' }, rule);\n    if (cov) add(g, 'text', { class: 'tm', x: cx, y: bot + 60, 'text-anchor': 'middle' }, cov === top ? 'side by side: multiply' : 'one over: divide');\n  }\n  var RULES = { q: 'Q = C × V', energyC: 'E = ½ × C × V²', energyL: 'E = ½ × L × I²', tauRC: 'τ = R × C', tauRL: 'τ = L ÷ R', parallel: 'C = C1 + C2', series: 'C = C1 × C2 ÷ (C1 + C2)' };\n  function ruleText(key, p) {\n    if (key === 'parallel' && +p.n === 3) return 'C = C1 + C2 + C3';\n    if (key === 'series' && +p.n === 3) return '1 ÷ C = 1 ÷ C1 + 1 ÷ C2 + 1 ÷ C3';\n    return RULES[key] || '';\n  }\n  // A two-way switch: its common terminal and two contacts, the blade to one of them or to neither (hold).\n  function twoWay(g, lab, cx, cy, ax, ay, bx, by, mode) {\n    add(g, 'circle', { class: 'term', cx: cx, cy: cy, r: 4 });\n    add(g, 'circle', { class: 'term', cx: ax, cy: ay, r: 4 });\n    add(g, 'circle', { class: 'term', cx: bx, cy: by, r: 4 });\n    var tx = mode === 'charge' ? ax + 3 : mode === 'discharge' ? bx + 3 : (ax + bx) / 2 + 12, ty = mode === 'charge' ? ay + 3 : mode === 'discharge' ? by - 3 : (ay + by) / 2;\n    add(g, 'line', { class: 'wire', x1: cx, y1: cy, x2: r1(tx), y2: r1(ty) });\n  }\n  function cellAt(g, lab, x, y, V, showV) {   // a cell upright: the long thin + plate above, the short thick − plate below\n    add(g, 'line', { class: 'plate', x1: x - 16, y1: y - 6, x2: x + 16, y2: y - 6, 'stroke-width': 2.4 });\n    add(g, 'line', { class: 'plate', x1: x - 8, y1: y + 6, x2: x + 8, y2: y + 6, 'stroke-width': 6 });\n    add(lab, 'text', { class: 'tb', x: x - 22, y: y - 2, 'text-anchor': 'end' }, '+');\n    if (showV) add(lab, 'text', { class: 'tb', x: x + 22, y: y + 6 }, num(V) + ' V');\n  }\n\n  // ---- what a step shows ----\n  function DEF(s) { var v = viewOf(s); return v === 'combine' ? ['C1', 'C2', 'arr'] : v === 'curve' ? ((s.circ === 'RL') ? ['R', 'L', 'sw'] : ['R', 'C', 'sw']) : ['V', 'C', 'sw']; }\n  function wants(s) { return s.controls || DEF(s); }\n  function shownCtl(id) { return wants(S()).indexOf(id) >= 0 && askOf() !== id; }\n  function shownRO(id) { return (S().readouts || []).indexOf(id) >= 0; }\n\n  // ================= the plates =================\n  function drawPlates(g, s, p, o, ask) {\n    var V = +p.V, tau = o.tau, now = at(p, EV.t * tau), vc = now.x, wires = add(g, 'g', {}), parts = add(g, 'g', {}), lab = add(g, 'g', {});\n    var X = 40, Ty = 44, By = 296, Rx0 = 186, Rx1 = 236, CX = 270, P1 = 154, P2 = 216, half = 60, MX = 374;\n    if (s.size) {   // plates wider and closer together as C rises: area and gap drawn, not just the charge\n      var f = Math.sqrt(K.clamp(+p.C / cfg.C.max, 0, 1)), gp = 74 - 32 * f;\n      half = r1(40 + 32 * f); P1 = r1(185 - gp / 2); P2 = r1(185 + gp / 2);\n    }\n    // The loop: the cell on the left, the two-way switch, R along the top, the capacitor down the right.\n    add(wires, 'path', { class: 'wire', d: 'M' + X + ' ' + 180 + 'V' + Ty + 'H104M108 96V' + By + 'M154 68H' + Rx0 + 'M' + Rx1 + ' 68H' + CX + 'V' + P1 + 'M' + CX + ' ' + P2 + 'V' + By + 'H' + X + 'V' + 192 });\n    cellAt(parts, lab, X, 186, V, !shownCtl('V') && ask !== 'V');\n    twoWay(parts, lab, 154, 68, 108, Ty, 108, 96, EV.mode === 'hold' ? 'hold' : EV.mode);\n    add(lab, 'text', { class: 'tm', x: 108, y: Ty - 12, 'text-anchor': 'middle' }, 'charge');\n    add(lab, 'text', { class: 'tm', x: 116, y: 122 }, 'discharge');\n    add(parts, 'rect', { class: 'res', x: Rx0, y: 57, width: Rx1 - Rx0, height: 22 });\n    add(lab, 'text', { class: 't', x: (Rx0 + Rx1) / 2, y: 106, 'text-anchor': 'middle' }, shownCtl('R') ? 'R' : si(+p.R, 'Ω'));\n    // The plates, their charges and the field between them.\n    add(parts, 'rect', { class: 'plateC', x: CX - half, y: P1 - 4, width: 2 * half, height: 5 });\n    add(parts, 'rect', { class: 'plateC', x: CX - half, y: P2 - 1, width: 2 * half, height: 5 });\n    var qref = cfg.C.value * 1e-6 * cfg.V.value, n = K.clamp(Math.round(6 * (+p.C * 1e-6 * Math.abs(vc)) / qref), 0, 24), rows = n > 12 ? 2 : 1;\n    for (var k = 0; k < n; k++) {\n      var row = rows === 2 && k >= 12 ? 1 : 0, j = row ? k - 12 : k, cnt = rows === 2 ? (row ? n - 12 : 12) : n, x = CX - half + (j + 0.5) * 2 * half / cnt;\n      var y1 = P1 + 9 + row * 10, y2 = P2 - 9 - row * 10, sp = vc >= 0;\n      add(parts, 'path', { class: 'chgP', d: 'M' + r1(x - 3.5) + ' ' + y1 + 'H' + r1(x + 3.5) + (sp ? 'M' + r1(x) + ' ' + (y1 - 3.5) + 'V' + (y1 + 3.5) : '') });\n      add(parts, 'path', { class: 'chgN', d: 'M' + r1(x - 3.5) + ' ' + y2 + 'H' + r1(x + 3.5) + (!sp ? 'M' + r1(x) + ' ' + (y2 - 3.5) + 'V' + (y2 + 3.5) : '') });\n    }\n    if (Math.abs(vc) > V * 0.03 && ask !== 'V' && !(s.size && !n)) [-36, 0, 36].forEach(function (dx) {   // the electric field, + to −, between the rows of charge\n      var off = rows === 2 ? 26 : s.size ? 14 : 17, ya = P1 + off, yb = P2 - off;\n      if (yb - ya < 12) return;\n      add(parts, 'line', { class: 'efl', x1: CX + dx, y1: ya, x2: CX + dx, y2: yb - 4 });\n      head(parts, CX + dx, yb - 3, Math.PI / 2, 4.5, 'efh');\n    });\n    if (s.size) {   // the plate area as a span under the bottom plate (broken round its wire), the gap as a span beside them\n      var ay = P2 + 14, gx0 = CX - half - 12;\n      add(parts, 'line', { class: 'dim', x1: CX - half + 6, y1: ay, x2: CX - 6, y2: ay });\n      add(parts, 'line', { class: 'dim', x1: CX + 6, y1: ay, x2: CX + half - 6, y2: ay });\n      head(parts, CX - half + 4, ay, Math.PI, 3.5, 'dimh'); head(parts, CX + half - 4, ay, 0, 3.5, 'dimh');\n      add(lab, 'text', { class: 'tm', x: CX - half - 6, y: ay + 5, 'text-anchor': 'end' }, 'plate area');\n      add(parts, 'line', { class: 'dim', x1: gx0, y1: P1 + 4, x2: gx0, y2: P2 - 4 });\n      head(parts, gx0, P1 + 2, -Math.PI / 2, 3.5, 'dimh'); head(parts, gx0, P2 - 2, Math.PI / 2, 3.5, 'dimh');\n      add(lab, 'text', { class: 'tm', x: gx0 - 8, y: (P1 + P2) / 2 + 6, 'text-anchor': 'end' }, 'gap');\n    } else add(lab, 'text', { class: 't', x: CX - half - 8, y: (P1 + P2) / 2 + 6, 'text-anchor': 'end' }, shownCtl('C') ? 'C' : num(+p.C) + ' µF');\n    // The current's way, its arrows as big as it is.\n    var fwd = now.i > 0;\n    if (Math.abs(now.i) > (V / +p.R) * 0.02) {\n      var sz = 5 + 5 * Math.sqrt(K.clamp(Math.abs(now.i) / (V / +p.R), 0, 1));\n      head(parts, 254, 68, fwd ? 0 : Math.PI, sz, 'iarrh');\n      head(parts, 190, By, fwd ? Math.PI : 0, sz, 'iarrh');\n    }\n    // A voltmeter across the capacitor, its display under it.\n    add(wires, 'path', { class: 'lead', d: 'M' + CX + ' 124H' + MX + 'V' + 169 + 'M' + MX + ' ' + 203 + 'V250H' + CX });\n    add(parts, 'circle', { class: 'node', cx: CX, cy: 124, r: 3.5 });\n    add(parts, 'circle', { class: 'node', cx: CX, cy: 250, r: 3.5 });\n    add(parts, 'circle', { class: 'meter', cx: MX, cy: 186, r: 17 });\n    add(parts, 'text', { class: 'let', x: MX, y: 193, 'text-anchor': 'middle' }, 'V');\n    if (ask === 'V') askTag(lab, MX, 280, 96, '?', 36);\n    else display(lab, MX, 280, 104, si(vc, 'V'));\n    if (EV.mode === 'hold' && vc > V * 0.02 && ask !== 'V') pill(lab, MX + 60, 286, 'Still charged', 'tw', 'start');\n    if (s.triangle) drawTriangle(lab, s, 478, 72);\n    else if (s.rule) pill(lab, 548, 20, ruleText(s.rule, p), 'trule', 'end');\n    return 'A cell, a two-way switch (' + (EV.mode === 'charge' ? 'set to charge' : EV.mode === 'discharge' ? 'set to discharge through the resistor' : 'in neither place') + '), a resistor and a capacitor, with a voltmeter across the capacitor reading ' +\n      (ask === 'V' ? 'the question.' : si(vc, 'V') + '. ') + (n ? 'Its top plate holds + charge and its bottom plate − charge, ' + (Math.abs(now.i) > 1e-12 ? 'more arriving as current flows.' : 'and no current flows.') : 'Its plates hold no charge.') +\n      (s.size ? ' The plates are drawn wider and closer together the bigger C is.' : '') + (s.triangle ? ' Beside it, the QCV triangle.' : '');\n  }\n\n  // ================= capacitors combined =================\n  function capH(g, x, y, len, gap) {   // a capacitor with its plates across a horizontal wire (gap along x)\n    add(g, 'rect', { class: 'plateC', x: r1(x - gap / 2 - 4), y: r1(y - len / 2), width: 4, height: r1(len) });\n    add(g, 'rect', { class: 'plateC', x: r1(x + gap / 2), y: r1(y - len / 2), width: 4, height: r1(len) });\n  }\n  function capV(g, x, y, len, gap) {   // its plates across a vertical wire\n    add(g, 'rect', { class: 'plateC', x: r1(x - len / 2), y: r1(y - gap / 2 - 4), width: r1(len), height: 4 });\n    add(g, 'rect', { class: 'plateC', x: r1(x - len / 2), y: r1(y + gap / 2), width: r1(len), height: 4 });\n  }\n  function drawCombine(g, s, p, o, ask) {\n    var ser = p.arr === 'series', n = +p.n === 3 ? 3 : 2, cs = [+p.C1, +p.C2, +p.C3].slice(0, n), Ct = totalC(p);\n    var big = cfg.C1.max + cfg.C2.max + (n === 3 ? cfg.C3.max : 0), plen = function (c) { return 22 + 96 * Math.sqrt(K.clamp(c / big, 0, 1)); };\n    var wires = add(g, 'g', {}), parts = add(g, 'g', {}), lab = add(g, 'g', {});\n    var names = ['C1', 'C2', 'C3'], lbl = function (i) { return shownCtl(names[i]) ? names[i] : names[i] + ' = ' + num(cs[i]) + ' µF'; };\n    if (ser) {\n      var y = 150, xs = n === 3 ? [96, 186, 276] : [120, 240], gap = 16;\n      var d = 'M24 ' + y; xs.forEach(function (x) { d += 'H' + (x - gap / 2) + 'M' + (x + gap / 2) + ' ' + y; }); d += 'H330';\n      add(wires, 'path', { class: 'wire', d: d });\n      xs.forEach(function (x, i) { capH(parts, x, y, plen(cs[i]), gap); pill(lab, x, n === 3 && i === 1 ? y - 70 : y + 76, lbl(i), 't'); });   // three: the middle label above, so none touch\n      [24, 330].forEach(function (x) { add(parts, 'circle', { class: 'term', cx: x, cy: y, r: 4.5 }); });\n    } else {\n      var T = 64, B = 236, xs2 = n === 3 ? [80, 180, 280] : [110, 250];\n      add(wires, 'path', { class: 'wire', d: 'M24 ' + T + 'H' + xs2[n - 1] + 'M24 ' + B + 'H' + xs2[n - 1] });\n      xs2.forEach(function (x, i) {\n        add(wires, 'path', { class: 'wire', d: 'M' + x + ' ' + T + 'V' + 141 + 'M' + x + ' ' + 159 + 'V' + B });\n        capV(parts, x, 150, plen(cs[i]), 14);\n        if (i < n - 1) { add(parts, 'circle', { class: 'node', cx: x, cy: T, r: 3.5 }); add(parts, 'circle', { class: 'node', cx: x, cy: B, r: 3.5 }); }\n        pill(lab, x, B + 30, lbl(i), 't');\n      });\n      [T, B].forEach(function (yy) { add(parts, 'circle', { class: 'term', cx: 24, cy: yy, r: 4.5 }); });\n    }\n    // The one capacitor they act as.\n    var ex = 466;\n    add(lab, 'text', { class: 'big', x: 376, y: 160, 'text-anchor': 'middle' }, '=');\n    if (ask === 'Ct') askTag(lab, ex, 150, 56, '?', 36);\n    else {\n      add(wires, 'path', { class: 'wire', d: 'M' + ex + ' 72V' + 142 + 'M' + ex + ' ' + 158 + 'V' + 228 });\n      capV(parts, ex, 150, plen(Ct), 12);\n      [72, 228].forEach(function (yy) { add(parts, 'circle', { class: 'term', cx: ex, cy: yy, r: 4.5 }); });\n    }\n    add(lab, 'text', { class: 'ta', x: ex, y: 262, 'text-anchor': 'middle' }, 'acts as one');\n    if (s.rule) pill(lab, ser ? 12 : 548, ser ? 30 : 296, ruleText(s.rule, p), 'trule', ser ? 'start' : 'end');\n    return n + ' capacitors in ' + (ser ? 'series, one after another' : 'parallel, side by side') + ', each drawn with plates as big as its capacitance. ' +\n      (ask === 'Ct' ? 'The one capacitor they act as is the question.' : 'They act as one capacitor ' + (ser ? 'smaller than the smallest of them.' : 'as big as all of them added.'));\n  }\n\n  // ================= the curves =================\n  var GB = { x0: 64, y0: 118, x1: 490, y1: 262 };\n  function drawCurves(g, s, p, o, ask) {\n    var RL = p.circ === 'RL', V = +p.V, R = +p.R, tau = o.tau, tmax = RL ? cfg.tmax.RL : cfg.tmax.RC, tnow = Math.min(EV.t * tmax, tmax);\n    var wires = add(g, 'g', {}), parts = add(g, 'g', {}), gg = add(g, 'g', {}), lab = add(g, 'g', {});\n    // The circuit, small, along the top.\n    var X = 36, Ty = 16, By = 92, cy = 56, Px = 272;\n    add(wires, 'path', { class: 'wire', d: 'M' + X + ' ' + (cy - 6) + 'V' + Ty + 'H' + 104 + 'M108 50V' + By + 'M150 34H176M226 34H' + Px + 'V' + (RL ? 34 : 46) + 'M' + Px + ' ' + (RL ? 86 : 62) + 'V' + By + 'H' + X + 'V' + (cy + 6) });\n    cellAt(parts, lab, X, cy, V, !shownCtl('V'));\n    twoWay(parts, lab, 150, 34, 108, Ty, 108, 50, EV.mode === 'hold' ? 'hold' : EV.mode);\n    add(parts, 'rect', { class: 'res', x: 176, y: 24, width: 50, height: 20 });\n    add(lab, 'text', { class: 't', x: 201, y: 14, 'text-anchor': 'middle' }, shownCtl('R') ? 'R' : si(R, 'Ω'));\n    if (RL) {\n      var hd = 'M' + Px + ' 34'; for (var k = 0; k < 4; k++) hd += 'a13 13 0 0 1 0 13';\n      add(parts, 'path', { class: 'coil', d: hd });\n      add(lab, 'text', { class: 't', x: Px + 18, y: 66 }, shownCtl('L') ? 'L' : num(+p.L) + ' H');\n    } else {\n      add(parts, 'rect', { class: 'plateC', x: Px - 20, y: 44, width: 40, height: 4 });\n      add(parts, 'rect', { class: 'plateC', x: Px - 20, y: 60, width: 40, height: 4 });\n      add(lab, 'text', { class: 't', x: Px + 28, y: 60 }, shownCtl('C') ? 'C' : num(+p.C) + ' µF');\n    }\n    add(lab, 'text', { class: 'tm', x: 124, y: 76, 'text-anchor': 'start' }, EV.mode === 'discharge' ? 'discharging' : EV.mode === 'hold' ? 'holding' : 'charging');\n    // The key, right of the circuit.\n    add(gg, 'line', { class: 'curveV', x1: 384, y1: 24, x2: 412, y2: 24 });\n    add(lab, 'text', { class: 'tn', x: 420, y: 30 }, RL ? 'volts across L' : 'volts across C');\n    add(gg, 'line', { class: 'curveI', x1: 384, y1: 52, x2: 412, y2: 52 });\n    add(lab, 'text', { class: 'tc', x: 420, y: 58 }, 'current');\n    // The axes: volts on the left, amps on the right, time along the bottom. A discharge's current (and an\n    // RL discharge's voltage) runs the other way, so its axes go below zero.\n    // The scales are round numbers above the supply and the starting current (which have their own homes).\n    var neg = EV.mode === 'discharge', Imax = niceUp(V / R), Vmax = niceUp(V);\n    var mid = neg ? (GB.y0 + GB.y1) / 2 : GB.y1, span = neg ? (GB.y1 - GB.y0) / 2 - 6 : GB.y1 - GB.y0 - 10;\n    var gx = function (t) { return GB.x0 + t / tmax * (GB.x1 - GB.x0); }, gyV = function (v) { return mid - K.clamp(v / Vmax, -1.05, 1.05) * span; }, gyI = function (i) { return mid - K.clamp(i / Imax, -1.05, 1.05) * span; };\n    add(gg, 'rect', { class: 'gbox', x: GB.x0, y: GB.y0, width: GB.x1 - GB.x0, height: GB.y1 - GB.y0 });\n    add(gg, 'line', { class: 'axis', x1: GB.x0, y1: mid, x2: GB.x1, y2: mid });\n    add(lab, 'text', { class: 'tn', x: GB.x0 - 6, y: r1(gyV(Vmax) + 5), 'text-anchor': 'end' }, num(Vmax));\n    add(lab, 'text', { class: 'tn', x: GB.x0 - 6, y: r1(mid + 5), 'text-anchor': 'end' }, '0');\n    if (neg) add(lab, 'text', { class: 'tn', x: GB.x0 - 6, y: r1(gyV(-Vmax) + 5), 'text-anchor': 'end' }, '−' + num(Vmax));\n    add(lab, 'text', { class: 'tn', x: GB.x0 - 6, y: GB.y0 - 6, 'text-anchor': 'end' }, 'V');\n    if (ask !== 'I0') {\n      add(lab, 'text', { class: 'tc', x: GB.x1 + 6, y: r1(gyI(Imax) + 5) }, si(Imax, 'A').replace(' ', ' '));\n      add(lab, 'text', { class: 'tc', x: GB.x1 + 6, y: GB.y0 - 6, 'text-anchor': 'end' }, 'amps');\n    }\n    add(lab, 'text', { class: 'tm', x: GB.x0, y: GB.y1 + 22, 'text-anchor': 'middle' }, '0');\n    add(lab, 'text', { class: 'tm', x: GB.x1, y: GB.y1 + 22, 'text-anchor': 'end' }, si(tmax, 's'));\n    add(lab, 'text', { class: 'tm', x: (GB.x0 + GB.x1) / 2, y: GB.y1 + 22, 'text-anchor': 'middle' }, 'time');\n    // The marks at 1τ and 5τ, once the trace has reached them.\n    var x0 = EV.x0, full = EV.mode === 'charge' ? fullOf(p) : 0, mainV = !RL, marks = [];\n    // (5τ is left out when it would sit on top of 1τ: a time constant too short for this time axis.)\n    [[1, EV.mode === 'charge' ? '63.2%' : '36.8%'], [5, EV.mode === 'charge' ? '99.3%' : '0.7%']].forEach(function (m) {\n      var tm = m[0] * tau;\n      if (tm > tmax || EV.mode === 'hold' || s.marks === false || (m[0] === 5 && gx(5 * tau) - gx(tau) < 44)) return;\n      marks.push(m[0]);\n      if (ask === 'tau') return;\n      var xm = gx(tm), right = xm > GB.x1 - 72;\n      add(gg, 'line', { class: 'guide', x1: r1(xm), y1: GB.y0, x2: r1(xm), y2: GB.y1 });\n      pill(lab, r1(xm + (right ? -5 : 5)), GB.y1 - 8, m[0] === 1 ? '1τ' : '5τ', 'tb', right ? 'end' : 'start');\n      if (tnow + 1e-12 < tm) return;\n      var q = at(p, tm), yv = mainV ? gyV(q.v) : gyI(q.i);\n      add(lab, 'circle', { class: mainV ? 'dotV' : 'dotI', cx: r1(xm), cy: r1(yv), r: 5 });\n      var ly = r1(K.clamp(yv + (EV.mode === 'charge' ? 26 : -12), GB.y0 + 18, GB.y1 - 30));\n      if (ask === 'pct') { if (m[0] === 1) askTag(lab, r1(xm + (right ? -34 : 34)), ly - 6, 52, '?', 32); }\n      else pill(lab, r1(xm + (right ? -10 : 10)), ly, m[1], mainV ? 'tn' : 'tc', right ? 'end' : 'start');\n    });\n    if (ask === 'tau') askTag(lab, (GB.x0 + GB.x1) / 2, RL && EV.mode === 'charge' ? (GB.y0 + GB.y1) / 2 : GB.y0 + 24, 52, '?', 32);\n    void x0; void full;\n    // The two curves, drawn as far as the clock has run.\n    var nS = 160, vp = [], ip = [];\n    for (var j = 0; j <= nS; j++) { var tt = tnow * j / nS, q2 = at(p, tt); vp.push([gx(tt), gyV(q2.v)]); ip.push([gx(tt), gyI(q2.i)]); }\n    add(gg, 'path', { class: 'curveV', d: polyline(vp) });\n    if (ask === 'I0') askTag(lab, GB.x0 + 40, GB.y0 + 24, 52, '?', 32);\n    else add(gg, 'path', { class: 'curveI', d: polyline(ip) });\n    if (s.rule) pill(lab, 548, 88, ruleText(s.rule, p), 'trule', 'end');\n    var main = RL ? 'the coil\\'s current' : 'the capacitor\\'s voltage';\n    return 'An ' + (RL ? 'RL' : 'RC') + ' circuit ' + (EV.mode === 'discharge' ? 'discharging' : EV.mode === 'hold' ? 'holding' : 'charging') + '. Below it, ' + main + ' and ' + (RL ? 'the coil\\'s voltage' : 'the current') +\n      ' against time' + (ask === 'tau' ? '; the time constant is the question.' : marks.length ? ', marked at ' + marks.map(function (m) { return m + 'τ'; }).join(' and ') + ': after one time constant ' + main + ' has gone 63.2% of the way, after five about 99%.' : '.');\n  }\n\n  // ================= draw =================\n  var CROP = { plates: '0 0 560 304', combine: '0 0 560 306', curve: '0 0 560 292' };\n  function draw() {\n    if (!svg || !last) return;\n    var s = S(), ask = askOf(), p = last.p, o = last.o, v = viewOf(s), words;\n    while (art.firstChild) art.removeChild(art.firstChild);\n    var g = add(art, 'g', {});\n    svg.setAttribute('viewBox', CROP[v] || CROP.plates);\n    if (v === 'combine') words = drawCombine(g, s, p, o, ask);\n    else if (v === 'curve') words = drawCurves(g, s, p, o, ask);\n    else words = drawPlates(g, s, p, o, ask);\n    svg.setAttribute('aria-label', words);\n  }\n\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), v = viewOf(s);\n    vis(C.V, v !== 'combine' && shownCtl('V'));\n    vis(C.R, v !== 'combine' && shownCtl('R'));\n    vis(C.C, v !== 'combine' && shownCtl('C') && !(v === 'curve' && C.circ.get() === 'RL'));\n    vis(C.L, v === 'curve' && shownCtl('L') && C.circ.get() === 'RL');\n    vis(C.sw, v !== 'combine' && shownCtl('sw'));\n    vis(C.circ, v === 'curve' && shownCtl('circ'));\n    ['C1', 'C2', 'C3', 'arr', 'n'].forEach(function (k) { vis(C[k], v === 'combine' && shownCtl(k)); });\n    var any = false;\n    Object.keys(RO).forEach(function (k) { var on = shownRO(k); RO[k].el.style.display = on ? '' : 'none'; any = any || on; });\n    card.readouts.style.display = any ? '' : 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      V: deep({ min: 1, max: 24, step: 1, value: 12 }, lesson.V),\n      R: deep({ min: 10, max: 100000, value: 10000 }, lesson.R),\n      C: deep({ min: 1, max: 1000, value: 100 }, lesson.C),\n      L: deep({ min: 0.5, max: 10, step: 0.5, value: 2 }, lesson.L),\n      C1: deep({ min: 10, max: 470, step: 10, value: 100 }, lesson.C1),\n      C2: deep({ min: 10, max: 470, step: 10, value: 220 }, lesson.C2),\n      C3: deep({ min: 10, max: 470, step: 10, value: 100 }, lesson.C3),\n      tmax: deep({ RC: 5, RL: 1 }, lesson.tmax),\n    };\n    svg = K.svg('svg', { id: 'scene', viewBox: CROP.plates, width: '100%', role: 'img', 'aria-label': 'A capacitor charging' });\n    art = add(svg, 'g', {});\n    card.fig.appendChild(svg);\n    var E = [1, 2.2, 4.7];\n    var series = function (lo, hi) { var out = []; for (var d = 1e-3; d <= 1e7; d *= 10) E.forEach(function (m) { var v = +(m * d).toPrecision(3); if (v >= lo - 1e-9 && v <= hi + 1e-9) out.push(v); }); return out; };\n    var lin = function (id, label, unit, d) { var r = cfg[id]; return K.control({ id: id, label: label, min: r.min, max: r.max, step: r.step, value: r.value, fmt: function (v) { return K.fmt(v, { decimals: d }) + ' ' + unit; }, into: card.controls }); };\n    var logc = function (id, label, unit, f) {\n      var r = cfg[id];\n      if (r.step) return K.control({ id: id, label: label, min: r.min, max: r.max, step: r.step, value: r.value, fmt: function (v) { return si(v * f, unit); }, into: card.controls });\n      return K.control({ id: id, label: label, min: r.min, max: r.max, value: r.value, log: true, snap: series(r.min, r.max), fmt: function (v) { return si(v * f, unit); }, into: card.controls });\n    };\n    C.V = lin('V', 'Supply V', 'V', 0);\n    C.R = logc('R', 'Resistance R', 'Ω', 1);\n    C.C = logc('C', 'Capacitance C', 'F', 1e-6);\n    C.L = lin('L', 'Inductance L', 'H', 1);\n    C.C1 = lin('C1', 'C1', 'µF', 0);\n    C.C2 = lin('C2', 'C2', 'µF', 0);\n    C.C3 = lin('C3', 'C3', 'µF', 0);\n    C.sw = K.choice({ id: 'sw', label: 'Switch', options: [{ value: 'charge', label: 'Charge' }, { value: 'hold', label: 'Neither' }, { value: 'discharge', label: 'Discharge' }], value: 'charge', into: card.controls });\n    C.circ = K.choice({ id: 'circ', label: 'Circuit', options: [{ value: 'RC', label: 'R and C' }, { value: 'RL', label: 'R and L' }], value: 'RC', into: card.controls });\n    C.arr = K.choice({ id: 'arr', label: 'Joined', options: [{ value: 'parallel', label: 'In parallel' }, { value: 'series', label: 'In series' }], value: 'parallel', into: card.controls });\n    C.n = K.choice({ id: 'n', label: 'How many', options: [{ value: 2, label: 'Two' }, { value: 3, label: 'Three' }], value: 2, into: card.controls });\n    var fm = { Q: function (v) { return si(v, 'C'); }, energy: function (v) { return si(v, 'J'); }, tau: function (v) { return si(v, 's'); }, I0: function (v) { return si(v, 'A'); }, Ct: function (v) { return si(v, 'F'); } };\n    [['Q', 'Charge when full Q'], ['energy', 'Energy when full'], ['tau', 'Time constant τ'], ['I0', 'Starting current V ÷ R'], ['Ct', 'Total capacitance']].forEach(function (x) {\n      RO[x[0]] = K.readout({ id: x[0], label: x[1], fmt: fm[x[0]], into: card.readouts });\n    });\n    K.model(solve);\n    anim = K.anim({\n      button: false, into: card.controls,\n      step: function (dt) {\n        if (!last || card.asking()) return false;\n        if (viewOf(S()) === 'combine' || EV.t >= 1) return false;\n        var v = viewOf(S());\n        // The plates run 5τ in PLAY seconds; the curves run their whole time axis in PLAY seconds.\n        EV.t = Math.min(v === 'plates' ? 8 : 1, EV.t + dt * (v === 'plates' ? 8 : 1) / PLAY);\n        draw();\n        return v === 'plates' ? EV.t < 8 : EV.t < 1;\n      },\n    });\n    K.update(function (p, o) {\n      last = { p: p, o: o };\n      var v = viewOf(S()), swNow = C.sw.get(), circNow = C.circ.get();\n      // Dan switching starts again from where the capacitor (or coil) is now.\n      if (EV.lastSw != null && (swNow !== EV.lastSw || circNow !== EV.lastCirc)) {\n        var tNow = v === 'plates' ? EV.t * o.tau : Math.min(EV.t, 1) * (p.circ === 'RL' ? cfg.tmax.RL : cfg.tmax.RC);\n        var from = circNow !== EV.lastCirc ? 0 : at(p, tNow).x;\n        EV.mode = swNow; EV.x0 = from; EV.t = 0;\n        if (quiet()) EV.t = v === 'plates' ? 8 : 1; else anim.play();\n      }\n      EV.lastSw = swNow; EV.lastCirc = circNow;\n      if (v !== 'combine' && !card.asking() && !quiet() && EV.t < (v === 'plates' ? 8 : 1)) anim.play();\n      arrange();\n      draw();\n    });\n\n    // Known answers, worked by hand.\n    var base = { V: 12, R: 10000, C: 100, L: 2, C1: 100, C2: 220, C3: 100, sw: 'charge', circ: 'RC', arr: 'parallel', n: 2 };\n    var at2 = function (x) { var q = {}; Object.keys(base).forEach(function (k) { q[k] = base[k]; }); Object.keys(x || {}).forEach(function (k) { q[k] = x[k]; }); return K.at(q); };\n    K.check('Q = CV: 100 µF at 12 V holds 1.2 mC, and ½CV² = 7.2 mJ', function () { var o = at2(); return K.near(o.Q, 0.0012, 1e-12) && K.near(o.energy, 0.0072, 1e-12); });\n    K.check('In parallel 100 µF and 220 µF make 320 µF; in series 100 × 220 ÷ 320 = 68.75 µF, less than the smaller; three 100 µF in series make 33.3 µF', function () {\n      return K.near(at2().Ct, 320e-6, 1e-12) && K.near(at2({ arr: 'series' }).Ct, 68.75e-6, 1e-12) && at2({ arr: 'series' }).Ct < 100e-6 && K.near(at2({ arr: 'series', n: 3, C2: 100 }).Ct, 100e-6 / 3, 1e-12);\n    });\n    K.check('τ = RC = 10 kΩ × 100 µF = 1 s; τ = L ÷ R = 2 H ÷ 10 Ω = 0.2 s', function () { return K.near(at2().tau, 1, 1e-12) && K.near(at2({ circ: 'RL', R: 10 }).tau, 0.2, 1e-12); });\n    K.check('Charging from empty: 63.2% of 12 V (7.59 V) after one τ, 99.3% after five; an RL current reaches 63.2% of V ÷ R after one τ', function () {\n      var keep = { mode: EV.mode, x0: EV.x0 }, P = { V: 12, R: 10000, C: 100, circ: 'RC' }, Q = { V: 12, R: 10, L: 2, circ: 'RL' };\n      EV.mode = 'charge'; EV.x0 = 0;\n      var a = at(P, 1).x, b = at(P, 5).x, c = at(Q, 0.2).x, i0 = at(P, 0).i;\n      EV.mode = keep.mode; EV.x0 = keep.x0;\n      return K.near(a, 7.585, 0.001) && K.near(a / 12, 0.632, 0.0005) && K.near(b / 12, 0.993, 0.0005) && K.near(c / 1.2, 0.632, 0.0005) && K.near(i0, 0.0012, 1e-12);\n    });\n    K.check('Discharging, 36.8% is left after one τ and the current flows the other way; held, it keeps its voltage', function () {\n      var keep = { mode: EV.mode, x0: EV.x0 }, P = { V: 12, R: 10000, C: 100, circ: 'RC' };\n      EV.mode = 'discharge'; EV.x0 = 12;\n      var a = at(P, 1), b = at(P, 0);\n      EV.mode = 'hold';\n      var h = at(P, 30);\n      EV.mode = keep.mode; EV.x0 = keep.x0;\n      return K.near(a.x / 12, 0.368, 0.0005) && b.i < 0 && K.near(b.i, -0.0012, 1e-12) && h.x === 12 && h.i === 0;\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.V) return;\n    ['V', 'R', 'C', 'L', 'C1', 'C2', 'C3'].forEach(function (k) { if (state[k] != null) C[k].set(state[k], true); });\n    C.circ.set(state.circ === 'RL' ? 'RL' : 'RC', true);\n    C.arr.set(state.arr === 'series' ? 'series' : 'parallel', true);\n    C.n.set(+state.n === 3 ? 3 : 2, true);\n    var mode = state.sw === 'discharge' || state.sw === 'hold' ? state.sw : 'charge';\n    C.sw.set(mode, true);\n    EV.lastSw = mode; EV.lastCirc = C.circ.get();\n    EV.mode = mode;\n    var full = state.circ === 'RL' ? +C.V.get() / +C.R.get() : +C.V.get();\n    EV.x0 = mode === 'charge' ? 0 : full;\n    EV.t = 0;\n    var v = state.view || 'plates', end = v === 'plates' ? 8 : 1;\n    if ((card && card.asking()) || quiet() || mode === 'hold') EV.t = end;\n    else Promise.resolve().then(function () { anim.play(); });\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: transient\n// Lesson i7, RC and RL transients. The capacitor steps are the lesson's 10 kΩ with 100 µF from 12 V (τ = 1 s, on a\n// 5 s axis, so five τ ends it); the coil steps are its 2 H contactor coil at 0.5 A on 24 V, its 48 Ω winding drawn as\n// the resistor (τ = 42 ms, on a 500 ms axis). One resistance slider serves both, so it runs 10 Ω to 20 kΩ on a log\n// scale. The opening step is the plates view (with the VIR triangle). The τ labels sit on a background, so at short\n// time constants the current passes behind the 1τ label. Step 2 hides the τ marks: τ is not taught yet.\nconst LESSON = {\n  V: { min: 1, max: 24, step: 1, value: 12 },\n  R: { min: 10, max: 20000, value: 10000 },\n  C: { min: 10, max: 100, step: 10, value: 100 },\n  L: { min: 1.5, max: 4, step: 0.5, value: 2 },\n  tmax: { RC: 5, RL: 0.5 },\n};\nconst STEPS = [\n  { name: 'Fast, then slow', mode: 'explore', section: 1,\n    text: 'Why does a capacitor charge fast, then slowly? Only the resistor\\'s share of the supply drives the current. At switch-on the capacitor is empty, so all 12 V sits across the resistor. Cover I: I = 12 ÷ 10,000 = **1.2 mA**, its biggest.\\n\\nAs the voltmeter climbs, less is left for the resistor, so the arrows shrink and it fills more slowly. This settling is a [[transient]].',\n    read: 'Why does a capacitor charge fast, then slowly? Only the resistor\\'s share of the supply drives the current. At switch-on the capacitor is empty, so all 12 V sits across the resistor. Cover I: I = 12 ÷ 10,000 = **1.2 mA**, its biggest.\\n\\nAs the capacitor\\'s voltage climbs, less is left for the resistor. So the current shrinks and it fills more slowly. This settling is a [[transient]].',\n    state: { view: 'plates', V: 12, R: 10000, C: 100, sw: 'charge', controls: ['sw'], readouts: ['I0'], triangle: 'VIR', cover: 'I' },\n    foot: 'A 10 kΩ resistor and a 100 µF capacitor on 12 V: example values.' },\n\n  { name: 'Now you: at 9 V', mode: 'quiz', section: 1,\n    task: 'The graph plots this circuit charging: the capacitor\\'s voltage against time. When the capacitor has charged to 9 V, what current flows?',\n    answer: { value: 0.3, unit: 'mA', decimals: 1, slips: [\n      { value: 1.2, why: 'That is the current at switch-on, when the empty capacitor pushed back with nothing. At 9 V it takes 9 of the 12 V, so only 3 V is left for the resistor.' },\n      { value: 0.9, why: 'That puts the capacitor\\'s 9 V across the resistor. Only what is left of the supply drives the current: 12 − 9 = 3 V.' },\n      { value: 2.1, why: 'That adds the capacitor\\'s 9 V to the supply\\'s 12 V. The capacitor pushes back against the supply, so take it away: 12 − 9 = 3 V.' },\n    ] },\n    hint: 'Take the capacitor\\'s 9 V from the 12 V, then cover I on the VIR triangle: I = V ÷ R.',\n    why: '1. Take the capacitor\\'s share away: 12 − 9 = 3 V across the resistor.\\n2. Cover I on the VIR triangle: I = 3 ÷ 10,000.\\n3. Divide: I = 0.0003 A, which is **0.3 mA**.',\n    state: { view: 'curve', circ: 'RC', V: 12, R: 10000, C: 100, sw: 'charge', ask: 'I0', marks: false, controls: [] },\n    foot: 'The supply is drawn perfect: it holds 12 V whatever current it gives.' },\n\n  { name: 'The pace: τ = RC', mode: 'explore', section: 2,\n    text: 'How long does it take? A bigger C needs more charge for each volt. A bigger R lets that charge in more slowly. So their product sets the pace: the [[time constant]], `τ = RC`, in seconds.\\n\\nIt works as a triangle: τ on top, R and C side by side. Drag R up to 20 kΩ and the whole curve stretches out to twice the time.',\n    read: 'How long does it take? A bigger C needs more charge for each volt. A bigger R lets that charge in more slowly. So their product sets the pace: the [[time constant]], `τ = RC`, in seconds.\\n\\nIt works as a triangle: τ on top, R and C side by side. Double R to 20 kΩ and the whole curve stretches out to twice the time.',\n    state: { view: 'curve', circ: 'RC', V: 12, R: 10000, C: 100, sw: 'charge', controls: ['R'], rule: 'tauRC' },\n    foot: 'A smaller R or C gives a shorter τ, so the circuit responds faster.' },\n\n  { name: 'One τ: 63.2%. Five τ: done', mode: 'explore', section: 3,\n    text: 'Where is it after one τ? 63.2% of the way to the supply. Each τ closes 63.2% of the gap that is left:\\n1. After one τ the gap is 100 − 63.2 = 36.8%.\\n2. The next τ closes 0.632 × 36.8 = 23.3%.\\n3. Add it on: 63.2 + 23.3 = **86.5%** after two τ.\\nAfter five τ more than 99% is done, so call it finished.',\n    state: { view: 'curve', circ: 'RC', V: 12, R: 10000, C: 100, sw: 'charge', controls: ['sw'] },\n    foot: 'Discharging, it falls the same way: each τ takes 63.2% of what is left.' },\n\n  { name: 'On the way down', mode: 'quiz', section: 3,\n    task: 'The capacitor is full at 12 V. You switch it to discharge through the resistor. What is its voltage after one τ?',\n    answer: { value: 4.4, unit: 'V', decimals: 1, slips: [\n      { value: 7.6, why: 'That is where a charge reaches after one τ, 63.2% of the way up. Discharging, one τ takes away 63.2% of what is there, so 36.8% is left.' },\n      { value: 0, why: 'One τ never finishes the job. It closes 63.2% of the gap, here the gap down to zero, so 36.8% of the voltage is still there.' },\n      { value: 6, why: 'That is halfway. One τ goes further than halfway, 63.2% of the gap, so less than half is left: 36.8%.' },\n    ] },\n    hint: 'Discharging, 36.8% is left after one τ: take 0.368 × 12.',\n    why: '1. Each τ closes 63.2% of the gap, here the gap down to zero.\\n2. So after one τ, 100 − 63.2 = 36.8% is left.\\n3. Take 36.8% of 12 V: 0.368 × 12 = **4.4 V**.',\n    state: { view: 'curve', circ: 'RC', V: 12, R: 10000, C: 100, sw: 'discharge', ask: 'pct', controls: [] },\n    foot: 'The same 10 kΩ and 100 µF as before, now switched across each other.' },\n\n  { name: 'Worked: a one-second τ', mode: 'explore', section: 4,\n    text: 'Say a 10 kΩ resistor charges a 100 µF capacitor from 12 V. What is τ, and where is the voltage after it?\\n1. Cover τ, side by side means multiply: τ = R × C.\\n2. Put in the numbers: τ = 10 kΩ × 100 µF.\\n3. kΩ times µF gives ms: τ = 1000 ms.\\n4. Up a rung, ÷ 1000: **τ = 1 s**.\\n5. Take 63.2% of 12 V: 0.632 × 12 = **7.58 V**.',\n    state: { view: 'curve', circ: 'RC', V: 12, R: 10000, C: 100, sw: 'charge', readouts: ['tau'], rule: 'tauRC', controls: [] },\n    foot: 'Kilo is one rung up the prefix ladder and micro two down, so kΩ × µF lands one down, on ms.' },\n\n  { name: 'Now you: 6.8 kΩ', mode: 'quiz', section: 4,\n    task: 'Say a 6.8 kΩ resistor charges the same 100 µF capacitor. What is τ?',\n    answer: { value: 0.68, unit: 's', decimals: 2, slips: [\n      { value: 680, why: 'That is the answer in ms, read as seconds. kΩ times µF gives ms, so 680 ms. Go up a rung, ÷ 1000: 0.68 s.' },\n      { value: 0.068, why: 'That divides 6.8 by 100. The rule multiplies: τ = R × C = 6.8 kΩ × 100 µF = 680 ms, which is 0.68 s.' },\n    ] },\n    hint: 'Cover τ: R and C side by side, so multiply. kΩ times µF gives ms.',\n    why: '1. Cover τ, side by side means multiply: τ = R × C.\\n2. Put in the numbers: τ = 6.8 kΩ × 100 µF.\\n3. kΩ times µF gives ms: τ = 680 ms.\\n4. Up a rung, ÷ 1000: **τ = 0.68 s**.',\n    state: { view: 'curve', circ: 'RC', V: 12, R: 6800, C: 100, sw: 'charge', ask: 'tau', readouts: ['tau'], rule: 'tauRC', controls: [] },\n    foot: 'An example value: a smaller resistor lets the charge in faster.' },\n\n  { name: 'A coil: the current climbs', mode: 'explore', section: 5,\n    text: 'What changes with a coil? Remember its back-EMF: the faster the current changes, the bigger it is. At switch-on no current flows yet, so the resistor drops nothing. All 24 V sits across the coil, so the current climbs at its fastest. As it grows, the resistor takes more, the coil less, and the climb slows.\\n\\nThe rule: `τ = L ÷ R`, henries over ohms, in seconds. A bigger L slows it.',\n    state: { view: 'curve', circ: 'RL', V: 24, R: 48, L: 2, sw: 'charge', controls: ['L'], rule: 'tauRL' },\n    foot: 'A 2 H contactor coil on 24 V, its 48 Ω winding drawn as the resistor: example values.' },\n\n  { name: 'Worked: the contactor coil', mode: 'explore', section: 5,\n    text: 'Say the 2 H contactor coil draws 0.5 A from 24 V. How long does its current take to build?\\n1. Cover R on the VIR triangle: R = 24 ÷ 0.5 = 48 Ω.\\n2. Divide: τ = L ÷ R = 2 ÷ 48 = **0.042 s**, about 42 ms.\\n3. Times by five: about **0.21 s** to build up fully.',\n    state: { view: 'curve', circ: 'RL', V: 24, R: 48, L: 2, sw: 'charge', readouts: ['tau'], rule: 'tauRL', controls: [] },\n    foot: 'One τ gives 63.2% of the final 0.5 A, about 0.32 A.' },\n\n  { name: 'Now you: a 24 Ω winding', mode: 'quiz', section: 5,\n    task: 'Say a coil has the same 2 H but a 24 Ω winding, on the same 24 V. What is τ now?',\n    answer: { value: 83, unit: 'ms', decimals: 0, slips: [\n      { value: 0.083, why: 'That is τ in seconds. The box is in ms: down a rung, × 1000, gives 83 ms.' },\n      { value: 21, why: 'That halves τ, as less resistance does with a capacitor. For a coil τ = L ÷ R, so half the R doubles it. The final current is bigger, so there is more change to fight.' },\n      { value: 42, why: 'That is the 48 Ω coil\\'s τ. The resistance sits under L in τ = L ÷ R, so halving it changes τ.' },\n      { value: 48, why: 'That multiplies L by R, as τ = RC does. For a coil it is L over R: 2 ÷ 24.' },\n    ] },\n    hint: 'τ = L ÷ R: divide the 2 H by the 24 Ω, then turn seconds into ms.',\n    why: '1. Write the rule: τ = L ÷ R.\\n2. Put in the numbers: τ = 2 ÷ 24.\\n3. Divide: τ = 0.083 s.\\n4. Down a rung, × 1000: **τ = 83 ms**, twice the 42 ms.',\n    state: { view: 'curve', circ: 'RL', V: 24, R: 24, L: 2, sw: 'charge', ask: 'tau', readouts: ['tau'], rule: 'tauRL', controls: [] },\n    foot: 'Example values: the same coil with half the winding resistance.' },\n\n  { name: 'What each one holds', mode: 'synthesise', section: 6,\n    text: 'What does each one refuse to do? A capacitor resists a sudden change in voltage: its voltage moves only as fast as charge arrives. A coil resists a sudden change in current: its back-EMF fights any change.\\n\\nHere the coil is switched off with a path across it. Its current carries on and dies away, while its voltage flips to keep it going.',\n    state: { view: 'curve', circ: 'RL', V: 24, R: 48, L: 2, sw: 'discharge', controls: ['L'] },\n    foot: 'With no path, a relay coil can spark across its opening contacts. A flyback diode gives it one.' },\n\n  { name: 'Wait for the bleeder', mode: 'quiz', section: 6,\n    task: 'The supply is isolated. A 20 kΩ bleeder resistor drains a 40 µF capacitor from 12 V. At least how long should you wait before you measure it?',\n    answer: { value: 4, unit: 's', decimals: 1, slips: [\n      { value: 0.8, why: 'That is one τ. After one τ, 36.8% of the voltage is still there. Count five τ to call it finished.' },\n      { value: 4000, why: 'That is the answer in ms, read as seconds. kΩ times µF gives ms: 5 × 800 ms = 4000 ms, which is 4 s.' },\n      { value: 0.16, why: 'That divides τ by five. Five τ is five times as long as one: 5 × 0.8 s.' },\n    ] },\n    hint: 'Find τ = R × C, then times by five.',\n    why: '1. Cover τ and multiply: 20 kΩ × 40 µF = 800 ms = 0.8 s.\\n2. Times by five: 5 × 0.8 = **4 s**, the least you should wait.\\nThen measure it, discharge what is left with proper equipment, prove it dead, and check again.',\n    state: { view: 'curve', circ: 'RC', V: 12, R: 20000, C: 40, sw: 'discharge', ask: 'tau', readouts: ['tau'], rule: 'tauRC', controls: [] },\n    foot: 'Five τ leaves under 1%, and 1% of a high voltage can still hurt.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Charging through a resistor",
+  "brief": "The one thing you should see is the charging curve stretching out to twice the time, still 63.2% of the way up at one τ, when you double the resistance.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Q = CV: 100 µF at 12 V holds 1.2 mC, and ½CV² = 7.2 mJ",
+     "ok": true
+    },
+    {
+     "label": "In parallel 100 µF and 220 µF make 320 µF; in series 100 × 220 ÷ 320 = 68.75 µF, less than the smaller; three 100 µF in series make 33.3 µF",
+     "ok": true
+    },
+    {
+     "label": "τ = RC = 10 kΩ × 100 µF = 1 s; τ = L ÷ R = 2 H ÷ 10 Ω = 0.2 s",
+     "ok": true
+    },
+    {
+     "label": "Charging from empty: 63.2% of 12 V (7.59 V) after one τ, 99.3% after five; an RL current reaches 63.2% of V ÷ R after one τ",
+     "ok": true
+    },
+    {
+     "label": "Discharging, 36.8% is left after one τ and the current flows the other way; held, it keeps its voltage",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "V",
+    "R",
+    "C",
+    "L",
+    "C1",
+    "C2",
+    "C3",
+    "sw",
+    "circ",
+    "arr",
+    "n"
+   ],
+   "readouts": [
+    "Q",
+    "energy",
+    "tau",
+    "I0",
+    "Ct"
+   ],
+   "outputs": [
+    "tau",
+    "I0",
+    "Q",
+    "energy",
+    "Ct"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Fast, then slow",
+      "Now you: at 9 V",
+      "The pace: τ = RC",
+      "One τ: 63.2%. Five τ: done",
+      "On the way down",
+      "Worked: a one-second τ",
+      "Now you: 6.8 kΩ",
+      "A coil: the current climbs",
+      "Worked: the contactor coil",
+      "Now you: a 24 Ω winding",
+      "What each one holds",
+      "Wait for the bleeder"
+     ],
+     "value": 0
+    },
+    {
+     "id": "V",
+     "kind": "control",
+     "label": "Supply V",
+     "min": 1,
+     "max": 24,
+     "step": 1,
+     "log": false,
+     "value": 12,
+     "shown": false
+    },
+    {
+     "id": "R",
+     "kind": "control",
+     "label": "Resistance R",
+     "min": 10,
+     "max": 20000,
+     "step": null,
+     "log": true,
+     "value": 10000,
+     "shown": false,
+     "snap": [
+      10,
+      22,
+      47,
+      100,
+      220,
+      470,
+      1000,
+      2200,
+      4700,
+      10000
+     ]
+    },
+    {
+     "id": "C",
+     "kind": "control",
+     "label": "Capacitance C",
+     "min": 10,
+     "max": 100,
+     "step": 10,
+     "log": false,
+     "value": 100,
+     "shown": false
+    },
+    {
+     "id": "L",
+     "kind": "control",
+     "label": "Inductance L",
+     "min": 1.5,
+     "max": 4,
+     "step": 0.5,
+     "log": false,
+     "value": 2,
+     "shown": false
+    },
+    {
+     "id": "C1",
+     "kind": "control",
+     "label": "C1",
+     "min": 10,
+     "max": 470,
+     "step": 10,
+     "log": false,
+     "value": 100,
+     "shown": false
+    },
+    {
+     "id": "C2",
+     "kind": "control",
+     "label": "C2",
+     "min": 10,
+     "max": 470,
+     "step": 10,
+     "log": false,
+     "value": 220,
+     "shown": false
+    },
+    {
+     "id": "C3",
+     "kind": "control",
+     "label": "C3",
+     "min": 10,
+     "max": 470,
+     "step": 10,
+     "log": false,
+     "value": 100,
+     "shown": false
+    },
+    {
+     "id": "sw",
+     "kind": "choice",
+     "label": "Switch",
+     "options": [
+      "charge",
+      "hold",
+      "discharge"
+     ],
+     "labels": [
+      "Charge",
+      "Neither",
+      "Discharge"
+     ],
+     "value": "charge",
+     "index": 0,
+     "shown": true
+    },
+    {
+     "id": "circ",
+     "kind": "choice",
+     "label": "Circuit",
+     "options": [
+      "RC",
+      "RL"
+     ],
+     "labels": [
+      "R and C",
+      "R and L"
+     ],
+     "value": "RC",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "arr",
+     "kind": "choice",
+     "label": "Joined",
+     "options": [
+      "parallel",
+      "series"
+     ],
+     "labels": [
+      "In parallel",
+      "In series"
+     ],
+     "value": "parallel",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "n",
+     "kind": "choice",
+     "label": "How many",
+     "options": [
+      2,
+      3
+     ],
+     "labels": [
+      "Two",
+      "Three"
+     ],
+     "value": 2,
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc2",
+     "answer": 0.3,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc5",
+     "answer": 4.4,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc7",
+     "answer": 0.68,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc10",
+     "answer": 83,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc12",
+     "answer": 4,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 4
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T18:58:31.961Z",
+  "applied": [
+   {
+    "path": "practice.text",
+    "problem": "The safety step treats five τ on a bleeder as enough: it never says to measure, and under 1% of a high starting voltage can still be dangerous; it also needs proper discharge equipment for what is left. The RL mistake says a bigger R \"speeds up\" the current, which reads as a faster or bigger curren…"
+   },
+   {
+    "path": "explain.text",
+    "problem": "\"τ sets its length\" is too absolute: a delay's length also depends on the set voltage; τ sets its scale, so doubling τ doubles the delay."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

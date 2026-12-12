@@ -1,0 +1,45 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "explain part 4",
+   "problem": "The panel leads with the harder route. It states V_1 = V × R_1 ÷ R_T and works it in four steps (24 × 2 ÷ 8 = 48 ÷ 8 = 6 V), and only then says 'Quicker still: 2 kΩ is a quarter of 8 kΩ, so it gets a quarter of 24 V.' Dan's rule (8 Dec) is the easiest method first; a detour is a fault even when it is correct. The card (step 7) already leads with the quarter, so the panel beside it reads in the opposite order.",
+   "fix": "Replace part 4 with: \"**4. The voltage divider rule**\\nCan you find a share without the current? Yes. Each resistor gets the same fraction of the voltage as it has of the resistance.[^10] Two resistors used this way to make a smaller voltage are a [[voltage divider]].\\nSay a 24 V control supply feeds 6 kΩ and 2 kΩ in series. What is across the 2 kΩ?\\n1. Add the resistances: R_T = 6 + 2 = 8 kΩ.\\n2. Find the 2 kΩ's fraction: 2 of 8 is a quarter.\\n3. Take a quarter of 24 V: V_2 = 24 ÷ 4 = 6 V.\\nWritten as a rule: V_1 = V × R_1 ÷ R_T. Read it as: the voltage across R_1 equals the supply times R_1 over the total. Here V_2 = 24 × 2 ÷ 8 = 48 ÷ 8 = 6 V, the same answer. The kilohms cancel, as long as every value is in kilohms.\\nNow you: 12 V across 3 kΩ and 1 kΩ. What is across the 1 kΩ? You should get 3 V.\" Keep interactive.numbers as they are (24 × 2 = 48 and 6 V are still worked); add 'Worked example: 24 ÷ 4, in volts = 6, computed' if the numbers list must cover every figure."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 ('A quarter of the resistance', index 6)",
+   "problem": "'R2 is 2 Ω of 8 Ω' uses the 8 Ω total without saying where it came from (6 + 2), and the working is a sentence, not numbered steps with the expression rewritten. The quiz on the next screen (and its why) works the same method in numbered steps, so this screen should model it the same way.",
+   "fix": "text: 'Can you find a share without the current? Each resistor takes the same fraction of the supply as it has of the resistance.\\n1. Add them: RT = 6 + 2 = 8 Ω.\\n2. Find R2\\'s fraction: 2 of 8 is a quarter.\\n3. Take a quarter of 24 V: V2 = **6 V**.\\nAs a rule, the [[voltage divider]]: `V2 = V × R2 ÷ RT`, the supply times R2 over the total.' (about 60 words; the card height is 467 px, so it fits)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 ('A load pulls it down', index 8), text and read",
+   "problem": "One causal link is skipped: 'Its current also comes through R1, so R1 takes a bigger share'. The reason R1's share grows is that more current now flows through R1 (explain part 5 says so: 'More current through the 6 kΩ means a bigger share across it'). Without it, Dan has to supply the step himself.",
+   "fix": "text: 'What if you connect a load across R2 to use its voltage? Here R3 is the load. Its current also comes through R1. More current through R1 means a bigger share across it, so less is left for R2: it drops from 8 V to 6 V.\\n\\nTurn R3 up. The less current the load draws, the nearer R2 gets to 8 V.' read: the same first paragraph, then 'The less current the load draws, the nearer R2 gets to 8 V.' Optional: add `drops: true` to the step's state so R1's share shows beside R2's as he turns R3 (the step is 476 px tall now; check it stays under 650 px)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 ('Cells in series add', index 9), text, read and foot",
+   "problem": "The step reads clearly on its own: 'Say each cell here is 2 V' names an example value, and the canvas prints '6.00 V' and '3 × 2.00 V'. But the foot then cites 1.5 V cells with no link, so the two numbers sit side by side as if one of them were wrong. 2 V is a lead-acid cell's nominal voltage (the canvas's own comment says so), which is the cell Dan's main battery is built from in outline, but neither this lesson's sources nor dc-networks/research.json back it. A quoted source exists in the repo: build/electrical/batteries/research.json source 6, Battery University BU-303 (http://www.batteryuniversity.com/article/bu-303-confusion-with-voltages): 'The nominal voltage of lead acid is 2 volts per cell, however when measuring the open circuit voltage, the OCV of a charged and rested battery should be 2.1V/cell.' The 1.5 V figure is backed (source 1).",
+   "fix": "Preferred: add BU-303 as source 15 of i1.lesson.verified.json with that quote verbatim (and to dc-networks/research.json), add to explain part 6 after the 3.0 V sentence: 'A lead-acid cell is nominally 2 V,[^15] so a battery of them builds its voltage 2 V at a time.', change interactive.numbers 'Cells step: one cell, an example value' to {label: 'One lead-acid cell, nominal, in volts', value: 2, kind: 'constant', source: 15}. Card text: '... Turn one round and it takes away instead.\\n\\nEach cell here is 2 V, a lead-acid cell\\'s nominal voltage. Add cells: the supply grows, and each share grows in step.' read: '... Each cell here is 2 V, a lead-acid cell\\'s nominal voltage: three give 6 V, and the shares are 2 V and 4 V.' foot: 'Cells differ: two 1.5 V cells in series give about 3 V.' If no source is to be added: keep the text as it is and change only the foot to 'Cells differ: two 1.5 V cells in series give about 3 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "The procedure and the worked example lead with the formula. 'Find a share with the divider rule, V_1 = V × R_1 ÷ R_T, or as the current times that resistance' never offers the fraction method the card teaches first, and the worked example puts 2 Ω into the rule in three steps where the fraction takes two.",
+   "fix": "Bullet: '- Find a share as a fraction: what fraction of R_T is the resistor? It takes that fraction of the supply. As a rule, V_1 = V × R_1 ÷ R_T, or work the current and multiply by that resistance.' Worked example steps 2 to 4 become: '2. Find the cable\\'s fraction: 2 of 48 is a twenty-fourth.\\n3. Take a twenty-fourth of 24 V: cable volts = 24 ÷ 24 = 1 V.' Keep the closing current check (0.5 × 2 = 1 V)."
+  }
+ ],
+ "summary": "A clear, well-paced series lesson. One path and one current lands at once; the canvas shows the cause well (equal arrows round the loop, every wire coloured by its level, each resistor's share written above it, and the load step visibly pulling the middle wire down). The VIR triangle is drawn and covered on every step that works Ohm's law (steps 3 to 6), wrong options and slips each name their own misconception, the steps follow the explanation's parts 1 to 6 in order, no quiz answer is given away, every number is a control, computed or named as an example, and all twelve steps fit (tallest 627 px at 1440 px). The card leads with the simple fraction for the divider (step 7, step 8's why, step 12's why). The one blocking point is in the panel: explain part 4 works the formula in four steps before 'Quicker still', the opposite order to the card beside it. Polish: number the working on step 7, add the missing 'more current through R1' link on the load step, tie the 2 V cells to the 1.5 V foot (a lead-acid source is available in the batteries course), and lead the practice procedure with the fraction."
+}

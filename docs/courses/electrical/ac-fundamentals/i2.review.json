@@ -1,0 +1,63 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 8 (STEPS[7]) and card step 9 (STEPS[8])",
+   "problem": "The card teaches the harder method first and never shows the simple one on screen. Step 8 says 'ωt comes out in radians, so work the sine in radians', and its canvas works 2 ms only in radians: 100 × sin(314 × 0.002) = 100 × sin(0.628 rad) = 58.8 V. One screen later, step 9's hint and worked answer go the other way: turn the time into degrees, 2.5 ÷ 20 × 360° = 45°, then 100 × sin 45°. Degrees first is the right choice for 2.5 ms and is the simplest method. It keeps the calculator in degrees, avoids the mode trap the slips warn about, and lands on 45°, the angle he worked in lesson 1. The panel beside step 9 (part 6) works 2 ms and 15 ms, not 2.5 ms, so nothing is given away. But Dan's rule is the simple method first, then the named method once as the same sum written another way. Here the card does it the other way round, and step 8 has just told him to work the sine in radians. The picture also disagrees with the words: after he answers step 9, the canvas shows only the radians working while the Why? leads with degrees.",
+   "fix": "(a) canvas/coil.js (used only by i1 and i2): add `work: 'deg'`, the same working in degrees and hidden while asking exactly as `work` is. Four lines when leftFree: 'θ = t ÷ T × 360°', '= ' + num(t × 1000) + ' ÷ ' + num(1000 ÷ f) + ' × 360° = ' + num(360 × f × t) + '°', 'v = ' + num(pk) + ' × sin ' + num(360 × f × t) + '°', '= ' + num(e) + ' V' (last line bold). Otherwise two lines: 'θ = 2.5 ÷ 20 × 360° = 45°' and 'v = 100 × sin 45° = 70.7 V'. At 2 ms this reads '= 2 ÷ 20 × 360° = 36°', 'v = 100 × sin 36°', '= 58.8 V'. Document it in the header beside `work`. (b) STEPS[7]: state work: 'deg'. text: 'How do you write the wave with time in it? After t seconds the coil has turned ωt from face-on, so `v = Vmax sin(ωt)`. Read it as: the voltage at time t is its peak times the sine of omega t.\\n\\nThe easy way to work it: turn the time into degrees, t ÷ T × 360°, and keep the calculator in degrees. Worked as ωt, the angle comes out in radians: 314 × 0.002 = 0.628 rad, the same 36°.' Keep the foot. (c) STEPS[8]: state work: 'deg'. Keep the why, which already goes degrees first and then 'In radians it is the same sum'. (d) STEPS[9] (Put it together) keeps work: true, so the radians form is on the canvas once, live with both sliders. (e) interactive.whatAmILookingAt: change 'v = Vmax sin(ωt) is worked out under the picture at that time, with radians only inside the sine' to 'v = Vmax sin(ωt) is worked out under the picture at that time: in degrees, turning the time into an angle as t ÷ T × 360°, or with radians inside the sine'."
+  },
+  {
+   "severity": "blocking",
+   "where": "practice",
+   "problem": "Half the Practice tab drills things this lesson does not teach. me-sine-eq writes every wave with a phase term in radians, such as v = 100 sin(314.2t − 0.524), and never with φ = 0. At level 2, half its problems ask 'Find its phase angle in degrees, negative if it lags'. Phase, leading and lagging are lesson 4. Its v-at-a-time working is radians only ('Set the calculator to RAD'), the reverse of this lesson's degrees-first method. ee-freq fits the lesson well: it uses the f T triangle, ω = 2πf and the prefix ladder.",
+   "fix": "Main session (app/src/js/56-drill.js is outside $D): set i2 practiceSkills to ['ee-freq', 'trig-wave'] and use me-sine-eq in lesson 4 or 5, after phase. trig-wave fits lesson 2: peak, frequency and period from v = Vp sin(2π × f t), and v at a time. Two changes keep it in step with this lesson. In its v-at-t working, put the degrees route first: 'One cycle takes T = 1 ÷ f = 20 ms.', 'θ = t ÷ T × 360° = 3 ÷ 20 × 360° = 54°.', 'v = Vp × sin 54° = … V.', then 'In radians it is the same sum: 2π × f × t = … rad.' last. Its level-3 'When does v first reach … V?' variant needs inverse sine, which this module never teaches, so leave it out of this lesson. If trig-wave must stay unchanged for the Trigonometry course, give ee-freq a level-3 'v at a time' problem worked that way instead, and use ['ee-freq'] alone."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10])",
+   "problem": "After he answers, the picture never shows the 108° he worked out. The coil appears at its new angle with no tag or arc, so the answer and the picture are not tied together.",
+   "fix": "Add angle: true to the state: {f: 60, t: 0.005, angle: true, traces: 'emf', trace: 'full', ask: 'angle', controls: []}. While the question is open the tag stays 'angle = ?' and the coil stays hidden (hideCoil). After the answer it reads '108° from face-on', with the arc."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (STEPS[3])",
+   "problem": "This is the first time 'rev/s' appears on the card, and it is not read out in words. The panel says it in part 1, but the card does not.",
+   "fix": "task: 'The coil turns at 40 rev/s, 40 turns each second, so its wave is 40 Hz. How long does each cycle take?'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9])",
+   "problem": "The text opens 'Put it together.' right under the heading 'Put it together'.",
+   "fix": "text: 'The speed sets the frequency, f. The frequency sets the period, `T = 1 ÷ f`, and the angular velocity, `ω = 2πf`. Then `v = Vmax sin(ωt)` gives the voltage at any moment.\\n\\nTry both sliders.' read: the same without 'Try both sliders.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 1",
+   "problem": "Part 1 is beside steps 1 and 2, which have no Speed slider (it first appears on step 5). Yet part 1 ends 'Set the Speed to 25 turns each second, 25 rev/s.'",
+   "fix": "Replace 'Set the Speed to 25 turns each second, 25 rev/s. Each cycle takes 40 ms, so 25 of them fit into a second.' with 'At 25 turns each second, 25 rev/s, each cycle takes 40 ms, so 25 of them fit into a second.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 4",
+   "problem": "The card teaches ω = 2πf with its triangle (ω on top, 2π and f side by side) and works it as numbered steps. The panel beside it states the rule with no triangle and works 50 Hz in one line, so the words do not follow the picture.",
+   "fix": "After 'Read it as: omega equals two pi times the frequency.' add: 'Put it in a triangle: ω on top, 2π and f side by side. 2π is one plain constant, about 6.28. Cover ω: side by side, so multiply.' Replace 'At 50 Hz, ω = 2 × π × 50 = 314 rad/s.' with '1. Cover ω: ω = 2π × f.\\n2. Put in 50 Hz: ω = 2π × 50.\\n3. Multiply: ω = 314 rad/s.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card canvas (canvas/coil.js header, line 16)",
+   "problem": "The comment on the speed slider says '(50 Hz ashore, 60 Hz at sea)'. Dan never sees it, but it goes against his rule (60 Hz on many ships, never 'at sea' as if every vessel used it), and later builders copy these headers. brief.md section 2 and CURRICULUM.md's notation line say '60 Hz at sea' too, for the main session to note.",
+   "fix": "Change it to '(50 Hz in the UK, 60 Hz on many ships)'."
+  }
+ ],
+ "summary": "A clear, well-built lesson. One turn makes one cycle, the period is read off a bracket, and the frequency is first counted (1000 ÷ 20) before the rule is given. The f T triangle (1 on top, f and T side by side) and the ω triangle (ω on top, 2π and f, with 2π named as one plain constant) are true three-single-value triangles. Each is drawn on the steps where it is worked (3 and 4, 6 and 7). The Speed slider shows the cause directly: double the speed and the bracketed period halves from 40 ms to 20 ms. Dan's frequency rule holds everywhere he looks. Step 10's footnote says 'Afloat, some ships run at 50 Hz and many at 60 Hz' and step 11's says 'Many ships generate at 60 Hz'; the panel heading says '60 Hz on many ships', and the practice notes warn against assuming every ship runs at 60 Hz. Only an unseen canvas comment says 'at sea'. Every quiz hides its answer: readouts show ?, the period bracket and ticks are hidden, and the coil is hidden for the angle question. No panel part works a question's own numbers, and every card is under 650 px (tallest 631 px, step 9 after Why?). Step 9's degrees-first working is the simplest method. Two faults block it. First, step 8 teaches only the radians route, and the canvas shows radians working beside step 9's degrees answer, so the card teaches the named method before the simple one. Second, half the Practice drills (me-sine-eq) ask about phase, which lesson 4 teaches."
+}

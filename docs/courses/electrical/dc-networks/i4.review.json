@@ -1,0 +1,63 @@
+{
+ "scores": {
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 3,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 8",
+   "problem": "'If your own readings ever fail to balance, current is leaving by a path you have not measured, such as a fault to earth.' The step has just named both laws, so 'readings' covers the drops too, and for drops this is wrong. KVL holds even with a leak, so drops that fall short of the supply mean part of the loop is unmeasured (a joint, a fuse, a length of cable: the verified lesson's Common mistakes), not current leaving. It is also falsely absolute: verified part 5 adds 'or one of your readings is wrong', which the card leaves out (its own step 9 why keeps it).",
+   "fix": "text: 'Turn R2 and check both laws at once. The branch currents still add up to what the ammeter reads. The drops round the shaded loop still add up to 24 V.\\n\\nIf your currents ever fail to balance, current is leaving by a path you have not measured, such as a fault to earth, or a reading is wrong. If your drops fall short of the supply, a joint, fuse or length of cable in the loop is still unmeasured.' read: 'Both laws at once. The branch currents, 1 A and 2 A, add up to the 3 A the ammeter reads. The drops round the shaded loop, 6 V and 18 V, add up to 24 V. Whatever R2 is, both still balance.\\n\\nIf your currents ever fail to balance, current is leaving by a path you have not measured, such as a fault to earth, or a reading is wrong. If your drops fall short of the supply, a joint, fuse or length of cable in the loop is still unmeasured.' The card is 432 px now, so there is room."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 9",
+   "problem": "The answer is worked in the panel beside it. The step is section 5, and explanation part 5 says 'you measure 5 A in the supply lead, but only 2 A and 2 A ... Where is the other 1 A? ... the missing 1 A is leaving by a path you have not measured'. The card gives 4 A in, 1 A and 2 A out, so the missing current is the same 1 A, and the right option 'An unmeasured path is taking 1 A' is the panel's own sentence. Separately, the ringed junction points at the wrong place: on the drawn 2, 18 and 9 Ω network, 1 A and 2 A in the branches put 18 V on the pair, so R1 carries 3 A and that junction balances (3 in, 3 out). The missing current leaves between the supply lead and R1.",
+   "fix": "task: 'You measure 3.5 A in the supply lead, but only 1 A along R2 and 2 A along R3. What does that tell you?' options: {label: 'An unmeasured path is taking 0.5 A', right: true, why: 'In equals out at every junction, so the missing 0.5 A is going home some other way.'}; {label: '0.5 A is piling up at the junction', why: 'Charge cannot pile up at a junction in a DC circuit. Whatever flows in flows out, all the time, so the missing 0.5 A must be leaving somewhere.'}; {label: 'R1 has used up 0.5 A on the way', why: as now}; {label: 'R3 is open, so its share is lost', why: as now}. why: 'In equals out: 1 + 2 = 3 A, not 3.5 A. So 0.5 A is leaving by a path you have not measured, such as a fault to earth, or one reading is wrong.' state: drop `kcl: true`, so it reads { net: 'mixed', V: 24, R1: 2, R2: 18, R3: 9, ask: 'fault', controls: [] }. In i4.lesson.verified.json, set interactive.numbers[47].value to 3.5 and numbers[48].value to 0.5. Keep the why this length: the card is 639 px with Why? open, so re-measure (heights.mjs) after the change."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 2",
+   "problem": "On the steps built to show that the sums always balance (step 2 'Round a loop', step 0 'In equals out', step 8 'Both laws at once'), the canvas labels use three figures and an SI prefix, so once he turns R2 the shown numbers often fail to add up. Of the 36 R2 settings, 30 show drops that miss 24 V by 0.01 to 0.05 V. At 1 Ω: 16.6 V + 7.45 V = 24.05 V; at 6 Ω: 8.57 + 15.4 = 23.97. Above 18 Ω the junction mixes prefixes: at 36 Ω, '2.61 A in' = '522 mA out' + '2.09 A out'. Below 18 Ω, 4 settings miss by 0.01 A (1, 6, 9 and 10 Ω; at 6 Ω, 2.57 A + 1.71 A against 4.29 A in). Step 2 says 'yet the drops always add up to 24 V', and the lesson's brief says this re-sharing is the one thing he should see.",
+   "fix": "Canvas (canvas/network.js; drop labels around line 649, arrow labels around line 684, the ammeter display around line 693, all through si()). On a step with `kvl`, write each drop in plain volts to two decimals (5.22 V, 18.78 V; 16.55 V, 7.45 V), so the drops round the loop add to 24.00 V. On a step with `kcl`, or with `amps` labels and the ammeter, write the currents in plain amps to two decimals, never mA (2.61 A in, 0.52 A out, 2.09 A out). Make the last label of each sum the shown total less the other shown labels, so in equals out and the drops equal the supply at every slider setting. Then rebuild i4, and any other lesson whose steps use kvl or kcl, and re-run the self-tests."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2",
+   "problem": "'R1 and R2 take it all back' can read as 'retract it'. The law itself is named only for this loop ('add up to 24 V. That is Kirchhoff's voltage law'), never as the plain general rule the verified part 2 gives: round any loop, the drops add up to the supply.",
+   "fix": "text: 'Follow one coulomb round the shaded loop. The 24 V supply gives it 24 J, and R1 and R2 take all 24 J off it before it gets back.\\n\\nTurn R2 up. The pair takes a bigger share and R1 a smaller one, yet the drops always add up to 24 V. Round any loop, the drops add up to the supply: that is [[Kirchhoff's voltage law]].' read: 'Follow one coulomb round the shaded loop. The 24 V supply gives it 24 J, and R1 and R2 take all 24 J off it: 24 = 6 + 18.\\n\\nWhatever R2 is, the drops round this loop add up to 24 V. Round any loop, the drops add up to the supply: that is [[Kirchhoff's voltage law]].'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4",
+   "problem": "'Move the probes to R1 to check. One subtraction gives the reading you could not take.' He is told to take the very reading the sentence says he could not take.",
+   "fix": "Last paragraph of text: 'Now move the probes to R1: the meter agrees. One subtraction gave a reading you never took.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5",
+   "problem": "After he answers 'A part you cannot reach', the ? above R1 disappears and nothing replaces it. The canvas never shows R1's 8 V.",
+   "fix": "Add `drops: true` to the state. The ? already sits in R1's drop place, and once he answers, 8.00 V shows there. R2's drop stays off because the voltmeter is across it. Check that the closed switch gets no drop label."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6",
+   "problem": "'Closed, yet 24 V' tells him the outcome in the same breath as asking him to probe, so there is no prediction (CLAUDE.md: predict, play, explain).",
+   "fix": "First paragraph of text: 'A switch shows on, but the loop is dead: the ammeter reads 0 A. Where will the 24 V sit? Predict, then probe R1, R2 and the switch.' The second paragraph stays. The card is 534 px now."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3",
+   "problem": "After the answer, R3's drop '8.00 V' sits on R3's right-hand wire, level with R2's name 'R2 6 Ω', so it reads as R2's. Both are 8 V, so it is not wrong, only unclear.",
+   "fix": "The same canvas change as i3's card step 7 finding: put the lower rung's drop label below its wire, after the name 'R3 3 Ω', so it clearly belongs to R3."
+  }
+ ],
+ "summary": "Step numbers are 0-based, as in the STEPS array and the sheet captions; Dan sees 'Step N+1 of 10'. Both laws are taught as plain book-keeping rules ('what flows in flows out'; 'the drops add up to the supply'), with no simultaneous equations. Every gap is filled by one addition or subtraction, so the simplest method holds. No step works V = IR, so no triangle is drawn and none is needed: that holds. The fault steps fit his trade well (the voltmeter across a closed switch, an open part holding the whole supply, an RCD as KCL), and every wrong option names its own misconception. Card heights are 377 to 639 px (steps 7 and 9 with Why? open are the tallest), all under 650. The slider tops: R1's 15 Ω and R3's 12 Ω are never reachable, as only R2 has a slider. R2's 36 Ω is reachable, and above 18 Ω it brings mA labels into the junction. Blocking: step 8 says unbalanced readings, drops included, always mean current leaking out, which is wrong for drops and leaves out a wrong reading; step 9's answer, the same missing 1 A and the same sentence, is worked in panel part 5 beside it; and the canvas's three-figure, prefixed labels make the 'always adds up' sums visibly miss on 30 of 36 R2 settings (a shared canvas fix). Polish: KVL stated only for this loop and 'take it all back'; one self-contradicting line on step 4; step 5's answer never shows on the canvas; step 6 has no prediction; one ambiguous drop label. The interactive fields are current, apart from numbers[47] and [48] once step 9 changes. Extra sheet with the controls moved (R2 at 1 and 36 Ω; probes on R1 and R3; probes on the switch, then the fault shown): shots/i4-review-controls.png."
+}

@@ -1,0 +1,51 @@
+{
+ "scores": {
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 3,
+  "pleasure": 3,
+  "claudeBreakdown": 3,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card steps 3, 4 and 8 (STEPS[2], [3], [7]); canvas/field.js and canvas/field.css",
+   "problem": "Length l and current I look the same. The card's font (system-ui) draws capital I and lowercase l as the same plain bar, so on the sheet: the rule `H = NI ÷ l` reads 'H = NI ÷ I'. The canvas rule reads 'H = N × I ÷ I'. The slider 'Coil length l' sits under 'Current I' and reads 'Coil length I'. Step 3's footnote reads 'the path length I'. Step 4's option why ends 'divide by I'. Step 8's hint reads 'H = F ÷ I'. Dan could fairly read H as current divided by current.",
+   "fix": "1. canvas/field.css, add: `.kc .kc-f, #scene .trule, #scene .tl { font-family: var(--k-mono); }` (its I has serifs and its l a tail; the kit's typed answers already use it). Check that the backing pills still cover the wider mono text (textW in field.js counts 0.56 em a character; mono is nearer 0.6). 2. canvas/field.js: control label 'Coil length l' becomes 'Coil length'. 3. Step 3 'Field strength' text: '…The push per metre of path is the [[field strength]], H.\\n\\nThe rule to remember: `H = NI ÷ l`, turns times current over the path length `l`, in A/m. Stretch the coil and watch H fall.' (This also reads the rule out in words.) Re-measure: this step is 617 px now. 4. Step 3 foot (plain text, so no symbol): 'For a long coil, the flux’s path is just the coil’s length: how far the flux travels through it.' 5. Step 4 option 'It goes up 4 times, to 2000 A/m', why ends: '…so a longer path shares it thinner: divide by the length `l`.' 6. Step 8 hint: 'Find the push, share it along the coil, then multiply: `F = NI`, `H = F ÷ l`, `B = μ0μrH`.' The same fix serves i3."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 12 'A rewound coil' (STEPS[11]); canvas/field.js drawSolenoid",
+   "problem": "The why works the current with the VIR triangle ('Cover I on the VIR triangle: I = V ÷ R'), but no triangle is drawn on the picture (the solenoid view cannot draw one). CLAUDE.md: Ohm's law is always the VIR triangle, drawn where the canvas has one, and this canvas has drawTriangle.",
+   "fix": "In canvas/field.js, let the solenoid view draw a `triangle` once the question is answered (it hints that the current changes, so not while card.asking() is true). In drawSolenoid, after the grip panel: if (s.triangle && !card.asking()), add a panelr rect in the top-left corner (x 6 to 156, y 6 to 156, clear of the first turn at about x 166 and the S label at about y 170) and call drawTriangle on it at a smaller size: give drawTriangle optional w and h (default 150 and 130) and use about 96 by 84. Keep 'cover I' above it and 'I = V ÷ R' under it, labels at 14 to 16 units, and drop 'one over: divide' if it does not fit. Add ' Beside it, the V, I, R triangle with I covered.' to the words drawSolenoid returns. Step 12 state: add triangle: 'VIR', cover: 'I'. Task: 'Say a 24 V DC coil of 200 turns draws 0.4 A. It is rewound with 400 turns of the same wire. What happens to its MMF?' interactive.whatAmILookingAt: add 'On the last step, once it is answered, the V, I, R triangle sits beside the coil with I covered: I = V ÷ R.' Still-guide size: this adds about 1 KB to step 12's picture, taking i2.guide.json from 245.6 KB to about 246.6 KB of the 250 KB limit. Re-run tools/course/guide.mjs and read its byte count."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 5 'Permeability' (STEPS[4]: read and foot), card step 11 foot (STEPS[10]), interactive.whatAmILookingAt",
+   "problem": "The picture is a straight coil with an iron rod in it, its flux coming back round through air. The card says that iron makes B a thousandfold bigger. Step 5's `read`, which goes into the still guide, says: 'With iron of μr 1000 in this coil, H stays at 500 A/m and B jumps a thousandfold.' The verified lesson says the opposite for this shape: part 4 says 'Where the flux has to come back through air, the gain is far smaller', and ignores says 'a straight core whose flux comes back through air … there the iron multiplies B by far less than its μr'. The card only gives the closed-core condition later, in step 7's footnote. Dan sees the ×1000 on an open rod first.",
+   "fix": "Step 5 read, last sentence: 'With iron of μr 1000, an example, carrying the flux all the way round, H stays at 500 A/m and B jumps a thousandfold, from 628 µT to 628 mT.' Step 5 foot: 'The picture treats its iron as a closed core, like a relay’s: a straight rod, its flux coming back through air, gains far less.' (μr 1000 is still named as an example by the picture's label 'iron core, μr 1000 (an example)'.) Step 11 foot: 'The picture is a teaching model: its iron acts as a closed core and keeps a fixed μr up to a sudden limit.' interactive.whatAmILookingAt, after 'Switch the core in and μr becomes 1000': add ', and the picture treats the iron as carrying the flux all the way round, as a relay’s closed core does'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 'Permeability' (STEPS[4]) text",
+   "problem": "'μ0 is empty space’s, about 1.257 × 10⁻⁶ H/m' leaves the unit unexplained. On this card H is also the field strength, so 'H/m' can read as field strength per metre. The rule is not read out in words.",
+   "fix": "'The rule to remember: `B = μ0 μr H`, flux density equals μ0 times μr times field strength. μ0 is the permeability of empty space, about 1.257 × 10⁻⁶ henries per metre. μr says how many times better the core is; air’s is about 1. Put the iron in.' Make the same change in `read`. Re-measure: this step is 587 px now."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 'Iron, step by step' (STEPS[6]); canvas/field.js core label",
+   "problem": "The words give 'μr 1000' without naming it as an example (the verified lesson says 'say, μr = 1000'). The picture's label prints it as 'μr 1,000' while every card sentence writes 1000.",
+   "fix": "Text: '…Find B in air, then with iron of, say, μr 1000.' In field.js drawSolenoid, the core pill: 'iron core, μr ' + String(cfg.mur) + ' (an example)' instead of K.fmt(cfg.mur, { decimals: 0 })."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 'Now you: B in iron' (STEPS[7])",
+   "problem": "The task starts 'Now you.' right under the title 'Now you: B in iron'.",
+   "fix": "Task: 'Say a coil of 400 turns, 0.4 m long, carries 0.6 A on an iron core of μr 1000. What is B?'"
+  }
+ ],
+ "summary": "Well built in its order: push (NI), then the push shared along the path (H), then what the core does with it (B = μ0μrH), then where iron stops (saturation). H and B = μ0μrH are kept as rules, with no triangle. Every figure checks: 120 At, H stays at 500 A/m, iron 100 times the air coil, 0.754 T, the rule's 3.77 T held at 1.6 T, and 80 At after the rewind. The slips match real mistakes, and μr 1000 and 1.6 T are named as examples. The red warning hides while the saturation question is open. Every step is at most 639 px tall. Three blocking faults. First, in the card's font the length l and the current I look the same, so H = NI ÷ l reads 'NI ÷ I', and 'Coil length l' sits under 'Current I'. Second, the last step covers I on the VIR triangle but no triangle is drawn. Third, the open iron rod is shown and described as giving the full ×1000, which the verified lesson says only a closed core gives. Polish: explain 'H/m' and read B = μ0μrH out in words, name μr 1000 as an example in the worked step, and match the label's '1,000'. One note: F = NI is a three-letter product, but these cards only multiply with it and never rearrange it, so its missing triangle is not listed. The caller's brief also names ΦBA as the module's only triangle."
+}

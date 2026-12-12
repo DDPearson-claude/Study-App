@@ -1,0 +1,57 @@
+{
+ "scores": {
+  "idea_lands": 4,
+  "why_complete": 4,
+  "canvas_shows_cause": 4,
+  "trade_comparison_honest": 5,
+  "nothing_invented_or_absolute": 5,
+  "reads_as_pleasure": 4,
+  "broken_down_claude_way": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 8",
+   "problem": "'Mains: 230 V is the RMS' never works mains. It works the 100 V example a third time: 70.7 V is already worked on steps 5 and 6. The mains peak, 325 V, is the headline fact of explain part 5 and of the lesson's closing rule. On the card it first appears inside step 11's options ('No: mains peaks at 325 V'), so it is tested before it is taught. The triangle here also covers RMS, while the 'now you' on step 9 covers peak, so the worked example and the practice question use different methods. CLAUDE.md wants a worked example followed by a similar problem.",
+   "fix": "STEPS[7].text = 'So what does the 230 V at your socket measure? It is the RMS: the steady DC that heats the same. The wave swings past it, to its peak.\\n\\nUse the triangle: peak on top, √2 and RMS side by side. √2 is about 1.414. Cover peak, and side by side means multiply.\\n1. Cover peak: peak = √2 × RMS.\\n2. Put in the RMS: peak = 1.414 × 230.\\n3. Multiply: peak = **325 V**, each way.'; STEPS[7].state = { triangle: 'peak', cover: 'peak', levels: ['peak', 'rms'], controls: ['play'] }; STEPS[7].foot = 'The wave beside checks the rule: 1.414 × 70.7 = 100 V. The frequency plays no part, 50 Hz or 60 Hz.' Step 9 then becomes the matching 'now you' and needs no change in its words."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 9",
+   "problem": "ask: 'peak' puts the ? on the peak tick of the 100 V example wave. So the picture asks for that wave's peak, which steps 1 to 8 labelled 100 V, while the words ask for the peak of a 440 V supply. Once he answers, the tick reads 100 and −100 beside his 622. The footnote ('The wave beside is still the 100 V example') would handle the mismatch on its own. The misplaced ? is what makes it confusing. The canvas cannot redraw the wave at 622 V, because LESSON.peak is fixed.",
+   "fix": "STEPS[8].state.ask: 'peak' -> 'none'. The triangle's covered peak corner already marks what is wanted. The wave keeps its ±100 ticks, which the footnote explains. Keep the task, slips, hint, why and foot as they are."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6",
+   "problem": "The step opens with 'Why 0.707?', but the working stops at 70.7 V and never gets back to 0.707.",
+   "fix": "Replace the last line '3. Take the root: √5000 = **70.7 V**.' with '3. Take the root: √5000 = 70.7 V.\\n4. Divide by the peak: 70.7 ÷ 100 = **0.707**.' (the card is 396 px on this step, so there is room)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10",
+   "problem": "The crest factor, 1.41, is the √2 from the triangle, but the card does not say so. Linking it would tie the ratio to something he has just used. The research gives 1.414 for a pure sine.",
+   "fix": "In STEPS[9].text, change 'The [[crest factor]] is peak ÷ RMS: 100 ÷ 70.7 = **1.41**.' to 'The [[crest factor]] is peak ÷ RMS: 100 ÷ 70.7 = **1.41**, the √2 from the triangle.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11",
+   "problem": "The question copies the Practice tab almost word for word ('A capacitor marked 250 V DC is too low for 230 V mains'), so the answer is one tab away. A rating above 230 V also makes the RMS trap stronger. The right option's 'Insulation meets the peak, not the RMS' is a little firmer than the verified wording, 'meets its peak, not just its RMS'.",
+   "fix": "Use a 300 V DC rating. task: 'A capacitor rated 300 V DC goes straight across 230 V mains. Is its rating high enough?'. Right option why: 'Right. Insulation has to stand the peak, not just the RMS, and 230 V mains swings to about 325 V each way.'. Option 'Yes: 230 V is below 250 V' -> label 'Yes: 230 V is below 300 V', why 'That compares the rating with the RMS. 230 V is the heating value, but the wave swings past it to its peak, 1.414 × 230 = 325 V, above the 300 V rating. The insulation has to stand that.'. why: '1. Mains is 230 V RMS.\\n2. Its peak: 1.414 × 230 = 325 V.\\n3. 325 V is above the 300 V rating, so **no**. Across mains, use a capacitor made and rated for AC mains.'. foot: '300 V DC is an example rating.'. Add {\"label\": \"Card capacitor DC rating, an example value, in volts\", \"value\": 300, \"kind\": \"assumed\"} to interactive.numbers."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 5",
+   "problem": "The panel's triangle uses 'V max on top, 1.414 and V rms', while the card's uses 'peak on top, √2 and RMS'. He reads the two side by side, and the same triangle is named two ways.",
+   "fix": "Replace 'Use a triangle: V max on top, 1.414 and V rms side by side. 1.414 is the square root of 2. Side by side, multiply. One over the other, divide.\\n1. Cover V max: Vmax = 1.414 × Vrms.\\n2. Put in the number: Vmax = 1.414 × 230.\\n3. Multiply: Vmax = 325 V.' with 'Use the triangle: peak on top, √2 and RMS side by side. √2 is about 1.414. Side by side, multiply. One over the other, divide.\\n1. Cover peak: peak = √2 × RMS.\\n2. Put in the number: peak = 1.414 × 230.\\n3. Multiply: peak = 325 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "Once step 8 covers peak (blocking fix above), both triangle steps read out peak = √2 × RMS. The description's example, RMS = peak ÷ √2, would then never be on screen.",
+   "fix": "Change 'Cover one corner and the rule left is read out, such as RMS = peak ÷ √2.' to 'Cover one corner and the rule left is read out, such as peak = √2 × RMS.'"
+  }
+ ],
+ "summary": "A strong card. The heater test makes RMS felt before the rule: 63.7 V falls short at 406 W, the bars match near 70.7 V, and 100 V gives twice the heat. Every figure checks against the verified lesson and research.json: 0.637, 0.707, form factor 1.11 (70.7 ÷ 63.7), crest factor 1.41 (1.414 to three places), 230 V RMS giving 325 V peak (1.414 × 230 = 325.2), the 207 V mains average, and 406, 622, 311, 880 and 280. The 60 Hz wording is safe: the only mention is '50 Hz or 60 Hz'. 'at sea' appears only in a code comment in canvas/phasor.js ('60 at sea'), which Dan never sees. The peak and RMS triangle holds three single values, with √2 as one plain constant, and it is drawn where the rule is worked. P = V² ÷ R and the factors rightly get no triangle. Steps follow parts 1 to 6 in order, and every wrong option names its own misconception. Every step is under 650 px (tallest 621 px). Two blocking points, both on the mains steps. Step 8 is headed 'Mains' but repeats the 100 V sum and never shows 230 V → 325 V before step 11 tests it. Step 9's ? marks the 100 V example wave's peak while the words ask for a 440 V supply's. On the brief's question, the footnote alone would carry the mismatch; with the ? on the wave it confuses. Step 11's lack of a ? is right, since mains is not drawn. Steps are numbered as the card shows them (STEP N OF 11; STEPS index N − 1)."
+}

@@ -1,0 +1,70 @@
+{
+ "scores": {
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 3,
+  "blueprint": 4,
+  "safety": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "practice",
+   "problem": "Safety gap. The lesson works on lead-acid batteries: a car battery cranking (step 9), two readings taken at a battery's terminals with a load switched on and off (steps 7 and 8), and a 24 V battery read on and off load in the worked practice. Neither the panel nor the card warns that a lead-acid battery gives off hydrogen and oxygen, or that a spark can ignite them. Practice's 'Safety first' covers only shorting the terminals. Dan works around large lead-acid batteries, so this matters to him. This module's research.json has no source for it. Its only 'spark' matches are spark.iop.org URLs, and it holds no hydrogen, gas or ventilation quote. So the fix needs a sourced line first.",
+   "fix": "Needs a sourced line. 1) Add these quotes to $D/research.json sources (new n) and to the i5 lesson's sources. I checked (a), (b) and (d) word for word against the live https://www.hse.gov.uk/PUBNS/indg139.pdf on 12 Dec 2026; re-run the quote checker on them. (a) INDG139 para 12: \"Hydrogen and oxygen are usually produced inside a battery when it is being charged. A source of ignition – for example, a flame, a spark, a cigarette or any hot object, electrical equipment, a mobile phone – will often cause mixtures of these gases to ignite and explode.\" (b) INDG139, Work safely list: \"Keep sources of ignition – such as flames, sparks, electrical equipment, hot objects and mobile phones – well away from batteries that are being charged, have recently been charged, or are being moved.\" (c) COSHH SR18, https://www.hse.gov.uk/pubns/guidance/sr18.pdf, already in build/electrical/batteries/research.json n=101: \"Raise the battery cover to help disperse hydrogen and switch off all electrical circuits before connecting or disconnecting batteries.\" (d) INDG139 para 18, already in build/electrical/batteries/research.json n=112: \"When this happens, a large amount of electricity flows through the metal object, making it very hot very quickly. If it explodes, the resulting shower of molten metal can cause serious burns and ignite any explosive gases present around the battery.\" 2) Then replace practice's first bullet with these two:\n\"- Safety first: a lead-acid battery gives off hydrogen and oxygen while it charges, and a spark can make them explode.[^a] Keep flames and sparks well away from a battery that is on charge, just charged or being moved.[^b] Switch the circuit off before you connect or disconnect anything at its terminals.[^c]\n- Use a load the battery is rated to supply, and never short its terminals to test it. With a short across it, almost nothing but r holds the current back. A spanner across the terminals gets very hot very quickly, and its molten metal can light the gas.[^d]\"\nDo not say that a heavily discharged battery gives off hydrogen. I found no source for that. INDG139 names a battery on charge, just charged or being moved."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 7 (index 7, 'Two readings', shown as Step 8 of 12)",
+   "problem": "This is the one card step where Dan works at a real battery's terminals. He reads it off load, switches a load on and reads it again. Its footnote says nothing about hydrogen or sparks. (Step 9, 'Crank it', never touches the terminals, so it needs no footnote.)",
+   "fix": "After the sourced lines in the practice finding are added, replace step 7's foot with: 'On charge or just charged, a lead-acid battery gives off hydrogen: keep sparks away, and switch off before you connect or disconnect at its terminals.' Cite [^a] and [^c]. Its old line, 'Treat r as a snapshot…', can go: panel part 4 says the same beside this step. To keep it on the card, step 8's foot becomes: 'Example readings. Read V and I at the same moment, while that current flows. r is only a snapshot.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card steps 3, 5, 6, 7, 8 and 9 (the triangle beside the network)",
+   "problem": "The triangle's letters clash with the lesson's own symbols. The lesson makes V the terminal voltage (step 2: 'the terminal voltage, V') and R the load (step 0), and its rule is V = E − Ir. The triangle beside it uses the same letters for other things. On steps 3, 7, 8 and 9 ('VIr'), its V is the lost volts. It reads 'V = I × r' and 'r = V ÷ I' right beside a voltmeter labelled 'terminal p.d.' that shows 10.0 V, 14.0 V or 11.9 V. On the step 8 quiz that picture invites r = 10 ÷ 5 = 2 Ω, the slip its own why calls a mistake. On steps 5 and 6 ('VIR', cover I), it reads 'I = V ÷ R', where V must be the EMF and R the whole loop, R + r. On step 6 it sits beside the label 'R 5.5 Ω' and invites 24 ÷ 5.5, the 21.8 V slip. Panel part 2 calls the triangle's top 'the lost volts', but the card never warns that the triangle's V is not the meter's V. This breaks CLAUDE.md's triangle method at the very point it is used.",
+   "fix": "Say on screen what each corner holds. (1) Words, the minimum. Step 3 text: 'How many volts does the battery spend inside? Just Ohm's law on r alone. In this triangle V is the lost volts, the volts across r. Cover it: I and r sit side by side, so multiply.' Keep the second paragraph as it is. Step 7, item 2: '2. Cover r. The triangle's V is the lost volts, not the 14 V on the meter: r = 2 ÷ 8 = **0.25 Ω**.' Step 8 hint: 'Find the lost volts first: 12 − 10 = 2 V. They are the triangle's V, not the meter's 10 V. Then cover r: lost volts ÷ current.' Step 6 hint, as now. (2) Better, if the shared canvas may take an additive option: give drawTriangle in canvas/network.js an optional `tnote` line under the 'side by side' / 'one over' line (class 'tm', y = bot + 90). Set it on i5 as follows. Steps 3, 7, 8 and 9: tnote: 'V here: the lost volts, inside the cell'. Steps 5 and 6: tnote: 'V: the EMF.  R: the whole loop, R + r'. Re-measure with heights.mjs. The tallest step is now 600 px."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (index 11, 'Most power from 24 V')",
+   "problem": "The numbers are right. I = 24 ÷ (2 + 2) = 6 A. V = 24 − 6 × 2 = 12 V. P = 12 × 6 = 72 W in the load, and 6 × 6 × 2 = 72 W heats the battery, 144 W in all. The 144 W and 288 W distractors are named correctly. But the task never names the condition: 'its load is set to 2 Ω for the most power' leaves Dan to infer R = r, and neither the why nor the right option's why says it.",
+   "fix": "Task: 'Say a 24 V battery has 2 Ω inside. For the most power, its load is matched to it: R = r = 2 Ω. How much power reaches the load?' Why: 'R = r, so the EMF splits evenly between them.\\n1. Find the current: I = 24 ÷ (2 + 2) = 6 A.\\n2. Find the terminal voltage: V = 24 − 6 × 2 = 12 V.\\n3. Cover P: P = V × I = 12 × 6 = 72 W.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (index 1, 'Nothing connected'), option '10 V'",
+   "problem": "Its why says 'That was the reading while 2 A flowed'. No 2 A has been shown yet. Step 0's arrows carry no number, and the 2.00 A label first appears on step 2.",
+   "fix": "'That was the reading on load, while current flowed. The shortfall comes from current passing through the battery itself. With the switch open no current flows, so there is no shortfall.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (index 7, 'Two readings')",
+   "problem": "The card never says whether 16 V, 14 V and 8 A are example readings or measured ones. The panel cites them, but on the card they are neither named as examples nor grounded by the footnote, which will now carry the hydrogen line.",
+   "fix": "Text: 'How do you find r when you cannot get inside the battery? Take two readings. Say it reads 16 V switched off: that is the EMF. Switched on, it reads 14 V while 8 A flows.\\n1. Find the lost volts: 16 − 14 = 2 V.\\n2. Cover r. The triangle's V is the lost volts, not the 14 V on the meter: r = 2 ÷ 8 = **0.25 Ω**.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (index 10, 'The most power')",
+   "problem": "The power graph runs from 0 to 20 Ω, so the peak at R = r = 1 Ω sits in the first twentieth of its width, squashed against the axis. Dan is told to 'watch the dot' climb to the peak, but almost all of the slider's travel is on the falling tail.",
+   "fix": "Set LESSON.RL.max from 20 to 10. No step sets R above 5.5 Ω, and the plot takes its range from the slider. Update interactive.whatAmILookingAt ('from 0.05 Ω to 10 Ω') and interactive.numbers[3] (value 10) to match."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 7 and 8 (layout)",
+   "problem": "With a switch on the top wire and a long load label, the switch's label and the load's label run together and read as one: 'switch R 1.75 Ω', 'switch R 2 Ω'. They sit apart on step 1, where the load label is shorter.",
+   "fix": "Step 8 needs no switch, since its controls are []. Remove `switch: 'closed'` from its state. For step 7, in canvas/network.js's cell net, draw the switch label under the switch (as on step 1), or move the load's label further right, whenever a switch is drawn."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 4 and practice",
+   "problem": "To find r, the panel says 'Cover R in the triangle' in three places: explain part 4 step 3, practice bullet 5 and practice worked example step 2. In this lesson R is the load. The card says 'Cover r'.",
+   "fix": "Change all three to 'Cover r in the triangle'. Explain part 4 step 3 becomes: '3. Cover r in the triangle, lost volts over current: r = 2 ÷ 8.' Practice bullet 5 becomes: '- Find r with the VIR triangle: cover r, so r = (E − V) ÷ I.' Worked example step 2 becomes: '2. Cover r in the triangle: r = 1.2 ÷ 12 = 0.1 Ω.'"
+  }
+ ],
+ "summary": "A clear, well-paced lesson: dim headlamps, then the open-circuit reading, then the hidden r and its lost volts, then V = E − Ir (rightly no triangle), then a worked example and a now-you, two readings to find r, the car, and maximum power. Every number checks: 10 V, 22 V, 0.25 Ω, 0.4 Ω, 9.92 A, 200 A and 2 V, 20 W and 4 W, and 72 W. Every wrong option names its own misconception. The steps follow the parts in order (1,1,1,2,2,3,3,4,4,5,6,6). Every step is at most 600 px tall. The interactive fields match the card. Two things block it. (1) Safety: nothing warns about hydrogen and sparks at lead-acid terminals. This module's research.json has no source for it, so it needs sourced lines first: the HSE INDG139 and SR18 quotes listed, two of which are already in the batteries course's research. (2) The triangle uses V and R for the lost volts, the EMF and the whole loop. The lesson itself uses them for the terminal voltage and the load. So on the find-r quiz the canvas reads 'r = V ÷ I' beside a 10.0 V terminal reading, which is exactly the slip the quiz warns against. Polish: name R = r in the last question, ground the 16, 14 and 8 readings, widen the power graph's peak, and fix a 2 A mention he has not yet seen, crowded labels and 'cover R' in the panel. Step numbers here are STEPS indexes (0-based); the card shows index + 1."
+}

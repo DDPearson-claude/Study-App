@@ -1,0 +1,69 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 5
+ },
+ "findings": [
+  {
+   "severity": "polish",
+   "where": "card step 4",
+   "problem": "The picture does not show what the words are about. Dragging Capacitance C only adds + and - signs. The plates keep the same size and the same gap, so 'bigger plates' and 'a smaller gap' never appear on screen. The words also never say what to drag.",
+   "fix": "Text: 'Why does one capacitor hold more per volt than another? Bigger plates give the charge more room. A smaller gap lets the + and − pull on each other harder. Both raise C. Drag C up: the same 12 V piles on more charge.\\n\\nFor flat plates in air, `C = ε0 × A ÷ d`: the [[permittivity]] of free space, times the plate area, over the gap.' Optional canvas change (canvas/transient.js): add a plates-view state key `size: true` that draws the plates wider and closer together as C rises, for example half-width 40 + 40 × √(C ÷ C.max) and the gap from 80 down to 40, with small 'area' and 'gap' labels. Set `size: true` on this step."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (foot)",
+   "problem": "The footnote's 8.85 nF comes from ε0, but the card never gives ε0's value, so the number is not computed from anything on the card.",
+   "fix": "Foot: 'ε0 is 8.85 pF per metre, so plates of 1 m², 1 mm apart in air make just 8.85 nF. Any other insulator in the gap raises C.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 0",
+   "problem": "The card says the current dies away as the plates fill but never says why. The lesson's part 1 gives the reason in one clause: less push is left over to drive it.",
+   "fix": "Second paragraph of text: 'Current flows only while they fill. The arrows shrink as the voltmeter nears the supply, because less push is left over to drive it. Turn the supply up and more charge piles on.' read: 'Current flows only while they fill. It dies away as the voltmeter nears the supply, because less push is left over to drive it. A higher supply piles more charge on.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6",
+   "problem": "Product over sum appears without the link to what Dan already knows. The lesson's part 4 says it is the same shortcut as two resistors in parallel, and step 5 already makes the 'opposite way round to resistors' point.",
+   "fix": "Text: 'In series the same current fills each one, so each holds the same charge. Their voltages add, so that charge needs more volts: less capacitance. It is the shortcut for two resistors in parallel, product over sum:\\n1. Write it: C = 100 × 100 ÷ (100 + 100).\\n2. Top and bottom: C = 10,000 ÷ 200.\\n3. Divide: **C = 50 µF**.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 2",
+   "problem": "Part 2 ends 'Now you: the same capacitor on 24 V? Twice the volts, twice the charge: 24 mC.' That answers card step 1's quiz word for word. Step 1 marks part 1 in the panel, and part 2 sits straight below it, so the answer can be in view or one scroll away.",
+   "fix": "Part 2's last line: 'Now you: the same capacitor on 6 V? Half the volts, half the charge: 6 mC.' In interactive.numbers, set 'Now you: supply voltage, in volts' to 6 and add {label: 'Now you: charge at 6 V and 1000 µF, in mC', value: 6, kind: 'computed'}. Keep the 24 V entries, because card steps 1 and 8 still use them."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 6",
+   "problem": "The panel beside card steps 9 to 11 gives a shorter safety sequence than card step 10 and the lesson's own practice text: isolate, discharge, prove dead. It has no 'measure' and no 'check again'. Nothing on the card is wrong, but the panel and the card should say the same thing.",
+   "fix": "Replace 'So isolate the supply, then discharge a capacitor before you work on or near it,[^14] through a bleeder resistor or proper discharge equipment,[^15] then prove it dead.' with 'So isolate the supply, then discharge a capacitor before you work on or near it.[^14] Measure it, discharge it through a bleeder resistor or proper discharge equipment,[^15] and prove it dead. Then check again, because some build charge back up.[^13]'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 8 and 11 (canvas/transient.js readout label)",
+   "problem": "The energy readout is labelled 'Energy stored' and shows the full-charge 72 mJ while the voltmeter is still climbing. The charge readout beside it is honestly labelled 'Charge when full Q'.",
+   "fix": "In canvas/transient.js change the readout label 'Energy stored' to 'Energy when full'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11",
+   "problem": "Dan may type the energy in the unit his working ends in, without a unit: 576000 (µJ) or 0.576 (J). Either gets a bare 'wrong' with no slip message.",
+   "fix": "Add slips: { value: 576000, why: 'That is the energy in µJ. The box is in mJ: up a rung, ÷ 1000, gives 576 mJ.' }, { value: 0.576, why: 'That is the energy in joules. The box is in mJ: down a rung, × 1000, gives 576 mJ.' }"
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "The me-cap-comb drill writes the energy as W = ½CV² in its hint and worked lines, while the card and the lesson write E = ½CV².",
+   "fix": "In app/src/js/56-drill.js me-cap-comb, print the energy as E (the hint formula and the 'W = ½…' lines), unless the marine-engineering capacitor lesson that shares this skill uses W. In that case leave it."
+  }
+ ],
+ "summary": "A clear, well-paced capacitor lesson. Step numbers here are STEPS indexes, as the sheet captions show them; Dan sees index + 1. It opens on intuition: plates fill, the current dies, and twice the volts gives twice the charge, asked before Q = CV. The QCV triangle is drawn with the right letter covered on both Q = CV screens. E = ½CV² is a rule line, never a triangle. Series is worked as product over sum, and the combine view sizes each capacitor's plates by its value. Every card figure checks against the verified lesson and research.json. Every wrong option and slip names its own misconception, and the right pick option is not first. No calculus. Cards are at most 639 px tall at 1440 px (step 1 after Why), and there are no clipped labels in light or dark. Safety (card steps 9 to 11) is faithful. Step 10 keeps the sequence: isolate, wait while a bleeder drains it, measure, discharge what is left with proper equipment, prove it dead, check again. That matches the lesson's practice text and research (sources 78 to 81), and nothing is stronger or weaker. The 'wait' needs no τ, as intended. Step 11 says a switched-off capacitor keeps all its energy, which errs on the safe side. The only weak screen is step 4, where the picture does not show area or gap. The rest is polish: a missing 'why' clause on step 0, a link from product over sum to parallel resistors, the ε0 value behind 8.85 nF, a 'Now you' in explain part 2 that gives away step 1's answer, unit-slip messages, and the explain part 6 sequence brought in line with the card. No blocking findings."
+}

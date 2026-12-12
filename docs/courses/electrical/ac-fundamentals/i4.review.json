@@ -1,0 +1,39 @@
+{
+ "scores": {
+  "idea_lands": 5,
+  "why_complete": 4,
+  "canvas_shows_cause": 5,
+  "trade_comparison_honest": 5,
+  "nothing_invented_or_absolute": 4,
+  "reads_as_pleasure": 4,
+  "broken_down_claude_way": 4,
+  "blueprint": 5
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 4",
+   "problem": "'Each wave comes from a turning coil, and one turn is one cycle: 360°' states as a general fact something that holds only with one pair of poles. Lesson i2 taught that a 4-pole machine makes two cycles a turn. The fact-check narrowed this same sentence in the written lesson, and explain part 3, shown beside this step, says 'with one pair of poles'. So the card goes back to the claim the fact-check removed and contradicts the panel next to it.",
+   "fix": "In STEPS[3].text, change 'Each wave comes from a turning coil, and one turn is one cycle: 360°.' to 'Each wave comes from a turning coil, and with one pair of poles one turn is one cycle: 360°.' Change it in the text only; the step has no read variant."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5",
+   "problem": "Step 3 of the worked example does two actions in one line ('φ = 360° × 0.2 = 72°'). The quiz's Why on step 6 splits the same two actions, so the steps should match. The 18° shortcut is also given without where it comes from, though explain part 4 shows it (360 ÷ 20 = 18°).",
+   "fix": "STEPS[4].text = 'Say B peaks 4 ms after A, at 50 Hz. Which leads, and by how much?\\n1. Write the rule: φ = 360° × Δt ÷ T.\\n2. Put in the numbers: φ = 360° × 4 ÷ 20.\\n3. Take the share of a cycle: φ = 360° × 0.2.\\n4. Multiply: φ = 72°.\\n5. A peaks first, so **A leads B by 72°**.\\n\\nShortcut: at 50 Hz each ms is 360 ÷ 20 = 18°, so 4 ms is 4 × 18 = 72°.' (now 489 px; one more line stays well under 650)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10",
+   "problem": "The last question asks him to turn 54° into 3 ms. Step 2 showed and stated that exact pair: 'B lags A by 54°' over the graph, 'Δt = 3 ms', and 'Here A peaks 3 ms before B'. He can answer from memory without dividing by 18.",
+   "fix": "Use 126°, which is on the 9° slider. task: 'B leads A by 126°, at 50 Hz. How far apart are their peaks, in ms?'; state.phi: 126; answer.value: 7 (decimals 1); slips: {value: 126, why: 'That is the angle. Turn it back into time: at 50 Hz each ms is 18°, so divide by 18.'}, {value: 0.35, why: 'That is the share of a cycle, 126 out of 360. Times it by the 20 ms period to get the time.'}, {value: 2268, why: 'That multiplies by 18. Going from degrees back to ms, divide by 18.'}; why: '1. At 50 Hz each ms is 18°: φ = 18 × Δt.\\n2. Put in the angle: 126 = 18 × Δt.\\n3. Divide by 18: Δt = 126 ÷ 18.\\n4. Δt = **7 ms**, with B\\'s peak first.'; foot: 'At 60 Hz the same 126° is a shorter gap: a cycle there is only about 16.7 ms.'. In interactive.numbers: 'Card last question: B leads by' 54 -> 126, 'Card last question: share of a cycle' 0.15 -> 0.35, 'Card slip: 54 × 18' -> 'Card slip: 126 × 18' with value 2268, and add {\"label\": \"Card last question: time gap, in ms\", \"value\": 7, \"kind\": \"computed\"}."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1",
+   "problem": "The axis is marked ±325, and nothing on the card says what 325 is. Lesson i3 taught it as the mains peak, so a few words tie it back.",
+   "fix": "STEPS[0].foot = 'Both waves are 50 Hz mains, 325 V peak, drawn the same height, so only their timing differs.'"
+  }
+ ],
+ "summary": "The clearest of the three. Wave B slides on a time axis, the marked peaks and Δt bracket show the gap, and the working under the axis turns it into degrees. So the rule 'peaks first, further left, leads' is seen before it is computed. Every figure checks: 18° a ms at 50 Hz, 72°, 135°, 144° the short way and 216° the long way, 0.375, 0.15 and 3 ms, 16.7 ms at 60 Hz. The 60 Hz wording follows Dan's rule: 'Some ships run at 60 Hz' on step 8, and 'At 60 Hz' elsewhere, never 'at sea'. φ = 360° × Δt ÷ T rightly gets no triangle. The quizzes hide only what they ask: 'B ? A', 'B lags A by ?' with B's arrow and the working hidden, and 'Δt = ?'. Wrong options name their misconceptions, including the runner-ahead trap and the long way round. Steps follow parts 1 to 5 in order, and every step is under 650 px (tallest 625 px). The one blocking point is a factual narrowing: step 4's 'one turn is one cycle' needs 'with one pair of poles', as the fact-check put into the panel beside it. The rest is polish: split the worked step and derive the 18°, change the last question's 54°/3 ms pair (step 2 already showed it), and name the ±325 axis. The panel's analogy (two clocks, one 15 minutes fast) says honestly where it breaks. Steps are numbered as the card shows them (STEP N OF 10; STEPS index N − 1)."
+}

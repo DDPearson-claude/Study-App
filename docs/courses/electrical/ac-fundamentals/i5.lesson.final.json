@@ -1,0 +1,243 @@
+{
+  "iid": "i5",
+  "title": "Phasors: rotating arrows",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the arrow tip's height drawing the sine wave, zero when the arrow lies flat and the full peak when it points straight up, when you drag the arrow round its circle.",
+    "title": "The arrow that draws the wave",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left, an arrow is pinned at its tail to the centre of a circle. This is the phasor, and it turns anticlockwise. Drag its tip round, or press Play to set it turning steadily. Its angle θ is measured from flat, pointing right, in degrees.\n\nA dashed line carries the height of the arrow's tip across to a time axis on the right. There a pen draws that height as the arrow turns. One full turn draws one full cycle, 20 ms at 50 Hz, shown much slower than real.\n\nThe arrow stands for UK mains, so it is 325 V long, the wave's peak. Its tip's height is 325 V × sin θ, because the height is the side opposite the angle in a right-angled triangle whose long side is the arrow. So the height is zero when the arrow lies flat, 325 V when it points straight up and −325 V straight down. A readout gives θ and the height v.\n\nA second arrow, B, can be switched on. It turns with A at the same speed, a fixed angle behind, and draws its own wave on the same axis. The angle between the arrows is the phase difference, set by a slider from 0° to 180°. At 90°, A points straight up while B lies flat, so A's wave peaks while B's crosses zero.\n\nAn RMS switch redraws the arrows 0.707 times as long: 230 V for mains. The diagram keeps its shape, only smaller.",
+    "ignores": "The arrow turns far slower than real: at 50 Hz it would go round 50 times every second. Nothing in a cable turns. The arrow is a drawing that keeps track of the wave, not a part of the circuit. It turns anticlockwise, the way phasor diagrams are drawn by convention, whichever way a generator's shaft turns. The wave is a perfect sine wave. A phasor stands for a pure sine wave, and real mains is close to one, not perfect.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Mains frequency, in hertz",
+        "value": 50,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Period at 50 Hz, in ms",
+        "value": 20,
+        "kind": "constant",
+        "source": 2
+      },
+      {
+        "label": "Arrow length: UK mains peak, in volts",
+        "value": 325,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "UK mains RMS voltage, in volts",
+        "value": 230,
+        "kind": "constant",
+        "source": 4
+      },
+      {
+        "label": "RMS as a share of the peak",
+        "value": 0.707,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Degrees in one turn",
+        "value": 360,
+        "kind": "constant"
+      },
+      {
+        "label": "Angular velocity at 50 Hz, in rad/s",
+        "value": 314,
+        "kind": "computed"
+      },
+      {
+        "label": "Arrow angle, opening setting, in degrees",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Phase difference slider, lowest, in degrees",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Phase difference slider, highest, in degrees",
+        "value": 180,
+        "kind": "assumed"
+      },
+      {
+        "label": "Phase difference, example setting, in degrees",
+        "value": 90,
+        "kind": "assumed"
+      },
+      {
+        "label": "Quarter cycle at 50 Hz, in ms",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: arrow angle, in degrees",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Sine of 30°",
+        "value": 0.5,
+        "kind": "constant"
+      },
+      {
+        "label": "Worked example: height, in volts",
+        "value": 162.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: arrow angle, in degrees",
+        "value": 210,
+        "kind": "assumed"
+      },
+      {
+        "label": "Sine of 210°",
+        "value": -0.5,
+        "kind": "constant"
+      },
+      {
+        "label": "Now you: height, in volts",
+        "value": -162.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice example: time after the zero crossing, in ms",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice example: arrow angle, in degrees",
+        "value": 36,
+        "kind": "computed"
+      },
+      {
+        "label": "Sine of 36°, to three places",
+        "value": 0.588,
+        "kind": "constant"
+      },
+      {
+        "label": "Practice example: height, in volts",
+        "value": 191,
+        "kind": "computed"
+      },
+      {
+        "label": "Sine of 30 in radian mode, to three places",
+        "value": -0.988,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A phasor is an arrow that turns round once every cycle. Its height at each moment is the wave's value at that moment, so as it turns, its height traces out the sine wave.\n\n**1. An arrow that draws a wave**\nHow can a turning arrow draw a wave? Picture an arrow pinned at its tail, turning steadily anticlockwise. Watch only its tip's height above the flat line through the pin.\nFlat, pointing right, the tip has no height. A quarter turn on, pointing straight up, the height is the arrow's whole length. Flat again, pointing left: zero. Straight down: the whole length below the line.\nPlot that height against time and you get the sine wave, one cycle for each turn,[^6] just like the turning coil. An arrow used like this is a [[phasor]]. Only its height is the actual voltage at that instant.[^7]\nDrag the arrow round and watch its tip's height draw the wave.\n\n**2. How fast it turns, and how long it is**\nWhat sets the arrow's speed and its length? It turns once every cycle, so at 50 Hz it goes round 50 times a second, once every 20 ms.[^2] That turning, as an angle each second, is the wave's angular velocity, ω = 2πf.[^8] At 50 Hz, ω = 2 × π × 50 = 314 rad/s.\nIts length is the wave's peak.[^9] The tip is never higher than the arrow is long, and gets exactly that high pointing straight up. For UK mains the arrow is 325 V long.[^3]\nRMS is 0.707 of the peak,[^5] so draw every arrow 0.707 times as long and the lengths read RMS: 230 V for mains. The diagram keeps its shape.[^10] Its heights then read low, so use peak arrows to find a moment's voltage.\n\n**3. Reading the height: the voltage at any moment**\nHow do you find the voltage at a given moment? Read the arrow's height with SOH CAH TOA. The arrow is the hypotenuse H of a right-angled triangle, and its height is the side opposite the angle, O. Cover O in the SOH triangle: S and H sit side by side, so O = S × H. The height is sin θ times the length, where θ, said \"theta\", is the arrow's angle from flat. That is the wave's rule, v = Vmax sin(ωt): the arrow's angle is the ωt, taken here in degrees.\nSay the mains arrow, 325 V long, has turned 30° from flat.\n1. Write the rule: v = sin θ × length.\n2. Put in the angle and the length: v = sin 30° × 325.\n3. Look up the sine, 0.5: v = 0.5 × 325.\n4. Multiply: v = 162.5 V, half the peak.\nNow you: at 210°, sin 210° = −0.5, so v = −162.5 V. Same size, below the line.\n\n**4. Two arrows: phase difference as an angle**\nWhat does a phase difference look like with arrows? Two waves of the same frequency are two arrows turning together at the same speed. The whole diagram turns as one, so the angle between them never changes.[^11] That angle is their phase difference.\nThe arrow further round, in the direction they turn, reaches the top first. So its wave peaks first, and it leads.\nSay arrow A is 90° ahead of arrow B. When A points straight up, B lies flat. So A's wave is at its peak while B's crosses zero. A leads B by 90°, a quarter cycle: 5 ms at 50 Hz.\nArrows lying on top of each other are in phase. Arrows pointing opposite ways are in antiphase.\n\n**5. A drawing, not a thing**\nIs anything really turning? No. A phasor is a bookkeeping device, not an arrow in space.[^12] Nothing in a cable goes round. The arrow just holds a whole wave in one drawing: its length is the size, its turning is the frequency, and its angle is where in the cycle the wave is.\nArrows for waves of the same frequency turn together, so you can freeze them at any moment. The lengths and the angles between them stay the same. That frozen drawing is a [[phasor diagram]].\nAdding two waves by adding their arrows is the next step, with single-phase AC circuits.\nSo \"230 V\" on your socket is the length of the mains phasor drawn in RMS: one steady number for a wave that never sits still.\n\n**A phasor is an arrow as long as the wave's peak, turning once each cycle: its height at each instant is the wave's value, and the angle between two arrows is their phase difference.[^7]**"
+  },
+  "analogy": {
+    "text": "Think of a big wheel at a fair, seen edge-on from a long way off, so it looks like one tall line. Each car goes round at a steady speed, but from there you only see its height above or below the hub. That height rises and falls in a smooth sine wave, one cycle each turn, and the wheel's radius sets the peak. Two cars at different places on the rim rise and fall with a fixed phase difference, because the whole wheel turns as one.",
+    "breaks": "The cars are real and really travel round a circle in space. A phasor is only a drawing: nothing in the cable turns. And where a car's whole position matters to its riders, only the arrow's height stands for the voltage."
+  },
+  "practice": {
+    "text": "To sketch a phasor diagram for two waves of the same frequency:\n- Choose your scale, peak or RMS, and keep every arrow on it.\n- Draw the first arrow flat, pointing right. That just picks the moment you freeze.\n- Draw the arrows turning anticlockwise, the usual way. A leading arrow sits further anticlockwise than the one it leads, by the phase difference.\n- Find any moment's value as a height: v = length × sin θ, with θ the arrow's angle from flat.\n- Check the special cases. Arrows on top of each other are in phase. Arrows pointing opposite ways are in antiphase.\n\n**Rules of thumb:** an arrow's length is the wave's peak. Times it by 0.707 for the RMS. A quarter turn is 90°, which at 50 Hz is 5 ms.\n\n**Worked example:** the mains phasor, drawn in peak, is 325 V long. How high is it 2 ms after the wave crosses zero going up?\n1. Turn the time into an angle, as for a phase difference: θ = 360° × 2 ÷ 20 = 36°.\n2. Write the rule: v = sin θ × length.\n3. Put in the angle and the length: v = sin 36° × 325.\n4. Look up the sine, 0.588: v = 0.588 × 325.\n5. Multiply: v = 191 V.\nSo 2 ms after the upward zero crossing, the mains voltage is about 191 V.\n\n**Common mistakes**\n- Reading the arrow's length as the voltage now. The length is the peak. Only the height is the value at that instant.\n- Mixing peak and RMS arrows in one diagram. Pick one scale for every arrow.\n- Drawing a leading arrow behind. It sits further round in the direction of turning.\n- Leaving the calculator in radians. sin 30 in radian mode gives −0.988, not 0.5. Set it to degrees.\n- Drawing waves of different frequencies on one diagram. Their arrows would turn at different speeds, so the angle between them would not hold still.\n- Thinking something in the cable turns. The arrow is a drawing of the wave, nothing more."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-phase"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "What is frequency? - National Energy System Operator (NESO)",
+      "url": "https://www.neso.energy/energy-101/electricity-explained/how-do-we-balance-grid/what-frequency",
+      "quote": "In the UK, alternating current oscillates 50 times every second, meaning our frequency is 50 hertz (50Hz)."
+    },
+    {
+      "n": 2,
+      "title": "Alternating Current | GCSE Physics AQA | OBA School",
+      "url": "https://www.obaschool.co.uk/gcse-physics/5-1-alternating-current",
+      "quote": "For the UK mains: T = 1 ÷ 50 = 0.02 s (20 ms)."
+    },
+    {
+      "n": 3,
+      "title": "Explaining rms voltage and current | IOPSpark",
+      "url": "https://spark.iop.org/explaining-rms-voltage-and-current",
+      "quote": "The peak value for 230 V mains is 325 V"
+    },
+    {
+      "n": 4,
+      "title": "Measuring the Sine Wave",
+      "url": "https://learnabout-electronics.org/ac_theory/ac_waves02.php",
+      "quote": "The voltage quoted will be 230V (or 120V in the USA)or range of voltages including these values. These voltages actually refer to the RMS value of the mains sine wave."
+    },
+    {
+      "n": 5,
+      "title": "9.2: Sinusoidal Waveforms - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/09:_AC_Signal_Fundamentals/9.02:_Sinusoidal_Waveforms",
+      "quote": "In summation, for sine waves, RMS is always the peak value times 0.707."
+    },
+    {
+      "n": 6,
+      "title": "C.8: Sinusoids and Phasors",
+      "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/C%3A_Basic_Algebra_and_Trigonometry_for_Physics_Students/C.08%3A_Sinusoids_and_Phasors",
+      "quote": "One revolution is one cycle."
+    },
+    {
+      "n": 7,
+      "title": "C.8: Sinusoids and Phasors",
+      "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/C%3A_Basic_Algebra_and_Trigonometry_for_Physics_Students/C.08%3A_Sinusoids_and_Phasors",
+      "quote": "Only its vertical component is the actual voltage, current, or displacement at that instant."
+    },
+    {
+      "n": 8,
+      "title": "Fundamentals of Alternating Current",
+      "url": "https://www.site.uottawa.ca/~rhabash/BIECh12.pdf",
+      "quote": "Vp is the peak voltage, ω = 2π f is the angular speed expressed in radians per second (rad/s), f is the frequency expressed in Hertz (Hz)"
+    },
+    {
+      "n": 9,
+      "title": "D:\\TEXTBOOKS\\RATIONALISED 20222-23\\Neha\\12089 — Physics Part-1\\1 Source Files\\Chapter-7\\Chapter 7.pmd",
+      "url": "https://ncert.nic.in/textbook/pdf/leph107.pdf",
+      "quote": "The magnitudes of phasors V and I represent the amplitudes or the peak values vm and im of these oscillating quantities."
+    },
+    {
+      "n": 10,
+      "title": "AC circuits, alternating current electricity",
+      "url": "https://www.animations.physics.unsw.edu.au/jw/AC.html",
+      "quote": "Phasor diagrams in RMS have the same shape as those drawn using amplitudes, but everything is scaled by a factor of 0.71 = 1/√2."
+    },
+    {
+      "n": 11,
+      "title": "C.8: Sinusoids and Phasors",
+      "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/C%3A_Basic_Algebra_and_Trigonometry_for_Physics_Students/C.08%3A_Sinusoids_and_Phasors",
+      "quote": "The whole diagram rotates rigidly, so the angle between the phasors never changes."
+    },
+    {
+      "n": 12,
+      "title": "C.8: Sinusoids and Phasors",
+      "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/C%3A_Basic_Algebra_and_Trigonometry_for_Physics_Students/C.08%3A_Sinusoids_and_Phasors",
+      "quote": "A phasor is a bookkeeping device, not a physical arrow in space."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+ "lesson": "i7",
+ "draft": 1,
+ "checkedAgainst": [
+  "the seven faults (RUNBOOK section 3)",
+  "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+  "brief.md lesson 7: τ = RC and τ = L ÷ R; 63.2% after one τ; about fully charged after 5τ; the duality (a capacitor resists sudden changes in voltage, an inductor in current); smoothing, a camera flash, delays, the relay kickback",
+  "the caller's notes: no calculus; the duality reasoned from Q = CV, not cited; everyday uses named without footnotes; figures stated from the notes' claims (two quotes carry a literal backslash in 63\\.2%); the safety point on discharging kept",
+  "WRITE.md: format steps, 3 to 6 numbered parts, practiceSkills ee-tau, the transient canvas (transient.js not built yet: described from brief.md section 3)",
+  "prior lessons i1, i4 and i6 (finalised), and i5's latest draft read for its terms and examples (back-EMF, inductance, flyback diode; the 2 H contactor coil carrying 0.5 A; e = L × ΔI ÷ Δt)",
+  "CLAUDE.md How to explain, the easiest method, the triangle rule (τ = RC is three single values, so a triangle), Explain in your own words, the laptop lesson format",
+  "validator: ok, no problems, no warnings"
+ ],
+ "faults": [
+  {
+   "fault": "contradicts an earlier lesson",
+   "where": "interactive.whatAmILookingAt, last paragraph",
+   "finding": "'Open the switch and the curve runs back down. The capacitor empties through the resistor' contradicts Capacitors, where opening the switch leaves the charge with no way back. An open switch isolates the capacitor; it discharges only when the switch connects it across the resistor.",
+   "fix": "'Flip the switch over to discharge and the curve runs back down.'"
+  },
+  {
+   "fault": "false absolute",
+   "where": "explain part 1",
+   "finding": "'At switch-on the capacitor is empty' is a condition, not a fact; a capacitor can start part charged.",
+   "fix": "'Start with the capacitor empty, so it has no voltage.'"
+  },
+  {
+   "fault": "false absolute",
+   "where": "explain part 6",
+   "finding": "'A relay coil switched off keeps its current flowing. With no path it sparks across the contacts' states as certain what the source puts as 'can', and the coil can only try to keep the current going.",
+   "fix": "'tries to keep its current flowing. With no path it can spark across the contacts.'"
+  },
+  {
+   "fault": "claim beyond the sources",
+   "where": "explain part 6, camera flash",
+   "finding": "'The tube's resistance is far smaller' is an unsourced fact about flash tubes.",
+   "fix": "Reason it from τ = RC instead: it empties far faster through the same capacitor, so the path's resistance must be far smaller."
+  },
+  {
+   "fault": "skipped causal step",
+   "where": "explain part 5",
+   "finding": "'At switch-on no current flows yet, so the resistor has no voltage' skips why no current means no voltage on the resistor, and so why the whole supply is across the coil.",
+   "fix": "'so the resistor drops nothing, V = IR, and the whole supply sits across the coil.'"
+  },
+  {
+   "fault": "skipped causal step",
+   "where": "explain part 6, smoothing",
+   "finding": "'holds the voltage up through dips' names the use without tying it to the rule just taught.",
+   "fix": "Add 'because its voltage cannot change fast'."
+  },
+  {
+   "fault": "How to explain: use the shortcut once it is given",
+   "where": "explain parts 2 and 4",
+   "finding": "τ = RC is introduced as a triangle and then never used as one; the Now you question is another multiplication.",
+   "fix": "Make Now you a design question: τ = 1 s from 20 kΩ, cover C, C = τ ÷ R = 1000 ms ÷ 20 kΩ = 50 µF."
+  },
+  {
+   "fault": "How to explain: end on the result",
+   "where": "explain part 5",
+   "finding": "The contactor example stops at τ and never says what that means for the coil.",
+   "fix": "Add step 3: times by five, about 0.21 s for the current to build up fully."
+  },
+  {
+   "fault": "interactive: the cause and the duality are not pointed out on the picture",
+   "where": "interactive.whatAmILookingAt",
+   "finding": "The graph draws voltage and current together, but the description never says what the pair shows at switch-on: the capacitor's current jumps while its voltage cannot, and the reverse for the coil.",
+   "fix": "One sentence for each: at switch-on the current jumps to 1.2 mA while the capacitor's voltage starts from zero; the coil's voltage jumps to 24 V while its current starts from zero."
+  },
+  {
+   "fault": "length (laptop format)",
+   "where": "explain parts 5 and 6",
+   "finding": "Part 5 runs 186 words and part 6 156, against about 120.",
+   "fix": "Shorten the lead-ins and the read-out of the rule; cut 'So here is'; keep each use to one sentence."
+  }
+ ],
+ "kept": [
+  "Intuition before the rule: why charging slows (the resistor's share of the supply falls) comes before τ = RC, with numbers from the VIR triangle (1.2 mA, then 0.6 mA at 6 V).",
+  "τ = RC explained in one sentence of why (bigger C needs more charge per volt, bigger R lets it in more slowly), with the prefix shortcut kΩ × µF = ms tied to the ladder.",
+  "63.2%, 86.5%, 95% and over 99% taken from the notes, with the 'each τ closes 63.2% of the gap that is left' pattern computed to reproduce 86.5%.",
+  "The RL case gives what is physically different from the RC case (the back-EMF, not the capacitor's voltage, holds it back) and the counter-intuitive 'bigger R speeds it up' with its reason.",
+  "The duality reasoned from Q = CV and the back-EMF, not cited, as the caller asked.",
+  "Safety point kept and put first in practice: a bleeder needs about five τ, worked for 470 µF and 100 kΩ (about 4 minutes), then prove dead."
+ ],
+ "sourceGaps": [
+  "Discharging following the same 63.2% pattern is not quoted; only that both processes are essentially complete after 5τ. So the lesson gives no 36.8% figure for discharge.",
+  "The contactor coil's supply voltage (24 V) is assumed, to give its resistance; i5 gives only 2 H and 0.5 A.",
+  "transient.js does not exist yet, so whatAmILookingAt, ignores and every slider number are written from brief.md section 3 and must be checked against the canvas once built."
+ ],
+ "secondPass": {
+  "draft": 3,
+  "why": "i5 was finalised during the rewrite; the prompt was regenerated with i1, i2, i4, i5 and i6 as --prior and the draft read against i5's final text (terms back-EMF, inductance, flyback diode; the 2 H contactor coil at 0.5 A; the long water pipe as its analogy).",
+  "faults": [
+   {
+    "fault": "analogy mapping not kept",
+    "where": "analogy.breaks",
+    "finding": "The breaks compared a coil to a heavy flywheel, but Inductance and stored energy pictures a coil's current as water moving in a long pipe.",
+    "fix": "'like the water moving in a long pipe'."
+   },
+   {
+    "fault": "switch wording",
+    "where": "interactive.whatAmILookingAt",
+    "finding": "'Flip the switch over to discharge' fits the capacitor's changeover but not the coil, whose current dies through its flyback diode when the switch opens.",
+    "fix": "'Switch off and the curve runs back down. The capacitor, switched across the resistor, empties through it. The coil's current dies away through a flyback diode across it.'"
+   },
+   {
+    "fault": "skipped causal step",
+    "where": "explain part 1",
+    "finding": "'At 6 V only 6 V is left' does not say which part is at 6 V.",
+    "fix": "'When the capacitor reaches 6 V, only 6 V is left across the resistor: 0.6 mA, so it fills half as fast.'"
+   },
+   {
+    "fault": "term defined thinly",
+    "where": "explain part 1",
+    "finding": "'This settling stretch is a transient' names it without saying settling from what to what.",
+    "fix": "'This stretch, while the circuit settles from one steady state to the next, is a transient.'"
+   },
+   {
+    "fault": "length (laptop format)",
+    "where": "explain parts 5 and 6",
+    "finding": "Draft 2 ran 139 and 141 words; draft 3 cut them to 134 and 127, formulas aside, by shortening lead-ins and putting each use in one sentence.",
+    "fix": "done"
+   }
+  ],
+  "result": "draft 4 validates with no problems or warnings; copied to i7.lesson.json and finalised"
+ }
+}

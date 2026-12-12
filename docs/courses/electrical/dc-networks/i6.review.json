@@ -1,0 +1,40 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 5,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 5,
+  "claudeBreakdown": 5,
+  "blueprint": 5,
+  "safety": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "practice and explain part 5",
+   "problem": "Safety gap. The lesson teaches live voltage testing as its method. Practice says 'A voltage test is done live', and explain part 5 and card step 8 list the live sequence. Its whole point is that a 0 V reading proves nothing on its own. Yet it never says to prove the meter on a known supply before and after, though a faulty meter or a broken lead also reads 0 V across a live part. For probes it asks only for 'a meter and probes rated for the circuit', not fused leads with guarded, short-tipped probes. Even at 24 V, a battery circuit can drive a huge current into a probe that slips. This module's research.json has no source for either point: no GS38, proving or fused-lead quote. So this needs sourced lines first.",
+   "fix": "Needs a sourced line. 1) Add these quotes to $D/research.json sources (new n) and to the i6 lesson's sources. I checked them word for word against the live https://www.hse.gov.uk/PUBNS/priced/gs38.pdf and https://www.hse.gov.uk/PUBNS/indg139.pdf on 12 Dec 2026; re-run the quote checker on them. (a) GS38 para 20, also in build/electrical/motors/research.json n=260: \"Any device used to prove dead may fail to indicate danger (eg a faulty lamp not indicating a live circuit). Such devices should be proved before and after use.\" (b) GS38 para 21: \"For voltage detection or measurement, test leads protected by a fuse (or fuses) are recommended when voltmeters and in particular multimeters are used.\" (c) GS38 para 9: \"have finger barriers or are shaped to guard against inadvertent hand contact with the live conductors under test;\" and \"are insulated to leave an exposed metal tip not exceeding 4 mm measured across any surface of the tip.\" (d) GS38 para 25: \"Progressive voltage detection or measurement is often used to prove circuit continuity. The dangers from exposed live conductors should be borne in mind when using this method.\" (e) INDG139 para 17: \"Batteries contain a lot of stored energy. Under certain circumstances this energy may be released very quickly and unexpectedly. This can happen when the terminals are short-circuited, for example with an uninsulated metal spanner or screwdriver.\" 2) Replace practice's first bullet with these two:\n\"- Safety first. A voltage test is done live, so follow your live-testing rules.[^d] Prove your meter on a known supply before you start, and again when you finish. A faulty meter or lead can read 0 V across a live part.[^a]\n- Use fused test leads, with probes that have finger guards and no more than 4 mm of bare tip,[^b][^c] even on a 24 V battery circuit. A battery stores a lot of energy, and a probe that slips across two terminals shorts it.[^e] The open carries the full supply voltage, a shock hazard above extra-low voltage.[^7]\"\n3) In explain part 5, after 'Where do you start?' add: 'Prove your meter on a known supply first.[^a]'. After step 5 add: '6. Prove the meter again. A faulty meter reads 0 V too.' 4) Add to Common mistakes: '- Trusting a 0 V from a meter you have not proved.' Note that GS38's proving rule (a) is written for devices that prove dead. It applies here because a 0 V reading is trusted in the same way, and the wording above claims no more than that."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 8 (index 8, 'Find it in steps', shown as Step 9 of 10) and card step 9 (index 9, 'Off, it reads 0 V')",
+   "problem": "Step 8 is where the card teaches the live-test sequence, and it starts straight at 'Switch on'. It never proves the meter, and it never names the probes. Step 9 is about distrusting a 0 V reading, but its footnote spends the line on the ideal meter. That is exactly the screen where a dead meter's 0 V belongs.",
+   "fix": "After the sourced lines in the first finding are added: step 8 text: 'Where do you start? Prove your meter on a known supply. Then switch on: a drop shows only while current flows.\\n1. Read the supply on load.\\n2. Predict each healthy reading.\\n3. Probe each part in turn, from the supply on.\\n4. Read the pattern. The full supply: an open. Almost none, with the current up: a short. A clear drop at a joint: high resistance.\\n5. Prove the meter again before you trust a 0 V.' Step 8 foot: 'Fused leads and guarded probes, even at 24 V. Isolate before you repair, then test again on load.' Step 9 foot: 'A faulty meter or lead reads 0 V too: prove it on a known supply before and after.' Re-measure with heights.mjs: every step is 597 px now and must stay at or under 650."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (index 5, 'A joint that hides')",
+   "problem": "'Probe the joint: a sound one reads 0 V' is absolute. The panel says a sound joint reads close to 0 V while current flows, and its car figures are under 0.4 V, ideally under 0.1 V. Only the drawing is ideal.",
+   "fix": "Text: 'Probe the joint: a sound one reads close to 0 V. Then show the fault.' Read: 'Here the joint reads 3 V, where a sound one reads close to 0 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (index 8, 'Find it in steps')",
+   "problem": "Explain part 5, shown beside this step, says to probe across half the circuit first and then narrow down to smaller sections. The card says only 'Probe each part in turn'. Both are backed (practice allows either), but the two lists differ side by side.",
+   "fix": "Item 3: '3. Probe each part in turn from the supply on, or half the circuit first.' Check the height after the proving lines are added. If space is tight, leave this polish out."
+  }
+ ],
+ "summary": "The strongest lesson of the pair. A healthy baseline comes first, then the open (the whole supply across the gap), the hidden open behind a switch, the short (6 A, then 12 A on 24 V), the high-resistance joint (3 V, R2 down to 12 V on 24 V), the parallel catch, a sequence, and the off-reads-0-V trap. The node colours, hidden faults and live probes show the cause. Every number checks (4 and 8 V, 24 V, 6 A, 12 A, 1.5 A, 3 V, 12 V, 6 A, 3 A). Every wrong option names its own misconception. The steps follow the parts (1,2,2,3,3,4,4,5,5,5). The VIR triangle is drawn wherever Ohm's law is worked. Every step is 597 px. The interactive fields match the card. No card words suggest probing in a way the verified lesson does not back: every probe is made live, across a part, and the 0 V-when-off point is taught correctly on step 9. One thing blocks it, safety. The lesson teaches live testing but never says to prove the meter on a known supply before and after (a faulty meter or lead reads 0 V too), and it never asks for fused, finger-guarded, short-tipped probes, even on a 24 V battery circuit. research.json has no source for this. So the fix starts with sourced lines: the GS38 and INDG139 quotes listed, which I checked against the live HSE PDFs. Then come the panel's practice and part 5, and card steps 8 and 9. Step numbers here are STEPS indexes (0-based); the card shows index + 1."
+}

@@ -1,0 +1,716 @@
+<!-- kind: card; canvas: phasor -->
+<style>
+/* The phasor's drawing roles: every colour is a kit role, so dark mode follows. A is navy (the main
+   thing), B teal (a second series), heat and the RMS (the heating value) amber, the DC level teal. */
+#scene text { font-family: var(--k-font); }
+#scene .t { font-size: 16px; fill: var(--k-ink); }
+#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }
+#scene .tm { font-size: 16px; fill: var(--k-muted); }
+#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }
+#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }
+#scene .tk { font-size: 16px; fill: var(--k-muted); }
+#scene .tl { font-size: 16px; font-weight: 600; fill: var(--k-ink); }
+#scene .wk { font-size: 16px; font-weight: 600; fill: var(--k-ink); }
+#scene .qs { font-size: 17px; font-weight: 800; fill: var(--k-ink); }
+#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }
+/* The phasor. */
+#scene .circ { fill: none; stroke: var(--k-strong); stroke-width: 1.4; }
+#scene .circB { fill: none; stroke: var(--k-accent); stroke-width: 1.2; stroke-dasharray: 3 4; }
+#scene .ref { stroke: var(--k-muted); stroke-width: 1.3; stroke-dasharray: 3 3; }
+#scene .arc { fill: none; stroke: var(--k-accent2); stroke-width: 1.8; }
+#scene .wedge { fill: none; stroke: var(--k-ink); stroke-width: 1.8; }
+#scene .armA { stroke: var(--k-accent2); stroke-width: 4; stroke-linecap: round; }
+#scene .armAh { fill: var(--k-accent2); }
+#scene .armB { stroke: var(--k-accent); stroke-width: 4; stroke-linecap: round; }
+#scene .armBh { fill: var(--k-accent); }
+#scene .hub { fill: var(--k-ink); }
+#scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; }
+#scene .knob { fill: var(--k-accent); }
+#scene .grip { fill: var(--k-bg); fill-opacity: 0; stroke: none; cursor: grab; touch-action: none; }
+#scene .grip:active { cursor: grabbing; }
+#scene .grip:focus { outline: none; }
+#scene .grip:focus-visible { stroke: var(--k-accent); stroke-width: 3; }
+/* The waves against time. */
+#scene .axis { stroke: var(--k-muted); stroke-width: 1.4; }
+#scene .zero { stroke: var(--k-strong); stroke-width: 1.2; }
+#scene .wA { fill: none; stroke: var(--k-accent2); stroke-width: 2.8; stroke-linejoin: round; }
+#scene .wB { fill: none; stroke: var(--k-accent); stroke-width: 2.8; stroke-linejoin: round; }
+#scene .hump { fill: var(--k-fill1); stroke: none; }
+#scene .proj { stroke: var(--k-accent2); stroke-width: 1.3; stroke-dasharray: 4 4; }
+#scene .projB { stroke: var(--k-accent); stroke-width: 1.3; stroke-dasharray: 4 4; }
+#scene .penA { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+#scene .penB { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 2; }
+/* The levels on the wave. */
+#scene .lvl { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+#scene .lvlR { stroke: var(--k-amber-line); stroke-width: 2.2; stroke-dasharray: 7 4; }
+#scene .lvlA { stroke: var(--k-ink); stroke-width: 1.6; stroke-dasharray: 2 3; }
+#scene .pp { stroke: var(--k-ink); stroke-width: 1.6; }
+#scene .pph { fill: var(--k-ink); }
+/* Phase: the peaks marked and the time between them. */
+#scene .dropA { stroke: var(--k-accent2); stroke-width: 1.3; stroke-dasharray: 3 3; }
+#scene .dropB { stroke: var(--k-accent); stroke-width: 1.3; stroke-dasharray: 3 3; }
+#scene .pkA { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+#scene .pkB { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 2; }
+#scene .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.8; }
+/* The heater test (AC circuits lesson 2's): the DC level and two heaters filling with heat. */
+#scene .dcl { stroke: var(--k-accent); stroke-width: 5; stroke-opacity: .6; stroke-linecap: round; }
+#scene .hbox { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }
+#scene .hfill { fill: var(--k-fill2); }
+#scene .zig { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+#scene .avgmark { stroke: var(--k-amber-line); stroke-width: 2; stroke-dasharray: 4 3; }
+/* The peak and RMS triangle (Module 1's). */
+#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }
+#scene .tlet { font-size: 22px; font-weight: 800; fill: var(--k-ink); }
+#scene .cover { fill: var(--k-accent2); }
+#scene .trule { font-size: 21px; font-weight: 700; fill: var(--k-accent2); }
+</style>
+<div id="card"></div>
+<script>
+/* ===== The phasor: Module 4's second canvas (Introduction to AC), lessons i3, i4 and i5 =====
+   An arrow, the phasor, turns anticlockwise about the centre of a circle on the left. Its tip's height is
+   carried across by a dashed line to a pen on the time axis on the right, so as it turns the pen draws the
+   sine: one turn, one cycle. On the wave: the peak, the peak-to-peak, the average over a half cycle and the
+   RMS level as lines with their values. Under it, the AC heater test (as AC circuits lesson 2,
+   docs/courses/electrical/ac-circuits/i2.body.final.html): two identical heaters, one on the wave and one on
+   a steady DC level drawn across the graph; their heat bars match when the DC level is 0.707 of the peak.
+   Form factor and crest factor as readouts. A second phasor B of the same frequency, turned ahead of A by
+   a phase angle in degrees, draws a second wave: B leads when its peaks come first (further left on the
+   time axis), lags when they come later; in phase at 0°, in antiphase at 180°. Angles in degrees.
+
+   LESSON (optional `const LESSON = {...}` in the lesson's card file; a slider's range is fixed when made):
+     peak                         the wave's peak in V (default 325: UK mains, 230 V RMS)
+     f                            its frequency in Hz (default 50; 60 at sea). Sets the time axis in ms.
+     bpeak                        the second wave's peak in V (default the same as peak)
+     dc: {min, max, step, value}  the DC level slider in V (default 0 to the peak rounded up to 10 V past 5% over
+                                  it, in 1 V steps, opening on 100). It snaps to the RMS value.
+     phi: {min, max, step, value} the phase slider for B in degrees, + leads (default −180 to 180 in 15° steps, opening on 60)
+     heater                       each heater's power on the AC wave in W (default 1000, a 1 kW heater: its
+                                  resistance is RMS² ÷ 1000, the same for both heaters)
+     turn                         seconds one turn takes on screen (default 3: shown 150 times slower at 50 Hz)
+
+   STEP STATE KEYS (each step's `state`; a key left out takes its default):
+     deg        the angle A has turned, ωt, in degrees, where the phasor sits (default 0: pointing right, v = 0)
+     spin       true: the phasor turns steadily as the step opens, the pen starting again at the left each
+                time it reaches the right (default false: it sits still)
+     controls   what Dan may use: any of 'play' (the Spin button), 'drag' (drag A's tip round), 'ang' (a slider for
+                the angle turned), 'dc' (the DC level: a slider, and its line on the graph dragged up and down),
+                'phi' (B's phase slider) (default ['drag', 'play']). The opening step needs 'play' or a slider
+                in view: the self-test does not count a drag as a control.
+     cycles     1 | 2: the time axis's length in cycles (default 1; 2 with b). With levels it is always 1.
+     axis       'ms' (default: the time axis in ms) | 'deg' (in degrees turned: 180°, 360°, ...)
+     trace      'full' (default: the whole wave drawn, the pen at A's angle) | 'pen' (drawn from 0 to the pen)
+     angle      true: an arc on the phasor from the 0° line to A, and "ωt = 45°" over the circle
+     length     'rms': the arrows drawn at their RMS length, 0.707 of the circle (the circle stays the peak, and
+                the dashed line still leaves from the circle) (default 'peak': the arrow reaches the circle)
+     levels     a list of any of 'peak', 'pp', 'avg', 'rms': each a line on the wave with its value ("peak 325 V",
+                "peak-to-peak 650 V" by an arrow just past the axis's end, "average 207 V" over the first half
+                cycle, its hump shaded, "RMS 230 V"). With 'peak' the ± peak ticks are left off (the label holds
+                the number). Levels are for A alone, without b.
+     heaters    true: the heater test under the graph, and the DC level as a thick line across the wave (its
+                value from the 'dc' slider); "the bars match" when it is the RMS
+     dc         the DC level in V on entering the step (left out: kept as it was)
+     b          true: the second phasor B (teal) and its wave, turned ahead of A by B's phase; A and B keyed over
+                the circle, and over the graph "B leads A by 60°", "B lags A by 60°", "in phase" or "in antiphase"
+     phi        B's phase in degrees on entering the step, + leads (left out: kept as it was)
+     wedge      false: no arc between the two arrows (default: shown with b)
+     dt         true: each wave's peak marked (A's in its second cycle, B's nearest to it) and the time between
+                them bracketed, "Δt = 3.33 ms" (with axis 'deg': "60° apart")
+     work       true, with b: φ = 360° × Δt ÷ T worked under the time axis ("φ = 360° × 3.33 ms ÷ 20 ms = 60°")
+     triangle   'peak': the peak and RMS triangle in place of the phasor circle (peak on top, √2 and RMS side by
+                side: peak = √2 × RMS, √2 one plain constant); the pen still rides the wave;
+                'soh': the SOH triangle in its place (O on top, S and H side by side: O = S × H, the arrow's height
+                O, its length H, S the sine of its angle), added for lesson i5
+     cover      with it, 'peak' | '√2' | 'RMS' (or 'O' | 'S' | 'H'): that corner under a card and the rule left read
+                out ("RMS = peak ÷ √2")
+     v          true: the wave's value at the pen, "v = 281.5 V", over the graph's right end (without b; added for i5)
+     readouts   the card's readouts: any of 'ff' (form factor, RMS ÷ average, 1.11) and 'cf' (crest factor,
+                peak ÷ RMS, 1.41) (default none)
+     ask        what the open question asks; its place shows "?" and nothing that gives it away shows:
+                'peak' (its label or tick, and the peak-to-peak) | 'pp' | 'avg' | 'rms' (its line and label, the DC
+                line, its slider and the DC heat; answered, the DC level goes to the RMS) | 'heat' (the DC heat) |
+                'ff' | 'cf' (their readouts) | 'phi' (the angle in the sentence, B's arrow and the arc between the
+                arrows, B's slider, the working) |
+                'lead' (which leads, B's slider) | 'dt' (Δt, the working) | 'v' (the value at the pen, "v = ?").
+                The phasor holds still until answered.
+*/
+const CANVAS = (function () {
+  // ---- constants: every number on the canvas is a control, one of these, or worked by a rule shown ----
+  var TAU = 2 * Math.PI, RAD = Math.PI / 180;
+  var PCX = 112, CY = 152, R0 = 84;          // the phasor's centre and the largest radius drawn
+  var X0 = 250, X1 = 532, XPP = 546;         // the time axis, and the peak-to-peak arrow just past its end
+  var HB = [8, 290], HW = 260, HY = 286, HH = 22;   // the two heaters' bars: left edges, width, top, height
+
+  var cfg, card, svg, art, gripA, gripDC, cAng, cDc, cPhi, anim, spinBtn;
+  var RO = {};
+  var last = null;
+  var ang = 0, seenAng = null, setAng = { snap: null, exact: 0 }, wasAsking = false;
+
+  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }
+  // ---- numbers as the canvas writes them: three figures at most, no trailing zeros, a true minus ----
+  function num(v) {
+    if (!isFinite(v)) return '—';
+    if (Math.abs(v) < 1e-9) return '0';
+    var s = String(+(+v).toPrecision(3));
+    if (/e/.test(s)) s = (+v).toFixed(6).replace(/0+$/, '').replace(/\.$/, '');
+    return s.replace('-', '−');
+  }
+  function volts(v) { return num(v) + ' V'; }
+  function v1(v) { var r = Math.round(v * 10) / 10; return (Math.abs(r) < 0.05 ? '0' : String(r).replace('-', '−')) + ' V'; }
+  function watts(w) { return w >= 1000 ? num(w / 1000) + ' kW' : num(w) + ' W'; }
+  function ms(t) { return num(t * 1000) + ' ms'; }
+  function degs(d) { return num(d) + '°'; }
+  function signed(d) { return d > 0 ? '+' + num(d) + '°' : num(d) + '°'; }
+
+  // ---- the model: a sine of peak Vp; its RMS, its half-cycle average and the heaters ----
+  function rmsOf(pk) { return pk / Math.SQRT2; }
+  function avgOf(pk) { return 2 * pk / Math.PI; }
+  function solve(p) {
+    var pk = cfg.peak, R = cfg.R, dc = +p.dc, phi = +p.phi, T = 1 / cfg.f;
+    return { rms: rmsOf(pk), avg: avgOf(pk), pp: 2 * pk, ff: rmsOf(pk) / avgOf(pk), cf: pk / rmsOf(pk),
+      acHeat: pk * pk / (2 * R), dcHeat: dc * dc / R, T: T, dt: Math.abs(phi) / 360 * T };
+  }
+
+  // ---- what the step shows ----
+  function S() { return card ? card.state() || {} : {}; }
+  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }
+  function want(s) { return s.controls || ['drag', 'play']; }
+  function lv(s) { return Array.isArray(s.levels) ? s.levels : []; }
+  function cyclesOf(s) { return lv(s).length ? 1 : s.cycles === 2 || (s.cycles == null && s.b) ? 2 : 1; }
+
+  // ---- drawing helpers ----
+  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function poly(pts) { return 'M' + pts.map(function (q) { return r1(q[0]) + ' ' + r1(q[1]); }).join('L'); }
+  function askTag(g, x, y, w, text, anchor) {   // a "?" on an amber tag, centred on x (or ending at x, or starting at x)
+    var x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2;
+    add(g, 'rect', { class: 'askbox', x: r1(x0), y: r1(y - 14), width: w, height: 28, rx: 7 });
+    add(g, 'text', { class: 'qs', x: r1(x0 + w / 2), y: r1(y + 6), 'text-anchor': 'middle' }, text);
+  }
+  function tagW(text) { return Math.round(text.length * 9.2 + 18); }
+  function arrow(g, cls, hcls, p, q, head) {
+    var dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), h = head || 11;
+    if (L < h + 2) return false;
+    var ux = dx / L, uy = dy / L, bx = q[0] - ux * h, by = q[1] - uy * h, w = h * 0.5;
+    add(g, 'line', { class: cls, x1: r1(p[0]), y1: r1(p[1]), x2: r1(bx + ux), y2: r1(by + uy) });
+    add(g, 'path', { class: hcls, d: 'M' + r1(q[0]) + ' ' + r1(q[1]) + 'L' + r1(bx - uy * w) + ' ' + r1(by + ux * w) + 'L' + r1(bx + uy * w) + ' ' + r1(by - ux * w) + 'Z' });
+    return true;
+  }
+  function vArrow(g, x, ya, yb) {   // a double-headed upright arrow from ya to yb (ya above)
+    add(g, 'line', { class: 'pp', x1: x, y1: r1(ya + 8), x2: x, y2: r1(yb - 8) });
+    add(g, 'path', { class: 'pph', d: 'M' + x + ' ' + r1(ya) + 'l-5 9h10z' });
+    add(g, 'path', { class: 'pph', d: 'M' + x + ' ' + r1(yb) + 'l-5 -9h10z' });
+  }
+  // Labels the horizontal lines (the dashed lines from the tips, the DC level) must not cross: each
+  // is noted as a box, and such a line is drawn in pieces around the boxes at its height.
+  var boxes = [];
+  function note(x, y, text, anchor, w) {
+    w = w || String(text).length * 8.6 + 4;
+    var x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;
+    boxes.push({ x0: x0 - 4, x1: x0 + w + 4, y0: y - 16, y1: y + 5 });
+  }
+  function hline(g, cls, xa, xb, y) {
+    var segs = [[Math.min(xa, xb), Math.max(xa, xb)]];
+    boxes.forEach(function (b) {
+      if (y < b.y0 || y > b.y1) return;
+      var out = [];
+      segs.forEach(function (sg) {
+        if (b.x1 <= sg[0] || b.x0 >= sg[1]) { out.push(sg); return; }
+        if (b.x0 > sg[0]) out.push([sg[0], b.x0]);
+        if (b.x1 < sg[1]) out.push([b.x1, sg[1]]);
+      });
+      segs = out;
+    });
+    segs.forEach(function (sg) { if (sg[1] - sg[0] > 3) add(g, 'line', { class: cls, x1: r1(sg[0]), y1: r1(y), x2: r1(sg[1]), y2: r1(y) }); });
+  }
+  // A heater element (the zigzag) in its box, the box filling with its heat (amber: heat).
+  function heater(g, x0, w) {
+    add(g, 'rect', { class: 'hbox', x: x0, y: HY, width: HW, height: HH, rx: 4 });
+    if (w > 0.5) add(g, 'rect', { class: 'hfill', x: x0, y: HY, width: r1(Math.min(w, HW)), height: HH, rx: 4 });
+    var n = 16, xa = x0 + 12, xb = x0 + HW - 12, ym = HY + HH / 2, pts = [[x0 + 3, ym], [xa, ym]];
+    for (var j = 1; j < n; j++) pts.push([xa + (xb - xa) * j / n, ym + (j % 2 ? -6 : 6)]);
+    pts.push([xb, ym], [x0 + HW - 3, ym]);
+    add(g, 'path', { class: 'zig', d: poly(pts) });
+  }
+
+  // ---- the rule's triangle (CLAUDE.md: a corner holds one quantity or one plain constant such as √2) ----
+  // Module 1's drawTriangle, its corners given as a list and sized for words.
+  function drawTriangle(g, L3, cover, cx, ty) {
+    var top = L3[0], lf = L3[1], rt = L3[2], cov = cover != null && L3.indexOf(String(cover)) >= 0 ? String(cover) : '';
+    var w = 190, h = 136, mid = ty + h * 0.52, bot = ty + h;
+    add(g, 'path', { class: 'tri', d: 'M' + cx + ' ' + ty + 'L' + (cx + w / 2) + ' ' + bot + 'L' + (cx - w / 2) + ' ' + bot + 'Z' });
+    add(g, 'line', { class: 'tri', x1: r1(cx - w * 0.27), y1: r1(mid), x2: r1(cx + w * 0.27), y2: r1(mid) });
+    add(g, 'line', { class: 'tri', x1: cx, y1: r1(mid), x2: cx, y2: bot });
+    var spots = {}; spots[top] = [cx, mid - 12]; spots[lf] = [cx - w * 0.24, bot - 16]; spots[rt] = [cx + w * 0.24, bot - 16];
+    [top, lf, rt].forEach(function (k) {
+      var at = spots[k], cw = 36;   // the card only marks the corner wanted (its word is not drawn)
+      if (k === cov) add(g, 'rect', { class: 'cover', x: r1(at[0] - cw / 2), y: r1(at[1] - 21), width: cw, height: 28, rx: 6 });
+      else add(g, 'text', { class: 'tlet', x: r1(at[0]), y: r1(at[1]), 'text-anchor': 'middle' }, k);
+    });
+    var rule = !cov || cov === top ? top + ' = ' + lf + ' × ' + rt : cov === lf ? lf + ' = ' + top + ' ÷ ' + rt : rt + ' = ' + top + ' ÷ ' + lf;
+    add(g, 'text', { class: 'ta', x: cx, y: ty - 12, 'text-anchor': 'middle' }, cov ? 'cover ' + cov : 'the triangle');
+    add(g, 'text', { class: 'trule', x: cx, y: bot + 30, 'text-anchor': 'middle' }, rule);
+    if (cov) add(g, 'text', { class: 'tm', x: cx, y: bot + 54, 'text-anchor': 'middle' }, cov === top ? 'side by side: multiply' : 'one over: divide');
+  }
+
+  // ---- the picture ----
+  function draw() {
+    if (!svg || !last) return;
+    var p = last.p, o = last.o, s = S(), ask = askOf(), L = lv(s), cyc = cyclesOf(s), full = s.trace !== 'pen';
+    var k = cfg.k, pkA = cfg.peak, pkB = cfg.bpeak, phi = s.b ? +p.phi : 0, win = 360 * cyc;
+    var W = X1 - X0, xU = function (u) { return X0 + u / cyc * W; };   // u in cycles
+    var a = ((ang % win) + win) % win, uNow = a / 360, th = a * RAD, thB = (a + phi) * RAD;
+    var yV = function (v) { return CY - k * v; };
+    var bottom = 0;
+    boxes = [];
+    while (art.firstChild) art.removeChild(art.firstChild);
+    var back = add(art, 'g', {}), mid = add(art, 'g', {}), front = add(art, 'g', {}), labels = add(art, 'g', {});
+
+    // Over the circle: A and B keyed, and the angle turned.
+    var lx = 8;
+    if (s.b) {
+      add(labels, 'line', { class: 'wA', x1: lx, y1: 19, x2: lx + 22, y2: 19 }); add(labels, 'text', { class: 'tb', x: lx + 28, y: 24 }, 'A');
+      add(labels, 'line', { class: 'wB', x1: lx + 52, y1: 19, x2: lx + 74, y2: 19 }); add(labels, 'text', { class: 'tb', x: lx + 80, y: 24 }, 'B');
+      lx += 112;
+    }
+    if (s.angle) add(labels, 'text', { class: 'tn', x: lx, y: 24 }, 'ωt = ' + degs(Math.round(a)));
+    else if (s.length === 'rms') add(labels, 'text', { class: 'tm', x: lx, y: 24 }, 'arrows at RMS length');
+    var tri = s.triangle === 'peak' || s.triangle === 'soh';
+    if ((want(s).indexOf('play') >= 0 || s.spin) && !tri) add(labels, 'text', { class: 'tm', x: PCX, y: CY + R0 + 26, 'text-anchor': 'middle' }, 'shown ' + num(cfg.turn * cfg.f) + ' times slower');
+
+    // The phasor: its circle, the 0° line, the arc of the angle turned, the arrows (or the triangle in their place).
+    var rA = k * pkA, rB = k * pkB, share = s.length === 'rms' ? 1 / Math.SQRT2 : 1;
+    if (tri) drawTriangle(labels, s.triangle === 'soh' ? ['O', 'S', 'H'] : ['peak', '√2', 'RMS'], s.cover, PCX, 74);
+    var realBack = back, realMid = mid, realFront = front;
+    if (tri) back = mid = front = K.svg('g');   // with the triangle, the phasor goes into a group never put on the page
+    add(back, 'circle', { class: 'circ', cx: PCX, cy: CY, r: r1(rA) });
+    if (s.b && Math.abs(rB - rA) > 1) add(back, 'circle', { class: 'circB', cx: PCX, cy: CY, r: r1(rB) });
+    add(back, 'line', { class: 'ref', x1: PCX, y1: CY, x2: r1(PCX + Math.max(rA, rB) + 8), y2: CY });
+    var tipA = [PCX + rA * Math.cos(th), CY - rA * Math.sin(th)], tipB = [PCX + rB * Math.cos(thB), CY - rB * Math.sin(thB)];
+    if (s.angle && a > 2 && a < 358) {
+      var ra = 22, qa = [PCX + ra * Math.cos(th), CY - ra * Math.sin(th)];
+      add(mid, 'path', { class: 'arc', d: 'M' + (PCX + ra) + ' ' + CY + 'A' + ra + ' ' + ra + ' 0 ' + (a > 180 ? 1 : 0) + ' 0 ' + r1(qa[0]) + ' ' + r1(qa[1]) });
+    }
+    var showB = s.b && ask !== 'phi';   // B's arrow would show the angle asked
+    if (showB && s.wedge !== false && Math.abs(phi) > 2) {   // the angle between the arrows, from A to B
+      var rw = 34, from = th, to = thB, qf = [PCX + rw * Math.cos(from), CY - rw * Math.sin(from)], qt = [PCX + rw * Math.cos(to), CY - rw * Math.sin(to)];
+      add(mid, 'path', { class: 'wedge', d: 'M' + r1(qf[0]) + ' ' + r1(qf[1]) + 'A' + rw + ' ' + rw + ' 0 ' + (Math.abs(phi) > 180 ? 1 : 0) + ' ' + (phi > 0 ? 0 : 1) + ' ' + r1(qt[0]) + ' ' + r1(qt[1]) });
+    }
+    var endA = [PCX + share * rA * Math.cos(th), CY - share * rA * Math.sin(th)], endB = [PCX + share * rB * Math.cos(thB), CY - share * rB * Math.sin(thB)];
+    if (showB) arrow(front, 'armB', 'armBh', [PCX, CY], endB);
+    arrow(front, 'armA', 'armAh', [PCX, CY], endA);
+    add(front, 'circle', { class: 'hub', cx: PCX, cy: CY, r: 3.5 });
+    if (share < 1) { add(front, 'circle', { class: 'penA', cx: r1(tipA[0]), cy: r1(tipA[1]), r: 4 }); if (showB) add(front, 'circle', { class: 'penB', cx: r1(tipB[0]), cy: r1(tipB[1]), r: 4 }); }
+    if (want(s).indexOf('drag') >= 0 && !ask) add(front, 'circle', { class: 'ring', cx: r1(tipA[0]), cy: r1(tipA[1]), r: 13 });
+    back = realBack; mid = realMid; front = realFront;
+
+    // The time axis: zero line, quarter ticks, and the labels under it.
+    add(mid, 'line', { class: 'axis', x1: X0, y1: CY - R0 - 4, x2: X0, y2: CY + R0 + 4 });
+    add(mid, 'line', { class: 'zero', x1: X0, y1: CY, x2: X1, y2: CY });
+    for (var q = 1; q <= 4 * cyc; q++) add(mid, 'line', { class: 'axis', x1: r1(xU(q / 4)), y1: CY - (q % 2 ? 3 : 5), x2: r1(xU(q / 4)), y2: CY + (q % 2 ? 3 : 5) });
+    var tickY = CY + R0 + 26;
+    add(labels, 'text', { class: 'tk', x: X0, y: tickY, 'text-anchor': 'middle' }, '0');
+    for (var h = 1; h <= 2 * cyc; h++) {
+      var lab = s.axis === 'deg' ? degs(180 * h) : ms(h / (2 * cfg.f));
+      add(labels, 'text', { class: 'tk', x: r1(xU(h / 2)), y: tickY, 'text-anchor': h === 2 * cyc ? 'end' : 'middle' }, h === 2 * cyc ? lab : lab.replace(' ms', ''));
+    }
+    add(labels, 'text', { class: 'ta', x: X0, y: 24 }, 'voltage (V)');
+    add(labels, 'text', { class: 'tk', x: X0 - 8, y: CY + 5, 'text-anchor': 'end' }, '0');
+    var hasPeak = L.indexOf('peak') >= 0;
+    [CY].concat(hasPeak ? [] : [yV(pkA), yV(-pkA)]).forEach(function (ty) { note(X0 - 4, ty + 5, '−325', 'end', 44); });
+    if (!hasPeak) {   // ± the peak on the axis, unless its label holds the number
+      add(mid, 'line', { class: 'axis', x1: X0 - 5, y1: r1(yV(pkA)), x2: X0, y2: r1(yV(pkA)) });
+      add(mid, 'line', { class: 'axis', x1: X0 - 5, y1: r1(yV(-pkA)), x2: X0, y2: r1(yV(-pkA)) });
+      if (ask === 'peak') askTag(labels, X0 - 6, r1(yV(pkA)), 40, '?', 'end');
+      else {
+        add(labels, 'text', { class: 'tk', x: X0 - 8, y: r1(yV(pkA) + 5), 'text-anchor': 'end' }, num(pkA));
+        add(labels, 'text', { class: 'tk', x: X0 - 8, y: r1(yV(-pkA) + 5), 'text-anchor': 'end' }, num(-pkA));
+      }
+    }
+
+    // The waves: A's, then B's; each drawn to the pen or across the whole axis, a pen at A's angle.
+    var upto = full ? cyc : uNow;
+    var wave = function (cls, pk, off) {
+      var n = Math.max(2, Math.ceil(upto * 96) + 1), pts = [];
+      for (var j = 0; j < n; j++) { var u = upto * j / (n - 1); pts.push([xU(u), yV(pk * Math.sin(TAU * u + off))]); }
+      if (upto > 0) add(front, 'path', { class: cls, d: poly(pts) });
+    };
+    // The average's hump: the first half cycle shaded under A's wave.
+    if (L.indexOf('avg') >= 0) {
+      var hp = [[xU(0), CY]];
+      for (var j2 = 0; j2 <= 48; j2++) { var u2 = 0.5 * j2 / 48; hp.push([xU(u2), yV(pkA * Math.sin(TAU * u2))]); }
+      hp.push([xU(0.5), CY]);
+      add(back, 'path', { class: 'hump', d: poly(hp) + 'Z' });
+    }
+    wave('wA', pkA, 0);
+    if (s.b) wave('wB', pkB, phi * RAD);
+    var penX = xU(uNow);
+    add(front, 'circle', { class: 'penA', cx: r1(penX), cy: r1(tipA[1]), r: 5 });
+    if (s.b) add(front, 'circle', { class: 'penB', cx: r1(penX), cy: r1(tipB[1]), r: 5 });
+    // The value at the pen, v = peak × sin(ωt), over the graph's right end (one decimal: 162.5 V).
+    if (!s.b && (s.v || ask === 'v')) {
+      if (ask === 'v') askTag(labels, X1, 18, tagW('v = ?'), 'v = ?', 'end');
+      else add(labels, 'text', { class: 'tn', x: X1, y: 24, 'text-anchor': 'end' }, 'v = ' + v1(pkA * Math.sin(th)));
+    }
+
+    // The levels, each a line on A's wave with its value.
+    // (Levels are drawn on a one-cycle axis: the peak's label over the half-cycle mark, the peak-to-peak
+    // arrow just past the axis's end with its label over the graph, the RMS label under its line at the
+    // right where the wave is below zero, the average's inside the hump.)
+    var yPk = yV(pkA), pp = L.indexOf('pp') >= 0, dcRing = !!s.heaters && want(s).indexOf('dc') >= 0 && !ask;
+    var yD0 = s.heaters && ask !== 'rms' ? yV(+p.dc) : null;
+    if (hasPeak) {
+      add(mid, 'line', { class: 'lvl', x1: X0, y1: r1(yPk), x2: X1, y2: r1(yPk) });
+      if (ask === 'peak') { askTag(labels, xU(0.5), r1(yPk - 20), tagW('peak ?'), 'peak ?'); note(xU(0.5), yPk - 9, 'peak ?', 'middle', tagW('peak ?')); }
+      else { add(labels, 'text', { class: 'tl', x: r1(xU(0.5)), y: r1(yPk - 9), 'text-anchor': 'middle' }, 'peak ' + volts(pkA)); note(xU(0.5), yPk - 9, 'peak ' + volts(pkA), 'middle'); }
+    }
+    if (pp) {
+      vArrow(mid, XPP, yPk, yV(-pkA));
+      var ppText = ask === 'pp' || ask === 'peak' ? 'peak-to-peak ?' : 'peak-to-peak ' + volts(2 * pkA);
+      if (ask === 'pp' || ask === 'peak') askTag(labels, 556, 18, tagW(ppText), ppText, 'end');
+      else add(labels, 'text', { class: 'tl', x: 556, y: 24, 'text-anchor': 'end' }, ppText);
+    }
+    if (L.indexOf('rms') >= 0) {
+      var yR = yV(rmsOf(pkA)), rx = dcRing ? X1 - 30 : X1, rText = ask === 'rms' ? 'RMS ?' : 'RMS ' + volts(rmsOf(pkA));
+      // Under its line, unless the DC level runs there: then over it.
+      var ry = yD0 != null && yD0 > yR + 2 && yD0 < yR + 26 ? yR - 7 : yR + 19;
+      if (ask === 'rms') askTag(labels, rx, r1(ry - 6), tagW(rText), rText, 'end');
+      else { add(mid, 'line', { class: 'lvlR', x1: X0, y1: r1(yR), x2: X1, y2: r1(yR) }); add(labels, 'text', { class: 'tl', x: r1(rx), y: r1(ry), 'text-anchor': 'end' }, rText); }
+      note(rx, ry, rText, 'end', ask === 'rms' ? tagW(rText) : null);
+    }
+    if (L.indexOf('avg') >= 0) {
+      // Its label in two short lines inside the hump, clear of the wave's sides.
+      var yA = yV(avgOf(pkA)), xm = xU(0.25);
+      add(mid, 'line', { class: 'lvlA', x1: X0, y1: r1(yA), x2: r1(xU(0.5)), y2: r1(yA) });
+      add(labels, 'text', { class: 'tl', x: r1(xm), y: r1(CY - 29), 'text-anchor': 'middle' }, 'average');
+      note(xm, CY - 29, 'average', 'middle');
+      if (ask === 'avg') askTag(labels, xm, CY - 11, 40, '?');
+      else add(labels, 'text', { class: 'tl', x: r1(xm), y: r1(CY - 6), 'text-anchor': 'middle' }, volts(avgOf(pkA)));
+      note(xm, CY - 6, volts(avgOf(pkA)), 'middle', 46);
+    }
+
+    // Phase: who leads, the peaks marked, Δt between them.
+    var lead = '';
+    if (s.b) {
+      var ph = Math.round(phi);
+      lead = ph === 0 ? 'in phase' : Math.abs(ph) === 180 ? 'in antiphase' : 'B ' + (ph > 0 ? 'leads' : 'lags') + ' A by ' + degs(Math.abs(ph));
+      if (ask === 'lead') askTag(labels, X1, 18, tagW('B ? A'), 'B ? A', 'end');
+      else if (ask === 'phi') { var qt2 = ph === 0 || Math.abs(ph) === 180 ? '?' : 'B ' + (ph > 0 ? 'leads' : 'lags') + ' A by ?'; askTag(labels, X1, 18, tagW(qt2), qt2, 'end'); }
+      else add(labels, 'text', { class: 'tb', x: X1, y: 24, 'text-anchor': 'end' }, lead);
+      if (s.dt) {
+        var uA = cyc >= 2 ? 1.25 : 0.25, uB = uA - phi / 360, top = yV(Math.max(pkA, pkB)) - 14;
+        add(mid, 'line', { class: 'dropA', x1: r1(xU(uA)), y1: r1(yV(pkA)), x2: r1(xU(uA)), y2: CY });
+        add(front, 'circle', { class: 'pkA', cx: r1(xU(uA)), cy: r1(yV(pkA)), r: 5 });
+        if (uB >= 0 && uB <= cyc) {
+          add(mid, 'line', { class: 'dropB', x1: r1(xU(uB)), y1: r1(yV(pkB)), x2: r1(xU(uB)), y2: CY });
+          add(front, 'circle', { class: 'pkB', cx: r1(xU(uB)), cy: r1(yV(pkB)), r: 5 });
+          if (Math.abs(uA - uB) > 0.01) {
+            var xa = xU(Math.min(uA, uB)), xb = xU(Math.max(uA, uB));
+            add(mid, 'path', { class: 'brk', d: 'M' + r1(xa) + ' ' + r1(top + 6) + 'V' + r1(top) + 'H' + r1(xb) + 'V' + r1(top + 6) });
+            var dtText = s.axis === 'deg' ? degs(Math.abs(phi)) + ' apart' : 'Δt = ' + ms(o.dt), dw = dtText.length * 8.3;
+            var dx = K.clamp((xa + xb) / 2, X0 + dw / 2, X1 - dw / 2);
+            if (ask === 'dt') askTag(labels, dx, r1(top - 16), tagW('Δt = ?'), 'Δt = ?');
+            else add(labels, 'text', { class: 'tn', x: r1(dx), y: r1(top - 8), 'text-anchor': 'middle' }, dtText);
+            note(dx, top - 8, dtText, 'middle');
+          }
+        }
+      }
+    }
+    bottom = tickY + 4;
+    if (s.b && s.work && ask !== 'phi' && ask !== 'dt' && ask !== 'lead' && Math.abs(phi) > 0.5) {
+      add(labels, 'text', { class: 'wk', x: 8, y: bottom + 26 }, 'φ = 360° × Δt ÷ T = 360° × ' + ms(o.dt) + ' ÷ ' + ms(o.T) + ' = ' + degs(Math.abs(phi)));
+      bottom += 30;
+    }
+
+    // The heater test: the DC level across the graph, and two identical heaters' heat.
+    if (s.heaters) {
+      var dcHidden = ask === 'rms', dcv = +p.dc, yD = yV(dcv), sc = HW / cfg.Pmax;
+      if (!dcHidden) {
+        hline(mid, 'dcl', X0, X1, yD);
+        if (want(s).indexOf('dc') >= 0 && !ask) { add(front, 'circle', { class: 'ring', cx: X1 - 14, cy: r1(yD), r: 11 }); add(front, 'circle', { class: 'knob', cx: X1 - 14, cy: r1(yD), r: 4 }); }
+      }
+      var hy = bottom + 8;
+      HY = hy + 22;
+      add(labels, 'line', { class: 'wA', x1: HB[0], y1: hy + 10, x2: HB[0] + 20, y2: hy + 10 });
+      add(labels, 'text', { class: 'tb', x: HB[0] + 26, y: hy + 15 }, 'AC heater');
+      add(labels, 'line', { class: 'dcl', x1: HB[1], y1: hy + 10, x2: HB[1] + 20, y2: hy + 10 });
+      add(labels, 'text', { class: 'tb', x: HB[1] + 26, y: hy + 15 }, 'DC heater');
+      heater(mid, HB[0], o.acHeat * sc);
+      var hideHeat = dcHidden || ask === 'heat';
+      heater(mid, HB[1], hideHeat ? 0 : o.dcHeat * sc);
+      add(mid, 'line', { class: 'avgmark', x1: r1(HB[1] + o.acHeat * sc), y1: HY - 4, x2: r1(HB[1] + o.acHeat * sc), y2: HY + HH + 4 });
+      var ly = HY + HH + 22;
+      add(labels, 'text', { class: 't', x: HB[0], y: ly }, 'average heat ' + watts(o.acHeat));
+      if (hideHeat) askTag(labels, HB[1], ly - 6, tagW('heat ?'), 'heat ?', 'start');
+      else {
+        add(labels, 'text', { class: 't', x: HB[1], y: ly }, 'heat ' + watts(o.dcHeat));
+        if (Math.abs(o.dcHeat - o.acHeat) <= 0.002 * o.acHeat) add(labels, 'text', { class: 'tn', x: HB[1] + HW, y: ly, 'text-anchor': 'end' }, 'the bars match');
+      }
+      bottom = ly + 6;
+    }
+    // The dashed lines carrying each tip's height across to its pen, in pieces round any label they meet.
+    if (!tri) {
+      hline(mid, 'proj', tipA[0], penX, tipA[1]);
+      if (showB) hline(mid, 'projB', tipB[0], penX, tipB[1]);
+    }
+    svg.setAttribute('viewBox', '0 0 560 ' + Math.ceil(bottom + 10));
+
+    // The grips: A's tip, and the DC line's ring.
+    var dragA = want(s).indexOf('drag') >= 0 && !ask && !tri, dragD = !!s.heaters && want(s).indexOf('dc') >= 0 && !ask;
+    gripA.setAttribute('cx', r1(tipA[0])); gripA.setAttribute('cy', r1(tipA[1]));
+    gripA.style.display = dragA ? '' : 'none';
+    gripA.setAttribute('tabindex', dragA ? '0' : '-1');
+    gripA.setAttribute('aria-valuenow', String(Math.round(a)));
+    gripDC.setAttribute('cx', X1 - 14); gripDC.setAttribute('cy', r1(yV(+p.dc)));
+    gripDC.style.display = dragD ? '' : 'none';
+
+    // What it says to a screen reader.
+    var words = 'An arrow turning about the centre of a circle, now ' + Math.round(a) + ' degrees round from pointing right. Its tip\'s height is carried across to a sine wave of voltage against time, peaking at ' +
+      (ask === 'peak' ? 'a peak that is the question' : volts(pkA)) + '.';
+    if (L.length) words += ' Lines on the wave mark ' + L.map(function (x) { return { peak: 'the peak', pp: 'the peak-to-peak', avg: 'the average over a half cycle', rms: 'the RMS level' }[x]; }).join(', ') + '.';
+    if (s.b) words += ' A second arrow B turns with it, and draws a second wave. ' + (ask === 'lead' || ask === 'phi' ? 'How they are shifted is the question.' : lead + '.');
+    if (s.heaters) words += ' Under it two identical heaters, one on the wave and one on a steady DC level' + (ask === 'rms' || ask === 'heat' ? ', its heat hidden until you answer.' : ', giving ' + watts(o.dcHeat) + ' against the AC heater\'s ' + watts(o.acHeat) + '.');
+    svg.setAttribute('aria-label', words);
+  }
+
+  // ---- what the card shows around the canvas ----
+  function spinLabel(on) { if (spinBtn) spinBtn.setLabel(on ? 'Pause' : 'Spin'); }
+  function vis(el, on) { if (el) el.style.display = on ? '' : 'none'; }
+  function arrange() {
+    var s = S(), ask = askOf(), w = want(s);
+    vis(spinBtn.el, w.indexOf('play') >= 0);
+    vis(cAng.el, w.indexOf('ang') >= 0);
+    vis(cDc.el, w.indexOf('dc') >= 0 && !!s.heaters && ask !== 'rms' && ask !== 'heat');
+    vis(cPhi.el, w.indexOf('phi') >= 0 && !!s.b && ask !== 'phi' && ask !== 'lead');
+    // No control in view: the controls box goes too, so no empty strip is left under the picture.
+    card.controls.style.display = [spinBtn.el, cAng.el, cDc.el, cPhi.el].some(function (el) { return el.style.display !== 'none'; }) ? '' : 'none';
+    var asked = s.readouts || [], any = false;
+    ['ff', 'cf'].forEach(function (id) { var on = asked.indexOf(id) >= 0; RO[id].el.style.display = on ? '' : 'none'; any = any || on; });
+    card.readouts.style.display = any ? '' : 'none';
+  }
+
+  // The pointer's angle round the centre, on the turn nearest A's present one, within the axis's turns.
+  function angFrom(x, y, now, win) {
+    var d = Math.atan2(-(y - CY), x - PCX) / RAD, n = d / 360;
+    n -= Math.round(n - now / 360);
+    var v = n * 360;
+    return ((v % win) + win) % win;
+  }
+
+  function mount(c, lesson) {
+    card = c;
+    lesson = lesson || {};
+    cfg = { peak: lesson.peak || 325, f: lesson.f || 50, turn: lesson.turn || 3, W: lesson.heater || 1000 };
+    cfg.bpeak = lesson.bpeak || cfg.peak;
+    cfg.dc = deep({ min: 0, max: Math.ceil(cfg.peak * 1.05 / 10) * 10, step: 1, value: 100 }, lesson.dc);
+    cfg.phi = deep({ min: -180, max: 180, step: 15, value: 60 }, lesson.phi);
+    cfg.R = rmsOf(cfg.peak) * rmsOf(cfg.peak) / cfg.W;                     // each heater's resistance: RMS² ÷ its power
+    cfg.k = R0 / Math.max(cfg.peak, cfg.bpeak, cfg.dc.max);                // drawing units per volt
+    cfg.Pmax = Math.max(cfg.dc.max * cfg.dc.max / cfg.R, cfg.W);
+
+    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 340', width: '100%', role: 'img', 'aria-label': 'A turning arrow and the sine wave it draws' });
+    card.fig.appendChild(svg);
+    art = add(svg, 'g', {});
+    var ui = add(svg, 'g', {});
+    gripA = add(ui, 'circle', { class: 'grip', cx: PCX + R0, cy: CY, r: 15, role: 'slider', tabindex: '-1', 'aria-label': 'The angle A has turned', 'aria-valuemin': '0', 'aria-valuemax': '720' });
+    gripDC = add(ui, 'circle', { class: 'grip', cx: X1 - 14, cy: CY, r: 15, 'aria-hidden': 'true' });
+    cAng = K.control({ id: 'ang', label: 'Turned, ωt', min: 0, max: 720, step: 1, value: 0, fmt: function (v) { return degs(v); }, into: card.controls });
+    cDc = K.control({ id: 'dc', label: 'DC level', min: cfg.dc.min, max: cfg.dc.max, step: cfg.dc.step, value: cfg.dc.value, snap: [rmsOf(cfg.peak)], fmt: function (v) { return volts(v); }, into: card.controls });
+    cPhi = K.control({ id: 'phi', label: 'Phase of B', min: cfg.phi.min, max: cfg.phi.max, step: cfg.phi.step, value: cfg.phi.value, fmt: signed, into: card.controls });
+    RO.ff = K.readout({ id: 'ff', label: 'Form factor', fmt: num, into: card.readouts });
+    RO.cf = K.readout({ id: 'cf', label: 'Crest factor', fmt: num, into: card.readouts });
+    K.model(solve);
+    K.update(function (p, o) {
+      var asking = !!askOf();
+      if (+p.ang !== cAng.get() || +p.dc !== cDc.get() || +p.phi !== cPhi.get()) {   // read before a step set its controls
+        p = Object.assign({}, p, { ang: cAng.get(), dc: cDc.get(), phi: cPhi.get() });
+        o = solve(p);
+      }
+      if (seenAng === null || +p.ang !== seenAng) {   // the angle moved: Dan's slider or drag (it holds there), or a step's
+        if (+p.ang === setAng.snap) ang = setAng.exact;
+        else { if (seenAng !== null && anim.playing()) { anim.pause(); spinLabel(false); } ang = +p.ang; }
+        seenAng = +p.ang;
+      }
+      // Answered "what DC heats the same?": the DC level goes to the RMS at once.
+      if (wasAsking && !asking && S().ask === 'rms' && S().heaters) { cDc.set(rmsOf(cfg.peak), true); p = Object.assign({}, p, { dc: cDc.get() }); o = solve(p); }
+      last = { p: p, o: o };
+      if (asking) anim.pause();
+      else if (wasAsking && S().spin) anim.play();
+      spinLabel(anim.playing());
+      wasAsking = asking;
+      arrange();
+      draw();
+    });
+    anim = K.anim({
+      button: false,
+      step: function (dt) {
+        if (!last || card.asking()) { spinLabel(false); return false; }
+        var win = 360 * cyclesOf(S());
+        ang += 360 * dt / cfg.turn;
+        if (ang >= win) ang -= win;   // round again: the pen starts again at the left
+        cAng.set(ang, true); seenAng = cAng.get(); setAng = { snap: seenAng, exact: ang };
+        draw();
+      },
+    });
+    spinBtn = K.button({ label: 'Spin', secondary: true, into: card.controls, press: function () {
+      if (!last || card.asking()) return;
+      if (anim.playing()) anim.pause(); else anim.play();
+      spinLabel(anim.playing());
+    } });
+    // Drag A's tip round, and the DC line up and down.
+    K.drag(gripA, { control: 'ang', toValue: function (x, y) {
+      if (!last || card.asking() || want(S()).indexOf('drag') < 0) return cAng.get();
+      return angFrom(x, y, ang, 360 * cyclesOf(S()));
+    } });
+    K.drag(gripDC, { control: 'dc', toValue: function (x, y) {
+      if (!last || card.asking() || want(S()).indexOf('dc') < 0) return cDc.get();
+      return K.clamp((CY - y) / cfg.k, cfg.dc.min, cfg.dc.max);
+    } });
+    gripA.addEventListener('keydown', function (ev) {
+      var by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[ev.key];
+      if (by == null || !last || card.asking() || want(S()).indexOf('drag') < 0) return;
+      ev.preventDefault();
+      cAng.set(K.clamp(Math.round(ang) + 15 * by, 0, 360 * cyclesOf(S()) - 1));
+    });
+
+    // Known answers, worked by hand (and the averages measured from the wave itself, not the formulas).
+    var mean = function (fn, n) { var t = 0; for (var i = 0; i < n; i++) t += fn((i + 0.5) / n); return t / n; };
+    K.check('A sine\'s RMS is 0.707 of its peak and its average over a half cycle 0.637: UK mains peaks at 325 V, so its RMS is 230 V and its half-cycle average 207 V; peak-to-peak 650 V', function () {
+      var pk = 325, sq = Math.sqrt(mean(function (u) { var v = pk * Math.sin(TAU * u); return v * v; }, 4000));
+      var av = mean(function (u) { return pk * Math.sin(Math.PI * u); }, 4000), o = solve({ dc: 0, phi: 0 });
+      return num(rmsOf(pk)) === '230' && num(avgOf(pk)) === '207' && 2 * pk === 650 && K.near(sq, rmsOf(pk), 1e-6 * pk) && K.near(av, avgOf(pk), 1e-6 * pk) &&
+        K.near(rmsOf(pk) / pk, 0.7071, 1e-4) && K.near(avgOf(pk) / pk, 0.6366, 1e-4) && K.near(o.rms, rmsOf(cfg.peak), 1e-9) && K.near(o.avg, avgOf(cfg.peak), 1e-9) && o.pp === 2 * cfg.peak;
+    });
+    K.check('For a sine the form factor (RMS ÷ average) is 1.11 and the crest factor (peak ÷ RMS) is 1.41, at any peak', function () {
+      return [10, 100, 325, 440 * Math.SQRT2].every(function (pk) { return K.near(rmsOf(pk) / avgOf(pk), 1.1107, 1e-4) && K.near(pk / rmsOf(pk), 1.4142, 1e-4); }) && num(solve({ dc: 0, phi: 0 }).ff) === '1.11' && num(solve({ dc: 0, phi: 0 }).cf) === '1.41';
+    });
+    K.check('Two identical heaters heat the same when the DC level is the RMS: the AC heater\'s heat, the mean of v² ÷ R over a cycle, equals the DC heater\'s at 0.707 of the peak; at the peak itself the DC gives twice as much', function () {
+      var pk = cfg.peak, R = cfg.R, ac = mean(function (u) { var v = pk * Math.sin(TAU * u); return v * v / R; }, 4000);
+      var at = function (dc) { return solve({ dc: dc, phi: 0 }); };
+      return K.near(ac, at(0).acHeat, 1e-6 * ac) && K.near(at(rmsOf(pk)).dcHeat, ac, 1e-9 * ac) && K.near(at(pk).dcHeat / ac, 2, 1e-9) && K.near(ac, cfg.W, 1e-6 * cfg.W);
+    });
+    K.check('φ = 360° × Δt ÷ T: at 50 Hz (T = 20 ms) B shifted 60° peaks 3.33 ms before A and so leads; at −60° it peaks 3.33 ms after and lags; at 180° B is A turned upside down (antiphase), at 0° the same (in phase)', function () {
+      var T = 1 / 50, dt = 60 / 360 * T, pA = 0.25 * T, pB = (0.25 - 60 / 360) * T;
+      var anti = K.linspace(0, 1, 37).every(function (u) { return K.near(Math.sin(TAU * u + Math.PI), -Math.sin(TAU * u), 1e-12); });
+      return ms(dt) === '3.33 ms' && K.near(pA - pB, dt, 1e-12) && pB < pA && K.near(360 * dt / T, 60, 1e-9) && anti && K.near(Math.sin(TAU * 0.3 + 0), Math.sin(TAU * 0.3), 1e-15);
+    });
+    K.check('The peak and RMS triangle reads out its rules: cover RMS and RMS = peak ÷ √2 (325 ÷ √2 = 230 V); cover peak and peak = √2 × RMS. The SOH triangle: cover O and O = S × H, so 325 V at 30° stands 162.5 V high', function () {
+      var g = K.svg('g'), rule = function (c, L3) { while (g.firstChild) g.removeChild(g.firstChild); drawTriangle(g, L3 || ['peak', '√2', 'RMS'], c, 0, 0); return g.querySelector('.trule').textContent; };
+      return rule('RMS') === 'RMS = peak ÷ √2' && rule('peak') === 'peak = √2 × RMS' && rule('√2') === '√2 = peak ÷ RMS' && num(325 / Math.SQRT2) === '230' &&
+        rule('O', ['O', 'S', 'H']) === 'O = S × H' && rule('H', ['O', 'S', 'H']) === 'H = O ÷ S' && v1(325 * Math.sin(30 * RAD)) === '162.5 V' && v1(325 * Math.sin(200 * RAD)) === '−111.2 V';
+    });
+    K.check('The picture follows the rule: at every angle the tip\'s height above the centre is k × peak × sin(ωt), the same height the wave has at the pen, so the dashed line is level; dragging to straight up sets 90°', function () {
+      var k = cfg.k;
+      var level = K.linspace(0, 360, 73).every(function (d) {
+        var tipY = CY - k * cfg.peak * Math.sin(d * RAD), waveY = CY - k * cfg.peak * Math.sin(TAU * (d / 360));
+        return K.near(tipY, waveY, 1e-9);
+      });
+      return level && K.near(angFrom(PCX, CY - 40, 0, 360), 90, 1e-9) && K.near(angFrom(PCX - 40, CY, 300, 720), 180, 1e-9) && K.near(angFrom(PCX + 40, CY, 350, 720), 360, 1e-9);
+    });
+  }
+
+  function show(state) {
+    state = state || {};
+    if (!cAng) return;
+    if (state.dc != null) cDc.set(state.dc, true);
+    if (state.phi != null) cPhi.set(state.phi, true);
+    var a = state.deg != null ? +state.deg : 0;
+    cAng.set(a, true);
+    ang = a; seenAng = cAng.get(); setAng = { snap: seenAng, exact: a };
+    anim.pause();
+    wasAsking = !!(card && card.asking());
+    if (state.spin && !wasAsking) anim.play();
+    spinLabel(anim.playing());
+  }
+
+  return { mount: mount, show: show };
+})();
+
+// canvas: phasor
+// Lesson i4: Phase, leading and lagging. Two 50 Hz waves of the same height over two cycles (0 to 40 ms). B's
+// phase slider runs from −180° to 180° in 9° steps, half a millisecond each at 50 Hz (+ leads, − lags).
+const LESSON = { phi: { min: -180, max: 180, step: 9, value: 0 } };
+const STEPS = [
+  { name: 'Two waves, one a little late', mode: 'explore', section: 1,
+    text: 'What happens when two waves of the same frequency don\'t start together? Picture two coils on one shaft, B fixed a little behind A. They turn at the same speed, so B reaches every peak a little late.\n\nThat shift is the [[phase difference]]. Same shape, same frequency, just out of step. Slide B\'s phase and watch.',
+    read: 'What happens when two waves of the same frequency don\'t start together? Picture two coils on one shaft, B fixed a little behind A. They turn at the same speed, so B reaches every peak a little late.\n\nThat shift is the [[phase difference]]. Same shape, same frequency, just out of step.',
+    state: { b: true, phi: -54, spin: true, controls: ['phi', 'play'] },
+    still: { ang: 120 },
+    foot: 'Both waves are 50 Hz and drawn the same height, so only their timing differs.' },
+
+  { name: 'Which wave is ahead?', mode: 'explore', section: 2,
+    text: 'When two waves are out of step, which one is ahead? Just ask which gets there first. Time runs left to right, so earlier is further left.\n\nThe rule to remember: the wave that peaks first, further left, [[leads]]. The other lags. Here A peaks 3 ms before B, so **A leads and B lags**.',
+    state: { b: true, phi: -54, dt: true, controls: ['play'] },
+    foot: 'A scope draws time the same way: left is earlier.' },
+
+  { name: 'Which leads?', mode: 'quiz', section: 2,
+    task: 'Look at the marked peaks. Which wave leads?',
+    state: { b: true, phi: 108, dt: true, controls: [], ask: 'lead' },
+    options: [
+      { label: 'B leads A', right: true, why: 'Right. B\'s marked peak comes 6 ms before A\'s, further left, so B gets there first.' },
+      { label: 'A leads B', why: 'That reads further right as further along, like a runner ahead on a track. On a time axis right means later. A\'s peak comes 6 ms after B\'s, so A lags.' },
+      { label: 'Neither: in phase', why: 'In phase means the peaks line up, at the same moments. Here they are 6 ms apart, so the waves are out of step and one of them leads.' },
+    ],
+    why: 'Earlier is further left. B\'s marked peak comes first, 6 ms before A\'s, so **B leads A** and A lags.',
+    foot: 'The marked peaks are one pair of matching points. Upward zero crossings work just as well.' },
+
+  { name: 'From milliseconds to degrees', mode: 'explore', section: 3,
+    text: 'Why turn a time gap into an angle? Each wave comes from a turning coil, and one turn is one cycle: 360°. So any share of a cycle is the same share of 360°.\n\nThe rule: `φ = 360° × Δt ÷ T`. Read it as: the phase difference φ, said "phi", is 360° times the time gap Δt, divided by the period T.',
+    state: { b: true, phi: -36, dt: true, work: true, controls: ['phi'] },
+    foot: 'At 50 Hz the period is T = 1 ÷ 50 s = 20 ms.' },
+
+  { name: 'Worked: a 4 ms gap', mode: 'explore', section: 4,
+    text: 'Say B peaks 4 ms after A, at 50 Hz. Which leads, and by how much?\n1. Write the rule: φ = 360° × Δt ÷ T.\n2. Put in the numbers: φ = 360° × 4 ÷ 20.\n3. Take the share of a cycle: φ = 360° × 0.2 = 72°.\n4. A peaks first, so **A leads B by 72°**.\n\nShortcut: at 50 Hz each ms is 18°, and 4 × 18 = 72°.',
+    state: { b: true, phi: -72, dt: true, work: true, controls: [] },
+    foot: 'The heights don\'t matter, only the timing.' },
+
+  { name: 'Now you: 7.5 ms', mode: 'quiz', section: 4,
+    task: 'B peaks 7.5 ms after A, at 50 Hz. What is the phase difference, in degrees?',
+    state: { b: true, phi: -135, dt: true, work: true, controls: [], ask: 'phi' },
+    answer: { value: 135, unit: '°', decimals: 0, slips: [
+      { value: 7.5, why: 'That is the time gap in ms, not the angle. Turn it into a share of the 20 ms cycle, then into degrees: 360° × 7.5 ÷ 20.' },
+      { value: 0.375, why: 'That is the share of a cycle, 7.5 out of 20. A phase difference is in degrees, so times it by 360°.' },
+      { value: 54, why: 'That divides by 50, the frequency. The rule divides by the period, the time one cycle takes: 20 ms at 50 Hz.' },
+    ] },
+    hint: 'Use φ = 360° × Δt ÷ T, with T = 20 ms at 50 Hz. Or the shortcut: 18° for each ms.',
+    why: '1. Write the rule: φ = 360° × Δt ÷ T.\n2. Put in the numbers: φ = 360° × 7.5 ÷ 20.\n3. Take the share of a cycle: φ = 360° × 0.375.\n4. Multiply: φ = **135°**. A peaks first, so A leads B by 135°.\nShortcut: 7.5 × 18 = 135°.',
+    foot: 'The 7.5 ms gap is an example value.' },
+
+  { name: 'In phase and antiphase', mode: 'explore', section: 5,
+    text: 'What if the gap is nothing, or half a cycle? No gap: the waves are in phase, 0°. Half a cycle, 10 ms at 50 Hz: one\'s peak sits over the other\'s trough, 180°, [[antiphase]]. Neither leads.\n\nSo a phase difference is usually kept to 180° or less. Past half a cycle, measure the short way round, to the nearer peak.',
+    state: { b: true, phi: 180, dt: true, controls: ['phi'] },
+    foot: 'Slide a wave a whole cycle, 20 ms, and it looks just the same.' },
+
+  { name: 'The short way round', mode: 'quiz', section: 5,
+    task: 'B peaks 12 ms after A, at 50 Hz. Which leads, and by how much?',
+    state: { b: true, phi: 144, controls: [], ask: 'lead' },
+    options: [
+      { label: 'B leads A by 144°', right: true, why: 'Right. 12 ms is past half a cycle, so go the short way: B peaks 8 ms before A\'s next peak, and 8 × 18 = 144°.' },
+      { label: 'A leads B by 216°', why: 'That measures the long way round: 12 × 18 = 216°, past 180°. A phase difference is usually kept to 180° or less, so measure to the nearer peak: 8 ms the other way, 144°.' },
+      { label: 'A leads B by 144°', why: 'The 144° is right, but it is measured to A\'s next peak, and B\'s peak comes 8 ms before it. B gets there first, so B leads.' },
+    ],
+    why: '1. 12 ms is more than half the 20 ms cycle, so go the short way.\n2. B also peaks 20 − 12 = 8 ms before A\'s next peak.\n3. Turn it into degrees: φ = 8 × 18 = 144°.\n4. B gets there first: **B leads A by 144°**.',
+    foot: 'Some ships run at 60 Hz. There a cycle is about 16.7 ms, but half a cycle is still 180°.' },
+
+  { name: 'Slide through every angle', mode: 'synthesise', section: 5,
+    text: 'Put it together. Slide B\'s phase from −180° to 180°. The marked peaks show the gap, and the working turns it into degrees.\n\nAbove 0°, B peaks first and leads. Below 0°, it lags. At 0° they are in phase, and at 180° in antiphase.',
+    read: 'Put it together. The marked peaks show the gap, and the working turns it into degrees.\n\nAbove 0°, B peaks first and leads. Below 0°, it lags. At 0° they are in phase, and at 180° in antiphase.',
+    state: { b: true, phi: 27, dt: true, work: true, controls: ['phi', 'play'] },
+    foot: 'Each step of the slider is 9°: half a millisecond at 50 Hz.' },
+
+  { name: 'Back from degrees to time', mode: 'quiz', section: 5,
+    task: 'B leads A by 54°, at 50 Hz. How far apart are their peaks, in ms?',
+    state: { b: true, phi: 54, dt: true, controls: [], ask: 'dt' },
+    answer: { value: 3, unit: 'ms', decimals: 1, slips: [
+      { value: 54, why: 'That is the angle. Turn it back into time: at 50 Hz each ms is 18°, so divide by 18.' },
+      { value: 0.15, why: 'That is the share of a cycle, 54 out of 360. Times it by the 20 ms period to get the time.' },
+      { value: 972, why: 'That multiplies by 18. Going from degrees back to ms, divide by 18.' },
+    ] },
+    hint: 'At 50 Hz each ms is 18°, so divide the angle by 18.',
+    why: '1. At 50 Hz each ms is 18°: φ = 18 × Δt.\n2. Put in the angle: 54 = 18 × Δt.\n3. Divide by 18: Δt = 54 ÷ 18.\n4. Δt = **3 ms**, with B\'s peak first.',
+    foot: 'At 60 Hz the same 54° is a shorter gap: a cycle there is only about 16.7 ms.' },
+];
+
+const card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });
+CANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});
+K.ready();
+</script>

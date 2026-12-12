@@ -1,0 +1,51 @@
+{
+ "scores": {
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 5 'A coil: the solenoid' (STEPS[4]); canvas/field.js drawSolenoid",
+   "problem": "The right-hand grip panel (x 6 to 218, y 6 to 152) sits on top of the coil. At 0.20 m the coil's first turns are at x of about 174 and 204, so the panel hides two of the eight dots on the top row: Dan sees six dots on top and eight crosses below, and the panel also covers the field lines over the coil's left end. On the one screen that teaches the coil's grip, the coil looks lopsided. (The wire view avoids this by moving the wire to x 180 when the grip shows; the solenoid view does not move.)",
+   "fix": "In canvas/field.js, keep the solenoid grip panel clear of the turns. Either draw the coil 60 units to the right while s.grip shows (centre x 340 instead of SO.cx 280, so the first turn is at about x 234; add the centre to coilLines' cache key, which today keys only on turn count, Lp, sign and line count), or shrink the panel and hand so the panel ends left of the first turn (right edge at most geo.xs[0] - SO.rc - 6, about 160 at 0.20 m). Re-run the sheet and check that all eight dots of the top row and the S label show."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 'Which end is north?' (STEPS[1])",
+   "problem": "The question restates the convention just given. Step 1 says the lines go 'out of the north end and back in at the south', the task says the lines come out of the right-hand end, and explanation part 1, shown beside it, says 'The lines are drawn leaving the north pole and entering the south.' So Dan only matches a sentence. He never reads a field.",
+   "fix": "Ask it from the compass instead. state: { view: 'magnet', north: 'right', compass: true, pos: 90, ask: 'pole', controls: [] } (ask 'pole' hides the arrows and the N and S, but keeps the needle). task: 'The compass above this magnet has its dark end, its north, pointing left. Which end of the magnet is north?' Right option 'The right-hand end', why: 'The needle points the way the field runs. Above the magnet the field runs from north round to south, so it runs from the right-hand end to the left. The lines leave the right-hand end: north.' 'The left-hand end', why: 'The needle points towards the south end, not the north. It points left, so the left-hand end is south and the right-hand end is north.' 'Neither: the poles are in the middle', keep its why. 'You can't tell without the arrows', why: 'The needle is the arrow. Its dark end points the way the field runs, from north round to south.' Main why: 'The needle lies along the field and points the way it runs. Above the magnet the field runs from north to south, and the needle points left, so north is the right-hand end.' Also add to step 1's text, after 'Its needle lies along the line where it sits': 'Its dark end, its north, points the way the field runs.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 'A current makes a field' (STEPS[2])",
+   "problem": "The step explains the dot but not the cross, and the very next question shows a cross ('Now the current goes into the page'). Explanation part 2 has both.",
+   "fix": "After 'The dot is the current coming out at you, like an arrow’s point.' add: 'A cross is the current going in, like its tail feathers.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 'A coil: the solenoid' (STEPS[4])",
+   "problem": "'its field is a bar magnet's' says too much. Explanation part 3 says the field looks like a bar magnet's, and inside the coil the two are not the same.",
+   "fix": "'This is a [[solenoid]], and its field is shaped like a bar magnet’s.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 'Flux and flux density' (STEPS[6])",
+   "problem": "The rule is not read out in words (CLAUDE.md: the rule in one line, read out in words). Explanation part 4 does read it out.",
+   "fix": "'The rule to remember: `Φ = B × A`, flux equals flux density times area.' Re-measure: this step is 617 px now."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 'Now you: find B' (STEPS[9]) and card step 12 'Two pole faces' (STEPS[11])",
+   "problem": "Step 10's task starts 'Now you.' right under the title 'Now you: find B'. Step 12 gives 0.4 mWb and the two areas without naming them as examples.",
+   "fix": "Step 10 task: 'Say 1.5 mWb crosses a pole face of 0.005 m². What is B?' Step 12 task: 'Say two pole faces each carry 0.4 mWb: this one is 0.002 m², the other 0.004 m². Which has the stronger field?'"
+  }
+ ],
+ "summary": "A clear first lesson. The ideas arrive in the right order: field and lines, then a wire's rings with the grip rule, then the coil, then flux against flux density with the ΦBA triangle drawn and covered. Every direction checks out against the rules. A current out of the page has anticlockwise rings and one going in has clockwise rings. The compass above an inward current points right. A coil with dots on top has north at its right end, and reversing it puts north on the left. The quiz pictures hide the arrows, poles and readouts they ask about. Every number is a slider value, computed from Φ = B × A, or a 'Say' example, and all the arithmetic checks. The card's words agree with the verified lesson, and the interactive fields match the card. Every step is at most 639 px tall. One blocking fault: on the solenoid step, the grip panel hides two turns of the coil's top row. The rest is polish. The first quiz only repeats the convention, the cross is never explained, 'its field is a bar magnet's' says too much, Φ = B × A is not read out in words, and two tasks need small wording fixes."
+}

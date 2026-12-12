@@ -1,0 +1,302 @@
+{
+  "report": {
+    "ok": false,
+    "errors": [],
+    "overflow": false,
+    "clipped": [
+      "SVG labels \"?\" and \"back-EMF\" are printed over each other (at step = step 2, and 1 more setting)"
+    ],
+    "checks": [
+      {
+        "label": "100 turns, the flux changing by 1 mWb in 0.5 s: e = 100 × 0.001 ÷ 0.5 = 0.2 V; the slow push, 2 s, gives 0.05 V; twice the turns, twice the EMF",
+        "ok": true
+      },
+      {
+        "label": "Pulling out gives the same EMF the other way to pushing in; turning the magnet round reverses it too",
+        "ok": true
+      },
+      {
+        "label": "e = Blv: 0.5 T, 0.2 m and 2 m/s give 0.2 V; twice the speed, twice the EMF",
+        "ok": true
+      },
+      {
+        "label": "24 V across 48 Ω: the coil settles at 0.5 A; τ = 2 ÷ 48 = 41.7 ms; after one τ it has 63.2%; it holds ½ × 2 × 0.5² = 0.25 J",
+        "ok": true
+      },
+      {
+        "label": "Opened with a diode, the coil's voltage never passes 24.7 V and its current stops after τ × ln(1 + 24 ÷ 0.7) = 148 ms; without one it spikes off the scale",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "x",
+      "N",
+      "speed",
+      "pole",
+      "v",
+      "B",
+      "l",
+      "move",
+      "L",
+      "R",
+      "sw",
+      "diode"
+    ],
+    "readouts": [
+      "phi",
+      "avg",
+      "dt",
+      "I0",
+      "tau",
+      "energy"
+    ],
+    "outputs": [
+      "phi",
+      "dt",
+      "avg",
+      "e",
+      "I0",
+      "tau",
+      "energy",
+      "stop"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Switch on a coil",
+          "A bigger coil",
+          "Inductance",
+          "Energy in the field",
+          "Half the current",
+          "Worked: a contactor coil",
+          "Now you: 0.3 A",
+          "Switch it off",
+          "The kickback",
+          "A diode across the coil",
+          "Put together",
+          "Where the energy goes"
+        ],
+        "value": 0
+      },
+      {
+        "id": "x",
+        "kind": "control",
+        "label": "Magnet pushed in",
+        "min": 0,
+        "max": 0.2,
+        "step": 0.01,
+        "log": false,
+        "value": 0,
+        "shown": false
+      },
+      {
+        "id": "N",
+        "kind": "control",
+        "label": "Turns N",
+        "min": 50,
+        "max": 300,
+        "step": 50,
+        "log": false,
+        "value": 100,
+        "shown": false
+      },
+      {
+        "id": "speed",
+        "kind": "choice",
+        "label": "Push",
+        "options": [
+          "slow",
+          "fast"
+        ],
+        "labels": [
+          "Slow, 0.1 m/s",
+          "Fast, 0.4 m/s"
+        ],
+        "value": "fast",
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "pole",
+        "kind": "choice",
+        "label": "Pole facing the coil",
+        "options": [
+          "N",
+          "S"
+        ],
+        "labels": [
+          "North",
+          "South"
+        ],
+        "value": "N",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "v",
+        "kind": "control",
+        "label": "Speed v",
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5,
+        "log": false,
+        "value": 2,
+        "shown": false
+      },
+      {
+        "id": "B",
+        "kind": "control",
+        "label": "Flux density B",
+        "min": 0.1,
+        "max": 1,
+        "step": 0.05,
+        "log": false,
+        "value": 0.5,
+        "shown": false
+      },
+      {
+        "id": "l",
+        "kind": "control",
+        "label": "Length between the rails l",
+        "min": 0.1,
+        "max": 0.5,
+        "step": 0.05,
+        "log": false,
+        "value": 0.2,
+        "shown": false
+      },
+      {
+        "id": "move",
+        "kind": "toggle",
+        "label": "The rod moves",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "L",
+        "kind": "control",
+        "label": "Inductance L",
+        "min": 0.5,
+        "max": 4,
+        "step": 0.5,
+        "log": false,
+        "value": 2,
+        "shown": false
+      },
+      {
+        "id": "R",
+        "kind": "control",
+        "label": "Coil resistance R",
+        "min": 24,
+        "max": 120,
+        "step": 8,
+        "log": false,
+        "value": 48,
+        "shown": false
+      },
+      {
+        "id": "sw",
+        "kind": "toggle",
+        "label": "Switch closed",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": true
+      },
+      {
+        "id": "diode",
+        "kind": "toggle",
+        "label": "Diode across the coil",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Push in",
+      "Pull out",
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc7",
+        "answer": 0.09,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc9",
+        "answer": 300,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc12",
+        "answer": 0.04,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": false
+      },
+      {
+        "width": 800,
+        "ok": false
+      },
+      {
+        "width": 1040,
+        "ok": false
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "x = 0.15000000000000002",
+    "N = 237.5",
+    "speed = \"slow\"",
+    "pole = \"S\"",
+    "v = 3.875",
+    "B = 0.775",
+    "l = 0.4",
+    "move = false",
+    "L = 3.125",
+    "R = 96",
+    "sw = false",
+    "diode = true",
+    "pressed \"Push in\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/electromagnetism/i5.a4-1280-light.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i5.a4-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i5.a4-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i5.a4-1280-dark.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i5.a4-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electromagnetism/i5.a4-1280-dark-end.png"
+  ]
+}

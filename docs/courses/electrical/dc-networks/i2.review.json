@@ -1,0 +1,75 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 5,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 3,
+  "blueprint": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 2 ('A third branch', index 1), foot",
+   "problem": "The foot, shown while the question is open, gives the answer away: 'The wires and battery are drawn perfect, so a new branch never pulls the rails down.' The question asks what R1's voltmeter reads after a third branch is added; 'never pulls the rails down' is the answer (12 V, as before).",
+   "fix": "foot: 'The voltmeter is drawn ideal: it takes no current.' Append to the step's why: ' The wires and battery are drawn perfect, so a new branch never pulls the rails down.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 4 ('R2 turned up', index 3), foot",
+   "problem": "The foot, shown while the question is open, gives the answer away: 'On a supply that holds its voltage, each branch works on its own.' The question asks what happens to R1's current when R2 is turned up; 'each branch works on its own' is the right option.",
+   "fix": "foot: 'The arrows show conventional current, from the + terminal round to the −.' Append to the step's why: ' On a supply that holds its voltage, each branch works on its own.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 8 ('Three branches', index 7), text",
+   "problem": "The screen leads with the harder route: the reciprocal rule first, then 'Or just pair them'. For three branches the simplest method is a pair at a time with product over sum, the shortcut Dan already has from step 6. The pairing line also skips the rewritten expression ('18 ÷ 9' appears without 3 × 6 ÷ (3 + 6)).",
+   "fix": "text: 'What about three branches? Just pair them, two at a time.\\n1. Product over sum on 3 Ω and 6 Ω: R = 3 × 6 ÷ (3 + 6) = 18 ÷ 9 = 2 Ω.\\n2. Pair that with R3, two equal 2 Ω branches: RT = 2 ÷ 2 = **1 Ω**.\\n\\nThe general rule does any number at once: add the reciprocals, then turn the answer upside down. `1 ÷ RT = 1 ÷ R1 + 1 ÷ R2 + 1 ÷ R3`.' Keep the foot and the state."
+  },
+  {
+   "severity": "blocking",
+   "where": "explain part 5",
+   "problem": "The panel leads with the harder route: the reciprocal rule and a four-step decimal working (0.333 + 0.167 + 0.5), with pairing only as an afterthought in the last line. A pair at a time by product over sum is the simpler well-known method and needs no recurring decimals.",
+   "fix": "Replace part 5 with: \"**5. Three or more: a pair at a time**\\nWhat about three branches or more? Just take them a pair at a time: combine two by product over sum, then pair the answer with the next.\\nAdd a third branch, R_3 = 2 Ω, to the network's 3 Ω and 6 Ω.\\n1. Pair 3 Ω and 6 Ω: R = 3 × 6 ÷ (3 + 6) = 18 ÷ 9 = 2 Ω.\\n2. Pair that 2 Ω with R_3's 2 Ω, two equal branches: R_T = 2 ÷ 2 = 1 Ω.\\nCheck it with the currents: 4 + 2 + 6 = 12 A from 12 V is 1 Ω.\\nThe general rule does them all at once: add the reciprocals of the resistances, then turn the answer upside down.[^12] 1 ÷ R_T = 1 ÷ R_1 + 1 ÷ R_2 + 1 ÷ R_3. Read it as: one over the total equals one over each branch, added up. Each 1 ÷ R is that branch's conductance. Each branch passes its conductance times the same voltage, so the conductances simply add. Here 1 ÷ R_T = 1 ÷ 3 + 1 ÷ 6 + 1 ÷ 2 = 0.333 + 0.167 + 0.5 = 1, so R_T = 1 Ω, the same answer.\" Part 4's 'It is the general rule in part 5, rearranged for two' still holds."
+  },
+  {
+   "severity": "blocking",
+   "where": "explain part 6",
+   "problem": "The panel leads with the harder route: the current-divider formula and a four-step working (6 × 6 ÷ 9 = 36 ÷ 9 = 4 A), then 'Quicker still: half the resistance takes twice the current'. The card (step 9) already leads with the ratio, so the panel beside it reads in the opposite order.",
+   "fix": "Replace part 6 with: \"**6. The current divider: splitting a known total**\\nYou know the current going into two branches, but not the voltage. How does it split? In proportion to each branch's conductance.[^13] Just remember: half the resistance takes twice the current.\\nSay 6 A goes into the 3 Ω and 6 Ω. What flows in the 3 Ω?\\n1. Compare the branches: 3 Ω is half of 6 Ω, so it takes two parts to the other's one.\\n2. Split 6 A into three parts: 6 ÷ 3 = 2 A each.\\n3. Give the 3 Ω its two parts: I_1 = 2 × 2 = 4 A. The 6 Ω takes the other 2 A.\\nWhen the resistances are not so tidy, use the rule, the [[current divider]]: I_1 = I_T × R_2 ÷ (R_1 + R_2). Read it as: one branch's current is the total times the other branch's resistance over the sum. The other one goes on top, because less resistance takes more current. Here I_1 = 6 × 6 ÷ (3 + 6) = 36 ÷ 9 = 4 A, the same answer.\\nNow you: 9 A into 1 Ω and 2 Ω. What flows in the 1 Ω? You should get 6 A.\" Add to interactive.numbers: 'Current divider: one part, 6 ÷ 3, in amps = 2, computed'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 ('Splitting a known total', index 8) and card step 10 ('Now you: split 12 A', index 9)",
+   "problem": "Step 9 says 'You know the current going into two branches, but not the voltage' while the battery beside it is labelled 12.0 V, and it never says how much goes in (3 A shows only on the arrow). It also jumps from 'two parts to the other's one' to the answer without splitting 3 A into parts. On step 10 the battery shows 16.0 V while the question is open, so 16 ÷ 2 = 8 A answers it without the divider (the why even says so).",
+   "fix": "Step 9 text: 'Say all you know is the 3 A going into two branches. How does it split? Just remember: half the resistance takes twice the current.\\n\\n6 Ω is half of 12 Ω, so it takes two parts to the other\\'s one. Three parts share 3 A, 1 A each, so the 6 Ω takes **2 A** and the 12 Ω takes 1 A. As a rule, the [[current divider]]: `I1 = IT × R2 ÷ (R1 + R2)`, the other branch on top.' Better still, add an optional state key to canvas/network.js that leaves the supply's voltage label off (for example `hideV: true`, default off so i3 to i6 are untouched; the canvas still solves with V), set it on steps 9 and 10, and cut 'The drawing\\'s 16 V agrees: 16 ÷ 2 = 8 A.' from step 10's why."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 ('Now you: split 12 A', index 9), foot",
+   "problem": "The foot, shown while the question is open, restates the method and cues the direction ('less resistance takes more current'), which rules out the 4 A slip before he tries it. The hint already carries the method for when he asks.",
+   "fix": "foot: 'Equal branches split it equally: two take half each.' In the why, change the last line's start to 'By the rule, the other branch on top: I1 = 12 × 4 ÷ (2 + 4) = 48 ÷ 6 = 8 A.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 ('The feed', index 11), foot",
+   "problem": "'That total is what the feed's cable and its protective device have to carry' is shown before he answers, so 'That total' points at a figure he has not yet found and hints that the answer is a sum.",
+   "fix": "foot: 'The feed\\'s cable and its protective device have to carry this current.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 ('More branches, less resistance', index 4), text and read",
+   "problem": "'Equal branches are easy: one branch divided by how many' has no example, and the canvas's branches (3, 6 and 2 Ω) are never equal, so the sentence hangs.",
+   "fix": "Replace that sentence with 'Equal branches are easy: one branch divided by how many, so two 6 Ω side by side make 3 Ω.' in both text and read (explain part 3 has the same example)."
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "The procedure lists the harder route first: 'Three or more, add the reciprocals and turn the answer upside down, or combine them two at a time', and 'Split it with the current divider' with no ratio shortcut.",
+   "fix": "'- For the total resistance: two branches, product over sum. Equal branches, one branch divided by how many. Three or more, combine them two at a time by product over sum, or add the reciprocals and turn the answer upside down.' and '- Know only the total current into two branches? Split it by the ratio: half the resistance takes twice the current. Or use the current divider, the other branch\\'s resistance on top.'"
+  }
+ ],
+ "summary": "The parallel idea lands well and the canvas shows the cause: both rails coloured at one voltage so every branch visibly sits across 12 V, an arrow per branch adding into the main lead, and a branch count that drops RT. Ohm's law is always worked with the VIR triangle drawn and covered (steps 3, 4, 5, 12), product over sum is taught and worked as numbered steps, wrong options and slips each name their misconception, the steps follow parts 1 to 6 in order, every number is a control or computed, and all steps fit (tallest 621 px). Blocking: two footnotes give quiz answers away while the question is open (step 2 'a new branch never pulls the rails down', step 4 'each branch works on its own'); and the harder route comes first in three places: card step 8 and explain part 5 lead with reciprocals instead of a pair at a time, and explain part 6 works the current-divider formula before the 'half the resistance, twice the current' shortcut the card already leads with. Polish: step 9 says 'not the voltage' beside a labelled 12.0 V battery (and step 10's 16 V lets him skip the divider), two more feet hint or read oddly before answering, an example for equal branches, and the practice order."
+}

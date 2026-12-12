@@ -1,0 +1,222 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "12 V across 6 Ω drives 2 A (V = IR) and makes 24 W of heat (P = VI)",
+        "ok": true
+      },
+      {
+        "label": "Twice the resistance lets half the current through; an open switch stops it",
+        "ok": true
+      },
+      {
+        "label": "A 12 V 24 W lamp draws 2 A at 12 V; cold, an ohmmeter reads a fifteenth of its hot 6 Ω (0.4 Ω)",
+        "ok": true
+      },
+      {
+        "label": "A diode drops about 0.7 V once it conducts, and passes nothing the other way",
+        "ok": true
+      },
+      {
+        "label": "An ammeter across 12 V passes 12 ÷ 0.1 = 120 A, far past its 10 A fuse; the ammeter's own 0.1 Ω in series reads 12 ÷ 6.1 = 1.97 A",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "V",
+      "R",
+      "load",
+      "meter",
+      "burden",
+      "sw"
+    ],
+    "readouts": [
+      "Rl",
+      "G"
+    ],
+    "outputs": [
+      "I",
+      "Vl",
+      "Rl",
+      "P",
+      "G"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Turn up the push",
+          "Double the push",
+          "A straight line through zero",
+          "The rule: V = IR",
+          "Now you: a relay coil",
+          "Swap in a lamp",
+          "A cooler lamp",
+          "Why it bends",
+          "One way only",
+          "Turned round",
+          "Three parts side by side",
+          "Resistor and diode together"
+        ],
+        "value": 0
+      },
+      {
+        "id": "V",
+        "kind": "control",
+        "label": "Supply voltage V",
+        "min": -12,
+        "max": 12,
+        "step": 0.5,
+        "log": false,
+        "value": 6,
+        "shown": true
+      },
+      {
+        "id": "R",
+        "kind": "control",
+        "label": "Resistance R",
+        "min": 1,
+        "max": 480,
+        "step": 1,
+        "log": false,
+        "value": 6,
+        "shown": false
+      },
+      {
+        "id": "load",
+        "kind": "choice",
+        "label": "Load",
+        "options": [
+          "resistor",
+          "lamp",
+          "diode"
+        ],
+        "labels": [
+          "Resistor",
+          "Lamp",
+          "Diode"
+        ],
+        "value": "resistor",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "meter",
+        "kind": "choice",
+        "label": "Meter",
+        "options": [
+          "none",
+          "ammeter",
+          "voltmeter",
+          "both",
+          "ammeters",
+          "ohmmeter",
+          "ammeter-parallel"
+        ],
+        "labels": [
+          "None",
+          "Ammeter",
+          "Voltmeter",
+          "Both",
+          "Two ammeters",
+          "Ohmmeter",
+          "Ammeter across supply"
+        ],
+        "value": "ammeter",
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "burden",
+        "kind": "toggle",
+        "label": "Count the ammeter's own 0.1 Ω",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "sw",
+        "kind": "toggle",
+        "label": "Switch closed",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc5",
+        "answer": 0.0125,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc7",
+        "answer": 3.45,
+        "accept": [
+          3.44,
+          3.4
+        ],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "V = 0",
+    "R = 360.25",
+    "load = \"lamp\"",
+    "meter = \"voltmeter\"",
+    "burden = true",
+    "sw = false",
+    "pressed \"Play\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/dc-theory/i4.a20-1280-light.png",
+    "/home/user/Study-App/build/electrical/dc-theory/i4.a20-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/dc-theory/i4.a20-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/dc-theory/i4.a20-1280-dark.png",
+    "/home/user/Study-App/build/electrical/dc-theory/i4.a20-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/dc-theory/i4.a20-1280-dark-end.png"
+  ]
+}

@@ -87,7 +87,8 @@
                 charges stay where they are in the wire: nothing drains out.
      flow       'electron' (default: dots drift from − to +) | 'conventional' (arrows from + to −) | 'both' | 'none'
      graph      true: the load's I–V graph on the right, with its operating point
-     heat       true: the load glows with its power, and a heat meter on the right shows P = VI
+     heat       true: the load glows with its power, and a heat meter on the right shows P = VI;
+                'glow': the glow only, no meter (before power is taught)
      counter    true: a charge counter on the bottom wire counts the coulombs passing as time runs (Q = It).
                 It starts again from 0 whenever the current changes.
      time       with counter: it stops at this many seconds and holds there (shown at once when nothing plays)
@@ -180,12 +181,12 @@ const CANVAS = (function () {
     if (q === 'I') return p.meter === 'ammeter' || p.meter === 'both' || p.meter === 'ammeters';
     if (q === 'V') return p.meter === 'voltmeter' || p.meter === 'both';
     if (q === 'R') return p.meter === 'ohmmeter';
-    if (q === 'P') return !!s.heat;
+    if (q === 'P') return !!s.heat && s.heat !== 'glow';
     if (q === 'Q') return !!s.counter && p.meter !== 'ammeter-parallel';
     return false;
   }
   function geo(s, p) {
-    var side = !!(s.graph || s.heat || s.view === 'pipe' || s.triangle);
+    var side = !!(s.graph || (s.heat && s.heat !== 'glow') || s.view === 'pipe' || s.triangle);
     var L = side ? 50 : 70, R = side ? 306 : 490;
     var above = p && (p.meter === 'voltmeter' || p.meter === 'both' || p.meter === 'ohmmeter');
     T = above ? 130 : 100; MY = (T + B) / 2;   // room above the top wire for a meter's leads and display
@@ -374,7 +375,7 @@ const CANVAS = (function () {
     if (s.view === 'pipe') drawPipe(side, p, o, ask);
     else if (s.graph) drawGraph(side, p, o, ask);
     else if (s.triangle) drawTriangle(side, s);
-    if (s.heat) drawHeat(side, o, ask);
+    if (s.heat && s.heat !== 'glow') drawHeat(side, o, ask);
 
     // The load's ends on the top wire.
     var ends = load === 'lamp' ? [[cx - 16, cx + 16]] : load === 'diode' ? [[cx - 64, cx - 16], [cx + 12, cx + 34]] : [[cx - 34, cx + 34]];
@@ -577,7 +578,8 @@ const CANVAS = (function () {
     if (ohm) words += ', an ohmmeter across the load' + (ask === 'R' ? ' (its reading is the question)' : ' reading ' + si(o.Rl, 'Ω'));
     if (par) words += ', an ammeter wrongly across the supply' + (blown ? ', its fuse blown' : '');
     words += '. ' + (o.I === 0 ? 'No current flows.' : (flow === 'none' ? '' : 'Charges drift round, the same number in every part of the loop.'));
-    if (s.heat) words += ' The load warms; a heat meter shows its power' + (ask === 'P' ? ' (the question).' : ', ' + si(o.P, 'W') + '.');
+    if (s.heat === 'glow') words += ' The load glows as it warms.';
+    else if (s.heat) words += ' The load warms; a heat meter shows its power' + (ask === 'P' ? ' (the question).' : ', ' + si(o.P, 'W') + '.');
     if (s.view === 'pipe') words += ' Beside it, the same loop as water in a pipe, pushed by a pump through a narrow pipe.';
     else if (!s.graph && s.triangle) words += ' Beside it, the ' + String(s.triangle) + ' triangle' + (s.cover ? ' with ' + s.cover + ' covered.' : '.');
     else if (s.graph) words += ' Beside it, the load\'s current against its voltage' + (ask ? ', hidden until you answer.' : ', with a dot at this setting.');
@@ -744,13 +746,13 @@ const STEPS = [
     foot: 'A 1.5 V cell and a 1 Ω resistor are example values; the meter is the same say 0.1 Ω.' },
 
   { name: 'Volts across, amps in line, ohms dead', mode: 'synthesise', section: 5,
-    text: 'Put it together: **volts across, amps in line, ohms dead**. A reading is honest when the meter barely changes the circuit. Try each meter.\n\nThat settles the kettle. Its flex and element carry the same current. A voltmeter across each would show the element taking almost all the volts, so P = VI puts almost all the heat there.',
+    text: 'Put it together: **volts across, amps in line, ohms dead**. A reading is honest when the meter barely changes the circuit. Count the ammeter\'s own 0.1 Ω: its reading barely moves.\n\nThat settles the kettle. Its flex and element carry the same current. A voltmeter across each would show the element taking almost all the volts, so P = VI puts almost all the heat there.',
     read: 'Put it together: **volts across, amps in line, ohms dead**. A reading is honest when the meter barely changes the circuit.\n\nThat settles the kettle. Its flex and element carry the same current. A voltmeter across each would show the element taking almost all the volts, so P = VI puts almost all the heat there.',
-    state: { V: 12, R: 24, meter: 'both', heat: true, controls: ['meter', 'burden'] },
+    state: { V: 12, R: 24, meter: 'both', heat: true, controls: ['burden'] },
     foot: 'Say 0.1 Ω and a 10 A fuse on A: example figures, not a real meter\'s.' },
 
   { name: 'The lead left in A', mode: 'quiz', section: 3,
-    task: 'You probe a 24 V supply for volts, but the red lead is still in A. Say the meter is 0.1 Ω there, with a 10 A fuse. What current tries to flow?',
+    task: 'You probe 24 V for volts with the red lead still in A. Say it is 0.1 Ω there, with a 10 A fuse. What current tries to flow?',
     state: { V: 24, R: 24, meter: 'ammeter-parallel', ask: 'I', controls: [] },
     options: [
       { label: '240 A', right: true, why: 'Right. In the A socket the probes join through the meter\'s 0.1 Ω: 24 ÷ 0.1 = 240 A, 24 times its 10 A fuse.' },
@@ -758,7 +760,7 @@ const STEPS = [
       { label: '120 A', why: 'That is the 12 V battery\'s figure. This supply is 24 V, twice the push through the same 0.1 Ω, so twice the current.' },
       { label: '10 A, the most the fuse allows', why: 'A fuse does not hold the current to its rating. V ÷ R sets the current, and the fuse blows because that is far too much for it.' },
     ],
-    why: '1. Cover I, with only the meter\'s 0.1 Ω across the supply: I = 24 ÷ 0.1.\n2. Divide: I = 240 A.\nThat is 24 times the 10 A fuse, so it blows.',
+    why: '1. Cover I, with only the meter\'s 0.1 Ω across the supply: I = 24 ÷ 0.1.\n2. Divide: I = 240 A, 24 times the 10 A fuse, so it blows.',
     foot: 'Put the lead back in V straight after any current reading.' },
 ];
 

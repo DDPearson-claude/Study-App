@@ -1,0 +1,32 @@
+{
+ "issues": [
+  {
+   "path": "interactive.whatAmILookingAt",
+   "severity": "fix",
+   "problem": "Says the current arrows are the same length all the way round, false once the load is on (R_1 carries R_2's current plus the load's); also describes a Load switch, glow, a voltmeter per resistor and an ammeter \"in the loop\", none of which the network canvas draws.",
+   "now": "The network, set up as one loop. A battery on the left gives the supply. Two resistors sit one after the other on the top wire, R_1 then R_2, so the current has one path. An ammeter on the bottom wire reads the current from the battery. A voltmeter's probes go across each resistor in turn to read its share of the voltage. Each wire is coloured by its voltage level, with a key giving each level's volts: the wire from the battery's positive terminal to R_1 is at the full supply voltage, the wire between R_1 and R_2 at a level in between, and the wire back to the negative terminal at 0 V. Arrows on the wires show the current, longer for more. With one path, they are the same length all the way round.\n\nThe Supply slider runs from 0 V to 24 V in steps of 1 V, opening on 12 V. The R_1 and R_2 sliders each run from 1 Ω to 20 Ω in steps of 1 Ω, opening on 2 Ω and 4 Ω. A later step adds a 4 Ω load across R_2, from the middle wire to the 0 V wire, so R_2 and the load sit side by side.\n\nThe rule: the resistances add, R_T = R_1 + R_2. The current is the supply over the total, I = V ÷ R_T. Each resistor's share is that current times its own resistance, V = IR. At the opening settings R_T = 2 + 4 = 6 Ω, so I = 12 ÷ 6 = 2 A. R_1 takes 2 × 2 = 4 V and R_2 takes 2 × 4 = 8 V. The shares add up to the 12 V supply, and the middle wire sits at 8 V.\n\nTurn R_2 up to 10 Ω. The total is now 12 Ω, so the current falls to 1 A. R_2 takes 1 × 10 = 10 V and R_1 only 1 × 2 = 2 V. The bigger resistor takes the bigger share, and the two still add up to 12 V.\n\nNow set R_2 back to 4 Ω and add the load. Its current also has to come through R_1, so R_1 now carries more than R_2 does. The load and R_2 are equal and both sit across the middle wire and the 0 V wire, so at any voltage together they pass twice the current R_2 would pass alone, just as one 2 Ω would. The total falls to 2 + 2 = 4 Ω, the ammeter rises to 12 ÷ 4 = 3 A, split equally between R_2 and the load, R_1's share rises to 3 × 2 = 6 V, and the middle wire falls from 8 V to 6 V."
+  },
+  {
+   "path": "interactive.ignores",
+   "severity": "fix",
+   "problem": "Matches the canvas: one voltmeter on probes, wires coloured by voltage level rather than glowing.",
+   "now": "The wires are drawn perfect, with no resistance, so each wire sits at one voltage all along. A real cable has some resistance and takes its own small share. The battery holds its voltage whatever current it gives, where a real battery's voltage sags as the current rises. The meters are ideal: the voltmeter takes no current and the ammeter adds no resistance. The resistors keep their value as they warm. The colours show each wire's voltage level, not heat. The arrows show conventional current, from the positive terminal round to the negative. The electrons drift the other way."
+  },
+  {
+   "path": "analogy.breaks",
+   "severity": "fix",
+   "problem": "\"The shares shift\" is too absolute: if both narrow sections churn alike their pressure losses stay in the same ratio; the shares shift only when one section churns and the other does not, so \"can shift\".",
+   "now": "A narrow pipe's pressure loss keeps step with the flow only while the water runs smoothly. Push it hard enough to churn and the loss grows faster than the flow, so the shares can shift as the flow changes. A resistor's share stays in proportion to its resistance whatever the current."
+  },
+  {
+   "path": "interactive.numbers",
+   "severity": "note",
+   "problem": "For the card: the canvas ammeter has a 10 A fuse. At 24 V with R_1 = R_2 = 1 Ω the loop draws 12 A and the fuse blows. Show the current with arrows on that step, or keep the ranges below 10 A."
+  },
+  {
+   "path": "explain.text",
+   "severity": "note",
+   "problem": "Part 4 works the divider by the formula in four steps, then gives the one-step fraction shortcut as \"Quicker still\". CLAUDE.md asks for the easiest method first. It is acceptable because the fraction rule is stated first, but the shortcut could lead."
+  }
+ ]
+}

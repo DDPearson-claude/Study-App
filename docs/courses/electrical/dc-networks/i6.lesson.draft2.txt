@@ -1,0 +1,317 @@
+{
+  "iid": "i6",
+  "title": "DC fault finding",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the whole 12 V across one part, and 0 V across the rest, when you probe along a loop with a hidden open: no current flows, so only the gap drops volts.",
+    "title": "Find the hidden fault",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "The network, set up as the loop from Series circuits: a 12 V battery on the left, a switch, then R_1 = 2 Ω and R_2 = 4 Ω in series, joined by wires and terminals. An ammeter in the loop reads the current. A voltmeter's two probes can be put across any part: the switch, a resistor, a terminal or a length of wire. Each node glows by its voltage level, and arrows show the current, longer for more.\n\nA step can hide one fault: an open, a short across a part, or a high-resistance joint at a terminal. Move the probes from part to part and compare each reading with the healthy one.\n\nHealthy, the resistances add to 6 Ω, so I = 12 ÷ 6 = 2 A. R_1 drops 2 × 2 = 4 V and R_2 drops 2 × 4 = 8 V. The switch, terminals and wires drop 0 V, because they have no resistance.\n\nWith an open, no current flows, so each resistor drops 0 × R = 0 V. Every node on the positive side of the gap glows at 12 V and every node on the other side at 0 V. So the probes read 12 V across the gap and 0 V across everything else.\n\nWith a short across R_2, only R_1's 2 Ω is left, so I = 12 ÷ 2 = 6 A. R_1 drops the whole 12 V and R_2 reads 0 V.\n\nWith a 2 Ω joint at the terminal before R_2, the total is 8 Ω, so I = 12 ÷ 8 = 1.5 A. The joint drops 1.5 × 2 = 3 V, R_1 drops 3 V and R_2 drops 6 V. The joint turns 1.5 × 1.5 × 2 = 4.5 W into heat, by P = I²R.",
+    "ignores": "The battery is drawn holding 12 V whatever the current, where a real one sags by its lost volts, most of all into a short. The wires, terminals, switch and ammeter are drawn with no resistance, so a healthy one reads exactly 0 V where a real one reads a little. The voltmeter is ideal: it takes no current. The faults are clean: a real open can come and go, a short can have some resistance, and a joint's resistance can change as it heats. The resistors keep their value as they warm.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Battery voltage, in volts",
+        "value": 12,
+        "kind": "assumed"
+      },
+      {
+        "label": "R_1, in ohms",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "R_2, in ohms",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Healthy total resistance, in ohms",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Healthy current, in amps",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Healthy drop across R_1, in volts",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Healthy drop across R_2, in volts",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Healthy reading across a switch, terminal or wire, in volts",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "Open: current, in amps",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "Open: reading across the gap, in volts",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Short across R_2: total resistance, in ohms",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Short across R_2: current, in amps",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Short across R_2: drop across R_1, in volts",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Short: current compared with healthy, times",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: short across R_1, total resistance, in ohms",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: short across R_1, current, in amps",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: short across R_1, drop across R_2, in volts",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "High-resistance joint, in ohms",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Joint: total resistance, in ohms",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Joint: current, in amps",
+        "value": 1.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Joint: drop across the joint, in volts",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Joint: drop across R_1, in volts",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Joint: drop across R_2, in volts",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Joint: heat in the joint, in watts",
+        "value": 4.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Car wiring example: good connection, under, in volts",
+        "value": 0.4,
+        "kind": "constant",
+        "source": 18
+      },
+      {
+        "label": "Car wiring example: ideal connection, under, in volts",
+        "value": 0.1,
+        "kind": "constant",
+        "source": 18
+      },
+      {
+        "label": "Practice: relay coil supply, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: reading across the start button, in volts",
+        "value": 24,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: reading across the fuse, stop button and coil, in volts",
+        "value": 0,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A fault changes the current, and V = IR turns that change into a pattern of volts. Move a voltmeter part by part and the pattern tells you what the fault is and where it is.\n\n**1. Start from what a healthy circuit reads**\nHow do you know a reading is wrong? Know what right looks like first. Take the loop from Series circuits: 12 V across R_1 = 2 Ω and R_2 = 4 Ω. It carries 2 A, so R_1 drops 4 V and R_2 drops 8 V.\nKirchhoff's loop rule says the drops round a loop add up to the supply:[^45] 4 + 8 = 12 V. A closed switch, a fuse or a wire has next to no resistance. So by V = IR it drops next to nothing: while current flows, it should read close to 0 V.\nEach fault breaks this pattern in its own way.\n\n**2. An open circuit: the whole supply across the gap**\nWhat does the meter read when a wire breaks? With no path, no current flows. So every resistor drops I × R = 0 × R = 0 V.[^1] Its two ends sit at one voltage, as if it were wire. So every node on the battery's positive side of the break sits at 12 V, and every node on the other side at 0 V. The whole supply sits across the gap.[^2]\n1. Find the current: I = 0 A.\n2. Find the resistors' drops: V_1 = 0 × 2 = 0 V and V_2 = 0 × 4 = 0 V.\n3. Use the loop rule for the gap: 12 − 0 − 0 = 12 V.\nThe rule: the open is across the part that reads all or most of the supply.[^4] A switch that is on yet reads the full supply has contacts that are not making.[^49] On mains, that voltage across the open is a shock hazard.[^5]\n\n**3. A short: almost nothing across it**\nWhat if something bridges R_2? A short has zero or very low resistance.[^6] It joins R_2's two ends into one node, so a voltmeter across it reads very little.[^7] The loop has lost resistance, so the current rises through everything else.\n1. Add what is left: R_T = 2 + 0 = 2 Ω.\n2. Cover I in the triangle: I = 12 ÷ 2 = 6 A.\n3. Find R_1's drop: V_1 = 6 × 2 = 12 V.\n4. Find R_2's drop: V_2 = 6 × 0 = 0 V.\nThree times the current, and R_1 takes the whole supply. The rule: a short reads almost 0 V across itself, and the current rises.\nNow you: move the short across R_1 instead. You should get 3 A, with 12 V across R_2.\nShort the battery itself and little but its internal resistance holds the current back. Almost all of its EMF becomes lost volts, so no real battery holds its voltage into a short.[^75]\n\n**4. A high-resistance joint: volts where there should be none**\nWhy would a load run dim when the circuit passed its continuity test? A loose or corroded joint adds resistance in series. With no current it drops nothing, so it can hide until the circuit is under load.[^10] Once current flows, it takes its share of the supply,[^13] and the load gets less.\nThe rule: volts across a joint that carries current mean resistance there. Say a terminal before R_2 goes bad at 2 Ω.\n1. Add it in: R_T = 2 + 2 + 4 = 8 Ω.\n2. Cover I: I = 12 ÷ 8 = 1.5 A.\n3. Find the joint's drop: V = 1.5 × 2 = 3 V.\n4. Find R_2's drop: V_2 = 1.5 × 4 = 6 V, not 8 V.\nYou never need the joint's own resistance: its volts give it away. Poor joints can also get hot.[^17] P = I²R says why: the joint's heat is the current squared times its resistance, 1.5 × 1.5 × 2 = 4.5 W, all in one small spot.\n\n**5. Find it in steps**\nWhere do you start? Switch on, because a volt drop shows only while current flows.[^14] Then work from the supply along the circuit.\n1. Read the supply on load. A battery can read its full EMF with no current drawn, even run down.[^55]\n2. Predict the healthy reading across each part.\n3. Probe across half the circuit first. The half with the odd reading holds the fault.\n4. Read the pattern: the full supply across a part, an open; almost none across a load while the current rises, a short; a few volts across a joint, switch or fuse, high resistance.\n5. Move to smaller sections, such as a fuse, a switch, a terminal or a splice, until the drop is isolated.[^16]\nOne catch: an open branch in a parallel group does not show on a voltmeter, as every branch still reads the group's voltage.[^9] Only its current and the total change.[^8]\n\n**With the circuit on, compare each part's volts with a healthy reading: the full supply across one part marks an open, almost none across a load while the current rises marks a short, and volts across a joint mark high resistance.**"
+  },
+  "analogy": {
+    "text": "Picture a hydraulic line driven round by a pump, with pressure gauges you can fit either side of any valve or fitting. Pressure is the voltage and flow is the current, as in the water pipe. Shut a valve and the flow stops: the pump's whole pressure sits across that valve, and every open fitting shows no difference across it. Bypass a section and it shows next to no difference, while the flow everywhere else rises. A partly blocked strainer shows a pressure drop only while oil flows through it.",
+    "breaks": "A pipe gauge reads against the air outside, at one point. A voltmeter reads only the difference between its two probes, so you put one each side of the part. And a burst pipe loses oil from the system, where a short loses no charge: every amp still flows back to the battery."
+  },
+  "practice": {
+    "text": "- Safety first. A voltage test is done live, so follow your live-testing rules, with a meter and probes rated for the circuit. The open carries the full supply voltage, a shock hazard on mains.[^5]\n- Read the supply on load. A battery can read its full EMF with no current drawn, even when run down.[^55]\n- Predict what a healthy circuit reads across each part.\n- Switch on, so current flows wherever it can. No current, no volt drop.[^11]\n- Probe across each part in turn from the supply onwards, or across half the circuit first.\n- Read the pattern. The full supply across one part: an open there. Almost 0 V across a load while current flows: a short there. Volts across a joint, switch or fuse that should pass current freely: high resistance there.\n- Narrow it down to smaller sections, such as a fuse, a breaker, a switch, a conductor, a terminal or a splice, until the drop is isolated.[^16]\n- Isolate before you repair, then test again on load.\n\n**Rules of thumb:** A part that should pass current freely, such as a closed switch, a fuse, a terminal or a length of wire, reads close to 0 V while current flows. With an open somewhere, every other part reads 0 V, so a 0 V reading proves nothing on its own. In car wiring, for example, a good connection drops less than 0.4 V, ideally less than 0.1 V.[^18] That is a figure from car work, not a BS 7671 limit. A poor joint can hide until the circuit is under load.[^10] Multi-strand wire can pass a continuity test yet drop too much once current flows.[^15]\n\n**Worked example:** say a 24 V DC relay coil will not pull in. Its circuit runs from the supply through a fuse, a stop button and a start button to the coil, and back. Hold the start button in and read across each part.\n1. Read the supply: 24 V. The supply is there.\n2. Read the fuse: 0 V. Not proof yet: with an open anywhere, it would read 0 V.\n3. Read the stop button: 0 V.\n4. Read the start button, held in: 24 V.\n5. Read the coil: 0 V.\nThe whole supply sits across the start button while it is held closed, so its contacts are not making.[^49] Isolate, repair or replace the button, then test again.\n\n**Common mistakes**\n- Hunting a high-resistance joint with the circuit off. No current, no drop, so it hides.[^14]\n- Calling a part good because it reads 0 V while no current flows.\n- Using volts to find an open branch in a parallel group. Every branch still reads the same voltage,[^9] so check the branch currents.\n- Treating a car figure such as 0.4 V as a limit for an installation.\n- Forgetting that the open has the full supply across it."
+  },
+  "practiceSkills": [
+    "ee-fault"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Voltage Tests – Multimeters 101: Basic Operation, Care and Maintenance and Advanced Troubleshooting for the Skilled Trades",
+      "url": "https://ecampusontario.pressbooks.pub/multimeters101/chapter/voltage-drops-in-series-circuits",
+      "quote": "If there is no current flow, the voltage drop across each of the resistive elements is zero (since E = I × R)."
+    },
+    {
+      "n": 2,
+      "title": "Voltage Tests – Multimeters 101: Basic Operation, Care and Maintenance and Advanced Troubleshooting for the Skilled Trades",
+      "url": "https://ecampusontario.pressbooks.pub/multimeters101/chapter/voltage-drops-in-series-circuits",
+      "quote": "However, the potential difference of the source still exists across the open. If a voltmeter is connected across the open, the reading is the same as if it were connected directly across the terminals of the supply source."
+    },
+    {
+      "n": 4,
+      "title": "Troubleshooting Series and Parallel Circuits | Series And Parallel Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-5/component-failure-analysis",
+      "quote": "Using a voltmeter, we could find the component or section of the circuit that has all or most of the voltage dropped across it; this will be the location of the open circuit."
+    },
+    {
+      "n": 5,
+      "title": "Voltage Tests – Multimeters 101: Basic Operation, Care and Maintenance and Advanced Troubleshooting for the Skilled Trades",
+      "url": "https://ecampusontario.pressbooks.pub/multimeters101/chapter/voltage-drops-in-series-circuits",
+      "quote": "Since the source voltage still exists across the opening in a series circuit, this represents a shock hazard."
+    },
+    {
+      "n": 6,
+      "title": "Troubleshooting Open and Shorted Series Circuits - Circuit Troubleshooting Video Lecture",
+      "url": "https://www.allaboutcircuits.com/video-lectures/troubleshooting-series-circuits",
+      "quote": "A short is characterized by having a zero resistance or very low resistance."
+    },
+    {
+      "n": 7,
+      "title": "Troubleshooting Series and Parallel Circuits | Series And Parallel Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-5/component-failure-analysis",
+      "quote": "Measuring the voltage across each component can help identify the short's location. The short-circuited component will have a very low voltage drop across it."
+    },
+    {
+      "n": 8,
+      "title": "Troubleshooting Series and Parallel Circuits | Series And Parallel Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-5/component-failure-analysis",
+      "quote": "Notice that in this parallel circuit, an open branch only affects the current through that branch and the circuit’s total current."
+    },
+    {
+      "n": 9,
+      "title": "Troubleshooting Series and Parallel Circuits | Series And Parallel Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-5/component-failure-analysis",
+      "quote": "The total voltage of 9 V is shared equally across all components in a parallel circuit and will be the same for all resistors."
+    },
+    {
+      "n": 10,
+      "title": "97-20-01TT Voltage Drop Testing Procedures",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10174460-0001.pdf",
+      "quote": "sometimes a resistance is not evident (not measureable) unless the circuit is placed under load."
+    },
+    {
+      "n": 11,
+      "title": "How to Measure Voltage Drop - The American Boat & Yacht Council",
+      "url": "https://abycinc.org/how-to-measure-voltage-drop",
+      "quote": "Voltage drop testing should be performed while the circuit is operating. Remember, if there is no current, there is no voltage drop."
+    },
+    {
+      "n": 13,
+      "title": "Voltage Drop Testing",
+      "url": "https://www.alldata.com/sites/default/files/file-attachments/voltage_drop__test_122718.pdf",
+      "quote": "Voltage drop is defined as the loss of voltage caused by the flow of current through resistance."
+    },
+    {
+      "n": 14,
+      "title": "Voltage Drop Testing",
+      "url": "https://www.alldata.com/sites/default/files/file-attachments/voltage_drop__test_122718.pdf",
+      "quote": "Whenever checking voltage drop, current must be flowing in the circuit."
+    },
+    {
+      "n": 15,
+      "title": "Voltage Drop Testing",
+      "url": "https://www.alldata.com/sites/default/files/file-attachments/voltage_drop__test_122718.pdf",
+      "quote": "Multi-strand wires may test good for continuity (ohms) but, due to the rise in resistance when current flows, can have an excessive voltage drop."
+    },
+    {
+      "n": 16,
+      "title": "How to Measure Voltage Drop - The American Boat & Yacht Council",
+      "url": "https://abycinc.org/how-to-measure-voltage-drop",
+      "quote": "test smaller sections; across a fuse, breaker, switch, conductor, terminal, splice, or connector; until the excessive drop is isolated."
+    },
+    {
+      "n": 17,
+      "title": "How to Measure Voltage Drop - The American Boat & Yacht Council",
+      "url": "https://abycinc.org/how-to-measure-voltage-drop",
+      "quote": "Loose, corroded, or poorly made connections can create significant voltage loss and may also generate heat."
+    },
+    {
+      "n": 18,
+      "title": "Voltage Drop Testing - AA1Car",
+      "url": "https://www.aa1car.com/library/voltage_drop_testing.htm",
+      "quote": "If a connection is good, you should find little or no voltage drop and see less than 0.4 volts for most connections, and ideally less than 0.1 volts."
+    },
+    {
+      "n": 45,
+      "title": "21.3 Kirchhoff’s Rules - College Physics | OpenStax",
+      "url": "https://openstax.org/books/college-physics/pages/21-3-kirchhoffs-rules",
+      "quote": "which means the emf equals the sum of the (voltage) drops in the loop."
+    },
+    {
+      "n": 49,
+      "title": "13.4.2: Troubleshooting principles",
+      "url": "https://workforce.libretexts.org/Courses/Sacramento_City_College/MET_256_-_Fundamentals_of_Instruments_and_Electricity_(Gentry)/13%3A_Electrical_Meters/13.04%3A_Use_meters_to_analyze_simple_circuits/13.4.02%3A_Troubleshooting_principles",
+      "quote": "If you measure a voltage across a switch, the switch is open."
+    },
+    {
+      "n": 55,
+      "title": "21.2 Electromotive Force: Terminal Voltage - College Physics 2e | OpenStax",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-2-electromotive-force-terminal-voltage",
+      "quote": "However, if the device’s output voltage can be measured without drawing current, then output voltage will equal emf (even for a very depleted battery)."
+    },
+    {
+      "n": 75,
+      "title": "Troubleshooting Series and Parallel Circuits | Series And Parallel Circuits | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-5/component-failure-analysis",
+      "quote": "Even if the short has a small amount of resistance (as opposed to absolutely zero resistance), no real voltage source could arbitrarily supply a huge overload current and maintain the steady voltage simultaneously."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

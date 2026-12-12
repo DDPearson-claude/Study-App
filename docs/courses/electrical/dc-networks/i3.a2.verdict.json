@@ -1,0 +1,340 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Series: 4 Ω + 8 Ω on 12 V make 12 Ω (more than the largest), 1 A flows, and the divider puts 12 × 8 ÷ 12 = 8 V across R2",
+        "ok": true
+      },
+      {
+        "label": "Parallel: 6 Ω and 3 Ω on 12 V take 2 A + 4 A = 6 A, product over sum gives 18 ÷ 9 = 2 Ω (less than the smallest), and a third branch lowers it",
+        "ok": true
+      },
+      {
+        "label": "Series-parallel: 4 Ω + (8 Ω ∥ 8 Ω) = 8 Ω takes 1.5 A from 12 V; 0.75 A in each branch adds back to 1.5 A (KCL), and 6 V + 6 V make the 12 V (KVL)",
+        "ok": true
+      },
+      {
+        "label": "A 12 V cell with r = 1 Ω into 5 Ω: 2 A, terminal p.d. 12 − 2 × 1 = 10 V; open, it reads the full 12 V; at R = r the load gets E² ÷ 4r = 36 W and the cell heats as much",
+        "ok": true
+      },
+      {
+        "label": "Faults on 4 Ω + 8 Ω at 12 V: R2 open stops the current and puts all 12 V across the gap; R2 shorted reads 0 V and lets 3 A through; a 1 Ω joint drops 12 × 1 ÷ 13 = 0.923 V; an ammeter never reads past its 10 A fuse",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "V",
+      "cells",
+      "R1",
+      "R2",
+      "R3",
+      "n",
+      "branches",
+      "reduce",
+      "across",
+      "sw",
+      "reveal",
+      "E",
+      "r",
+      "RL"
+    ],
+    "readouts": [
+      "RT",
+      "Rpair",
+      "I",
+      "Vout",
+      "lost",
+      "P",
+      "Pr"
+    ],
+    "outputs": [
+      "Vs",
+      "I",
+      "RT",
+      "Rpair",
+      "blown",
+      "I1",
+      "V1",
+      "I2",
+      "V2",
+      "I3",
+      "V3",
+      "VJ",
+      "VS",
+      "Vm",
+      "Vout",
+      "Vt",
+      "lost",
+      "P",
+      "Pr"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "steps": [
+          "Fold it into one",
+          "Colour the nodes",
+          "In series, or not?",
+          "Shrink the pair",
+          "Now you: a new pair",
+          "What the supply sees",
+          "Now you: the supply current",
+          "Expand back out",
+          "Now you: expand yours",
+          "Change one part",
+          "Every reading moves"
+        ],
+        "value": 0
+      },
+      {
+        "id": "V",
+        "kind": "control",
+        "label": "Supply voltage V",
+        "min": 0,
+        "max": 24,
+        "step": 0.5,
+        "log": false,
+        "value": 24,
+        "shown": false
+      },
+      {
+        "id": "cells",
+        "kind": "control",
+        "label": "Cells in series",
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "log": false,
+        "value": 1,
+        "shown": false
+      },
+      {
+        "id": "R1",
+        "kind": "control",
+        "label": "Resistor R1",
+        "min": 1,
+        "max": 14,
+        "step": 1,
+        "log": false,
+        "value": 2,
+        "shown": false
+      },
+      {
+        "id": "R2",
+        "kind": "control",
+        "label": "Resistor R2",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "log": false,
+        "value": 18,
+        "shown": false
+      },
+      {
+        "id": "R3",
+        "kind": "control",
+        "label": "Resistor R3",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "log": false,
+        "value": 9,
+        "shown": false
+      },
+      {
+        "id": "n",
+        "kind": "choice",
+        "label": "Resistors in series",
+        "options": [
+          2,
+          3
+        ],
+        "labels": [
+          "Two",
+          "Three"
+        ],
+        "value": 2,
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "branches",
+        "kind": "choice",
+        "label": "Branches in parallel",
+        "options": [
+          1,
+          2,
+          3
+        ],
+        "labels": [
+          "One",
+          "Two",
+          "Three"
+        ],
+        "value": 2,
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "reduce",
+        "kind": "choice",
+        "label": "Reduce the network",
+        "options": [
+          0,
+          1,
+          2
+        ],
+        "labels": [
+          "As built",
+          "Pair combined",
+          "One resistor"
+        ],
+        "value": 0,
+        "index": 0,
+        "shown": true
+      },
+      {
+        "id": "across",
+        "kind": "choice",
+        "label": "Voltmeter across",
+        "options": [
+          "supply",
+          "R1",
+          "R2",
+          "R3",
+          "S",
+          "J"
+        ],
+        "labels": [
+          "Supply",
+          "R1",
+          "R2",
+          "R3",
+          "Switch",
+          "Joint"
+        ],
+        "value": "supply",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "sw",
+        "kind": "toggle",
+        "label": "Switch closed",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "reveal",
+        "kind": "toggle",
+        "label": "Show the fault",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "E",
+        "kind": "control",
+        "label": "EMF E",
+        "min": 1,
+        "max": 24,
+        "step": 0.5,
+        "log": false,
+        "value": 12,
+        "shown": false
+      },
+      {
+        "id": "r",
+        "kind": "control",
+        "label": "Internal resistance r",
+        "min": 0.1,
+        "max": 5,
+        "step": 0.1,
+        "log": false,
+        "value": 1,
+        "shown": false
+      },
+      {
+        "id": "RL",
+        "kind": "control",
+        "label": "Load resistance R",
+        "min": 0.5,
+        "max": 20,
+        "step": 0.5,
+        "log": false,
+        "value": 5,
+        "shown": false
+      }
+    ],
+    "actions": [],
+    "answers": [
+      {
+        "id": "kc5",
+        "answer": 4,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc7",
+        "answer": 4,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc9",
+        "answer": 0.8,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc11",
+        "answer": 1,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

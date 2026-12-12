@@ -1,0 +1,45 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "practice",
+   "problem": "The Practice tab drills nothing this lesson teaches. Its one skill, trig-wave, writes every wave as v = Vp sin(2π × f t) and asks for a frequency, a period in ms (level 2, the default: every problem), v at a time with the calculator in RAD, or the time v first reaches a value by inverse sine (level 3). Frequency, period and ωt in radians are lesson 2; inverse sine is never taught in this module. None of the problems practises this lesson's own rule, v = Vmax × sin θ with θ counted from face-on in degrees. Dan finishes the card and is asked 'Find its period in milliseconds' before he has met a period.",
+   "fix": "Main session (app/src/js/56-drill.js is outside $D): add a skill 'ee-coil', 'The turning coil', hint formula 'v = Vmax × sin θ, θ counted from face-on, calculator in degrees'. Level 1: Vmax from [10, 12, 24, 50, 100], θ from [30, 90, 150, 210, 270, 330]: 'A coil peaking at 50 V is 150° past face-on. What is its EMF?'. Level 2: θ any multiple of 5° from 5° to 355°, answer to 2 dp, minus answers allowed (keys: [MINUS]). Level 3: the angle given in words, 'N° short of face-on' (θ = 360° − N or 180° − N) or 'N° past edge-on' (θ = 90° + N or 270° + N), so θ must be found first. Working, as the card does it: '1. Put in the numbers: v = 50 × sin 150°.', '2. Find the sine, calculator in degrees: v = 50 × 0.5.', '3. Multiply: v = 25 V.' (level 3 starts with 'Count θ from face-on: θ = 360° − 30° = 330°.'). Set i1 practiceSkills to ['ee-coil'] and add 'ee-coil' to the 'ee-m4' set list; trig-wave moves to lesson 2 (see i2.review.json)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11])",
+   "problem": "The answer is in view beside the question. The step is section 6, and explanation part 6's 'Now you' works the same coil at 210°, 30° past face-on: 10 × sin 210° = 10 × −0.5 = −5 V. This question, 330°, 30° short of face-on, has the same sine and the same answer, −5 V, so he can copy the figure instead of working it.",
+   "fix": "Ask at 300°. task: 'Now the coil is at 300°, 60° short of face-on. What is its EMF?' answer: {value: -8.66, unit: 'V', decimals: 2, accept: [-8.7], slips: [{value: 8.66, why: 'That has the right size but the wrong way. Past 180° the coil has passed face-on, so the push runs the other way: sin 300° is −0.866, not 0.866.'}, {value: -5, why: 'That counts the angle from edge-on: 300° is 30° past edge-on, and sin 30° is 0.5. The rule counts θ from face-on: θ = 300°, and sin 300° = −0.866.'}, {value: 0, why: 'Zero comes exactly face-on, at 360°. 60° short of it, the flux is still changing fast, so there is still a big push.'}, {value: -10, why: 'That is the peak the other way, which comes edge-on at 270°. 30° further on, the EMF has eased back a little.'}]}. hint: 'Use v = Vmax × sin θ with θ = 300°, calculator in degrees. Past 180° the push runs the other way, so expect a minus.' why: '1. Put in the numbers: v = 10 × sin 300°.\\n2. Find the sine: v = 10 × −0.866.\\n3. Multiply: v = **−8.66 V**.\\nThe same size as at 60°, pushing the other way.' state: {deg: 300, angle: true, traces: 'emf', ask: 'v', controls: []}. In interactive.numbers replace the 330° card-question entries (330, sin 330° = −0.5, −5 V, and the slip 'Card question slip: 10 × sin 60°' 8.66) with: 'Card question: angle 60° short of face-on, in degrees' 300 (assumed), 'sin 300°' −0.866 (constant), 'Card question: EMF at 300°, in volts' −8.66 (computed), 'Card question slip: 10 × sin 30°, in volts' 5 (computed)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11]), slip -8.66",
+   "problem": "Only if the 330° question is kept. The slip's why, 'That counts 30° from edge-on, as sin 60°', is hard to follow: the coil is 60° from edge-on, not 30°.",
+   "fix": "why: 'That treats the 30° as counted from edge-on, so it uses sin 60°. The rule counts θ from face-on: θ = 330°, and sin 330° = −0.5.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10])",
+   "problem": "The text opens 'Put it together.' right under the heading 'Put it together', so he reads the same words twice.",
+   "fix": "text: 'As the coil turns, the flux through it swings from most, to none, to most the other way. The EMF follows how fast it changes: zero face-on, a peak edge-on, reversing every half turn.\\n\\nOne turn draws one cycle of a sine wave: `v = Vmax × sin θ`.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "'Spin speed, in turns each second' (1) is marked kind 'control', but this lesson has no speed control: the coil always spins at one turn a second.",
+   "fix": "Change its kind to 'assumed'."
+  }
+ ],
+ "summary": "A strong first lesson. The flux trace, its amber slope line and the EMF trace under it show the cause: the EMF is tallest where the flux is changing fastest. The lamp and the dot and cross marks make the reversal every half turn visible, and the push marks are right by Fleming's right-hand rule (ringed wire on the left at 90° shows out of the page as it moves down). Each step opens on an everyday question, holds one idea, and the worked steps rewrite the expression each time. The steps follow the explanation's parts 1 to 6 in order. Every wrong option names its own slip, the card's words are all backed by the verified lesson and research.json, and every card is under 650 px (tallest 639 px, step 5 after Why?). The one blocking fault is outside the card: the Practice tab's trig-wave drills ask for periods, frequencies and radians that this lesson never teaches, and none practise its own rule. Polish: the last question's answer, −5 V, sits worked in the panel beside it (210°), and a few small wording and number-kind fixes. No 60 Hz claim in this lesson."
+}

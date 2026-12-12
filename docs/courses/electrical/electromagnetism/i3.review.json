@@ -1,0 +1,45 @@
+{
+ "scores": {
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 3,
+  "pleasure": 3,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card steps 1 to 11 wherever l appears (STEPS[4], [5], [6], [7], [9]); canvas/field.js force view",
+   "problem": "Length l and current I look the same, and this lesson's rule puts them side by side. In the card's font (system-ui) capital I and lowercase l are the same bar, so the sheet shows: the step 5 title 'How big: F = BII', the rule `F = BIl` as 'F = BII', and the canvas rule 'F = B × I × I'. The end-view label reads 'B = 0.50 T, I = 4.0 A, I = 0.20 m', and the slider 'Length in the field I'. The worked step reads 'B = 0.5 T, I = 4 A, I = 0.2 m'. The slip reads 'That is B × I, without the current'. The footnote reads 'I in amps and I in metres'. The synthesis reads 'Double any one of B, I or I'.",
+   "fix": "Apply the canvas/field.css font rule from i2's first finding (`.kc .kc-f, #scene .trule, #scene .tl { font-family: var(--k-mono); }`), then: 1. field.js: control label 'Length in the field l' becomes 'Length in the field'. 2. field.js drawForce: delete `if (!plan && !shownCtl('lw')) giv.push('l = ' + …)`, since the end view cannot show the length. The plan view's strip label pill(lab, cx2, 326, …, 'tn') takes class 'tn tl'. 3. Step 5 (STEPS[4]) name: 'How big is the push?'. Text: '…The length `l` counts only the wire inside the field.…'. 4. Step 6 (STEPS[5]) why line 1: '1. Write the rule: `F = BIl`.' 5. Step 7 (STEPS[6]) worked lines: '1. Check the units: B = 0.5 T, current `I` = 4 A, length `l` = 0.2 m.\\n2. Put them in: `F = BIl` = 0.5 × 4 × 0.2.' 6. Step 8 (STEPS[7]) slips: 3: 'That is B times the current, without the length. Only the wire inside the field is pushed, so multiply by the length `l` too: `F = B × I × l`.' 0.18: 'That is B times the length, without the current. The push grows with the current, so multiply by `I` too: `F = B × I × l`.' 1.5: 'That is the current times the length, without the field. The push grows with B, so multiply by 0.6 too: `F = B × I × l`.' Hint: 'Multiply all three: `F = B × I × l`.' Why line 1: '1. Put them in: `F = BIl` = 0.6 × 5 × 0.3.' Foot (plain text): 'Field in tesla, current in amps and length in metres give the force in newtons.' 7. Step 10 (STEPS[9]) text: '`F = BIl` gives the size. Double the field, the current or the length and the force doubles.…'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 7 'A force sum' (STEPS[6]); explain part 4; interactive.numbers",
+   "problem": "The worked example does not fit the earlier one. 'Remember the DC motor’s field pole at 0.5 T? Say a conductor crosses it at 90°, with 0.2 m inside.' That pole, in i1's worked example (card step 9 and explanation part 5), has a face 50 mm by 80 mm. A conductor across it can have at most 80 mm inside the field, not 200 mm. An electrician who remembers the pole will catch it. The same sentence is in the verified lesson's explanation part 4.",
+   "fix": "Card text: 'Say a conductor crosses a 0.5 T field at 90°, with 0.2 m of it inside the field, carrying 4 A. Find the force. You don’t need any area: B already says how strong the field is.\\n1. …' (worked lines as in the l/I finding). Explain part 4, first sentences: 'Say one conductor lies across a 0.5 T field at 90°, with 0.2 m of it inside, carrying 4 A. Find the force. You do not need the flux or any area: B already says how strong the field is.' interactive.numbers: label 'Worked example: flux density, from the DC motor pole, in tesla' becomes 'Worked example: flux density, in tesla'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 'How big: F = BIl' (STEPS[4]) text",
+   "problem": "'Predict first: … should each push harder. They do, each in proportion.' The prediction is answered in the next three words, so there is nothing to predict.",
+   "fix": "'How big is the push? More field, more current or more wire in the field each push harder, each in proportion.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 'A new way round' (STEPS[3]); canvas/field.js drawForce",
+   "problem": "This question is for Fleming's left hand, but the frozen picture already shows the lines bunched below the wire. From step 2 Dan reads that as 'pushed up', so he need not use his hand. It is not a label, and both methods agree, so it is minor.",
+   "fix": "In drawForce, while ask === 'fdir' and s.fleming, draw the poles' field without the wire's own rings (straight lines), and bend them once answered. Or leave it and add to the why: 'The bunched lines below the wire agree.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 'Now you: the force' (STEPS[7]) task; card step 11 'The loop’s two sides' (STEPS[10]) foot",
+   "problem": "Step 8's task starts 'Now you.' under the title 'Now you: the force'. Step 11's footnote repeats step 9's text word for word: 'A motor puts many conductors in the field, and their pushes add.'",
+   "fix": "Step 8 task: 'Say 0.3 m of a conductor lies across a 0.6 T field at 90°, carrying 5 A. What is the force on it?' Step 11 foot: 'The picture shows this side only; the other side sits in the same field, its current going back in.'"
+  }
+ ],
+ "summary": "The motor effect lands well. The end view shows the cause: the wire's rings bunch the field on one side and thin it on the other. The force arrow points from the bunched side, and Fleming's left hand (First finger Field, seCond Current, thuMb Motion) agrees on every step. Checked with F = Il × B: north left with current out gives up; north right with current out gives down (steps 2 and 11); north right with current in gives up (step 4); in the plan view the force on the strip is up. F = BIl is a rule and the card says why it has no triangle. Every figure checks: 0.4 N, 8 A on 0.1 m still 0.4 N, 0.9 N, and the slips 3, 0.18 and 1.5. The catapult comparison is backed by its breaks footnote. Every step is at most 639 px tall, and the Fleming label clash the builder noted never shows here. Two blocking faults. First, l and I look the same in the card's font, which is worst in this lesson ('F = BII', 'I = 4 A, I = 0.2 m', 'That is B × I, without the current'). Second, the worked example puts 0.2 m of conductor inside i1's 50 by 80 mm pole face; the verified explanation part 4 has the same fault. Polish: the 'Predict first' that answers itself, the hand question the bent lines already answer, a 'Now you' said twice, and a repeated footnote."
+}

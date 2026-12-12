@@ -1,0 +1,81 @@
+{
+ "scores": {
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "polish",
+   "where": "card step 1 (canvas/transient.js)",
+   "problem": "Dan first sees the graph on a question step. It already carries the 1τ and 5τ marks with 63.2% and 99.3%, two screens before τ (part 2) and 63.2% (part 3) are taught. He meets unexplained symbols mid-question, which breaks intuition before algebra and the order of the explanation's parts.",
+   "fix": "canvas/transient.js: add a curve-view state key `marks: false`. In drawCurves, skip the guide lines, τ labels, dots and % pills when S().marks === false. Set `marks: false` on this step. Task: 'The graph plots this circuit charging: the capacitor's voltage against time. When the capacitor has charged to 9 V, what current flows?'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (canvas/transient.js)",
+   "problem": "This is the builder's note, checked with an R sweep (shots/i7-review-rsweep.png). Below about 5 kΩ the teal current curve strikes through the '1τ' label: plainly at 4.7 kΩ and 2.2 kΩ, and through the 63.2% area below 1 kΩ. The labels stay readable, and it happens only when Dan drags R down on this one explore step, so it is not blocking.",
+   "fix": "In drawCurves give the τ labels the same background as the % labels, so the curve passes behind them: replace `add(lab, 'text', { class: 'tb', x: r1(xm + (right ? -5 : 5)), y: GB.y1 - 8, 'text-anchor': right ? 'end' : 'start' }, m[0] === 1 ? '1τ' : '5τ')` with `pill(lab, r1(xm + (right ? -5 : 5)), GB.y1 - 8, m[0] === 1 ? '1τ' : '5τ', 'tb', right ? 'end' : 'start')`."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (canvas/transient.js)",
+   "problem": "The ? box for the τ question sits at the top centre of the graph, right on the 1 A current plateau. The curve runs into the box as if the answer were read there.",
+   "fix": "In drawCurves place the τ ask box at mid-height for an RL charge: `askTag(lab, (GB.x0 + GB.x1) / 2, RL && EV.mode === 'charge' ? (GB.y0 + GB.y1) / 2 : GB.y0 + 24, 52, '?', 32)`. Steps 6 and 11 are unchanged."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6",
+   "problem": "Slip 0.068's why says 'That divides R by C, or slips a rung too far.' The second half is false: a rung too far gives 0.00068 s. 0.068 is 6.8 ÷ 100.",
+   "fix": "{ value: 0.068, why: 'That divides 6.8 by 100. The rule multiplies: τ = R × C = 6.8 kΩ × 100 µF = 680 ms, which is 0.68 s.' }"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7",
+   "problem": "The coil's causal chain skips its key link. The card puts all 24 V across the coil 'and the current climbs at its fastest', but never says why. The reason is that the coil's back-EMF is bigger the faster its current changes, which Dan learned in i5 as e = L × ΔI ÷ Δt. The lesson's part 5 opens with that reminder.",
+   "fix": "Text: 'What changes with a coil? Remember its back-EMF: the faster the current changes, the bigger it is. At switch-on no current flows yet, so the resistor drops nothing. All 24 V sits across the coil, so the current climbs at its fastest. As it grows, the resistor takes more, the coil less, and the climb slows.\\n\\nThe rule: `τ = L ÷ R`, henries over ohms, in seconds. A bigger L slows it.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11",
+   "problem": "A safety wording point. The lesson's practice says to work out five τ and 'wait at least that long'. The card asks 'How long should you wait' and answers a flat 4 s. The sequence after it is right: measure, discharge what is left, prove dead, check again. Only the 'at least' is lost.",
+   "fix": "Task: 'The supply is isolated. A 20 kΩ bleeder resistor drains a 40 µF capacitor from 12 V. At least how long should you wait before you measure it?' Why, line 2: '2. Times by five: 5 × 0.8 = **4 s**, the least you should wait.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4",
+   "problem": "'What does it read after one τ?' The graph view has no meter, so there is nothing to read.",
+   "fix": "Task: 'The capacitor is full at 12 V. You switch it to discharge through the resistor. What is its voltage after one τ?'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 5, 6 and 11",
+   "problem": "Step 2 says τ = RC 'works as a triangle', but every worked line after it says 'Write the rule: τ = R × C', so the triangle is never used. The canvas cannot draw it on the graph view, which is acceptable, so it should be used in words where τ is worked. The ee-tau drill already says 'Cover τ in the triangle. R and C sit side by side, so multiply'.",
+   "fix": "Step 5 text line 1 and step 6 why line 1: '1. Cover τ, side by side means multiply: τ = R × C.' Step 6 hint: 'Cover τ: R and C side by side, so multiply. kΩ times µF gives ms.' Step 11 why line 1: '1. Cover τ and multiply: 20 kΩ × 40 µF = 800 ms = 0.8 s.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9",
+   "problem": "The why works τ in seconds, 0.083 s, before turning it into ms. If Dan types 0.083 in the ms box he gets a bare 'wrong'.",
+   "fix": "Add slip { value: 0.083, why: 'That is τ in seconds. The box is in ms: down a rung, × 1000, gives 83 ms.' }"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "'…on a log scale, opening on 10 kΩ, so one slider serves the 48 Ω winding too' reads as if Dan drags R on the coil steps. He drags it only on the τ = RC step (card step 2). The coil steps set it themselves and show no R slider.",
+   "fix": "Replace that sentence with: 'The Resistance R slider, on the τ = RC step, runs from 10 Ω to 20 kΩ on a log scale, opening on 10 kΩ. Its range reaches down so the coil steps can set the 48 Ω and 24 Ω windings.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "The ee-tau drill's coil lines say 'Cover τ in the triangle. L sits over R, so divide', which refers to an L-τ-R triangle the lesson and card never show. Its hint also says 'After 5τ: fully charged', where the lesson says more than 99%, call it finished.",
+   "fix": "In app/src/js/56-drill.js ee-tau (used only by Module 3): set coverLR to 'Divide the inductance by the resistance: τ = L ' + DIV + ' R.' In the hint, change 'After 5τ: fully charged' to 'After 5τ: more than 99%, call it done'. The alternative is to teach the triangle, L on top with τ and R side by side, in card step 7 and explain part 5."
+  }
+ ],
+ "summary": "A strong transients lesson. Step numbers here are STEPS indexes, as the sheet captions show them; Dan sees index + 1. Step 0 draws the VIR triangle with I covered on the plates. The graph steps then show the voltage and current together, so the falling current visibly comes from the shrinking gap. 63.2% at one τ and 'more than 99%, call it finished' at five τ follow the cited sources. Every figure on the card checks: 1.2 mA, 0.3 mA, 86.5%, 4.4 V, 7.58 V, 0.68 s, 42 ms, 0.21 s, 83 ms, 4 s. No calculus. Cards are at most 545 px tall. Safety on step 11 keeps the lesson's sequence: isolated, wait five τ, measure, discharge what is left with proper equipment, prove dead, check again. Its footnote, 'Five τ leaves under 1%, and 1% of a high voltage can still hurt', matches the practice text. Only the lesson's 'at least' is lost, a polish fix. Builder notes: (1) A 5 s capacitor axis is right: at 10 kΩ, 5τ lands on the axis end, and at 20 kΩ the 1τ mark moves to 2 s as the text says. (2) The 10 Ω to 20 kΩ log R slider is an acceptable trade. A kit slider's range is fixed at mount and the coil steps need 48 Ω and 24 Ω. Dan drags it only on step 2, where the left of the travel draws a near-instant curve that still says 'smaller R, faster'; 20 kΩ is reachable at the right end. interactive.whatAmILookingAt is reworded so it does not suggest a coil R slider. (3) L from 1.5 H is right: 1.5 to 4 H gives τ from 31 to 83 ms with both marks on the 500 ms axis, while at 0.5 H the 5τ mark would be dropped. (4) Below about 5 kΩ on step 2 the current curve crosses '1τ'. This is polish, not blocking: the labels stay legible, and pill backgrounds fix it. (5) 'Cover I' and 'cover R' in words on step 1's why and step 8 are acceptable: it is Dan's most familiar triangle, drawn on step 0. The 'moved' and 'end' harness shots were ignored. The weakest points are all polish: the graph's τ marks shown on step 1 before τ is taught, the coil step's missing 'faster change, bigger back-EMF' link, a false clause in one slip, and the ? box sitting on the curve on step 9. No blocking findings."
+}

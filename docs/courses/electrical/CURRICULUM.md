@@ -60,9 +60,16 @@ Stage 1 uses no complex numbers or calculus. Starting at Level 2 is Dan's choice
 2. Pilot: Module 1, all lessons. Published for Dan's review: he asks for changes or green-lights the next part.
 3. Modules 2 to 4 finish Stage 1; then Stage 2, Stage 3, Stage 4, one module per build, each stage reviewed before the next.
 
-Status (12 Dec 2026): Phase 0 done. Module 1 (DC theory and fundamentals, 7 lessons, topic
-dc-theory-and-fundamentals-vm2s2) published in app version 57 under Stage 1 on the Electrical shelf, for Dan's review.
-Modules 2 to 4 are listed there as coming; nothing else is built until he green-lights the pilot.
+Status (12 Dec 2026): Phase 0 done. Dan green-lit the pilot ("Yeah finish stage 1"), and all of Stage 1 is published
+in app version 58 under Stage 1 on the Electrical shelf (shelves/electrical version 24), for his review:
+- Module 1, DC theory and fundamentals: 7 lessons, topic dc-theory-and-fundamentals-vm2s2 (steps over 650 px refitted).
+- Module 2, Resistive circuits and DC networks: 6 lessons, topic resistive-circuits-and-dc-networks-4zbix.
+- Module 3, Electromagnetism and passive components: 7 lessons, topic electromagnetism-and-passive-components-36w8z.
+- Module 4, Introduction to AC: 5 lessons, topic introduction-to-ac-twukf.
+Each went through research, writing, a fresh fact-check, canvases, cards, a fresh review, fixes and an independent
+confirm (Module 3's lessons 6 and 7 had polish only). The kit gained: no empty strip under a step with no controls,
+more units kept with their numbers, and formulas in the monospace face so l and I differ. Stage 2 waits for his
+green light.
 
 Module 1 was built as: research (Sonnet) → seven lessons written (Opus) → fresh fact-check → one shared canvas per
 kind (`canvas/loop.js`, `ladder.js`, `energy.js`) → one card per lesson → fresh review of every screen → fixes →

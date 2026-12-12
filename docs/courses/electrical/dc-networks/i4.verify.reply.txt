@@ -1,0 +1,16 @@
+{
+ "issues": [
+  {
+   "path": "practice.text",
+   "severity": "fix",
+   "problem": "Limiting the probe rule to 'above extra-low voltage' is unsafe here: the worked example is 24 V DC, and a 24 V battery shorted by bare probe tips can drive a heavy current, which is why GS38-style fused, shrouded probes are good practice at any voltage.",
+   "now": "- Volt readings like these are taken live. Follow your live-testing procedure and use fused, shrouded probes, even at 24 V: a battery shorted by a probe slip can drive a heavy current.\n- Mark the junctions and the loops. Pick the smallest loop that holds the reading you want.\n- At a junction: list what flows in and what flows out. The missing current is the difference.\n- Round a loop with a supply in it: the supply equals the drops added up. The missing drop is the supply minus the others.\n- Where the parts are resistors, check each answer with the VIR triangle.\n\n**Rules of thumb:** A good closed switch, fuse or joint reads next to 0 V with current flowing. In a series loop, the whole supply across one part and nothing across the rest says that part is open. Branches joined to the same two nodes always read the same voltage. Currents that do not balance at a junction mean a path you have not measured, or a wrong reading.\n\n**Worked example:** a 24 V DC contactor will not pull in. Its loop runs from the supply through a fuse, a stop button and the coil, and back. With the circuit switched on, you read 0 V across the fuse, 24 V across the stop button and 0 V across the coil.\n1. Add the drops round the loop: 0 + 24 + 0 = 24 V. They add up to the supply, so you have measured the whole loop.\n2. Find the part holding the voltage: the stop button has all 24 V.\n3. Read it with V = IR. The coil reads 0 V, so no current flows through it. A button holding 24 V with no current through it is open.\nSo the stop button is open. Check it has not been left pressed or latched in before you condemn its contacts.\n\n**Common mistakes**\n- Missing a part of the loop. Drops that add up to less than the supply mean a joint, a fuse or a length of cable you have not measured.\n- Expecting 0 V across an open switch because nothing flows. The drops must still add up, so the whole supply sits across the gap.\n- Mixing up in and out at a junction. List what goes in and what comes out before you add."
+  },
+  {
+   "path": "analogy.breaks",
+   "severity": "fix",
+   "problem": "A walker going downhill does not generally speed up (people walk down at a steady pace), so this break is false; a true break is that walkers choose their path while current divides by resistance.",
+   "now": "Walkers can stop for a rest and gather at a fork for a while, so the count in and out can differ for a moment. Charge in a DC circuit cannot pile up at a junction, so the currents balance all the time. And walkers pick their own path at a fork, while charge splits by resistance, most of it down the easiest branch."
+  }
+ ]
+}
