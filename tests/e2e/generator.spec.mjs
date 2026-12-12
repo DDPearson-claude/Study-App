@@ -123,7 +123,7 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
   eq(menu.topics, ['Fractions', 'Negative numbers', 'Percentages', 'Powers and roots', 'Algebra', 'Equations and graphs', 'Trigonometry', 'Circuits', 'AC and three-phase',
     'ME180 maths', 'Mechanical principles', 'Electrical and electronic principles', 'DC theory', 'DC networks', 'Electromagnetism', 'AC fundamentals',
     'Single-phase AC', 'Circuit theorems', 'Three-phase', 'Materials and cables', 'Transformers', 'Machines and drives', 'Power electronics', 'Digital systems'], 'the topics, grouped as the courses are');
-  eq(menu.ticked, [true].concat(new Array(19).fill(false)), 'the first topic ticked to start');
+  eq(menu.ticked, [true].concat(new Array(23).fill(false)), 'the first topic ticked to start');
   eq(await page.evaluate(() => [...document.querySelectorAll('.dr-sets .chip')].map((c) => [c.textContent, c.getAttribute('aria-pressed')])), [['All topics', 'true'], ['Ready for calculus', 'false'], ['Ready for ME180', 'false'], ['Electrical engineering', 'false']], 'All topics open to start');
   eq(menu.counts, ['All 7 skills', '5 skills'], 'each topic says how many skills it holds');
   eq([menu.open, menu.all], [0, 'Tick all'], 'the skills folded away');
