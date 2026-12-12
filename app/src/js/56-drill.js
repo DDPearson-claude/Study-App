@@ -3404,10 +3404,10 @@
     }
     return coilKick(R);
   });
-  skill('ee-em', 'ee-tau', 'Time constants', { calc: true, hint: formula('τ = RC (the triangle: τ on top, R and C side by side; k' + OHM + ' ' + TIMES + ' ' + MU + 'F gives ms).  τ = L ' + DIV + ' R.  After one τ: 63.2% of the way.  After 5τ: fully charged') }, function (L, R) {
+  skill('ee-em', 'ee-tau', 'Time constants', { calc: true, hint: formula('τ = RC (the triangle: τ on top, R and C side by side; k' + OHM + ' ' + TIMES + ' ' + MU + 'F gives ms).  τ = L ' + DIV + ' R.  After one τ: 63.2% of the way.  After 5τ: more than 99%, call it done') }, function (L, R) {
     var E6 = [1, 2.2, 4.7, 10, 22, 47, 100], Rk, C, tau, Lh, r, V;
     var coverRC = 'Cover τ in the triangle. R and C sit side by side, so multiply: τ = R ' + TIMES + ' C.';
-    var coverLR = 'Cover τ in the triangle. L sits over R, so divide: τ = L ' + DIV + ' R.';
+    var coverLR = 'Divide the inductance by the resistance: τ = L ' + DIV + ' R.';
     if (L === 1) {
       var w1 = R.pick(['RC', 'LR', '5tau']);
       if (w1 === 'RC') {
