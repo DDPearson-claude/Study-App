@@ -369,7 +369,7 @@ const again = {
     if (p.v === 'pair') return near(p, Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1]))) * 180 / Math.PI, at);
     near(p, Math.hypot(a[0] - b[0], a[1] - b[1]), at);
   },
-  'ee-ct': (p, g, at) => near(p, { Is: g.Ip * g.sec / g.pri, Ip: g.Is * g.pri / g.sec, VA: g.sec ** 2 * g.Z, Zmax: g.VA / g.sec ** 2, leads: (g.VA - g.rel) / g.sec ** 2, part: (g.Ip * g.sec / g.pri) ** 2 * g.Z }[p.v], at),
+  'ee-ct': (p, g, at) => near(p, { Is: g.Ip * g.sec / g.pri, Ip: g.Is * g.pri / g.sec, turns: g.pri / g.sec, rise: (g.I2 - g.I1) * g.sec / g.pri }[p.v], at),
   'ee-sync-speed': (p, g, at) => {
     // From a nameplate: the most poles whose synchronous speed is still above the full-load speed.
     let P = 2; while (120 * g.f / (P + 2) > g.N) P += 2;

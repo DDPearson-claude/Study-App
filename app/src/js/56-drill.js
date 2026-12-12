@@ -4135,7 +4135,7 @@
       ['The three phase voltages of a balanced supply add to zero at every instant: v_1 + v_2 + v_3 = 0.', 'So v_3 = ' + MINUS + '(v_1 + v_2) = ' + MINUS + '(' + num(v1) + ' + ' + br(v2) + ') = ' + num(round(v3, 1)) + ' V.']);
   });
   skill('ee-3ph', 'ee-neutral', 'Neutral current in an unbalanced star', { calc: true, hint: formula('I_N = ' + ROOT + '(I₁² + I₂² + I₃² ' + MINUS + ' I₁I₂ ' + MINUS + ' I₂I₃ ' + MINUS + ' I₃I₁), the phasor sum of three resistive phase currents 120' + DEG + ' apart') }, function (L, R) {
-    var V = R.pick([400, 440]), a, b, c;
+    var V = 400, a, b, c;   // a four-wire star: 400 V (440 V on many ships is three-wire, with no neutral)
     var rule0 = 'The neutral carries the phasor sum of the three currents, 120' + DEG + ' apart. For resistive loads that sum is the rule I_N = ' + ROOT + '(I₁² + I₂² + I₃² ' + MINUS + ' I₁I₂ ' + MINUS + ' I₂I₃ ' + MINUS + ' I₃I₁).';
     function ruleLines(a, b, c, dp, f) {
       f = f || function (x) { return num(x); };
@@ -4157,7 +4157,7 @@
       var o2 = ruleLines(a, b, c, 2);
       return number(said(a, b, c) + dpNote(2), o2.N, { dp: 2, unit: 'A', v: 'IN', g: { I: [a, b, c] } }, o2.lines);
     }
-    if (R.bool()) {
+    {
       var rs, Vph = V / RT3;
       do { rs = [R.int(4, 30) * 2, R.int(4, 30) * 2, R.int(4, 30) * 2]; } while (rs[0] === rs[1] || rs[1] === rs[2] || rs[0] === rs[2]);
       var I = rs.map(function (r) { return Vph / r; }), Ir = I.map(function (x) { return round(x, 3); });
@@ -4166,15 +4166,8 @@
         { dp: 2, unit: 'A', v: 'IN', g: { I: Ir, rs: rs, V: V } },
         ['In star each heater has the phase voltage: V_ph = ' + V + ' ' + DIV + ' ' + ROOT + '3 = ' + trim(Vph, 2) + ' V.'].concat(rs.map(function (r, i) { return ohmR(round(Vph, 2), r, 'I' + SUBN[i + 1], Ir[i]); }), o3.lines));
     }
-    do { a = R.int(2, 60); b = R.int(2, 60); c = R.int(2, 60); } while (a === b || b === c || a === c);
-    var x = a - b / 2 - c / 2, y = (c - b) * Math.sqrt(3) / 2, yb = round(b * Math.sqrt(3) / 2, 3), yc = round(c * Math.sqrt(3) / 2, 3), ys = round(yc - yb, 3), N = Math.hypot(x, y);
-    return number(said(a, b, c) + ' Work it as a phasor sum.' + dpNote(2), N, { dp: 2, unit: 'A', v: 'IN', g: { I: [a, b, c] } },
-      ['Draw the three currents 120' + DEG + ' apart: I₁ along the flat, I₂ at ' + MINUS + '120' + DEG + ' and I₃ at +120' + DEG + '.',
-        'Flat parts: ' + a + ' + ' + b + ' cos(' + MINUS + '120' + DEG + ') + ' + c + ' cos 120' + DEG + ' = ' + a + ' ' + MINUS + ' ' + num(b / 2) + ' ' + MINUS + ' ' + num(c / 2) + ' = ' + num(x) + '.',
-        'Upright parts: ' + b + ' sin(' + MINUS + '120' + DEG + ') + ' + c + ' sin 120' + DEG + ' = ' + MINUS + num(yb) + ' + ' + num(yc) + ' = ' + num(ys) + '.',
-        'Add them as a right-angled triangle: I_N = ' + ROOT + '(' + br(x) + '² + ' + br(ys) + '²) = ' + num(N, 2) + ' A.']);
   });
-  skill('ee-3ph', 'ee-wattmeter', 'The two-wattmeter method', { calc: true, keys: [MINUS], hint: formula('Total power P = W_1 + W_2.  tan ' + PHI + ' = ' + ROOT + '3 ' + TIMES + ' (W_1 ' + MINUS + ' W_2) ' + DIV + ' (W_1 + W_2), and the power factor is cos ' + PHI) }, function (L, R) {
+  skill('ee-3ph', 'ee-wattmeter', 'The two-wattmeter method', { calc: true, keys: [MINUS], hint: formula('Each wattmeter reads V_L ' + TIMES + ' I_L ' + TIMES + ' cos of its angle: W_1 at 30' + DEG + ' ' + MINUS + ' ' + PHI + ', W_2 at 30' + DEG + ' + ' + PHI + '.  Total power P = W_1 + W_2') }, function (L, R) {
     var V = R.pick([400, 440]), w1, w2;
     var lead = function (w1, w2) { return 'Two wattmeters measure the power to a ' + V + ' V three-wire load. They read W_1 = ' + num(w1) + ' kW and W_2 = ' + num(w2) + ' kW' + (w2 < 0 ? ', a negative reading once its coil was reversed to make it read.' : '.'); };
     if (L === 1) {
@@ -4182,27 +4175,20 @@
       return number(lead(w1, w2) + ' Find the total power.', round(w1 + w2, 1), { unit: 'kW', v: 'P', g: { w1: w1, w2: w2 } },
         ['Use the rule: total power = W_1 + W_2.', 'P = ' + num(w1) + ' + ' + num(w2) + ' = ' + num(round(w1 + w2, 1)) + ' kW.']);
     }
-    if (L === 2) {
-      do { w1 = R.int(20, 200) / 10; w2 = R.bool() ? R.int(1, 150) / 10 : -R.int(1, 50) / 10; } while (w2 >= w1 || w1 + w2 <= 0.5);
-      var d = round(w1 - w2, 1), s = round(w1 + w2, 1), t = RT3 * d / s, phi = dg(Math.atan(t)), pf = Math.cos(rad(phi));
-      return number(lead(w1, w2) + ' Find the power factor of the load.' + dpNote(2), pf, { dp: 2, v: 'pf', g: { w1: w1, w2: w2 } },
-        ['Use the rule tan ' + PHI + ' = ' + ROOT + '3 ' + TIMES + ' (W_1 ' + MINUS + ' W_2) ' + DIV + ' (W_1 + W_2).' + (w2 < 0 ? ' Keep W_2\'s minus sign in both.' : ''), 'Take one reading from the other: ' + num(w1) + ' ' + MINUS + ' ' + br(w2) + ' = ' + num(d) + '.',
-          'Add them: ' + num(w1) + ' + ' + br(w2) + ' = ' + num(s) + '.', 'tan ' + PHI + ' = ' + num(RT3, 4) + ' ' + TIMES + ' ' + num(d) + ' ' + DIV + ' ' + num(s) + ' = ' + trim(t, 4) + '.',
-          PHI + ' = tan^{' + MINUS + '1}(' + trim(t, 4) + ') = ' + trim(phi, 2) + DEG + '.', 'Power factor = cos ' + trim(phi, 2) + DEG + ' = ' + num(pf, 2) + '.']);
+    // Levels 2 and 3: each meter's own reading, line volts × line amps × the cosine of its angle.
+    var pf3 = L === 2 ? R.int(50, 95) / 100 : R.int(30, 95) / 100, I = R.int(5, 80), hi = L === 2 ? R.bool() : false;
+    var ph = dg(Math.acos(pf3)), ang = hi ? 30 - ph : 30 + ph, W = V * I * Math.cos(rad(ang)), ans = W / 1000;
+    var lines = ['Each meter reads line volts ' + TIMES + ' line amps ' + TIMES + ' the cosine of the angle between them.',
+      'Find ' + PHI + ': cos^{' + MINUS + '1}(' + num(pf3) + ') = ' + trim(ph, 2) + DEG + '.',
+      (hi ? 'W_1\'s angle is 30' + DEG + ' ' + MINUS + ' ' + PHI + ' = 30 ' + MINUS + ' ' + trim(ph, 2) : 'W_2\'s angle is 30' + DEG + ' + ' + PHI + ' = 30 + ' + trim(ph, 2)) + ' = ' + trim(ang, 2) + DEG + '.',
+      (hi ? 'W_1' : 'W_2') + ' = ' + V + ' ' + TIMES + ' ' + I + ' ' + TIMES + ' cos ' + trim(ang, 2) + DEG + ' = ' + trim(W, 1) + ' W, which is ' + num(ans, 2) + ' kW.'];
+    if (!hi && ans < 0) lines.push('The minus sign: past 90' + DEG + ' the cosine is negative, so below a power factor of 0.5 this meter reads backwards.');
+    if (L === 3) {
+      var W1 = V * I * Math.cos(rad(30 - ph)), Pt = RT3 * V * I * pf3;
+      lines.push('Check: W_1 = ' + V + ' ' + TIMES + ' ' + I + ' ' + TIMES + ' cos ' + trim(30 - ph, 2) + DEG + ' = ' + trim(W1, 1) + ' W, and W_1 + W_2 = ' + trim(W1 + W, 1) + ' W, the same as ' + ROOT + '3 ' + TIMES + ' ' + V + ' ' + TIMES + ' ' + I + ' ' + TIMES + ' ' + num(pf3) + ' = ' + trim(Pt, 1) + ' W.');
     }
-    var pf3 = R.int(30, 95) / 100, P, pre = [], g, ask1 = R.bool();
-    if (R.bool()) { P = R.int(5, 60); g = { P: P, pf: pf3 }; }
-    else {
-      var I = R.int(5, 80), W = RT3 * V * I * pf3; P = W / 1000; g = { V: V, I: I, pf: pf3 };
-      pre = ['Use the rule P = ' + ROOT + '3 ' + TIMES + ' V_L ' + TIMES + ' I_L ' + TIMES + ' cos ' + PHI + ': ' + num(RT3, 4) + ' ' + TIMES + ' ' + V + ' ' + TIMES + ' ' + I + ' ' + TIMES + ' ' + num(pf3) + ' = ' + trim(W, 1) + ' W, which is ' + trim(P, 3) + ' kW.'];
-    }
-    var ph = dg(Math.acos(pf3)), tn = Math.tan(rad(ph)), D = P * tn / RT3, ans = ask1 ? (P + D) / 2 : (P - D) / 2;
-    var q = g.I ? 'A balanced ' + V + ' V three-phase load takes ' + g.I + ' A at a power factor of ' + num(pf3) + ' lagging.' : 'A balanced ' + V + ' V three-phase load takes ' + P + ' kW at a power factor of ' + num(pf3) + ' lagging.';
-    return number(q + ' Two wattmeters measure it. Find the reading of ' + (ask1 ? 'the higher one, W_1, in kW.' : 'the lower one, W_2, in kW.') + dpNote(2), ans, { dp: 2, unit: 'kW', v: ask1 ? 'W1' : 'W2', g: g },
-      pre.concat(['Find ' + PHI + ': cos^{' + MINUS + '1}(' + num(pf3) + ') = ' + trim(ph, 2) + DEG + '.', 'tan ' + trim(ph, 2) + DEG + ' = ' + trim(tn, 4) + '.',
-        'Turn the rule round: W_1 ' + MINUS + ' W_2 = (W_1 + W_2) ' + TIMES + ' tan ' + PHI + ' ' + DIV + ' ' + ROOT + '3 = ' + trim(P, 3) + ' ' + TIMES + ' ' + trim(tn, 4) + ' ' + DIV + ' ' + num(RT3, 4) + ' = ' + trim(D, 4) + ' kW.',
-        'The readings add to ' + trim(P, 3) + ' kW and differ by ' + trim(D, 4) + ' kW, so ' + (ask1 ? 'W_1 = (' + trim(P, 3) + ' + ' + trim(D, 4) + ') ' + DIV + ' 2' : 'W_2 = (' + trim(P, 3) + ' ' + MINUS + ' ' + trim(D, 4) + ') ' + DIV + ' 2') + ' = ' + num(ans, 2) + ' kW.']
-        .concat(!ask1 && ans < 0 ? ['The minus sign: below a power factor of 0.5 the lower wattmeter reads backwards.'] : [])));
+    return number('A balanced ' + V + ' V three-phase load takes ' + I + ' A at a power factor of ' + num(pf3) + ' lagging. Two wattmeters measure it. Find the reading of ' + (hi ? 'W_1, the higher one, in kW.' : 'W_2, the lower one, in kW.') + dpNote(2), ans,
+      { dp: 2, unit: 'kW', v: hi ? 'W1' : 'W2', g: { V: V, I: I, pf: pf3 } }, lines);
   });
 
   // Module 8: materials and cables.
@@ -4675,7 +4661,7 @@
         'Halve the angle: ' + th + ' ' + DIV + ' 2 = ' + num(th / 2) + DEG + ', and sin ' + num(th / 2) + DEG + ' = ' + trim(Math.sin(th / 2 * Math.PI / 180), 4) + '.',
         'Multiply: 2 ' + TIMES + ' ' + V + ' ' + TIMES + ' ' + trim(Math.sin(th / 2 * Math.PI / 180), 4) + ' = ' + num(dv, 1) + ' V.']);
   });
-  skill('ee-tx', 'ee-ct', 'Current transformers: ratio and burden', { calc: true, hint: formula('A 300/5 CT gives 5 A for 300 A: the ratio is 300 ' + DIV + ' 5 = 60.  I_s = I_p ' + DIV + ' ratio.  Burden VA = I_s² ' + TIMES + ' Z, with Z the meter, relay and leads in ' + OHM + '.  Never open a live CT\'s secondary') }, function (L, R) {
+  skill('ee-tx', 'ee-ct', 'Current transformers: ratio and turns', { calc: true, hint: formula('A 300/5 CT gives 5 A for 300 A: the ratio is 300 ' + DIV + ' 5 = 60.  I_s = I_p ' + DIV + ' ratio.  With the line through once, the ratio is the secondary turns.  Never open a live CT\'s secondary') }, function (L, R) {
     var PRI = [50, 75, 100, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1500, 2000], pri = R.pick(PRI), sec = R.pick([5, 5, 1]), k = pri / sec, Ip, Is;
     var ct = pri + '/' + sec + ' CT';
     var ratio = 'Find the ratio: ' + pri + ' ' + DIV + ' ' + sec + ' = ' + num(k) + '. Each secondary amp stands for ' + num(k) + ' primary amps.';
@@ -4690,31 +4676,27 @@
         [ratio, 'Multiply the secondary current by it: ' + num(Is) + ' ' + TIMES + ' ' + num(k) + ' = ' + num(Is * k, 1) + ' A.']);
     }
     if (L === 2) {
+      // The line passes through the core once: one primary turn, so the ratio is the secondary's turns.
+      var N = R.pick([100, 200, 240, 300, 400, 500, 600, 800, 1000]), once = 'The line passes through the core once, so it is one primary turn.', turnsLine = 'The turns ratio is 1 : ' + N + ', so the secondary current is ' + N + ' times smaller than the line current.';
       if (R.bool()) {
-        var relay = R.pick([0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 1, 2]), lead = R.pick([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.5]), Z = relay + lead;
-        return number('A ' + ct + ' feeds a relay of ' + num(relay) + ' ' + OHM + ' through leads of ' + num(lead) + ' ' + OHM + ', there and back. Find its burden at the rated secondary current of ' + sec + ' A.' + dpNote(2), sec * sec * Z,
-          { dp: 2, unit: 'VA', v: 'VA', g: { sec: sec, Z: Z } },
-          ['Add the resistances in the loop: ' + num(relay) + ' + ' + num(lead) + ' = ' + trim(Z, 4) + ' ' + OHM + '.', 'Use the rule VA = I² ' + TIMES + ' Z.', 'Square the current: ' + sec + '² = ' + sec * sec + '.', 'Multiply: ' + sec * sec + ' ' + TIMES + ' ' + trim(Z, 4) + ' = ' + num(sec * sec * Z, 2) + ' VA.']);
+        Ip = R.int(4, 20) * N / 20;
+        return number('A CT has ' + N + ' turns on its secondary, and the line passes through it once. The line carries ' + num(Ip) + ' A. Find the secondary current.' + dpNote(2), Ip / N, { dp: 2, unit: 'A', v: 'Is', g: { pri: N, sec: 1, Ip: Ip } },
+          [once, turnsLine, 'Divide: ' + num(Ip) + ' ' + DIV + ' ' + N + ' = ' + num(Ip / N, 2) + ' A.']);
       }
-      var VA = R.pick([2.5, 5, 7.5, 10, 15, 20, 30]);
-      return number('A ' + sec + ' A CT is rated at ' + num(VA) + ' VA. What is the largest total impedance it can drive at its rated current?' + dpNote(2), VA / (sec * sec), { dp: 2, unit: OHM, v: 'Zmax', g: { sec: sec, VA: VA } },
-        ['Turn the rule VA = I² ' + TIMES + ' Z round: Z = VA ' + DIV + ' I².', 'Square the current: ' + sec + '² = ' + sec * sec + '.', 'Divide: ' + num(VA) + ' ' + DIV + ' ' + sec * sec + ' = ' + num(VA / (sec * sec), 2) + ' ' + OHM + '.']);
+      Is = R.int(4, 20) / 20;
+      return number('A CT has ' + N + ' turns on its secondary, and the line passes through it once. Its ammeter reads ' + num(Is) + ' A. Find the line current.' + dpNote(1), Is * N, { dp: 1, unit: 'A', v: 'Ip', g: { pri: N, sec: 1, Is: Is } },
+        [once, turnsLine, 'Multiply the meter reading by ' + N + ': ' + num(Is) + ' ' + TIMES + ' ' + N + ' = ' + num(Is * N, 1) + ' A.']);
     }
     if (R.bool()) {
-      var VAr = R.pick([5, 7.5, 10, 15, 20, 30]), rel;
-      do { rel = R.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8]); } while (rel >= VAr);
-      var spare = VAr - rel, Rl = spare / (sec * sec);
-      return number('A ' + num(VAr) + ' VA, ' + sec + ' A CT feeds a relay whose burden is ' + num(rel) + ' VA at ' + sec + ' A. What is the most resistance the leads may have, there and back?' + dpNote(3), Rl,
-        { dp: 3, unit: OHM, v: 'leads', g: { sec: sec, VA: VAr, rel: rel } },
-        ['Find the VA left for the leads: ' + num(VAr) + ' ' + MINUS + ' ' + num(rel) + ' = ' + num(spare) + ' VA.', 'Turn the rule VA = I² ' + TIMES + ' Z round: Z = VA ' + DIV + ' I².', 'Square the current: ' + sec + '² = ' + sec * sec + '.',
-          'Divide: ' + num(spare) + ' ' + DIV + ' ' + sec * sec + ' = ' + num(Rl, 3) + ' ' + OHM + '.']);
+      // How many secondary turns a CT needs, with the line through once.
+      return number('A ' + ct + ' is wound for a line that passes through it once. How many turns does its secondary need?', k, { dp: 0, unit: '', v: 'turns', g: { pri: pri, sec: sec } },
+        ['With the line through once, the primary is one turn.', 'The currents go the other way to the turns, so the secondary needs as many turns as the ratio.', ratio.replace('. Each secondary amp stands for ' + num(k) + ' primary amps.', '.'), 'So the secondary needs ' + num(k) + ' turns.']);
     }
-    var Zt = R.pick([0.1, 0.2, 0.25, 0.4, 0.48, 0.5, 0.6, 0.8, 1.2]);
-    Ip = R.int(5, 19) * pri / 20; Is = Ip / k;
-    return number('A ' + ct + ' feeds a meter and its leads, ' + num(Zt) + ' ' + OHM + ' in all. The primary carries ' + num(Ip) + ' A. Find the burden on the CT now.' + dpNote(2), Is * Is * Zt,
-      { dp: 2, unit: 'VA', v: 'part', g: { pri: pri, sec: sec, Ip: Ip, Z: Zt } },
-      [ratio, 'Find the secondary current: ' + num(Ip) + ' ' + DIV + ' ' + num(k) + ' = ' + trim(Is, 4) + ' A.', 'Use the rule VA = I² ' + TIMES + ' Z.', 'Square the current: ' + trim(Is, 4) + '² = ' + trim(Is * Is, 4) + '.',
-        'Multiply: ' + trim(Is * Is, 4) + ' ' + TIMES + ' ' + num(Zt) + ' = ' + num(Is * Is * Zt, 2) + ' VA.']);
+    var I1 = R.int(4, 12) * pri / 20, I2;
+    do { I2 = R.int(6, 20) * pri / 20; } while (I2 <= I1);
+    return number('A ' + ct + ' feeds an ammeter. The line current rises from ' + num(I1) + ' A to ' + num(I2) + ' A. By how much does the ammeter reading rise?' + dpNote(2), (I2 - I1) / k,
+      { dp: 2, unit: 'A', v: 'rise', g: { pri: pri, sec: sec, I1: I1, I2: I2 } },
+      [ratio, 'Find the rise in the line: ' + num(I2) + ' ' + MINUS + ' ' + num(I1) + ' = ' + num(I2 - I1) + ' A.', 'Divide by the ratio: ' + num(I2 - I1) + ' ' + DIV + ' ' + num(k) + ' = ' + num((I2 - I1) / k, 2) + ' A.']);
   });
 
   // Module 10: machines and drives.
