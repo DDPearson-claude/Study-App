@@ -118,8 +118,9 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
     h: Math.min(...[...document.querySelectorAll('.dr-tl, .dr-tog')].map((e) => Math.round(e.getBoundingClientRect().height))),
   }));
   eq(menu.topics, ['Fractions', 'Negative numbers', 'Percentages', 'Powers and roots', 'Algebra', 'Equations and graphs', 'Trigonometry', 'Circuits', 'AC and three-phase',
-    'ME180 maths', 'Mechanical principles', 'Electrical and electronic principles', 'DC theory', 'DC networks', 'Electromagnetism', 'AC fundamentals'], 'the topics, grouped as the courses are');
-  eq(menu.ticked, [true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], 'the first topic ticked to start');
+    'ME180 maths', 'Mechanical principles', 'Electrical and electronic principles', 'DC theory', 'DC networks', 'Electromagnetism', 'AC fundamentals',
+    'Single-phase AC', 'Circuit theorems', 'Three-phase', 'Materials and cables'], 'the topics, grouped as the courses are');
+  eq(menu.ticked, [true].concat(new Array(19).fill(false)), 'the first topic ticked to start');
   eq(await page.evaluate(() => [...document.querySelectorAll('.dr-sets .chip')].map((c) => [c.textContent, c.getAttribute('aria-pressed')])), [['All topics', 'true'], ['Ready for calculus', 'false'], ['Ready for ME180', 'false'], ['Electrical engineering', 'false']], 'All topics open to start');
   eq(menu.counts, ['All 7 skills', '5 skills'], 'each topic says how many skills it holds');
   eq([menu.open, menu.all], [0, 'Tick all'], 'the skills folded away');
@@ -146,7 +147,7 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
   eq(await page.locator('.dr-topic[data-group="percentages"] .dr-skill input:checked').count(), 0, 'and cleared whole');
   // Tick all, then Clear all, then Generate with nothing ticked.
   await tap(app, '.dr-all');
-  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [16, 'Clear all'], 'Tick all ticks every topic');
+  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [20, 'Clear all'], 'Tick all ticks every topic');
   await tap(app, '.dr-all');
   eq(await page.locator('.dr-box:checked').count(), 0, 'Clear all clears them');
   await tap(app, '.dr-go');
@@ -506,10 +507,10 @@ await test('Ready for ME180: a link opens the set, twelve lessons all ticked, an
   eq(asked, 0, 'the model is never called');
 });
 
-await test('Electrical engineering: a topic per module, Modules 2 to 4 among them, each module\'s problems fit a phone', async () => {
+await test('Electrical engineering: a topic per module, Modules 2 to 8 among them, each module\'s problems fit a phone', async () => {
   const app = await open({ hash: '#/generator?set=ee' });
   const page = app.page;
-  await page.locator('.dr-topic[data-group="ee-m4"]').waitFor({ timeout: 20000 });
+  await page.locator('.dr-topic[data-group="ee-m8"]').waitFor({ timeout: 20000 });
   const menu = await page.evaluate(() => ({
     sets: [...document.querySelectorAll('.dr-sets .chip')].map((c) => c.getAttribute('aria-pressed')),
     topics: [...document.querySelectorAll('.dr-tt')].map((t) => t.textContent),
@@ -517,20 +518,51 @@ await test('Electrical engineering: a topic per module, Modules 2 to 4 among the
     ticked: [...document.querySelectorAll('.dr-tl .dr-box')].every((b) => b.checked),
   }));
   eq(menu.sets, ['false', 'false', 'false', 'true'], 'the link opens Electrical engineering');
-  eq(menu.topics, ['Module 1: DC theory', 'Module 2: DC networks', 'Module 3: Electromagnetism', 'Module 4: AC fundamentals'], 'a topic per module, in order');
-  eq(menu.counts, ['All 9 skills', 'All 7 skills', 'All 9 skills', 'All 7 skills'], 'each module says how many skills it holds');
+  eq(menu.topics, ['Module 1: DC theory', 'Module 2: DC networks', 'Module 3: Electromagnetism', 'Module 4: AC fundamentals',
+    'Module 5: Single-phase AC', 'Module 6: Circuit theorems', 'Module 7: Three-phase', 'Module 8: Materials and cables'], 'a topic per module, in order');
+  eq(menu.counts, ['All 9 skills', 'All 7 skills', 'All 9 skills', 'All 7 skills', 'All 9 skills', 'All 8 skills', 'All 5 skills', 'All 6 skills'], 'each module says how many skills it holds');
   eq(menu.ticked, true, 'every module ticked to start');
   await noSideways(app, 'ee menu');
   await shot(app, 'ee-menu-360-light');
   // Module 3 at Medium: every problem is one of its skills, and fits a phone.
   await choose(app, ['ee-m3'], 'Medium');
   const m3 = ['Flux density', 'Magnetomotive force and field strength', 'Relative permeability', 'Force on a conductor', 'Induced EMF',
-    'Energy stored in a coil or a capacitor', 'Capacitors in parallel and series', 'Time constants'];
+    'Energy stored in a coil', 'Energy stored in a coil or a capacitor', 'Capacitors in parallel and series', 'Time constants'];
   const names = [await skillName(app)];
   for (let i = 0; i < 6; i++) { await giveUp(app); names.push(await skillName(app)); }
   for (const n of names) assert(m3.includes(n), 'a Module 3 skill: ' + n);
   await noSideways(app, 'ee problem');
   await shot(app, 'ee-m3-360-light');
+  eq(asked, 0, 'the model is never called');
+});
+
+await test('Electrical engineering, Modules 5 to 8: each module\'s problems are its own skills and fit a phone, and a right answer counts', async () => {
+  const app = await open({ hash: '#/generator?set=ee' });
+  const page = app.page;
+  // Module 6 at Hard, then Module 7 at Medium: every problem one of the module's skills, with no sideways scroll.
+  const mods = {
+    'ee-m6': ['Two sources: Kirchhoff on two loops', 'Mesh analysis', 'Nodal analysis', 'Superposition', 'Thevenin and Norton', 'Star-delta transformation',
+      'Impedance with j: rectangular and polar', 'Damping in a series RLC circuit'],
+    'ee-m7': ['Three-phase voltages at an instant', 'Three-phase line and phase values', 'Three-phase power', 'Neutral current in an unbalanced star', 'The two-wattmeter method'],
+  };
+  for (const [id, level] of [['ee-m6', 'Hard'], ['ee-m7', 'Medium']]) {
+    if (id !== 'ee-m6') { await tap(app, '.dr-change'); await page.locator('.dr-topics').waitFor({ timeout: 4000 }); }
+    await choose(app, [id], level);
+    const names = [await skillName(app)];
+    for (let i = 0; i < 6; i++) { await giveUp(app); names.push(await skillName(app)); }
+    for (const n of names) assert(mods[id].includes(n), `a ${id} skill: ${n}`);
+    await noSideways(app, id + ' problem');
+    await shot(app, id + '-360-light');
+  }
+  // Module 8's breakdown sum, worked out here from the question as it reads: kV/mm times mm gives kV.
+  await tap(app, '.dr-change');
+  await choose(app, ['ee-dielectric'], 'Easy');
+  const q = await question(app), m = /is ([\d.]+) mm thick\. Take its dielectric strength as (\d+) kV\/mm/.exec(q);
+  assert(m, 'a breakdown problem: ' + q);
+  await type(app, String(Math.round(Number(m[1]) * Number(m[2]) * 1000) / 1000) + ' kV');
+  await page.locator('.dr-verdict.is-right').waitFor({ timeout: 4000 });
+  assert(/^1 of \d+ right this sitting$/.test(await text(app, '.dr-count')), 'a right answer counts: ' + await text(app, '.dr-count'));
+  await shot(app, 'ee-m8-right-360-light');
   eq(asked, 0, 'the model is never called');
 });
 
