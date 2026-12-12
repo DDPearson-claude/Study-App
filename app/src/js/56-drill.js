@@ -5138,7 +5138,7 @@
     return number(said + ' The carry out and the 4 sum bits together make a 5-bit number. What is it in decimal?', a + b + 1, { v: 'dec3', g: { a: a, b: b } },
       o.lines.concat(['Put the carry out in front of the sum: ' + o.c + ' ' + bits(o.s, 4) + '.', 'Its place values from the right are 1, 2, 4, 8 and 16: ' + (onesOf(o.c * 16 + o.s, 5).join(' + ') || '0') + ' = ' + (a + b + 1) + '.']));
   });
-  skill('ee-dig', 'ee-counter', 'Counters and flip-flops', { calc: true, hint: rule('A mod-N counter counts 0 to N ' + MINUS + ' 1, then starts again at 0: after k pulses it shows the remainder of k ' + DIV + ' N. One flip-flop holds 2 states, so n flip-flops hold 2^{n}: N states need the smallest n with 2^{n} at least N. Each flip-flop in a ripple counter halves the frequency: f_out = f_in ' + DIV + ' 2^{n}.') }, function (L, R) {
+  skill('ee-dig', 'ee-counter', 'Counters and flip-flops', { calc: true, hint: rule('A mod-N counter counts 0 to N ' + MINUS + ' 1, then starts again at 0. After k pulses it shows the remainder of k ' + DIV + ' N. One flip-flop holds 2 states, so n flip-flops hold 2^{n}. For N states, take the fewest flip-flops whose 2^{n} reaches N. Each stage of a ripple counter halves the frequency: f_out = f_in ' + DIV + ' 2^{n}.') }, function (L, R) {
     var MODS = [3, 5, 6, 8, 10, 12, 16, 24, 60], N = R.pick(MODS), k, s;
     function modLines(start, k, N) {
       var t = start + k, q = Math.floor(t / N), r = t % N, lines = ['A mod-' + N + ' counter counts 0 to ' + (N - 1) + ', then starts again at 0.'];
