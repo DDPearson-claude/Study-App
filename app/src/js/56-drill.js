@@ -4851,7 +4851,7 @@
       ['Find the current allowed: ' + num(lim) + ' ' + TIMES + ' ' + FL + ' = ' + num(Il) + ' A.', 'At standstill there is no back-EMF, so the whole supply is across the resistances.',
         'Cover R in the triangle. V sits over I, so divide: the total resistance = ' + V + ' ' + DIV + ' ' + num(Il) + ' = ' + trim(Rt, 4) + ' ' + OHM + '.', 'Take away the armature\'s own: ' + trim(Rt, 4) + ' ' + MINUS + ' ' + num(Ra) + ' = ' + num(Rs, 3) + ' ' + OHM + '.']);
   });
-  skill('ee-mach', 'ee-alternator', 'Alternator frequency and speed', { calc: true, hint: formula('f = P ' + TIMES + ' N ' + DIV + ' 120, with P the number of poles and N in rpm.  Turned round: N = 120 ' + TIMES + ' f ' + DIV + ' P.  A synchroscope turns once for each cycle of difference: T = 1 ' + DIV + ' (f_in ' + MINUS + ' f_bus)') }, function (L, R) {
+  skill('ee-mach', 'ee-alternator', 'Alternator frequency and speed', { calc: true, hint: formula('f = P ' + TIMES + ' N ' + DIV + ' 120, with P the number of poles and N in rpm.  Turned round: N = 120 ' + TIMES + ' f ' + DIV + ' P.  Before closing onto a busbar, compare the two frequencies: find the difference') }, function (L, R) {
     var P = R.pick([2, 4, 6, 8, 10, 12, 16, 20]), fb = R.pick([50, 60]), Nsync = 120 * fb / P, N;
     var fLines = function (P, N) { return ['Use the rule f = P ' + TIMES + ' N ' + DIV + ' 120.', 'Multiply: ' + P + ' ' + TIMES + ' ' + N + ' = ' + (P * N) + '.', 'Divide by 120: ' + (P * N) + ' ' + DIV + ' 120 = ' + trim(P * N / 120, 3) + ' Hz.']; };
     if (L === 1) {
@@ -4875,10 +4875,8 @@
     var said = 'An incoming ' + P + '-pole alternator runs at ' + N + ' rpm while it is being synchronised to a ' + fb + ' Hz busbar.';
     var common = fLines(P, N).map(function (x, i) { return i === 2 ? x.replace(/= [\d.]+ Hz\./, '= ' + trim(fi, 4) + ' Hz.') : x; })
       .concat(['Find the difference from the busbar: ' + (fi > fb ? trim(fi, 4) + ' ' + MINUS + ' ' + fb : fb + ' ' + MINUS + ' ' + trim(fi, 4)) + ' = ' + trim(df, 4) + ' Hz.']);
-    if (R.bool()) return number(said + ' By how many hertz does its frequency differ from the busbar\'s?' + dpNote(3), df, { dp: 3, unit: 'Hz', v: 'df', g: { P: P, N: N, f: fb } },
-      common.slice(0, 3).concat([common[3].replace(/= [\d.]+ Hz\.$/, '= ' + num(df, 3) + ' Hz.'), fi > fb ? 'It runs fast, so the synchroscope turns clockwise.' : 'It runs slow, so the synchroscope turns anticlockwise.']));
-    return number(said + ' How many seconds does the synchroscope take to turn once?' + dpNote(2), 1 / df, { dp: 2, unit: 's', v: 'beat', g: { P: P, N: N, f: fb } },
-      common.concat(['The synchroscope turns once for each cycle of difference. Cover T in the triangle. 1 sits over f, so divide: T = 1 ' + DIV + ' ' + trim(df, 4) + ' = ' + num(1 / df, 2) + ' s.']));
+    return number(said + ' By how many hertz does its frequency differ from the busbar\'s?' + dpNote(3), df, { dp: 3, unit: 'Hz', v: 'df', g: { P: P, N: N, f: fb } },
+      common.slice(0, 3).concat([common[3].replace(/= [\d.]+ Hz\.$/, '= ' + num(df, 3) + ' Hz.'), fi > fb ? 'It runs fast: its frequency is above the busbar\'s.' : 'It runs slow: its frequency is below the busbar\'s.']));
   });
 
   // Module 11: power electronics.
