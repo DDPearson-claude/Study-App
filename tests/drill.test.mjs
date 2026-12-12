@@ -499,6 +499,7 @@ const again = {
     near(p, { M: g.F / g.set, tms: g.tms * g.t1, ct: g.F * g.b / g.a / g.rs, time: g.tms * SI(g.F / g.set), ctTime: g.tms * SI(g.F * g.b / g.a / g.rs),
       race: g.fd && g.Ti * SI(g.F / prim(g.ic)) - g.Tf * SI(g.F / prim(g.fd)) }[p.v], at);
   },
+  'ee-it-fault': (p, g, at) => near(p, { I: g.V / g.Z, Zmax: g.V / g.In, cable: g.V / (2 * g.L * g.r / 1000) }[p.v], at),
   'ee-grading': (p, g, at) => {
     // The curve read to 3 places, as the working reads it, so a TMS on a step's edge rounds the same way.
     const SI = (M) => Math.round(0.14 / (M ** 0.02 - 1) * 1000) / 1000, step = (x) => Math.round(Math.ceil(x / 0.05 - 1e-9) * 0.05 * 100) / 100;
@@ -928,7 +929,7 @@ test('Electrical engineering, Modules 13 to 16: each module its skills in order,
   const mods = Object.fromEntries(ee.groups.map((g) => [g.id, [g.title, [...g.skills.map((s) => s.id)]]]));
   assert.deepEqual(mods['ee-m13'], ['Module 13: Engineering maths', ['ee-polar', 'ee-cramer', 'ee-dvdt', 'ee-area', 'ee-first-order', 'ee-laplace', 'ee-thd']]);
   assert.deepEqual(mods['ee-m14'], ['Module 14: Control and instrumentation', ['ee-opamp', 'ee-4-20', 'ee-closed-loop', 'ee-zn']]);
-  assert.deepEqual(mods['ee-m15'], ['Module 15: Power systems', ['ee-per-unit', 'ee-fault-level', 'ee-idmt', 'ee-grading']]);
+  assert.deepEqual(mods['ee-m15'], ['Module 15: Power systems', ['ee-per-unit', 'ee-fault-level', 'ee-idmt', 'ee-grading', 'ee-it-fault']]);
   assert.deepEqual(mods['ee-m16'], ['Module 16: Design and capstone', ['ee-max-demand', 'ee-adiabatic', 'ee-mtbf']]);
   const ids = ee.groups.flatMap((g) => g.skills.map((s) => s.id));
   assert.equal(new Set(ids).size, ids.length, 'a skill in one module only');

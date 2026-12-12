@@ -6015,6 +6015,28 @@
       lines.concat(['Take one from the other: ' + trim(tB, 4) + ' ' + MINUS + ' ' + trim(tA, 4) + ' = ' + num(tB - tA, 2) + ' s, at least the ' + num(mg) + ' s margin.']));
   });
 
+  skill('ee-psys', 'ee-it-fault', 'Insulated systems: the second earth fault', { calc: true, hint: formula('On an insulated system a second earth fault on another line shorts the two lines through the frames.  The full line voltage drives the current round the loop: I = V ' + DIV + ' Z, by the VIR triangle with Z in R\'s place.  The breaker trips at once if I reaches its instant setting.  Longest loop that still trips at once: Z = V ' + DIV + ' the instant setting') }, function (L, R) {
+    var V = R.pick([400, 440]), lead = 'An insulated ' + V + ' V three-phase system already has an earth fault on L1. A second earth fault appears on L2, on another circuit.';
+    var lineV = 'The two faults join L1 and L2 through the frames, so the full line voltage drives the current: ' + V + ' V.';
+    if (L === 1) {
+      var Z = R.int(4, 24) / 20, I = V / Z;
+      return number(lead + ' The loop through both faults has an impedance of ' + num(Z) + ' ' + OHM + '. Find the fault current.' + (places(I, 3) > 0 ? dpNote(0).replace('0 decimal places', 'the nearest amp') : ''), I,
+        { dp: 0, unit: 'A', v: 'I', g: { V: V, Z: Z } },
+        [lineV, 'Cover I in the triangle, with Z in R\'s place. V sits over Z, so divide: I = ' + V + ' ' + DIV + ' ' + num(Z) + ' = ' + whole(I, 'A')]);
+    }
+    if (L === 2) {
+      var In = R.pick([400, 500, 630, 800, 1000, 1250]), Zm = V / In;
+      return number(lead + ' The breaker on each circuit trips at once from ' + In + ' A. What is the longest loop impedance for which it still trips at once?' + dpNote(3), Zm,
+        { dp: 3, unit: OHM, v: 'Zmax', g: { V: V, In: In } },
+        [lineV, 'It trips at once while the current is at least ' + In + ' A.', 'Cover Z in the triangle, with Z in R\'s place. V sits over I, so divide: Z = ' + V + ' ' + DIV + ' ' + In + ' = ' + num(Zm, 3) + ' ' + OHM + '.', 'A longer loop than that gives less current, so the breaker waits on its slower part.']);
+    }
+    var len = R.int(4, 30) * 5, r = R.pick([0.3, 0.5, 0.7, 1.2, 1.8]), Zc = 2 * len * r / 1000, Ic = V / Zc;
+    return number(lead + ' Each fault is at the end of its own cable, ' + len + ' m long. Each cable\'s conductor has ' + num(r) + ' m' + OHM + ' per metre. Ignoring the frames, find the fault current.' + dpNote(0).replace('0 decimal places', 'the nearest amp'), Ic,
+      { dp: 0, unit: 'A', v: 'cable', g: { V: V, L: len, r: r } },
+      [lineV, 'The loop runs out along one cable and back along the other: 2 ' + TIMES + ' ' + len + ' = ' + (2 * len) + ' m.', 'Multiply by the resistance per metre: ' + (2 * len) + ' ' + TIMES + ' ' + num(r) + ' = ' + trim(2 * len * r, 3) + ' m' + OHM + '.', up(2 * len * r, 'm' + OHM, OHM),
+        'Cover I in the triangle, with Z in R\'s place. V sits over Z, so divide: I = ' + V + ' ' + DIV + ' ' + trim(Zc, 6) + ' = ' + whole(Ic, 'A')]);
+  });
+
   // Module 16: design and capstone.
   skill('ee-design', 'ee-max-demand', 'Maximum demand and line current', { calc: true, hint: formula('A motor\'s input = its output ' + DIV + ' its efficiency.  Maximum demand = each group\'s load ' + TIMES + ' its share running at once, added up.  Three-phase: I = P ' + DIV + ' (' + ROOT + '3 ' + TIMES + ' V_L ' + TIMES + ' pf).  Single-phase at unity power factor: I = P ' + DIV + ' V, by the triangle') }, function (L, R) {
     var light = R.pick([1, 1.5, 2, 2.5, 3, 4]), heat = R.pick([3, 4.5, 6, 9, 12]), sock = R.pick([4, 6, 8, 10, 12]), share = R.pick([0.25, 0.3, 0.4, 0.5]);
@@ -6177,7 +6199,7 @@
     ['ee-m12', 'Module 12: Digital systems', ['ee-binary', 'ee-twos', 'ee-adder', 'ee-counter']],
     ['ee-m13', 'Module 13: Engineering maths', ['ee-polar', 'ee-cramer', 'ee-dvdt', 'ee-area', 'ee-first-order', 'ee-laplace', 'ee-thd']],
     ['ee-m14', 'Module 14: Control and instrumentation', ['ee-opamp', 'ee-4-20', 'ee-closed-loop', 'ee-zn']],
-    ['ee-m15', 'Module 15: Power systems', ['ee-per-unit', 'ee-fault-level', 'ee-idmt', 'ee-grading']],
+    ['ee-m15', 'Module 15: Power systems', ['ee-per-unit', 'ee-fault-level', 'ee-idmt', 'ee-grading', 'ee-it-fault']],
     ['ee-m16', 'Module 16: Design and capstone', ['ee-max-demand', 'ee-adiabatic', 'ee-mtbf']],
   ];
   var sets = [
