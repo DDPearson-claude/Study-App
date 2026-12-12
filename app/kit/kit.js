@@ -2563,7 +2563,12 @@
     function hits(x) { return isNum(x) && Math.abs(v - x) <= sp.tolerance + 1e-9 * Math.max(1, Math.abs(x)); }
     if (hits(sp.answer)) return { state: 'right', value: v };
     for (var i = 0; i < sp.accept.length; i++) if (hits(sp.accept[i])) return { state: 'right', value: v, accepted: i };
-    for (var j = 0; j < sp.slips.length; j++) if (hits(sp.slips[j].value)) return { state: 'wrong', value: v, slip: j, hint: sp.slips[j].hint };
+    // Two slips can both fall within the tolerance of a small figure: name the nearest, not the first.
+    var best = -1;
+    for (var j = 0; j < sp.slips.length; j++) {
+      if (hits(sp.slips[j].value) && (best < 0 || Math.abs(v - sp.slips[j].value) < Math.abs(v - sp.slips[best].value))) best = j;
+    }
+    if (best >= 0) return { state: 'wrong', value: v, slip: best, hint: sp.slips[best].hint };
     return { state: 'wrong', value: v };
   }
   // K.answer({id, label?, unit?, answer, tolerance?, decimals?, accept?, slips?, into, onCheck?, onEnter?})
