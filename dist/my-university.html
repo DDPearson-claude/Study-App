@@ -3482,7 +3482,7 @@ a.lw-lesson:hover { background: var(--sunk); }
 // ---- src/js/00-core.js ----
 // Core helpers shared by every module. See docs/ARCHITECTURE.md section 3.
 var U = (window.U = window.U || {});
-U.BUILD = "2026-12-12-e2b4f50";
+U.BUILD = "2026-12-13-8718bdb";
 // ---------- switches ----------
 // U.flags.puzzleBox: the puzzle box (60-today.js): Today's box, review sessions (#/review), the
 // Library's and a course page's puzzle rows, the finish screen's puzzle line, the daily review
@@ -23141,9 +23141,9 @@ U.interactive = (function () {
       for (var k = 0; k < 40; k++) { sB = sA * R.pick([1.5, 2, 2.5, 3, 4]); F = Math.round(sA * R.int(40, 200) / 10 / 50) * 50; Ma = F / sA; Mb = F / sB; if (Mb >= 1.5 && Ma <= 20 && Ma >= 4) break; }
       if (!(Mb >= 1.5 && Ma <= 20 && Ma >= 4)) { sB = sA * 2; F = sA * 10; Ma = 10; Mb = 5; }
       t1A = siT(Ma); t1B = siT(Mb);
-      said = 'Relay A trips a feeder breaker. It is set to ' + sA + ' A at TMS ' + num(TA) + '. Relay B trips the incomer above it and is set to ' + num(sB) + ' A. The biggest fault both see is ' + num(F) + ' A. Both are standard inverse, t = TMS ' + TIMES + ' 0.14 ' + DIV + ' (M^{0.02} ' + MINUS + ' 1). ' + mgSaid;
-      g = { TA: TA, sA: sA, sB: sB, F: F, mg: mg, ask: ask };
-      lines = ['Find each multiple. A: M = ' + num(F) + ' ' + DIV + ' ' + sA + ' = ' + trim(Ma, 4) + '. B: M = ' + num(F) + ' ' + DIV + ' ' + num(sB) + ' = ' + trim(Mb, 4) + '.'].concat(siLines(Ma, 'A'), siLines(Mb, 'B'));
+      said = 'Relay A trips a feeder breaker. It is set to ' + sA + ' A at TMS ' + num(TA) + '. Relay B trips the incomer above it and is set to ' + num(sB) + ' A. The biggest fault both see is ' + num(F) + ' A. Both are standard inverse: on the chart at TMS 1, A\'s multiple gives ' + num(t1A) + ' s and B\'s gives ' + num(t1B) + ' s. ' + mgSaid;
+      g = { TA: TA, sA: sA, sB: sB, F: F, mg: mg, ask: ask, t1A: t1A, t1B: t1B };
+      lines = ['Find each multiple. A: M = ' + num(F) + ' ' + DIV + ' ' + sA + ' = ' + trim(Ma, 4) + '. B: M = ' + num(F) + ' ' + DIV + ' ' + num(sB) + ' = ' + trim(Mb, 4) + '.', 'B sees a smaller multiple, so its curve waits longer: the chart gives ' + num(t1B) + ' s for B and ' + num(t1A) + ' s for A, at TMS 1.'];
     }
     tA = TA * t1A; need = tA + mg; tms = up05(need / t1B); tB = tms * t1B;
     lines = lines.concat(['Work out A\'s time: ' + num(TA) + ' ' + TIMES + ' ' + trim(t1A, 3) + ' = ' + trim(tA, 4) + ' s.', 'Add the margin: B needs ' + trim(tA, 4) + ' + ' + num(mg) + ' = ' + trim(need, 4) + ' s.',

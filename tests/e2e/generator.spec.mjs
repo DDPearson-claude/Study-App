@@ -579,7 +579,7 @@ await test('Electrical engineering, Modules 9 to 12: each module\'s problems are
   // Module 9 at Hard, then Module 10 at Medium: every problem one of the module's skills, with no sideways scroll.
   const mods = {
     'ee-m9': ['Reluctance and the magnetic circuit', 'The transformer EMF equation', 'Transformer ratios', 'A load seen from the primary', 'Transformer efficiency and its peak',
-      'Vector groups: the clock method', 'Current transformers: ratio and burden'],
+      'Vector groups: the clock method', 'Current transformers: ratio and turns'],
     'ee-m10': ['Synchronous speed and poles', 'Slip and rotor frequency', 'DOL and star-delta starting', 'V/f control in a drive', 'DC motor: back-EMF and speed', 'Alternator frequency and speed'],
     'ee-m12': ['Binary, hex and BCD', 'Two\'s complement in 8 bits', 'Binary addition and the carry out', 'Counters and flip-flops'],
   };
