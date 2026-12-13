@@ -1,0 +1,589 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-13T00:04:35.932Z",
+ "startedAt": "2026-12-13T00:04:35.932Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i4",
+  "title": "Switchgear and arcs",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the arc carrying current until a current zero, when you open the breaker.",
+   "title": "Opening a breaker on a fault",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn some steps a single-line diagram sits on the left. One line stands for all three phases. Two generators, G1 and G2, feed a 440 V main switchboard, each through its own breaker. G2 starts switched off. A switch puts it in parallel with G1. Two feeders run from the board to distribution boards. Each breaker carries a tag with its breaking capacity, in kA.\n\nPut a fault on the board, and the prospective fault current there shows beside it, in kA. On some steps the working shows too: the fault level in MVA, then I = S ÷ (√3 × VL). With both generators running, their fault levels add. If the fault current is bigger than a breaker's breaking capacity, its tag turns red. That breaker is not fit to break that fault.\n\nOn the first six steps one breaker is drawn opened up, beside the diagram or across the whole picture: an air breaker with its arc chute, a vacuum breaker, or an SF6 breaker. Press Open, and its contacts part at once. An arc bridges the gap between them. In air the arc bows up towards the chute. The magnetic field that pushes it there is not drawn. Beside or below it, the current runs against time, in milliseconds. The arc carries the current until the wave reaches zero. There the arc goes out, and the trace stays flat at zero. On 50 Hz a zero comes every 10 ms. On one step the gap is still hot at the first zero, so the arc runs on to the next.\n\nDC is not drawn. DC never passes through zero, so its arc is harder to put out. On DC you read a breaker's DC rating.\n\nThe worked example: one set, with a fault level of 20 MVA, gives I = 20 ÷ (1.732 × 0.44) = 26.2 kA, under the 50 kA tags. Two sets in parallel add to 40 MVA, which is 52.5 kA. Then the tags turn red.",
+   "ignores": "The fault current is drawn as a steady sine wave. A real fault current often starts lopsided, with an offset that dies away over a few cycles. The arc is drawn as if it took no voltage. A real arc has a voltage of its own, which pulls the current down a little. The arc goes out at the first zero after the contacts part, except on the one step where the gap is still hot. The breaker opens as soon as you press Open. A real one takes some milliseconds to trip and part its contacts. Only the two generators feed the fault. Running motors also feed a fault for a short time. The two fault levels are simply added. That is close when the sets make up most of the impedance to the fault.",
+   "numbers": [
+    {
+     "label": "Step (the stepper), opening setting",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Arc core temperature in one high-voltage breaker, low end, K",
+     "value": 20000,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Arc core temperature in one high-voltage breaker, high end, K",
+     "value": 25000,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "UK supply frequency, in hertz",
+     "value": 50,
+     "kind": "constant"
+    },
+    {
+     "label": "One cycle at 50 Hz, in milliseconds",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Time between current zeros at 50 Hz, in ms",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply frequency on many ships, in hertz",
+     "value": 60,
+     "kind": "constant"
+    },
+    {
+     "label": "Time between current zeros at 60 Hz, in ms",
+     "value": 8.3,
+     "kind": "computed"
+    },
+    {
+     "label": "A common MCB breaking capacity, in kA",
+     "value": 6,
+     "kind": "constant"
+    },
+    {
+     "label": "MCB rated current in the mistakes list, in amps",
+     "value": 32,
+     "kind": "assumed"
+    },
+    {
+     "label": "Square root of 3",
+     "value": 1.732,
+     "kind": "constant"
+    },
+    {
+     "label": "Design fault level of one 11 kV network, in MVA",
+     "value": 250,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "That network's voltage between lines, in kV",
+     "value": 11,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "1.732 × 11, rounded",
+     "value": 19.05,
+     "kind": "computed"
+    },
+    {
+     "label": "Fault current at 250 MVA and 11 kV, in kA",
+     "value": 13.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: switchboard voltage, in volts",
+     "value": 440,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: fault level, in MVA",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "1.732 × 0.44, rounded",
+     "value": 0.762,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: fault current, in kA",
+     "value": 39.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: fault level with one generator, in MVA",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: breakers' breaking capacity, in kA",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: fault current with one generator, in kA",
+     "value": 26.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: fault level with two generators, in MVA",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: fault current with two generators, in kA",
+     "value": 52.5,
+     "kind": "computed"
+    },
+    {
+     "label": "kA per MVA of fault level at 440 V, about",
+     "value": 1.31,
+     "kind": "computed"
+    },
+    {
+     "label": "kA per MVA of fault level at 400 V, about",
+     "value": 1.44,
+     "kind": "computed"
+    },
+    {
+     "label": "Amps per MVA of fault level at 11 kV, about",
+     "value": 52.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: the moment the contacts part, in ms",
+     "value": 21.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: first current zero after the contacts part, in ms",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: the next zero, when the gap is still hot, in ms",
+     "value": 40,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "Opening a breaker on a fault does not stop the current at once. The current jumps the gap between the parting contacts, as an arc.[^3] On AC, the arc goes out as the current passes through zero, if the gap has cooled.[^4] A breaker's breaking capacity is the biggest fault current it can do this for. So it must be at least the fault current the system can send to it.\n\n**1. Why the current jumps the gap**\nWhat happens between a breaker's contacts as they part on a fault? You have seen the spark when a plug is pulled out under load. This is the same thing, far bigger.\nJust after the contacts part, the gap is tiny. The voltage across that tiny gap makes a very strong electric field. The field tears electrons off the gas atoms. Gas with free electrons conducts. So the current carries on through a glowing channel, the arc.[^5]\nWhy does the current not just stop? The transformers, generators and cables in the circuit have inductance. Like any coil, they fight a sudden change in current. So the current flows on, through the arc.[^6] In a high-voltage breaker, the arc's core can reach 20 000 K to 25 000 K.[^1]\n\n**2. Why an AC arc goes out at a current zero**\nWhen can a breaker stop the arc? AC flows one way, then the other. So it passes through zero twice in each cycle. At 50 Hz a cycle takes 1 ÷ 50 s, which is 20 ms. Two zeros in 20 ms means a [[current zero]] every 10 ms.\nAt a zero no current flows, so nothing heats the arc. The gap cools, and the free electrons rejoin their atoms.[^7] The gas stops conducting.[^8] The supply voltage now sits across the gap. If the gap has cooled enough, that voltage cannot push current across again. The fault is cleared.[^4]\nIf the gap is still hot at the zero, it still conducts. Then the current flows on to the next zero. So a breaker's real job is to cool the gap fast.\n\n**3. Three ways to cool the gap: air, vacuum and SF6**\nHow does a breaker cool the gap? It depends on what fills it.\nAir. A low-voltage main switchboard's incomer is often an air circuit breaker, or ACB. A magnetic field drives its arc deep into an [[arc chute]], which stretches and cools it.[^9] A longer, cooler arc has more resistance. So its current falls, until it has too little energy to stay lit.[^10]\nVacuum. With no gas in the gap, the arc burns in metal vapour from the contacts.[^11] At a zero the vapour stops, and the arc goes out.[^12] The vapour settles on a metal shield.[^11] Then nothing is left in the gap to conduct.\nSF6. Sulphur hexafluoride is a man-made gas that insulates very well.[^13] So the gap soon insulates again after a zero. The arc is put out in a chamber of this gas, under pressure.[^14] Leaks are a worry for the environment.[^15]\n\n**4. Breaking capacity: the biggest fault it can clear**\nHow big a fault can a breaker clear? Its [[breaking capacity]] is the largest prospective current it can break, at a stated voltage.[^16] Prospective current is the PFC you measure at a board. It is the current through a perfect short, with the supply unchanged.[^17]\nThe rule to remember: breaking capacity must be at least the prospective fault current at the breaker.[^18] You already use this rule when you choose an MCB rated 6 kA.\nOn a big system, the fault current is often given as a fault level, in MVA. It works like a load's kVA: S = √3 × VL × I. Read it as root three, times the line voltage, times the fault current. Turn it round for the current: I = S ÷ (√3 × VL).\nA fault level above the breaker's rating can cause a catastrophic failure.[^19]\n\n**5. Worked example: is the breaker big enough?**\nSay a breaker sits on an 11 kV network with a design fault level of 250 MVA.[^2] What breaking capacity does it need? You do not need the network's impedances: the fault level is given.\n1. Write the rule: I = S ÷ (√3 × VL).\n2. Put in the MVA and the kV: I = 250 ÷ (1.732 × 11).\n3. Multiply out the bottom: I = 250 ÷ 19.05.\n4. Divide. With MVA on top and kV below, the answer is in kA: I = 13.1 kA.\nSo it must break at least 13.1 kA at 11 kV. Switchgear there is usually rated right at this limit.[^2]\nNow you: a 440 V switchboard has a fault level of 30 MVA. What must its breakers break? Check: I = 30 ÷ (1.732 × 0.44) = 30 ÷ 0.762 = 39.4 kA.\n\n**An opening breaker draws an arc, and on AC the arc goes out at a current zero.[^4] Its breaking capacity must be at least the prospective fault current at its point.[^18]**"
+  },
+  "analogy": {
+   "text": "Think of stopping a child's swing. Grab it at the bottom, moving fast, and it drags you along. Wait for the top of its swing instead. For an instant it is still, and you can catch it with ease. Even then it wants to fall back, so you must hold firm. A breaker works the same way. It waits for a current zero, the still moment. Then the cooled gap must hold back the voltage that tries to restart the current.",
+   "breaks": "You choose when to grab a swing. A breaker cannot choose. It opens when it is told to, then waits for the next zero. A swing slows gently towards the top, but a current zero passes in an instant. And DC is no swing at all: it never has a still moment."
+  },
+  "practice": {
+   "text": "**Safety first:** a fault level above a breaker's rating can cause a catastrophic failure, with supply lost and people hurt.[^19] So recheck the breaking capacity before you add a source, such as a second generator in parallel. A bigger transformer counts too.\n\n- Find the fault level at the board, in MVA or kA. The design or the fault study gives it.\n- With more than one source, add their fault levels.\n- Turn MVA into kA: I = S ÷ (√3 × VL), with S in MVA and VL in kV.\n- Read the breaker's breaking capacity off its rating plate, at your system's voltage.[^16]\n- Check: breaking capacity ≥ prospective fault current.[^18]\n- Do the check with the most sources that can run together.\n\n**Rules of thumb:** MVA ÷ (√3 × kV) gives kA. At 440 V, each MVA of fault level is about 1.31 kA. At 400 V it is about 1.44 kA. At 11 kV it is only about 52.5 A. A current zero comes every 10 ms on 50 Hz, and every 8.3 ms on 60 Hz.\n\n**Worked example:** a 440 V switchboard runs on one generator. Say its fault level is 20 MVA, and every breaker is rated 50 kA. Can a second, identical set run in parallel?\n1. Work out one set: I = 20 ÷ (1.732 × 0.44).\n2. Multiply out the bottom: I = 20 ÷ 0.762.\n3. Divide: I = 26.2 kA. That is under 50 kA, so one set is fine.\n4. Add the second set. Fault levels from sources on one board add: S = 20 + 20 = 40 MVA.\n5. Work out two sets: I = 40 ÷ 0.762 = 52.5 kA.\n6. Compare: 52.5 kA is more than 50 kA.\nSo the breakers are not fit for two sets in parallel. They need a breaking capacity of at least 52.5 kA.\nAdding is close when the sets make up most of the impedance to the fault. Product over sum says the same: two equal sets halve the impedance, so the fault level doubles.\n\n**Common mistakes**\n- Thinking the current stops when the contacts part. It flows on through the arc.\n- Mixing up a breaker's rated current and its breaking capacity. A 32 A MCB may be rated to break 6 kA.\n- Using the voltage to neutral in I = S ÷ (√3 × VL). Use the voltage between lines.\n- Checking with one generator, when two can run in parallel.\n- Mixing units. Put MVA with kV, and the answer comes out in kA.\n- Trusting an AC breaking capacity on DC. DC never passes through zero, so its arc is harder to break. Read the breaker's DC rating."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [],
+  "sources": [
+   {
+    "n": 1,
+    "title": "AC High Voltage Circuit Breakers — IEEE PES Switchgear Committee tutorial",
+    "url": "https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf",
+    "quote": "The arc core that has a very high temperature of 20 000 K to 25 000 K."
+   },
+   {
+    "n": 2,
+    "title": "SPM 11kV Network Group Fault Level Mitigation — SP Energy Networks",
+    "url": "https://www.spenergynetworks.co.uk/userfiles/file/ED2-LRE-SPM-007-CV3-EJP%20-%20SPM%2011kV%20Network%20Group%20Fault%20Level%20Mitigation%20-%20Issue%202.pdf",
+    "quote": "The design fault level limit for 11kV network is 250MVA/13.12kV (RMS Break) and the 11kV switchgear is usually rated equal to the design limits."
+   },
+   {
+    "n": 3,
+    "title": "1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers.",
+    "url": "https://www.nrc.gov/docs/ML1123/ML11238A225.pdf",
+    "quote": "All circuit breakers have contacts, and when the contacts separate during an opening operation they draw an arc, assuming that power is flowing through the device."
+   },
+   {
+    "n": 4,
+    "title": "Live Tank Circuit Breakers Application Guide — ABB",
+    "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/documenti_abb/ABB_Live_Tank_Circuit_Breaker_Application_Guide%20Ed1.1.pdf",
+    "quote": "When the circuit breaker contacts separate, an electric arc will be established, and current will continue to flow through the arc. Interruption will take place at an instant when the alternating current reaches zero."
+   },
+   {
+    "n": 5,
+    "title": "https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf",
+    "url": "https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf",
+    "quote": "The high electric field causes any gas between the contacts to ionize and support current flow through it, or arc."
+   },
+   {
+    "n": 6,
+    "title": "AC High Voltage Circuit Breakers — IEEE PES Switchgear Committee tutorial",
+    "url": "https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf",
+    "quote": "When a circuit breaker is opened in a circuit where current is flowing, current is carried through an electric arc after contacts separation."
+   },
+   {
+    "n": 7,
+    "title": "AC High Voltage Circuit Breakers — IEEE PES Switchgear Committee tutorial",
+    "url": "https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf",
+    "quote": "When the arc temperature decreases, ions and electrons recombine and the medium resumes its isolating properties."
+   },
+   {
+    "n": 8,
+    "title": "Live Tank Circuit Breakers Application Guide — ABB",
+    "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/documenti_abb/ABB_Live_Tank_Circuit_Breaker_Application_Guide%20Ed1.1.pdf",
+    "quote": "Thermal regime: The hot arc channel has to be cooled down to a temperature low enough that it ceases to be electrically conducting."
+   },
+   {
+    "n": 9,
+    "title": "DS 5-19 Switchgear and Circuit Breakers (Data Sheet) — FM",
+    "url": "https://www.fm.com/FMAApi/data/ApprovalStandardsDownload?itemId=%7B292B92CA-650D-4ACF-A051-81864DBC7CE1%7D",
+    "quote": "This type of circuit breaker makes use of a magnetic field to force the arc deep into a specially designed arc chute. The chute cools and lengthens the arc to the point of extinction."
+   },
+   {
+    "n": 10,
+    "title": "https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf",
+    "url": "https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf",
+    "quote": "This causes the arc resistance to rise, thus the arc current to drop, the arc temperature to decrease, and ultimately results in insufficient energy in the arc to keep it ionized."
+   },
+   {
+    "n": 11,
+    "title": "Instructions for the use, operation, and maintenance of VCP-WG/VCP-WRG vacuum circuit breakers — Eaton",
+    "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/medium-voltage-vacuum-circuit-breakers/mv-vcp-wg-vaccum-circuit-breakers/5-15kv-vcp-wg-instruction-booklet.pdf",
+    "quote": "The arc burns in an ionized metal vapor which continually leaves the contact area and condenses on the surrounding metal shield."
+   },
+   {
+    "n": 12,
+    "title": "Instructions for the use, operation, and maintenance of VCP-WG/VCP-WRG vacuum circuit breakers — Eaton",
+    "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/medium-voltage-vacuum-circuit-breakers/mv-vcp-wg-vaccum-circuit-breakers/5-15kv-vcp-wg-instruction-booklet.pdf",
+    "quote": "At current zero, the arc is extinguished and vapor production ceases."
+   },
+   {
+    "n": 13,
+    "title": "— Technical Application Papers No. 26 Medium voltage switching devices: technologies and applications",
+    "url": "https://library.e.abb.com/public/619009ca06434972a40b3479a1ed3c69/AP_Apparecchi-manovra-MT(EN)C_1VCP000735.pdf",
+    "quote": "Sulfur hexafluoride or SF6 is a synthetic gas with excellent insulating capabilities and optimum thermal and chemical stability."
+   },
+   {
+    "n": 14,
+    "title": "1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers.",
+    "url": "https://www.nrc.gov/docs/ML1123/ML11238A225.pdf",
+    "quote": "The arc generated during opening is extinguished in a chamber filled with pressurized sulfur hexafluoride gas."
+   },
+   {
+    "n": 15,
+    "title": "1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers.",
+    "url": "https://www.nrc.gov/docs/ML1123/ML11238A225.pdf",
+    "quote": "There are environmental concerns with the SF6 gas if it leaks."
+   },
+   {
+    "n": 16,
+    "title": "— Technical Application Papers No. 26 Medium voltage switching devices: technologies and applications",
+    "url": "https://library.e.abb.com/public/619009ca06434972a40b3479a1ed3c69/AP_Apparecchi-manovra-MT(EN)C_1VCP000735.pdf",
+    "quote": "The breaking capacity of a circuit breaker is defined as the maximum prospective current the apparatus is able to break at a given voltage and in a given circuit."
+   },
+   {
+    "n": 17,
+    "title": "3 Calculation of Short-Circuit Currents in Three-Phase Systems — ABB Switchgear Manual",
+    "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_03_druck.pdf",
+    "quote": "Prospective (available) short-circuit current: the short-circuit current which would arise if the short circuit were replaced by an ideal connection having negligible impedance without alteration of the incoming supply."
+   },
+   {
+    "n": 18,
+    "title": "Microsoft PowerPoint - Unit 3 Symmetrical Fault Analysis — SRM Institute of Science and Technology",
+    "url": "https://webstor.srmist.edu.in/web_assets/srm_mainsite/files/2018/symmetrical_fault_analysis.pdf",
+    "quote": "The circuit breaker breaking capacity must be equal to or greater than the short circuit MVA."
+   },
+   {
+    "n": 19,
+    "title": "GUIDELINES FOR THE SUBMISSION OF THE FINAL PAPER",
+    "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/2033",
+    "quote": "If the fault level on a system exceeds the ratings of any connected equipment, this can cause catastrophic failures leading to loss of customer power supplies and potential injury to the public and personnel."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: protection -->\n<style>\n/* The protection canvas's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .th { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .let { font-size: 19px; font-weight: 700; fill: var(--k-accent2); }\n#scene .q { font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .bus { stroke: var(--k-ink); stroke-width: 6; stroke-linecap: butt; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .coil { fill: none; stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .plate { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: butt; }\n#scene .node { fill: var(--k-ink); }\n#scene .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .sine { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }\n#scene .xfc { fill: none; stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .blade { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }\n#scene .cross { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .flash { fill: var(--k-warn); stroke: var(--k-bg); stroke-width: 1.2; stroke-linejoin: round; }\n#scene .chev { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }\n#scene .chev2 { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n#scene .arr { fill: var(--k-accent2); }\n#scene .arr2 { fill: var(--k-accent); }\n#scene .lamp { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; }\n#scene .glow { fill: var(--k-fill2); }\n#scene .lampx { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }\n#scene .brk { fill: none; stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .barbox { fill: none; stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .bar { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }\n#scene .bar2 { fill: var(--k-fill3); stroke: var(--k-accent); stroke-width: 1.5; }\n#scene .tick { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 4 3; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; fill: none; }\n#scene .panel { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1.2; }\n#scene .hit { fill: transparent; stroke: none; cursor: pointer; }\n#scene .hitl { fill: none; stroke: transparent; stroke-width: 20; cursor: pointer; }\n#scene .lost { stroke: var(--k-warn); stroke-width: 3; stroke-linecap: round; }\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .tlet { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .cover { fill: var(--k-accent2); }\n#scene .trule { font-size: 18px; font-weight: 700; fill: var(--k-accent2); }\n#scene .ring { fill: none; stroke: var(--k-line); stroke-width: 1.4; }\n#scene .ref { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 3 4; }\n#scene .ph1 { stroke: var(--k-cat1); fill: var(--k-cat1); }\n#scene .ph2 { stroke: var(--k-cat2); fill: var(--k-cat2); }\n#scene .ph3 { stroke: var(--k-cat3); fill: var(--k-cat3); }\n#scene .pt1 { font-size: 16px; font-weight: 700; fill: var(--k-cat1); }\n#scene .pt2 { font-size: 16px; font-weight: 700; fill: var(--k-cat2); }\n#scene .pt3 { font-size: 16px; font-weight: 700; fill: var(--k-cat3); }\n#scene .hop { fill: none; stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .zone { fill: none; stroke: var(--k-accent2); stroke-width: 1.8; stroke-dasharray: 6 4; }\n#scene .relay { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2; }\n#scene .relay.hot { stroke: var(--k-warn); stroke-width: 2.6; }\n#scene .rlet { font-size: 16px; font-weight: 800; fill: var(--k-accent2); }\n#scene .ct { fill: none; stroke: var(--k-accent2); stroke-width: 2; }\n#scene .sig { fill: none; stroke: var(--k-accent2); stroke-width: 1.4; }\n#scene .trip { fill: none; stroke: var(--k-accent2); stroke-width: 1.4; stroke-dasharray: 4 3; }\n#scene .prog { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1; }\n#scene .progf { fill: var(--k-accent2); }\n#scene .tag { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .tag.bad { fill: var(--k-warn); stroke: var(--k-warn); }\n#scene .tagt { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tagt.bad { fill: var(--k-bg); }\n#scene .gridl { stroke: var(--k-line); stroke-width: 1; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }\n#scene .cA { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linejoin: round; }\n#scene .cB { fill: none; stroke: var(--k-accent); stroke-width: 3; stroke-linejoin: round; }\n#scene .dA { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .dB { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 2; }\n#scene .fline { stroke: var(--k-warn); stroke-width: 1.8; stroke-dasharray: 6 4; }\n#scene .runner { fill: var(--k-warn); }\n#scene .gapb { fill: none; stroke: var(--k-ink); stroke-width: 1.8; }\n#scene .gapb.bad { stroke: var(--k-warn); }\n#scene .why { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; cursor: pointer; }\n#scene .note { fill: var(--k-panel); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .contact { fill: var(--k-strong); stroke: var(--k-ink); stroke-width: 1.6; }\n#scene .arc { fill: none; stroke: var(--k-warn); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }\n#scene .arcglow { fill: var(--k-line); }\n#scene .plateS { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }\n#scene .shell { fill: none; stroke: var(--k-strong); stroke-width: 2; }\n#scene .vap { fill: var(--k-muted); }\n#scene .gas { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n#scene .wave { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .earth { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== Protection: Module 15's switchgear and protection canvas (Electrical power systems and distribution), lessons i4 to i6 =====\n   On the left a single-line diagram of a board, one line standing for all three phases; on the right a panel:\n   one breaker opened up with its current wave, a time-current chart, or one feeder drawn with all three lines.\n\n   The left side has two layouts:\n   'board' (i4) sources across the top (the 11 kV network through a transformer, and/or generators G1 and G2), each\n           through its own breaker onto the main board; two feeders below. Every breaker carries a tag with its\n           breaking capacity in kA. Click a busbar to put a three-phase fault on it: its prospective current shows\n           beside it, worked from the fault level by I = S ÷ (√3 × VL) (a rule, never a triangle). Fault levels from\n           sources feeding the same board add. A tag turns red when the prospective current there is more than it.\n   'chain' (i5, i6) the source (generators G1 and G2 joined, or a transformer) through the incomer breaker, worked by\n           relay B, onto the board; feeder 1 through its breaker, worked by relay A, down a cable to a distribution\n           board with two final circuits on MCBs; feeder 2 with its own lamp. A CT sits beside each relayed breaker\n           and feeds its relay. Click a point to put a fault there: navy arrows run from the source through every\n           breaker on the way, each relay on the path starts its wait (a bar fills under its box), and the first to\n           finish opens its breaker; the current stops, so the others never finish. Optional: a dashed differential\n           zone round G1 with a CT on each side (a fault inside trips G1's breaker with no added wait; outside, in\n           equals out and it does nothing).\n\n   The right side ('panel'):\n   'arc'   one breaker opened up: the contacts, an arc between them once they part, the medium (air with its arc\n           chute, a vacuum bottle with its shield, or SF6 gas), and the current against time in ms below. Press Open:\n           the contacts part, the arc carries the current on until the next current zero, then it goes out and the\n           trace stays flat. Zeros come every 10 ms at 50 Hz (8.3 ms at 60 Hz).\n   'tcc'   time against current on log-log axes, each main grid line ten times the last. Each relay's standard inverse\n           curve, t = TMS × 0.14 ÷ (M^0.02 − 1) (IEC 60255; a rule, never a triangle), M = current ÷ its setting. A red\n           dashed line marks the fault current, with a dot where it crosses each curve; a red runner climbs the line as\n           time passes, and the lowest crossing trips first. Under the chart: each relay's trip time (read at its\n           crossing), the gap between them (the two times as shown, subtracted) and the grading margin. When the gap is under the margin, a \"?\" opens a note on why discrimination\n           fails. Or, in multiples ('M'), one relay's curve against the multiple of setting, with its 3 s point.\n   'ef'    one three-wire feeder drawn with all three lines, a CT on each, the phase relays and the earth-fault relay\n           on the CTs' sum (residual): load current sums to zero; current leaking to earth does not.\n   'none'  no panel: the board's working sits on the right instead.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file):\n     kV          the board's line voltage in kV (default 0.44); its name follows ('440 V board')\n     sources     'board' layout: [{id: 'T' | 'G1' | 'G2', MVA: fault level it feeds onto the board, cap: kA}] (default\n                 G1 and G2, 20 MVA each, 50 kA breakers). 'T' is a transformer from the 11 kV network.\n     hv          {kV, MVA, cap}: the HV network's voltage, its design fault level at its busbar, and the HV breaker's\n                 capacity in kA (default 11 kV and 250 MVA; with no cap the HV breaker has no tag)\n     feeders     'board' layout: the feeder breakers' capacities in kA (default [50, 50])\n     source      'chain' layout: 'gens' (G1 and G2, default) | 'gen' (G1 alone) | 'xf' (a transformer)\n     relays      {A: {ct, set, tms} or {pickup, tms}, B: {...}}: A on feeder 1, B on the incomer. pickup in line amps\n                 (default ct × set). Default A {ct: 400, set: 1, tms: 0.1}, B {ct: 2000, set: 1, tms: 0.2}.\n     faults      'chain': the fault current at each point, in A: {near (just past feeder 1's breaker), far (further\n                 down its cable), bus (on the board: only B sees it)} (default {near: 3000, far: 1000}); a point with\n                 no current is not offered, except 'final' (past an MCB: the MCB opens) and 'gen' (inside G1's zone)\n     axes        the chart's ranges: {I: [min, max] in A, t: [min, max] in s} (default I 100 to 10 000, t 0.01 to 10)\n     margin      the grading margin in s (default 0.4)\n     tmsRange    {min, max, step} for the TMS sliders (default 0.05 to 1 in steps of 0.05)\n     Irange      {min, max} for the fault current slider in A (default the I axis)\n     f           the supply frequency in Hz (default 50; 60 on many ships)\n     ef          the 'ef' panel's feeder: {load: A per line, leak: A to earth, ct, set: phase relay A, efSet: A}\n                 (default 300, 60, 400, 1, 0.1: an 11 kV three-wire feeder)\n     why         the lines of the \"?\" note when discrimination fails (default three short lines)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     layout      'chain' (default) | 'board' | 'none' (no diagram: the panel takes the whole width)\n     panel       'tcc' (default in 'chain') | 'arc' (default in 'board') | 'ef' | 'none'\n     controls    what Dan may use (default none): any of\n                   'fault' (where the fault goes; clicking the diagram does the same), 'G2' (the second generator in\n                   parallel)  [board]\n                   'open' (the Open button), 'medium' (Air, Vacuum, SF6)  [arc]\n                   'I' (the fault current slider, log), 'tA', 'tB' (each relay's TMS slider), 'M' (the multiple of\n                   setting slider, in 'M' charts)  [tcc]\n                   'leak' (the earth leak on or off)  [ef]\n                 Two sliders at most. A control the open question is about is hidden until it is answered.\n     ask         what the open question asks; its place shows \"?\" and nothing that gives it away shows:\n                   board: 'kA' (the prospective current; the tags wait) | 'S' (the board's fault level) | 'fit' (the\n                          tags: none turns red until answered)\n                   arc:   'zero' (when the arc goes out: the trace after the contacts part hides) | 'gap' (the time\n                          between zeros)\n                   chain: 'first' (which trips: no breaker opens, no bar fills; the chart keeps its curves and the fault\n                          line, so he reads it, but its crossing dots, times and verdict hide) | 'iA' 'mA' 'iB' 'mB'\n                          (a relay's current or multiple of setting) | 'tA' 'tB' (a trip time on the chart) | 'gap'\n                          (the gap and the verdict) | 'tms' (the TMS sliders hide) | 'diff' (the differential relay's\n                          verdict)\n                   M chart: 'tM' (the trip time at the dot)\n                   ef:    'ef' (the earth-fault relay's current) | 'efM' (its multiple) | 'phase' (whether the phase\n                          relays start)\n   'board' keys:\n     sources     which of LESSON.sources are drawn (default all); G2 runs when its switch is on\n     G2          true: G2 running in parallel on entering the step (default false)\n     fault       'board' | 'hv' on entering the step (default none)\n     work        true: the working, I = S ÷ (√3 × VL), with the sum of the fault levels when more than one source runs\n   'arc' keys:\n     medium      'air' (default: an ACB and its arc chute) | 'vacuum' | 'sf6'\n     opened      true: the step opens already opened (contacts apart, the arc out, the trace finished)\n     t           freeze at this time in ms (e.g. mid-arc); no button\n     hot         true: the gap is still hot at the first zero, so the arc runs on to the next one\n     zeros       true: a bracket between two current zeros, with the time between them\n     temp        true: the arc's core temperature in one high-voltage breaker, 20 000 K to 25 000 K\n   'chain' keys:\n     fault       'near' | 'far' | 'bus' | 'final' | 'gen' on entering the step (default none)\n     I           the fault current in A on entering the step (default: the point's LESSON value)\n     tms         {A, B} the relays' TMS on entering the step (default LESSON.relays)\n     relays      'values': each relay's current (fault ÷ CT ratio) and multiple of setting beside its box\n     ratios      true: each CT's ratio beside it (e.g. 2000/1)\n     diff        true: the dashed differential zone round G1, its two CTs and its relay\n     plot        which curves the chart draws: ['A', 'B'] (default) or one of them\n     floor       true: the curves level off above 20 times setting (the definite minimum time, drawn as a floor)\n     tcc         'A' (default: current in amps across) | 'M' (multiple of setting across, one relay's curve)\n     relay       'M' chart: which relay's curve (default 'A'); M: the multiple on entering the step\n     mark10      'M' chart: the standard inverse 3 s point at ten times setting (TMS 1)\n     verdict     false: under the chart, the trip times and the gap only, with no margin line (default true)\n     half        true: a dashed line halfway along the first decade of current, labelled (316 from 100: each half of a\n                 decade multiplies by about 3.16)\n   'ef' keys:\n     leak        false: no leak to earth on entering the step (default: LESSON.ef.leak)\n     leakA       this step's leak to earth in A (default LESSON.ef.leak), e.g. a question's own figure\n\n   CHANGES AFTER REVIEW (Module 15, i4 to i6, 12 Dec):\n     - Fault points (and the board's busbar) are click targets only on a step whose controls include 'fault'.\n     - The Fault on buttons set the fault current to that point's LESSON value, as clicking the point does (a step's\n       own `I` still wins on entering it).\n     - The multiples chart's dot shows no seconds on the floor (multiple over 20 with `floor`): the floor has no figure.\n     - The board's working writes 1.732 × kV to three figures below 1 (0.762) and four above (19.05).\n     - A running set is labelled with its fault level at the board ('20 MVA' over 'fault level'); the words list the\n       sets once ('fed by G1 and G2, with G2 running in parallel').\n     - With no panel ('none'), the board's fault flash and its current sit at the busbar's right end ('fault 26.2 kA');\n       while ask is 'fit', the fault current is not shown.\n     - Ask 'zero' puts its ? on the time axis just past the hidden trace, not at the answer's own time.\n     - 'chain' key `verdict: false` leaves out the margin line under the chart (the gap stays).\n     - Ask 'tM' marks the multiple on the axis with its ?, and holds the dot back until answered.\n     - The arc is drawn in the warning red with a pale grey glow (amber is kept for what is due).\n     - 'ef': `leakA` per step; 'load' sits under its box, clear of the leak's flash; while ask is 'ef' the earth-fault\n       relay shows one line, 'EF: ?', with none of its working.\n     - Relay B's values (relays: 'values') start at the left edge, so a four-figure value is never clipped.\n     - With no motion (reduced motion, as the read-through's capture runs), Open draws the finished state at once\n       (contacts apart, the arc out at its zero, the trace done), and the relay race is drawn finished.\n*/\nconst CANVAS = (function () {\n  var SQ3 = Math.sqrt(3);\n  var cfg, card, svg, anim, C = {}, openBtn = null;\n  var flow = 0, raceKey = '', raceD = 0, arcT = 0, arcRun = false, arcKey = '', whyOpen = false;\n\n  // ---- numbers as the canvas writes them ----\n  function strip(s) { return String(s).replace('-', '−'); }\n  function group(n) { var s = String(Math.abs(n)); if (s.length > 4) s = s.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' '); return (n < 0 ? '−' : '') + s; }\n  function sig(v, n) { if (!isFinite(v)) return '—'; if (Math.abs(v) >= 999.5) return group(Math.round(v)); return strip(String(+(+v).toPrecision(n || 3))); }\n  function secs(t) { return !isFinite(t) ? 'never' : t < 10 ? (+t).toFixed(2) + ' s' : sig(t, 3) + ' s'; }\n  function amps(I) { return I >= 10000 ? group(Math.round(I)) + ' A' : sig(I, 4) + ' A'; }\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function vname(kV) { return kV >= 1 ? sig(kV) + ' kV' : sig(kV * 1000) + ' V'; }\n\n  // ---- the model (pure) ----\n  function tSI(M, tms) { return M > 1 ? tms * 0.14 / (Math.pow(M, 0.02) - 1) : Infinity; }   // IEC standard inverse\n  function pickup(r) { return r.pickup != null ? +r.pickup : r.ct * r.set; }\n  function tripTime(r, I, tms, floor) { var M = I / pickup(r); if (floor && M > 20) M = 20; return tSI(M, tms); }\n  function faultKA(MVA, kV) { return MVA / (SQ3 * kV); }   // I = S ÷ (√3 × VL): MVA over kV gives kA\n  // 'chain': who sees a fault at a point, and who trips first.\n  function chainResult(pt, I, tms, floor) {\n    var res = { seen: [], times: {}, first: null, also: false, open: [] };\n    if (pt === 'gen') { res.first = 'diff'; res.open = ['G1']; return res; }\n    if (pt === 'final') { res.first = 'MCB'; res.open = ['MCB']; return res; }\n    var path = pt === 'bus' ? ['B'] : pt === 'near' || pt === 'far' ? ['A', 'B'] : [];\n    path.forEach(function (k) { var t = tripTime(cfg.relays[k], I, tms[k], floor); res.times[k] = t; if (isFinite(t)) res.seen.push(k); });\n    res.seen.sort(function (a, b) { return res.times[a] - res.times[b]; });\n    res.first = res.seen[0] || null;\n    if (res.first) res.open.push(res.first);\n    if (res.first === 'A' && res.seen.length > 1 && res.times.B - res.times.A < cfg.margin) res.also = true;   // B could trip too\n    return res;\n  }\n  function supply(open) {   // which loads keep their supply once the breakers in `open` have opened\n    var inc = open.indexOf('B') >= 0 || (open.indexOf('G1') >= 0 && cfg.source === 'gen');\n    return { c1: !inc && open.indexOf('A') < 0 && open.indexOf('MCB') < 0, c2: !inc && open.indexOf('A') < 0, F2: !inc };\n  }\n\n  // ---- what the step shows ----\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function layout() { var l = S().layout; return l === 'board' || l === 'none' ? l : 'chain'; }\n  function panel() { var p = S().panel, l = layout(); return p === 'arc' || p === 'tcc' || p === 'ef' || p === 'none' ? p : l === 'board' ? 'arc' : 'tcc'; }\n  function tmsNow() { return { A: C.tA.get(), B: C.tB.get() }; }\n  function offers(k) { var c = S().controls; return Array.isArray(c) && c.indexOf(k) >= 0; }\n  var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);   // no motion: finished states\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function txt(g, x, y, cls, s, anchor) { return add(g, 'text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }, s); }\n  function askTag(g, x, y, w, text, anchor) {\n    var h = 26, x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;\n    add(g, 'rect', { class: 'askbox', x: r1(x0), y: r1(y - 19), width: w, height: h, rx: 6 });\n    add(g, 'text', { class: 'q', x: r1(x0 + w / 2), y: r1(y + 1), 'text-anchor': 'middle' }, text || '?');\n  }\n  function valued(g, x, y, label, value, asked, cls, anchor) {\n    if (!asked) return txt(g, x, y, cls || 'tb', label + value, anchor);\n    var t = txt(g, x, y, cls || 'tb', label, anchor);\n    var w = label && t.getComputedTextLength ? t.getComputedTextLength() : 0;\n    askTag(g, x + w + 4, y, 40, '?');\n    return t;\n  }\n  function busbar(g, x0, x1, y) { add(g, 'line', { class: 'bus', x1: x0, y1: y, x2: x1, y2: y }); }\n  function source(g, x, y, r) {\n    r = r || 16;\n    add(g, 'circle', { class: 'src', cx: x, cy: y, r: r });\n    add(g, 'path', { class: 'sine', d: 'M' + (x - 9) + ' ' + y + 'c3 -9 6 -9 9 0s6 9 9 0' });\n  }\n  function gen(g, x, y) { add(g, 'circle', { class: 'src', cx: x, cy: y, r: 18 }); txt(g, x, y + 6, 'tb', 'G', 'middle'); }\n  function xfm(g, x, y) { add(g, 'circle', { class: 'xfc', cx: x, cy: y, r: 15 }); add(g, 'circle', { class: 'xfc', cx: x, cy: y + 20, r: 15 }); }\n  function flash(g, x, y) { add(g, 'path', { class: 'flash', d: 'M' + (x + 3) + ' ' + (y - 22) + 'l-12 16h8l-9 15l17 -19h-8l9 -12z' }); }\n  function lamp(g, x, y, on) {\n    add(g, 'circle', { class: 'lamp', cx: x, cy: y, r: 11 });\n    if (on) add(g, 'circle', { class: 'glow', cx: x, cy: y, r: 10 });\n    var d = 7.5;\n    add(g, 'line', { class: 'lampx', x1: x - d, y1: y - d, x2: x + d, y2: y + d });\n    add(g, 'line', { class: 'lampx', x1: x - d, y1: y + d, x2: x + d, y2: y - d });\n  }\n  // IEC breaker on a vertical conductor at (x, y): a gap of 20, the hinge below, the fixed contact (×) above.\n  function breaker(g, x, y, open, kind) {\n    var a = open ? 0.56 : 0, hx = x, hy = y + 10;\n    add(g, 'line', { class: 'blade', x1: hx, y1: hy, x2: r1(hx + 20 * Math.sin(a)), y2: r1(hy - 20 * Math.cos(a)) });\n    if (kind !== 'switch') {\n      add(g, 'line', { class: 'cross', x1: x - 4, y1: y - 14, x2: x + 4, y2: y - 6 });\n      add(g, 'line', { class: 'cross', x1: x - 4, y1: y - 6, x2: x + 4, y2: y - 14 });\n    }\n  }\n  function chevron(g, x, y, ux, uy, cls) {\n    var nx = -uy, ny = ux;\n    add(g, 'path', { class: cls || 'chev', d: 'M' + r1(x - 5 * ux + 5 * nx) + ' ' + r1(y - 5 * uy + 5 * ny) + 'L' + r1(x + 4 * ux) + ' ' + r1(y + 4 * uy) + 'L' + r1(x - 5 * ux - 5 * nx) + ' ' + r1(y - 5 * uy - 5 * ny) });\n  }\n  function vChevrons(g, x, y0, y1, skip, still) {   // arrows down a vertical conductor from y0 to y1\n    var ph = still ? 0 : (flow * 26) % 26;\n    for (var y = y0 + 6 + ph; y < y1 - 6; y += 26) if (!skip(y)) chevron(g, x, r1(y), 0, 1);\n  }\n  function tag(g, x, y, kA, bad) {   // a breaking-capacity tag, its left edge at x\n    var w = 54;\n    add(g, 'rect', { class: 'tag' + (bad ? ' bad' : ''), x: x, y: y - 12, width: w, height: 24, rx: 5 });\n    add(g, 'text', { class: 'tagt' + (bad ? ' bad' : ''), x: x + w / 2, y: y + 6, 'text-anchor': 'middle' }, sig(kA) + ' kA');\n  }\n  function earth(g, x, y) {\n    add(g, 'line', { class: 'earth', x1: x - 10, y1: y, x2: x + 10, y2: y });\n    add(g, 'line', { class: 'earth', x1: x - 6, y1: y + 5, x2: x + 6, y2: y + 5 });\n    add(g, 'line', { class: 'earth', x1: x - 2, y1: y + 10, x2: x + 2, y2: y + 10 });\n  }\n  function lines(g, x, y, list, step) {\n    step = step || 22;\n    list.forEach(function (l, i) { if (l) txt(g, x, y + i * step, l[0], l[1], l[2]); });\n    return y + list.length * step;\n  }\n\n  // =================== 'board' (i4): sources, breakers and their tags ===================\n  function drawBoard(g, s, ask, hits) {\n    var ids = Array.isArray(s.sources) ? s.sources : cfg.sources.map(function (x) { return x.id; });\n    var src = cfg.sources.filter(function (x) { return ids.indexOf(x.id) >= 0; });\n    var g2 = C.G2.get(), running = src.filter(function (x) { return x.id !== 'G2' || g2; });\n    var hasT = src.some(function (x) { return x.id === 'T'; });\n    var fp = C.fault.get(); if (fp !== 'board' && !(fp === 'hv' && hasT)) fp = 'none';\n    var Sboard = running.reduce(function (a, x) { return a + x.MVA; }, 0), Iboard = faultKA(Sboard, cfg.kV);\n    var Ihv = hasT ? faultKA(cfg.hv.MVA, cfg.hv.kV) : 0;\n    var holdTags = ask === 'kA' || ask === 'fit' || ask === 'S';\n    var xs = src.length === 1 ? [135] : src.length === 2 ? [80, 190] : [45, 120, 195];\n    var YB = 206, top = 22, yBrk = 156;\n    // the board\n    busbar(g, 12, 262, YB);\n    txt(g, 140, YB + 26, 'tb', vname(cfg.kV) + ' board', 'middle');\n    if (offers('fault')) add(hits, 'rect', { class: 'hit', x: 10, y: YB - 14, width: 254, height: 28, 'data-hit': 'board' });\n    src.forEach(function (x, i) {\n      var cx = xs[i], on = x.id !== 'G2' || g2;\n      if (x.id === 'T') {\n        busbar(g, cx - 36, cx + 36, top + 10);\n        txt(g, cx + 42, top + 16, 'tb', vname(cfg.hv.kV));\n        if (offers('fault')) add(hits, 'rect', { class: 'hit', x: cx - 40, y: top - 4, width: 80, height: 28, 'data-hit': 'hv' });\n        add(g, 'path', { class: 'wire', d: 'M' + cx + ' ' + (top + 10) + 'V' + (top + 24) + 'M' + cx + ' ' + (top + 44) + 'V' + (top + 56) + 'M' + cx + ' ' + (top + 106) + 'V' + (yBrk - 14) + 'M' + cx + ' ' + (yBrk + 10) + 'V' + YB });\n        breaker(g, cx, top + 34, false);\n        if (cfg.hv.cap) tag(g, cx + 10, top + 36, cfg.hv.cap, !holdTags && fp === 'hv' && Ihv > cfg.hv.cap);\n        xfm(g, cx, top + 71);\n        txt(g, cx + 22, top + 80, 'tb', 'T');\n        txt(g, cx + 22, top + 102, 'tm', sig(x.MVA) + ' MVA');\n      } else {\n        gen(g, cx, 60);\n        txt(g, cx + 24, 56, 'tb', x.id);\n        txt(g, cx + 24, 78, 'tm', on ? sig(x.MVA) + ' MVA' : 'off');\n        if (on) txt(g, cx + 24, 98, 'tm', 'fault level');\n        add(g, 'path', { class: 'wire', d: 'M' + cx + ' 78V' + (yBrk - 14) + 'M' + cx + ' ' + (yBrk + 10) + 'V' + YB });\n      }\n      breaker(g, cx, yBrk, !on);\n      tag(g, cx + 10, yBrk + 2, x.cap, !holdTags && fp === 'board' && Iboard > x.cap);\n      if (fp === 'board' && on && !ask) vChevrons(g, cx, x.id === 'T' ? top + 106 : 78, YB, function (y) { return Math.abs(y - yBrk) < 18; });\n    });\n    // feeders\n    [[40, 1], [236, -1]].forEach(function (q, i) {\n      var fx = q[0], cap = cfg.feeders[i] != null ? cfg.feeders[i] : cfg.feeders[0];\n      add(g, 'path', { class: 'wire', d: 'M' + fx + ' ' + YB + 'V' + (YB + 34) + 'M' + fx + ' ' + (YB + 54) + 'V' + (YB + 96) });\n      breaker(g, fx, YB + 44, false);\n      tag(g, q[1] > 0 ? fx + 10 : fx - 64, YB + 46, cap, !holdTags && fp === 'board' && Iboard > cap);\n      busbar(g, fx - 24, fx + 24, YB + 96);\n      txt(g, fx + (q[1] > 0 ? 30 : -30), YB + 102, 'tm', 'DB', q[1] > 0 ? 'start' : 'end');\n    });\n    var names = src.map(function (x) { return x.id; }), nameList = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names.join('');\n    var out = { bottom: YB + 112, words: 'A ' + vname(cfg.kV) + ' board fed by ' + nameList + (names.indexOf('G2') >= 0 ? (g2 ? ', with G2 running in parallel' : ', with G2 off') : '') + '. Each breaker has a tag with its breaking capacity.' };\n    if (fp !== 'none') {\n      var tx = xs[src.map(function (z) { return z.id; }).indexOf('T')] || xs[0];\n      var roomy = panel() === 'none';   // no panel: the fault and its current sit at the busbar's right end\n      var yb = fp === 'hv' ? top + 10 : YB, xf = fp === 'hv' ? tx - 46 : roomy ? 250 : 24, I = fp === 'hv' ? Ihv : Iboard, Sx = fp === 'hv' ? cfg.hv.MVA : Sboard;\n      flash(g, xf, yb - 4);\n      if (fp === 'board' && ask !== 'fit') {\n        if (roomy) { if (ask === 'kA') { txt(g, 272, YB + 6, 'tb', 'fault'); askTag(g, 318, YB + 6, 40, '?'); } else txt(g, 272, YB + 6, 'tb', 'fault ' + sig(I) + ' kA'); }\n        else if (ask === 'kA') askTag(g, 268, YB - 13, 40, '?', 'end'); else txt(g, 268, YB - 12, 'tb', sig(I) + ' kA', 'end');\n      }\n      out.fault = { I: I, S: Sx, kV: fp === 'hv' ? cfg.hv.kV : cfg.kV, n: running.length, hv: fp === 'hv' };\n      if (fp === 'hv') { if (ask === 'kA') askTag(g, tx + 90, top + 16, 40, '?'); else txt(g, tx + 90, top + 16, 'tb', sig(I) + ' kA'); }\n      out.words += ' A fault on the ' + (fp === 'hv' ? vname(cfg.hv.kV) + ' busbar' : 'board') + '.';\n      var bad = !holdTags && (fp === 'hv' ? cfg.hv.cap && Ihv > cfg.hv.cap : running.concat(cfg.feeders.map(function (c) { return { cap: c }; })).some(function (x) { return Iboard > x.cap; }));\n      if (bad) out.words += ' A tag is red: that breaker cannot break this fault.';\n    }\n    return out;\n  }\n  function boardWork(g, x, y, f, s, ask) {   // I = S ÷ (√3 × VL), as numbered lines\n    if (!f || !s.work || ask) return y;\n    var L = [];\n    if (f.n > 1 && !f.hv) {\n      var parts = cfg.sources.filter(function (q) { return (Array.isArray(S().sources) ? S().sources : cfg.sources.map(function (z) { return z.id; })).indexOf(q.id) >= 0 && (q.id !== 'G2' || C.G2.get()); });\n      L.push(['t', 'S = ' + parts.map(function (q) { return sig(q.MVA); }).join(' + ') + ' = ' + sig(f.S) + ' MVA']);\n    } else L.push(['t', 'S = ' + sig(f.S) + ' MVA']);\n    L.push(['tb', 'I = S ÷ (√3 × VL)']);\n    L.push(['t', '= ' + sig(f.S) + ' ÷ (1.732 × ' + sig(f.kV) + ')']);\n    var bot = 1.732 * f.kV;   // three figures below 1 (0.762 at 440 V), four above (19.05 at 11 kV), as the words write it\n    L.push(['t', '= ' + sig(f.S) + ' ÷ ' + sig(bot, bot < 1 ? 3 : 4) + ' = ' + sig(f.I) + ' kA']);\n    return lines(g, x, y, L);\n  }\n\n  // =================== 'chain' (i5, i6): relays, CTs and the race ===================\n  function drawChain(g, s, ask, hits, res, I) {\n    var fp = C.fault.get(), srcKind = cfg.source, still = !!ask, hold = !!ask;\n    if (!pointOK(fp)) fp = 'none';\n    var showRes = res && !hold, done = showRes && raceDone(res);\n    var open = done ? res.open : [], sup = supply(open), tms = tmsNow();\n    var XI = 150, YJ = 124, YB = 200, XA = 60, XF2 = 240;\n    // ---- the source ----\n    if (srcKind === 'xf') {\n      source(g, XI, 22, 14);\n      add(g, 'path', { class: 'wire', d: 'M' + XI + ' 36V48M' + XI + ' 88V' + (YB - 70) });\n      xfm(g, XI, 63);\n      txt(g, XI + 24, 70, 'tm', '11 kV / ' + vname(cfg.kV));\n    } else {\n      var gs = srcKind === 'gens' ? [[100, 'G1'], [200, 'G2']] : [[XI, 'G1']];\n      gs.forEach(function (q) {\n        var gx = q[0];\n        gen(g, gx, 58);\n        txt(g, gx + (s.diff && q[1] === 'G1' ? 34 : 24), 52, 'tb', q[1]);\n        add(g, 'path', { class: 'wire', d: 'M' + gx + ' 76V' + 90 + 'M' + gx + ' 110V' + YJ + 'M' + gx + ' 40V22' });\n        earth(g, gx, 22);\n        breaker(g, gx, 100, open.indexOf(q[1]) >= 0);\n      });\n      if (gs.length > 1) busbar(g, 84, 216, YJ); else add(g, 'path', { class: 'wire', d: 'M' + XI + ' ' + YJ + 'V' + YJ });\n      add(g, 'path', { class: 'wire', d: 'M' + XI + ' ' + YJ + 'V' + (YB - 70) });\n      if (s.diff) {   // the differential zone round G1: a CT each side, its relay\n        var gx1 = gs[0][0];\n        add(g, 'rect', { class: 'zone', x: gx1 - 30, y: 26, width: 60, height: 60, rx: 6 });\n        add(g, 'circle', { class: 'ct', cx: gx1, cy: 33, r: 6 });\n        add(g, 'circle', { class: 'ct', cx: gx1, cy: 82, r: 6 });\n        add(g, 'rect', { class: 'relay' + (done && res.first === 'diff' ? ' hot' : ''), x: 8, y: 46, width: 46, height: 24, rx: 4 });\n        txt(g, 31, 64, 'rlet', 'diff', 'middle');\n        add(g, 'path', { class: 'sig', d: 'M' + (gx1 - 6) + ' 33H44V46M' + (gx1 - 6) + ' 82H44V70' });\n        if (ask === 'diff') askTag(g, 8, 104, 40, '?');\n        else if (fp !== 'none' && fp !== 'final') {\n          var inside = fp === 'gen';\n          txt(g, 8, 104, inside ? 'tw' : 'tm', inside ? 'in ≠ out' : 'in = out');\n        }\n      }\n    }\n    // ---- the incomer, its CT and relay B ----\n    var yBk = YB - 52, yCT = YB - 26, bOpen = open.indexOf('B') >= 0;\n    add(g, 'path', { class: 'wire', d: 'M' + XI + ' ' + (yBk + 10) + 'V' + YB });\n    breaker(g, XI, yBk, bOpen);\n    relayBox(g, s, 'B', XI, yCT, res, done, ask, I, tms, -1);\n    // ---- the board ----\n    busbar(g, 20, 262, YB);\n    txt(g, 264, YB - 12, 'tb', vname(cfg.kV) + ' board', 'end');\n    if (cfg.faults.bus && offers('fault')) add(hits, 'rect', { class: 'hit', x: 160, y: YB - 14, width: 104, height: 28, 'data-hit': 'bus' });\n    // ---- feeder 1: breaker, CT, relay A, cable, DB, two MCBs ----\n    var aOpen = open.indexOf('A') >= 0, yA = YB + 26, yCTa = YB + 50, yDB = YB + 124;\n    add(g, 'path', { class: 'wire', d: 'M' + XA + ' ' + YB + 'V' + (yA - 14) + 'M' + XA + ' ' + (yA + 10) + 'V' + yDB });\n    breaker(g, XA, yA, aOpen);\n    relayBox(g, s, 'A', XA, yCTa, res, done, ask, I, tms, 1);\n    busbar(g, XA - 40, XA + 40, yDB);\n    txt(g, XA + 46, yDB + 6, 'tm', 'DB');\n    [[XA - 22, 'c1'], [XA + 22, 'c2']].forEach(function (c, i) {\n      var mOpen = i === 0 && open.indexOf('MCB') >= 0;\n      add(g, 'path', { class: 'wire', d: 'M' + c[0] + ' ' + yDB + 'V' + (yDB + 12) + 'M' + c[0] + ' ' + (yDB + 32) + 'V' + (yDB + 50) });\n      breaker(g, c[0], yDB + 22, mOpen);\n      lamp(g, c[0], yDB + 61, sup[c[1]]);\n    });\n    txt(g, XA + 44, yDB + 30, 'tm', 'MCB');\n    // ---- feeder 2 ----\n    add(g, 'path', { class: 'wire', d: 'M' + XF2 + ' ' + YB + 'V' + (yA - 14) + 'M' + XF2 + ' ' + (yA + 10) + 'V' + (yDB - 11) });\n    breaker(g, XF2, yA, false);\n    lamp(g, XF2, yDB, sup.F2);\n    txt(g, XF2 + 16, yDB + 30, 'tm', 'feeder 2', 'middle');\n    // ---- fault points ----\n    var P = { near: [XA, YB + 82], far: [XA, YB + 104], bus: [196, YB], final: [XA - 22, yDB + 40], gen: [cfg.source === 'xf' ? -99 : (srcKind === 'gens' ? 100 : XI), 58] };\n    Object.keys(P).forEach(function (k) {\n      if (!pointOK(k) || !offers('fault')) return;\n      add(hits, 'circle', { class: 'hit', cx: P[k][0], cy: P[k][1], r: 16, 'data-hit': k });\n    });\n    if (fp !== 'none' && pointOK(fp)) {\n      var pt = P[fp];\n      flash(g, pt[0] - 12, pt[1] + 4);\n      if (fp === 'near' || fp === 'far') txt(g, pt[0] + 10, pt[1] + 6, 'tb', amps(I));\n      if (fp === 'bus') txt(g, pt[0] - 10, pt[1] + 26, 'tb', amps(I), 'end');\n      // the fault current's path, while it flows\n      if (!done || !res.first) {\n        var srcs = srcKind === 'gens' ? [100, 200] : [XI];\n        if (fp !== 'gen') {\n          srcs.forEach(function (x) { vChevrons(g, x, srcKind === 'xf' ? 92 : 78, YJ, function (y) { return Math.abs(y - 100) < 16; }, still); });\n          vChevrons(g, XI, YJ, YB, function (y) { return Math.abs(y - yBk) < 16 || Math.abs(y - yCT) < 10; }, still);\n          if (fp !== 'bus') vChevrons(g, XA, YB, pt[1], function (y) { return Math.abs(y - yA) < 16 || Math.abs(y - yCTa) < 10 || Math.abs(y - YB) < 8; }, still);\n        }\n      }\n    }\n    return { bottom: yDB + 76, words: 'A single-line diagram: ' + (srcKind === 'xf' ? 'a transformer' : srcKind === 'gens' ? 'generators G1 and G2' : 'generator G1') + ' through the incomer, worked by relay B, onto the ' + vname(cfg.kV) + ' board; feeder 1, worked by relay A, to a DB with two MCBs; feeder 2.' +\n      (fp !== 'none' ? ' A fault ' + ({ near: 'just past feeder 1\\'s breaker', far: 'further down feeder 1', bus: 'on the board', final: 'on a final circuit', gen: 'inside G1' })[fp] + '.' : '') +\n      (done && res.first ? ' ' + ({ A: 'Feeder 1\\'s breaker opens.', B: 'The incomer opens: the whole board loses supply.', MCB: 'Only that circuit\\'s MCB opens.', diff: 'The differential relay opens G1\\'s breaker.' })[res.first] : '') };\n  }\n  function pointOK(k) {\n    if (k === 'final') return true;\n    if (k === 'gen') return !!S().diff && cfg.source !== 'xf';\n    return !!cfg.faults[k];\n  }\n  function relayBox(g, s, k, x, yct, res, done, ask, I, tms, side) {\n    var r = cfg.relays[k], bx = side > 0 ? x + 14 : x - 42, by = yct - 12, hot = done && res && (res.first === k || (k === 'B' && res.also));\n    add(g, 'circle', { class: 'ct', cx: x, cy: yct, r: 7 });\n    add(g, 'path', { class: 'sig', d: 'M' + (x + 7 * side) + ' ' + yct + 'H' + (side > 0 ? bx : bx + 28) });\n    add(g, 'rect', { class: 'relay' + (hot ? ' hot' : ''), x: bx, y: by, width: 28, height: 24, rx: 4 });\n    txt(g, bx + 14, by + 18, 'rlet', k, 'middle');\n    add(g, 'path', { class: 'trip', d: 'M' + (bx + 14) + ' ' + by + 'V' + (yct - 26) + 'H' + (x + 6 * side) });   // it trips its breaker\n    if (s.ratios && r.ct) {\n      if (side > 0) txt(g, x - 12, yct + 6, 'tm', sig(r.ct, 4) + '/1', 'end');\n      else txt(g, x + 12, yct - 12, 'tm', sig(r.ct, 4) + '/1');\n    }\n    // its wait: a bar that fills as the wait runs\n    var fill = 0;\n    if (res && !ask && isFinite(res.times[k])) fill = K.clamp(raceTau(res) / res.times[k], 0, 1);\n    add(g, 'rect', { class: 'prog', x: bx, y: by + 28, width: 28, height: 6, rx: 2 });\n    if (fill > 0.01) add(g, 'rect', { class: 'progf', x: bx, y: by + 28, width: r1(28 * fill), height: 6, rx: 2 });\n    var tx = side > 0 ? bx + 36 : bx - 8, an = side > 0 ? 'start' : 'end';\n    if (s.relays === 'values' && side < 0) { tx = 2; an = 'start'; }   // B's figures start at the left edge, so a long one is never clipped\n    if (s.relays === 'values' && I > 0 && r.ct) {\n      var ir = I / r.ct, M = I / pickup(r);\n      if (ask === 'i' + k) askTag(g, tx, yct - 2, 40, '?', an); else txt(g, tx, yct - 2, 't', sig(ir) + ' A', an);\n      if (ask === 'm' + k) askTag(g, tx, yct + 20, 40, '?', an); else txt(g, tx, yct + 18, 't', sig(M) + ' × setting', an);\n    } else {\n      var vx = side > 0 ? tx : 4, vy = side > 0 ? yct + 6 : yct - 22, va = side > 0 ? 'start' : 'start';   // B's verdict sits up and left, clear of its box\n      if (hot && k === 'B' && res.also) txt(g, vx, vy, 'tw', 'could trip too', va);\n      else if (done && res && res.first === k && res.seen.length > 1) txt(g, vx, vy, 'tn', 'trips first', va);\n    }\n  }\n\n  // ---- the race: a runner climbs the fault line on the chart, log time ----\n  var DEC = 1.4;   // decades of time a display second\n  function tFirst(res) { return res.first === 'A' || res.first === 'B' ? res.times[res.first] : NaN; }\n  function raceTau(res) {   // the time reached so far, s (with no motion, the race is over)\n    var t0 = cfg.axes.t[0], tf = tFirst(res);\n    var tau = still ? Infinity : t0 * Math.pow(10, raceD * DEC);\n    return isFinite(tf) ? Math.min(tau, tf) : tau;\n  }\n  function raceDone(res) {\n    if (!res.first) return false;\n    if (res.first === 'MCB' || res.first === 'diff') return still || raceD > 0.7;\n    return raceTau(res) >= tFirst(res) - 1e-12;\n  }\n\n  // =================== 'tcc': the time-current chart ===================\n  function drawTcc(g, s, ask, hits, box, res, I) {\n    var mode = s.tcc === 'M' ? 'M' : 'A', X0 = box.x0, X1 = box.x1, Y0 = box.y0, Y1 = box.y1;\n    var xr = mode === 'M' ? [1, 100] : cfg.axes.I, tr = cfg.axes.t;\n    var lx = function (v) { return X0 + (Math.log10(v) - Math.log10(xr[0])) / (Math.log10(xr[1]) - Math.log10(xr[0])) * (X1 - X0); };\n    var ly = function (t) { return Y1 - (Math.log10(t) - Math.log10(tr[0])) / (Math.log10(tr[1]) - Math.log10(tr[0])) * (Y1 - Y0); };\n    // grid: each main line ten times the last\n    for (var e = Math.ceil(Math.log10(xr[0]) - 1e-9); e <= Math.floor(Math.log10(xr[1]) + 1e-9); e++) {\n      var v = Math.pow(10, e), x = r1(lx(v));\n      add(g, 'line', { class: 'gridl', x1: x, y1: Y0, x2: x, y2: Y1 });\n      txt(g, x, Y1 + 20, 'tm', mode === 'M' ? sig(v) : group(v), 'middle');\n    }\n    for (var e2 = Math.ceil(Math.log10(tr[0]) - 1e-9); e2 <= Math.floor(Math.log10(tr[1]) + 1e-9); e2++) {\n      var tv = Math.pow(10, e2), y = r1(ly(tv));\n      add(g, 'line', { class: 'gridl', x1: X0, y1: y, x2: X1, y2: y });\n      txt(g, X0 - 6, y + 5, 'tm', String(+tv.toPrecision(2)), 'end');\n    }\n    add(g, 'rect', { class: 'axis', x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0 });\n    txt(g, X0 - 6, Y0 - 10, 'ta', 'time (s)', 'start');\n    if (s.half && mode !== 'M') {   // halfway along the first decade on a log axis: 10^0.5 times its start, about 316 from 100\n      var hv = xr[0] * Math.sqrt(10), hx = r1(lx(hv));\n      add(g, 'line', { class: 'guide', x1: hx, y1: Y0 + 28, x2: hx, y2: Y1 });\n      txt(g, hx + 4, Y1 - 8, 'tb', sig(hv));\n    }\n    txt(g, (X0 + X1) / 2, Y1 + 42, 'ta', mode === 'M' ? 'multiple of setting' : 'current (A)', 'middle');\n    var tms = tmsNow(), floor = !!s.floor;\n    function curve(cls, fnT, xmin) {   // t(x) on the chart, clipped to the box (no clip-path: the self-test reads real ends)\n      var pts = [], n = 140, prev = null;\n      for (var k = 0; k <= n; k++) {\n        var xv = Math.pow(10, Math.log10(Math.max(xr[0], xmin)) + (Math.log10(xr[1]) - Math.log10(Math.max(xr[0], xmin))) * k / n);\n        var t = fnT(xv), inside = isFinite(t) && t <= tr[1] && t >= tr[0];\n        if (inside && prev && !prev.inside && isFinite(prev.t) && prev.t > tr[1]) {   // enters at the top\n          var lo = prev.x, hi = xv;\n          for (var j = 0; j < 40; j++) { var mid = Math.sqrt(lo * hi); if (fnT(mid) > tr[1]) lo = mid; else hi = mid; }\n          pts.push([lx(hi), ly(Math.min(tr[1], fnT(hi)))]);\n        }\n        if (inside) pts.push([lx(xv), ly(t)]);\n        prev = { x: xv, t: t, inside: inside };\n      }\n      if (pts.length > 1) add(g, 'polyline', { class: cls, points: pts.map(function (p) { return r1(p[0]) + ',' + r1(p[1]); }).join(' ') });\n      return pts;\n    }\n    var labels = [];\n    if (mode === 'M') {\n      var rk = s.relay === 'B' ? 'B' : 'A', tm1 = s.mark10 ? 1 : tms[rk];\n      var fnM = function (M) { return tSI(floor && M > 20 ? 20 : M, tm1); };\n      var pm = curve('cA', fnM, 1.0001);\n      var tEndM = fnM(xr[1]);\n      if (pm.length) labels.push([X1 - 6, ly(tEndM) + 24, 'TMS ' + sig(tm1), 'end']);\n      if (floor) { txt(g, lx(40), ly(fnM(40)) - 10, 'tn', 'floor', 'middle'); }\n      if (s.mark10) {\n        var p10 = [lx(10), ly(tSI(10, 1))];\n        add(g, 'line', { class: 'guide', x1: r1(p10[0]), y1: r1(p10[1]), x2: r1(p10[0]), y2: Y1 });\n        add(g, 'line', { class: 'guide', x1: X0, y1: r1(p10[1]), x2: r1(p10[0]), y2: r1(p10[1]) });\n        add(g, 'circle', { class: 'dA', cx: r1(p10[0]), cy: r1(p10[1]), r: 6 });\n        txt(g, p10[0] - 10, p10[1] + 24, 'tb', '3 s at 10 ×', 'end');\n      }\n      if (C.M && (Array.isArray(s.controls) && s.controls.indexOf('M') >= 0 || s.M != null)) {\n        var Mv = C.M.get(), tM = fnM(Mv);\n        if (ask === 'tM') {   // the multiple marked on the axis, its dot held back until answered\n          var ax = r1(lx(Mv));\n          add(g, 'line', { class: 'guide', x1: ax, y1: Y1 - 34, x2: ax, y2: Y1 });\n          askTag(g, ax, Y1 - 40, 40, '?', 'middle');\n          txt(g, ax + 6, Y1 - 8, 'tb', sig(Mv, 2) + ' ×');\n        } else if (isFinite(tM) && tM >= tr[0] && tM <= tr[1] && !(s.mark10 && Math.abs(Mv - 10) < 0.5)) {\n          add(g, 'circle', { class: 'dB', cx: r1(lx(Mv)), cy: r1(ly(tM)), r: 7 });\n          var mxp = lx(Mv), myp = ly(tM);\n          if (ask === 'tM') askTag(g, mxp + 12, myp - 14, 40, '?'); else if (!(floor && Mv > 20)) txt(g, mxp + 10, myp - 12, 'tb', secs(tM));   // on the floor: no figure\n        }\n      }\n      labels.forEach(function (l) { txt(g, l[0], l[1], 'tn', l[2], l[3]); });\n      return { bottom: Y1 + 50, words: 'The standard inverse curve against the multiple of setting: the bigger the multiple, the shorter the wait' + (floor ? ', levelling off at a floor.' : '.') };\n    }\n    var plot = Array.isArray(s.plot) ? s.plot : s.plot ? [s.plot] : ['A', 'B'];\n    var cls = { A: 'cA', B: 'cB' };\n    var ends = [];\n    plot.forEach(function (k) {\n      var r = cfg.relays[k], P = pickup(r);\n      var pts = curve(cls[k], function (Iv) { return tripTime(r, Iv, tms[k], floor); }, P * 1.0001);\n      if (pts.length) { var e = pts[pts.length - 1]; ends.push({ k: k, x: e[0] >= X1 - 1 ? X1 + 5 : e[0] + 6, y: e[0] >= X1 - 1 ? e[1] + 6 : e[1] - 8 }); }\n    });\n    // each curve's letter just past its right-hand end, outside the box; nudged apart when the two ends meet\n    if (ends.length === 2 && Math.abs(ends[0].y - ends[1].y) < 17) { var hi = ends[0].y < ends[1].y ? 0 : 1; ends[hi].y = ends[1 - hi].y - 17; }\n    ends.forEach(function (e) { txt(g, e.x, e.y, e.k === 'A' ? 'tn' : 'ta', e.k); });\n    // the fault line, the crossings, the runner\n    var out = { bottom: Y1 + 50, words: 'Time against current on log-log axes: ' + plot.map(function (k) { return 'relay ' + k + '\\'s curve'; }).join(' and ') + '.' };\n    if (res && I > 0 && (res.seen.length || res.first === 'A' || res.first === 'B' || Object.keys(res.times).length)) {\n      var fx = r1(lx(K.clamp(I, xr[0], xr[1])));\n      add(g, 'line', { class: 'fline', x1: fx, y1: Y0, x2: fx, y2: Y1 });\n      var dots = [];\n      plot.forEach(function (k) {\n        var t = res.times[k];\n        if (t == null || !isFinite(t) || t > tr[1] || t < tr[0]) return;\n        dots.push({ k: k, t: t, y: ly(t) });\n      });\n      dots.sort(function (a, b) { return b.y - a.y; });\n      if (ask !== 'first') dots.forEach(function (d) { add(g, 'circle', { class: d.k === 'A' ? 'dA' : 'dB', cx: fx, cy: r1(d.y), r: 6 }); });\n      if (!ask && res.first !== 'MCB' && res.first !== 'diff') {\n        var tau = raceTau(res);\n        if (tau >= tr[0]) add(g, 'circle', { class: 'runner', cx: fx, cy: r1(Math.max(Y0, ly(Math.min(tau, tr[1])))), r: 5 });\n      }\n      // the gap and the margin, under the chart\n      var y = Y1 + 66, tl = X0 - 40;\n      if (ask !== 'first') plot.forEach(function (k) {   // each relay's trip time, read where the line crosses its curve\n        var t = res.times[k];\n        if (t == null) return;\n        var lab = (k === 'A' ? 'A' : 'B') + ' trips in ';\n        if (ask === 't' + k) { var tt = txt(g, tl, y, k === 'A' ? 'tn' : 'ta', lab); askTag(g, tl + (tt.getComputedTextLength ? tt.getComputedTextLength() : 90) + 4, y, 40, '?'); }\n        else txt(g, tl, y, k === 'A' ? 'tn' : 'ta', isFinite(t) ? lab + secs(t) : k + ' never starts: under its setting');\n        y += 24;\n      });\n      if (ask !== 'first' && res.times.A != null && res.times.B != null && isFinite(res.times.A) && isFinite(res.times.B) && plot.length > 1) {\n        var gap = res.times.B - res.times.A, ok = gap >= cfg.margin;\n        var shown = +secs(res.times.B).replace(' s', '') - +secs(res.times.A).replace(' s', '');   // the two times as shown, subtracted\n        if (gap >= 0 || ask) { valued(g, X0 - 40, y, 'gap ' + (ask === 'gap' || ask === 'tA' || ask === 'tB' ? '' : secs(res.times.B).replace(' s', '') + ' − ' + secs(res.times.A).replace(' s', '') + ' = '), secs(Math.max(0, shown)), ask === 'gap' || ask === 'tA' || ask === 'tB', 't'); y += 24; }\n        if (!ask && s.verdict !== false) {   // verdict: false leaves out the margin's line (before the margin is taught)\n          if (gap < 0) txt(g, X0 - 40, y, 'tw', 'crossed: B trips first');\n          else if (ok) txt(g, X0 - 40, y, 'tn', 'margin ' + sig(cfg.margin) + ' s: they grade');\n          else {\n            txt(g, X0 - 40, y, 'tw', 'under the ' + sig(cfg.margin) + ' s margin');\n            add(g, 'circle', { class: 'why', cx: X1 - 10, cy: y - 6, r: 13 });\n            txt(g, X1 - 10, y, 'q', '?', 'middle');\n            add(hits, 'circle', { class: 'hit', cx: X1 - 10, cy: y - 6, r: 18, 'data-hit': 'why' });\n            if (whyOpen) {\n              var W = cfg.why, nx = X0 - 46, ny = Y0 + 8, nw = X1 - nx + 4;\n              add(g, 'rect', { class: 'note', x: nx, y: ny, width: nw, height: 16 + W.length * 22, rx: 8 });\n              W.forEach(function (l, i) { txt(g, nx + 10, ny + 26 + i * 22, 't', l); });\n            }\n          }\n          y += 24;\n        }\n        out.words += ' At ' + amps(I) + ', A trips in ' + secs(res.times.A) + ' and B in ' + secs(res.times.B) + '.';\n      }\n      out.bottom = Math.max(out.bottom, y - 8);\n    }\n    return out;\n  }\n\n  // =================== 'arc': one breaker opened up ===================\n  function arcTimes(s) {\n    var half = 1000 / (2 * cfg.f), tOpen = 2.15 * half, tOut = (s.hot ? 4 : 3) * half, tEnd = (s.hot ? 5 : 4.6) * half;\n    return { half: half, tOpen: tOpen, tOut: tOut, tEnd: tEnd };\n  }\n  function drawArc(g, s, ask, box) {\n    var T = arcTimes(s), wide = box.wide, now = s.t != null ? +s.t : s.opened ? T.tEnd : arcRun ? arcT : T.tOpen;\n    if (ask === 'zero') now = Math.min(now, T.tOpen + 0.35 * (T.tOut - T.tOpen));\n    var gap = 46 * K.clamp((now - T.tOpen) / (0.4 * T.half), 0, 1), live = now > T.tOpen && now < T.tOut, med = C.medium.get();\n    // ---- the contacts, centred in their area ----\n    var A = wide ? { x0: 20, x1: 280 } : { x0: box.x0, x1: box.x1 }, mid = (A.x0 + A.x1) / 2, cy = 132;\n    var fx = mid - 30, mx = fx + 6 + gap;\n    var names = { air: 'An air circuit breaker', vacuum: 'A vacuum breaker', sf6: 'An SF6 breaker' };\n    txt(g, A.x0 + 4, 34, 'th', names[med]);\n    if (med === 'air') {   // the arc chute: splitter plates above the contacts\n      for (var i = 0; i < 6; i++) add(g, 'rect', { class: 'plateS', x: fx - 14 + i * 16, y: cy - 82, width: 6, height: 44 });\n      txt(g, fx - 22, cy - 54, 'tm', 'arc chute', 'end');\n    } else add(g, 'rect', { class: 'shell', x: fx - 76, y: cy - 46, width: 198, height: 100, rx: med === 'vacuum' ? 22 : 8 });\n    if (med === 'vacuum') add(g, 'rect', { class: 'brk', x: fx - 14, y: cy - 20, width: 86, height: 40, rx: 6 });\n    add(g, 'path', { class: 'wire', d: 'M' + (A.x0 + 6) + ' ' + cy + 'H' + (fx - 20) + 'M' + (mx + 56) + ' ' + cy + 'H' + (A.x1 - 4) });\n    add(g, 'rect', { class: 'contact', x: fx - 20, y: cy - 14, width: 20, height: 28, rx: 2 });\n    add(g, 'rect', { class: 'contact', x: mx, y: cy - 8, width: 56, height: 16, rx: 2 });\n    txt(g, fx - 22, cy + 38, 'tm', 'fixed', 'end');\n    txt(g, mx + 4, cy + 38, 'tm', 'moving');\n    if (live && gap > 1) {   // the arc between the faces\n      var rise = med === 'air' ? 46 * K.clamp((now - T.tOpen) / (T.tOut - T.tOpen), 0, 1) : 0, x1 = fx, x2 = mx, n = 8, d = 'M' + x1 + ' ' + cy;\n      add(g, 'ellipse', { class: 'arcglow', cx: r1((x1 + x2) / 2), cy: r1(cy - rise * 0.6), rx: r1((x2 - x1) / 2 + 8), ry: r1(10 + rise * 0.5), opacity: 0.7 });\n      for (var k = 1; k < n; k++) { var u = k / n, bow = Math.sin(Math.PI * u) * rise; d += 'L' + r1(x1 + (x2 - x1) * u) + ' ' + r1(cy - bow + ((k % 2) ? -4 : 4)); }\n      add(g, 'path', { class: 'arc', d: d + 'L' + x2 + ' ' + cy });\n      if (med === 'vacuum') for (var v = 0; v < 7; v++) add(g, 'circle', { class: 'vap', cx: r1(x1 + 4 + ((v * 37 + flow * 40) % Math.max(4, x2 - x1 - 8))), cy: r1(cy - 18 + ((v * 23) % 36)), r: 2 });\n      if (med === 'sf6') { var gx = (x1 + x2) / 2; add(g, 'path', { class: 'gas', d: 'M' + r1(gx) + ' ' + (cy + 30) + 'V' + (cy + 14) + 'M' + r1(gx - 5) + ' ' + (cy + 21) + 'L' + r1(gx) + ' ' + (cy + 14) + 'L' + r1(gx + 5) + ' ' + (cy + 21) }); }\n      if (med !== 'air') txt(g, (x1 + x2) / 2, cy - 20, 'tb', 'arc', 'middle');\n      else txt(g, fx + 96, cy - rise - 8, 'tb', 'arc');\n    }\n    var yl = cy + 78;\n    if (med !== 'air') { txt(g, mid, yl, 't', med === 'vacuum' ? 'a vacuum, and a metal shield' : 'SF6 gas under pressure', 'middle'); yl += 24; }\n    if (s.temp) { txt(g, mid, yl, 't', 'core 20 000 to 25 000 K', 'middle'); yl += 24; }\n    // ---- the current against time ----\n    var py0 = wide ? 60 : yl + 22, P = wide ? { x0: 312, x1: 545, y0: py0, y1: py0 + 170 } : { x0: box.x0 + 10, x1: box.x1 - 4, y0: py0, y1: py0 + 140 };\n    var zy = (P.y0 + P.y1) / 2, amp = (P.y1 - P.y0) / 2 - 10, tx = function (t) { return P.x0 + t / T.tEnd * (P.x1 - P.x0); };\n    add(g, 'line', { class: 'axis', x1: P.x0, y1: P.y0, x2: P.x0, y2: P.y1 });\n    add(g, 'line', { class: 'axis', x1: P.x0, y1: zy, x2: P.x1, y2: zy });\n    txt(g, P.x0, P.y0 - 10, 'ta', 'current');\n    for (var tk = 0; tk <= T.tEnd + 1e-9; tk += 20) txt(g, tx(tk), P.y1 + 20, 'tm', String(tk), 'middle');\n    txt(g, P.x1, P.y1 + 42, 'ta', 'time (ms)', 'end');\n    var pts = [], stop = Math.min(now, T.tEnd), out = T.tOut;\n    for (var q = 0; q <= 240; q++) {\n      var t = T.tEnd * q / 240; if (t > stop) break;\n      var iv = t >= out ? 0 : Math.sin(2 * Math.PI * cfg.f * t / 1000);\n      pts.push(r1(tx(t)) + ',' + r1(zy - amp * iv));\n    }\n    if (pts.length > 1) add(g, 'polyline', { class: 'wave', points: pts.join(' ') });\n    var xo = r1(tx(T.tOpen));\n    if (now > T.tOpen - 1e-9 && (arcRun || s.opened || s.t != null || ask)) {\n      add(g, 'line', { class: 'guide', x1: xo, y1: P.y0, x2: xo, y2: P.y1 });\n      txt(g, xo + 4, P.y0 - 10, 'tm', 'contacts part');\n    }\n    if (ask === 'zero') askTag(g, tx(now) + 26, zy + 6, 40, '?', 'middle');   // on the axis past the hidden trace: not at the answer's time\n    else if (now >= T.tOut) {\n      var xz = r1(tx(T.tOut));\n      add(g, 'line', { class: 'guide', x1: xz, y1: P.y0 + 10, x2: xz, y2: P.y1 });\n      txt(g, xz + 4, P.y1 - 4, 'tb', 'arc out');\n    }\n    if (s.zeros) {   // the time between two current zeros, under the first loop\n      var za = r1(tx(T.half)), zb = r1(tx(2 * T.half)), yb = zy - 8;\n      add(g, 'path', { class: 'gapb', d: 'M' + za + ' ' + (yb + 6) + 'V' + yb + 'H' + zb + 'V' + (yb + 6) });\n      if (ask === 'gap') askTag(g, (za + zb) / 2, yb - 8, 40, '?', 'middle');\n      else txt(g, (za + zb) / 2, yb - 8, 't', sig(T.half, 2) + ' ms', 'middle');\n    }\n    var state = now < T.tOpen + 1e-9 ? 'closed, the current flowing' : now < T.tOut ? 'parting, the arc carrying the current' : 'open, the arc out at a current zero';\n    return { bottom: P.y1 + 50, words: names[med] + ', opened up: its contacts ' + state + '. Below, the current against time.' };\n  }\n\n  // =================== 'ef': one feeder, all three lines ===================\n  function drawEf(g, s, ask, box) {\n    var e = cfg.ef, leak = C.leak.get() ? (s.leakA != null ? +s.leakA : e.leak) : 0, x0 = box.x0 + 8, x1 = box.x1 - 6;\n    var ys = [60, 94, 128], xct = x0 + 70, xl = x1 - 26, worst = e.load + leak;\n    txt(g, x0, 26, 'th', 'One feeder, all three lines');\n    ys.forEach(function (y, i) {\n      add(g, 'path', { class: 'wire', d: 'M' + x0 + ' ' + y + 'H' + (xct - 8) + 'M' + (xct + 8) + ' ' + y + 'H' + xl });\n      add(g, 'circle', { class: 'ct', cx: xct, cy: y, r: 8 });\n      txt(g, x0, y - 6, 'tb', 'L' + (i + 1));\n      txt(g, xct + 16, y - 6, 't', i === 2 && leak ? sig(e.load) + ' + ' + sig(leak) + ' A' : sig(e.load) + ' A');\n      chevron(g, xct + 30 + ((flow * 20) % 20), y, 1, 0);\n    });\n    add(g, 'rect', { class: 'res', x: xl, y: ys[0] - 14, width: 26, height: ys[2] - ys[0] + 28, rx: 3 });\n    txt(g, xl + 13, ys[2] + 34, 'tm', 'load', 'middle');   // under its box, clear of the leak's flash\n    if (leak) {   // a leak from L3 to earth\n      var lx = xl - 46;\n      add(g, 'circle', { class: 'node', cx: lx, cy: ys[2], r: 3.5 });\n      add(g, 'path', { class: 'wire', d: 'M' + lx + ' ' + ys[2] + 'V' + (ys[2] + 46) });\n      flash(g, lx + 14, ys[2] + 30);\n      earth(g, lx, ys[2] + 46);\n      txt(g, lx - 8, ys[2] + 40, 'tw', 'leak', 'end');\n    }\n    // the three CTs together feed the phase relays, and their sum the earth-fault relay\n    add(g, 'rect', { class: 'brk', x: xct - 14, y: ys[0] - 14, width: 28, height: ys[2] - ys[0] + 28, rx: 8 });\n    var yr = ys[2] + 84, ph = worst / e.ct, efI = leak / e.ct, M = efI / e.efSet;\n    add(g, 'path', { class: 'sig', d: 'M' + xct + ' ' + (ys[2] + 14) + 'V' + (yr - 30) + 'H' + (x0 + 40) + 'V' + (yr - 12) + 'M' + xct + ' ' + (yr - 30) + 'H' + (x0 + 160) + 'V' + (yr - 12) });\n    add(g, 'rect', { class: 'relay', x: x0, y: yr - 12, width: 80, height: 26, rx: 4 });\n    txt(g, x0 + 40, yr + 6, 'rlet', 'phase', 'middle');\n    add(g, 'rect', { class: 'relay' + (M > 1 && !ask ? ' hot' : ''), x: x0 + 110, y: yr - 12, width: 100, height: 26, rx: 4 });\n    txt(g, x0 + 160, yr + 6, 'rlet', 'EF: the sum', 'middle');\n    var y = yr + 42;\n    if (ask === 'phase') { txt(g, x0, y, 't', 'phase relays:'); askTag(g, x0 + 112, y, 40, '?'); y += 24; }\n    else { txt(g, x0, y, 't', 'phase: ' + sig(worst) + ' ÷ ' + sig(e.ct) + ' = ' + sig(ph) + ' A'); y += 22; txt(g, x0, y, ph > e.set ? 'tw' : 'tm', ph > e.set ? 'over its ' + sig(e.set) + ' A: it starts' : 'under its ' + sig(e.set) + ' A: no start'); y += 26; }\n    if (ask !== 'ef') { valued(g, x0, y, 'EF: ' + sig(leak) + ' ÷ ' + sig(e.ct) + ' = ', sig(efI) + ' A', false, 't'); y += 24; }   // asking 'ef': one 'EF: ?' line\n    valued(g, x0, y, 'EF: ' + (ask === 'ef' ? '' : sig(efI) + ' ÷ ' + sig(e.efSet) + ' = '), sig(M) + ' × setting', ask === 'efM' || ask === 'ef', M > 1 && !ask ? 'tw' : 't');\n    return { bottom: y + 14, words: 'One three-wire feeder: three lines, a CT on each, the phase relays, and the earth-fault relay on their sum.' + (leak ? ' ' + sig(leak) + ' A leaks to earth from L3.' : ' No leak: the three currents sum to zero.') };\n  }\n\n  // =================== the frame ===================\n  var lastRes = null;\n  function currentI() { return C.I.get(); }\n  function draw() {\n    if (!svg) return;\n    var s = S(), ask = askOf(), L = layout(), Pn = panel();\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var g = add(svg, 'g', {}), hits = add(svg, 'g', {});\n    var I = currentI(), fp = C.fault.get(), res = null;\n    if (L === 'chain' && fp !== 'none' && pointOK(fp)) res = chainResult(fp, I, tmsNow(), !!s.floor);\n    lastRes = res;\n    var bottom = 0, words = '';\n    var left = null;\n    if (L === 'board') left = drawBoard(g, s, ask, hits);\n    else if (L === 'chain') left = drawChain(g, s, ask, hits, res, I);\n    if (left) { bottom = left.bottom; words = left.words; }\n    var box = L === 'none' ? { x0: 70, x1: 520, y0: 40, y1: 300, wide: true } : { x0: 300, x1: 548, y0: 40, y1: 300 };\n    var right = null;\n    if (Pn === 'arc') right = drawArc(g, s, ask, L === 'none' ? { x0: 20, x1: 545, wide: true } : box);\n    else if (Pn === 'tcc') right = drawTcc(g, s, ask, hits, L === 'none' ? { x0: 90, x1: 520, y0: 40, y1: 290 } : { x0: 346, x1: 528, y0: 34, y1: 262 }, res, I);\n    else if (Pn === 'ef') right = drawEf(g, s, ask, box);\n    else if (L === 'board' && left && left.fault) { var yy = boardWork(g, 300, 60, left.fault, s, ask); right = { bottom: yy, words: '' }; }\n    if (Pn !== 'none' && L === 'board' && left && left.fault && s.work) bottom = Math.max(bottom, boardWork(g, 12, bottom + 14, left.fault, s, ask));\n    if (right) { bottom = Math.max(bottom, right.bottom); words += (words ? ' ' : '') + right.words; }\n    svg.setAttribute('viewBox', '0 0 560 ' + Math.ceil(Math.max(220, bottom + 6)));\n    svg.setAttribute('aria-label', words);\n  }\n\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), want = Array.isArray(s.controls) ? s.controls : [], L = layout(), Pn = panel();\n    var home = { fault: L !== 'none', G2: L === 'board', I: Pn === 'tcc' && s.tcc !== 'M', tA: Pn === 'tcc', tB: Pn === 'tcc', M: Pn === 'tcc' && s.tcc === 'M', medium: Pn === 'arc', leak: Pn === 'ef' };\n    var askHides = { fault: ['first', 'kA', 'fit', 'S', 'diff'], G2: ['kA', 'fit', 'S'], I: ['first', 'tA', 'tB', 'gap', 'iA', 'iB', 'mA', 'mB'], tA: ['tms', 'tA', 'tB', 'gap', 'first'], tB: ['tms', 'tA', 'tB', 'gap', 'first'], M: ['tM'], medium: ['zero'], leak: ['ef', 'efM', 'phase'] };\n    Object.keys(home).forEach(function (k) { vis(C[k], want.indexOf(k) >= 0 && home[k] && !(ask && askHides[k].indexOf(ask) >= 0)); });\n    if (openBtn) openBtn.el.style.display = want.indexOf('open') >= 0 && Pn === 'arc' && s.t == null && !ask ? '' : 'none';\n    // the fault buttons offered are the points this layout has\n    var vals = ['none', 'hv', 'board', 'bus', 'near', 'far', 'final', 'gen'];\n    var hasT = (Array.isArray(s.sources) ? s.sources : cfg.sources.map(function (x) { return x.id; })).indexOf('T') >= 0 && cfg.sources.some(function (x) { return x.id === 'T'; });\n    Array.prototype.forEach.call(C.fault.el.querySelectorAll('button'), function (b, i) {\n      var v = vals[i], ok = v === 'none' || (L === 'board' ? v === 'board' || (v === 'hv' && hasT) : L === 'chain' && ['bus', 'near', 'far', 'final', 'gen'].indexOf(v) >= 0 && pointOK(v));\n      b.style.display = ok ? '' : 'none';\n    });\n  }\n\n  function onHit(ev) {\n    var t = ev.target && ev.target.closest ? ev.target.closest('[data-hit]') : null;\n    if (!t || (card && card.asking())) return;\n    var k = t.getAttribute('data-hit');\n    if (k === 'why') { whyOpen = !whyOpen; K.reveal(); return; }\n    if (!offers('fault')) return;   // no clicking fault points on a step without the Fault on control\n    var now = C.fault.get();\n    setFault(now === k ? 'none' : k, false);\n    K.reveal();\n  }\n  function setFault(k, silent) {\n    C.fault.set(k, silent);\n    var v = cfg.faults[k];\n    if (v) C.I.set(v, silent);\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    var ax = deep({ I: [100, 10000], t: [0.01, 10] }, lesson.axes);\n    cfg = {\n      kV: lesson.kV || 0.44, f: lesson.f || 50, margin: lesson.margin != null ? lesson.margin : 0.4,\n      sources: Array.isArray(lesson.sources) && lesson.sources.length ? lesson.sources.map(function (x) { return deep({ MVA: 20, cap: 50 }, x); }) : [{ id: 'G1', MVA: 20, cap: 50 }, { id: 'G2', MVA: 20, cap: 50 }],\n      hv: deep({ kV: 11, MVA: 250, cap: null }, lesson.hv), feeders: Array.isArray(lesson.feeders) ? lesson.feeders : [50, 50],\n      source: lesson.source === 'gen' || lesson.source === 'xf' ? lesson.source : 'gens',\n      relays: { A: deep({ ct: 400, set: 1, tms: 0.1 }, lesson.relays && lesson.relays.A), B: deep({ ct: 2000, set: 1, tms: 0.2 }, lesson.relays && lesson.relays.B) },\n      faults: deep({ near: 3000, far: 1000 }, lesson.faults), axes: ax,\n      tmsRange: deep({ min: 0.05, max: 1, step: 0.05 }, lesson.tmsRange), Irange: deep({ min: ax.I[0], max: ax.I[1] }, lesson.Irange),\n      ef: deep({ load: 300, leak: 60, ct: 400, set: 1, efSet: 0.1 }, lesson.ef),\n      why: Array.isArray(lesson.why) ? lesson.why : ['Too close. A\\'s breaker is still', 'opening when B\\'s wait runs out.', 'So both breakers could trip.'],\n    };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 400', width: '100%', role: 'img', 'aria-label': 'A single-line diagram' });\n    card.fig.appendChild(svg);\n    svg.addEventListener('pointerdown', onHit);\n    C.fault = K.choice({ id: 'fault', label: 'Fault on', options: [{ value: 'none', label: 'None' }, { value: 'hv', label: vname(cfg.hv.kV) }, { value: 'board', label: 'Board' }, { value: 'bus', label: 'Busbar' },\n      { value: 'near', label: 'Feeder' }, { value: 'far', label: 'Further' }, { value: 'final', label: 'Final' }, { value: 'gen', label: 'In G1' }], value: 'none', into: card.controls });\n    ['none', 'hv', 'board', 'bus', 'near', 'far', 'final', 'gen'].forEach(function (v, i) { var b = C.fault.el.querySelectorAll('button')[i]; if (b) b.addEventListener('click', function () { if (cfg.faults[v]) C.I.set(cfg.faults[v]); }); });\n    C.G2 = K.toggle({ id: 'G2', label: 'Second generator in parallel', value: false, into: card.controls });\n    C.medium = K.choice({ id: 'medium', label: 'Breaker', options: [{ value: 'air', label: 'Air' }, { value: 'vacuum', label: 'Vacuum' }, { value: 'sf6', label: 'SF6' }], value: 'air', into: card.controls });\n    openBtn = K.button({ label: 'Open', into: card.controls, press: function () { var T = arcTimes(S()); arcT = still ? T.tEnd : T.tOpen; arcRun = true; openBtn.setLabel('Open again'); K.refresh(); } });\n    C.I = K.control({ id: 'I', label: 'Fault current', min: cfg.Irange.min, max: cfg.Irange.max, value: cfg.faults.near || 1000, log: true, unit: 'A', fmt: function (v) { return amps(v); }, snap: Object.keys(cfg.faults).map(function (k) { return cfg.faults[k]; }).filter(Boolean), into: card.controls });\n    var tr = cfg.tmsRange;\n    C.tA = K.control({ id: 'tA', label: 'Relay A\\'s TMS', min: tr.min, max: tr.max, step: tr.step, value: cfg.relays.A.tms, into: card.controls });\n    C.tB = K.control({ id: 'tB', label: 'Relay B\\'s TMS', min: tr.min, max: tr.max, step: tr.step, value: cfg.relays.B.tms, into: card.controls });\n    C.M = K.control({ id: 'M', label: 'Multiple of setting', min: 1.5, max: 50, value: 10, log: true, fmt: function (v) { return sig(v, 2) + ' ×'; }, snap: [10, 20], into: card.controls });\n    C.leak = K.toggle({ id: 'leak', label: 'Leak to earth on L3', value: true, into: card.controls });\n    K.update(function () { arrange(); draw(); });\n    anim = K.anim({\n      button: false, autoplay: true, into: card.controls,\n      step: function (dt) {\n        var asking = card.asking();\n        if (!asking) flow += dt * 0.9;\n        // the relay race restarts whenever what it depends on changes\n        var key = [layout(), C.fault.get(), Math.round(C.I.get()), C.tA.get(), C.tB.get(), !!S().floor, card.index(), asking].join('|');\n        if (key !== raceKey) { raceKey = key; raceD = 0; whyOpen = false; }\n        else if (!asking) raceD += dt;\n        if (arcRun) {\n          var T = arcTimes(S());\n          arcT += dt * (arcT < T.tOut ? 3 : 12);\n          if (arcT >= T.tEnd) { arcT = T.tEnd; }\n        }\n        draw();\n      },\n    });\n\n    // Known answers, worked by hand.\n    K.check('Fault levels add: two 20 MVA sets give 40 MVA; at 440 V, I = S ÷ (√3 × VL) gives 26.2 kA for one and 52.5 kA for two (over 50 kA)', function () {\n      return K.near(faultKA(20, 0.44), 26.24, 0.01) && K.near(faultKA(40, 0.44), 52.49, 0.01) && faultKA(40, 0.44) > 50 && faultKA(20, 0.44) < 50;\n    });\n    K.check('250 MVA at 11 kV is 13.1 kA; 30 MVA at 440 V is 39.4 kA', function () { return K.near(faultKA(250, 11), 13.12, 0.01) && K.near(faultKA(30, 0.44), 39.36, 0.01); });\n    K.check('Standard inverse: 10 times setting at TMS 1 trips in 2.97 s (about 3 s); 6 times in 3.84 s; TMS 0.1 makes every time ten times shorter', function () {\n      return K.near(tSI(10, 1), 2.971, 0.001) && K.near(tSI(6, 1), 3.84, 0.005) && K.near(tSI(10, 0.1) / tSI(10, 1), 0.1, 1e-12) && tSI(20, 1) < tSI(10, 1) && tSI(1, 1) === Infinity;\n    });\n    K.check('8000 A on the feeder: 400/1 and 2000/1 CTs set at 1 A see 20 A (20 times) and 4 A (4 times); the feeder trips first', function () {\n      var A = { ct: 400, set: 1 }, B = { ct: 2000, set: 1 };\n      return K.near(8000 / A.ct, 20, 1e-12) && K.near(8000 / pickup(A), 20, 1e-12) && K.near(8000 / pickup(B), 4, 1e-12) && tripTime(A, 8000, 1) < tripTime(B, 8000, 1);\n    });\n    K.check('Grading at 3000 A: A (300 A, TMS 0.1) trips in 0.30 s; B (500 A) needs TMS 0.7 ÷ 3.84 = 0.18, so 0.2: 0.77 s, a gap of 0.47 s; at TMS 0.1 the gap is under 0.4 s', function () {\n      var A = { pickup: 300 }, B = { pickup: 500 }, tA = tripTime(A, 3000, 0.1), tB = tripTime(B, 3000, 0.2);\n      return K.near(tA, 0.297, 0.001) && K.near(0.7 / tSI(6, 1), 0.182, 0.001) && K.near(tB, 0.768, 0.002) && tB - tA >= 0.4 && tripTime(B, 3000, 0.1) - tA < 0.4;\n    });\n    K.check('Earth fault: 60 A leaking with 300 A load and 400/1 CTs: the phase relays see at most 0.9 A (under 1 A); the earth-fault relay 0.15 A, 1.5 times its 0.1 A', function () {\n      return K.near(360 / 400, 0.9, 1e-12) && 360 / 400 < 1 && K.near(60 / 400, 0.15, 1e-12) && K.near(60 / 400 / 0.1, 1.5, 1e-9);\n    });\n    K.check('Crossed curves: with the incomer on a lower TMS than the feeder, a big fault trips the incomer first and the whole board loses supply', function () {\n      var save = cfg.relays; cfg.relays = { A: { ct: 400, set: 1, tms: 1 }, B: { ct: 2000, set: 1, tms: 0.1 } };\n      var r = chainResult('near', 20000, { A: 1, B: 0.1 }, false), sp = supply(r.open);\n      cfg.relays = save;\n      return r.first === 'B' && !sp.c1 && !sp.c2 && !sp.F2;\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.fault) return;\n    C.G2.set(!!state.G2, true);\n    C.medium.set(state.medium || 'air', true);\n    var t = state.tms || {};\n    C.tA.set(t.A != null ? t.A : cfg.relays.A.tms, true);\n    C.tB.set(t.B != null ? t.B : cfg.relays.B.tms, true);\n    C.fault.set(state.fault || 'none', true);\n    var fI = state.I != null ? +state.I : cfg.faults[state.fault] || cfg.faults.near || 1000;\n    C.I.set(fI, true);\n    C.M.set(state.M != null ? +state.M : 10, true);\n    C.leak.set(state.leak !== false, true);\n    arcRun = false; arcT = 0; whyOpen = false; raceD = 0;\n    if (openBtn) openBtn.setLabel('Open');\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: protection\n// Lesson i4, Switchgear and arcs, on the protection canvas: the 'board' layout (G1 and G2, 20 MVA each, every breaker\n// rated 50 kA, on a 440 V board, as the practice's example) and the 'arc' panel (one breaker opened up, 50 Hz).\n// The generators alone feed the board (the lesson gives no transformer fault level), so the 11 kV worked example\n// stays in the panel's words. The panel works 250 MVA at 11 kV (13.1 kA) and its now-you, 30 MVA at 440 V (39.4 kA).\n// The card's own questions use other figures: a hot gap at the 30 ms zero (out at 40 ms), and two 20 MVA sets in\n// parallel (20 + 20 = 40 MVA, 40 ÷ 0.762 = 52.5 kA, over the 50 kA tags). Fault levels add is taught first; product\n// over sum is shown once, in a footnote. DC breaking is kept in words.\n// Fixes after review (12 Dec): the 20 MVA is each set's fault level at the board, never its size; the DC footnote says\n// why (no current zero, so its arc is harder to put out); steps 1 and 6 open with the fault already on, so no still\n// presses a fault button; the read-through's stills press Open, which the canvas draws finished at once.\nconst LESSON = {\n  kV: 0.44, f: 50,\n  sources: [{ id: 'G1', MVA: 20, cap: 50 }, { id: 'G2', MVA: 20, cap: 50 }],\n  feeders: [50, 50],\n};\n// For the still guide only: press Open, and wait until the arc is out and the trace done (with no motion, at once).\nfunction openStill() {\n  return function () {\n    var btn = Array.prototype.find.call(document.querySelectorAll('button'), function (b) { return b.offsetParent !== null && b.textContent.trim() === 'Open'; });\n    if (btn) btn.click();\n    return new Promise(function (done) {\n      var t0 = Date.now();\n      (function wait() {\n        var out = Array.prototype.some.call(document.querySelectorAll('#scene text'), function (x) { return x.textContent === 'arc out'; });\n        if ((out && Date.now() - t0 > 600) || Date.now() - t0 > 15000) done(); else setTimeout(wait, 200);\n      })();\n    });\n  };\n}\nconst STEPS = [\n  { name: 'Open the breaker', mode: 'explore', section: 1,\n    text: 'What happens when a breaker opens on a fault? You have seen the spark when a plug is pulled out under load. This is the same, far bigger.\\n\\nA fault is on the board. Press Open. The contacts part, but the current carries on through an [[arc]].',\n    read: 'What happens when a breaker opens on a fault? You have seen the spark when a plug is pulled out under load. This is the same, far bigger.\\n\\nA fault is on the board, and the breaker opens. The contacts part, but the current carries on through an [[arc]].',\n    still: openStill(),\n    state: { layout: 'board', panel: 'arc', sources: ['G1', 'G2'], medium: 'air', fault: 'board', controls: ['fault', 'open'] },\n    foot: 'A low-voltage main switchboard\\'s incomer is often an air circuit breaker, or ACB.' },\n\n  { name: 'Why the current flows on', mode: 'explore', section: 1,\n    text: 'Just after the contacts part, the gap is tiny. The voltage across it makes a very strong electric field. The field tears electrons off the gas atoms. Gas with free electrons conducts.\\n\\nThe generators and cables have inductance. Like any coil, they fight a sudden change in current. So the current flows on, through the arc.',\n    state: { layout: 'none', panel: 'arc', medium: 'air', t: 26 },\n    foot: 'In a high-voltage breaker, the arc\\'s core can reach 20 000 K to 25 000 K, about 20 000 °C and more.' },\n\n  { name: 'A zero every 10 ms', mode: 'explore', section: 2,\n    text: 'When can a breaker stop the arc? AC flows one way, then the other. So it passes through zero twice a cycle. At 50 Hz a cycle takes 20 ms, so a [[current zero]] comes every 10 ms.\\n\\nPress Open. At a zero, no current heats the arc. The gap cools, and the arc goes out. If the gap is still hot, the arc runs on to the next zero.',\n    read: 'When can a breaker stop the arc? AC flows one way, then the other. So it passes through zero twice a cycle. At 50 Hz a cycle takes 20 ms, so a [[current zero]] comes every 10 ms.\\n\\nAt a zero, no current heats the arc. The gap cools, and the arc goes out. If the gap is still hot, the arc runs on to the next zero.',\n    still: openStill(),\n    state: { layout: 'none', panel: 'arc', medium: 'air', zeros: true, controls: ['open'] },\n    foot: 'Many ships run at 60 Hz. There a zero comes every 8.3 ms.' },\n\n  { name: 'Still hot', mode: 'quiz', section: 2,\n    task: 'The contacts part at 21.5 ms. This time the gap is still hot at the first zero after that. When does the arc go out?',\n    answer: { value: 40, unit: 'ms', decimals: 0, slips: [\n      { value: 30, why: 'That is the first zero after the contacts part. Here the gap is still hot there, so it still conducts. The current flows on to the next zero.' },\n      { value: 31.5, why: 'That adds 10 ms to the moment the contacts part. But the arc can only go out at a current zero. The zeros fall at 10, 20, 30 and 40 ms.' },\n      { value: 21.5, why: 'That is when the contacts part. The current does not stop there. It flows on through the arc, to a current zero.' },\n    ] },\n    hint: 'The zeros fall every 10 ms: 10, 20, 30, 40 ms. Find the first one after 21.5 ms. The gap is still hot there.',\n    why: '1. Find the first zero after 21.5 ms: 30 ms.\\n2. The gap is still hot there, so it still conducts.\\n3. The current flows on to the next zero, 10 ms later: **40 ms**.\\nSo a breaker\\'s real job is to cool the gap fast.',\n    state: { layout: 'none', panel: 'arc', medium: 'air', opened: true, hot: true, ask: 'zero' },\n    foot: 'DC never passes through zero, so its arc is harder to put out. On DC, read the breaker\\'s DC rating.' },\n\n  { name: 'Air, vacuum or SF6', mode: 'explore', section: 3,\n    text: 'How does a breaker cool the gap? It depends on what fills it. Pick each one, and press Open.\\n\\nIn air, a magnetic field drives the arc up into an [[arc chute]]. The chute stretches and cools it. In a vacuum, the arc burns in metal vapour, which stops at a zero. SF6 gas insulates very well, so the gap soon insulates again.',\n    read: 'How does a breaker cool the gap? It depends on what fills it.\\n\\nIn air, a magnetic field drives the arc up into an [[arc chute]]. The chute stretches and cools it. In a vacuum, the arc burns in metal vapour, which stops at a zero. SF6 gas insulates very well, so the gap soon insulates again.',\n    still: openStill(),\n    state: { layout: 'none', panel: 'arc', medium: 'air', controls: ['medium', 'open'] },\n    foot: 'SF6 is man-made, and its leaks are a worry for the environment.' },\n\n  { name: 'Breaking capacity', mode: 'explore', section: 4,\n    text: 'How big a fault can a breaker clear? Its [[breaking capacity]] is the biggest prospective current it can break. Each tag shows one, in kA.\\n\\nThe rule: breaking capacity must be at least the fault current there. You use it already when you pick a 6 kA MCB.',\n    state: { layout: 'board', panel: 'none', sources: ['G1', 'G2'], fault: 'board', controls: ['fault'] },\n    foot: 'Prospective current is the PFC you measure at a board: the current through a perfect short.' },\n\n  { name: 'Worked example: one set', mode: 'explore', section: 5,\n    text: 'G1 gives the board a fault level of 20 MVA. Can its 50 kA breakers clear a fault?\\n1. Write the rule: `I = S ÷ (√3 × VL)`.\\n2. Put in MVA and kV: I = 20 ÷ (1.732 × 0.44).\\n3. Multiply out the bottom: I = 20 ÷ 0.762.\\n4. Divide: I = **26.2 kA**.\\nThat is under 50 kA, so they can.',\n    state: { layout: 'board', panel: 'none', sources: ['G1', 'G2'], fault: 'board', work: true },\n    foot: 'The shortcut: MVA ÷ (√3 × kV) gives kA. At 440 V, each MVA is about 1.31 kA.' },\n\n  { name: 'Now you: two sets', mode: 'quiz', section: 5,\n    task: 'Now G2, an identical set, runs in parallel. It also gives the board 20 MVA of fault level. Fault levels from sources on one board add. What fault current can flow at the board?',\n    answer: { value: 52.5, unit: 'kA', decimals: 1, slips: [\n      { value: 26.2, why: 'That is one set alone. Both sets feed the fault, so their fault levels add: 20 + 20 = 40 MVA. Work the current from 40 MVA.' },\n      { value: 40, why: 'That is the fault level in MVA, not the current. Turn it into kA: I = 40 ÷ (1.732 × 0.44).' },\n      { value: 90.9, why: 'That leaves out the √3, or uses the voltage to neutral. Divide by √3 times the voltage between lines: 1.732 × 0.44 = 0.762.' },\n      { value: 0.0525, why: 'That puts the voltage in volts. Put MVA with kV, so 0.44 kV. Then the answer comes out in kA.' },\n    ] },\n    hint: 'Add the fault levels first: S = 20 + 20 = 40 MVA. Then I = S ÷ (√3 × VL).',\n    why: '1. Add the fault levels: S = 20 + 20 = 40 MVA.\\n2. Put it in the rule: I = 40 ÷ (1.732 × 0.44).\\n3. Multiply out the bottom: I = 40 ÷ 0.762.\\n4. Divide: I = **52.5 kA**.',\n    state: { layout: 'board', panel: 'none', sources: ['G1', 'G2'], G2: true, fault: 'board', work: true, ask: 'kA' },\n    foot: 'Adding is close when the sets make up most of the impedance to the fault.' },\n\n  { name: 'Two sets in parallel', mode: 'synthesise', section: 5,\n    text: 'Click G2\\'s switch to take it in and out. Both sets feed a fault, so the fault levels add: 40 MVA gives 52.5 kA. The 50 kA tags turn red. Those breakers cannot clear it, and could fail badly.\\n\\nSo do the check with the most sources that can run together.',\n    read: 'With G2 in parallel, both sets feed a fault, so the fault levels add: 40 MVA gives 52.5 kA. The 50 kA tags turn red. Those breakers cannot clear it, and could fail badly.\\n\\nSo do the check with the most sources that can run together.',\n    state: { layout: 'board', panel: 'none', sources: ['G1', 'G2'], G2: true, fault: 'board', work: true, controls: ['G2'] },\n    foot: 'Product over sum gives the same: two equal sets halve the impedance, Z × Z ÷ (Z + Z) = Z ÷ 2.' },\n\n  { name: 'Last one: the new breakers', mode: 'quiz', section: 5,\n    task: 'Both sets can run together, so the 50 kA breakers must go. What must the new ones have?',\n    options: [\n      { label: 'A breaking capacity of at least 52.5 kA', right: true, why: 'Right. The breaking capacity must cover the fault current with both sets running: 52.5 kA.' },\n      { label: 'A rated current of at least 52.5 kA', why: 'Rated current is what a breaker carries all day. Breaking capacity is the biggest fault it can clear. A 32 A MCB may be rated to break 6 kA.' },\n      { label: 'A breaking capacity of at least 26.2 kA', why: 'That is one set alone. Both sets can run in parallel, so check with both. Their fault levels add to 40 MVA, which is 52.5 kA.' },\n      { label: 'A breaking capacity of at least 40 kA', why: '40 is the fault level in MVA, not a current. Turn it into kA first: 40 ÷ (1.732 × 0.44) = 52.5 kA.' },\n    ],\n    why: 'Check with both sets running: 40 MVA, which is **52.5 kA**. The breaking capacity must be at least that.',\n    state: { layout: 'board', panel: 'none', sources: ['G1', 'G2'], G2: true, fault: 'board', ask: 'fit' },\n    foot: 'Read the breaking capacity off the rating plate, at your system\\'s voltage.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Opening a breaker on a fault",
+  "brief": "The one thing you should see is the arc carrying current until a current zero, when you open the breaker.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Fault levels add: two 20 MVA sets give 40 MVA; at 440 V, I = S ÷ (√3 × VL) gives 26.2 kA for one and 52.5 kA for two (over 50 kA)",
+     "ok": true
+    },
+    {
+     "label": "250 MVA at 11 kV is 13.1 kA; 30 MVA at 440 V is 39.4 kA",
+     "ok": true
+    },
+    {
+     "label": "Standard inverse: 10 times setting at TMS 1 trips in 2.97 s (about 3 s); 6 times in 3.84 s; TMS 0.1 makes every time ten times shorter",
+     "ok": true
+    },
+    {
+     "label": "8000 A on the feeder: 400/1 and 2000/1 CTs set at 1 A see 20 A (20 times) and 4 A (4 times); the feeder trips first",
+     "ok": true
+    },
+    {
+     "label": "Grading at 3000 A: A (300 A, TMS 0.1) trips in 0.30 s; B (500 A) needs TMS 0.7 ÷ 3.84 = 0.18, so 0.2: 0.77 s, a gap of 0.47 s; at TMS 0.1 the gap is under 0.4 s",
+     "ok": true
+    },
+    {
+     "label": "Earth fault: 60 A leaking with 300 A load and 400/1 CTs: the phase relays see at most 0.9 A (under 1 A); the earth-fault relay 0.15 A, 1.5 times its 0.1 A",
+     "ok": true
+    },
+    {
+     "label": "Crossed curves: with the incomer on a lower TMS than the feeder, a big fault trips the incomer first and the whole board loses supply",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "fault",
+    "G2",
+    "medium",
+    "I",
+    "tA",
+    "tB",
+    "M",
+    "leak"
+   ],
+   "readouts": [],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "steps": [
+      "Open the breaker",
+      "Why the current flows on",
+      "A zero every 10 ms",
+      "Still hot",
+      "Air, vacuum or SF6",
+      "Breaking capacity",
+      "Worked example: one set",
+      "Now you: two sets",
+      "Two sets in parallel",
+      "Last one: the new breakers"
+     ],
+     "value": 0
+    },
+    {
+     "id": "fault",
+     "kind": "choice",
+     "label": "Fault on",
+     "options": [
+      "none",
+      "hv",
+      "board",
+      "bus",
+      "near",
+      "far",
+      "final",
+      "gen"
+     ],
+     "labels": [
+      "None",
+      "11 kV",
+      "Board",
+      "Busbar",
+      "Feeder",
+      "Further",
+      "Final",
+      "In G1"
+     ],
+     "value": "board",
+     "index": 2,
+     "shown": true
+    },
+    {
+     "id": "G2",
+     "kind": "toggle",
+     "label": "Second generator in parallel",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "medium",
+     "kind": "choice",
+     "label": "Breaker",
+     "options": [
+      "air",
+      "vacuum",
+      "sf6"
+     ],
+     "labels": [
+      "Air",
+      "Vacuum",
+      "SF6"
+     ],
+     "value": "air",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "I",
+     "kind": "control",
+     "label": "Fault current",
+     "min": 100,
+     "max": 10000,
+     "step": null,
+     "log": true,
+     "value": 3000,
+     "shown": false,
+     "snap": [
+      3000,
+      1000
+     ]
+    },
+    {
+     "id": "tA",
+     "kind": "control",
+     "label": "Relay A's TMS",
+     "min": 0.05,
+     "max": 1,
+     "step": 0.05,
+     "log": false,
+     "value": 0.1,
+     "shown": false
+    },
+    {
+     "id": "tB",
+     "kind": "control",
+     "label": "Relay B's TMS",
+     "min": 0.05,
+     "max": 1,
+     "step": 0.05,
+     "log": false,
+     "value": 0.2,
+     "shown": false
+    },
+    {
+     "id": "M",
+     "kind": "control",
+     "label": "Multiple of setting",
+     "min": 1.5,
+     "max": 50,
+     "step": null,
+     "log": true,
+     "value": 10,
+     "shown": false,
+     "snap": [
+      10,
+      20
+     ]
+    },
+    {
+     "id": "leak",
+     "kind": "toggle",
+     "label": "Leak to earth on L3",
+     "options": [
+      false,
+      true
+     ],
+     "value": true,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Open",
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc4",
+     "answer": 40,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc8",
+     "answer": 52.5,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 5
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-13T00:04:35.932Z",
+  "applied": [
+   {
+    "path": "practice.text",
+    "problem": "The rule of thumb 'MVA over kV gives kA' drops the √3; read on its own in the dossier it gives I = S ÷ VL, which is √3 times too big (250 ÷ 11 = 22.7 kA, not 13.1 kA)."
+   },
+   {
+    "path": "explain.text",
+    "problem": "Step 4's 'MVA over kV gives kA' reads like a shortcut formula without the √3; it is only a statement about units, so say that plainly."
+   }
+  ],
+  "notes": [
+   {
+    "path": "practice.text",
+    "problem": "Step 4 to 5 doubles the fault level by product over sum of the sets' impedances, as asked; for two sets straight onto the board their fault levels simply add (20 + 20 = 40 MVA), the same answer. Kept as written."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

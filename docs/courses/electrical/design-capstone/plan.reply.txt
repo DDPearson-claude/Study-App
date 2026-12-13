@@ -1,0 +1,17 @@
+{
+  "title": "Engineering design and capstone",
+  "hook": "A workshop supply passes every test and works first time. Yet the engineer chose a cable bigger than the sums demanded. Why would paying for extra copper be the sensible choice?",
+  "oneBreath": "A design starts as a brief and ends as a tested system you hand over. First you list the loads and how many will really run together. Then one chain of checks sizes each circuit, a simulation tries it before anything is built, and tests prove it in a set order. Last, you weigh how often it might fail, how easy it is to look after and what it costs to run.",
+  "ideas": [
+    { "id": "i1", "title": "From brief to load schedule", "oneLine": "A load schedule lists every load, and diversity, the allowance for loads not all running at once, gives the demand that sizes the supply.", "deps": [], "kind": "quantity" },
+    { "id": "i2", "title": "One calculation pack", "oneLine": "For one circuit, the load current, cable rating, voltage drop, fault heating and discrimination link into one chain, and each choice needs a reason.", "deps": ["i1"], "kind": "skill" },
+    { "id": "i3", "title": "Simulating before building", "oneLine": "A circuit simulator solves a model of your circuit before anything is built, so mistakes show on screen and not on site.", "deps": ["i2"], "kind": "mechanism" },
+    { "id": "i4", "title": "Commissioning and verification", "oneLine": "Dead tests come before live tests because they prove the circuit is safe to energise, and a handover pack records what was proved.", "deps": ["i2", "i3"], "kind": "process" },
+    { "id": "i5", "title": "Designing for reliability", "oneLine": "How often parts fail, spare capacity that covers a failure, easy maintenance and the energy wasted over the years are all design inputs.", "deps": ["i1", "i2", "i4"], "kind": "quantity" },
+    { "id": "i6", "title": "The capstone", "oneLine": "A small distribution board and its circuits can be designed end to end: specification, calculations, protection, simulation, test plan and handover.", "deps": ["i1", "i2", "i3", "i4", "i5"], "kind": "skill" }
+  ],
+  "calibration": [
+    { "id": "c1", "iid": "i1", "q": "A motor's rating plate says 5 kW. You list it in a load schedule. How much power does it draw from the supply when it works at full load?", "options": ["Exactly 5 kW, the plate figure", "More than 5 kW, because the plate gives the output at the shaft", "Less than 5 kW, because motors rarely work at full load"], "answer": 1, "why": "The plate figure is the mechanical power the shaft delivers. The motor wastes some power as heat on the way, so it draws more than that from the supply. Running part-loaded changes the load, not the plate." },
+    { "id": "c2", "iid": "i3", "q": "You simulate a circuit and the result matches your hand calculation. What does that tell you about the circuit once it is built?", "options": ["It will behave the same, because the simulator is exact", "Nothing, because only a built circuit can be tested", "The model is consistent with your sums, but the real circuit can still differ if your values or wiring differ"], "answer": 2, "why": "A simulator solves the circuit you describe, no more. If a value, a connection or an assumption is wrong, the answer is wrong in the same way. A match shows the model and the sums agree. It does not prove the build." }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "iid": "i7",
+  "title": "Fourier series: harmonics and distortion",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the sum squaring up, and the THD climbing from 0% to 41.4%, as you add the odd harmonics up to the 7th.",
+    "title": "Build a wave from harmonics",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Next.\n\nThe graph shows one cycle of a 50 Hz wave, which takes 20 ms. Thin lines show each harmonic on its own. A thick line shows their sum. A dashed outline shows the square wave they build towards, of height 1.\n\nOn the square-wave steps, the Highest harmonic slider runs over the odd numbers from 1 to 15, opening on 1. Every odd harmonic up to it is added, at the fundamental's size divided by its number. So the 3rd, at 150 Hz, is a third the size. The 5th, at 250 Hz, is a fifth. The fundamental peaks at 4 ÷ π, about 1.27, so the sum fits a square of height 1.\n\nA readout gives the THD. It squares each harmonic's size, adds them, takes the root, and divides by the fundamental's size. At 1 there is only the fundamental: a pure sine, and THD 0%. At 3, THD is 33.3%, and the top dips in the middle. At 5 it is 38.9%, and at 7 it is 41.4%. At 15 it is 45.0%. Each new harmonic adds less, because each is smaller. A perfect square wave would reach about 48.3%.\n\nOn one step a 2nd harmonic is added instead, at half the fundamental's size. The two halves of the wave stop matching, so it can no longer be a square wave.\n\nOn the drive steps, the graph shows a drive's supply current. It is a 20 A fundamental plus the 5th and 7th harmonics. Two sliders set the 5th and the 7th, from 0 A to 10 A in steps of 1 A. They open on 4 A and 3 A, and the THD readout opens on 25%. At 8 A and 6 A it reads 50%.",
+    "ignores": "The waves are drawn perfect. The sum shows ripples and a small overshoot at each jump. More harmonics make the ripples finer, but the overshoot stays at about 9% of the jump. A true square wave needs harmonics far beyond the 15th. Every harmonic here starts lined up with the fundamental. Real harmonics can be shifted along, which changes the shape but not the THD. The drive's current is built from three parts only. A real drive's current also holds the 11th, 13th and higher.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "UK supply frequency, in Hz",
+        "value": 50,
+        "kind": "constant"
+      },
+      {
+        "label": "Supply frequency on many ships, in Hz",
+        "value": 60,
+        "kind": "constant"
+      },
+      {
+        "label": "One cycle at 50 Hz, in ms",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "3rd harmonic on 50 Hz, in Hz",
+        "value": 150,
+        "kind": "computed"
+      },
+      {
+        "label": "5th harmonic on 50 Hz, in Hz",
+        "value": 250,
+        "kind": "computed"
+      },
+      {
+        "label": "5th harmonic on 60 Hz, in Hz",
+        "value": 300,
+        "kind": "computed"
+      },
+      {
+        "label": "7th harmonic on 60 Hz, in Hz",
+        "value": 420,
+        "kind": "computed"
+      },
+      {
+        "label": "Square wave's height, as drawn",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Fundamental's peak for a square of height 1 (4 ÷ π)",
+        "value": 1.27,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "3rd harmonic's size, share of fundamental, in %",
+        "value": 33.3,
+        "kind": "computed"
+      },
+      {
+        "label": "5th harmonic's size, share of fundamental, in %",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "7th harmonic's size, share of fundamental, about, in %",
+        "value": 14.3,
+        "kind": "computed"
+      },
+      {
+        "label": "Highest harmonic slider, lowest",
+        "value": 1,
+        "kind": "control"
+      },
+      {
+        "label": "Highest harmonic slider, highest",
+        "value": 15,
+        "kind": "assumed"
+      },
+      {
+        "label": "Highest harmonic slider step",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "3rd's size squared",
+        "value": 0.111,
+        "kind": "computed"
+      },
+      {
+        "label": "5th's size squared",
+        "value": 0.04,
+        "kind": "computed"
+      },
+      {
+        "label": "7th's size squared",
+        "value": 0.02,
+        "kind": "computed"
+      },
+      {
+        "label": "Sum of squares, 3rd and 5th",
+        "value": 0.151,
+        "kind": "computed"
+      },
+      {
+        "label": "Sum of squares, 3rd to 7th",
+        "value": 0.171,
+        "kind": "computed"
+      },
+      {
+        "label": "THD with the fundamental only, in %",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "THD up to the 3rd, in %",
+        "value": 33.3,
+        "kind": "computed"
+      },
+      {
+        "label": "THD up to the 5th, in %",
+        "value": 38.9,
+        "kind": "computed"
+      },
+      {
+        "label": "THD up to the 7th, in %",
+        "value": 41.4,
+        "kind": "computed"
+      },
+      {
+        "label": "THD up to the 15th, in %",
+        "value": 45.0,
+        "kind": "computed"
+      },
+      {
+        "label": "THD of a perfect square wave, about, in %",
+        "value": 48.3,
+        "kind": "computed"
+      },
+      {
+        "label": "2nd harmonic's size on its step, share of fundamental",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Overshoot at each jump, about, % of the jump",
+        "value": 9,
+        "kind": "constant"
+      },
+      {
+        "label": "Six-pulse drive harmonics: lowest orders",
+        "value": "5, 7, 11, 13",
+        "kind": "constant",
+        "source": 13
+      },
+      {
+        "label": "Drive example: supply voltage, in volts",
+        "value": 440,
+        "kind": "assumed"
+      },
+      {
+        "label": "Drive example: fundamental current, in amps",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "Drive example: 5th harmonic current, opening, in amps",
+        "value": 4,
+        "kind": "control"
+      },
+      {
+        "label": "Drive example: 7th harmonic current, opening, in amps",
+        "value": 3,
+        "kind": "control"
+      },
+      {
+        "label": "Harmonic sliders, lowest, in amps",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Harmonic sliders, highest, in amps",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Harmonic sliders step, in amps",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Drive example: harmonics' RMS together, in amps",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Drive example: THD, in %",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "Drive example: harmonics added straight, in amps",
+        "value": 7,
+        "kind": "computed"
+      },
+      {
+        "label": "Drive example: THD if added straight, in %",
+        "value": 35,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: harmonics' RMS at 8 A and 6 A, in amps",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: THD at 8 A and 6 A, in %",
+        "value": 50,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: fundamental current, in amps",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: 5th harmonic current, in amps",
+        "value": 12,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: 7th harmonic current, in amps",
+        "value": 9,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: harmonics' RMS together, in amps",
+        "value": 15,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: THD, in %",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: total RMS current, about, in amps",
+        "value": 52.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: harmonics over total current, about, in %",
+        "value": 28.7,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A drive's supply current is lumpy, not a smooth sine. Yet any wave that repeats, however lumpy, is a sum of smooth sine waves.[^1] Their frequencies are whole-number multiples of the wave's own. The extra ones are harmonics, and one number says how big they are.\n\n**1. A repeating wave is a sum of sine waves**\nCan smooth sines really make a lumpy wave? Try adding two. Take a sine at 50 Hz. Add one a third the size at 150 Hz, lined up as the picture draws them. The top of the wave now dips in the middle. Add more sines, of the right sizes and timings, and you can build any shape that repeats.[^1]\nYou only ever need sines at whole-number multiples of the wave's own frequency.[^7] The sine at the wave's own frequency is the fundamental. The others are [[harmonics]]. The 3rd harmonic runs at 3 times the fundamental: 150 Hz on a 50 Hz supply. The 5th runs at 250 Hz. On many ships the supply is 60 Hz, so there the 5th is 300 Hz.\nWriting a wave as this sum is a [[Fourier series]].[^2]\n\n**2. A square wave is odd harmonics only**\nWhich harmonics build a square wave? Only the odd ones: the 3rd, 5th, 7th and so on.[^3]\nThe rule to remember: each odd harmonic is the fundamental's size divided by its number.[^4]\nSo the 3rd is a third of the fundamental, 33.3%. The 5th is a fifth, 20%. The 7th is a seventh, about 14.3%. For a square of height 1, the fundamental peaks at 4 ÷ π, about 1.27.[^5]\nWhy odd only? It comes from the square wave's symmetry.[^6] One way to picture it: its second half is its first half upside down. Half a cycle of the fundamental is one and a half cycles of the 3rd. So the 3rd ends up upside down too, and so does every odd harmonic. The 2nd fits one whole cycle into that half. It comes back the same way up, so it would spoil the match.\n\n**3. THD: how much of the wave is harmonics**\nHow far is a wave from a pure sine? [[Total harmonic distortion]], or THD, puts a number on it.[^7] The rule to remember:\nTHD = the RMS of all the harmonics together ÷ the RMS of the fundamental × 100%.[^8]\nThe waves add point by point, but their RMS values do not add straight. Textbooks add that each harmonic heats a resistor as if it were alone. Heat goes with current squared, so the squares add. It works like Pythagoras: square each one, add them, then take the root.\nShow it on the square wave, with the fundamental as 1:\n1. Add the 3rd at 0.333: THD = 0.333 ÷ 1 = 33.3%.\n2. Add the 5th at 0.2: THD = √(0.333² + 0.2²) = √(0.111 + 0.04) = √0.151 = 38.9%.\n3. Add the 7th at 0.143: THD = √(0.151 + 0.143²) = √(0.151 + 0.020) = √0.171 = 41.4%.\nEach harmonic adds less than the last, because each is smaller.\n\n**4. Why a drive bends its current**\nWhy is a drive's current lumpy, when a heater's is a smooth sine? A heater's current follows its voltage. A drive's impedance changes as the voltage changes.[^9] That makes it a non-linear load, so its current does not follow the voltage.\nIts front end turns the AC supply into DC.[^11] Textbooks add how that bends the current. Diodes charge a capacitor, which holds the DC near the supply's peak voltage. A diode only conducts while the supply is above the capacitor's voltage. That happens only near each peak. So the current comes in short pulses.\nThose pulses are a sum of harmonics. A six-pulse drive, with six diodes on a three-phase supply, makes the 5th, 7th, 11th, 13th and so on.[^13] They get smaller as the number rises.[^14] Computer power supplies and energy-efficient lighting bend their current too.[^12]\n\n**5. Bent current bends the voltage**\nWhy should the other loads care? The harmonic currents flow back through the supply: the generator or transformer, and the cables. These have impedance. So each harmonic current makes its own voltage drop. Cover V on the VIR triangle: V = I × Z. Those drops bend the voltage that every other load sees.[^10]\nTextbooks add that a supply's impedance is mostly the reactance of its windings. Reactance rises with frequency. So at the 5th harmonic, the supply's reactance is about 5 times bigger. Each amp of 5th harmonic makes a bigger voltage drop than an amp of fundamental.\nPast certain limits, the distortion causes problems.[^15] On ships, variable speed drives are a common three-phase non-linear load.[^16]\n\n**6. Worked example: a drive's current THD**\nSay a drive on a 440 V, 60 Hz three-phase supply draws 20 A at the fundamental. It also draws 4 A at the 5th harmonic, 300 Hz, and 3 A at the 7th, 420 Hz. These are example values, all RMS, with the higher harmonics left out. I1, read \"I one\", is the fundamental's current. I5 and I7 are the harmonics' currents.\n1. Write the rule: THD = √(I5² + I7²) ÷ I1 × 100%.\n2. Square the harmonics: THD = √(16 + 9) ÷ 20 × 100%.\n3. Add them: THD = √25 ÷ 20 × 100%.\n4. Take the root: THD = 5 ÷ 20 × 100%.\n5. Divide: THD = 0.25 × 100% = 25%.\nThe harmonics together come to 5 A, not 4 + 3 = 7 A. Adding them straight gives 35%, which is too high.\nNow you: make the 5th 8 A and the 7th 6 A. You should get 10 A of harmonics, and a THD of 50%.\n\n**Any repeating wave is a fundamental plus harmonics. THD is the harmonics' RMS over the fundamental's, as a percentage.[^8]**"
+  },
+  "analogy": {
+    "text": "A tuning fork gives an almost pure sine wave. A guitar playing the same note sounds richer. Its string also vibrates at 2, 3, 4 and more times that note's frequency. Those are its harmonics, and your ear hears them as the guitar's tone. THD is like asking how much of the guitar's sound is not the main note.",
+    "breaks": "A guitar string makes even harmonics as well as odd ones. And in music the harmonics are wanted, because they are the tone. On a supply they are unwanted, because they bend the voltage for every other load."
+  },
+  "practice": {
+    "text": "- Safety first. Harmonic readings are taken live. Use an analyser and leads rated for the supply, and follow your live-working rules.\n- You will not work out the series by hand. A power quality analyser shows the current of each harmonic.\n- Measure the current of the fundamental and of each harmonic, as RMS values.\n- Square each harmonic's current, add them, and take the root. That is the harmonics' RMS together.\n- Divide by the fundamental's current, and times by 100%.\n- Say which THD you mean. Current THD and voltage THD are different numbers.\n\n**Rules of thumb:** the nth harmonic runs at n times the supply frequency. On 50 Hz the 5th is 250 Hz, and on 60 Hz it is 300 Hz. A wave whose second half is its first half upside down has odd harmonics only. A six-pulse drive's current has the 5th, 7th, 11th and 13th.[^13] Harmonics' RMS values add by their squares, never straight.\n\n**Worked example:** a drive's current has 50 A at the fundamental. It has 12 A at the 5th and 9 A at the 7th. These are example values. What is its THD?\n1. Write the rule: THD = √(I5² + I7²) ÷ I1 × 100%.\n2. Square the harmonics: THD = √(144 + 81) ÷ 50 × 100%.\n3. Add them: THD = √225 ÷ 50 × 100%.\n4. Take the root: THD = 15 ÷ 50 × 100%.\n5. Divide: THD = 0.3 × 100% = 30%.\n\n**Common mistakes**\n- Adding harmonics straight. 12 + 9 = 21 A is wrong. Square, add and root: 15 A.\n- Dividing by the total current instead of the fundamental. The total here is √(50² + 15²), about 52.2 A. That gives about 28.7%, a different number.\n- Calling the 5th harmonic 5 Hz. It is 5 times the supply frequency: 250 Hz on 50 Hz, and 300 Hz on 60 Hz.\n- Looking for even harmonics in a wave whose halves match. If the second half is the first half upside down, it has none.\n- Mixing up current THD and voltage THD."
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "9.3: Basic Fourier Analysis - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/09%3A_AC_Signal_Fundamentals/9.03%3A_Basic_Fourier_Analysis",
+      "quote": "The Fourier theorem, named after the French mathematician Jean-Baptiste Joseph Fourier, states that any repetitive waveform can be represented as a collection of sine and cosine waves of the proper amplitude and frequency."
+    },
+    {
+      "n": 2,
+      "title": "Representing Periodic Functions by Fourier Series",
+      "url": "https://sheffield.ac.uk/media/32043/download?attachment",
+      "quote": "In this Section we show how a periodic function can be expressed as a series of sines and cosines."
+    },
+    {
+      "n": 3,
+      "title": "Square Wave Signals | Mixed-Frequency AC Signals | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/square-wave-signals",
+      "quote": "In particular, it has been found that square waves are mathematically equivalent to the sum of a sine wave at that same frequency, plus an infinite series of odd-multiple frequency sine waves at diminishing amplitude"
+    },
+    {
+      "n": 4,
+      "title": "9.3: Basic Fourier Analysis - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/09%3A_AC_Signal_Fundamentals/9.03%3A_Basic_Fourier_Analysis",
+      "quote": "For example, a 100 Hz square consists of a 100 Hz sine, plus a 300 Hz sine at 1/3 amplitude, plus a 500 Hz sine at 1/5 amplitude, plus a 700 Hz sine at 1/7 amplitude, and so on."
+    },
+    {
+      "n": 5,
+      "title": "Square Wave Signals | Mixed-Frequency AC Signals | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/square-wave-signals",
+      "quote": "(the fraction 4/π multiplied by 1, 1/3, 1/5, 1/7, etc. for each of the increasing odd harmonics)"
+    },
+    {
+      "n": 6,
+      "title": "The Fourier Series - Linear Physical Systems Analysis",
+      "url": "https://lpsa.swarthmore.edu/Fourier/Series/WhyFS.html",
+      "quote": "Because of the symmetry of the waveform, only odd harmonics (1, 3, 5, ...) are needed to approximate the function."
+    },
+    {
+      "n": 7,
+      "title": "Total harmonic distortion | IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/total-harmonic-distortion",
+      "quote": "Total harmonic distortion (THD) is a measure of how much a periodic electrical signal deviates from a pure sinusoidal waveform due to the presence of harmonics, which are voltage or current components at integer multiples of the fundamental frequency."
+    },
+    {
+      "n": 8,
+      "title": "Total harmonic distortion | IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/total-harmonic-distortion",
+      "quote": "Defined as the ratio of the root mean square of all harmonic components to the root mean square of the fundamental component, THD is expressed as a percentage"
+    },
+    {
+      "n": 9,
+      "title": "Whitepaper — Harmonics in power systems",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:8ab2a02e-ad94-41cb-a362-438f016aa704/drive-harmonics-in-power-systems-whitepaper.pdf",
+      "quote": "A load is considered “non-linear” if its impedance changes with the applied voltage."
+    },
+    {
+      "n": 10,
+      "title": "Whitepaper — Harmonics in power systems",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:8ab2a02e-ad94-41cb-a362-438f016aa704/drive-harmonics-in-power-systems-whitepaper.pdf",
+      "quote": "These non-sinusoidal currents generate harmonic currents that interact with the impedance of the power distribution system, leading to non-linear voltage drops and resulting voltage distortion."
+    },
+    {
+      "n": 11,
+      "title": "Harmonic sources | What causes harmonics",
+      "url": "https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html",
+      "quote": "Harmonics are the result of nonlinear loads that convert AC line voltage to DC."
+    },
+    {
+      "n": 12,
+      "title": "Harmonic sources | What causes harmonics",
+      "url": "https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html",
+      "quote": "Harmonics flow into the electrical system because of nonlinear electronic switching devices, such as variable frequency drives (VFDs), computer power supplies and energy-efficient lighting."
+    },
+    {
+      "n": 13,
+      "title": "Harmonic sources | What causes harmonics",
+      "url": "https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html",
+      "quote": "6-pulse drive/rectifier | 5, 7, 11, 13, 17, 19…"
+    },
+    {
+      "n": 14,
+      "title": "Harmonic sources | What causes harmonics",
+      "url": "https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html",
+      "quote": "Harmonic magnitude decreases as harmonic order increases"
+    },
+    {
+      "n": 15,
+      "title": "ABB DRIVES Technical guide No. 6 Guide to harmonics with AC ...",
+      "url": "https://library.e.abb.com/public/bc35ffb4386c4c039e3a8ec20cef89c5/Technical_guide_No_6_3AFE64292714_RevF_EN.pdf",
+      "quote": "Harmonic distortion is a form of pollution in the electric plant that can cause problems if the voltage distribution caused by harmonic currents increases above certain limits."
+    },
+    {
+      "n": 16,
+      "title": "Guidance Notes on Control of Harmonics in Electrical Power Systems 2006",
+      "url": "https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/conventional_ocean_service/150_ctrlofharmonicsinelecpowersystems/electrical-harmonics-gn.pdf",
+      "quote": "Onboard ship or on offshore installations, a common type of three-phase nonlinear load is variable speed drives, either AC or DC."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-thd"
+  ]
+}

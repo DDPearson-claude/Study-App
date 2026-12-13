@@ -1,0 +1,295 @@
+{
+ "iid": "i7",
+ "title": "PLCs: read, solve, write, repeat",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the seal-in contact holding the coil on when you release start.",
+  "title": "Start and stop, scan by scan",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 11,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Continue.\n\nOn the left is the field wiring. Two push buttons, Start and Stop, are wired from +24 V to the PLC's inputs. Start is normally open. Stop is normally closed, so its input is on until you press it. Below them is the motor's contactor, K1, wired from one of the PLC's outputs to 0 V. A shaded band shows which wires are live. Words under the contactor say whether the motor is running.\n\nOn the right, inside the PLC, is the ladder. Two upright rails stand at the left and right. Rung 1 runs between them. It has a Stop contact, then a Start contact with a Motor_Run contact in parallel. The Motor_Run coil is at the right. Each contact is drawn open, so it is true when its bit is 1. Wherever a path of true contacts reaches from the left rail, the rung is shaded up to there. If the path reaches the coil, the coil fills in.\n\nAlong the top, a strip shows three stages of a scan: read the inputs, solve the rungs, write the outputs, and round again. The stage just done is filled. Buttons press and release Start and Stop, and move the scan on one stage at a time. On some steps the scan runs by itself instead. A table under the ladder shows each bit as 1 or 0: Start, Stop and Motor_Run. You can press a button at any stage. But its bit in the table changes only at the read stage. The contactor changes only at the write stage.\n\nOn two steps, an emergency stop is drawn in the field wiring, outside the PLC. It is hard-wired, so it works even if the PLC fails. One of its contacts is in the contactor coil's wire, so pressing it drops the contactor at once, whatever the PLC does. Its second contact is in series with Stop. So the PLC reads Stop as 0 and lets go. When the E-stop is reset, the motor stays off until someone presses Start.\n\nOn the timer steps, rung 2 holds an on-delay timer, TON, started by a Motor_Run contact. Its preset is 5 s, chosen for the example. Its time counts up while its rung is true and the scan runs. It resets when the rung goes false. Rung 3 turns on a second motor's coil, Motor_2, from the timer's output, Done. The table then shows Done and Motor_2 too. A count-up counter is described in words only.\n\nOn the last steps, a 0 to 10 bar pressure transmitter sends 4 to 20 mA to an analog input. The picture shows the current in mA and the reading in bar, with the working under them: (current − 4 mA) × 10 bar ÷ 16 mA. So 4, 8, 12, 16 and 20 mA read 0, 2.5, 5, 7.5 and 10 bar. On the last question the current changes just after the read stage. The wire's new current is written under it, while the PLC's box keeps the copy the read stage took.",
+  "ignores": "The scan is slowed to one stage a step, so you can follow it. A real PLC repeats its scan many times a second. The PLC's power supply, input and output cards and their wiring are left out. The strip leaves out the PLC's own checks and communications, which also run in each scan. Some PLCs can also read an input or write an output straight away, outside the normal order, for urgent jobs. The 4 to 20 mA reading is shown exact. A real analog input rounds it to the steps its converter can show.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Bit value for on",
+    "value": 1,
+    "kind": "constant"
+   },
+   {
+    "label": "Bit value for off",
+    "value": 0,
+    "kind": "constant"
+   },
+   {
+    "label": "Timer preset, seconds",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Timer example: rung goes true at, seconds",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Timer example: rung drops at, seconds",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Loop current at the bottom of range, mA",
+    "value": 4,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Loop current at the top of range, mA",
+    "value": 20,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Span of the loop, mA",
+    "value": 16,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Transmitter range bottom, bar",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Transmitter range top, bar",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: loop current, mA",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: current above live zero, mA",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: current above zero times range",
+    "value": 80,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: share of the span, a half",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: pressure reading, bar",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: loop current, mA",
+    "value": 16,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now you: pressure reading, bar",
+    "value": 7.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Card timer question: motor stopped at, seconds",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Card timer question: motor started again at, seconds",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Card timer question: Motor_2 starts at, seconds",
+    "value": 11,
+    "kind": "computed"
+   },
+   {
+    "label": "Card last question: loop current at the read, mA",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Card last question: current just after the read, mA",
+    "value": 16,
+    "kind": "assumed"
+   },
+   {
+    "label": "Card last question: reading used on that scan, bar",
+    "value": 2.5,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A PLC is the computer that runs a plant's control logic. It repeats one scan over and over: read every input, work through its rungs in order, then set every output. Each rung reads just like the control circuits you already wire.\n\n**1. What a PLC does: one scan, over and over**\nWhat does a PLC do, moment to moment? PLC stands for programmable logic controller.[^2] Wires from buttons and sensors land on its inputs. Its outputs switch contactor coils, lamps and valves.\nIt repeats one cycle, called a [[scan]]:\n1. Read the inputs.\n2. Run the program.\n3. Do its own checks and any communications.\n4. Update the outputs.[^3]\nThe program works from a snapshot of the inputs, a copy taken at the read stage. A sensor that changes halfway through a scan is not seen until the next one.[^4]\nThe program's rungs are solved in order, from the top. A rung sees the result of any rung above it in the same scan. It sees a rung below it only on the next scan.[^5]\nThe rule to remember: read, solve, write, repeat.\n\n**2. Reading a rung: a control circuit you already know**\nHow do you read a PLC program? It is often drawn as [[ladder logic]], which grew out of relay circuits.[^6] Two upright rails stand left and right, like the two supply lines on a control-circuit drawing. Each rung runs across between them.\nA rung's coil turns on if power could flow from the left rail to the right.[^7] Contacts in series make AND: every one must be true.[^8] Contacts in parallel make OR: one true branch is enough.[^9]\nA relay contact is a piece of metal that opens and closes. A PLC contact is a bit in memory, a 1 or a 0, and the rung only reads it.[^10]\nA ladder has two basic kinds of contact. One drawn open is true when its bit is 1. One drawn with a slash is true when its bit is 0.\n\n**3. The start-stop rung, built from your holding circuit**\nHow does a PLC keep a motor running after you let go of start? The same way your hard-wired circuit does. There, stop is in series with start. An auxiliary contact of the contactor sits across start, and holds the coil in after you let go.\nThe rung is the same shape. The buttons become the Stop and Start contacts, in series. The auxiliary contact becomes a Motor_Run contact, in parallel with Start.[^11] The contactor's coil becomes the Motor_Run coil. That parallel contact is called the [[seal-in]].\nThe stop button is wired normally closed, so its input is on while all is well.[^12] That is why the rung's Stop contact is drawn open. It reads 1, true, until someone presses stop. A broken stop wire then reads like a press, so the machine stops.[^13] An emergency stop is also hard-wired, so it works even if the PLC fails. Resetting it must not start the machine again.[^21]\n\n**4. Worked example: start and stop, scan by scan**\nWhat does the rung do on each scan? Write it as logic: Motor_Run = Stop AND (Start OR Motor_Run). In words: the motor runs when stop is healthy, and start is pressed or the motor is already running.\n1. Start at rest: Motor_Run = 1 AND (0 OR 0) = 0. The motor is off.\n2. Press start. The next scan reads Start = 1: Motor_Run = 1 AND (1 OR 0) = 1.\n3. Release start: Motor_Run = 1 AND (0 OR 1) = 1. The coil's own bit, set on the scan before, holds it on.\n4. Press stop. Stop reads 0: Motor_Run = 0 AND (0 OR 1) = 0. The coil drops out, and the seal-in opens with it.\n5. Release stop: Motor_Run = 1 AND (0 OR 0) = 0. Releasing stop does not restart the motor.[^14]\nNow you: someone holds start and presses stop. You should find Motor_Run = 0 AND (1 OR 1) = 0. Stop wins.\n\n**5. Timers and counters**\nHow does a PLC wait, or count? With timer and counter blocks on a rung.\nAn on-delay timer, written TON, starts timing when its rung goes true. After its preset time, its output turns on.[^15] If the rung goes false, its output resets.[^16] You know this as the timer relay in a star-delta starter.\nSay the preset is 5 s. The rung goes true at 0 s, and the output turns on at 5 s. If the rung drops at 3 s instead, the timer resets. It keeps none of those 3 s.[^17]\nA count-up counter, CTU, adds one each time its rung changes from false to true.[^18] It does not add one on every scan.[^19] A box can sit in front of a sensor for many scans, yet it is one box. A reset input sets the count back to zero.[^20]\n\n**6. The 4–20 mA input: the measurement comes in**\nHow does a measurement reach the PLC? Often on the 4–20 mA loop you met with sensors. It is perhaps the most common way to send a reading to a PLC.[^2]\nRemember: 4 mA is the bottom of the range and 20 mA the top, a 16 mA span.[^1] Each scan reads the loop current along with the other inputs. The same rule turns it into a reading. For a range that starts at zero, reading = (I − 4 mA) × range ÷ 16 mA.\nSay a 0 to 10 bar pressure transmitter sends 12 mA.\n1. Take off the live zero: reading = (12 − 4) × 10 ÷ 16 = 8 × 10 ÷ 16.\n2. Multiply: reading = 80 ÷ 16.\n3. Divide: reading = 5 bar. Check: 8 mA is half the span, so it is half the range.\nNow you: 16 mA from the same transmitter should give 7.5 bar.\n\nLike the cruise control that never sees the hill, a PLC never sees why the pressure changed. It just reads the measurement each scan and acts on it.\n\n**A PLC repeats one scan: read the inputs, solve the rungs in order, then set the outputs.[^3]**"
+ },
+ "analogy": {
+  "text": "Think of doing a round of a plant room with a clipboard. First you note every gauge and switch. Back at the desk, you work down your checklist line by line, using only your notes. Then you go out and set every valve and switch in one go. Then you start the next round. That is a scan: read, solve, write, repeat.",
+  "breaks": "A round on foot takes minutes, while a PLC repeats its scan many times a second. And you might act at once on something you spot on the way. In its basic scan, a PLC waits: it sets its outputs only at the write stage."
+ },
+ "practice": {
+  "text": "**Safety first:** a PLC's outputs switch real contactors and valves. Emergency stops are hard-wired. Never rely on the program alone to make a machine safe. Isolate and prove dead before you work on its wiring, as on any control panel. A change to the program can start a machine, so make sure everyone is clear first.\n\n**Finding a fault on a rung**\n- Find the rung that drives the output that is misbehaving.\n- Read it left to right, like a control circuit: series is AND, parallel is OR.\n- Check each contact's bit, 1 or 0, on the programming laptop.\n- Find the first contact that breaks the path to the coil.\n- Trace that contact's bit back to its input. Test the device and the field wiring there.\n\n**Rules of thumb:** a coil turns on when a path of true contacts reaches it.[^7] A normally closed stop button reads 1 while all is well.[^12] So if the stop input reads 0 and nobody is pressing stop, look for a break in the stop circuit.[^13] Inputs are read once a scan, so a change shows up on the next scan.[^4]\n\n**Worked example:** say a pump runs while you hold start, but stops when you let go. The seal-in is not holding.\n1. Write the rung: Pump_Run = Stop AND (Start OR X). X is the contact in parallel with start.\n2. Hold start: Pump_Run = 1 AND (1 OR X) = 1. The pump runs.\n3. Let go: Pump_Run = 1 AND (0 OR X). To stay on, X must be 1.\n4. Check X's address. Say it was copied from the start contact, so X = Start = 0: Pump_Run = 1 AND (0 OR 0) = 0.\n5. Fix it: address X to Pump_Run, the coil's own bit. Now Pump_Run = 1 AND (0 OR 1) = 1, and it holds.\n\n**Common mistakes**\n- Drawing a normally closed stop button as a slashed contact. Its input reads 1 while all is well, so the slashed contact is false. The rung then works backwards: the motor can run only while stop is held down. Use the open contact.\n- Expecting the program to see a change part-way through a scan. It works from the snapshot taken at the start.[^4]\n- Using a result above the rung that makes it. The upper rung then sees it one scan late.[^5]\n- Testing a PLC contact with a meter. It is a bit in memory, not metal.[^10] Test the input wiring instead.\n- Expecting a counter to add one every scan. It adds one only when its rung changes from false to true.[^19]\n- Expecting an on-delay timer to keep its time when its rung drops. Its output resets.[^16] The next run starts from zero.[^17]"
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-4-20"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments",
+   "url": "https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf",
+   "quote": "The zero-value process variable is represented by 4 mA. The full scale process variable is represented by 20 mA. Therefore, a 16-mA span is available to represent the entire measurement information range."
+  },
+  {
+   "n": 2,
+   "title": "PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices",
+   "url": "https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html",
+   "quote": "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+  },
+  {
+   "n": 3,
+   "title": "PLC Technician Handbook",
+   "url": "https://www.plctechnician.com/handbook/PLC-Technician-Handbook-2022-EditionF.pdf",
+   "quote": "First, the inputs are read, next the program instructions are executed after which diagnostics and any required communications occurs, and finally, the outputs are updated."
+  },
+  {
+   "n": 4,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "The program works from a snapshot of the inputs. A sensor that changes halfway through a scan is not seen until the next one."
+  },
+  {
+   "n": 5,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "A rung sees the result of any rung above it in the same scan, but it sees a rung below it only on the next scan."
+  },
+  {
+   "n": 6,
+   "title": "2 Fundamentals of PLC Software — Engineering Institute of Technology",
+   "url": "https://cdn.eit.edu.au/cms/images/Webinar_Slides/03_SK_Chapter-02_r4.pdf",
+   "quote": "It is a graphical programming language evolved from electrical relay circuits."
+  },
+  {
+   "n": 7,
+   "title": "2 Fundamentals of PLC Software — Engineering Institute of Technology",
+   "url": "https://cdn.eit.edu.au/cms/images/Webinar_Slides/03_SK_Chapter-02_r4.pdf",
+   "quote": "The output device of a rung is energized if electric power can conceptually flow from the left side of the rung to the right side."
+  },
+  {
+   "n": 8,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Contacts in series make AND logic. Every contact must be true for the coil to turn on."
+  },
+  {
+   "n": 9,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Contacts in parallel make OR logic. One true branch is enough."
+  },
+  {
+   "n": 10,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "A relay contact is a piece of metal that physically opens and closes. A PLC contact is a bit in memory, and the instruction only reads its state."
+  },
+  {
+   "n": 11,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Press start and the Motor_Run coil turns on. The Motor_Run contact in parallel with start then closes and keeps the rung true, so the motor keeps running after you release start."
+  },
+  {
+   "n": 12,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Stop buttons are wired NC, so the input is on while the machine is healthy."
+  },
+  {
+   "n": 13,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "A broken stop-button wire then reads the same as a press, so the machine stops instead of running on."
+  },
+  {
+   "n": 14,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Press stop, and the path opens, the coil drops out, and the seal-in contact opens with it. Releasing stop does not restart the motor."
+  },
+  {
+   "n": 15,
+   "title": "TON: Generate on-delay (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+   "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/timer-operations-s7-1200-s7-1200-g2-s7-1500/ton-generate-on-delay-s7-1200-s7-1200-g2-s7-1500",
+   "quote": "You can use the \"Generate on-delay\" instruction to delay the setting of the Q parameter for the programmed duration PT."
+  },
+  {
+   "n": 16,
+   "title": "TON: Generate on-delay (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+   "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/timer-operations-s7-1200-s7-1200-g2-s7-1500/ton-generate-on-delay-s7-1200-s7-1200-g2-s7-1500",
+   "quote": "If the signal state of the IN parameter changes from \"1\" to \"0\", the parameter Q will be reset."
+  },
+  {
+   "n": 17,
+   "title": "Timer On Delay (TON) — Rockwell Automation",
+   "url": "https://www.rockwellautomation.com/en-us/docs/factorytalk-design-studio/current/contents-ditamap/instructions/instruction-set/timer-and-counter-instructions/timer-on-delay--ton-.html",
+   "quote": "The TON instruction is a non-retentive timer that accumulates time when the instruction is enabled."
+  },
+  {
+   "n": 18,
+   "title": "CTU: Count up (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+   "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/counter-operations-s7-1200-s7-1200-g2-s7-1500/ctu-count-up-s7-1200-s7-1200-g2-s7-1500",
+   "quote": "When the signal state of the parameter CU changes from \"0\" to \"1\" (positive signal edge), the instruction is executed and the current counter value of the parameter CV is incremented by one."
+  },
+  {
+   "n": 19,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Counters track events, such as parts or batches passing a sensor. A CTU counts up and a CTD counts down. Both count on a false-to-true change of their rung, not on every scan."
+  },
+  {
+   "n": 20,
+   "title": "CTU: Count up (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+   "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/counter-operations-s7-1200-s7-1200-g2-s7-1500/ctu-count-up-s7-1200-s7-1200-g2-s7-1500",
+   "quote": "The value of the CV parameter is reset to zero when the signal state at the R parameter changes to \"1\"."
+  },
+  {
+   "n": 21,
+   "title": "Group Safety Standard: IEC 60204-1: 2016 — IDEC",
+   "url": "https://www.idec.com/en-eu/solutions/safety/law/iso-iec/iec60204",
+   "quote": "Resetting an emergency stop shall not initiate a restart."
+  }
+ ]
+}

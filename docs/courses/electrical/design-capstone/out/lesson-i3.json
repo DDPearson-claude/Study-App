@@ -1,0 +1,361 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:48:34.280Z",
+ "startedAt": "2026-12-12T23:48:34.280Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i3",
+  "title": "Simulating before building",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the simulator's answer move away from yours when you change the model's load.",
+   "title": "Simulator against the hand check",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "On the left is the network. A 28 V charger with 0.5 Ω and a 24 V battery with 1 Ω both feed a 5 Ω load. They sit between a top rail and a bottom rail. The top rail is node A. The bottom rail is node 0, at 0 V. Each source's + end is a node too, 1 and 2.\n\nOn the right is the netlist the simulator reads. It has five lines, one for each part. Each line gives the part, the two nodes it joins and its value.\n\nOn some steps, a line under the drawing shows the balance the simulator writes at node A: 2 × (28 − V_A) + 1 × (24 − V_A) = 0.2 × V_A. Each resistance has become a conductance, 1 ÷ R.\n\nBelow are two columns. The first is your hand answer, for the circuit as drawn. It puts node A at 25 V. The charger gives 6 A, the battery takes in 1 A and the load takes 5 A. The second column is the simulator's answer, for the netlist. A line under them says whether they agree.\n\nOn some steps a slider sets the load's value in the netlist only. It goes from 1 Ω to 50 Ω in 1 Ω steps. The drawing keeps its 5 Ω. Move it, and the load's line turns red, because it no longer matches the drawing. The simulator solves the netlist, so its answer moves. At 50 Ω it puts node A at 26.5 V. The hand column stays at 25 V, because the real load has not changed.\n\nOn one step a switch puts a short across the load in the model. It shows as a red link, and the netlist gains a sixth line. The short joins node A to node 0, so node A falls to 0 V. The charger drives 28 ÷ 0.5 = 56 A, and the battery 24 ÷ 1 = 24 A. So 80 A flows in the short.",
+   "ignores": "The model is ideal: fixed voltages behind fixed resistances, and wires with no resistance. The short has no resistance at all. A real charger controls its output, and a real battery's voltage rises as it charges. The 0.5 Ω and 1 Ω are picked to keep the sums round. A real battery usually has far less resistance inside it, so a real short would draw far more than 80 A. The simulator drawn here only solves this one network, and only its answers are shown. A real simulator takes any netlist.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Charger voltage, in volts",
+     "value": 28,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charger's own and its leads' resistance, in ohms",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Battery voltage, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Battery's own resistance, in ohms",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load as drawn, in ohms",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Node A, hand answer, in volts",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Charger current, in amps",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery charging current, in amps",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current, in amps",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Load value in the netlist, opening setting, in ohms",
+     "value": 5,
+     "kind": "control"
+    },
+    {
+     "label": "Load value slider, lowest, in ohms",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load value slider, highest, in ohms",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load value slider, step, in ohms",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Simulator's node A with a 50 Ω load, in volts",
+     "value": 26.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Simulator's node A with a 1 Ω load, in volts",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Simulator's node A with a 2 Ω load, in volts",
+     "value": 22.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Charger current into the short, in amps",
+     "value": 56,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery current into the short, in amps",
+     "value": 24,
+     "kind": "computed"
+    },
+    {
+     "label": "Current in the short, in amps",
+     "value": 80,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A circuit simulator works out what a circuit will do before you build it. You describe the circuit. It turns your description into equations and solves them. So you can catch mistakes on screen, before they cost you on site. But it can only solve the circuit you describe.\n\n**1. What a simulator does**\nCould you try a circuit out before you build it? That is what a [[circuit simulator]] does. SPICE is one, a general-purpose simulator for electronic circuits. It predicts how a circuit behaves before it is built.[^1]\nYou describe the circuit as a [[netlist]]. That is a list of every part, its value and the two nodes it joins.\nThe simulator turns the netlist into a set of equations, then solves them.[^2] For a steady DC circuit, it finds the voltage at every node and the current in every branch.[^3] It can also follow a circuit through time, or across a range of frequencies.[^2]\nFor whole systems, engineers use tools such as Simulink. It lets you design and simulate a system before you move to hardware.[^4]\n\n**2. It does your nodal analysis for you**\nHow does it get its answers? The same way you would by hand. It does the same node analysis you do on paper, only by computer.[^5]\nRemember the 28 V charger and the 24 V battery feeding a 5 Ω load? The charger has 0.5 Ω in itself and its leads. The battery has 1 Ω.\nBy hand you balanced node A, the top rail. Each resistance became a conductance: 2 S, 1 S and 0.2 S. Then in equals out:\n2 × (28 − V_A) + 1 × (24 − V_A) = 0.2 × V_A.\nThe simulator writes a balance like that at every node. Then it solves them all together. A bigger network just means more equations for the computer.\n\n**3. Worked example: check the simulator by hand**\nDesigners check a design roughly by hand first, to see if it can work.[^6] Then they check the simulation against what the design must do.[^7] Here, solve node A by hand and compare.\n1. Write the balance. 2 × (28 − V_A) + 1 × (24 − V_A) = 0.2 × V_A.\n2. Multiply out. 56 − 2V_A + 24 − V_A = 0.2V_A.\n3. Collect like terms, as with any x. 80 = 3.2V_A.\n4. Divide by 3.2. V_A = 25 V.\n5. Work the currents. The charger gives 2 × (28 − 25) = 6 A. The battery takes in 1 × (25 − 24) = 1 A, so it is charging. The load takes 0.2 × 25 = 5 A.\n6. Compare. The simulator reports 25 V at node A, and the same three currents. They agree.\n\n**4. Why it catches mistakes early**\nWhy simulate if you can work it by hand? Because a model is quick to change. Change a value and run it again, far quicker than rebuilding. So you find errors early and avoid costly rework.[^8]\nIt also lets you try conditions that are hard to test on real kit.[^9] A fault is one.[^10] Put a short across the load in the model. It joins node A to the bottom rail, so in the model node A falls to 0 V. The charger's 28 V now sits across its 0.5 Ω, so it drives 28 ÷ 0.5 = 56 A. The battery drives 24 ÷ 1 = 24 A. So 80 A flows in the short. A real short has a little resistance, so node A would sit just above 0 V.\nThat 80 A comes from the model's 0.5 Ω and 1 Ω. A real battery usually has far less resistance inside it, so a real short would draw far more.\n\n**5. What a match tells you**\nThe simulator solves the equations built from your netlist.[^2] It cannot know what you meant. So a typing slip gives a wrong answer that looks just as sure.\nSay you type the load as 50 Ω, not 5 Ω. The simulator puts node A at 26.5 V. Your hand answer says 25 V. One of them is wrong, so find which before you trust either.\nA match means the model and your sums agree. Both start from the same drawing, so a mistake in the drawing gives both the same wrong answer. The model also leaves things out, such as how a real charger controls its output. A prototype still teaches practical things, like how easy the design is to make.[^11] And only testing proves the built circuit.\n\n**A simulator solves the model you give it, so check its answer by hand before you trust it.**"
+  },
+  "analogy": {
+   "text": "A sat-nav works out your route from its map, not from the road. If the map is right, the route is right. If the map shows a road that has since closed, it sends you there just as confidently. A circuit simulator is the same: it solves the netlist, not the circuit. Glancing at the road signs is your hand check.",
+   "breaks": "A sat-nav's map goes out of date as roads change. A model goes wrong in other ways: a wrong value, a wrong connection, or a part drawn too simply. And a sat-nav has to guess the traffic, while a simulator works its own model out precisely."
+  },
+  "practice": {
+   "text": "- Work a rough hand answer first, so you know roughly what to expect.[^6]\n- Draw the circuit and name every node. Pick one node as 0 V.\n- Write the netlist: each part, its value and the two nodes it joins. Check every line against the drawing.\n- Run the simulation. Compare it with your hand answer and with what the design must do.[^7]\n- If they disagree, find out why before you trust either. Check values, connections and units first.\n- Then try what you would never try on site, such as a short or a lost supply.\n- Keep the model with the calculation pack, so someone else can run it again.\n\n**Rules of thumb:** A simulator's answer is only as good as its netlist. If a result surprises you, suspect the netlist first. A match with your hand answer shows the model and your sums agree. The real circuit is still proved by testing it.\n\n**Worked example:** a 230 V supply feeds a heater through a cable. Say each core of the cable has 0.1 Ω, and the heater is 11.3 Ω. What voltage reaches the heater?\n1. Add the resistances. 0.1 + 0.1 + 11.3 = 11.5 Ω.\n2. Find the current. Use the VIR triangle: cover I, and V sits over R. I = 230 ÷ 11.5 = 20 A.\n3. Work the cable's drop. The two cores together have 0.2 Ω. Cover V: I and R sit side by side, so multiply. V = 20 × 0.2 = 4 V. So the heater gets 230 − 4 = 226 V.\n4. Write the netlist. Supply 230 V from node 1 to 0. Line core 0.1 Ω from node 1 to node 2. Heater 11.3 Ω from node 2 to node 3. Neutral core 0.1 Ω from node 3 to 0.\n5. Run it and compare. The simulator gives 226 V across the heater and 20 A. It agrees.\n6. Spot a slip. Say the line core was typed as 0.01 Ω. The simulator now shows a drop of about 2.2 V. Your hand answer says 4 V, so check the netlist line by line.\n\n**Common mistakes**\n- Trusting a result because a computer gave it. It solved what you typed.\n- Skipping the hand check. Without it, a slip looks just as sure as a right answer.\n- Leaving out a part that matters, such as a cable's resistance. The model then answers a different circuit.\n- Treating a match as proof of the built circuit. Testing on site still has to prove the real thing."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [],
+  "sources": [
+   {
+    "n": 1,
+    "title": "SPICE | IEEE Technology Navigator",
+    "url": "https://technav.ieee.org/topic/spice",
+    "quote": "SPICE (Simulation Program with Integrated Circuit Emphasis) is a general-purpose analog electronic circuit simulator used to predict the behavior of circuits before they are physically built or fabricated."
+   },
+   {
+    "n": 2,
+    "title": "Circuit simulation | IEEE Technology Navigator",
+    "url": "http://technav.ieee.org/topic/circuit-simulation",
+    "quote": "A circuit simulator builds a system of equations from the topology and component models of a netlist, then solves those equations over time or frequency using iterative numerical solvers."
+   },
+   {
+    "n": 3,
+    "title": "Lab 02 - Introduction to SPICE Simulation",
+    "url": "https://pcb.mit.edu/labs/lab_02",
+    "quote": "DC Analysis is a steady-state simulation that determines all of the DC voltages and currents every node and branch, respectively, in the circuit."
+   },
+   {
+    "n": 4,
+    "title": "What Is Simulink? - MATLAB & Simulink",
+    "url": "https://www.mathworks.com/videos/simulink-overview-61216.html",
+    "quote": "With Simulink, you can design and simulate systems before moving to hardware"
+   },
+   {
+    "n": 5,
+    "title": "Lab 02 - Introduction to SPICE Simulation",
+    "url": "https://pcb.mit.edu/labs/lab_02",
+    "quote": "It mimics the circuit analysis you’d typically do by hand (e.g., node analysis, sinusoidal-steady-state) and does it through numerical calculations."
+   },
+   {
+    "n": 6,
+    "title": "This chapter introduces electronic circuit simulation using Spice - [1]",
+    "url": "https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html",
+    "quote": "By using approximate methods of analysis, designs can be configured and quickly analyzed by hand to determine if they have the potential for meeting the proposed specifications."
+   },
+   {
+    "n": 7,
+    "title": "This chapter introduces electronic circuit simulation using Spice - [1]",
+    "url": "https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html",
+    "quote": "The behavior of the design, as simulated by Spice, is checked against the required specifications."
+   },
+   {
+    "n": 8,
+    "title": "SPICE Simulation Overview - NI",
+    "url": "https://www.ni.com/en/shop/electronic-test-instrumentation/application-software-for-electronic-test-and-instrumentation-category/what-is-multisim/spice-simulation-fundamentals/spice-simulation-overview.html",
+    "quote": "By simulating your circuits, you can detect errors early in the process, and avoid costly and time consuming prototype reworking."
+   },
+   {
+    "n": 9,
+    "title": "Simscape Electrical - MATLAB",
+    "url": "https://www.mathworks.com/products/simscape-electrical.html",
+    "quote": "Verify system behavior under conditions that cannot be easily tested with hardware prototypes."
+   },
+   {
+    "n": 10,
+    "title": "Simscape Electrical - MATLAB",
+    "url": "https://www.mathworks.com/products/simscape-electrical.html",
+    "quote": "Minimize losses, equipment downtime, and costs by validating design under fault conditions."
+   },
+   {
+    "n": 11,
+    "title": "This chapter introduces electronic circuit simulation using Spice - [1]",
+    "url": "https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html",
+    "quote": "Prototype-building is somewhat time-consuming but produces practical experience from which to judge the manufacturability of the design."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: sim -->\n<style>\n/* The simulator check's drawing roles: every colour is a kit role, so dark mode follows. Red marks a mistake only (a\n   netlist line that differs from the drawing, a disagreement, the short); amber is the asked tag; teal small labels. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .th { font-size: 16px; font-weight: 700; fill: var(--k-accent); letter-spacing: .01em; }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .mono { font-family: var(--k-mono); font-size: 16px; fill: var(--k-ink); }\n#scene .monob { font-family: var(--k-mono); font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .monow { font-family: var(--k-mono); font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .short { fill: none; stroke: var(--k-warn); stroke-width: 4; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .res.warn { stroke: var(--k-warn); }\n#scene .box { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 6 5; }\n#scene .node { fill: var(--k-ink); }\n#scene .earth { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }\n#scene .pbox { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .hl { fill: var(--k-fill1); }\n#scene .hlw { fill: none; stroke: var(--k-warn); stroke-width: 2.2; }\n#scene .rule { stroke: var(--k-line); stroke-width: 1.5; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .mk { fill: none; stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }\n#scene .mk.warn { stroke: var(--k-warn); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The simulator check: Module 16's canvas for lesson i3 (Simulating before building) =====\n   Module 6's charger network, drawn as Module 6's reducer draws it (IEC symbols: a cell with its long + plate up behind\n   its own resistance in a dashed box, rectangular resistors), beside the netlist a simulator reads, with your hand\n   answer and the simulator's answer in two columns under them. A 28 V charger behind 0.5 Ω and a 24 V battery behind\n   1 Ω feed a 5 Ω load between a top rail (node A) and a bottom rail (node 0, the earth symbol); each source's + end is a\n   node too (1 and 2). The netlist has one line a part: the part, the two nodes it joins, its value. The hand column\n   solves the circuit as drawn by the node balance 2 × (28 − V_A) + 1 × (24 − V_A) = 0.2 × V_A: node A at 25 V, the\n   charger giving 6 A, 1 A into the battery, 5 A in the load. The simulator column solves the netlist the same way.\n   The 'RL' slider sets the load's value in the netlist only: the drawing keeps its 5 Ω, so the load's netlist line\n   turns red, the simulator's answer moves (26.5 V at 50 Ω, 20 V at 1 Ω) and the hand column stays at 25 V; the line\n   under the columns says they disagree (red) until the netlist matches the drawing again. The 'short' switch puts a\n   short across the load in the model: a red link on the drawing and a sixth netlist line; node A falls to 0 V, the\n   charger drives 28 ÷ 0.5 = 56 A, the battery 24 ÷ 1 = 24 A, and 80 A flows in the short (an ideal short, so exactly).\n   Every number is a control, an example value from the lesson, or worked by the node balance.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file):\n     RL      the netlist's load slider {min, max, step, value} (default 1 to 50 Ω in 1 Ω steps, opening on 5 Ω)\n     drawn   the load as drawn, in Ω (default 5)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     RL         set the netlist's load slider on entering the step (left out: kept as it was)\n     short      true | false: set the short switch on entering the step (default false)\n     controls   what Dan may use: any of 'RL', 'short' (default none). A slider whose quantity is asked hides.\n     parts      what shows: any of 'netlist', 'columns', 'balance' (default ['netlist', 'columns']). 'balance' adds,\n                under the drawing, the balance the simulator writes at node A from the netlist's values:\n                \"2 × (28 − V_A) + 1 × (24 − V_A) = 0.2 × V_A\" (with the short: \"the short joins node A to node 0, so\n                V_A = 0\"; while node A is asked it reads \"a balance like yours, shown once you answer\").\n     focus      'load': the load and its netlist line on a highlighter band\n     ask        what the open question asks; its place shows \"?\" and nothing else gives it away:\n                'VA' (node A; every row of both columns hides, since each current gives it away, and the balance line\n                and the verdict) | 'Ich' (the charger's current) | 'Ibat' (the battery's) | 'IL' (the load's) | 'Isc' (the\n                short's): asking a current hides every current row in both columns and keeps node A | 'simVA' or 'sim'\n                (the whole simulator column and the verdict; the hand column stays) | 'agree' (the verdict and the red\n                marks on the netlist)\n   The figure is cropped to what it draws on each step.\n*/\nconst CANVAS = (function () {\n  // ---- constants: Module 6's example network ----\n  var E1 = 28, R1 = 0.5, E2 = 24, R2 = 1;\n  var T = 52, B = 204, XC = 58, XL = 168, XB = 262;   // the rails and the three branches\n\n  var cfg, card, svg, last = null, crop = null;\n  var C = {};\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function num(v) { return String(+(+v).toPrecision(3)).replace('-', '−'); }\n  function fV(v) { return K.fmt(Math.abs(v) < 5e-4 ? 0 : v, { decimals: 1 }) + ' V'; }\n  function fA(v) { var a = Math.abs(v); return K.fmt(a < 5e-4 ? 0 : a, { decimals: a < 1 && a >= 5e-4 ? 2 : 1 }) + ' A'; }\n\n  // ---- the model: the node balance at A (pure) ----\n  function solve(RL, short) {\n    var G1 = 1 / R1, G2 = 1 / R2, GL = 1 / RL;\n    var VA = short ? 0 : (G1 * E1 + G2 * E2) / (G1 + G2 + GL);\n    var Ich = G1 * (E1 - VA), Ibat = G2 * (VA - E2), IL = short ? 0 : VA / RL;   // Ibat > 0: into the battery (charging)\n    return { VA: VA, Ich: Ich, Ibat: Ibat, IL: IL, Isc: short ? Ich - Ibat : 0 };\n  }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function tx(g, x, y, cls, s, anchor) { return add(g, 'text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }, s); }\n  // Text with subscripts: \"V_A\" draws the A lowered (the same size, so it stays readable).\n  function sub(g, x, y, cls, s, anchor) {\n    var t = add(g, 'text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }), down = false;\n    String(s).split(/(V_A)/).forEach(function (p) {\n      if (!p) return;\n      var a = K.svg('tspan', down ? { dy: -4 } : {});\n      down = false;\n      if (p === 'V_A') { a.textContent = 'V'; t.appendChild(a); var b = K.svg('tspan', { dy: 4 }); b.textContent = 'A'; t.appendChild(b); down = true; }\n      else { a.textContent = p; t.appendChild(a); }\n    });\n    return t;\n  }\n  function askTag(g, x, y, w, s, h) {\n    h = h || 26;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 7 });\n    tx(g, x, y + 7, 'q', s || '?', 'middle');\n  }\n  function mark(g, x, y, ok) {\n    if (ok) add(g, 'path', { class: 'mk', d: 'M' + (x - 7) + ' ' + y + 'l5 6l10 -12' });\n    else add(g, 'path', { class: 'mk warn', d: 'M' + (x - 6) + ' ' + (y - 6) + 'l12 12M' + (x + 6) + ' ' + (y - 6) + 'l-12 12' });\n  }\n  function cellAt(g, x, y) {\n    add(g, 'line', { class: 'plate', x1: x - 16, y1: y - 6, x2: x + 16, y2: y - 6, 'stroke-width': 2.4 });\n    add(g, 'line', { class: 'plate', x1: x - 8, y1: y + 6, x2: x + 8, y2: y + 6, 'stroke-width': 6 });\n  }\n\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, s = S(), ask = askOf(), parts = Array.isArray(s.parts) ? s.parts : ['netlist', 'columns'];\n    var has = function (k) { return parts.indexOf(k) >= 0; }, short = !!p.short, drawn = cfg.drawn, RL = +p.RL;\n    var hand = solve(drawn, short), sim = solve(RL, short), differs = Math.abs(RL - drawn) > 1e-9;\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var root = add(svg, 'g', {});\n    var L = { back: add(root, 'g', {}), wires: add(root, 'g', {}), parts: add(root, 'g', {}), labels: add(root, 'g', {}) };\n\n    // ---- the network as drawn ----\n    tx(L.labels, XC + 14, 22, 'th', 'charger', 'middle');\n    tx(L.labels, XL, 22, 'th', 'load', 'middle');\n    tx(L.labels, XB + 14, 22, 'th', 'battery', 'middle');\n    if (s.focus === 'load') add(L.back, 'rect', { class: 'hl', x: XL - 22, y: T + 14, width: 66, height: 70, rx: 6 });\n    add(L.wires, 'line', { class: 'wire', x1: XC, y1: T, x2: XB, y2: T });\n    add(L.wires, 'line', { class: 'wire', x1: XC, y1: B, x2: XB, y2: B });\n    [XL].forEach(function (x) { add(L.parts, 'circle', { class: 'node', cx: x, cy: T, r: 4 }); add(L.parts, 'circle', { class: 'node', cx: x, cy: B, r: 4 }); });\n    [[XC, '0.5 Ω', '28 V', '1'], [XB, '1 Ω', '24 V', '2']].forEach(function (b) {\n      var x = b[0];\n      add(L.back, 'rect', { class: 'box', x: x - 30, y: T + 10, width: 90, height: B - T - 20, rx: 6 });\n      add(L.wires, 'line', { class: 'wire', x1: x, y1: T, x2: x, y2: T + 22 });\n      add(L.parts, 'rect', { class: 'res', x: x - 9, y: T + 22, width: 18, height: 40 });\n      add(L.wires, 'line', { class: 'wire', x1: x, y1: T + 62, x2: x, y2: 160 });\n      add(L.wires, 'line', { class: 'wire', x1: x, y1: 172, x2: x, y2: B });\n      cellAt(L.parts, x, 166);\n      add(L.parts, 'circle', { class: 'node', cx: x, cy: 134, r: 4 });\n      tx(L.labels, x - 12, 140, 'tn', b[3], 'end');\n      tx(L.labels, x + 16, T + 48, 't', b[1]);\n      tx(L.labels, x + 20, 172, 'tb', b[2]);\n      tx(L.labels, x - 20, 164, 'tb', '+', 'end');\n    });\n    add(L.wires, 'line', { class: 'wire', x1: XL, y1: T, x2: XL, y2: T + 26 });\n    add(L.parts, 'rect', { class: 'res', x: XL - 9, y: T + 26, width: 18, height: 44 });\n    add(L.wires, 'line', { class: 'wire', x1: XL, y1: T + 70, x2: XL, y2: B });\n    tx(L.labels, XL + 16, T + 54, 't', num(drawn) + ' Ω');\n    // Node A on the top rail, node 0 on the bottom rail.\n    tx(L.labels, 112, T - 8, 'tn', 'A', 'middle');\n    add(L.parts, 'line', { class: 'earth', x1: 112, y1: B, x2: 112, y2: B + 12 });\n    [[14, 12], [9, 18], [4, 24]].forEach(function (w) { add(L.parts, 'line', { class: 'earth', x1: 112 - w[0], y1: B + w[1], x2: 112 + w[0], y2: B + w[1] }); });\n    tx(L.labels, 96, B + 26, 'tn', '0', 'end');\n    if (short) {\n      add(L.parts, 'line', { class: 'short', x1: 218, y1: T, x2: 218, y2: B });\n      add(L.parts, 'circle', { class: 'node', cx: 218, cy: T, r: 4 }); add(L.parts, 'circle', { class: 'node', cx: 218, cy: B, r: 4 });\n      tx(L.labels, 218, B + 26, 'tw', 'short', 'middle');\n    }\n\n    // ---- the netlist ----\n    var lines = [\n      { part: 'V charger', a: '1', b: '0', v: '28 V' }, { part: 'R charger', a: '1', b: 'A', v: '0.5 Ω' },\n      { part: 'V battery', a: '2', b: '0', v: '24 V' }, { part: 'R battery', a: '2', b: 'A', v: '1 Ω' },\n      { part: 'R load', a: 'A', b: '0', v: num(RL) + ' Ω', load: true },\n    ];\n    if (short) lines.push({ part: 'R short', a: 'A', b: '0', v: '0 Ω' });\n    var y = 0, NX = 334;\n    if (has('netlist')) {\n      var hN = 46 + 24 * lines.length + (differs && ask !== 'agree' ? 26 : 0);\n      add(L.back, 'rect', { class: 'pbox', x: NX - 6, y: 4, width: 552 - NX + 6, height: hN, rx: 8 });\n      tx(L.labels, NX + 4, 24, 'th', 'netlist');\n      tx(L.labels, 548 - 6, 24, 'tm', 'nodes   value', 'end');\n      lines.forEach(function (ln, k) {\n        var yy = 50 + 24 * k, red = ln.load && differs && ask !== 'agree';\n        if (ln.load && s.focus === 'load') add(L.back, 'rect', { class: 'hl', x: NX - 2, y: yy - 17, width: 552 - NX - 2, height: 23, rx: 4 });\n        if (red) add(L.back, 'rect', { class: 'hlw', x: NX - 2, y: yy - 17, width: 552 - NX - 2, height: 23, rx: 4 });\n        tx(L.labels, NX + 4, yy, red ? 'monow' : 'mono', ln.part);\n        tx(L.labels, 462, yy, red ? 'monow' : 'mono', ln.a + ' ' + ln.b, 'middle');\n        tx(L.labels, 544, yy, red ? 'monow' : 'monob', ln.v, 'end');\n      });\n      if (differs && ask !== 'agree') tx(L.labels, NX + 4, 50 + 24 * lines.length, 'tw', 'drawn as ' + num(drawn) + ' Ω');\n      y = Math.max(y, 4 + hN);\n    }\n\n    // ---- the balance the simulator writes at node A ----\n    var y0 = Math.max(B + 34, y) + 26;\n    if (has('balance')) {\n      tx(L.labels, 8, y0, 'ta', 'the simulator writes, at node A:');\n      if (ask === 'VA') tx(L.labels, 8, y0 + 26, 'tm', 'a balance like yours, shown once you answer');\n      else if (short) sub(L.labels, 8, y0 + 26, 'tb', 'the short joins node A to node 0, so V_A = 0');\n      else sub(L.labels, 8, y0 + 26, 'tb', '2 × (28 − V_A) + 1 × (24 − V_A) = ' + num(1 / RL) + ' × V_A');\n      y0 += 60;\n    }\n\n    // ---- the two columns ----\n    if (has('columns')) {\n      var CH = 300, CS = 470, hideSim = ask === 'sim' || ask === 'simVA';\n      tx(L.labels, CH, y0, 'th', 'your hand answer', 'middle');\n      tx(L.labels, CS, y0, 'th', 'simulator', 'middle');\n      add(L.back, 'line', { class: 'rule', x1: 8, y1: y0 + 8, x2: 552, y2: y0 + 8 });\n      var rows = [\n        { k: 'VA', label: 'node A', f: function (o) { return fV(o.VA); } },\n        { k: 'Ich', label: 'charger gives', f: function (o) { return fA(o.Ich); } },\n        { k: 'Ibat', label: 'battery', f: function (o) { return Math.abs(o.Ibat) < 5e-4 ? fA(0) : fA(o.Ibat) + (o.Ibat > 0 ? ' in' : ' out'); } },\n        { k: 'IL', label: 'load takes', f: function (o) { return fA(o.IL); } },\n      ];\n      if (short) rows.push({ k: 'Isc', label: 'short carries', f: function (o) { return fA(o.Isc); } });\n      rows.forEach(function (r, n) {\n        var yy = y0 + 32 + 24 * n;\n        tx(L.labels, 8, yy, 't', r.label);\n        // Asking node A hides every row (each current gives it away); asking a current hides every current.\n        var hid = ask === r.k || ask === 'VA' || (/^(Ich|Ibat|IL|Isc)$/.test(ask) && r.k !== 'VA');\n        if (hid) askTag(L.labels, CH, yy - 6, 48, '?', 22); else tx(L.labels, CH, yy, 'tb', r.f(hand), 'middle');\n        if (hid || hideSim) askTag(L.labels, CS, yy - 6, 48, '?', 22);\n        else tx(L.labels, CS, yy, 'tb', r.f(sim), 'middle');\n      });\n      var yv = y0 + 32 + 24 * rows.length + 8;\n      if (!(ask === 'agree' || ask === 'sim' || ask === 'simVA' || ask === 'VA')) {\n        mark(L.labels, 16, yv - 6, !differs);\n        tx(L.labels, 32, yv, differs ? 'tw' : 't', differs ? 'they disagree: find which is wrong before you trust either' : 'they agree: the model and your sums match');\n      }\n    }\n    svg.setAttribute('aria-label', 'A 28 V charger behind 0.5 ohms and a 24 V battery behind 1 ohm feed a ' + num(drawn) + ' ohm load between node A and node 0' +\n      (short ? ', with a short across the load in the model' : '') + '. Beside it, the netlist, with the load typed as ' + num(RL) + ' ohms' +\n      (ask ? '. The asked figure is hidden.' : '. By hand node A is at ' + fV(hand.VA) + '; the simulator puts it at ' + fV(sim.VA) + (differs ? ': they disagree.' : ': they agree.')));\n    fitView(root);\n  }\n  function fitView(root) {\n    var b = null;\n    try { b = root.getBBox(); } catch (e) { b = null; }\n    if (!b || b.height < 20) { svg.setAttribute('viewBox', '0 0 560 420'); return; }\n    var y0 = Math.floor(Math.min(0, b.y - 6)), y1 = Math.ceil(b.y + b.height + 10);\n    if (crop) { y0 = Math.min(y0, crop[0]); y1 = Math.max(y1, crop[1]); }\n    crop = [y0, y1];\n    svg.setAttribute('viewBox', '0 ' + y0 + ' 560 ' + (y1 - y0));\n  }\n\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), want = s.controls || [];\n    vis(C.RL, want.indexOf('RL') >= 0 && ask !== 'RL');\n    vis(C.short, want.indexOf('short') >= 0);\n    card.readouts.style.display = 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = { RL: deep({ min: 1, max: 50, step: 1, value: 5 }, lesson.RL), drawn: lesson.drawn != null ? +lesson.drawn : 5 };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 420', width: '100%', role: 'img', 'aria-label': 'A network, its netlist and two answers' });\n    card.fig.appendChild(svg);\n    C.RL = K.control({ id: 'RL', label: 'Load typed in the netlist', min: cfg.RL.min, max: cfg.RL.max, step: cfg.RL.step, value: cfg.RL.value, unit: 'Ω', into: card.controls });\n    C.short = K.toggle({ id: 'short', label: 'Short across the load in the model', value: false, into: card.controls });\n    K.model(function (p) { var o = solve(+p.RL, !!p.short); return { VA: o.VA, Ich: o.Ich, Ibat: o.Ibat, IL: o.IL, Isc: o.Isc }; });\n    K.update(function (p, o) { last = { p: p, o: o }; arrange(); draw(); });\n\n    // Known answers, worked by hand.\n    K.check('As drawn: 80 ÷ 3.2 puts node A at 25 V; the charger gives 2 × (28 − 25) = 6 A, 1 × (25 − 24) = 1 A goes into the battery, the load takes 0.2 × 25 = 5 A, and 6 = 1 + 5', function () {\n      var o = solve(5, false);\n      return K.near(o.VA, 25, 1e-9) && K.near(o.Ich, 6, 1e-9) && K.near(o.Ibat, 1, 1e-9) && K.near(o.IL, 5, 1e-9) && K.near(o.Ich, o.Ibat + o.IL, 1e-9);\n    });\n    K.check('A 50 Ω load typed in the netlist puts node A at 80 ÷ 3.02 = 26.5 V, a 1 Ω load at 80 ÷ 4 = 20 V; the drawing\\'s answer stays 25 V', function () {\n      return K.near(solve(50, false).VA, 26.49, 0.005) && K.near(solve(1, false).VA, 20, 1e-9) && K.near(K.at({ RL: 50, short: false }).VA, 26.49, 0.005) && K.near(solve(cfg.drawn, false).VA, 25, 1e-9);\n    });\n    K.check('A short across the load: node A at 0 V, the charger drives 28 ÷ 0.5 = 56 A, the battery 24 ÷ 1 = 24 A out, and 80 A flows in the short; the load takes none', function () {\n      var o = solve(5, true);\n      return o.VA === 0 && K.near(o.Ich, 56, 1e-9) && K.near(o.Ibat, -24, 1e-9) && K.near(o.Isc, 80, 1e-9) && o.IL === 0;\n    });\n    K.check('Node A rises towards the sources as the load grows lighter, and never reaches the charger\\'s 28 V', function () {\n      var a = solve(1, false).VA, b = solve(5, false).VA, c2 = solve(50, false).VA, lim = (2 * 28 + 24) / 3;\n      return a < b && b < c2 && c2 < lim && K.near(lim, 26.67, 0.01);\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.RL) return;\n    if (state.RL != null) C.RL.set(state.RL, true);\n    C.short.set(!!state.short, true);\n    crop = null;\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: sim\n// Lesson i3, Simulating before building. Module 6's network: a 28 V charger behind 0.5 Ω and a 24 V battery behind\n// 1 Ω feed a 5 Ω load; node A is the top rail, node 0 the bottom rail. The hand column solves the drawing, the\n// simulator column the netlist. The panel works node A at 25 V (part 3), the short's 56 + 24 = 80 A (part 4) and a\n// 50 Ω slip at 26.5 V (part 5), so the card's own questions use other cases: what the simulator gives when the netlist\n// matches, the load's current with the short (0 A), which way a 2 Ω slip moves node A (down, to 22.9 V), and node A\n// with a 1 Ω slip (80 = 4 × V_A, so 20 V), and what a match proves. No free slider shows the simulator's answers\n// before those questions: step 1's slider shows the netlist only, and the synthesise step's comes after them.\n// Fixes after review: step 2 gives the node balance's sign rule (the battery's −1 A); a \"Fix the slip\" step sits\n// between the 1 Ω \"now you\" and the match question, so no two quizzes run together; the match question now comes\n// before the summing-up, which says why a match does not prove the built circuit.\nconst LESSON = { RL: { min: 1, max: 50, step: 1, value: 5 }, drawn: 5 };\nconst STEPS = [\n  { name: 'Try it before you build it', mode: 'explore', section: 1,\n    text: 'Could you try a circuit out before you build it? A [[circuit simulator]] does just that. You describe the circuit as a [[netlist]]: one line for each part. Each line gives the part, the two nodes it joins and its value.\\n\\nDrag the load\\'s value. Only the netlist changes. The drawing keeps its 5 Ω.',\n    read: 'Could you try a circuit out before you build it? A [[circuit simulator]] does just that. You describe the circuit as a [[netlist]]: one line for each part. Each line gives the part, the two nodes it joins and its value.\\n\\nChange the load\\'s value in the netlist, and only the netlist changes. The drawing keeps its 5 Ω.',\n    state: { RL: 5, parts: ['netlist'], focus: 'load', controls: ['RL'] },\n    foot: 'SPICE is one well-known simulator for circuits. Tools such as Simulink simulate whole systems.' },\n\n  { name: 'It balances each node', mode: 'explore', section: 2,\n    text: 'How does the simulator get its answers? The same way you do by hand. It balances each node: current in equals current out.\\n\\nThe balance counts both sources as feeding node A. Their currents add up to the load\\'s current. If one comes out negative, it really flows the other way. Here the battery is charging, so its current is −1 A. The charger\\'s 6 A + (−1 A) = 5 A, the load\\'s current.\\n\\nEach resistance becomes a conductance, 1 ÷ R: 2 S, 1 S and 0.2 S. A bigger network just means more balances.',\n    state: { RL: 5, parts: ['netlist', 'balance'] },\n    foot: 'Every netlist picks one node as 0 V. Here it is the bottom rail, node 0.' },\n\n  { name: 'What will the simulator say?', mode: 'quiz', section: 2,\n    task: 'The netlist matches the drawing, line for line. Your hand answer puts node A at 25 V. What will the simulator give?',\n    options: [\n      { label: '25 V, the same as your answer', right: true, why: 'Right. It writes the same balance from the same values. So it gets the same 25 V.' },\n      { label: '28 V, the charger\\'s voltage', why: 'The charger loses some volts in its own 0.5 Ω as it sends current. So node A sits below its 28 V. The simulator solves that balance just as you do.' },\n      { label: '24 V, the battery\\'s voltage', why: 'The battery is taking in current, so node A must sit above its 24 V. Current flows from the higher voltage to the lower.' },\n    ],\n    why: '1. The netlist matches the drawing, so the values are the same.\\n2. The simulator writes the same balance you would.\\n3. So it gets the same answer: **25 V**.',\n    state: { RL: 5, parts: ['netlist', 'columns', 'balance'], ask: 'sim' },\n    foot: 'A simulator does by computer the same node analysis you do on paper.' },\n\n  { name: 'Check it by hand', mode: 'explore', section: 3,\n    text: 'Can you trust the simulator\\'s 25 V? Check it by hand first. Call node A\\'s voltage V, and solve it:\\n1. Write the balance: 2 × (28 − V) + 1 × (24 − V) = 0.2 × V.\\n2. Multiply out: 56 − 2V + 24 − V = 0.2V.\\n3. Collect like terms, as with any x: 80 = 3.2V.\\n4. Divide by 3.2: V = **25 V**.\\nBoth columns say 25 V. They agree.',\n    state: { RL: 5, parts: ['netlist', 'columns', 'balance'] },\n    foot: 'The currents check too: 6 A from the charger = 1 A into the battery + 5 A in the load.' },\n\n  { name: 'A fault on screen', mode: 'quiz', section: 4,\n    task: 'Why simulate, if you can work it by hand? You can try a fault you would never try on real kit. Put a short across the load: node A falls to 0 V. What current does the 5 Ω load take?',\n    options: [\n      { label: '0 A', right: true, why: 'Right. The short holds node A at 0 V. With no voltage across it, the load takes no current.' },\n      { label: '5 A', why: 'That is the load\\'s current before the fault. The short pulls node A down to 0 V. With 0 V across it, the load takes nothing.' },\n      { label: '80 A', why: 'That is the current in the short itself. The short has no resistance, so all the current takes it. The load has 0 V across it, so it takes none.' },\n    ],\n    why: 'The short holds node A at 0 V, so the load has 0 V across it. Cover I in the VIR triangle: I = 0 ÷ 5 = **0 A**.',\n    state: { RL: 5, short: true, parts: ['netlist', 'columns', 'balance'], ask: 'IL' },\n    foot: 'The model\\'s short is ideal: no resistance at all. A real one has a little.' },\n\n  { name: 'The fault currents', mode: 'explore', section: 4,\n    text: 'Now work what flows. Node A is at 0 V, so each source\\'s whole voltage sits across its own resistance. Cover I in the VIR triangle: I = V ÷ R.\\n1. The charger: I = 28 ÷ 0.5 = 56 A.\\n2. The battery: I = 24 ÷ 1 = 24 A.\\n3. Both flow into the short: 56 + 24 = **80 A**.\\nSwitch the short off and on to compare.',\n    read: 'Now work what flows. Node A is at 0 V, so each source\\'s whole voltage sits across its own resistance. Cover I in the VIR triangle: I = V ÷ R.\\n1. The charger: I = 28 ÷ 0.5 = 56 A.\\n2. The battery: I = 24 ÷ 1 = 24 A.\\n3. Both flow into the short: 56 + 24 = **80 A**.',\n    still: { short: true },\n    state: { RL: 5, short: true, parts: ['netlist', 'columns', 'balance'], controls: ['short'] },\n    foot: 'A real battery usually has far less resistance inside it than 1 Ω. So a real short would draw far more.' },\n\n  { name: 'A typing slip', mode: 'quiz', section: 5,\n    task: 'The simulator solves the netlist you typed. Say the load is typed as 2 Ω, not 5 Ω. Where will it put node A?',\n    options: [\n      { label: 'Below 25 V', right: true, why: 'Right. A 2 Ω load draws more current than 5 Ω. More current loses more volts in the 0.5 Ω and the 1 Ω. So node A sits lower.' },\n      { label: 'Above 25 V', why: 'That is what a lighter load does, such as 50 Ω. A 2 Ω load is heavier: it draws more current. More current loses more volts inside the sources, so node A drops.' },\n      { label: 'At 25 V, as drawn', why: 'That is your hand answer, for the circuit as drawn. The simulator never sees the drawing. It solves the netlist, and the netlist says 2 Ω.' },\n    ],\n    why: '1. The netlist says 2 Ω, a heavier load, so more current flows.\\n2. More current loses more volts in the 0.5 Ω and the 1 Ω.\\n3. So node A sits **below 25 V**: the simulator says 22.9 V.',\n    state: { RL: 2, parts: ['netlist', 'columns'], ask: 'simVA' },\n    foot: 'A wrong value gives an answer that looks just as sure as a right one.' },\n\n  { name: 'Find the slip', mode: 'explore', section: 5,\n    text: 'Your 25 V and the simulator\\'s 22.9 V disagree. One of them is wrong, so find which before you trust either.\\n\\nCheck each netlist line against the drawing. The load\\'s line says 2 Ω, but the drawing says 5 Ω. The balance shows it too: 0.5 × V, where yours has 0.2 × V.',\n    state: { RL: 2, focus: 'load', parts: ['netlist', 'columns', 'balance'] },\n    foot: 'When they disagree, check values, connections and units first.' },\n\n  { name: 'Now you: a 1 Ω slip', mode: 'quiz', section: 5,\n    task: 'Now the load is typed as 1 Ω. Work out by hand where the simulator will put node A.',\n    read: 'Now the load is typed as 1 Ω. Where will the simulator put node A?',\n    answer: { value: 20, unit: 'V', decimals: 0, slips: [\n      { value: 25, why: 'That is the circuit as drawn, with its 5 Ω load. The simulator solves the netlist, where the load is 1 Ω. So its balance has 1 × V on the right.' },\n      { value: 22.9, why: 'That is the 2 Ω slip from before. A 1 Ω load is 1 S, so the right-hand side is 1 × V.' },\n      { value: 26.7, why: 'That leaves the load out of the balance. The 1 Ω load still takes current, so keep 1 × V on the right.' },\n      { value: 15.2, why: 'That puts the resistances where the conductances go. Turn each into 1 ÷ R first: 0.5 Ω is 2 S, and 1 Ω is 1 S.' },\n    ] },\n    hint: 'A 1 Ω load is 1 S. So 2 × (28 − V) + 1 × (24 − V) = 1 × V.',\n    why: '1. A 1 Ω load is 1 S: 2 × (28 − V) + 1 × (24 − V) = 1 × V.\\n2. Multiply out: 56 − 2V + 24 − V = V.\\n3. Collect like terms: 80 = 4V.\\n4. Divide by 4: V = **20 V**.',\n    state: { RL: 1, focus: 'load', parts: ['netlist', 'columns'], ask: 'simVA' },\n    foot: '1 Ω typed for 5 Ω is an example slip: one wrong digit.' },\n\n  { name: 'Fix the slip', mode: 'explore', section: 5,\n    text: 'Retype the load as 5 Ω, as drawn, and run it again. Now both columns read 25 V, and they agree.\\n\\nSo a hand check catches a typing slip. Check every line of the netlist before you trust its answer.',\n    state: { RL: 5, focus: 'load', parts: ['netlist', 'columns'] },\n    foot: 'A model is quick to change and run again, far quicker than a rebuild.' },\n\n  { name: 'What a match proves', mode: 'quiz', section: 5,\n    task: 'The netlist is fixed, and both columns read 25 V again. What does that match prove?',\n    options: [\n      { label: 'Your sums and the model agree', right: true, why: 'Right. The simulator solved what you typed, and your sums give the same. The built circuit still needs testing.' },\n      { label: 'The built circuit will work as drawn', why: 'Your sums and the model both start from the same drawing, so a drawing mistake fools both. The model also leaves things out, such as how a real charger controls its output. Only testing proves the built circuit.' },\n      { label: 'No prototype or testing is needed now', why: 'A prototype still teaches practical things, such as how easy the design is to make. And only testing proves the built circuit. A model can do neither.' },\n    ],\n    why: 'A match shows **your sums and the model agree**. Both start from the same drawing, and the model leaves things out. So only testing proves the built circuit.',\n    state: { RL: 5, parts: ['netlist', 'columns'], ask: 'agree' },\n    foot: 'Keep the model with the calculation pack, so someone else can run it again.' },\n\n  { name: 'What a match tells you', mode: 'synthesise', section: 5,\n    text: 'Drag the load\\'s value. The simulator follows the netlist, and yours follows the drawing. Bring it back to 5 Ω and they agree.\\n\\nA match means the model and your sums agree. Both start from the same drawing. A mistake in the drawing gives them both the same wrong answer. The model also leaves things out, such as how a real charger controls its output. So only testing the built circuit proves it.',\n    read: 'As the load\\'s value in the netlist moves, the simulator follows it, and yours follows the drawing. Back at 5 Ω, they agree.\\n\\nA match means the model and your sums agree. Both start from the same drawing. A mistake in the drawing gives them both the same wrong answer. The model also leaves things out, such as how a real charger controls its output. So only testing the built circuit proves it.',\n    state: { RL: 5, parts: ['netlist', 'columns', 'balance'], controls: ['RL'] },\n    foot: 'A prototype still teaches practical things, such as how easy the design is to make.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Simulator against the hand check",
+  "brief": "The one thing you should see is the simulator's answer move away from yours when you change the model's load.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "As drawn: 80 ÷ 3.2 puts node A at 25 V; the charger gives 2 × (28 − 25) = 6 A, 1 × (25 − 24) = 1 A goes into the battery, the load takes 0.2 × 25 = 5 A, and 6 = 1 + 5",
+     "ok": true
+    },
+    {
+     "label": "A 50 Ω load typed in the netlist puts node A at 80 ÷ 3.02 = 26.5 V, a 1 Ω load at 80 ÷ 4 = 20 V; the drawing's answer stays 25 V",
+     "ok": true
+    },
+    {
+     "label": "A short across the load: node A at 0 V, the charger drives 28 ÷ 0.5 = 56 A, the battery 24 ÷ 1 = 24 A out, and 80 A flows in the short; the load takes none",
+     "ok": true
+    },
+    {
+     "label": "Node A rises towards the sources as the load grows lighter, and never reaches the charger's 28 V",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "RL",
+    "short"
+   ],
+   "readouts": [],
+   "outputs": [
+    "VA",
+    "Ich",
+    "Ibat",
+    "IL",
+    "Isc"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Try it before you build it",
+      "It balances each node",
+      "What will the simulator say?",
+      "Check it by hand",
+      "A fault on screen",
+      "The fault currents",
+      "A typing slip",
+      "Find the slip",
+      "Now you: a 1 Ω slip",
+      "Fix the slip",
+      "What a match proves",
+      "What a match tells you"
+     ],
+     "value": 0
+    },
+    {
+     "id": "RL",
+     "kind": "control",
+     "label": "Load typed in the netlist",
+     "min": 1,
+     "max": 50,
+     "step": 1,
+     "log": false,
+     "value": 5,
+     "shown": true
+    },
+    {
+     "id": "short",
+     "kind": "toggle",
+     "label": "Short across the load in the model",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    }
+   ],
+   "actions": [],
+   "answers": [
+    {
+     "id": "kc9",
+     "answer": 20,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 3
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:48:34.280Z",
+  "applied": [
+   {
+    "path": "interactive.ignores",
+    "problem": "'A real battery has far less resistance' is stated as always true; the explanation rightly says 'usually', and the two should agree."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

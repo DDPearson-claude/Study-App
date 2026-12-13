@@ -1,0 +1,372 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Engineering design and capstone
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i3 "Simulating before building" — A circuit simulator solves a model of your circuit before anything is built, so mistakes show on screen and not on site. [mechanism]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i4 Commissioning and verification — Dead tests come before live tests because they prove the circuit is safe to energise, and a handover pack records what was proved.
+- i5 Designing for reliability — How often parts fail, spare capacity that covers a failure, easy maintenance and the energy wasted over the years are all design inputs.
+- i6 The capstone — A small distribution board and its circuits can be designed end to end: specification, calculations, protection, simulation, test plan and handover.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] SPICE | IEEE Technology Navigator — https://technav.ieee.org/topic/spice
+    "SPICE (Simulation Program with Integrated Circuit Emphasis) is a general-purpose analog electronic circuit simulator used to predict the behavior of circuits before they are physically built or fabricated."
+[R2] Circuit simulation | IEEE Technology Navigator — http://technav.ieee.org/topic/circuit-simulation
+    "A circuit simulator builds a system of equations from the topology and component models of a netlist, then solves those equations over time or frequency using iterative numerical solvers."
+[R3] How Does SPICE Simulation Work? | Advanced PCB Design Blog | Cadence — https://resources.pcb.cadence.com/view-all/2022-how-does-spice-simulation-work
+    "The intention of the SPICE simulator is to detect potential issues in design before the PCB is fabricated."
+[R4] SPICE Simulation Overview - NI — https://www.ni.com/en/shop/electronic-test-instrumentation/application-software-for-electronic-test-and-instrumentation-category/what-is-multisim/spice-simulation-fundamentals/spice-simulation-overview.html
+    "By simulating your circuits, you can detect errors early in the process, and avoid costly and time consuming prototype reworking."
+[R5] This chapter introduces electronic circuit simulation using Spice - [1] — https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html
+    "By using approximate methods of analysis, designs can be configured and quickly analyzed by hand to determine if they have the potential for meeting the proposed specifications."
+[R6] This chapter introduces electronic circuit simulation using Spice - [1] — https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html
+    "The behavior of the design, as simulated by Spice, is checked against the required specifications."
+[R7] Lab 02 - Introduction to SPICE Simulation — https://pcb.mit.edu/labs/lab_02
+    "DC Analysis is a steady-state simulation that determines all of the DC voltages and currents every node and branch, respectively, in the circuit."
+[R8] Lab 02 - Introduction to SPICE Simulation — https://pcb.mit.edu/labs/lab_02
+    "It mimics the circuit analysis you’d typically do by hand (e.g., node analysis, sinusoidal-steady-state) and does it through numerical calculations."
+[R9] This chapter introduces electronic circuit simulation using Spice - [1] — https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html
+    "Prototype-building is somewhat time-consuming but produces practical experience from which to judge the manufacturability of the design."
+[R10] What Is Simulink? - MATLAB & Simulink — https://www.mathworks.com/videos/simulink-overview-61216.html
+    "With Simulink, you can design and simulate systems before moving to hardware"
+[R11] Simscape Electrical - MATLAB — https://www.mathworks.com/products/simscape-electrical.html
+    "Verify system behavior under conditions that cannot be easily tested with hardware prototypes."
+[R12] Simscape Electrical - MATLAB — https://www.mathworks.com/products/simscape-electrical.html
+    "Minimize losses, equipment downtime, and costs by validating design under fault conditions."
+[R13] Electrical installation handbook — https://library.e.abb.com/public/561a28a17753c444c125714f00360967/1SDC010001D0204.pdf
+    "the rated current or the set current of the circuit-breaker shall be higher than the load current, but lower than the current carrying capacity of the conductor: Ib ≤ In ≤ Iz"
+[R14] Co-ordination of electrical devices and auxiliary circuits — https://electrical.theiet.org/media/1529/co-ordination-of-electrical-devices-and-auxiliary-circuits.pdf
+    "the rated current or current setting of the protective device (In) does not exceed the lowest of the current-carrying capacities (Iz) of any of the conductors of the circuit"
+[R15] 2008 28 Autumn Wiring Matters — https://electrical.theiet.org/media/1617/appendix-4-of-bs-7671.pdf
+    "The current-carrying capacity of a cable for continuous service, under the particular installation conditions concerned."
+[R16] 2008 28 Autumn Wiring Matters — https://electrical.theiet.org/media/1617/appendix-4-of-bs-7671.pdf
+    "A rating factor to be applied where the installation conditions differ from those for which values of current-carrying capacity are tabulated in this appendix."
+[R17] 2008 28 Autumn Wiring Matters — https://electrical.theiet.org/media/1617/appendix-4-of-bs-7671.pdf
+    "Ca is rating factor for ambient temperature"
+[R18] 2008 28 Autumn Wiring Matters — https://electrical.theiet.org/media/1617/appendix-4-of-bs-7671.pdf
+    "Cg is rating factor for grouping"
+[R19] 2008 28 Autumn Wiring Matters — https://electrical.theiet.org/media/1617/appendix-4-of-bs-7671.pdf
+    "Ci is rating factor for conductors surrounded by thermal insulation"
+[R20] Calculating Voltage Drop with NICEIC - Professional Electrician — https://professional-electrician.com/technical/calculating-voltage-drop-with-niceic
+    "The tabulated voltage drop values are for a current of one ampere for a one metre run along the route taken by the cables."
+[R21] Calculating Voltage Drop with NICEIC - Professional Electrician — https://professional-electrician.com/technical/calculating-voltage-drop-with-niceic
+    "To achieve this circuit conductors larger than that needed to carry the load current may have to be installed to compensate for voltage drop."
+[R22] How to determine voltage drop limits within electrical installations | NAPIT - Professional Electrician — https://professional-electrician.com/technical/how-to-determine-voltage-drop-limits-within-electrical-installations-napit
+    "for a DNO supply, lighting circuits are at 3% of the nominal 230 V single-phase supply voltage, and the voltage drop must not exceed 6.9 V."
+[R23] How voltage drop can affect EV charging point open PEN detection devices — https://electrical.theiet.org/wiring-matters/years/2023/96-july-2023/how-voltage-drop-can-affect-ev-charging-point-open-pen-detection-devices
+    "These values are informative because the actual values of voltage drop depend on the requirements of the connected equipment."
+[R24] How voltage drop can affect EV charging point open PEN detection devices — https://electrical.theiet.org/wiring-matters/years/2023/96-july-2023/how-voltage-drop-can-affect-ev-charging-point-open-pen-detection-devices
+    "For low-voltage installations supplied directly from a public low-voltage distribution system, the recommended maximum voltage drop between the origin and any load point for a load other than lighting, is 5 %."
+[R25] Calculating Voltage Drop with NICEIC - Professional Electrician — https://professional-electrician.com/technical/calculating-voltage-drop-with-niceic
+    "Therefore, the total percentage voltage drop between the origin of the installation and the load is equal to the sum of the distribution circuit (1.65 %) and the final circuit (2.19 %), which is 3.84 %."
+[R26] Electrical installation handbook — https://library.e.abb.com/public/561a28a17753c444c125714f00360967/1SDC010001D0204.pdf
+    "higher than the load current, to prevent unwanted tripping;"
+[R27] Protective Conductor Calculations and the Adiabatic Equation: Best Practice Guidance — https://electrical.theiet.org/wiring-matters/years/2026/111-october-2026/the-adiabatic-equation-in-regulation-54313-of-bs-76712018plusa42026
+    "The purpose of the adiabatic equation is to check the thermal withstand of the cable during fault conditions which takes into account factors such as fault current, operating time of the protective device and k values."
+[R28] Protective Conductor Calculations and the Adiabatic Equation: Best Practice Guidance — https://electrical.theiet.org/wiring-matters/years/2026/111-october-2026/the-adiabatic-equation-in-regulation-54313-of-bs-76712018plusa42026
+    "a factor taking account of the resistivity, temperature coefficient and heat capacity of the conductor material, and the appropriate initial and final temperatures."
+[R29] Protective Conductor Calculations and the Adiabatic Equation: Best Practice Guidance — https://electrical.theiet.org/wiring-matters/years/2026/111-october-2026/the-adiabatic-equation-in-regulation-54313-of-bs-76712018plusa42026
+    "Where cables are used as protective conductors and the application of the formula produces a non-standard size, a conductor having a larger standard CSA shall be used."
+[R30] Protective Conductor Calculations and the Adiabatic Equation: Best Practice Guidance — https://electrical.theiet.org/wiring-matters/years/2026/111-october-2026/the-adiabatic-equation-in-regulation-54313-of-bs-76712018plusa42026
+    "Where the disconnection time of the protective device is less than 0.1 seconds, manufacturer’s data must be consulted to ascertain I²t values."
+[R31] Electrical installation handbook — https://library.e.abb.com/public/561a28a17753c444c125714f00360967/1SDC010001D0204.pdf
+    "the specific let-through energy by the circuit breaker under short-circuit conditions shall be lower than the specific let-through energy which can be withstood by the cable"
+[R32] Co-ordination of electrical devices and auxiliary circuits — https://electrical.theiet.org/media/1529/co-ordination-of-electrical-devices-and-auxiliary-circuits.pdf
+    "Selectivity is the ability of a protective device to operate in preference to another protective device in series."
+[R33] Bussmann Selecting Protective Devices Handbook # 3002 — https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/technical-literature/bus-ele-an-3002-spd.pdf
+    "When only the protective device nearest a faulted circuit opens and larger upstream fuses remain closed, the protective devices are “selectively” coordinated (they discriminate)."
+[R34] Co-ordination of electrical devices and auxiliary circuits — https://electrical.theiet.org/media/1529/co-ordination-of-electrical-devices-and-auxiliary-circuits.pdf
+    "Selectivity can be by current or time."
+[R35] General rules of electrical installation design - Electrical Installation Guide — https://www.electrical-installation.org/enwiki/General_rules_of_electrical_installation_design
+    "The total power demand can be calculated based on the location and power of each load, together with the knowledge of the operating modes (steady state demand, starting conditions, non simultaneous operation, etc.)."
+[R36] NAPIT — https://napitweb.azureedge.net/member-downloads/CP%204%2007%20P%2010-11%2016th%20Diversity.pdf
+    "The maximum demand is the connected load including any allowance made for diversity."
+[R37] Designer's Guide to Energy Efficient Electrical Installations Wiring ... — https://electrical.theiet.org/media/2717/designers-guide-to-energy-efficient-electrical-installations-wiring-matters-series.pdf
+    "Some installations, with safety critical operations, will also consider resilience as an additional design principle."
+[R38] Electrical Distribution Fundamentals Design Guide Data Bulletin — https://productinfo.se.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20(bookmap).pdf
+    "Enhanced reliability: The ability to maintain service continuity during abnormal system conditions."
+Notes (claims, and the sources that support them):
+- SPICE is a general-purpose circuit simulator used to predict how circuits behave before they are built. [R1]
+- A simulator turns the circuit and its component models into a set of equations and solves them over time or frequency. [R2][R3]
+- Simulating lets you find errors early and avoid costly prototype rework. [R4][R1]
+- A design is first checked by hand with approximate methods, then the simulated behaviour is checked against the specification. [R5][R6]
+- A DC simulation finds every node voltage and branch current, which is the same result as solving the circuit by the nodal method on paper. [R7][R8]
+- A simulator solves equations built from the circuit and component models it is given. Building a prototype still gives practical experience of the real design. [R2][R9]
+- MATLAB and Simulink let engineers design and simulate systems before moving to hardware, and Simscape Electrical models electronic and electrical power systems. [R10][R11]
+- Simulation can run virtual tests that cannot easily be done on hardware prototypes, such as fault conditions. [R12][R11]
+- For overload protection the protective device rating In must be at least the design current Ib and no more than the lowest current-carrying capacity Iz, written Ib ≤ In ≤ Iz. [R13][R14]  (from an idea this one builds on)
+- Iz is the current a cable can carry continuously under its installed conditions, and rating factors adjust the tabulated value for ambient temperature, grouping and thermal insulation. [R15][R16][R17][R18][R19]  (from an idea this one builds on)
+- Voltage drop for a run is the tabulated mV/A/m value for the cable, times design current, times length, divided by 1000. [R20][R21]  (from an idea this one builds on)
+- On a public supply the recommended drop is 3% for lighting and 5% for other loads, counted from the origin, and the figures are informative because the equipment decides. [R22][R23][R24]  (from an idea this one builds on)
+- The voltage drop of the distribution circuit and the final circuit add together when comparing with the limit. [R25]  (from an idea this one builds on)
+- A longer run or higher current can force a larger cable for voltage drop alone, so the cable that passes the current check may fail the voltage drop check. [R21]  (from an idea this one builds on)
+- For overload the device rating must be above the load current, to prevent unwanted tripping, and below the cable rating, to prevent cable overload. [R13][R26]  (from an idea this one builds on)
+- The adiabatic check tests whether the cable survives the heating of a fault, using fault current, protective device operating time and a factor k for the conductor material. [R27][R28]  (from an idea this one builds on)
+- If the check gives a size between standard sizes, the next larger standard size is used, and below 0.1 seconds the maker’s I²t data is needed. [R29][R30]  (from an idea this one builds on)
+- For short circuits, the energy the breaker lets through must be lower than the energy the cable can withstand. [R31]  (from an idea this one builds on)
+- Discrimination, also called selectivity, means the device nearest the fault operates in preference to the one upstream, so only the downstream device trips. [R32][R33]  (from an idea this one builds on)
+- Selectivity between devices can be achieved by current or by time. [R34]  (from an idea this one builds on)
+- A designer works from the loads, the maximum demand after diversity, and the rating and number of the sources, then checks each circuit against the rules. [R35][R36]  (whole topic)
+- Reliability, maintainability and cost over the years sit beside safety and capacity as design principles for some installations. [R37][R38]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i3",
+ "title": "Simulating before building",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the simulator's answer move away from yours when you change the model's load.",
+  "title": "Simulator against the hand check",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "On the left is the network. A 28 V charger with 0.5 Ω and a 24 V battery with 1 Ω both feed a 5 Ω load. They sit between a top rail and a bottom rail. The top rail is node A. The bottom rail is 0 V. Each source's + end is a node too.\n\nOn the right is the netlist the simulator reads. It has five lines, one for each part. Each line gives the part, its value and the two nodes it joins.\n\nBelow are two columns. The first is your hand answer for the circuit as drawn. Node A is at 25 V. The charger gives 6 A, the battery takes in 1 A and the load takes 5 A. The second column is the simulator's answer for the netlist.\n\nOn some steps a slider sets the load's value in the netlist. It goes from 1 Ω to 50 Ω in 1 Ω steps, and opens on 5 Ω, matching the drawing. Then both columns read 25 V. Move it, and the load's line in the netlist no longer matches the drawing. The simulator solves the netlist, so its answer moves. At 50 Ω it puts node A at 26.5 V. At 1 Ω it puts node A at 20 V. The hand column stays at 25 V, because the real load has not changed.\n\nOn one step a switch puts a short across the load in the model. Node A falls to almost 0 V. The charger drives about 56 A and the battery about 24 A. So about 80 A flows in the short.",
+  "ignores": "The model is ideal: fixed voltages behind fixed resistances, and wires with no resistance. A real charger controls its output, and a real battery's voltage rises as it charges. The 0.5 Ω and 1 Ω are picked to keep the sums round. A real battery has far less resistance inside it, so a real short would draw far more than 80 A. The simulator drawn here only solves this one network, and only its answers are shown. A real simulator takes any netlist.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Charger voltage, in volts",
+    "value": 28,
+    "kind": "assumed"
+   },
+   {
+    "label": "Charger's own and its leads' resistance, in ohms",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Battery voltage, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Battery's own resistance, in ohms",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Load as drawn, in ohms",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Node A, hand answer, in volts",
+    "value": 25,
+    "kind": "computed"
+   },
+   {
+    "label": "Charger current, in amps",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Battery charging current, in amps",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Load current, in amps",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Load value in the netlist, opening setting, in ohms",
+    "value": 5,
+    "kind": "control"
+   },
+   {
+    "label": "Load value slider, lowest, in ohms",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Load value slider, highest, in ohms",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Load value slider, step, in ohms",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Simulator's node A with a 50 Ω load, in volts",
+    "value": 26.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Simulator's node A with a 1 Ω load, in volts",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Charger current into the short, about, in amps",
+    "value": 56,
+    "kind": "computed"
+   },
+   {
+    "label": "Battery current into the short, about, in amps",
+    "value": 24,
+    "kind": "computed"
+   },
+   {
+    "label": "Current in the short, about, in amps",
+    "value": 80,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A circuit simulator works out what a circuit will do before you build it. You describe the circuit. It turns your description into equations and solves them. So you can catch mistakes on screen, before they cost you on site. But it can only solve the circuit you describe.\n\n**1. What a simulator does**\nCould you try a circuit out before you build it? That is what a [[circuit simulator]] does. SPICE is one, a general-purpose simulator for electronic circuits. It predicts how a circuit behaves before it is built.[^1]\nYou describe the circuit as a [[netlist]]. That is a list of every part, its value and the two nodes it joins.\nThe simulator turns the netlist into a set of equations, then solves them.[^2] For a steady DC circuit, it finds the voltage at every node and the current in every branch.[^3] It can also follow a circuit through time, or across a range of frequencies.[^2]\nFor whole systems, engineers use tools such as Simulink. It lets you design and simulate a system before you move to hardware.[^4]\n\n**2. It does your nodal analysis for you**\nHow does it get its answers? The same way you would by hand. It does the same node analysis you do on paper, only by computer.[^5]\nRemember the 28 V charger and the 24 V battery feeding a 5 Ω load? The charger has 0.5 Ω in itself and its leads. The battery has 1 Ω.\nBy hand you balanced node A, the top rail. Each resistance became a conductance: 2 S, 1 S and 0.2 S. Then in equals out:\n2 × (28 − V_A) + 1 × (24 − V_A) = 0.2 × V_A.\nThe simulator writes a balance like that at every node. Then it solves them all together. A bigger network just means more equations for the computer.\n\n**3. Worked example: check the simulator by hand**\nDesigners check a design roughly by hand first, to see if it can work.[^6] Then they check the simulation against what the design must do.[^7] Here, solve node A by hand and compare.\n1. Write the balance. 2 × (28 − V_A) + 1 × (24 − V_A) = 0.2 × V_A.\n2. Multiply out. 56 − 2V_A + 24 − V_A = 0.2V_A.\n3. Collect like terms, as with any x. 80 = 3.2V_A.\n4. Divide by 3.2. V_A = 25 V.\n5. Work the currents. The charger gives 2 × (28 − 25) = 6 A. The battery takes in 1 × (25 − 24) = 1 A, so it is charging. The load takes 0.2 × 25 = 5 A.\n6. Compare. The simulator reports 25 V at node A, and the same three currents. They agree.\n\n**4. Why it catches mistakes early**\nWhy simulate if you can work it by hand? Because a model is quick to change. Change a value and run it again, far quicker than rebuilding. So you find errors early and avoid costly rework.[^8]\nIt also lets you try conditions that are hard to test on real kit.[^9] A fault is one.[^10] Put a short across the load in the model. It joins node A to the bottom rail, so node A falls to almost 0 V. The charger's 28 V now sits across its 0.5 Ω, so it drives 28 ÷ 0.5 = 56 A. The battery drives 24 ÷ 1 = 24 A. About 80 A flows in the short.\nThat 80 A comes from the model's 0.5 Ω and 1 Ω. A real battery usually has far less resistance inside it, so a real short would draw far more.\n\n**5. What a match tells you**\nThe simulator solves the equations built from your netlist.[^2] It cannot know what you meant. So a typing slip gives a wrong answer that looks just as sure.\nSay you type the load as 50 Ω, not 5 Ω. The simulator puts node A at 26.5 V. Your hand answer says 25 V. One of them is wrong, so find which before you trust either.\nA match means the model and your sums agree. The model is still only what you typed. A prototype still teaches practical things, like how easy the design is to make.[^11] And the real installation must still be proved by testing.\n\n**A simulator solves the model you give it, so check its answer by hand before you trust it.**"
+ },
+ "analogy": {
+  "text": "A sat-nav works out your route from its map, not from the road. If the map is right, the route is right. If the map shows a road that has since closed, it sends you there just as confidently. A circuit simulator is the same: it solves the netlist, not the circuit. Glancing at the road signs is your hand check.",
+  "breaks": "A sat-nav's map goes out of date as roads change. A model goes wrong in other ways: a wrong value, a wrong connection, or a part drawn too simply. And a sat-nav has to guess the traffic, while a simulator works its own model out precisely."
+ },
+ "practice": {
+  "text": "- Work a rough hand answer first, so you know roughly what to expect.[^6]\n- Draw the circuit and name every node. Pick one node as 0 V.\n- Write the netlist: each part, its value and the two nodes it joins. Check every line against the drawing.\n- Run the simulation. Compare it with your hand answer and with what the design must do.[^7]\n- If they disagree, find out why before you trust either. Check values, connections and units first.\n- Then try what you would never try on site, such as a short or a lost supply.\n- Keep the model with the calculation pack, so someone else can run it again.\n\n**Rules of thumb:** A simulator's answer is only as good as its netlist. If a result surprises you, suspect the netlist first. A match with your hand answer shows the model and your sums agree. The real circuit is still proved by testing it.\n\n**Worked example:** a 230 V supply feeds a heater through a cable. Say each core of the cable has 0.1 Ω, and the heater is 11.3 Ω. What voltage reaches the heater?\n1. Add the resistances. 0.1 + 0.1 + 11.3 = 11.5 Ω.\n2. Find the current. Use the VIR triangle: cover I, and V sits over R. I = 230 ÷ 11.5 = 20 A.\n3. Work the cable's drop. The two cores together have 0.2 Ω. Cover V: I and R sit side by side, so multiply. V = 20 × 0.2 = 4 V. So the heater gets 230 − 4 = 226 V.\n4. Write the netlist. Supply 230 V from node 1 to 0. Line core 0.1 Ω from node 1 to node 2. Heater 11.3 Ω from node 2 to node 3. Neutral core 0.1 Ω from node 3 to 0.\n5. Run it and compare. The simulator gives 226 V across the heater and 20 A. It agrees.\n6. Spot a slip. Say the line core was typed as 0.01 Ω. The simulator now shows a drop of about 2.2 V. Your hand answer says 4 V, so check the netlist line by line.\n\n**Common mistakes**\n- Trusting a result because a computer gave it. It solved what you typed.\n- Skipping the hand check. Without it, a slip looks just as sure as a right answer.\n- Leaving out a part that matters, such as a cable's resistance. The model then answers a different circuit.\n- Treating a match as proof of the built circuit. Testing on site still has to prove the real thing."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "SPICE | IEEE Technology Navigator",
+   "url": "https://technav.ieee.org/topic/spice",
+   "quote": "SPICE (Simulation Program with Integrated Circuit Emphasis) is a general-purpose analog electronic circuit simulator used to predict the behavior of circuits before they are physically built or fabricated."
+  },
+  {
+   "n": 2,
+   "title": "Circuit simulation | IEEE Technology Navigator",
+   "url": "http://technav.ieee.org/topic/circuit-simulation",
+   "quote": "A circuit simulator builds a system of equations from the topology and component models of a netlist, then solves those equations over time or frequency using iterative numerical solvers."
+  },
+  {
+   "n": 3,
+   "title": "Lab 02 - Introduction to SPICE Simulation",
+   "url": "https://pcb.mit.edu/labs/lab_02",
+   "quote": "DC Analysis is a steady-state simulation that determines all of the DC voltages and currents every node and branch, respectively, in the circuit."
+  },
+  {
+   "n": 4,
+   "title": "What Is Simulink? - MATLAB & Simulink",
+   "url": "https://www.mathworks.com/videos/simulink-overview-61216.html",
+   "quote": "With Simulink, you can design and simulate systems before moving to hardware"
+  },
+  {
+   "n": 5,
+   "title": "Lab 02 - Introduction to SPICE Simulation",
+   "url": "https://pcb.mit.edu/labs/lab_02",
+   "quote": "It mimics the circuit analysis you’d typically do by hand (e.g., node analysis, sinusoidal-steady-state) and does it through numerical calculations."
+  },
+  {
+   "n": 6,
+   "title": "This chapter introduces electronic circuit simulation using Spice - [1]",
+   "url": "https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html",
+   "quote": "By using approximate methods of analysis, designs can be configured and quickly analyzed by hand to determine if they have the potential for meeting the proposed specifications."
+  },
+  {
+   "n": 7,
+   "title": "This chapter introduces electronic circuit simulation using Spice - [1]",
+   "url": "https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html",
+   "quote": "The behavior of the design, as simulated by Spice, is checked against the required specifications."
+  },
+  {
+   "n": 8,
+   "title": "SPICE Simulation Overview - NI",
+   "url": "https://www.ni.com/en/shop/electronic-test-instrumentation/application-software-for-electronic-test-and-instrumentation-category/what-is-multisim/spice-simulation-fundamentals/spice-simulation-overview.html",
+   "quote": "By simulating your circuits, you can detect errors early in the process, and avoid costly and time consuming prototype reworking."
+  },
+  {
+   "n": 9,
+   "title": "Simscape Electrical - MATLAB",
+   "url": "https://www.mathworks.com/products/simscape-electrical.html",
+   "quote": "Verify system behavior under conditions that cannot be easily tested with hardware prototypes."
+  },
+  {
+   "n": 10,
+   "title": "Simscape Electrical - MATLAB",
+   "url": "https://www.mathworks.com/products/simscape-electrical.html",
+   "quote": "Minimize losses, equipment downtime, and costs by validating design under fault conditions."
+  },
+  {
+   "n": 11,
+   "title": "This chapter introduces electronic circuit simulation using Spice - [1]",
+   "url": "https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html",
+   "quote": "Prototype-building is somewhat time-consuming but produces practical experience from which to judge the manufacturability of the design."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

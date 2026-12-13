@@ -1,0 +1,289 @@
+{
+  "iid": "i5",
+  "title": "Protection and discrimination",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is only the nearest breaker opening, when you put a fault on a busbar.",
+    "title": "Which breaker trips?",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left is the single-line diagram. Generators feed a 440 V main switchboard through an incomer breaker. Feeders leave the board, each through its own breaker. A CT sits beside each breaker. It gives that breaker's relay a small copy of the current. Tap a busbar or a feeder to put a fault on it. The fault current then flows from the sources, through every breaker on the way, to the fault.\n\nOn the right is a plot of trip time against current. Each relay's curve shows how long it waits at each current. Bigger currents sit further right, and longer waits higher up. Both axes go up in steps of ten. A line marks the fault current. Where that line crosses a relay's curve is that relay's wait. The lowest crossing trips first.\n\nSo the breaker nearest the fault opens, and the rest stay closed. On one step the two curves cross. Then a big fault trips both breakers, and a ? asks why.\n\nA dashed box round one generator marks its differential zone, with a CT on each side. A fault inside the box trips it with no time delay. A fault outside the box leaves it alone.\n\nThe worked example: an 8000 A fault on a feeder. The feeder's relay has a 400/1 CT, and the incomer's a 2000/1 CT. Both relays are set at 1 A. So the feeder's relay sees 20 times its setting, and the incomer's sees 4 times.",
+    "ignores": "The curves are drawn as thin lines. Real device curves are bands, because of tolerances. A breaker opens the moment its relay trips. A real breaker takes some milliseconds more to clear the fault. The fault current is drawn as one steady value. A real fault current starts higher and then settles. The CTs are drawn as perfect copies. Real CTs have small errors, and can saturate on very big faults. Every relay here uses the standard inverse curve. Other curve shapes exist.",
+    "numbers": [
+      {
+        "label": "Step (the stepper), opening setting",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Switchboard voltage, in volts",
+        "value": 440,
+        "kind": "assumed"
+      },
+      {
+        "label": "CT example: ratio, primary amps per secondary amp",
+        "value": 2000,
+        "kind": "assumed"
+      },
+      {
+        "label": "CT example: current to the relay at 2000 A, in amps",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Standard inverse curve: multiple of setting at its 3 s point",
+        "value": 10,
+        "kind": "constant",
+        "source": 6
+      },
+      {
+        "label": "Standard inverse curve: trip time there, in seconds",
+        "value": 3,
+        "kind": "constant",
+        "source": 6
+      },
+      {
+        "label": "Standard inverse curve: time multiplier for that point",
+        "value": 1,
+        "kind": "constant",
+        "source": 6
+      },
+      {
+        "label": "Worked example: fault current, in amps",
+        "value": 8000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: feeder CT ratio",
+        "value": 400,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: incomer CT ratio",
+        "value": 2000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: both relays' setting, in amps",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example: feeder relay current, in amps",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: feeder relay multiple of setting",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: incomer relay current, in amps",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example: incomer relay multiple of setting",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: fault current, in amps",
+        "value": 4000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: feeder relay current and multiple",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: incomer relay current and multiple",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: feeder voltage, in kV",
+        "value": 11,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: feeder full-load current, in amps",
+        "value": 300,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: CT ratio",
+        "value": 400,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: phase relay setting, in amps at the relay",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: phase relay pick-up in the line, in amps",
+        "value": 400,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: earth-fault relay setting, in amps at the relay",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: earth-fault pick-up in the line, in amps",
+        "value": 40,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: current leaking to earth, in amps",
+        "value": 60,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: most current in any line, in amps",
+        "value": 360,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: earth-fault relay current, in amps",
+        "value": 0.15,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: earth-fault relay multiple of setting",
+        "value": 1.5,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A fault anywhere sends its current through every breaker between the source and the fault. Only the breaker nearest the fault should open. Relays make that happen. Each one watches its own current and trips its breaker after a wait. The bigger the current, the shorter the wait. The breakers nearer the source wait longer, so the nearest one always wins.\n\n**1. Only the nearest breaker should open**\nSay a fault hits a feeder cable from a 440 V main switchboard. Its current comes from the generators, through the incomer, along the busbar and through the feeder's breaker. Every breaker on that path carries the same fault current. Only the feeder's breaker needs to open. Then just that feeder goes dark.[^27]\nThe rule to remember: only the device nearest the fault should trip.[^14] You know this as discrimination, from fuse ratios and device curves.\nSo how does each breaker know it is not its turn? It cannot see the fault. It only sees its own current. So it is done by timing. Downstream devices trip soonest, and the waits grow towards the source.[^16]\n\n**2. How a relay sees the current**\nHow does a big breaker know there is a fault? An MCB has its trip built in. A big breaker is often tripped by a separate protection relay. The relay cannot carry the line's thousands of amps. So it reads a small copy, from a current transformer, or CT. You met the CT with transformers.\nSay a CT is 2000/1. Then 2000 A in the line gives 1 A to the relay. The relay compares that current with its setting. Above the setting, it starts its wait. If the current is still there when the wait runs out, it trips the breaker. If the current stops first, it does nothing.\nRelays are set so faults are cleared quickly, by the right breaker.[^21]\n\n**3. The IDMT curve: a bigger fault trips sooner**\nHow long does a relay wait? It depends on how big the current is. The bigger the current, the shorter the wait.[^25] That is the I in [[IDMT]], inverse definite minimum time.[^22]\nWhy inverse? A small overload can safely run a while. A big fault does damage fast, so it must go fast.\nThe relay works on the multiple of setting: its current ÷ its setting.[^5] On the standard inverse curve, ten times setting trips in 3 s.[^6] That is with the time multiplier at 1. This second setting slides the whole curve up or down.[^23]\nDefinite minimum time means the curve levels off for very big currents. Textbooks add that the wait never drops below that floor, however big the fault.\n\n**4. Worked example: which breaker trips first?**\nSay a fault on a feeder draws 8000 A. The feeder's relay has a 400/1 CT, and the incomer's has a 2000/1 CT. Both relays are set at 1 A, with the time multiplier at 1. Which trips first?\n1. Follow the path: the same 8000 A flows through both breakers.\n2. Find the feeder relay's current: 8000 ÷ 400 = 20 A.\n3. Find its multiple: 20 ÷ 1 = 20 times setting.\n4. Do the same for the incomer: 8000 ÷ 2000 = 4 A, so 4 times setting.\n5. Compare with the 3 s point. 20 times is past 10 times, so the feeder waits less than 3 s. 4 times is short of 10, so the incomer waits more.\nSo the feeder's breaker opens first. The fault current stops before the incomer's wait runs out.\nNow you: make the fault 4000 A. The feeder's relay sees 10 times setting, so it trips in 3 s. The incomer's sees 2 times, so it waits longer.\n\n**5. Earth-fault relays: catching small leaks**\nWhat if a fault leaks to earth through a high resistance? Its current can be less than the full-load current. A phase relay is set above full load, so it never sees it.\nAn earth-fault relay looks at the sum of the line currents instead. On a healthy three-wire circuit, the three line currents add to zero. What goes out on one line comes back on the others. Current that leaks to earth does not come back. So the sum is no longer zero.[^9] It works like an RCD, on a bigger scale.\nLoad current always sums to zero, balanced or not. So the earth-fault relay ignores it.[^10] That lets it be set far below full load, to catch small earth faults.[^9]\n\n**6. Differential protection: a zone of its own**\nCan a relay trip with no wait at all? Yes, if it only ever sees faults in its own patch. [[differential protection]] does this.\nPut a CT on each side of one piece of kit, such as a generator or a busbar. Compare the current going in with the current coming out. Current in must equal current out, by Kirchhoff's current law.[^11] If they differ, current is escaping inside, so there is a fault inside.[^12]\nThe CTs mark the edges of its [[zone]]. A fault outside sends current straight through: in still equals out, so the relay does nothing. It reacts only to faults inside its zone.[^13] So it needs no wait to discriminate, and can trip fast.\n\n**The bigger the fault, the sooner an overcurrent relay trips.[^25] With the waits set longer towards the source, only the breaker nearest the fault opens.[^24]**"
+  },
+  "analogy": {
+    "text": "Picture the water pipes in a block of flats. A leak under one sink should be stopped by the valve under that sink. The main stopcock should stay open, so everyone else keeps their water. Now say every valve shuts by itself when too much water rushes through, after a wait. Give the sink valve the shortest wait, and the main stopcock the longest. Then the valve nearest the leak always shuts first.",
+    "breaks": "A plain valve's wait never changes. An IDMT relay's wait gets shorter as the fault gets bigger. And leaked water is simply lost, so no valve can check that what went out came back. An earth-fault relay and a differential relay do exactly that with current."
+  },
+  "practice": {
+    "text": "**Safety first:** never open a CT's secondary while its line is live. Short it first, with its test links. An open secondary can rise to a dangerous voltage.\n\n- Find the fault on the single-line diagram. Follow the path back to every source.\n- List every breaker on that path. The same fault current flows through each one.\n- For each relay, find its current: fault current ÷ CT ratio. Then its multiple: relay current ÷ setting.\n- Read each relay's wait off its curve. The nearest must be the fastest, with clear time before the next.\n- Check at the biggest fault current the nearest breaker can see.[^15] Then check smaller faults too.\n- Check earth faults on their own, with the earth-fault relays' settings.\n\n**Rules of thumb:** only the device nearest the fault should trip. The bigger the fault, the sooner an IDMT relay trips, down to its floor. Waits grow longer towards the source.[^16] An earth-fault relay can be set below full-load current, because load current sums to zero.[^10]\n\n**Worked example:** an 11 kV three-wire feeder carries 300 A at full load. Its relays share a 400/1 CT. Say the phase relay is set at 1 A, so it acts above 400 A in the line. Say the earth-fault relay is set at 0.1 A, so 40 A to earth. A high-resistance earth fault leaks 60 A. Which relay sees it?\n1. Check the phase relay. The worst line carries at most 300 + 60 = 360 A. That is under 400 A, so it never starts.\n2. Check the earth-fault relay. The three line currents now sum to 60 A, the current leaking to earth.\n3. Pass it through the CT: 60 ÷ 400 = 0.15 A.\n4. Find its multiple: 0.15 ÷ 0.1 = 1.5 times setting. It starts its wait.\nSo only the earth-fault relay catches this fault.\n\n**Common mistakes**\n- Thinking the biggest breaker opens first. The nearest one should.\n- Forgetting the CT ratio. The relay sees the line current ÷ the CT ratio.\n- Thinking a smaller fault trips sooner. On an inverse curve, smaller means slower.\n- Expecting an IDMT relay to get ever faster. Its wait levels off at a floor.\n- Expecting a differential relay to trip for a fault outside its zone. It should not. Other protection covers that fault.\n- Setting an earth-fault relay above full load. That throws away its edge."
+  },
+  "practiceSkills": [
+    "ee-idmt"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 5,
+      "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+      "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+      "quote": "Inverse definite minimum time (IDMT) protection relay operating time depends upon the ratio of fault current (IF) to the relay current setting (IS), the time-current characteristic, and Time Multiplier (TM) setting."
+    },
+    {
+      "n": 6,
+      "title": "Technical Manual — GE Vernova (P14x)",
+      "url": "https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf",
+      "quote": "This characteristic is commonly known as the 3/10 characteristic, i.e. at ten times setting current and TMS of 1 the relay will operate in 3 seconds."
+    },
+    {
+      "n": 9,
+      "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+      "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+      "quote": "More sensitive protection against earthfaults can be obtained by using a relay that responds only to the residual current of the system, since a residual component exists only when fault current flows to earth."
+    },
+    {
+      "n": 10,
+      "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+      "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+      "quote": "The earthfault relay is therefore completely unaffected by load currents, whether balanced or not"
+    },
+    {
+      "n": 11,
+      "title": "Advanced protection and control IEDs from ... — ABB",
+      "url": "https://library.e.abb.com/public/7935e843e4d24392afbf3acbb7d18c12/2015%20Intro%20to%20protection%20and%20control_Hedding_1.pdf",
+      "quote": "Differential protection is based on Kirchoff’s current law."
+    },
+    {
+      "n": 12,
+      "title": "[PDF] Technical guide Protection criteria for medium voltage networks - ABB",
+      "url": "https://new.abb.com/docs/librariesprovider27/default-document-library/gt_criteri-protezione-mt(en)b_1vcp000280-01-2016.pdf?sfvrsn=2",
+      "quote": "the sum of the currents in a node must be equal to zero, if the summation of the currents is different from zero it means there is a fault."
+    },
+    {
+      "n": 13,
+      "title": "Relay Protection | IEEE Technology Navigator",
+      "url": "https://technav.ieee.org/topic/relay-protection",
+      "quote": "Differential protection is inherently selective because it responds only to faults inside its defined boundary."
+    },
+    {
+      "n": 14,
+      "title": "International standard requirements for selectivity with ABB products - Selectivity | For low and medium voltage devices | Focus on | ABB",
+      "url": "https://new.abb.com/low-voltage/solutions/selectivity/focus-on/standard-requirements",
+      "quote": "over-current selectivity where, in the presence of two over-current protective devices in series, the protective device on the load side effects the protection without causing the other protective device to operate"
+    },
+    {
+      "n": 15,
+      "title": "NZM Selectivity Basic Guide — Eaton",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/emea---nzm-moulded-case-circuit-braker/eaton-mccb-selectivity-basic-guide-br012020en-en-us.pdf?source=post%3A1868330964155156632",
+      "quote": "Selectivity between two serially connected circuit breakers in an electrical installation is determined by two factors: the maximum short-circuit current on the load side, and the tripping characteristics of both devices."
+    },
+    {
+      "n": 16,
+      "title": "Selectivity, Cascading and Coordination Guide 2025 — Schneider Electric",
+      "url": "https://community.se.com/krefy84679/attachments/krefy84679/power-distribution-digital/3885/1/Selectivity,%20Cascading%20and%20Coordination%20Guide%202025.pdf",
+      "quote": "This method is implemented by adjusting the time-delayed tripping units, so that downstream relays have the shortest operating times, with progressively longer delays towards the source."
+    },
+    {
+      "n": 21,
+      "title": "Relay Protection | IEEE Technology Navigator",
+      "url": "https://technav.ieee.org/topic/relay-protection",
+      "quote": "Protection coordination is the process of setting the pickup currents, time delays, and reach settings of all relays in a system so that faults are cleared selectively and quickly."
+    },
+    {
+      "n": 22,
+      "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+      "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+      "quote": "A protection characteristic where the operating time is purposely delayed and the period of delay is inversely proportional to the magnitude of the current."
+    },
+    {
+      "n": 23,
+      "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+      "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+      "quote": "Time Multiplier. Used in conjunction with the IDMT protection characteristic to adapt the period of delay."
+    },
+    {
+      "n": 24,
+      "title": "Distribution Automation Handbook — ABB",
+      "url": "https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf",
+      "quote": "The principle is to grade the operating times of the relays in such a way that the relay closest to the fault spot operates first."
+    },
+    {
+      "n": 25,
+      "title": "Distribution Automation Handbook — ABB",
+      "url": "https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf",
+      "quote": "while the operating time of inverse time relays is shorter the higher the fault current magnitude is."
+    },
+    {
+      "n": 27,
+      "title": "Ground Fault Detection and Insulation Monitoring — Norbert Doerry",
+      "url": "http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf",
+      "quote": "Coordinated circuit breakers result in the circuit breaker upstream and the closest to the fault tripping; the number of impacted loads is thereby minimized."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

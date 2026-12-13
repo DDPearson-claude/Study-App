@@ -1,0 +1,76 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 1 (STEPS[0] 'Feedback holds the inputs equal'), text and read",
+   "problem": "The card says the minus input 'always settles back at the plus input's 0.5 V' but never says why. The cause is missing: when the minus input slips below the plus input, the chip boosts that difference, the output rises, and the rising output lifts the minus input back up. Explain part 1 gives this chain; the card skips it. The canvas cannot show it either, because the output jumps the moment Rf moves. So the lesson's first screen states its key result as a fact. 'Settles back' also suggests a movement Dan never sees.",
+   "fix": "text: 'What does an op-amp do? It boosts the difference between its two inputs, plus and minus. Here part of the output is fed back to the minus input. That is [[negative feedback]].\\n\\nMove Rf. If the minus input slips below 0.5 V, the chip boosts that difference. The output rises and lifts the minus input back up. It stops when both inputs read 0.5 V.'\nread: 'What does an op-amp do? It boosts the difference between its two inputs, plus and minus. Here part of the output is fed back to the minus input. That is [[negative feedback]].\\n\\nIf the minus input slips below the plus input, the chip boosts that difference. The output rises and lifts the minus input back up. It stops when both inputs read 0.5 V.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 6 (STEPS[5] 'Bigger and flipped'), text",
+   "problem": "'The output goes below 0 V' comes with no reason. The missing link is the one explain part 4 step 3 gives: the current flows from the 0 V point through Rf to the output, and current flows from higher voltage to lower, so the output must sit below 0 V. Without it, 'flipped' is a rule to take on trust. The inverting rule is also not read out in words on the card, unlike the non-inverting rule on step 4.",
+   "fix": "text: 'What if the input goes in through R1, and the plus input goes to 0 V? Rule 2 holds the minus input at 0 V too. Yet no current flows into it. That point is a [[virtual earth]].\\n\\nThe current in R1 flows on through Rf, so the two arrows match. It flows from the 0 V point to the output. Current flows from higher voltage to lower, so the output sits below 0 V. The rule: `gain = −Rf ÷ R1`, read as minus Rf divided by R1. The minus means flipped.'\nRe-measure at 1440 px; the step is 503 px now and must stay under 650 px."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 11 (STEPS[10] 'Put together: the integrator'), text and read; explain part 6",
+   "problem": "'A steady input pushes a steady current into it. So the output keeps a running total of the input, flipped.' The chain skips its middle: the capacitor charges steadily, so its voltage climbs steadily, and with one side held at the virtual earth the output falls steadily. 'A running total' is an abstract phrase doing the work, so a tired electrician would read it twice. 'Here it falls 1 V each second' is also computed from a rule the card does not show. It holds only for the example parts in the foot. Explain part 6 has the same gap: 'so it charges steadily. The output keeps a running total of the input, flipped.'",
+   "fix": "card text: 'What if a capacitor takes Rf\\'s place? That makes an integrator. A steady input pushes a steady current into the capacitor. So it charges, and its voltage climbs steadily. Its left side sits at the virtual earth, 0 V. So the output, on its right side, falls steadily. With these example parts it falls 1 V each second.\\n\\nIt cannot pass the supply, an example −15 V. There it stops, and rule 2 fails: the minus input drifts off 0 V. Empty the capacitor to watch again.'\ncard read: the same, without the last sentence.\nexplain part 6: replace 'A steady input pushes a steady current into it, so it charges steadily. The output keeps a running total of the input, flipped.[^17]' with 'A steady input pushes a steady current into it, so its voltage climbs steadily. One side sits at the virtual earth, so the output falls steadily. The longer the input lasts, the further the output falls. So the output adds up the input over time, flipped.[^17]'\nRe-measure at 1440 px; the step is 599 px now. The canvas column is the taller one, but check it stays under 650 px."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1]) why; card step 3 (STEPS[2]) foot",
+   "problem": "Both use 'gap' for the difference between the inputs. The written lesson was changed to say 'difference' every time, the word the differential amplifier uses later.",
+   "fix": "STEPS[1].why: 'The output moves until the difference between the inputs is almost nothing. So the minus input settles at the plus input\\'s voltage: **0.3 V**.'\nSTEPS[2].foot: 'A real chip takes a tiny input current and leaves a tiny difference. Here both are too small to matter.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1] 'Predict the minus input'), option '0 V'",
+   "problem": "The why does not name the misconception. It only restates the right answer. The likely slip is thinking the minus input is tied to 0 V because R1 runs down to 0 V, or mixing it up with a virtual earth.",
+   "fix": "why: 'That treats the minus input as tied to 0 V, because R1 runs down to 0 V. But R1 is only the bottom half of a divider. Feedback lifts the minus input to match the plus input\\'s 0.3 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11] 'Adding two signals'), task",
+   "problem": "The task gives the two inputs and their resistors but not Rf. Dan has to find Rf, 10 kΩ, on the canvas to answer.",
+   "fix": "task: 'A summing amplifier: 0.5 V and 0.3 V go in through 10 kΩ each, with Rf at 10 kΩ. What does the output read?'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11]) why",
+   "problem": "The working uses bare numbers ('0.5 ÷ 10 = 0.05 mA'). It says 'Cover I' without naming the VIR triangle. And 'Flip it' gives no reason. Every number should say what it is.",
+   "fix": "why: '1. Cover I on the VIR triangle: 0.5 V ÷ 10 kΩ = 0.05 mA, and 0.3 V ÷ 10 kΩ = 0.03 mA.\\n2. Add them, by rule 1: 0.05 mA + 0.03 mA = 0.08 mA through Rf.\\n3. Cover V: 0.08 mA × 10 kΩ = 0.8 V across Rf.\\n4. The current flows from the 0 V point to the output, so the output is below 0 V: **−0.8 V**.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas (canvas/opamp.js, non-inverting layout), card steps 1 to 5 and 8 to 9",
+   "problem": "R1's earth symbol is drawn directly above the V_in terminal and its label. With currents on, R1's mA label ('0.05 mA', '0.02 mA', '0.0063 mA') sits right on top of 'V_in'. At a glance V_in looks as if it is tied to 0 V, or as if the current label belongs to it.",
+   "fix": "In the non-inverting drawing, move R1's earth up and left, clear of the bottom wire. Or put the V_in label below its terminal on the bottom wire, so the earth, its mA label and V_in no longer stack."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'Both doubled')",
+   "problem": "This is a fair check, but explain part 5 beside it already says the answer in the same form: 'Make them both 100 kΩ and it is still 2.' Optional: make Dan apply the idea instead of repeating it.",
+   "fix": "Optional. task: 'Rf is 60 kΩ and R1 is 20 kΩ, a gain of 4. You want the same gain with less current. Which pair works?' options: '120 kΩ and 40 kΩ' (right: 'Right. The ratio is still 3, so the gain stays 4. Bigger resistors carry less current.'); '120 kΩ and 20 kΩ' ('That doubles only Rf. The ratio becomes 6, so the gain is 7.'); '30 kΩ and 10 kΩ' ('That keeps the gain at 4. But smaller resistors carry more current, not less.'); '60 kΩ and 40 kΩ' ('That doubles only R1. The ratio becomes 1.5, so the gain is 2.5.'). Keep the state at 120 and 40 kΩ for after the answer, with the gain readout hidden while asked."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "It says the arrows and the '0 mA' tags at the input pins show from the start. The opening two steps hide both (currents: false, rule1: false). They appear from the golden-rules step.",
+   "fix": "Change 'Arrows on the wires show the current, each labelled in mA. A small 0 mA at each input pin shows rule 1: no current goes in.' to 'From the golden-rules step on, arrows on the wires show the current, each labelled in mA. A small 0 mA at each input pin shows rule 1: no current goes in.'"
+  }
+ ],
+ "summary": "The op-amp lesson reads well and its numbers are right. The two golden rules are stated plainly, and the non-inverting rule is read out in words and worked in numbered steps. The VIR triangle is used where Ohm's law comes in, and no triangle is put on a gain rule. The canvas shows rule 1 and rule 2 at once: 0 mA at each pin, matching arrows through R1 and Rf, and both input readouts equal. The integrator's supply limit, with the minus input drifting off 0 V, is a good picture of when rule 2 fails. Every question uses numbers other than the panel's, and the answer stays hidden until he answers (output, gain and mA labels all show ?). All steps are under 650 px; the tallest is 627 px after Why?. The why score is 3. Three card screens state a result without its cause: step 1 (why feedback holds the inputs equal), step 6 (why the output goes below 0 V) and step 11 (why a steady input gives a steady fall; 'running total' does the explaining). Each needs one or two short sentences, given above. Polish: say 'difference', not 'gap'; make the '0 V' distractor name its slip; name Rf in the summing task, and give units and the triangle in its working; untangle R1's earth from the V_in label. Electrical context throughout, and nothing about the Navy or a particular boat."
+}

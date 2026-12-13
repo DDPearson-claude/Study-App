@@ -1,0 +1,152 @@
+{
+  "lesson": "i6",
+  "drafts": 6,
+  "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+    "brief.md lesson 6: practical tuning, Ziegler-Nichols as the sources give it, signs of a loop tuned too hard or too soft",
+    "WRITE.md: Plain words, the first rule (Dan, 12 Dec); format steps; 3 to 6 numbered parts, about 120 words each; practiceSkills ee-zn; the module canvas (not yet built: described from brief.md section 3, a closed-loop step response with Kp, Ki and Kd sliders on a motor-speed plant)",
+    "CLAUDE.md: How to explain (Dan, 7 Dec), the easiest method (Dan, 8 Dec), no triangle for Kp = 0.6 x Ku or Kd = Kp x Td (a plain rule each), Explain in your own words (Dan, 20 Oct), the laptop lesson format",
+    "coordinator's notes: only the closed-loop values Kp = 0.6 Ku, Ti = Tu / 2, Td = Tu / 8; no reaction-curve rule; how good Ziegler-Nichols is, is contested (useful starting point against underdamped and oscillatory), said plainly, then trimmed by hand",
+    "prior lessons: none finalised when this lesson was started; after i1, i2 and i4 were finalised, the prompt was regenerated with --prior i1, i2, i4 and the lesson checked against them (draft 6)",
+    "validator: ok, no problems, no warnings, on drafts 2 to 5 and on the final"
+  ],
+  "model": "The canvas numbers come from a teaching plant written into whatAmILookingAt: three equal first-order lags of 1.1 s, unity gain, ideal PID with D on the measured speed (filter Td/10). Simulated: P only, Ku = 8 exactly (each lag gives 60 degrees at sqrt(3)/tau), Tu = 2 pi x 1.1 / sqrt(3) = 3.99 s, peaks 2.33, 6.32, 10.31 s; ZN (4.8, 2.4 per s, 2.4 s): overshoot 51.9%, within 5% from 8.27 s; Ki halved to 1.2: overshoot 27.2%, within 5% from 5.48 s; soft tune (1, 0.2, 0): no overshoot, within 5% from 18.8 s. With a derivative kick on the set-point step the ZN overshoot drops to about 42%, hence D on the measured speed is stated for the canvas builder.",
+  "rounds": [
+    {
+      "draft": 1,
+      "faults": [
+        {
+          "fault": "validator",
+          "where": "interactive.numbers",
+          "finding": "The 5% settling band cited source 15, which no sentence cited.",
+          "fix": "Cite it where part 5 says the speed settles within 5% of the set speed."
+        },
+        {
+          "fault": "laptop format: about 120 words a part",
+          "where": "explain parts 1 to 5",
+          "finding": "Five parts of 147 to 222 words; part 3 held the rule, the meaning of Ti and Td, the conversion and the whole worked example.",
+          "fix": "Six parts: the rule on its own, then a worked-example part with the 'now you'; trims elsewhere."
+        },
+        {
+          "fault": "Plain words: none over 20",
+          "where": "brief, part 4, whatAmILookingAt",
+          "finding": "Three sentences of 21 to 30 words.",
+          "fix": "Brief cut to 17 words; the quarter-amplitude sentence and the lag sentence split."
+        },
+        {
+          "fault": "talks about, not one name for each thing",
+          "where": "whatAmILookingAt",
+          "finding": "Kd was 'the push against how fast the speed is changing' while explain says the error.",
+          "fix": "'how fast the error is changing', with D working from the measured speed stated as the model's choice."
+        }
+      ]
+    },
+    {
+      "draft": 2,
+      "faults": [
+        {
+          "fault": "term used before it is explained",
+          "where": "explain part 1",
+          "finding": "The three pushes used 'the error' a sentence before saying what the error is.",
+          "fix": "Define the error first."
+        },
+        {
+          "fault": "false absolute / overclaim",
+          "where": "explain part 5",
+          "finding": "'That swing is by design' overstates: the quarter-decay aim is for a load change, not a set-point step.",
+          "fix": "'Some swing is expected. After a load change, the original rules aimed for each swing to be a quarter of the one before.'"
+        },
+        {
+          "fault": "teaching model not named",
+          "where": "explain",
+          "finding": "The prompt asks to name the teaching model once and say what real cases lose; the plant was never called a model in explain.",
+          "fix": "'On the picture's teaching model' in part 2, and 'A real plant has its own Ku and Tu' closing part 6."
+        },
+        {
+          "fault": "every number says what it is",
+          "where": "explain part 1",
+          "finding": "'the output jumps' did not say whose output.",
+          "fix": "'the controller's output jumps about with any noise on the measurement'."
+        }
+      ]
+    },
+    {
+      "draft": 3,
+      "faults": [
+        {
+          "fault": "analogy accuracy",
+          "where": "analogy",
+          "finding": "'the microphone feeds the speaker' skipped the amplifier; 'a PA' was never named.",
+          "fix": "'through the amplifier'; 'with the microphone' and 'an amplifier has no knobs for'."
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 2",
+          "finding": "Late corrections were given as the cause of swinging, but not why the swings hold steady at one gain.",
+          "fix": "'At the critical gain, each late correction overshoots as far as the last.'"
+        },
+        {
+          "fault": "Plain words: read twice",
+          "where": "practice mistakes",
+          "finding": "'The test needs P alone, so Ku comes out wrong' reads as a non sequitur; 'the test never needs that' is a twist.",
+          "fix": "'The test is done with P alone. With I or D on, Ku comes out wrong.' and 'The test only needs swings that hold steady.'"
+        },
+        {
+          "fault": "jargon unexplained",
+          "where": "practice steps",
+          "finding": "'watch the trend' and 'in automatic' assume plant-screen words.",
+          "fix": "'watch the value'; 'Put the loop in automatic, so the controller is in charge.' Ti set to its longest was dropped, as some controllers switch I off another way."
+        }
+      ]
+    },
+    {
+      "draft": 4,
+      "faults": [
+        {
+          "fault": "laptop format: about 120 words a part",
+          "where": "explain part 2",
+          "finding": "144 words after the causal sentence was added.",
+          "fix": "The question 'Why does it swing at all?' folded into 'One way to picture the swing:'."
+        }
+      ]
+    },
+    {
+      "draft": 5,
+      "faults": [],
+      "notes": [
+        "Contested point taught as contested: confidence 'simplified', since both views come from a vendor cheat sheet and a trade magazine, not peer-reviewed or university sources; part 5 says 'Engineers still argue about that' and gives both views, each footnoted.",
+        "Unsourced, said as textbook: Ki = Kp / Ti and Kd = Kp x Td ('Textbooks add that'); the late-correction picture of why a loop swings ('One way to picture it'); safety steps in practice (agree the test, know how to go to manual, small set-point changes) are general practice, not claims.",
+        "The canvas is not built yet: whatAmILookingAt describes the plant, the sliders, the Tu bracket and every figure, so the canvas builder can match them or the card writer can update them.",
+        "Draft 5 passed and was finalised before the other lessons existed; draft 6 is the consistency pass below."
+      ]
+    },
+    {
+      "draft": 6,
+      "faults": [
+        {
+          "fault": "one name for each thing (earlier lessons)",
+          "where": "everywhere",
+          "finding": "i4 writes 'setpoint' and draws the speed loop in rpm, with the setpoint jumping from 0 to 1500 rpm on the same three 1.1 s lags; this lesson wrote 'set point' and 'set speed' and drew the speed as a percentage.",
+          "fix": "'setpoint' throughout; the graph in rpm with the 0 to 1500 rpm jump; 'the same teaching model as before'. Percent overshoot and the 5% band are unchanged, as they are shares of the final value."
+        },
+        {
+          "fault": "use earlier terms without redefining",
+          "where": "explain parts 1 and 6, whatAmILookingAt",
+          "finding": "i4 introduced 'steady-state error' and 'step response'; this lesson said 'a leftover error'.",
+          "fix": "'the steady-state error clears slowly'; 'That steady-state error is what I removes'; 'compare the step responses'."
+        },
+        {
+          "fault": "refer back instead of re-teaching",
+          "where": "explain part 2",
+          "finding": "i4 part 5 already explains why the loop swings at a gain of 8 (late corrections, each swing back as big as it left); this lesson re-pictured it as an unsourced 'One way to picture it'.",
+          "fix": "'Remember why a loop swings: delays round the loop make each correction come back late. At the critical gain, each swing comes back as big as it left.'"
+        }
+      ],
+      "notes": [
+        "Analogies differ from i1 (pinch bar), i2 (bike chain) and i4 (shower): this one is a microphone howling at the edge of feedback.",
+        "Validator ok on draft 6 and on the final."
+      ]
+    }
+  ]
+}

@@ -102,3 +102,14 @@ and electronics":
 Notes: the 440 V to 115 V transformer example is one unit of a three-phase bank; parts carrying current on the power
 electronics pictures sit on a wide pale band (the kit's accent colour is the ink colour, so a heavier line alone did not
 show); the alternator drill no longer asks about a synchroscope; new drills: thyristor and TRIAC conduction time.
+
+Stage 4 published 13 Dec, early (app version 61, shelves/electrical version 27), under "Stage 4: Foundation degree":
+- Module 13, Engineering mathematics: 7 lessons, topic engineering-mathematics-for-electrical-e-aq8ow.
+- Module 14, Control systems and instrumentation: 7 lessons, topic control-systems-and-instrumentation-t7pbw.
+- Module 15, Electrical power systems and distribution: 7 lessons, topic electrical-power-systems-and-distributio-texka.
+- Module 16, Engineering design and capstone: 6 lessons, topic electrical-engineering-design-and-capsto-6uekg.
+Notes: every maths idea sits inside electrical work, or says plainly when it is general maths; fault current is worked
+as MVA ÷ (√3 × kV) with fault levels added first; breaking capacity is never judged "covered" from a plain-size
+impedance sum; insulated systems are taught in general marine terms only, with insulated against earthed taught as
+contested; cable-table figures are labelled examples ("use your own tables"); new drills: the second earth fault, and
+grading reads the relay chart. All 16 modules of the blueprint are now built and on the shelf.

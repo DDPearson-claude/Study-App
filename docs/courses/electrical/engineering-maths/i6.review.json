@@ -1,0 +1,64 @@
+{
+ "scores": {
+  "plainWords": 3,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 3,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 4 (STEPS[3] 'The transfer function') and card step 6 (STEPS[5] 'The table: back to time')",
+   "problem": "A link in the chain is missing from the card's words. The card never says that the output is the input times H(s), so it never says in words how 12 ÷ (s(s + 1)) arises. Step 4 stops at H(s) = 1 ÷ (s + 1). Step 6 then shows and turns back '12 ÷ s − 12 ÷ (s + 1)', a split that appears from nowhere: the split is taught two screens later, and the answer it splits is only a canvas line on steps 8 and 10. A tired reader would ask where that expression came from. Step 4 also says 'Multiply top and bottom by sC' without saying what that does to the top and the bottom. Step 6 uses e^(−at) without reading it out.",
+   "fix": "STEPS[3].text: 'What does a circuit do to whatever you feed in? Output ÷ input is its [[transfer function]], H(s), read \"H of s\". Here the output is the capacitor\\'s voltage. It takes its share of the supply, like a voltage divider: its impedance over the total.\\n\\nRead the working down. Multiply top and bottom by sC. The top becomes 1, and the bottom sRC + 1: `H(s) = 1 ÷ (sRC + 1)`. At 10 kΩ, RC is 1 s, so `H(s) = 1 ÷ (s + 1)`. Then output = input × H(s): `Vc(s) = 12 ÷ (s(s + 1))`.' and STEPS[3].state.work: 'answer' (so the canvas adds the line Vc(s) = (12 ÷ s) × 1 ÷ (s + 1) = 12 ÷ (s(s + 1))).\nSTEPS[5].text: 'The algebra gives an answer in s, not the curve. Here that is 12 ÷ (s(s + 1)). It splits into 12 ÷ s − 12 ÷ (s + 1). Two screens on, you will see how. A table of pairs turns each piece back into time:\\n`V ÷ s` gives V, a steady level.\\n`V ÷ (s + a)` gives `V × e^(−at)`, read \"e to the minus a t\": a curve that falls from V towards zero.\\nSo 12 ÷ s − 12 ÷ (s + 1) gives 12 − 12e^(−t). The number added to s is 1 ÷ τ.' and STEPS[5].state.work: ['answer', 'split', 'time']. Re-measure both steps (379 and 396 px now; both should stay well under 650)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 8 (STEPS[7] 'Split it: the cover-up rule')",
+   "problem": "The key new skill is told in two packed sentences and never worked. A and B are used before they are defined: the card never writes the shape 12 ÷ (s(s + 1)) = A ÷ s + B ÷ (s + 1), and the canvas shows only the finished split. 'Cover s and put s = 0: A = 12' skips the sum that gives 12 (12 ÷ (0 + 1)), so a tired reader has to read it twice and still cannot see where 12 and −12 come from. The next step then asks him to do it himself at 5 kΩ. This breaks the CLAUDE.md breakdown: numbered steps, one action each, the expression written again.",
+   "fix": "STEPS[7].text: 'No table pair looks like 12 ÷ (s(s + 1)). So split it into one fraction for each bracket: A ÷ s + B ÷ (s + 1). This is called [[partial fractions]].\\n\\nThe cover-up rule finds A and B. Put your finger over one bracket. Put in the s that makes it zero. Work out what is left.\\n1. Find A: cover s, put s = 0: A = 12 ÷ (0 + 1) = 12.\\n2. Find B: cover (s + 1), put s = −1: B = 12 ÷ (−1) = −12.\\n3. Write it out: 12 ÷ (s(s + 1)) = 12 ÷ s − 12 ÷ (s + 1).' Re-measure (353 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'Why a switch-on needs a shortcut'), text and read",
+   "problem": "'What if a capacitor could be treated like a resistor, even then?' reads twice: 'even then' points back to nothing clear. 'Laplace pays off on networks with several loops' could name the other case the practice tab gives, so he sees when to reach for it.",
+   "fix": "In text and read: replace 'What if a capacitor could be treated like a resistor, even then?' with 'What if you could treat a capacitor like a resistor, even during a switch-on?' and 'Laplace pays off on networks with several loops.' with 'Laplace pays off with several loops, or a coil and a capacitor together.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1] 'The swap list'), text",
+   "problem": "'The 12 V switched on becomes 12 ÷ s.' is a bare claim with no why. The reason (the table's V ÷ s gives a steady V) comes four screens later and the card never links them.",
+   "fix": "Replace 'The 12 V switched on becomes `12 ÷ s`.' with 'The 12 V switched on becomes `12 ÷ s`. The table, a few screens on, shows why.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4] 'Now you: the bracket at 5 kΩ'), foot",
+   "problem": "'The working always divides by RC, so the bracket starts with plain s.' gives the what but not the why: the bracket needs plain s because the table's pair is V ÷ (s + a).",
+   "fix": "foot: 'The table needs plain s in each bracket. So the working divides top and bottom by RC.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'Now you: 1 s at 5 kΩ'), foot",
+   "problem": "The footnote shows before he answers and gives away part of the working: 'e^(−2) is about 0.135' tells him the power is −2 at 1 s, which rules out the τ-in-the-power slip (4.7 V) that the question is there to catch.",
+   "fix": "foot: 'Work out the power first, then use your calculator\\'s eˣ key.' (The Why? already gives 0.135.)"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas/switching.js workLines (the working on steps 4 to 10), and card step 10 (STEPS[9] 'Put it together')",
+   "problem": "Step 10 says 'one action a line', but the canvas lines carry no number and no name, so the picture does not show the numbered steps CLAUDE.md asks for. Seven bare 'H(s) = …' and 'Vc(s) = …' lines in a row are hard to follow.",
+   "fix": "Prefix each working line with its number and a short imperative name, kept the same on every step: '1. Divider:', '2. Times sC:', '3. Put in RC:', '4. Times the input:', '5. Split:', '6. Turn back:', '7. Check at τ:'. Check the longest line (the answer line at 15 kΩ) still fits the 560-unit viewBox, then re-run the sheet."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 2 and explain part 4",
+   "problem": "Two sentences narrate where a point comes from ('Textbooks add …'), against 'Explain in your own words'. Module precedent (circuit-analysis i4 and i5 edits) states the point instead.",
+   "fix": "Part 2: replace 'Textbooks add that putting s = jω turns sL and 1 ÷ sC into exactly those.' with 'Put s = jω, and sL and 1 ÷ sC turn into exactly those.' Part 4: replace 'Textbooks add these two pairs, and they cover a simple switch-on onto DC:' with 'Two pairs cover a simple switch-on onto DC:'"
+  }
+ ],
+ "summary": "A sound lesson that is honest about the simplest method. Step 1 says plainly that for one resistor and one capacitor τ = RC is quicker. The foot says the circuit is simple on purpose. The last question's Why? checks 10.4 V at 1 s at 5 kΩ against the time constant. The swap list is tied to AC reactance he knows, and the capacitor's swap (10,000 ÷ s), the bracket at 5 kΩ (2), the 15 kΩ table question and the 10.4 V answer are all right, with misconception-naming options and slips. No question is worked in the panel part beside it. The Resistance slider shows only on steps 1 and 10. On step 1 it moves only the curve and τ, and every question hides it, so nothing gives an answer away. Every card is under 650 px (tallest 625 px, step 3 after Why?). Two blocking gaps in the chain: the card never says output = input × H(s), so step 6 turns back a split that came from nowhere; and the cover-up rule (step 8) uses A and B before defining them and is never worked as numbered steps. Polish: a vague 'even then', the unexplained 12 ÷ s, the why of dividing by RC, a footnote that hints the power before the last question, unnumbered canvas working lines, and 'Textbooks add' in the panel. Interactive fields match the card. No formula triangle is drawn; none is needed. The circuit is a teaching circuit and the card says so; the practice tab carries the contactor coil."
+}

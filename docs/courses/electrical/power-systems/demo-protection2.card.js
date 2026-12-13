@@ -1,0 +1,35 @@
+// canvas: protection
+// A second demo (lesson i6's set-up): a transformer source, settings in line amps, and the grading asks.
+const LESSON = {
+  source: 'xf',
+  relays: { A: { pickup: 300, tms: 0.1 }, B: { pickup: 500, tms: 0.2 } },
+  faults: { near: 3000, far: 1000 },
+  axes: { I: [100, 10000], t: [0.01, 10] },
+};
+const STEPS = [
+  { name: 'Only the MCB', mode: 'explore', section: 1,
+    text: 'Click a final circuit. Only its MCB opens.\n\nThe rest stay closed.',
+    state: { fault: 'final', controls: ['fault'] }, foot: 'An MCB and the breakers above it, as an example.' },
+  { name: 'Relay A\'s time', mode: 'quiz', section: 2,
+    task: '3000 A on a relay set at 300 A, TMS 0.1. How long does it wait?', state: { fault: 'near', ask: 'tA' },
+    answer: { value: 0.3, unit: 's', decimals: 2, accept: 0.01, slips: [{ value: 3, why: 'That is at TMS 1. Multiply by 0.1.' }] },
+    hint: 'M = 10, so 3 s at TMS 1, times 0.1.', why: '0.1 × 3 = 0.3 s.' },
+  { name: 'Slide B up', mode: 'explore', section: 3,
+    text: 'TMS slides the curve up and down. On log axes it keeps its shape.',
+    state: { fault: 'near', half: true, controls: ['tB'] }, foot: 'Each main grid line is ten times the last.' },
+  { name: 'The gap', mode: 'quiz', section: 6,
+    task: 'With B at TMS 0.2, what is the gap at 3000 A?', state: { fault: 'near', tms: { B: 0.2 }, ask: 'gap' },
+    answer: { value: 0.47, unit: 's', decimals: 2, accept: 0.01, slips: [{ value: 0.77, why: 'That is B\'s time. Take A\'s away.' }] },
+    hint: 'B\'s time minus A\'s time.', why: '0.77 − 0.30 = 0.47 s.' },
+  { name: 'Too close', mode: 'explore', section: 4,
+    text: 'At TMS 0.1 the gap is under the margin. Tap the ? to see why.',
+    state: { fault: 'near', tms: { B: 0.1 } }, foot: 'A grading margin of 0.4 s.' },
+  { name: 'Which TMS?', mode: 'quiz', section: 6,
+    task: 'B needs 0.7 s at 3000 A, and 3.84 s at TMS 1. Which TMS step do you pick?', state: { fault: 'near', ask: 'tms' },
+    options: [{ label: '0.2', right: true, why: '0.7 ÷ 3.84 = 0.18, rounded up to the next step.' },
+      { label: '0.15', why: 'Rounding down shrinks the gap below the margin.' }],
+    why: 'Round up to keep the gap.' },
+  { name: 'A smaller fault', mode: 'synthesise', section: 5,
+    text: 'Further out, the current is smaller and the gap grows.',
+    state: { fault: 'far', tms: { B: 0.2 }, controls: ['fault', 'I'] }, foot: '1000 A, as an example.' },
+];

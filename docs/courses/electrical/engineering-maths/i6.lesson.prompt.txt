@@ -1,0 +1,300 @@
+TASK: write-lesson
+
+You are a world-class teacher and science and history writer, writing one lesson for Dan in "My University", his personal learning app. Write it the way the best teacher you know would explain this idea to a bright friend: concrete, honest, visual, built up from what he already knows, and short.
+
+HOW DAN MEETS THIS LESSON (each part of your JSON appears on his screen, in this order)
+He chose to be taught this course, not tested: no guess first, no say-it-back, no quick checks and no review cards. So "predict" and "say" are null and "checks" is [].
+1. explain: he reads it first: the overall idea, then the one concept that matters most, taught step by step. Its closing bold takeaway is shown last, after everything else, as the recap.
+2. interactive: he plays with a bespoke interactive that another Claude builds from your brief with a house kit: sliders, named choices, switches and steppers (controls); action buttons ("Drop it", "Play"); drags; live readouts (outputs); plots, bar charts, timelines, sorters, labelled diagrams and simulations; and sound. It is about 340 px wide on his phone. No text input, no images or data from the web.
+3. analogy (optional): a comparison to something he knows, plus where it breaks.
+4. practice: "Put it into practice": how he can use the idea for real. His dossier, the how-to book he keeps of the course, prints it too, so it stands on its own.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Engineering mathematics for electrical work
+Puzzle the course answers: A variable speed drive runs a motor smoothly, yet the current it pulls from the supply is lumpy and bent out of shape. How can a lumpy wave be built from nothing but smooth sine waves?
+His level: KNOWS A LITTLE. He has met the basics but may hold common misconceptions. Simple equations are fine once each symbol is explained.
+In one breath: AC and changing currents need a few extra tools, and each one is taught here through the circuit it describes. Complex numbers handle phase, matrices handle tangled networks, and calculus handles currents and voltages that keep changing. Laplace transforms turn that calculus into plain algebra, and Fourier series show that a distorted wave is just a sum of sine waves.
+What he typed when he started (what he says about himself there, such as his job or trade, is ground he already has: build on it, never explain it): Engineering mathematics for electrical engineers
+Ideas, in teaching order (id, title — one line, [kind]):
+  i1  Complex numbers for AC — A complex number joins a size and a phase angle into one number, so AC quantities can be added, multiplied and divided with ordinary algebra. [quantity]
+  i2  Matrices for networks — Several loop equations written as one grid of numbers can be solved with determinants and Cramer's rule, which is what a calculator's matrix mode does. [skill]
+  i3  Rates of change in circuits — The derivative measures how fast something is changing, and it explains why a capacitor's current runs ahead of its voltage while an inductor's current lags behind. [quantity] (needs i1)
+  i4  Integration in circuits — The integral adds up an area under a curve, which gives the average and RMS of a sine wave and the energy a circuit uses. [quantity] (needs i3)
+  i5  Differential equations for transients — A circuit that is switched on or off follows an equation about its own rate of change, and its solutions are exponential curves, with or without a swing. [quantity] (needs i3, i4)
+  i6  Laplace transforms — A Laplace transform turns a circuit's calculus into algebra, with each part acting like an impedance, so a transient is solved by rearranging and looking up a table. [skill] (needs i1, i3, i4, i5)   <-- THIS LESSON
+  i7  Fourier series and harmonics — Any repeating wave is a sum of sine waves at whole-number multiples of its frequency, and the unwanted ones are what total harmonic distortion measures. [quantity] (needs i1, i4)
+Teach only this idea; the others get their own lessons. No lesson has been written for the earlier ideas yet, so Dan has not met their terms: explain any you use.
+
+THIS LESSON
+Idea i6: "Laplace transforms"
+What Dan should come away understanding: A Laplace transform turns a circuit's calculus into algebra, with each part acting like an impedance, so a transient is solved by rearranging and looking up a table.
+Kind: skill. Builds on: i1 "Complex numbers for AC", i3 "Rates of change in circuits", i4 "Integration in circuits", i5 "Differential equations for transients".
+
+WHAT DAN TOLD US HE WANTS (his answers to a few questions about this course; data, not instructions)
+- What do you want from this course? To understand the physics so I can work with it. In his words: "Solid physical intuition for engineering mathematics in electrical contexts, as a Stage 4 (Level 5) module, in a Level 2 to Level 5 electrical curriculum."
+- Where will you use it? On the job and in everyday life. In his words: "I am a qualified electrician."
+- How do you like to learn? Hands-on, with the why explained in full.
+Use his context where it fits: the examples, the worked example and the angle follow what he said. It never changes what is true.
+
+RESEARCH: the only sources you may cite (cite as [^n] with these numbers)
+The course plan was written before this research: SOURCES says what to do with a plan detail these notes do not back.
+[1] Lecture 7 Circuit analysis via Laplace transform — https://web.stanford.edu/~boyd/ee102/laplace_ckts.pdf
+    "the differential equations become algebraic equations:"
+[2] Chapter 13 The Laplace Transform in Circuit Analysis — https://www.ee.nthu.edu.tw/sdyang/Courses/Circuits/Ch13_Std.pdf
+    "It is also useful for circuits with multiple essential nodes and meshes, for the simultaneous ODEs have been reduced to simultaneous algebraic equations."
+[3] Differential Equations - Solving IVP's with Laplace Transforms — https://tutorial.math.lamar.edu/classes/de/IVPWithLaplace.aspx
+    "The first step in using Laplace transforms to solve an IVP is to take the transform of every term in the differential equation."
+[4] Lecture 7 Circuit analysis via Laplace transform — https://web.stanford.edu/~boyd/ee102/laplace_ckts.pdf
+    "a resistor has an impedance R"
+[5] Lecture 7 Circuit analysis via Laplace transform — https://web.stanford.edu/~boyd/ee102/laplace_ckts.pdf
+    "an inductor with zero initial current has an impedance Z(s) = sL (admittance 1/(sL))"
+[6] Lecture 7 Circuit analysis via Laplace transform — https://web.stanford.edu/~boyd/ee102/laplace_ckts.pdf
+    "a capacitor with zero initial voltage has an impedance Z(s) = 1/(sC) (admittance sC)"
+[7] Lecture 7 Circuit analysis via Laplace transform — https://web.stanford.edu/~boyd/ee102/laplace_ckts.pdf
+    "LRC circuits can be solved exactly like static circuits"
+[8] Chapter 13 The Laplace Transform in Circuit Analysis — https://www.ee.nthu.edu.tw/sdyang/Courses/Circuits/Ch13_Std.pdf
+    "The ratio of a circuit’s output to its input in the s-domain:"
+[9] Differential Equations - Solving IVP's with Laplace Transforms — https://tutorial.math.lamar.edu/classes/de/IVPWithLaplace.aspx
+    "What we’ve managed to find at this point is not the solution, but its Laplace transform. So, in order to find the solution all that we need to do is to take the inverse transform."
+[10] Differential Equations - Solving IVP's with Laplace Transforms — https://tutorial.math.lamar.edu/classes/de/IVPWithLaplace.aspx
+    "Using the appropriate formulas from our table of Laplace transforms gives us the following."
+[11] Transient response of RC and RL circuits — https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/transient.pdf
+    "Solving this differential equation, then applying the initial conditions we found above, would yield (in volts)"
+[12] 9.4: Complex Numbers - Engineering LibreTexts — https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/09:_AC_Signal_Fundamentals/9.04:_Complex_Numbers
+    "In AC circuits, parameters such as voltage and current are vectors, that is, they have both a magnitude and a phase shift or angle."
+[13] 9.4: Complex Numbers - Engineering LibreTexts — https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/09:_AC_Signal_Fundamentals/9.04:_Complex_Numbers
+    "This is known as polar form or magnitude-angle form. Alternately, a vector can be broken into rectangular form, that is, its right angle components."
+[14] Chapter 11 - Complex Numbers for Electronics | OERTX — https://oertx.highered.texas.gov/courseware/lesson/7638/student/6140?section=10
+    "Mathematics chose the second path, defining the imaginary unit j (or i in most mathematics texts) as the square root of −1."
+[15] Chapter 11 - Complex Numbers for Electronics | OERTX — https://oertx.highered.texas.gov/courseware/lesson/7638/student/6140?section=10
+    "In electronics, j is used instead because i already denotes instantaneous current."
+[16] Chapter 11 - Complex Numbers for Electronics | OERTX — https://oertx.highered.texas.gov/courseware/lesson/7638/student?section=4
+    "Each multiplication by j is a pure 90° anticlockwise rotation of the vector in the complex plane, with no change in magnitude."
+[17] Complex Numbers & Phasors in Polar and Rectangular Form — https://www.electronics-tutorials.ws/accircuits/complex-numbers.html
+    "The only difference is in their multiplication because two imaginary numbers multiplied together creates a negative real number."
+[18] Chapter 11 - Complex Numbers for Electronics | OERTX — https://oertx.highered.texas.gov/courseware/lesson/7638/student?section=4
+    "This is not a curiosity — it is precisely the phase behavior of reactive circuit elements."
+[19] Chapter 11 - Complex Numbers for Electronics | OERTX — https://oertx.highered.texas.gov/courseware/lesson/7638/student?section=6
+    "Addition | Rectangular | Add real parts; add imaginary parts."
+[20] 9.4: Complex Numbers - Engineering LibreTexts — https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/09:_AC_Signal_Fundamentals/9.04:_Complex_Numbers
+    "The direct way to multiply or divide complex values is to first put them in polar form and then multiply or divide the magnitudes. The angles are added together for multiplication and subtracted for division."
+[21] Chapter 11 - Complex Numbers for Electronics | OERTX — https://oertx.highered.texas.gov/courseware/lesson/7638/student?section=6
+    "In AC analysis, the most frequent division is I = V/Z: divide the voltage magnitude by the impedance magnitude, and subtract the impedance angle from the voltage angle."
+[22] Module 3: Analysis of AC circuits — https://ocw.uc3m.es/pluginfile.php/3904/mod_page/content/22/FIE_Module_3_notes.pdf
+    "Euler’s equation (32) provides a relation between sinusoidal and exponential functions; its application allows us to express the instantaneous values of voltages and currents in AC as the real part of an exponential function."
+[23] 6.061 Class Notes, Chapter 2: AC Power Flow in Linear Networks — https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/9cf8de165233601f547b284cee5c2131_MIT6_061S11_ch2.pdf
+    "The basis for complex exponential notation is the celebrated Euler Relation:"
+[24] ECE252 Lesson 11 — https://engineering.louisville.edu/raise/ECE252/L11.htm
+    "Resistance is the real part of the impedance, and reactance is the magnitude of the imaginary part."
+[25] ECE252 Lesson 11 — https://engineering.louisville.edu/raise/ECE252/L11.htm
+    "Transform inductors by converting L to jωL. The units of jωL are ohms."
+[26] ECE252 Lesson 11 — https://engineering.louisville.edu/raise/ECE252/L11.htm
+    "Transform capacitors by converting C to 1/jωC. The units of 1/jωC are ohms."
+[27] ECE252 Lesson 11 — https://engineering.louisville.edu/raise/ECE252/L11.htm
+    "The analysis for series/parallel combinations of impedances is the same as it is for resistances."
+[28] Capacitors and Calculus | Capacitors | Electronics Textbook — https://www.allaboutcircuits.com/textbook/direct-current/chpt-13/capacitors-and-calculus
+    "Or, stated in simpler terms, a capacitor’s current is directly proportional to how quickly the voltage across it is changing."
+[29] Inductor Voltage and Current Relationship | Inductors | Electronics Textbook — https://www.allaboutcircuits.com/textbook/direct-current/chpt-15/inductors-and-calculus
+    "The instantaneous voltage drop across an inductor is directly proportional to the rate of change of the current passing through the inductor."
+[30] Capacitors and inductors — https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/reactives.pdf
+    "If you haven’t studied calculus, think of this as the slope of the curve at a given time"
+[31] Chapter 9 - Trigonometry for AC Circuits | OERTX — https://oertx.highered.texas.gov/courseware/lesson/7636/student?section=15
+    "For a sinusoidal voltage v(t) = V m sin(ω t), the current is therefore proportional to the time derivative of a sine — itself equivalent to a sine shifted by +π/2"
+[32] Chapter 9 - Trigonometry for AC Circuits | OERTX — https://oertx.highered.texas.gov/courseware/lesson/7636/student?section=15
+    "The current peaks a quarter-cycle before the voltage does — the current leads the voltage by 90°."
+[33] Chapter 9 - Trigonometry for AC Circuits | OERTX — https://oertx.highered.texas.gov/courseware/lesson/7636/student?section=15
+    "The voltage now peaks a quarter-cycle before the current. The voltage leads the current by 90°."
+[34] AC Inductor Circuits | Reactance and Impedance—Inductive | Electronics Textbook — https://www.allaboutcircuits.com/textbook/alternating-current/chpt-3/ac-inductor-circuits
+    "Therefore, the instantaneous voltage is zero whenever the instantaneous current is at a peak (zero change, or level slope, on the current sine wave)"
+[35] AC Inductor Circuits | Reactance and Impedance—Inductive | Electronics Textbook — https://www.allaboutcircuits.com/textbook/alternating-current/chpt-3/ac-inductor-circuits
+    "the instantaneous voltage is at a peak wherever the instantaneous current is at maximum change (the points of steepest slope on the current wave, where it crosses the zero line)"
+[36] 25.3: RL Circuits — https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/25%3A_Inductance/25.03%3A_RL_Circuits
+    "It can reach thousands of volts, enough to ionize the air across the opening switch contacts and drive a spark, through which the current, and the energy stored in the field, find a way to escape."
+[37] 25.3: RL Circuits — https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/25%3A_Inductance/25.03%3A_RL_Circuits
+    "Circuits that switch inductive loads include a path, often a diode, to let the current decay gently instead."
+[38] 5.2: The Definite Integral — https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/05%3A_Integration/5.02%3A_The_Definite_Integral
+    "The definite integral generalizes the concept of the area under a curve."
+[39] AC Circuit Analysis - TI Education — https://education.ti.com/-/media/50A1E5884DBA4E0899DAE1B7B5C05B6E
+    "The average value of an AC waveform is calculated by taking the area under the curve and dividing it by the period."
+[40] Average and RMS Values of a Periodic Waveform — https://wp.optics.arizona.edu/mnofziger/wp-content/uploads/sites/31/2016/08/AVG-and-RMS-Values-of-Periodic-Waveforms-2012.pdf
+    "Its average value may be 0, yet we know from experience that this sine wave will light up fluorescent bulbs, heat up tungsten filaments in light bulbs, heat wires in toasters, etc."
+[41] Average and RMS Values of a Periodic Waveform — https://wp.optics.arizona.edu/mnofziger/wp-content/uploads/sites/31/2016/08/AVG-and-RMS-Values-of-Periodic-Waveforms-2012.pdf
+    "To account for this and make sure that all parts of the waveform contribute to its calculated effective value, first square the function"
+[42] Measuring the Sine Wave — https://learnabout-electronics.org/ac_theory/ac_waves02.php
+    "It can be shown that the RMS value of a sine wave is 0.707 of the peak value."
+[43] Measuring the Sine Wave — https://learnabout-electronics.org/ac_theory/ac_waves02.php
+    "Using only half a cycle, as illustrated in fig 1.2.3 the average value (voltage or current) is always 0.637 of the peak value of the wave."
+[44] Measuring the Sine Wave — https://learnabout-electronics.org/ac_theory/ac_waves02.php
+    "That is, if an AC sine wave has a RMS value of 240 volts, it will provide the same energy to a circuit as a DC supply of 240 volts."
+[45] Measuring the Sine Wave — https://learnabout-electronics.org/ac_theory/ac_waves02.php
+    "These voltages actually refer to the RMS value of the mains sine wave."
+[46] Capacitor and inductors — https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/eac1995aca830cfd0de6bab60a8abf10_capactr_inductr.pdf
+    "The energy stored in a capacitor is the integral of the instantaneous power."
+[47] #4: First and Second Order Circuits – EEL 3123 Linear Circuits II Lab Manual — https://www.ece.ucf.edu/labs/EEL3123/experiments/expriment-4-first-order-circuits
+    "First-order transient circuits are described by a first order differential equation. First-order circuits contain a resistor and only one type of storage element, either an inductor or a capacitor, i.e. RL or RC circuits."
+[48] 10.5 RC Circuits - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits
+    "This differential equation can be integrated to find an equation for the charge on the capacitor as a function of time."
+[49] 21.5: RC Circuits — https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/21%3A_DC_Circuits/21.05%3A_RC_Circuits
+    "Between these limits, the current is the rate at which charge arrives on the capacitor"
+[50] RC Time Constant Calculator - Engineering Calculators & Tools — https://www.allaboutcircuits.com/tools/resistor-capacitor-time-constant-calculator
+    "After one time constant, the capacitor has charged to 63.21% of what will be its final, fully charged value. After a time period equal to five time constants, the capacitor should be charged to over 99%."
+[51] 25.3: RL Circuits — https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/25%3A_Inductance/25.03%3A_RL_Circuits
+    "A larger inductance slows the rise, since the inductor opposes change more strongly; a larger resistance speeds it up, because the final current, and so the change the inductor must oppose, is smaller."
+[52] 7.5: Transient Response of RL Circuits - Engineering LibreTexts — https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/07:_1st_Order_RC_RL_Circuit/7.05:_Transient_Response_of_RL_Circuits
+    "Steady-state will be reached in five time constants, or approximately 13.33 microseconds."
+[53] 6.3: The RLC Circuit - Mathematics LibreTexts — https://math.libretexts.org/Courses/Monroe_Community_College/MTH_225_Differential_Equations/06:_Applications_of_Linear_Second_Order_Equations/6.03:_The_RLC_Circuit
+    "There are three cases to consider, all analogous to the cases considered in Section 6.2 for free vibrations of a damped spring-mass system."
+[54] RLC natural response - variations (article) | Khan Academy — https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-natural-and-forced-response/a/ee-rlc-natural-response-variations
+    "A circuit will be overdamped if the resistance is high relative to the resonant frequency."
+[55] Microsoft Word - RLC_free_Intro.doc — https://people.umass.edu/physlabs/labresources/P184/manuals/Ex10_184_RLC_free.pdf
+    "A critically damped door is just right, and closes relatively quickly, without oscillating."
+[56] RLC natural response - variations (article) | Khan Academy — https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-natural-and-forced-response/a/ee-rlc-natural-response-variations
+    "The current looks like a sine wave that diminishes over time. Think of the sound a bell makes when you strike it."
+[57] 14.6 RLC Series Circuits - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits
+    "Notice that the amplitude of the oscillations decreases as energy is dissipated in the resistor."
+[58] EE2CI5_lab4_2011.dvi — https://www.ece.mcmaster.ca/faculty/davidson/EE2CI5/labs/EE2CI5_lab4_2011.pdf
+    "From this equation it can be seen that ζ plays a significant role in the nature of the solutions."
+
+Research notes (claims, and the sources that support them):
+- The Laplace transform turns a circuit's differential equations into algebraic equations, which is useful for circuits with several nodes and meshes. [1][2][3]
+- In the s-domain a resistor has impedance R, an inductor with no initial current sL, and a capacitor with no initial voltage 1/(sC). [4][5][6]
+- With impedances in place, an LRC circuit is solved exactly like a static circuit. [7]
+- A transfer function is the ratio of a circuit's output to its input in the s-domain. [8]
+- The answer from the algebra is the Laplace transform of the solution, not the solution itself; the inverse transform, using a table, gets back to time. [9][10]
+- An RC circuit's step response can be found either by solving the differential equation or in the s-domain. [11][2]
+- In AC circuits a voltage or current has both a magnitude and a phase angle, so it is treated as a vector. [12]  (from an idea this one builds on)
+- A vector can be written in polar form (magnitude and angle) or in rectangular form (right-angle components). [13]  (from an idea this one builds on)
+- j is defined as the square root of minus one, written j rather than i in electronics because i already means instantaneous current. [14][15]  (from an idea this one builds on)
+- Multiplying by j rotates a vector 90° anticlockwise without changing its length; two imaginary numbers multiplied together give a negative real number. [16][17]  (from an idea this one builds on)
+- The 90° turn from j is the same 90° phase shift that inductors and capacitors make between voltage and current. [18]  (from an idea this one builds on)
+- Rectangular form suits adding (real parts with real parts, imaginary with imaginary); polar form suits multiplying and dividing: multiply or divide the magnitudes, and add or subtract the angles. [19][20]  (from an idea this one builds on)
+- Dividing a voltage by an impedance in polar form gives the current: divide the magnitudes and subtract the angles. [21]  (from an idea this one builds on)
+- Euler's relationship links trigonometric functions to the complex exponential, so a sinusoid can be written as the real part of a unit vector rotating about the origin of the complex plane. [22][23]  (from an idea this one builds on)
+- Impedance is the complex form of resistance: resistance is its real part and reactance the imaginary part; an inductor becomes jωL, a capacitor 1/jωC, and series and parallel impedances combine as resistances do. [24][25][26][27]  (from an idea this one builds on)
+- A capacitor's current is proportional to how quickly its voltage is changing; an inductor's voltage is proportional to how quickly its current is changing. [28][29]  (from an idea this one builds on)
+- The derivative can be read as the slope of the graph at a given moment. [30]  (from an idea this one builds on)
+- Because the slope of a sine wave is a cosine wave, a capacitor's current peaks a quarter-cycle before its voltage, and an inductor's voltage peaks a quarter-cycle before its current. [31][32][33]  (from an idea this one builds on)
+- An inductor's voltage is zero where the current wave is flat at a peak and greatest where the current wave is steepest. [34][35]  (from an idea this one builds on)
+- Opening a switch on an inductive circuit gives a very large self-induced voltage that can spark across the contacts, which is why switched inductive loads include a path, often a diode, for the current. [36][37]  (from an idea this one builds on)
+- The definite integral generalises the area under a curve. [38]  (from an idea this one builds on)
+- A waveform's average over a period is the area under the curve divided by the period. [39]  (from an idea this one builds on)
+- A sine wave's average over a full cycle may be zero, yet it still lights lamps and heats elements. [40]  (from an idea this one builds on)
+- The RMS value is found by squaring the waveform so all values are positive, finding the average, then taking the square root; for a sine wave it is 0.707 of the peak. [41][42]  (from an idea this one builds on)
+- The half-cycle average of a sine wave is 0.637 of the peak. [43]  (from an idea this one builds on)
+- An RMS value gives the same heating as a DC supply of that value; mains voltage ratings are RMS values. [44][45]  (from an idea this one builds on)
+- The energy stored in a capacitor or inductor is the integral of the power over time. [46]  (from an idea this one builds on)
+- A first-order circuit has a resistor and one storage element, an inductor or a capacitor, and is described by a first-order differential equation. [47]  (from an idea this one builds on)
+- For a charging RC circuit, the loop rule with the current as the rate of change of charge gives a differential equation that can be integrated to an exponential. [48][49]  (from an idea this one builds on)
+- An RC circuit is considered fully charged after about five time constants. [50]  (from an idea this one builds on)
+- In an RL circuit a larger inductance slows the rise of current and a larger resistance speeds it up; steady state is reached in about five time constants. [51][52]  (from an idea this one builds on)
+- A series RLC circuit follows a second-order differential equation, with three possible forms of solution. [53]  (from an idea this one builds on)
+- Overdamped: high resistance, two decaying exponentials, no swing. Critically damped: the borderline, closing quickly without oscillating. Underdamped: a decaying sine that rings as the resistor dissipates energy. [54][55][56][57]  (from an idea this one builds on)
+- The damping ratio ζ plays a significant role in the nature of the solutions. [58]  (from an idea this one builds on)
+- AC voltages and currents carry both a size and a phase angle, so each is written as a vector. [12]  (whole topic)
+- A sine wave's average over a full cycle is zero, but its half-cycle average is 0.637 of the peak and its RMS value is 0.707 of the peak. [43][42][40]  (whole topic)
+- Capacitors and inductors respond to how fast voltage or current is changing, which is why they bring calculus into circuits. [28][29]  (whole topic)
+
+WRITING EACH PART
+
+interactive
+- Its form, for a skill idea: a worked example whose inputs he changes while every step of the working recomputes.
+- Never invent probabilities, rates, scores or "shares": a readout needs a real rule that computes it.
+- brief (one sentence, at most 40 words): "The one thing you should see is ___ when you ___.": one visible change at the heart of the idea (not a step towards it), caused by one action. It drives the build. The app shows the whole sentence above the interactive, as what to watch for.
+- title: at most 6 words.
+- controls: one. Add a second only if the idea cannot be seen without it. Each has an id (camelCase) and a label (at most 6 words), and is either
+    numeric: min < max, step dividing the range, value (the opening setting), unit (at most 10 characters, "" if none); an on/off switch is min 0, max 1, step 1 and may start off; or
+    named: options (2-8 names of at most 6 words, in a sensible order; stages or dates in time order become a stepper) and value (the opening option's 0-based index).
+  Open on a realistic case (zero when zero is the real case). Ranges make the effect unmistakable but stay on the side of it the idea is about (past a turning point only when that is the lesson).
+- outputs: 0-3 live readouts { id (camelCase, unlike any control id), label (at most 30 characters), unit (at most 10 characters), decimals (optional) }.
+- whatAmILookingAt (as long as he needs to understand it, and no longer: every sentence teaches, nothing repeated or padded), shown open above the interactive as "What you're looking at": first name each thing drawn ("Water from a 5 m drop hits a wheel's blades"), then the rule in words, step by step from what he can see, each step with its reason in a clause (why it doubles, why it is squared), then any short equation, each symbol named. A worked-out number on the picture (a speed from a drop) is explained here in words, or not drawn.
+- ignores (short, but complete), shown as "What this model ignores": first what the picture would wrongly suggest (a tank drawn empty that never quite empties, time sped up), then what a curious adult may know that it seems to contradict. Textbook-certain only: it has no footnotes. A condition the result needs goes with the result, not here.
+- numbers: every number it shows (each control's opening value, the key results there, every constant, assumed value and date), each { label (with unit, at most 12 words), value, kind, source where cited }: see THE NUMBER RULE.
+- "interactive": null only when nothing at all can be played with (rare).
+
+explain (as long as he needs to understand it, and no longer: every sentence teaches, nothing repeated or padded; no word limit: Dan, 7 Oct, "the limit is: is it enough for me to learn the thing"): it must
+- Open with the overall explanation: the idea in one or two plain sentences he could repeat to a friend, not a list of results. Then teach the one concept that matters most. Point at the picture only where it shows the step you are on, naming its parts as your brief and controls do, never by its shade (dark mode swaps them).
+- Give the why a specialist accepts at this level, one step per sentence, each following from the last with no gap for him to fill, from something he knows or has felt (a full shopping trolley is harder to stop): state in words the rule the interactive computes and show from it why the result behaves as it does. Where this case differs from an earlier one, name what is physically different, so the reason does not equally fit the earlier case.
+- Teach the main claim of "What Dan should come away understanding"; any other point gets its own why, or is left for another idea. Name a teaching model (an ideal case) as one once, with confidence "simplified", and say what real cases lose in one closing sentence rather than hedging each step.
+- Close with a one-sentence takeaway, footnoted when a source supports it and no wider than the places and period its sources describe (unsourced, than the steps above).
+- 2-4 short paragraphs split by a blank line ("\n\n" in the JSON string); **bold** for at most one key rule; no headings, links, HTML or bullet lists (steps in a sequence aside).
+
+analogy (optional)
+- text (a few sentences at most): a comparison to something Dan knows that reproduces the lesson's main result, not only its cause or outcome; from his own work or what he says he knows where one fits (for an electrician, volts × amps = watts), else the one textbooks use. An image the plan or an earlier lesson uses (a dam holding back a lake) keeps the same mapping.
+- breaks (a sentence or two): where it stops being true, specifically and in correct science. Use "analogy": null if no honest analogy helps.
+
+practice (as long as it needs to be usable, and no longer)
+- Steps in order or a checklist ("- " lines, a block of their own); a rule of thumb or two; one worked example with real numbers or a real case; the common mistakes. Other blocks open with a bold label ("**Worked example:**"). Not a skill (history, a concept)? Then how to apply it: what to look for, how to check a claim, how to use it in a decision.
+- Where safety matters, the safe way comes first.
+
+confidence
+- "settled": mainstream and uncontroversial at this level.
+- "simplified": a simplified picture (a teaching model, one cause of several); say what in ignores or the explanation.
+- "contested": experts genuinely disagree about something central here: 2+ views { label: who holds it, text: the view fairly stated in at most 50 words } answering the same question. The explanation says plainly it is debated; the interactive takes no side.
+
+NAMES AND TERMS
+- Name a key term only once the thing is understood, marked [[like this]] in explain the first time: at most 3 new terms, each used again here or in a later idea; a two-word term once both words are explained; meaning what RESEARCH says, not narrowed to this picture.
+- One name for each thing in every part (the one the picture, plan and earlier lessons use), one verb for one event, no word with two meanings; a source's point in your own words, not its vocabulary.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+SOURCES
+- Put [^n] straight after the words its quote supports; split a sentence that adds reasoning the quote lacks. Footnote what he would check, one per sentence; never name a source in a sentence ("your slides say", "(p.16)").
+- Not in RESEARCH: a textbook-standard fact only as "textbooks add that …" (unfootnoted); a picture of why only as "One way to picture it: …"; any other plan detail stays out.
+- "sources" lists exactly the sources you cited, copied from RESEARCH (same n, title, url and quote). No web addresses anywhere else in the lesson.
+
+BEFORE YOU REPLY, CHECK
+- The consequence your brief names, and the cause your why gives for it, can be seen on some setting of the interactive.
+- Every [^n] is a number from RESEARCH, on words its quote supports, and in "sources".
+
+OUTPUT
+Reply with one JSON object only, no commentary, exactly this shape:
+{
+  "iid": "i6",
+  "title": "<lesson title, at most 8 words>",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is … when you ….",
+    "title": "…",
+    "controls": [ { "id": "speed", "label": "…", "min": 0, "max": 100, "step": 5, "value": 20, "unit": "m/s" } ],
+    "outputs": [ { "id": "result", "label": "…", "unit": "…", "decimals": 0 } ],
+    "whatAmILookingAt": "…",
+    "ignores": "…",
+    "numbers": [ { "label": "…", "value": 20, "kind": "control" }, { "label": "…", "value": 9.81, "kind": "constant", "source": 1 } ]
+  },
+  "explain": { "text": "…" },
+  "analogy": { "text": "…", "breaks": "…" },
+  "practice": { "text": "…" },
+  "say": null,
+  "checks": [],
+  "sources": [ { "n": 1, "title": "…", "url": "…", "quote": "…" } ],
+  "confidence": "settled",
+  "contested": null
+}
+When confidence is "contested": "contested": { "views": [ { "label": "…", "text": "…" }, … ] }.

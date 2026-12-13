@@ -1,0 +1,202 @@
+{
+  "iid": "i2",
+  "title": "Network layouts",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is a lost transformer black out no one, while the fault current doubles, when you close the bus-section breaker between the board's two halves.",
+    "title": "One route, two routes, many",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A single-line diagram of an 11 kV feeder, one line for all three phases. A primary substation sits at the left, with a breaker. The feeder runs past four smaller substations in turn, A, B, C and D. Each is a short busbar with a lamp that stays lit while it has supply. A switch picks the layout: radial, ring run open, ring run closed, or interconnected. Each step faults one cable section, marked with a red flash.\n\nOn the radial feeder, a fault between B and C trips the breaker feeding it. The lamps beyond the fault go out, because nothing else can feed C and D. Next, D is joined back to the primary substation, and the feeder becomes a ring. With a breaker at both ends of every section, the same fault opens just those two breakers. A and B are fed one way round, C and D the other way, and every lamp stays lit. With the ring run open at one switch, the same fault darkens the lamps on that half. Switching out the faulty section and closing the open switch lights them again. The interconnected layout adds cross-links between the substations. A fault on any one line leaves every lamp lit.\n\nThe last steps show one board in two halves, joined by a bus-section breaker. Each half has its own 1 MVA transformer of 0.05 per unit, from a stiff supply. A label gives the impedance a fault on the board sees, and a bar shows the fault current. With the bus section open, the impedance is 0.05 per unit. Close it and the two transformers are in parallel. Product over sum gives 0.025 per unit, half as much, so the fault-current bar doubles. Then one transformer fails. With the bus section open, its half of the board goes dark. With it closed, the other transformer carries the whole board. While a value is being asked, it shows a ?.",
+    "ignores": "The supply behind the transformers is taken as stiff, adding no impedance. So opening the bus section halves the fault current exactly. Where both transformers share impedance upstream, the cut is less than half. The lamps show supply on or off, not voltage. Every breaker is drawn opening the right section at once. Which breaker really trips, and how fast, depends on protection settings. The remaining transformer is assumed big enough to carry the whole board. The interconnected layout is drawn small. Real meshed networks are mostly at transmission voltage.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Feeder voltage, in kilovolts",
+        "value": 11,
+        "kind": "assumed"
+      },
+      {
+        "label": "Each transformer's rating and the power base, in MVA",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Each transformer's impedance, in per cent",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Each transformer's impedance, per unit",
+        "value": 0.05,
+        "kind": "computed"
+      },
+      {
+        "label": "Product of the two impedances",
+        "value": 0.0025,
+        "kind": "computed"
+      },
+      {
+        "label": "Sum of the two impedances, per unit",
+        "value": 0.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Both transformers in parallel, per unit",
+        "value": 0.025,
+        "kind": "computed"
+      },
+      {
+        "label": "Impedance ratio, open over closed",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Ring final: R1 + R2 at the midpoint, divisor of r1 + r2",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Ring final midpoint fed one way, divisor of r1 + r2",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Now-you second transformer, per unit",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now-you pair in parallel, per unit",
+        "value": 0.033,
+        "kind": "computed"
+      },
+      {
+        "label": "Now-you: product of 0.05 and 0.1",
+        "value": 0.005,
+        "kind": "computed"
+      },
+      {
+        "label": "Now-you: sum of 0.05 and 0.1",
+        "value": 0.15,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A network's layout is how many routes power has from the source to each load. A radial network gives one route, a ring two, and an interconnected network many. Each extra route can keep supply on through a fault. It also lowers the impedance back to the source, so a fault draws more current.\n\n**1. Radial: one route to each load**\nWhat happens to the loads beyond a cable that fails? Picture an 11 kV feeder running out from a substation. It passes four smaller substations in turn: A, B, C and D. Each has only one route back to the source. That is a [[radial network]].[^1] Say the cable between B and C fails. Its protection trips, and everything beyond the fault loses supply. There is no other way to feed C and D, so they wait for the repair.[^1] Radial feeders are the simplest and cheapest to build and to protect.[^3] A main switchboard feeding each distribution board by one sub-main is radial too.\n\n**2. Ring: two routes, so a faulty section can be cut out**\nWhat if the far end of the feeder came back to the source? Now each substation can be reached two ways round.[^5] That is a [[ring network]]. Put a breaker at each end of every cable section. Say the cable between B and C fails again. The breakers at its two ends open. A and B are still fed one way round, and C and D the other way. Every substation keeps its supply.[^6]\nMany distribution rings are run with one switch left open, the open point. Each half then works like a radial feeder.[^5] After a fault, the faulty section is switched out and the open point closed. Most customers get supply back without waiting for the repair.[^7]\n\n**3. Interconnected: many routes**\nWhat if each substation had three or more routes? That is an [[interconnected network]], also called meshed.[^8] Lose one line and the power flows round the others. So supply can stay on through more faults.[^11] That is why high-voltage transmission networks are interconnected.[^9] Transmission and sub-transmission usually use parallel lines, rings or a mesh.[^10]\n\n**4. More routes, lower impedance, more fault current**\nSo why not mesh everything? You know from testing: the lower the impedance back to the source, the bigger the fault current. Routes in parallel lower that impedance. Say two of the 1 MVA, 0.05 per unit transformers feed one board. Take the supply behind them as adding no impedance of its own.\n1. Put both in parallel, product over sum: Z = (0.05 × 0.05) ÷ (0.05 + 0.05).\n2. Work it out: Z = 0.0025 ÷ 0.1 = 0.025 per unit.\nHalf the impedance means twice the fault current. So meshing raises fault current. It also makes protection more complex and costly.[^12] In one UK 11 kV group, several infeeds pushed the fault current over the design limit.[^16]\nDistance works the other way. Each length of line adds impedance, so fault current falls along a radial feeder.[^13] Zs rises along a final circuit for the same reason.\n\n**5. The trade-off in one switch**\nNow join that board's two halves with a bus-section breaker, one transformer on each half. Should it be closed or open?\nClosed: if one transformer fails, the other carries the whole board. No customer loses supply, as long as it can take the load.[^15]\nOpen: each half has only its own transformer. The impedance doubles, so the fault current falls by up to half.[^14] But a transformer fault now blacks out half the board.[^15]\nSo extra routes buy security of supply, and you pay for it in fault current. Where the fault current is too high for the switchgear, opening a route is one fix.[^14] A ring run open makes a similar trade: one route at a time, and a short wait after a fault.\nNow you: with the bus section closed, say one transformer is 0.05 per unit and the other 0.1. You should get about 0.033 per unit.\n\nThese sums take a stiff supply and two equal transformers. With impedance upstream that both share, opening the switch saves less than half. In the puzzle, the layout sets how big the fault current is. It also decides whether the rest can stay on while one breaker opens. **More routes can keep supply on through a fault, but meshing raises fault current and makes protection more complicated.[^12]**"
+  },
+  "analogy": {
+    "text": "You know this from a ring final circuit. Each socket is fed two ways round the ring. So a broken leg still leaves every socket live. You also know that R1 + R2 at the ring's midpoint is (r1 + r2) ÷ 4. Fed one way only, the same point would be (r1 + r2) ÷ 2. Two routes halve the resistance, so a fault there draws more current. A ring network makes the same trade.",
+    "breaks": "A ring final has one protective device at its origin, and both legs share the load all the time. So a broken leg can go unnoticed until testing finds it. A ring network has breakers or switches on its sections, so just the faulty one is cut out. Many are run with one switch open, so each half is fed one way until someone switches."
+  },
+  "practice": {
+    "text": "- Safety first: closing an open point or a bus-section breaker adds a route, and that raises the fault current. Check the switchgear is rated for the fault current with both routes in. Switch only under your site's authorised switching procedure.\n- On the single-line diagram, trace every route from the source to each board.\n- For each cable and transformer, ask: if this fails, which boards lose supply, and until when?\n- Find the open points. A ring run open behaves like two radial feeders until someone switches.\n- Where two supplies can be joined, work out the impedance with them apart and together. Product over sum gives the together figure.\n\n**Rules of thumb:** One route is cheap and simple to protect, but a fault means a wait for the repair.[^3] Two equal routes in parallel halve the impedance, and at most double the fault current. The further down a radial feeder, the lower the fault current.\n\n**Worked example:** a building's main switchboard has two halves, joined by a bus-section breaker. Each half has its own 1 MVA transformer of 5 %. Take the supply behind them as stiff, and 1 MVA as the base.\n1. With the bus section open, each half sees one transformer: 0.05 per unit.\n2. With it closed, use product over sum: (0.05 × 0.05) ÷ (0.05 + 0.05) = 0.025 per unit.\n3. Compare them: 0.05 ÷ 0.025 = 2. Closing it doubles the fault current.\n4. Lose a transformer with the bus section open: half the board goes dark.\n5. Lose one with it closed: the other carries the board, if it can take the whole load.\nSo closed buys security and costs fault current. Open does the reverse.\n\n**Common mistakes**\n- Thinking a ring always keeps everyone on. Run with an open point, it loses one half until someone switches.\n- Forgetting that an extra route adds fault current. The breakers must still be able to break it.\n- Adding parallel impedances straight. Two routes in parallel give less impedance than either one alone.\n- Assuming opening a route always halves the fault current. Shared impedance upstream makes the cut smaller."
+  },
+  "practiceSkills": [],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "ENA Customer Guide to Electricity Supply — Energy Networks Australia",
+      "url": "https://www.energynetworks.com.au/assets/uploads/ENA-Customer-Guide-to-Electricity-Supply1.pdf",
+      "quote": "Radial systems have a single source of supply, and after a fault, usually require lengthy repairs to be effected before supply can be restored."
+    },
+    {
+      "n": 3,
+      "title": "4 Main Types Of Distribution Feeder Systems To Recognize | EEP",
+      "url": "https://electrical-engineering-portal.com/4-main-types-distribution-feeder-systems",
+      "quote": "Radial feeders are the simplest and least expensive, both to construct and for their protection system."
+    },
+    {
+      "n": 5,
+      "title": "Phase to Phase – Networks for Electricity Distribution, Chapter 2",
+      "url": "https://www.phasetophase.nl/book/book_1_2.html",
+      "quote": "In a ring network, a load point can reach the feeding substation, control station, or switching station via two connections. In distribution networks, ring networks are usually operated radially."
+    },
+    {
+      "n": 6,
+      "title": "4 Main Types Of Distribution Feeder Systems To Recognize | EEP",
+      "url": "https://electrical-engineering-portal.com/4-main-types-distribution-feeder-systems",
+      "quote": "Should a fault occur on a feeder cable at any point around the ring the faulty section may be isolated by the operation of the protecting circuit breakers, at the same time maintaining supply to all substations on the ring."
+    },
+    {
+      "n": 7,
+      "title": "ENA Customer Guide to Electricity Supply — Energy Networks Australia",
+      "url": "https://www.energynetworks.com.au/assets/uploads/ENA-Customer-Guide-to-Electricity-Supply1.pdf",
+      "quote": "Ring systems have more than one source of supply, and after a fault, supply can be restored to most affected customers by switching the network without the need to be affected by the repairs."
+    },
+    {
+      "n": 8,
+      "title": "Phase to Phase – Networks for Electricity Distribution, Chapter 2",
+      "url": "https://www.phasetophase.nl/book/book_1_2.html",
+      "quote": "In a meshed network, a consumption point can reach the feeding substation, control station, or switching station via more than two connections."
+    },
+    {
+      "n": 9,
+      "title": "Planning and operation of LV distribution networks: a comprehensive review - Al‐Jaafreh - 2019 - IET Energy Systems Integration - Wiley Online Library",
+      "url": "https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/iet-esi.2019.0013",
+      "quote": "Interconnected network topology is adopted in HV transmission networks to provide a secure power supply in the event of an outage, as there are multiple paths to transmit electrical power."
+    },
+    {
+      "n": 10,
+      "title": "4 Main Types Of Distribution Feeder Systems To Recognize | EEP",
+      "url": "https://electrical-engineering-portal.com/4-main-types-distribution-feeder-systems",
+      "quote": "In transmission and sub-transmission systems, usually parallel, ring or interconnected (mesh) feeder systems are used. This ensures that alternative supply can be made to customers in the event of failure of a transmission line or element."
+    },
+    {
+      "n": 11,
+      "title": "Meshing Radial Networks at 11kV - Aston Publications Explorer",
+      "url": "https://publications.aston.ac.uk/id/eprint/25156/1/Meshing_Radial_Networks_at_11kV.pdf",
+      "quote": "A meshed network will aggregate variations in both load and generation, and can increase reliability by providing multiple routes from supply to the load points."
+    },
+    {
+      "n": 12,
+      "title": "Meshing Radial Networks at 11kV - Aston Publications Explorer",
+      "url": "https://publications.aston.ac.uk/id/eprint/25156/1/Meshing_Radial_Networks_at_11kV.pdf",
+      "quote": "The main drawbacks are that fault levels are increased, and protection arrangements are more complicated and costly."
+    },
+    {
+      "n": 13,
+      "title": "Meshing Radial Networks at 11kV - Aston Publications Explorer",
+      "url": "https://publications.aston.ac.uk/id/eprint/25156/1/Meshing_Radial_Networks_at_11kV.pdf",
+      "quote": "The fault level and voltages monotonically decrease along the feeder as the distance increases from the substation."
+    },
+    {
+      "n": 14,
+      "title": "GUIDELINES FOR THE SUBMISSION OF THE FINAL PAPER",
+      "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/2033",
+      "quote": "a solution is to open that bus-section circuit breaker; if the transformers and upstream network have the same impedance, this significantly increases the system impedance and reduces the fault level (up to 50% reduction)."
+    },
+    {
+      "n": 15,
+      "title": "GUIDELINES FOR THE SUBMISSION OF THE FINAL PAPER",
+      "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/2033",
+      "quote": "This action does significantly reduce the security of supply to customers as half of the substation’s customers will now lose supply in the event of a transformer fault, where previously no customers would have been affected."
+    },
+    {
+      "n": 16,
+      "title": "SPM 11kV Network Group Fault Level Mitigation — SP Energy Networks",
+      "url": "https://www.spenergynetworks.co.uk/userfiles/file/ED2-LRE-SPM-007-CV3-EJP%20-%20SPM%2011kV%20Network%20Group%20Fault%20Level%20Mitigation%20-%20Issue%202.pdf",
+      "quote": "As observed in Table 2-2, the intact fault levels exceedances are due to the multiple infeeds in the group."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "i3",
+  "rounds": [
+    {
+      "draft": 1,
+      "checkedAgainst": [
+        "the seven faults (RUNBOOK section 3)",
+        "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+        "brief.md lesson 3: what circuit simulation (SPICE, Simulink) does and why it catches faults early; a model of a circuit from earlier modules checked against hand calculation",
+        "WRITE.md: Plain words (Dan, 12 Dec), format steps, 3 to 6 numbered parts of about 120 words, practiceSkills [], one step control, outputs []",
+        "CLAUDE.md How to explain; the VIR triangle in the practice example (cover I, then cover V)",
+        "Module 6 i3 (nodal analysis on the 28 V charger, 24 V battery and 5 Ω load, node A, conductances): built on and referred back to, not re-taught",
+        "i1 and i2 (final): calculation pack term kept; a new analogy (sat-nav, not the car park or the plumber)",
+        "caller's note: no page says a matching simulation does not prove the built circuit, so that point is plain reasoning, unfootnoted; footnotes only on 'a simulator solves the model it is given' and 'prototypes still teach practical things'",
+        "validator: ok, no problems, no warnings"
+      ],
+      "faults": [
+        {
+          "fault": "false absolute",
+          "where": "opening paragraph and part 4",
+          "finding": "'So a mistake shows on screen' claims every mistake shows; 'see the result in seconds' is not true of every simulation.",
+          "fix": "'So you can catch mistakes on screen'; 'Change a value and run it again, far quicker than rebuilding.'"
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 4 (the virtual short)",
+          "finding": "'Node A falls to almost 0 V' and 'the charger drives 56 A' with no reason.",
+          "fix": "'It joins node A to the bottom rail, so node A falls to almost 0 V. The charger's 28 V now sits across its 0.5 Ω, so it drives 28 ÷ 0.5 = 56 A.'"
+        },
+        {
+          "fault": "qualifier dropped from a quote",
+          "where": "explain part 1",
+          "finding": "SPICE was given as a general circuit simulator; the quote says a general-purpose analogue electronic circuit simulator. Simulink was said to do 'the same job', which the quote does not say.",
+          "fix": "'a general-purpose simulator for electronic circuits'; 'For whole systems, engineers use tools such as Simulink. It lets you design and simulate a system before you move to hardware.'"
+        },
+        {
+          "fault": "plain words: sentences over 20 words",
+          "where": "takeaway (21) and brief (21)",
+          "finding": "Both just over the limit; the takeaway's 'whether you gave it the right one' overclaims what a hand check can show.",
+          "fix": "Takeaway: 'A simulator solves the model you give it, so check its answer by hand before you trust it.' Brief: 'the simulator's answer move away from yours when you change the model's load' (20 words)."
+        },
+        {
+          "fault": "part too long",
+          "where": "explain part 5 (137 counted tokens)",
+          "finding": "Repeated the disagreement in two sentences.",
+          "fix": "'One of them is wrong, so find which before you trust either.'"
+        },
+        {
+          "fault": "skipped step in the practice example",
+          "where": "practice worked example, step 3",
+          "finding": "V = 20 × 0.2 used 0.2 Ω without saying it is the two cores together, and skipped the VIR triangle reading.",
+          "fix": "'The two cores together have 0.2 Ω. Cover V: I and R sit side by side, so multiply.'"
+        }
+      ],
+      "kept": [
+        "The mechanism drawn and driven: the netlist's load value on a slider; at 5 Ω the simulator and the hand column agree (the setting where the cause gives no effect), elsewhere they part (26.5 V at 50 Ω, 20 V at 1 Ω).",
+        "Hand check as six imperative steps, the balance rewritten after each step, giving 25 V, 6 A, 1 A charging and 5 A, matching Module 6.",
+        "Virtual fault: about 80 A in the model, with the plain reason a real battery would draw far more, which teaches 'it solves the model you give it'.",
+        "The point that a match does not prove the built circuit is plain reasoning, unfootnoted ('The model is still only what you typed ... the real installation must still be proved by testing'), as the caller asked."
+      ]
+    },
+    {
+      "draft": 2,
+      "faults": [
+        {
+          "fault": "plain words and unexplained numbers",
+          "where": "explain parts 2 and 4",
+          "finding": "'with number-crunching' is slangy; the 2, 1 and 0.2 in the balance appeared with no reminder they are conductances; 'the 0 V rail' named the bottom rail differently from the picture; 'a real battery has far less resistance' stated as always.",
+          "fix": "'only by computer'; 'Each resistance became a conductance: 2 S, 1 S and 0.2 S'; 'the bottom rail'; 'usually has far less resistance'."
+        }
+      ]
+    },
+    {
+      "draft": 3,
+      "result": "validator ok, no problems or warnings; no sentence over 20 words. Copied to i3.lesson.json."
+    }
+  ]
+}

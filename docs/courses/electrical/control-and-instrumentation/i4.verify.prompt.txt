@@ -1,0 +1,653 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Control systems and instrumentation
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i4 "How a loop responds" — A step response shows how fast a loop rises, how far it overshoots, when it settles and what error stays. [process]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i5 PID control — A PID controller acts on the error now, the error so far and how fast the error is changing.
+- i6 Tuning a loop — Ziegler-Nichols is a rule of thumb that sets the three PID gains from one simple test on the loop.
+- i7 PLCs — A PLC, a plant's programmable controller, repeats one scan: read the inputs, solve the ladder rungs in order, set the outputs.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The rise time, Tr, is the amount of time required for the signal to go from 10% of its final value to 90% of its final value."
+[R2] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The overshoot, Mp, is the percentage of the final value by which the signal initially rises above the final value."
+[R3] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The settling time, Ts, is the amount of time required for the signal to stay within 5% of its final value for all future times."
+[R4] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The steady state value, yss, of a step response is the final level of the output, assuming it converges."
+[R5] 2.04A Lecture Notes – Lecture 10 — MIT OpenCourseWare — https://ocw.mit.edu/courses/2-04a-systems-and-controls-spring-2013/e1a7408acfaa5b79f0b3147e84d93bdd_MIT2_04AS13_Lecture10.pdf
+    "Unit step input: Steady-state error = unit step – output as t→∞"
+[R6] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "In the absence of a feedforward term, the output never reaches the reference, and hence we are left with nonzero steady-state error."
+[R7] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The settling time is also sometimes defined as reaching 1% or 2% of the final value (see Exercise 5)."
+[R8] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "The Bode plot describes the output response of a frequency-dependent system for a sine wave input. It is a combination of a Bode magnitude plot and Bode phase plot."
+[R9] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "A Bode magnitude plot is a graph of log magnitude against log frequency."
+[R10] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "A Bode phase plot is a graph of phase against log frequency, usually used in conjunction with the magnitude plot, to evaluate how much a frequency will be phase-shifted."
+[R11] Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials — https://www.electronics-tutorials.ws/filter/filter_2.html
+    "The Bode Plot shows the Frequency Response of the filter to be nearly flat for low frequencies and all of the input signal is passed directly to the output"
+[R12] Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials — https://www.electronics-tutorials.ws/filter/filter_2.html
+    "After this cut-off frequency point the response of the circuit decreases to zero at a slope of -20dB/ Decade or (-6dB/Octave) “roll-off”."
+[R13] Control Tutorials for MATLAB and Simulink - Introduction: Frequency Domain Methods for Controller Design — University of Michigan — https://ctms.engin.umich.edu/CTMS?example=Introduction&section=ControlFrequency
+    "The gain margin is defined as the change in open-loop gain required to make the closed-loop system unstable."
+[R14] Control Tutorials for MATLAB and Simulink - Introduction: Frequency Domain Methods for Controller Design — University of Michigan — https://ctms.engin.umich.edu/CTMS?example=Introduction&section=ControlFrequency
+    "The phase margin is defined as the change in open-loop phase shift required to make the closed-loop system unstable."
+[R15] Gain and phase margins — MIT OpenCourseWare (2.004) — https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/8c15f4312a7b9030915dfd84710aa644_lecture32.pdf
+    "A system is stable if the gain and phase margins are both positive"
+[R16] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The system becomes unstable for kp = 8."
+[R17] EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley — https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf
+    "Has poor sensitivity to disturbances, i.e., it cannot compensate for disturbances that add at the input nor output of the plant"
+[R18] EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley — https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf
+    "Motor voltage speed control (input: voltage, output: speed)"
+[R19] EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley — https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf
+    "Corrects for disturbances by gathering measurements, feeding measurements back through a feedback (FB) path, and comparing measurements to previous and future inputs"
+[R20] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+[R21] Transient Response, Stability and Steady-State Values – Control Systems — University of Kansas — https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error
+    "C(s) (1+ G (s) H (s)) = G (s)R(s)"
+[R22] Lecture 13 Feedback: static and dynamic — Stanford — https://web.stanford.edu/class/ee102/lectures/feedback.pdf
+    "is called the closed-loop system gain ( A is called open-loop system gain)"
+[R23] Transient Response, Stability and Steady-State Values – Control Systems — University of Kansas — https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error
+    "Inner loops should be solved first."
+[R24] Feedback Systems — Caltech Computing + Mathematical Sciences — http://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-principles_24Jul2020.pdf
+    "A comparison with equation (2.6) shows that negative feedback with gain k reduces the sensitivity to gain variations by a factor of k+1."
+[R25] Feedback Systems — Caltech Computing + Mathematical Sciences — http://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-principles_24Jul2020.pdf
+    "Combining these three sets of analyses, we see that negative feedback increases the range of linearity of the system, decreases the sensitivity of the system to parameter uncertainty, and attenuates load disturbances."
+[R26] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The setpoint can be thought of as WHERE I WANT TO BE and the feedback can be thought of as WHERE I REALLY AM."
+[R27] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The difference between the setpoint and feedback is called the error (ε). The job of the controller is to eliminate the error."
+[R28] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The system attempts to maintain a constant velocity in the presence of disturbances primarily caused by changes in the slope of a road."
+[R29] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "In our example at the beginning, the disturbance to the cruise control regulation was any hill (or valley) that may be encountered on the road the car is traveling."
+[R30] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+Notes (claims, and the sources that support them):
+- A step response is described by rise time (10% to 90% of final value), overshoot (percentage above the final value), settling time (time to stay within 5% of final value) and steady-state value. [R1][R2][R3][R4]
+- Steady-state error for a step is the step minus the output as time goes to infinity; with proportional control alone and no feedforward the output never reaches the reference. [R5][R6]
+- Settling time is commonly taken as staying within 5% of the final value, but is also defined as reaching 1% or 2% of the final value. [R3][R7]
+- A Bode plot describes the output of a frequency-dependent system for a sine-wave input as two graphs: magnitude against log frequency and phase against log frequency. [R8][R9][R10]
+- A first-order low-pass filter's Bode plot is flat at low frequencies, with a gain of nearly 1, until the cutoff, after which gain falls at 20 dB per decade. [R11][R12]
+- Gain margin is the change in open-loop gain that makes the closed loop unstable, and phase margin is the change in open-loop phase shift that does so. [R13][R14]
+- A system is stable if both its gain margin and its phase margin are positive. [R15]
+- In a worked proportional-only example the loop becomes unstable at kp = 8, and without a feedforward term the output never reaches the reference. [R16][R6]
+- An open-loop system has poor sensitivity to disturbances: it cannot compensate for disturbances added at the plant's input or output. A motor speed set by voltage alone is an open-loop example. [R17][R18]  (from an idea this one builds on)
+- A closed-loop system measures its output, feeds the measurement back, and corrects for disturbances; cruise control is the standard example. [R19][R20]  (from an idea this one builds on)
+- For a loop with forward block G and feedback block H, the algebra C = G(R − CH) gives C(1 + GH) = G·R, so the closed-loop transfer function is G ÷ (1 + GH). [R21][R22]  (from an idea this one builds on)
+- When reducing block diagrams, inner loops are solved first. [R23]  (from an idea this one builds on)
+- In Caltech's worked example, negative feedback with gain k reduces the sensitivity of the output to gain variations by a factor of k + 1. [R24]  (from an idea this one builds on)
+- Negative feedback also widens the range over which a system behaves linearly and reduces the effect of load disturbances. [R25]  (from an idea this one builds on)
+- A control loop compares where you want to be (the setpoint) with where you are (the measured feedback). The difference is the error, and the controller's job is to remove it. [R26][R27]  (whole topic)
+- A car's cruise control is a feedback system: it measures the car's speed and adjusts the throttle to hold a constant speed against disturbances such as changes in the slope of the road. [R28][R20][R29]  (whole topic)
+- The 4–20 mA current loop is perhaps the most common analog standard in industry for sending sensor data from the field to a PLC. [R30]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i4",
+ "title": "How a loop responds to a step",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is bigger swings and a smaller error as you raise the gain.",
+  "title": "A speed loop's step response",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Next.\n\nThe picture is a speed loop on a motor drive. The graph shows the motor's speed against time, over 20 s. At time zero, the setpoint jumps from 0 to 1500 rpm. A dashed line marks it.\n\nThe controller works out the error: the setpoint minus the speed. It multiplies the error by its gain. It sends the result to the drive as a speed demand. The Gain slider runs from 0.5 to 8, opening on 2.\n\nIn this model, the speed follows the demand through three equal lags in a row. Each lag is like a capacitor charging through a resistor. Its time constant is 1.1 s, chosen for the example. So the speed starts slowly, then climbs. A steady demand gives an equal steady speed.\n\nSo the speed settles where it equals the demand: final value = 1500 × K ÷ (1 + K), with K the gain. At a gain of 2, it settles at 1000 rpm, and 500 rpm of error stays.\n\nOn some steps, marks appear on the curve. They show 10% and 90% of the final value, and the peak. A band shows 5% either side of the final value. At a gain of 2, the speed passes 100 rpm at about 0.75 s. It passes 900 rpm at about 2.25 s. So the rise time is about 1.5 s. It peaks near 1300 rpm, 30% past 1000 rpm. It stays inside 950 to 1050 rpm from about 8 s.\n\nRaise the gain, and the speed rises faster and settles closer to 1500 rpm. But it swings further and takes longer to settle. At a gain of 4, it settles at 1200 rpm, after peaking 54% above that. It rises in about 1.1 s, and takes about 16 s to settle. At a gain of 8, it swings about once every 4 s, and the swings never die away.",
+  "ignores": "Three equal 1.1 s lags are a teaching model, not a measured drive and motor. The drive here has no limit on speed, torque or current, so nothing caps the peaks. A real drive would. There is no load change and no noise on the speed reading. The controller uses gain alone. Real loops often add integral action, which removes the steady error. The graph shows no Bode plot. The explanation reads one in words.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Setpoint before the jump, in rpm",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Setpoint after the jump, in rpm",
+    "value": 1500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Graph's time axis, in s",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Gain slider, lowest",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Gain slider, highest",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Gain, opening setting",
+    "value": 2,
+    "kind": "control"
+   },
+   {
+    "label": "Number of equal lags in the model",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Each lag's time constant, in s",
+    "value": 1.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Rise time starts at, % of final value",
+    "value": 10,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Rise time ends at, % of final value",
+    "value": 90,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Settling band, % of final value",
+    "value": 5,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Tighter settling band, %",
+    "value": 2,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Tightest settling band, %",
+    "value": 1,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Final speed at gain 2, in rpm",
+    "value": 1000,
+    "kind": "computed"
+   },
+   {
+    "label": "Steady-state error at gain 2, in rpm",
+    "value": 500,
+    "kind": "computed"
+   },
+   {
+    "label": "10% of the final value at gain 2, in rpm",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "90% of the final value at gain 2, in rpm",
+    "value": 900,
+    "kind": "computed"
+   },
+   {
+    "label": "Time to pass 100 rpm at gain 2, about, in s",
+    "value": 0.75,
+    "kind": "computed"
+   },
+   {
+    "label": "Time to pass 900 rpm at gain 2, about, in s",
+    "value": 2.25,
+    "kind": "computed"
+   },
+   {
+    "label": "Rise time at gain 2, about, in s",
+    "value": 1.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Peak speed at gain 2, about, in rpm",
+    "value": 1300,
+    "kind": "computed"
+   },
+   {
+    "label": "Peak minus final at gain 2, in rpm",
+    "value": 300,
+    "kind": "computed"
+   },
+   {
+    "label": "Overshoot at gain 2, in %",
+    "value": 30,
+    "kind": "computed"
+   },
+   {
+    "label": "Peak minus final over final at gain 2",
+    "value": 0.3,
+    "kind": "computed"
+   },
+   {
+    "label": "1500 times the gain of 2",
+    "value": 3000,
+    "kind": "computed"
+   },
+   {
+    "label": "1 plus the gain of 2",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Fed-back fraction H, the speed fed back as it is",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Half-width of the 5% band at gain 2, in rpm",
+    "value": 50,
+    "kind": "computed"
+   },
+   {
+    "label": "Bottom of the 5% band at gain 2, in rpm",
+    "value": 950,
+    "kind": "computed"
+   },
+   {
+    "label": "Top of the 5% band at gain 2, in rpm",
+    "value": 1050,
+    "kind": "computed"
+   },
+   {
+    "label": "Settling time at gain 2, about, in s",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Gain in the second example",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Final speed at gain 4, in rpm",
+    "value": 1200,
+    "kind": "computed"
+   },
+   {
+    "label": "Overshoot at gain 4, in %",
+    "value": 54,
+    "kind": "computed"
+   },
+   {
+    "label": "Rise time at gain 4, about, in s",
+    "value": 1.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Settling time at gain 4, about, in s",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: gain",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now you: 1500 times 5",
+    "value": 7500,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: 1 plus the gain",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: final speed at gain 5, in rpm",
+    "value": 1250,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: error at gain 5, in rpm",
+    "value": 250,
+    "kind": "computed"
+   },
+   {
+    "label": "Half a cycle, in degrees",
+    "value": 180,
+    "kind": "constant"
+   },
+   {
+    "label": "Log scale marks, an example",
+    "value": "1, 10, 100, 1000",
+    "kind": "assumed"
+   },
+   {
+    "label": "Low-pass filter's fall above cut-off, dB per decade",
+    "value": 20,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Frequency ratio in one decade",
+    "value": 10,
+    "kind": "constant"
+   },
+   {
+    "label": "Size after a tenfold rise above cut-off, fraction",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Gain at which this loop becomes unstable",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Time for one swing at the edge, about, in s",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Each lag shrinks the swing there by, times",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "All three lags shrink it by, times",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Gain margin at gain 2, times",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: starting pressure, in bar",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: new setpoint, in bar",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: pressure at 0.5 s, in bar",
+    "value": 2.2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: pressure at 2.0 s, in bar",
+    "value": 3.8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: time of the 10% mark, in s",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: time of the 90% mark, in s",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: peak pressure, in bar",
+    "value": 4.3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: final pressure, in bar",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: band bottom, in bar",
+    "value": 3.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: band top, in bar",
+    "value": 4.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: settling time, in s",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: change in pressure, in bar",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: 10% of the change, in bar",
+    "value": 0.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: 90% of the change, in bar",
+    "value": 1.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: rise time, in s",
+    "value": 1.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: peak minus final, in bar",
+    "value": 0.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: overshoot, in %",
+    "value": 15,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: half-width of the band, in bar",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: steady-state error, in bar",
+    "value": 0,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "Jump a loop's setpoint, and the measured value does not jump with it. It climbs, may swing past, then settles, sometimes short of the setpoint. That curve is the loop's [[step response]]. Four numbers describe it: how fast it rises, how far it swings past, when it settles, and what error stays.\n\n**1. A step test: jump the setpoint and watch**\nHow do you tell how well a loop works? Make a step: jump its setpoint in one go, and watch the measured value.\nTake a speed loop on a motor drive, and jump its setpoint from 0 to 1500 rpm. The error is the setpoint minus the measured speed. The controller works to remove it.[^5] The speed does not jump with the setpoint, because the motor and its load take time to speed up.\nIn the model here, the speed follows the drive's demand through three equal lags in a row. Each is like a capacitor charging through a resistor. Its time constant is 1.1 s, chosen for the example. So the speed starts slowly, then climbs.\nIts curve can climb smoothly, like that capacitor. Or it can shoot past and ring, like an RLC circuit with little damping.\n\n**2. Four numbers that describe the curve**\nWhat do you read off the curve?\nRise time is how long it takes to go from 10% to 90% of its final value.[^1] It tells you how quickly the loop responds.\nOvershoot is how far it first goes past its final value, as a percentage of the final value.[^6] So overshoot = (peak − final) ÷ final × 100.\nSettling time is how long it takes to get within 5% of its final value and stay there.[^2] It is sometimes taken as 2% or 1% instead.[^3]\nThe final value is where it ends up, if it settles.[^7] The [[steady-state error]] is the setpoint minus the final value.[^8]\nThe first three are measured against the final value, not the setpoint.\n\n**3. Worked example: read the speed loop's step response**\nSay the setpoint jumps from 0 to 1500 rpm. The speed climbs, peaks at about 1300 rpm, and settles at 1000 rpm.\n1. Find 10% and 90% of the final value: 0.1 × 1000 = 100 rpm, and 0.9 × 1000 = 900 rpm.\n2. Read the times off the graph: 100 rpm at about 0.75 s, and 900 rpm at about 2.25 s.\n3. Subtract: rise time = 2.25 − 0.75 = 1.5 s.\n4. Put the numbers in the overshoot rule: overshoot = (1300 − 1000) ÷ 1000 × 100.\n5. Subtract: overshoot = 300 ÷ 1000 × 100.\n6. Work it out: overshoot = 0.3 × 100 = 30%.\n7. Find the 5% band: 5% of 1000 is 50 rpm, so 950 to 1050 rpm.\n8. Read when it stays inside: from about 8 s. That is the settling time.\nSo the speed swings 30% past its final value. Yet it never reaches the setpoint.\n\n**4. Why some error stays**\nThe fourth number is the error that stays: 1500 − 1000 = 500 rpm. Why does it stay?\nHere the controller just multiplies the error by a fixed number, its gain. It sends the result to the drive as a speed demand. In this model, a steady demand gives an equal steady speed. So to hold 1000 rpm, the demand must be 1000 rpm. With a gain of 2, that needs an error of 500 rpm, because 2 × 500 = 1000. So some error has to stay.[^9]\nThe closed-loop rule, G ÷ (1 + GH), gives it in one line.[^10] Once settled, G is just the gain, K. H is 1, because the speed is fed back as it is.\nThe rule to remember: final value = setpoint × K ÷ (1 + K). Read it as: the final value equals the setpoint times K, over 1 plus K.\nHere: 1500 × 2 ÷ 3 = 3000 ÷ 3 = 1000 rpm.\nNow you: try a gain of 5. You should get 1500 × 5 ÷ 6 = 7500 ÷ 6 = 1250 rpm, so 250 rpm of error.\n\n**5. More gain: faster, but it swings more**\nWhat does turning up the gain do? The error shrinks, and the speed rises faster. But it swings further past and takes longer to settle. At a gain of 4, it settles closer, at 1200 rpm. But it overshoots by 54% and takes about 16 s to settle.\nKeep going, and this loop becomes unstable at a gain of 8.[^11] There the swings never die away. Above 8, they grow.\nWhy? Each correction goes round the loop and comes back late. At one frequency, the three lags delay it by half a cycle. Here that is about one swing every 4 s. So each correction pushes the speed the way it is already going. There, each lag also halves the swing, so the three make it 8 times smaller. A gain of 8 makes up for that exactly. So each swing comes back as big as it left.\n\n**6. Gain and phase: a Bode plot in words**\nWobble a loop's input as a steady sine wave, and a sine wave comes out. Its size changes: the gain says how many times bigger it is. It also arrives late, like a lagging current in AC. That delay is the phase lag, in degrees.\nA [[Bode plot]] draws the gain and the phase against frequency, as two graphs.[^12] Frequency runs along a log scale, such as 1, 10, 100, 1000.[^13]\nTake one RC low-pass filter, like each lag here. Slow waves pass at nearly full size.[^14] Above the cut-off frequency, the gain falls 20 dB per decade.[^4] That means ten times the frequency gives a tenth of the size.\nGain margin is how much more gain would make a loop unstable.[^15] At a gain of 2, it is 8 ÷ 2 = 4 times. Phase margin is how much more lag would do it.[^16] A loop is stable when both are positive.[^17]\nReal loops add limits, noise and changing loads, so their curves are less tidy.\n\n**A step response shows how fast a loop rises, how far it overshoots, when it settles and what error stays.**"
+ },
+ "analogy": {
+  "text": "Think of a shower with a long pipe from the boiler. The water feels cold, so you turn the mixer towards hot. The hotter water takes a few seconds to reach you. Turn it hard, and you overshoot into too hot, then back to too cold. Turn it gently, and you creep up to a good temperature, but slowly. The pipe is the loop's lag. How hard you turn is its gain.",
+  "breaks": "You learn the delay and wait for the water to arrive. A gain-only controller cannot wait. It acts on the error it sees now. You also keep turning until the water feels right, so no error stays. A gain-only loop settles short of its setpoint."
+ },
+ "practice": {
+  "text": "**Before a step test on a live plant**, agree it with whoever runs the plant. Use a small step that stays inside safe limits. Be ready to put the loop back to manual.\n- Put the measured value and the setpoint on a trend, a live graph against time.\n- Wait until the loop is steady.\n- Step the setpoint by a small, round amount. Let the trend run until it settles.\n- If it started from a steady value, work with the change from that value.\n- Find the final value. Mark 10% and 90% of the change, and read the rise time between them.\n- Read the peak. Overshoot = (peak − final) ÷ change × 100.\n- Draw a band of 5% of the change around the final value. Settling time is when it enters the band and stays.\n- Steady-state error = setpoint − final value.\n\n**Rules of thumb:** more gain usually gives a faster rise and less error, but more overshoot and longer settling. Swings that never die away mean the loop is on the edge of going unstable. Say which band you used, 5% or 2%, when you compare two loops.\n\n**Worked example:** a pump's pressure loop holds a pipe at 2.0 bar. You step the setpoint to 4.0 bar. Say the trend shows 2.2 bar at 0.5 s, 3.8 bar at 2.0 s and a peak of 4.3 bar. It settles at 4.0 bar, inside 3.9 to 4.1 bar from 6.0 s. These are example readings.\n1. Find the change: 4.0 − 2.0 = 2.0 bar.\n2. Find 10% and 90% of the change: 0.2 bar and 1.8 bar. So the marks sit at 2.2 bar and 3.8 bar.\n3. Read the rise time: 2.0 − 0.5 = 1.5 s.\n4. Work out the overshoot: (4.3 − 4.0) ÷ 2.0 × 100 = 0.3 ÷ 2.0 × 100 = 15%.\n5. Find the band: 5% of 2.0 bar is 0.1 bar, so 3.9 to 4.1 bar. The settling time is 6.0 s.\n6. Find the error: 4.0 − 4.0 = 0 bar. This loop leaves no steady error.\n\n**Common mistakes**\n- Measuring overshoot against the setpoint. Measure it against the final value. A loop can overshoot its final value and still never reach the setpoint.\n- Starting the rise time at the moment of the step. On this measure it starts at 10%.\n- Calling it settled the first time it touches the band. It has to stay inside.\n- Measuring from zero after a step from a steady level. Measure from where it started, and work with the change.\n- Turning up the gain to kill the error. The swings grow, and too much gain makes the loop unstable."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Feedback Systems: An Introduction for Scientists and Engineers — Caltech",
+   "url": "http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf",
+   "quote": "The rise time, Tr, is the amount of time required for the signal to go from 10% of its final value to 90% of its final value."
+  },
+  {
+   "n": 2,
+   "title": "Feedback Systems: An Introduction for Scientists and Engineers — Caltech",
+   "url": "http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf",
+   "quote": "The settling time, Ts, is the amount of time required for the signal to stay within 5% of its final value for all future times."
+  },
+  {
+   "n": 3,
+   "title": "Feedback Systems: An Introduction for Scientists and Engineers — Caltech",
+   "url": "http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf",
+   "quote": "The settling time is also sometimes defined as reaching 1% or 2% of the final value (see Exercise 5)."
+  },
+  {
+   "n": 4,
+   "title": "Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials",
+   "url": "https://www.electronics-tutorials.ws/filter/filter_2.html",
+   "quote": "After this cut-off frequency point the response of the circuit decreases to zero at a slope of -20dB/ Decade or (-6dB/Octave) “roll-off”."
+  },
+  {
+   "n": 5,
+   "title": "Application Note - Introduction to PID Control — Yaskawa",
+   "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf",
+   "quote": "The difference between the setpoint and feedback is called the error (ε). The job of the controller is to eliminate the error."
+  },
+  {
+   "n": 6,
+   "title": "Feedback Systems: An Introduction for Scientists and Engineers — Caltech",
+   "url": "http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf",
+   "quote": "The overshoot, Mp, is the percentage of the final value by which the signal initially rises above the final value."
+  },
+  {
+   "n": 7,
+   "title": "Feedback Systems: An Introduction for Scientists and Engineers — Caltech",
+   "url": "http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf",
+   "quote": "The steady state value, yss, of a step response is the final level of the output, assuming it converges."
+  },
+  {
+   "n": 8,
+   "title": "2.04A Lecture Notes – Lecture 10 — MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/2-04a-systems-and-controls-spring-2013/e1a7408acfaa5b79f0b3147e84d93bdd_MIT2_04AS13_Lecture10.pdf",
+   "quote": "Unit step input: Steady-state error = unit step – output as t→∞"
+  },
+  {
+   "n": 9,
+   "title": "Feedback Systems - Caltech Computing + Mathematical Sciences",
+   "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf",
+   "quote": "In the absence of a feedforward term, the output never reaches the reference, and hence we are left with nonzero steady-state error."
+  },
+  {
+   "n": 10,
+   "title": "Transient Response, Stability and Steady-State Values – Control Systems — University of Kansas",
+   "url": "https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error",
+   "quote": "C(s) (1+ G (s) H (s)) = G (s)R(s)"
+  },
+  {
+   "n": 11,
+   "title": "Feedback Systems - Caltech Computing + Mathematical Sciences",
+   "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf",
+   "quote": "The system becomes unstable for kp = 8."
+  },
+  {
+   "n": 12,
+   "title": "Bode Plot — Microchip",
+   "url": "https://skills.microchip.com/introduction-to-operational-amplifiers/691764",
+   "quote": "The Bode plot describes the output response of a frequency-dependent system for a sine wave input. It is a combination of a Bode magnitude plot and Bode phase plot."
+  },
+  {
+   "n": 13,
+   "title": "Bode Plot — Microchip",
+   "url": "https://skills.microchip.com/introduction-to-operational-amplifiers/691764",
+   "quote": "A Bode magnitude plot is a graph of log magnitude against log frequency."
+  },
+  {
+   "n": 14,
+   "title": "Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials",
+   "url": "https://www.electronics-tutorials.ws/filter/filter_2.html",
+   "quote": "The Bode Plot shows the Frequency Response of the filter to be nearly flat for low frequencies and all of the input signal is passed directly to the output"
+  },
+  {
+   "n": 15,
+   "title": "Control Tutorials for MATLAB and Simulink - Introduction: Frequency Domain Methods for Controller Design — University of Michigan",
+   "url": "https://ctms.engin.umich.edu/CTMS?example=Introduction&section=ControlFrequency",
+   "quote": "The gain margin is defined as the change in open-loop gain required to make the closed-loop system unstable."
+  },
+  {
+   "n": 16,
+   "title": "Control Tutorials for MATLAB and Simulink - Introduction: Frequency Domain Methods for Controller Design — University of Michigan",
+   "url": "https://ctms.engin.umich.edu/CTMS?example=Introduction&section=ControlFrequency",
+   "quote": "The phase margin is defined as the change in open-loop phase shift required to make the closed-loop system unstable."
+  },
+  {
+   "n": 17,
+   "title": "Gain and phase margins — MIT OpenCourseWare (2.004)",
+   "url": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/8c15f4312a7b9030915dfd84710aa644_lecture32.pdf",
+   "quote": "A system is stable if the gain and phase margins are both positive"
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

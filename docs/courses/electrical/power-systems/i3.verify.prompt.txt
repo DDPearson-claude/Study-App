@@ -1,0 +1,582 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Electrical power systems and distribution
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i3 "Fault currents" — A balanced three-phase fault draws the supply voltage divided by the impedance back to the source, and uneven faults are studied as balanced parts. [quantity]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i4 Switchgear and arcs — Opening a breaker under fault draws an arc, and its breaking capacity must be at least the fault current the system could deliver.
+- i5 Protection and discrimination — An overcurrent relay trips sooner the bigger the current, and discrimination means only the breaker nearest the fault opens.
+- i6 Grading — Moving each relay's curve with its time multiplier, and leaving a margin between curves on a log-log plot, makes upstream devices slower than downstream ones.
+- i7 Earthing systems — The earthing arrangement, TN-S, TN-C-S, TT or IT, decides how large the first earth fault current is and whether supply must be cut.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] 3 Calculation of Short-Circuit Currents in Three-Phase Systems — ABB Switchgear Manual — http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_03_druck.pdf
+    "Prospective (available) short-circuit current: the short-circuit current which would arise if the short circuit were replaced by an ideal connection having negligible impedance without alteration of the incoming supply."
+[R2] System Protection - 0100DB2301 Electrical Distribution Fundamentals Design Guide — Schneider Electric — https://www.productinfo.schneider-electric.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/SystemProtection-A4A695C5
+    "The Thevenin impedance for a power system at a given point in the system is referred to as the short-circuit impedance."
+[R3] POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant — https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf
+    "The calculation of fault current can then be very easily done by applying this theorem after obtaining the open circuit emf and network impedance as seen from the fault point."
+[R4] Phase to Phase – Networks for Electricity Distribution, Chapter 10 — https://www.phasetophase.nl/book/book_2_10.html
+    "Because the fault is a three-phase symmetrical short circuit, only the network of the positive-sequence component is relevant for the calculation."
+[R5] Microsoft PowerPoint - Unit 3 Symmetrical Fault Analysis — SRM Institute of Science and Technology — https://webstor.srmist.edu.in/web_assets/srm_mainsite/files/2018/symmetrical_fault_analysis.pdf
+    "Short circuit MVA = prefault voltage in p.u. x fault current in p.u. x Base MVA"
+[R6] Guideline for Parallel Grid Exit Point Connection — Transpower — https://static.transpower.co.nz/public/bulk-upload/documents/Guideline_for_Parallel_Grid_Exit_Point_Connection.pdf?VersionId=K7LtCrJJSAjlm7jNi.CSuNwGlu9cLzLI
+    "The connected equipment must be able to withstand the possible fault current, and break this current if appropriate."
+[R7] System Protection - 0100DB2301 Electrical Distribution Fundamentals Design Guide — Schneider Electric — https://www.productinfo.schneider-electric.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/SystemProtection-A4A695C5
+    "In the method of symmetrical components, unbalanced currents and voltages are broken into three distinct components: positive sequence, negative sequence, and zero sequence."
+[R8] CALCULATION OF ESDD-02-006 SYSTEM FAULT LEVELS Issue No. 4 1 SCOPE This document sets out the principles and methodologies relating — https://www.spenergynetworks.co.uk/userfiles/file/ESDD-02-006.pdf
+    "The evaluation of asymmetrical fault currents is often necessary when investigating the performance of protective equipment, and for this purpose the method of symmetrical components is most often used."
+[R9] System Protection - 0100DB2301 Electrical Distribution Fundamentals Design Guide — Schneider Electric — https://www.productinfo.schneider-electric.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/SystemProtection-A4A695C5
+    "The positive sequence set rotates in the standard A-B-C phase rotation. The negative sequence set rotates in the negative or C-B-A phase rotation."
+[R10] Short-Circuit | PSP-UFU — https://thales1330.github.io/PSP/docs/fault
+    "Zero-sequence components: three phasors equal in magnitude and with zero phase shift."
+[R11] CALCULATION OF ESDD-02-006 SYSTEM FAULT LEVELS Issue No. 4 1 SCOPE This document sets out the principles and methodologies relating — https://www.spenergynetworks.co.uk/userfiles/file/ESDD-02-006.pdf
+    "In all static plant (transformers, regulators, lines, etc.) the positive and negative sequence impedances are equal, but the zero sequence impedances are not always equal to the other sequence impedances."
+[R12] Guideline for Parallel Grid Exit Point Connection — Transpower — https://static.transpower.co.nz/public/bulk-upload/documents/Guideline_for_Parallel_Grid_Exit_Point_Connection.pdf?VersionId=K7LtCrJJSAjlm7jNi.CSuNwGlu9cLzLI
+    "The change in fault level may cause protection discrimination problems and protection operating times may be affected."
+[R13] GUIDELINES FOR THE SUBMISSION OF THE FINAL PAPER — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/2033
+    "A high fault level is often a good indicator of the strength of the distribution network, where there is low impedance between source and load."
+[R14] TRANSMISSION LINE PARAMETERS — Baylor University lecture notes — http://web.ecs.baylor.edu/faculty/lee/ELC4340/Lecture%20note/Chapter4_GSO5.pdf
+    "In this chapter, we discuss the four basic transmission-line parameters: series resistance, series inductance. shunt capacitance, and shunt conductance."
+[R15] Power Transmission — NJIT ECE 449 lecture notes — https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf
+    "The active resistance R is determined by the conductor's material, cross-section and, naturally, length. The inductance L accounts for the magnetic field generated when a current flows through a conductor loop."
+[R16] TRANSMISSION LINE PARAMETERS — Baylor University lecture notes — http://web.ecs.baylor.edu/faculty/lee/ELC4340/Lecture%20note/Chapter4_GSO5.pdf
+    "Series impedance, including resistance and inductive reactance, gives rise to series-voltage drops along the line. Shunt capacitance gives rise to line-charging currents."
+[R17] Power System Analysis — Caltech (Steven Low) — https://netlab.caltech.edu/assets/book/slides-202410/Low-PSAslides-Ch2-LineModels-v20251005.pdf
+    "Shunt conductance accounts for real power loss between conductors or conductors and ground"
+[R18] Power Transmission — NJIT ECE 449 lecture notes — https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf
+    "The dissipation losses caused by leakage currents and, in particular, corona losses at high currents, are described by the conductance G."
+[R19] EE 340 – Transmission Lines — UNLV — http://www.egr.unlv.edu/~eebag/TRANSMISSION%20LINES.pdf
+    "Overhead transmission lines shorter than 50 miles can be modeled as a series resistance and inductance, since the shunt capacitance can be neglected over short distances."
+[R20] EE 340 – Transmission Lines — UNLV — http://www.egr.unlv.edu/~eebag/TRANSMISSION%20LINES.pdf
+    "The greater the spacing between the phases of a transmission line, the greater the inductance of the line."
+[R21] EE 340 – Transmission Lines — UNLV — http://www.egr.unlv.edu/~eebag/TRANSMISSION%20LINES.pdf
+    "The greater the spacing between the phases of a transmission line, the lower the capacitance of the line."
+[R22] EE 340 – Transmission Lines — UNLV — http://www.egr.unlv.edu/~eebag/TRANSMISSION%20LINES.pdf
+    "The greater the radius of the conductors in a transmission line, the lower the inductance of the line."
+[R23] Power Transmission — NJIT ECE 449 lecture notes — https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf
+    "The employed models represent a 300-km long (186.4 mi), 380-kV overhead transmission line with the constants R', X', C'."
+[R24] Power Transmission — NJIT ECE 449 lecture notes — https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf
+    "The experiments use a 380-kV overhead transmission line model."
+[R25] Power Transmission — NJIT ECE 449 lecture notes — https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf
+    "R’ = 0.024 Ω / km, L’ = 0.77 mH / km, CB’ = 13.07 nF / km."
+[R26] SECTION 3: POWER TRANSFORMERS — Oregon State University (ESE 470) — https://web.engr.oregonstate.edu/~webbky/ESE470_files/Section%203%20Power%20Transformers.pdf
+    "System analysis would require always referring impedances from one side of transformers to the other"
+[R27] ECEN 615_Lect1 - overbye.engr.tamu.edu — Texas A&M University — https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/02/ECEN460_Spring2025_Lect07.pdf
+    "A key problem in analyzing power systems is the large number of transformers."
+[R28] ECEN 615_Lect1 - overbye.engr.tamu.edu — Texas A&M University — https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/02/ECEN460_Spring2025_Lect07.pdf
+    "This problem is avoided by a normalization of all variables."
+[R29] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "At least two base values must be specified in order to find all the other base values."
+[R30] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "The power base (Sbase) is the most universal base value since it isn't changed by transformers-- it's the same across the entire system."
+[R31] ECEN 615_Lect1 — Texas A&M University — https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/09/ECEN615_Fall2025_Lect3.pdf
+    "Pick a voltage base for each different voltage level, VB. Voltage bases are related by transformer turns ratios."
+[R32] 3.7: Introduction To Per-Unit Systems — Engineering LibreTexts (Kirtley, MIT) — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_(Kirtley)/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems
+    "Each segment of the system should have the same base power. Base voltages transform according to transformer voltage ratios."
+[R33] SECTION 3: POWER TRANSFORMERS — Oregon State University (ESE 470) — https://web.engr.oregonstate.edu/~webbky/ESE470_files/Section%203%20Power%20Transformers.pdf
+    "Transformers are eliminated from the per-unit schematic"
+[R34] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "The Vpu, Ipu, Zpu and Spu values are not affected by transformers."
+[R35] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "The voltage, current and impedance bases WILL change at each transformer. The power base will NOT."
+[R36] Power System Analysis — Caltech (Steven Low) — https://netlab.caltech.edu/assets/book/PSA/Low-PSA-v20260612.pdf
+    "Hence the per-unit quantities generally have different magnitudes from, but always the same phase as, the corresponding actual quantities. Furthermore they are dimensionless."
+[R37] Power System Analysis — Caltech (Steven Low) — https://netlab.caltech.edu/assets/book/PSA/Low-PSA-v20260612.pdf
+    "We can convert the result of the analysis back to the original quantities by multiplying the per-unit quantities by their base values."
+[R38] ECEN 615_Lect1 - overbye.engr.tamu.edu — Texas A&M University — https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/02/ECEN460_Spring2025_Lect07.pdf
+    "To convert back to actual values just multiply the per unit values by their per unit base"
+[R39] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "If per-unit values are given by the manufacturer of a generator, transformer or other device, then the manufacturer will use the device ratings as base values."
+[R40] 3.7: Introduction To Per-Unit Systems — Engineering LibreTexts (Kirtley, MIT) — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_(Kirtley)/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems
+    "Very often data such as transformer leakage inductance is given in per-unit terms, on some base (perhaps the units rating),"
+[R41] POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant — https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf
+    "It is observed from equation (3) that the pu value of impedance is proportional directly to the base MVA and inversely to the square of the base KV."
+[R42] POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant — https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf
+    "On the other hand, the change of base can also be done by first converting the given pu impedance to its ohmic value and then calculating its pu value on the new set of base values."
+[R43] SECTION 3: POWER TRANSFORMERS — Oregon State University (ESE 470) — https://web.engr.oregonstate.edu/~webbky/ESE470_files/Section%203%20Power%20Transformers.pdf
+    "Transformer impedances are typically specified in per-unit or as percent of base impedance values"
+[R44] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "Usually a power company will use a nice round number, like 10MVA or 100MVA."
+[R45] POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant — https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf
+    "Base impedance, Zb = (Vb/Ib) = (KVb ² / MVAb)"
+[R46] POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant — https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf
+    "In 3-phase systems, KVb is the line-to-line value & MVAb is the 3-phase MVA."
+[R47] ENA Customer Guide to Electricity Supply — Energy Networks Australia — https://www.energynetworks.com.au/assets/uploads/ENA-Customer-Guide-to-Electricity-Supply1.pdf
+    "Radial systems have a single source of supply, and after a fault, usually require lengthy repairs to be effected before supply can be restored."
+[R48] Phase to Phase – Networks for Electricity Distribution, Chapter 2 — https://www.phasetophase.nl/book/book_1_2.html
+    "In this configuration, there are no options for switching in case of a fault."
+[R49] 4 Main Types Of Distribution Feeder Systems To Recognize | EEP — https://electrical-engineering-portal.com/4-main-types-distribution-feeder-systems
+    "Radial feeders are the simplest and least expensive, both to construct and for their protection system."
+[R50] 4 Main Types Of Distribution Feeder Systems To Recognize | EEP — https://electrical-engineering-portal.com/4-main-types-distribution-feeder-systems
+    "A fault would result in the loss of supply to a number of customers until the fault is located and cleared."
+[R51] Phase to Phase – Networks for Electricity Distribution, Chapter 2 — https://www.phasetophase.nl/book/book_1_2.html
+    "In a ring network, a load point can reach the feeding substation, control station, or switching station via two connections. In distribution networks, ring networks are usually operated radially."
+[R52] 4 Main Types Of Distribution Feeder Systems To Recognize | EEP — https://electrical-engineering-portal.com/4-main-types-distribution-feeder-systems
+    "Should a fault occur on a feeder cable at any point around the ring the faulty section may be isolated by the operation of the protecting circuit breakers, at the same time maintaining supply to all substations on the ring."
+[R53] ENA Customer Guide to Electricity Supply — Energy Networks Australia — https://www.energynetworks.com.au/assets/uploads/ENA-Customer-Guide-to-Electricity-Supply1.pdf
+    "Ring systems have more than one source of supply, and after a fault, supply can be restored to most affected customers by switching the network without the need to be affected by the repairs."
+[R54] Phase to Phase – Networks for Electricity Distribution, Chapter 2 — https://www.phasetophase.nl/book/book_1_2.html
+    "In a meshed network, a consumption point can reach the feeding substation, control station, or switching station via more than two connections."
+[R55] Planning and operation of LV distribution networks: a comprehensive review - Al‐Jaafreh - 2019 - IET Energy Systems Integration - Wiley Online Library — https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/iet-esi.2019.0013
+    "Interconnected network topology is adopted in HV transmission networks to provide a secure power supply in the event of an outage, as there are multiple paths to transmit electrical power."
+[R56] 4 Main Types Of Distribution Feeder Systems To Recognize | EEP — https://electrical-engineering-portal.com/4-main-types-distribution-feeder-systems
+    "In transmission and sub-transmission systems, usually parallel, ring or interconnected (mesh) feeder systems are used. This ensures that alternative supply can be made to customers in the event of failure of a transmission line or element."
+[R57] Meshing Radial Networks at 11kV - Aston Publications Explorer — https://publications.aston.ac.uk/id/eprint/25156/1/Meshing_Radial_Networks_at_11kV.pdf
+    "A meshed network will aggregate variations in both load and generation, and can increase reliability by providing multiple routes from supply to the load points."
+[R58] Meshing Radial Networks at 11kV - Aston Publications Explorer — https://publications.aston.ac.uk/id/eprint/25156/1/Meshing_Radial_Networks_at_11kV.pdf
+    "The main drawbacks are that fault levels are increased, and protection arrangements are more complicated and costly."
+[R59] Meshing Radial Networks at 11kV - Aston Publications Explorer — https://publications.aston.ac.uk/id/eprint/25156/1/Meshing_Radial_Networks_at_11kV.pdf
+    "The fault level and voltages monotonically decrease along the feeder as the distance increases from the substation."
+[R60] GUIDELINES FOR THE SUBMISSION OF THE FINAL PAPER — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/2033
+    "a solution is to open that bus-section circuit breaker; if the transformers and upstream network have the same impedance, this significantly increases the system impedance and reduces the fault level (up to 50% reduction)."
+[R61] GUIDELINES FOR THE SUBMISSION OF THE FINAL PAPER — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/2033
+    "This action does significantly reduce the security of supply to customers as half of the substation’s customers will now lose supply in the event of a transformer fault, where previously no customers would have been affected."
+[R62] SPM 11kV Network Group Fault Level Mitigation — SP Energy Networks — https://www.spenergynetworks.co.uk/userfiles/file/ED2-LRE-SPM-007-CV3-EJP%20-%20SPM%2011kV%20Network%20Group%20Fault%20Level%20Mitigation%20-%20Issue%202.pdf
+    "As observed in Table 2-2, the intact fault levels exceedances are due to the multiple infeeds in the group."
+[R63] 3.7: Introduction To Per-Unit Systems — Engineering LibreTexts (Kirtley, MIT) — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_(Kirtley)/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems
+    "A one-line diagram is a way of conveying a lot of information about a power system without becoming cluttered with repetitive pieces of data."
+Notes (claims, and the sources that support them):
+- The prospective short-circuit current is the current that would flow if the short circuit were replaced by an ideal connection of negligible impedance, with the supply unchanged. [R1]
+- The Thevenin impedance seen at a point in the system is called the short-circuit impedance, and fault current follows from the voltage and the network impedance seen from the fault point. [R2][R3]
+- A three-phase fault is symmetrical, so only the positive-sequence network (one phase) is needed to find its current. [R4]
+- In per unit, the short-circuit MVA at a point equals the prefault voltage times the per-unit fault current times the base MVA. [R5]
+- Equipment connected to a network must be able to withstand the possible fault current, and break it where that is its job. [R6]
+- Unbalanced faults are studied by symmetrical components: unbalanced currents and voltages are split into positive, negative and zero sequence sets. [R7][R8]
+- The positive set has the normal phase order, the negative set the reverse order, and the zero set has three phasors equal in size and in phase. [R9][R10]
+- In transformers, lines and other static plant the positive and negative sequence impedances are equal, but the zero sequence impedance can differ. [R11]
+- Joining networks together may change the fault level enough to cause protection discrimination problems. [R12]
+- A high fault level indicates a strong network, with low impedance between source and load. [R13]
+- Overhead lines are described by four parameters: series resistance, series inductance, shunt capacitance and shunt conductance. [R14][R15]  (from an idea this one builds on)
+- Series resistance and inductive reactance together give the voltage drop along the line, and shunt capacitance gives line-charging currents. [R16]  (from an idea this one builds on)
+- Shunt conductance stands for leakage and corona power loss between conductors or to ground. [R17][R18]  (from an idea this one builds on)
+- A short overhead line, under 50 miles, can be modelled as series resistance and inductance only, because shunt capacitance can be neglected over short distances. [R19]  (from an idea this one builds on)
+- Wider spacing between phases raises a line's inductance and lowers its capacitance, and thicker conductors lower inductance. [R20][R21][R22]  (from an idea this one builds on)
+- A lab model of a 380 kV overhead line is described by R, X and C constants; one set has R of 0.024 ohm per km, L of 0.77 mH per km and capacitance of 13.07 nF per km. [R23][R24][R25]  (from an idea this one builds on)
+- Power systems contain so many transformers that referring every impedance across each one would be tedious, and the per-unit system avoids this by dividing each quantity by a base value. [R26][R27][R28]  (from an idea this one builds on)
+- Choose one power base for the whole system and a voltage base for each voltage level, related by the transformer ratios. [R29][R30][R31][R32]  (from an idea this one builds on)
+- With bases chosen this way the transformers drop out of the per-unit diagram, because per-unit voltage, current, impedance and power are not changed by a transformer. [R33][R34][R35]  (from an idea this one builds on)
+- To go to per unit divide by the base; to come back multiply by the base. Per-unit values have no units, though a per-unit value keeps the same phase angle as the real one. [R36][R37][R38]  (from an idea this one builds on)
+- Equipment makers give impedances on the equipment's own rating, so these must be moved to the system base: the per-unit value rises with the base power and falls with the square of the base voltage. [R39][R40][R41][R42][R43]  (from an idea this one builds on)
+- Power companies usually pick a round number such as 10 MVA or 100 MVA for the system power base. [R44]  (from an idea this one builds on)
+- The base impedance is the base voltage divided by the base current, which works out as base voltage squared over base power; in three-phase work the voltage base is line-to-line and the power base is three-phase. [R45][R46]  (from an idea this one builds on)
+- A radial network has a single source of supply to each part, so a fault usually means a wait for repairs before the supply returns to everything beyond it. [R47][R48][R49]  (from an idea this one builds on)
+- Radial feeders are the simplest and cheapest to build and to protect, but a fault loses supply to a number of customers until the fault is located and cleared. [R49][R50]  (from an idea this one builds on)
+- In a ring a load can be reached from two directions; a fault on one cable can be isolated at both ends while supply is kept to every substation on the ring. [R51][R52][R53]  (from an idea this one builds on)
+- In distribution networks, ring networks are usually operated radially. [R51]  (from an idea this one builds on)
+- In a meshed (interconnected) network a point can be reached by more than two routes, which gives a secure supply and is used mostly at transmission voltage. [R54][R55][R56][R57]  (from an idea this one builds on)
+- Meshing gives more routes but raises fault levels and makes protection more complicated and costly, and fault level falls along a radial feeder as distance from the substation grows. [R58][R59]  (from an idea this one builds on)
+- Opening a bus-section breaker between two parallel transformers can cut the fault level by up to half, but half the customers would then lose supply if a transformer failed. [R60][R61]  (from an idea this one builds on)
+- Multiple infeeds are one cause of fault levels above the design limit in one real 11 kV group. [R62]  (from an idea this one builds on)
+- A power system analysis normally draws the network as a single-line diagram, because drawing all three phases repeats information that most studies do not need. [R63]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i3",
+ "title": "Fault currents",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the fault level fall from 100 MVA to 10 MVA when you move the fault from the 11 kV busbar down to the 400 V board.",
+  "title": "Fault current from the chain",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "The single-line diagram from per unit, with the grid added. At the top, a source symbol stands for the grid, marked 0.01 per unit. Below it is the 11 kV busbar. Then comes the 11 kV line of 0.04 per unit. Next is the 1 MVA transformer of 0.05 per unit, then the 400 V board. Each step puts a three-phase fault on one busbar, marked with a red flash. Arrows show the fault current flowing from the source down to the fault. Readouts give the impedance seen from the fault and the fault current, in per unit and in kA. A last readout gives the fault level in MVA.\n\nThe current follows I = 1 ÷ Z in per unit. That is because the voltage before the fault is taken as 1.0. Amps are that times the base current at the fault's voltage. On the 1 MVA base, that is 52.5 A at 11 kV and 1443 A at 400 V. A fault on the 11 kV busbar sees only the grid's 0.01. That gives 100 per unit, 5.25 kA and 100 MVA. At the far end of the 11 kV line, Z is 0.05. That gives 20 per unit, 1.05 kA and 20 MVA. At the 400 V board, Z is 0.10. That gives 10 per unit, 14.4 kA and 10 MVA. The amps jump up at 400 V because the base current is bigger there. The fault level in MVA falls at every step down the chain.\n\nOne step makes the supply stiff, so only the transformer's 0.05 is left. The board's fault current then reads 20 per unit, 28.9 kA. That is twenty times full load. The last steps show an uneven fault as three small sets of arrows. The positive set turns in the order A, B, C. The negative set turns in the order C, B, A. The zero set has all three arrows in step. While a value is being asked, it shows a ?.",
+  "ignores": "The voltage before the fault is taken as exactly 1.0 per unit. Each impedance is one number, and the chain adds them as sizes. Adding resistance and reactance separately, with j, gives a different and more exact answer. The fault itself is drawn with no impedance. A real fault, often an arc, has some, and draws less. The current is shown steady. In the first few cycles a real fault current can be larger, and running motors and generators feed it too. How the three sets join for each kind of uneven fault is left out.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Voltage before the fault, per unit",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Power base, in MVA",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Board voltage, in volts",
+    "value": 400,
+    "kind": "assumed"
+   },
+   {
+    "label": "Board voltage, in kilovolts",
+    "value": 0.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Feeder voltage, in kilovolts",
+    "value": 11,
+    "kind": "assumed"
+   },
+   {
+    "label": "Base current at 400 V, in kA",
+    "value": 1.443,
+    "kind": "computed"
+   },
+   {
+    "label": "Base current at 400 V, in amps",
+    "value": 1443,
+    "kind": "computed"
+   },
+   {
+    "label": "Base current at 11 kV, in amps",
+    "value": 52.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Transformer impedance, in per cent",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Transformer impedance, per unit",
+    "value": 0.05,
+    "kind": "computed"
+   },
+   {
+    "label": "Whole voltage, in per cent",
+    "value": 100,
+    "kind": "constant"
+   },
+   {
+    "label": "Fault current, transformer alone, per unit",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Fault current, transformer alone, in kA",
+    "value": 28.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Grid behind the 11 kV busbar, per unit",
+    "value": 0.01,
+    "kind": "assumed"
+   },
+   {
+    "label": "11 kV line, per unit",
+    "value": 0.04,
+    "kind": "computed"
+   },
+   {
+    "label": "Whole chain to the 400 V board, per unit",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Fault current at the 400 V board, per unit",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Fault current at the 400 V board, in kA",
+    "value": 14.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you chain without the line, per unit",
+    "value": 0.06,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you fault current, in kA",
+    "value": 24.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Fault level at the 400 V board, in MVA",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Fault level at the 11 kV busbar, in MVA",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Fault current at the 11 kV busbar, per unit",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Fault current at the 11 kV busbar, in kA",
+    "value": 5.25,
+    "kind": "computed"
+   },
+   {
+    "label": "Chain to the line's far end, per unit",
+    "value": 0.05,
+    "kind": "computed"
+   },
+   {
+    "label": "Fault current at the line's far end, per unit",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Fault current at the line's far end, in kA",
+    "value": 1.05,
+    "kind": "computed"
+   },
+   {
+    "label": "Fault level at the line's far end, in MVA",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Analogy: battery voltage, in volts",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Analogy: battery's internal resistance, in ohms",
+    "value": 0.01,
+    "kind": "assumed"
+   },
+   {
+    "label": "Analogy: short-circuit current, in amps",
+    "value": 1200,
+    "kind": "computed"
+   },
+   {
+    "label": "Analogy: added cable resistance, in ohms",
+    "value": 0.01,
+    "kind": "assumed"
+   },
+   {
+    "label": "Analogy: total resistance with the cable, in ohms",
+    "value": 0.02,
+    "kind": "computed"
+   },
+   {
+    "label": "Analogy: current with the cable, in amps",
+    "value": 600,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: higher board voltage, in volts",
+    "value": 440,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: lower board voltage, in volts",
+    "value": 115,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: 115 V in kilovolts",
+    "value": 0.115,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: power base, in kVA",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: power base, in MVA",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: cable and transformer, per unit",
+    "value": 0.06,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: base current at 115 V, in kA",
+    "value": 0.502,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: fault current, per unit",
+    "value": 16.67,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: fault current, in kA",
+    "value": 8.37,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: fault level, in MVA",
+    "value": 1.67,
+    "kind": "computed"
+   },
+   {
+    "label": "Angle between the three phase currents, in degrees",
+    "value": 120,
+    "kind": "constant"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A fault that joins all three phases draws a current set by two things. One is the voltage just before the fault. The other is the impedance between the fault and the source. In per unit, the fault current is just one divided by that impedance. An uneven fault, such as one phase to earth, is split into balanced sets and worked the same way.\n\n**1. Behind a fault: one voltage behind one impedance**\nHow much current would a dead short draw? That is the prospective fault current. It is the current through a short of almost no impedance, with the supply unchanged.[^1] You already measure it at an installation's origin. Now look further back, at the grid, lines and transformers behind the board. Seen from the fault, all of it acts like one voltage behind one impedance. That is the Thevenin equivalent you know. Its impedance is the [[short-circuit impedance]] at that point.[^2] The rule: fault current = voltage before the fault ÷ impedance seen from the fault.[^3] It is the VIR triangle again: cover I, and I = V ÷ Z.\n\n**2. A balanced fault needs one phase, in per unit**\nWhy work just one phase? A fault joining all three phases is balanced. Each phase carries the same size of current, 120° apart. So one phase of the normal network gives the answer.[^4]\nNow use per unit. Take the voltage before the fault as normal, 1.0 per unit. The rule becomes: fault current = 1 ÷ Z, both in per unit. Read it as: one over the impedance back to the source.\nTo get amps, multiply by the base current. That is the current your power base draws at the fault's voltage, from S = √3 × V × I. On 1 MVA at 400 V: 1 MVA ÷ (√3 × 0.4 kV) = 1.443 kA. That is the 1443 A you met as 1.0 per unit.\n\n**3. Why a 5 % transformer lets through 20 times full load**\nWhat does a transformer's 5 % actually mean? Full-load current drops 5 % of the rated voltage across the transformer's own impedance. In a dead short at its terminals, the whole 100 % drops there. That takes 100 ÷ 5 = 20 times full-load current.\nThe per-unit rule says the same. Take the 1 MVA, 0.05 per unit transformer, fed from a stiff supply.\n1. Find the fault current in per unit: I = 1 ÷ 0.05 = 20 per unit.\n2. Convert to amps: I = 20 × 1.443 kA = 28.9 kA.\nWith a stiff supply, that is the most the transformer can pass to the board. Every impedance upstream lowers it.\n\n**4. The whole chain back to the source**\nReal supplies are not stiff. Remember the chain from per unit: the 11 kV line was 0.04 and the transformer 0.05. Say the grid behind the 11 kV busbar adds 0.01 per unit. What fault current flows at the 400 V board?\n1. Add up the chain: Z = 0.01 + 0.04 + 0.05 = 0.10 per unit.\n2. Find the fault current: I = 1 ÷ 0.10 = 10 per unit.\n3. Convert to amps: I = 10 × 1.443 kA = 14.4 kA.\nThe line and the grid have halved it, from 28.9 kA. It works like Ze for the whole network: more impedance back to the source, less fault current.\nNow you: leave out the line, so Z = 0.06 per unit. You should get about 24.1 kA.\n\n**5. Fault level: the same answer in MVA**\nA fault is often given as a power instead, the [[fault level]], in MVA. The rule: short-circuit MVA = voltage before the fault × fault current × base MVA.[^5] The first two are in per unit. The voltage is 1.0 and the current is 1 ÷ Z. So the rule leaves: fault level = base MVA ÷ Z.\n1. Put in the board's figures: fault level = 1 MVA ÷ 0.10.\n2. Work it out: fault level = 10 MVA.\nCheck it in amps: √3 × 0.4 kV × 14.4 kA = about 10 MVA. A high fault level means a strong network, with low impedance between source and load.[^6] All the kit there must withstand the fault current, and breakers must break it.[^7] Run the rule backwards and a fault level gives the impedance behind it. At 11 kV, 100 MVA gives 1 ÷ 100 = 0.01 per unit, the grid's figure.\n\n**6. Uneven faults: split into balanced sets**\nA fault can also be uneven: one phase to earth, or two phases touching. Then the three currents differ, so one phase no longer gives the rest. The usual method for studying these is [[symmetrical components]].[^8] It splits any uneven set of three into three balanced sets.[^9] The positive set runs in the normal order, A, B, C. The negative set runs in reverse, C, B, A.[^10] The zero set is three equal phasors, all in step.[^11] Each set is balanced, so one phase of it is enough. The answers are then added back together. Three currents in step add at the star point instead of cancelling. So the zero set needs a way back, through neutral or earth.\n\nThese sums take the voltage before the fault as 1.0 per unit and each impedance as one number. A real fault has some impedance of its own, so it draws less. This is the huge current in the puzzle: the voltage over the impedance back to the source. **The fault current at a point is the voltage before the fault over the impedance seen from that point.[^3]**"
+ },
+ "analogy": {
+  "text": "Short a 12 V battery that has 0.01 Ω inside. Cover I on the VIR triangle: 12 ÷ 0.01 = 1200 A. Now put 0.01 Ω of cable between the battery and the short. The same 12 V meets 0.02 Ω, so only 600 A flows. A network fault works the same way. The voltage before the fault drives current through everything between the fault and the source.",
+  "breaks": "A battery is one source with plain resistance. A network has reactance too, and several sources that can each feed the fault. Its voltage sags during the fault, and a generator's share falls over the first moments, as you met with generators."
+ },
+ "practice": {
+  "text": "- Safety first: never make a real short to find a fault current. Work it out from impedances. At an installation, measure it with your tester as usual.\n- Draw the single-line diagram from every source to the fault point.\n- Choose the bases, and put every impedance in per unit: the source, lines, cables and transformers.\n- Add series impedances back to the source. Use product over sum for routes in parallel.\n- Find the fault current: 1 ÷ Z in per unit. Multiply by the base current at the fault's voltage for amps.\n- Find the fault level: base MVA ÷ Z in per unit.\n- Check that every device there can withstand that current, and every breaker can break it.[^7]\n\n**Rules of thumb:** A transformer of Z % lets through at most 100 ÷ Z times its full-load current. Each impedance between source and fault lowers the fault level. A change in fault level can upset protection discrimination.[^12] A source's fault level gives its impedance: base MVA ÷ fault level. For uneven faults, lines and transformers offer the positive and negative sets the same impedance. The zero set can meet a different one.[^13]\n\n**Worked example:** remember the 440 V board feeding a 115 V board? The cable and transformer came to 0.06 per unit on a 100 kVA base. Take the 440 V board as stiff. What fault current could flow at the 115 V board?\n1. Find the base current at 115 V: 0.1 MVA ÷ (√3 × 0.115 kV) = 0.502 kA.\n2. Find the fault current in per unit: I = 1 ÷ 0.06 = 16.67 per unit.\n3. Convert to amps: I = 16.67 × 0.502 kA = 8.37 kA.\n4. Find the fault level: 0.1 MVA ÷ 0.06 = 1.67 MVA.\nSo every breaker on the 115 V board must break at least 8.37 kA. A real 440 V board is not stiff, so the true figure is lower.\n\n**Common mistakes**\n- Using the 11 kV base current for a fault at 400 V. Use the base current at the fault's own voltage.\n- Leaving out the source's impedance. It can be a big part of the chain.\n- Reading a fault level in MVA as amps. Convert with √3 × V × I.\n- Adding impedances that are in parallel. Use product over sum.\n- Expecting the fault level to rise further from the source. Along a chain fed from one end it falls at every step. The amps can still jump up after a step-down transformer, because the base current is bigger there."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-fault-level"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "3 Calculation of Short-Circuit Currents in Three-Phase Systems — ABB Switchgear Manual",
+   "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_03_druck.pdf",
+   "quote": "Prospective (available) short-circuit current: the short-circuit current which would arise if the short circuit were replaced by an ideal connection having negligible impedance without alteration of the incoming supply."
+  },
+  {
+   "n": 2,
+   "title": "System Protection - 0100DB2301 Electrical Distribution Fundamentals Design Guide — Schneider Electric",
+   "url": "https://www.productinfo.schneider-electric.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/SystemProtection-A4A695C5",
+   "quote": "The Thevenin impedance for a power system at a given point in the system is referred to as the short-circuit impedance."
+  },
+  {
+   "n": 3,
+   "title": "POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant",
+   "url": "https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf",
+   "quote": "The calculation of fault current can then be very easily done by applying this theorem after obtaining the open circuit emf and network impedance as seen from the fault point."
+  },
+  {
+   "n": 4,
+   "title": "Phase to Phase – Networks for Electricity Distribution, Chapter 10",
+   "url": "https://www.phasetophase.nl/book/book_2_10.html",
+   "quote": "Because the fault is a three-phase symmetrical short circuit, only the network of the positive-sequence component is relevant for the calculation."
+  },
+  {
+   "n": 5,
+   "title": "Microsoft PowerPoint - Unit 3 Symmetrical Fault Analysis — SRM Institute of Science and Technology",
+   "url": "https://webstor.srmist.edu.in/web_assets/srm_mainsite/files/2018/symmetrical_fault_analysis.pdf",
+   "quote": "Short circuit MVA = prefault voltage in p.u. x fault current in p.u. x Base MVA"
+  },
+  {
+   "n": 6,
+   "title": "GUIDELINES FOR THE SUBMISSION OF THE FINAL PAPER",
+   "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/2033",
+   "quote": "A high fault level is often a good indicator of the strength of the distribution network, where there is low impedance between source and load."
+  },
+  {
+   "n": 7,
+   "title": "Guideline for Parallel Grid Exit Point Connection — Transpower",
+   "url": "https://static.transpower.co.nz/public/bulk-upload/documents/Guideline_for_Parallel_Grid_Exit_Point_Connection.pdf?VersionId=K7LtCrJJSAjlm7jNi.CSuNwGlu9cLzLI",
+   "quote": "The connected equipment must be able to withstand the possible fault current, and break this current if appropriate."
+  },
+  {
+   "n": 8,
+   "title": "CALCULATION OF ESDD-02-006 SYSTEM FAULT LEVELS Issue No. 4 1 SCOPE This document sets out the principles and methodologies relating",
+   "url": "https://www.spenergynetworks.co.uk/userfiles/file/ESDD-02-006.pdf",
+   "quote": "The evaluation of asymmetrical fault currents is often necessary when investigating the performance of protective equipment, and for this purpose the method of symmetrical components is most often used."
+  },
+  {
+   "n": 9,
+   "title": "System Protection - 0100DB2301 Electrical Distribution Fundamentals Design Guide — Schneider Electric",
+   "url": "https://www.productinfo.schneider-electric.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/SystemProtection-A4A695C5",
+   "quote": "In the method of symmetrical components, unbalanced currents and voltages are broken into three distinct components: positive sequence, negative sequence, and zero sequence."
+  },
+  {
+   "n": 10,
+   "title": "System Protection - 0100DB2301 Electrical Distribution Fundamentals Design Guide — Schneider Electric",
+   "url": "https://www.productinfo.schneider-electric.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/SystemProtection-A4A695C5",
+   "quote": "The positive sequence set rotates in the standard A-B-C phase rotation. The negative sequence set rotates in the negative or C-B-A phase rotation."
+  },
+  {
+   "n": 11,
+   "title": "Short-Circuit | PSP-UFU",
+   "url": "https://thales1330.github.io/PSP/docs/fault",
+   "quote": "Zero-sequence components: three phasors equal in magnitude and with zero phase shift."
+  },
+  {
+   "n": 12,
+   "title": "Guideline for Parallel Grid Exit Point Connection — Transpower",
+   "url": "https://static.transpower.co.nz/public/bulk-upload/documents/Guideline_for_Parallel_Grid_Exit_Point_Connection.pdf?VersionId=K7LtCrJJSAjlm7jNi.CSuNwGlu9cLzLI",
+   "quote": "The change in fault level may cause protection discrimination problems and protection operating times may be affected."
+  },
+  {
+   "n": 13,
+   "title": "CALCULATION OF ESDD-02-006 SYSTEM FAULT LEVELS Issue No. 4 1 SCOPE This document sets out the principles and methodologies relating",
+   "url": "https://www.spenergynetworks.co.uk/userfiles/file/ESDD-02-006.pdf",
+   "quote": "In all static plant (transformers, regulators, lines, etc.) the positive and negative sequence impedances are equal, but the zero sequence impedances are not always equal to the other sequence impedances."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

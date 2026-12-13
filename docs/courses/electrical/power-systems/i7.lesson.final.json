@@ -1,0 +1,279 @@
+{
+  "iid": "i7",
+  "title": "Earthing systems: what the first fault does",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the fault current fall to a small leak when you switch to IT.",
+    "title": "Where the earth fault current goes",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left is the supply, drawn with all three lines. A three-phase source sits at the top, with its star point. A busbar below it feeds a load in an earthed metal frame. A switch sets the earthing: TN-S, TT or IT.\n\nPut an earth fault on L1, and the path of the fault current lights up. In TN-S it runs back along the protective conductor to the star point. In TT it runs through the ground to the source's earth. In IT the star point has no link to earth. So the current can only leak back through the cables' stray capacitance to earth, drawn as small capacitors.\n\nA readout shows the fault current. In TN-S and TT it is the voltage to earth ÷ the impedance of the loop it flows round. Say 254 V round a 0.5 Ω loop: 508 A. Say a 50 Ω loop through the ground: about 5 A. In IT it is only a small leak.\n\nMeters show each line's voltage to earth. In IT, a first fault drops L1 to 0 V. It lifts L2 and L3 from 254 V to 440 V. An insulation monitor then alarms. On later steps, a second fault goes on L2. It closes a loop from L2 to L1 through the metalwork, and the protection trips.",
+    "ignores": "The stray capacitance is drawn as one small capacitor per line. Real capacitance is spread along every cable and winding, and it grows with the size of the system. It is taken as the same on each line. So before a fault, each line sits at its phase voltage from earth. The faults are solid, with no resistance of their own. A real fault often has some, which shifts the voltages less. TT's path through the ground is one fixed resistance, though real soil changes with the weather. Only one supply and one or two circuits are shown. Earthing the star point through a high resistance is not drawn.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Example supply line voltage, in volts",
+        "value": 440,
+        "kind": "assumed"
+      },
+      {
+        "label": "Square root of 3",
+        "value": 1.732,
+        "kind": "constant"
+      },
+      {
+        "label": "Each line to earth before a fault, in volts",
+        "value": 254,
+        "kind": "computed"
+      },
+      {
+        "label": "Faulted line to earth, in volts",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "Healthy lines to earth after a first fault, in volts",
+        "value": 440,
+        "kind": "computed"
+      },
+      {
+        "label": "TN-S example loop impedance, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "TN-S example fault current, in amps",
+        "value": 508,
+        "kind": "computed"
+      },
+      {
+        "label": "TT example loop impedance through the ground, in ohms",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "TT example fault current, in amps",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Second-fault loop impedance, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Second-fault current, in amps",
+        "value": 880,
+        "kind": "computed"
+      },
+      {
+        "label": "Example breaker rating, in amps",
+        "value": 63,
+        "kind": "assumed"
+      },
+      {
+        "label": "Type C instant trip, times rated current",
+        "value": 10,
+        "kind": "constant"
+      },
+      {
+        "label": "Type C instant trip current for 63 A, in amps",
+        "value": 630,
+        "kind": "computed"
+      },
+      {
+        "label": "Now-you loop impedance, in ohms",
+        "value": 0.4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now-you second-fault current, in amps",
+        "value": 1100,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "How a supply is earthed decides what the first earth fault does. In TN and TT systems, the fault current has a way back to the source, so the protection trips. In an IT system, the source is not tied to earth. A first fault passes only a small leak, so the supply runs on. A second fault on another phase is a short circuit, and that one trips.\n\n**1. TN-S, TN-C-S and TT: a quick recap**\nWhere does earth fault current go to get back to the source? You know these three from your BS 7671 work. The letters stand for earth, neutral, separate, combined and isolated.[^1]\nIn TN-S, a separate protective conductor runs all the way back to the source.[^2] In TN-C-S, neutral and earth share one conductor for part of the way.[^3] Either way, the fault current returns along metal. It is large, so a fuse or breaker disconnects it in time.[^4]\nIn TT, your own earth electrode takes the fault current into the ground.[^5] The way back is through the soil, so Ze is high and the current is small. So an RCD does the disconnecting.[^6]\nAll three disconnect at the first earth fault.\n\n**2. IT: why the first earth fault does not trip**\nWhat if the source is not tied to earth at all? That is an [[IT system]], I for isolated.[^1] The live conductors are kept apart from earth, or one point is earthed through an impedance.[^7] The metalwork is still bonded and earthed.[^8]\nSay L1 touches an earthed frame. Current needs a way back to the source, and there is none.[^9] It can only leak back through the stray capacitance to earth of the healthy lines.[^10] Stray capacitance is small, so the leak is small.[^11] The overcurrent protection does not act, so the supply stays on.[^12]\nThe voltages do shift. L1 now sits at earth. So L2 and L3 sit at the full line voltage from earth, √3 times their usual value.[^13] A fault with some resistance shifts them less.\n\n**3. Insulation monitoring: knowing the first fault is there**\nIf nothing trips, how would you know about the fault? An [[insulation monitoring device]] tells you. It checks the insulation resistance to earth all the time. If that falls below a preset value, it raises the alarm.[^14]\nThis is what lets an IT system run on. BS 7671 needs no disconnection at an IT system's first fault. The condition: a device like this is permanently fitted, with an alarm you can see or hear.[^15] Rules for ships ask for one too.[^16]\nThe alarm is a call to act. Find the fault and clear it straight away.[^17]\n\n**4. The second fault on another phase: why it trips**\nSay the L1 fault is still there, and L2 faults to earth somewhere else. Current can now flow from L2 into the metalwork, along it to the L1 fault, and back up L1.\nThat is a short circuit from L2 to L1, through the metalwork.[^18] The line voltage drives it, and only the cables and the metalwork hold it back. So a large current flows.[^19] The overcurrent protection now trips.[^20]\nA second fault on L1 itself would not do this. Both faults would sit at earth, so no current flows between them.\nSo find and clear the first fault before a second one comes along.[^17]\n\n**5. Worked example: a first fault, then a second**\nTake a 440 V three-phase IT supply, as an example. Say the stray capacitance is the same on each line, and both faults are solid.\n1. Find each line's voltage to earth. VP = VL ÷ √3 = 440 ÷ 1.732 = 254 V.\n2. Put a first fault on L1. L1 drops to 0 V from earth.\n3. Find the healthy lines' voltage. L2 and L3 now sit at the line voltage: 254 × √3 = 440 V from earth.\n4. Check the current. Only the small leak flows, so nothing trips. The monitor alarms.\n5. Put a second fault on L2. The loop is L2, the metalwork, then L1, driven by 440 V.\n6. Find the current with the VIR triangle. Say the loop is 0.5 Ω. Cover I: V over R, so divide. I = 440 ÷ 0.5 = 880 A.\n7. Compare it with the breaker. A 63 A Type C breaker trips at once above 10 × 63 = 630 A. 880 A is more, so it trips at once.\nNow you: the loop is 0.4 Ω. Answer: I = 440 ÷ 0.4 = 1100 A, so it trips at once.\n\n**6. Ships, and the argument over insulated supplies**\nMany ship power systems are insulated, or earthed through a high resistance. They keep running with one earth fault.[^21]\nWhich is better, an insulated neutral or an earthed one? Marine engineers have argued over it.[^22] An insulated neutral keeps the supply on at a first fault. But until that fault is cleared, the healthy lines sit at line voltage to earth. An earthed neutral lets the protection clear an earth fault quickly instead.[^4]\nChoosing insulation strong enough for the voltages that can appear is [[insulation coordination]].[^23] Where feeders stay on through an earth fault, ship rules can ask for insulation rated for the line voltage.[^24]\n\n**TN and TT disconnect the first earth fault, while IT runs on until a second, on another phase, trips it.[^25]**"
+  },
+  "analogy": {
+    "text": "Think of a bird on a bare overhead line. Both its feet are on one wire, so there is no loop for current to flow round. It sits there unharmed. If its wing touches a second wire, it closes a loop, and current flows through it. In an IT system, the earthed metalwork is the bird. A first fault touches it to one line. A second fault, on another line, closes the loop.",
+    "breaks": "A bird passes almost no current. A first fault in an IT system passes a small leak through the cables' stray capacitance. A big system leaks more. The first fault also shifts the voltages: the other lines now sit at line voltage to earth. Nothing like that happens to the bird's wire."
+  },
+  "practice": {
+    "text": "**Safety first:** a first fault does not make an IT supply safe. The healthy lines now sit at the full line voltage to earth.\n\n**When the insulation alarm sounds**\n- Treat it as a real earth fault. One line is now at earth, and the others are at line voltage to earth.\n- Read the insulation monitoring device, and note its reading and the time.\n- Find the faulty circuit and clear the fault straight away, following your site's procedure.\n- Until it is cleared, a second fault on another phase will be a short circuit.\n\n**Rules of thumb:** TN and TT disconnect at the first earth fault. IT runs on and raises an alarm. After a first fault in IT, the healthy lines' voltage to earth rises by √3. A second fault on another phase is a line-to-line short through the metalwork.\n\n**Worked example:** take a 115 V three-phase IT supply. A first fault puts L3 to earth. Then L1 faults too, and the loop between the two faults is 0.25 Ω.\n1. Find each line's voltage to earth before the fault: 115 ÷ 1.732 = 66 V.\n2. After the first fault, L1 and L2 sit at the full 115 V line voltage to earth.\n3. Find the second-fault current with the VIR triangle: I = V ÷ R = 115 ÷ 0.25 = 460 A.\n4. Compare with the breaker. A 32 A Type C breaker trips at once above 10 × 32 = 320 A. 460 A is more, so it trips.\n\n**Common mistakes**\n- Thinking a first fault is harmless because nothing tripped. The healthy lines now sit at line voltage to earth.\n- Leaving the alarm for later. A second fault on another phase becomes a short circuit.\n- Mixing up TT and IT. In TT the source is earthed and your installation has its own electrode. In IT the source is not tied to earth.\n- Forgetting insulation coordination. During a first fault, the healthy lines sit at line voltage to earth, so phase-voltage insulation is not enough."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "[PDF] EARTHING: YOUR QUESTIONS ANSWERED - IET Electrical",
+      "url": "https://electrical.theiet.org/media/1698/earthing-your-questions-answered.pdf",
+      "quote": "BS 7671 lists five types of earthing system: TN-S, TN-C-S, TT, TN-C, and IT. T = Earth (from the French word Terre) N = Neutral S = Separate C = Combined I = Isolated"
+    },
+    {
+      "n": 2,
+      "title": "Types of distribution systems for power supply — Bender",
+      "url": "https://www.bender.de/en/know-how/technology/it-system/types-of-distribution-systems-for-power-supply",
+      "quote": "TN-S: The protective earth conductor is separate throughout the system."
+    },
+    {
+      "n": 3,
+      "title": "Types of distribution systems for power supply — Bender",
+      "url": "https://www.bender.de/en/know-how/technology/it-system/types-of-distribution-systems-for-power-supply",
+      "quote": "TN-C-S: Neutral and protective functions are combined in a single conductor in a part of the system."
+    },
+    {
+      "n": 4,
+      "title": "Wiring Matters - your insight into BS 7671 — IET (IT systems in railways)",
+      "url": "https://electrical.theiet.org/media/1469/railway-systems_tm-granger.pdf",
+      "quote": "under earth fault conditions there is a large amount of fault current and thus the protective devices are able to disconnect faults within the times required by BS7671."
+    },
+    {
+      "n": 5,
+      "title": "[PDF] EARTHING: YOUR QUESTIONS ANSWERED - IET Electrical",
+      "url": "https://electrical.theiet.org/media/1698/earthing-your-questions-answered.pdf",
+      "quote": "With TT, the consumer must provide their own connection to earth, i.e. by installing a suitable earth electrode local to the installation."
+    },
+    {
+      "n": 6,
+      "title": "Wiring Matters - your insight into BS 7671 — IET (IT systems in railways)",
+      "url": "https://electrical.theiet.org/media/1469/railway-systems_tm-granger.pdf",
+      "quote": "The downside of a TT installation is the high external loop impedance (Ze) value, which results in a relatively low fault current and therefore requires an RCD at the source in order to effectively disconnect earth faults."
+    },
+    {
+      "n": 7,
+      "title": "Types of distribution systems for power supply — Bender",
+      "url": "https://www.bender.de/en/know-how/technology/it-system/types-of-distribution-systems-for-power-supply",
+      "quote": "In IT systems, all live conductors are isolated from earth or one point is connected to earth via an impedance."
+    },
+    {
+      "n": 8,
+      "title": "Characteristics of TT, TN and IT systems - Electrical Installation Guide",
+      "url": "https://www.electrical-installation.org/enwiki/Characteristics_of_TT,_TN_and_IT_systems",
+      "quote": "Interconnection and earthing of exposed conductive parts + Indication of the first fault by an insulation monitoring device (IMD)"
+    },
+    {
+      "n": 9,
+      "title": "Wiring Matters - your insight into BS 7671 — IET (IT systems in railways)",
+      "url": "https://electrical.theiet.org/media/1469/railway-systems_tm-granger.pdf",
+      "quote": "With no connection to earth at the source, there is no return path for the earth fault current, and current is therefore limited by the capacitances previously mentioned."
+    },
+    {
+      "n": 10,
+      "title": "Ground Fault Detection and Insulation Monitoring — Norbert Doerry",
+      "url": "http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf",
+      "quote": "As indicated, the current through the fault is provided via the parasitic capacitances to ground of the unfaulted phases (phase B and C) of all three feeder cables."
+    },
+    {
+      "n": 11,
+      "title": "Types of distribution systems for power supply — Bender",
+      "url": "https://www.bender.de/en/know-how/technology/it-system/types-of-distribution-systems-for-power-supply",
+      "quote": "On the occurrence of an insulation fault, therefore, only a small leakage current, essentially caused by system leakage capacitances, can flow."
+    },
+    {
+      "n": 12,
+      "title": "Technical Application Papers No.12 Generalities on naval systems and installations on board — ABB",
+      "url": "https://library.e.abb.com/public/43090d051b114afd87e05001710be684/QT12_EN.pdf",
+      "quote": "In this way, a first fault with insulation loss does not represent a hazard and allows the system to be maintained in service without the intervention of the protection."
+    },
+    {
+      "n": 13,
+      "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+      "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+      "quote": "When a single phase-earthfault occurs, the healthy phase voltages rise by a factor of √ 3"
+    },
+    {
+      "n": 14,
+      "title": "Ground Fault Detection and Insulation Monitoring — Norbert Doerry",
+      "url": "http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf",
+      "quote": "Insulation monitoring devices estimate the resistance of the insulation for each phase; if the insulation resistance falls below a preset value, then the operator is notified."
+    },
+    {
+      "n": 15,
+      "title": "Wiring Matters - your insight into BS 7671 — IET (IT systems in railways)",
+      "url": "https://electrical.theiet.org/media/1469/railway-systems_tm-granger.pdf",
+      "quote": "BS 7671 gives no requirement to disconnect the supply under first earth fault conditions as long as one of the following is permanently installed and gives an audible and/or visual signal"
+    },
+    {
+      "n": 16,
+      "title": "Part VIII – Electrical Installations and Control Systems – July 2026 (MOR) — Polish Register of Shipping",
+      "url": "https://prs.pl/wp-content/uploads/mor_p8.pdf",
+      "quote": "a device capable of continuously monitoring the insulation level to earth and of giving an audible or visual indication of abnormally low insulation values shall be provided."
+    },
+    {
+      "n": 17,
+      "title": "TSPS Engineering Manual — Massachusetts Maritime Academy",
+      "url": "https://weh.maritime.edu/campus/tsps/manual/elecGen.html",
+      "quote": "Although a single ground fault on an ungrounded system does not cause an interruption in service, it is important that the fault be located and cleared immediately."
+    },
+    {
+      "n": 18,
+      "title": "TSPS Engineering Manual — Massachusetts Maritime Academy",
+      "url": "https://weh.maritime.edu/campus/tsps/manual/elecGen.html",
+      "quote": "If not remedied and a second ground fault occurs on any one of the other two phases, a short circuit current will result."
+    },
+    {
+      "n": 19,
+      "title": "Wiring Matters - your insight into BS 7671 — IET (IT systems in railways)",
+      "url": "https://electrical.theiet.org/media/1469/railway-systems_tm-granger.pdf",
+      "quote": "Whilst the system can happily operate with a single earth fault, should a second fault occur on the opposite phase to the first fault there is potential for significant current to flow"
+    },
+    {
+      "n": 20,
+      "title": "Characteristics of TT, TN and IT systems - Electrical Installation Guide",
+      "url": "https://www.electrical-installation.org/enwiki/Characteristics_of_TT,_TN_and_IT_systems",
+      "quote": "Interruption for the second fault using overcurrent protection (circuit-breakers or fuses)"
+    },
+    {
+      "n": 21,
+      "title": "Ground Fault Detection and Insulation Monitoring — Norbert Doerry",
+      "url": "http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf",
+      "quote": "Many shipboard power systems employ either ungrounded or high resistance grounded power distribution system; they can continue normal operation with a single ground fault."
+    },
+    {
+      "n": 22,
+      "title": "[PDF] A 3 3 kV ELECTRICAL SYSTEM FOR LARGE CONTAINER SHIPS — IMarEST",
+      "url": "https://library.imarest.org/record/2054/files/2081.pdf",
+      "quote": "It is not within the scope of this paper to re-open the debate of insulated v. earthed neutral systems."
+    },
+    {
+      "n": 23,
+      "title": "Insulation Coordination and Voltage Transients for Industrial Electrical Power Systems — IEEE",
+      "url": "https://site.ieee.org/sas-pesias/files/2020/02/InsulationCoordination.pdf",
+      "quote": "The selection of the insulation strength of equipment in relation to the voltages, which can appear on the system for which equipment is intended and taking into account the service environment and the characteristics of the available protective devices."
+    },
+    {
+      "n": 24,
+      "title": "Part VIII – Electrical Installations and Control Systems – July 2026 (MOR) — Polish Register of Shipping",
+      "url": "https://prs.pl/wp-content/uploads/mor_p8.pdf",
+      "quote": "In high impedance earthed systems, where outgoing feeders will not be isolated in case of an earth fault, the insulation of the equipment is to be designed for the phase to phase voltage."
+    },
+    {
+      "n": 25,
+      "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+      "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+      "quote": "While system operation is unaffected for this condition, the occurrence of a second earthfault allows substantial currents to flow."
+    }
+  ]
+}

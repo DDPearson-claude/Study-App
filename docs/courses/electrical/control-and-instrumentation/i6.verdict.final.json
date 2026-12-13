@@ -1,0 +1,221 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "P alone settles at 1500 × K ÷ (1 + K): K = 2 gives 1000 rpm (500 rpm short), K = 4 gives 1200 rpm overshooting about 54%",
+        "ok": true
+      },
+      {
+        "label": "At K = 2: 10% of the final value at about 0.76 s, 90% at about 2.25 s (rise about 1.5 s), a peak near 1300 rpm (30% over), inside 950 to 1050 rpm from about 8 s",
+        "ok": true
+      },
+      {
+        "label": "Three equal lags give 60° each at √3 ÷ τ, where each halves the swing: so K = 8 swings steadily, every 2π × 1.1 ÷ √3 ≈ 4.0 s; above 8 the swings grow",
+        "ok": true
+      },
+      {
+        "label": "Ziegler–Nichols from Ku = 8, Tu = 4 s: Kp 4.8, Ki 2.4 /s, Kd 2.4 s overshoot about 52% and settle in about 8 s; halving Ki gives about 27%; Kp 1 and Ki 0.2 creep in without overshoot in about 19 s",
+        "ok": true
+      },
+      {
+        "label": "PI at Kp 2, Ki 0.6 settles on 1500 rpm, peaking near 1880 rpm (25%) in about 9 s; Ki 0.2 never overshoots and takes about 25 s",
+        "ok": true
+      },
+      {
+        "label": "G ÷ (1 + GH) with H = 1: G = 9 gives 900 rpm (error 100), G = 1 gives 500, G = 100 gives 990; a 200 rpm load costs 200 ÷ 10 = 20 rpm closed at G = 9 (880 rpm), all 200 open (800 rpm)",
+        "ok": true
+      },
+      {
+        "label": "The loop inside a loop folds to 4 ÷ 5 = 0.8, then 0.8 × 10 = 8, then 8 ÷ (1 + 8 × 0.5) = 1.6; the tank at Kp 50% per m needing 10% sits 10 ÷ 50 = 0.2 m high with P alone",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "Kp",
+      "Ki",
+      "Kd",
+      "G",
+      "Kt",
+      "loop",
+      "inflow",
+      "I"
+    ],
+    "readouts": [
+      "Ti",
+      "Td",
+      "cl"
+    ],
+    "outputs": [
+      "Ti",
+      "Td",
+      "cl"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Too much, too little",
+          "Too much I",
+          "The swing test",
+          "Past the edge",
+          "Three settings from two readings",
+          "Worked: the picture's loop",
+          "Now you: another loop",
+          "The first tune",
+          "A good tune?",
+          "Trim it by hand",
+          "Too swingy, too slow",
+          "Last one: test, tune, trim"
+        ],
+        "value": 0
+      },
+      {
+        "id": "Kp",
+        "kind": "control",
+        "label": "Kp",
+        "min": 0.5,
+        "max": 10,
+        "step": 0.1,
+        "log": false,
+        "value": 2,
+        "shown": true,
+        "snap": [
+          8
+        ]
+      },
+      {
+        "id": "Ki",
+        "kind": "control",
+        "label": "Ki, per second",
+        "min": 0,
+        "max": 3,
+        "step": 0.05,
+        "log": false,
+        "value": 0,
+        "shown": false
+      },
+      {
+        "id": "Kd",
+        "kind": "control",
+        "label": "Kd, in seconds",
+        "min": 0,
+        "max": 3,
+        "step": 0.1,
+        "log": false,
+        "value": 0,
+        "shown": false
+      },
+      {
+        "id": "G",
+        "kind": "control",
+        "label": "Forward gain G",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "log": false,
+        "value": 9,
+        "shown": false
+      },
+      {
+        "id": "Kt",
+        "kind": "control",
+        "label": "Kp, % of full speed per metre",
+        "min": 25,
+        "max": 200,
+        "step": 25,
+        "log": false,
+        "value": 50,
+        "shown": false
+      },
+      {
+        "id": "loop",
+        "kind": "toggle",
+        "label": "Loop closed",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "inflow",
+        "kind": "toggle",
+        "label": "Extra inflow",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "I",
+        "kind": "toggle",
+        "label": "Add I",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Add load",
+      "Fold the next part",
+      "Step the setpoint again",
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc7",
+        "answer": 0.72,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc12",
+        "answer": 1,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

@@ -1,0 +1,806 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Control systems and instrumentation
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i2 "Sensors and signal conditioning" — A bridge and a 4–20 mA loop turn a sensor's tiny change into a clean signal that a chip can read. [mechanism]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i3 Open and closed loops — A closed loop measures its output and corrects the error, which changes the gain from G to G ÷ (1 + GH).
+- i4 How a loop responds — A step response shows how fast a loop rises, how far it overshoots, when it settles and what error stays.
+- i5 PID control — A PID controller acts on the error now, the error so far and how fast the error is changing.
+- i6 Tuning a loop — Ziegler-Nichols is a rule of thumb that sets the three PID gains from one simple test on the loop.
+- i7 PLCs — A PLC, a plant's programmable controller, repeats one scan: read the inputs, solve the ladder rungs in order, set the outputs.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Transducers are devices that convert physical phenomena, such as temperature, strain, pressure, or light, into electrical properties, such as voltage or resistance."
+[R2] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "However, most real-world sensors and transducers generate signals that you must condition before a DAQ device can reliably and accurately acquire the signal."
+[R3] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "Resistance temperature detectors (RTDs) are resistors whose resistance varies with temperature. Platinum is the most common, most accurate wire material; platinum RTDs are referred to as Pt-RTDs."
+[R4] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "For Pt-RTDs, the most common values for nominal resistance at 0°C are 100Ω and 1kΩ, although other values are available."
+[R5] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "With relatively low resistance (100 Ω) that changes only slightly with temperature (less than 0.4 Ω/°C), RTDs require signal conditioners with high-precision excitation current sources, high-gain amplifiers"
+[R6] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "A strain gauge is a wire or metallic foil whose resistance changes as the element deforms. When the strain gauge is tensioned (stretched), the foil elongates, causing the resistance to increase."
+[R7] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "When the strain gauge is compressed, the foil shortens, causing the resistance to decrease."
+[R8] Measuring Strain with Strain Gages - NI — https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html
+    "GF is the ratio of the fractional change in electrical resistance to the fractional change in length, or strain"
+[R9] Measuring Strain with Strain Gages - NI — https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html
+    "The GF for metallic strain gages is usually around 2."
+[R10] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Because strain measurement requires detecting very small changes in resistance, the Wheatstone bridge circuit is used predominantly."
+[R11] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "The circuit has two parallel resistive branches that act as voltage dividers for the excitation voltage, VEXCITATION."
+[R12] Driving Strain-Gauge Bridge Sensors with Signal-Conditioning ICs | Analog Devices — https://www.analog.com/en/resources/technical-articles/driving-straingauge-bridge-sensors-with-signalconditioning-ics.html
+    "The Wheatstone bridge converts the gauge's strain-induced resistance changes into a differential voltage (Figure 1)."
+[R13] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "As strain is applied to the gauges, their resistance values change, causing a change in the voltage at VMEAS."
+[R14] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "The variation in temperature creates a change in galvanic resistance of the wheatstone bridge, due to change in the resistivity of the RTD element."
+[R15] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "Usually, one, two, or four of these active resistive elements (strain gauges) are arranged in a Wheatstone bridge configuration (sometimes called a load cell) to produce a differential output voltage in response to pressure or weight."
+[R16] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "The Wheatstone bridge circuit consists of four resistive elements with a voltage excitation supply applied to the ends of the bridge."
+[R17] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "A typical bridge load cell has a sensitivity of 1 mV/V to 3 mV/V"
+[R18] Engineer’s Guide to Accurate Sensor Measurements — National Instruments — https://www.ni.com/content/dam/web/pdfs/Engineers_Guide_to_Accurate_Sensor_Measurements_EN%20(1).pdf
+    "For example, most strain gage bridges output less than 10 mV/V, or 10 millivolts of output per volt of excitation voltage."
+[R19] Engineer’s Guide to Accurate Sensor Measurements — National Instruments — https://www.ni.com/content/dam/web/pdfs/Engineers_Guide_to_Accurate_Sensor_Measurements_EN%20(1).pdf
+    "Therefore, signal conditioners for bridge-based sensors usually include amplifiers to boost the signal level, increase measurement resolution, and improve signal-to-noise ratios."
+[R20] AN-43: Bridge Circuits | Analog Devices — https://www.analog.com/en/resources/app-notes/an-43f.html
+    "A typical 10V powered strain gauge transducer produces only 30mV of signal “riding” on 5V of common mode level."
+[R21] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The zero-value process variable is represented by 4 mA. The full scale process variable is represented by 20 mA. Therefore, a 16-mA span is available to represent the entire measurement information range."
+[R22] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "The transmitter typically uses 4mA output to represent the calibrated zero input and 20mA output to depict the calibrated full-scale input signal."
+[R23] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf?ts=1788259360177
+    "The key advantages of the current loop are that the accuracy of the signal is not affected by voltage drop in the interconnecting wiring and the loop can supply the operating power to the device."
+[R24] What Is a 4-20 mA Current Loop? | Fluke — https://www.fluke.com/en-us/learn/blog/calibration/what-is-a-4-20-ma-current-loop
+    "The 4 mA "live zero" allows the system to distinguish between a valid zero reading and a fault condition like a broken wire or power loss."
+[R25] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The residual 4-mA current at zero-point allows easy detection of a wire-break condition."
+[R26] What is Live Zero in 4-20 mA Current Loop? - Inst Tools — https://instrumentationtools.com/live-zero-in-4-20-ma-current-loop
+    "A live zero provides a minimum current for the signal source which enables the device to be powered from the receiver."
+[R27] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The residual 4-mA current at zero point also allows the transmitter to be powered up if the current requirement is within 4 mA."
+[R28] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Signal conditioners convert current signals to a voltage signal by passing the input current signal through a precision resistor, as shown in Figure 8."
+[R29] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "A low-pass filter is a filter that passes low frequencies well but attenuates (or reduces) frequencies higher than the cutoff frequency."
+[R30] Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials — https://www.electronics-tutorials.ws/filter/filter_2.html
+    "The cut-off frequency or -3dB point, can be found using the standard formula, ƒc = 1/(2πRC)."
+[R31] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Almost all DAQ applications are subject to some degree of 50 or 60 Hz noise picked up from power lines or machinery."
+[R32] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Additionally, signal conditioners can include filters to reject unwanted noise within a certain frequency range."
+[R33] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "A practical means of preventing aliasing is to place a low-pass filter before the input of the ADC, to block any signal frequencies greater than the practical limit."
+[R34] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "Resolution is the number of binary bits output by the converter."
+[R35] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "an ADC with a 10-bit output can represent up to 1024 (2 ¹⁰ ) unique conditions of signal measurement."
+[R36] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "An 11-bit ADC will have twice as many states to its output (2048, or 2 ¹¹ ), representing twice as many unique conditions of signal measurement between 0% and 100%."
+[R37] Analog-to-digital converters basics — Arrow Electronics — https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html
+    "Plug in 12 to n on equation 4 and N will be 4096. With that known and the voltage reference set to 5V, you’ll have: Step Size = 5V/4096."
+[R38] Analog-to-digital converters basics — Arrow Electronics — https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html
+    "You will find that the step size will be around 0.00122V (or 1.22mV)."
+[R39] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "In data acquisition terminology, the highest-frequency waveform that an ADC can theoretically capture is the so-called Nyquist frequency, equal to one-half of the ADC’s sample frequency."
+[R40] Microsoft Word - Chapter 5 Testing Converters F.doc — Analog Devices Data Conversion Handbook — https://www.analog.com/media/en/training-seminars/design-handbooks/Data-Conversion-Handbook/Chapter5.pdf
+    "The resolution of a DAC refers to the number of unique output voltage levels that the DAC is capable of producing."
+[R41] Types of ADCs and DACs | Analog Devices — https://www.analog.com/en/resources/technical-articles/types-of-adcs-and-dacs.html
+    "For DACs, resolution is similar but reversed—incrementing the code applied to a higher resolution DAC produces smaller step sizes in the analog output."
+[R42] Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/sboa092b/sboa092b.pdf
+    "No current flows into either input terminal of the ideal operational amplifier."
+[R43] Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/sboa092b/sboa092b.pdf
+    "When negative feedback is applied around the ideal operational amplifier, the differential input voltage approaches zero."
+[R44] Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/sboa092b/sboa092b.pdf
+    "When the amplifier output is fed back to the inverting input, the output voltage will always take on the value required to drive the signal between the inputs toward zero."
+[R45] Microsoft Word - op-amps1.doc — MIT OpenCourseWare (6.071J) — https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/e7b81789ae20fd3cac8c1855359b3e10_22_op_amps1.pdf
+    "It simply implies that the inverting terminal is at ground potential (zero volts) but it does not provide a current path to ground."
+[R46] Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600
+    "The current flow in the input leads is assumed to be zero, hence the current flowing through RG equals the current flowing through RF."
+[R47] 6.200 Notes: Ideal Op-Amp Circuits — MIT — https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf
+    "One of the most common and useful op-amp circuits is the inverting amplifier. This circuit has negative gain, meaning the output voltage has opposite sign to the input."
+[R48] Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600
+    "Notice that the gain is only a function of the feedback and gain resistors, so the feedback has accomplished its function of making the gain independent of the op amp parameters."
+[R49] Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600
+    "The impedance level does not set the gain; the ratio of RF/RG does."
+[R50] Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600
+    "If RF = 10K and RG = 10K the gain is two as shown in equation 2, and if RF = 100K and RG = 100K the gain is still two."
+[R51] Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600
+    "The op amp output drives current into RF until the negative input is at the voltage, VIN. This action causes VIN to appear across RG."
+[R52] Non-inverting Operational Amplifier Circuit Configuration — Electronics Tutorials — https://www.electronics-tutorials.ws/opamp/opamp_3.html
+    "Because of this virtual earth node the resistors, Rƒ and R2 form a simple potential divider network across the non-inverting amplifier with the voltage gain of the circuit being determined by the ratios of R2 and Rƒ as shown below."
+[R53] Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/sboa092b/sboa092b.pdf
+    "Since no current flows into the inverting input, RO and RI form a simple voltage divider (figure 16)."
+[R54] Non-inverting Operational Amplifier Circuit Configuration — Electronics Tutorials — https://www.electronics-tutorials.ws/opamp/opamp_3.html
+    "We can see from the equation above, that the overall closed-loop gain of a non-inverting amplifier will always be greater but never less than one (unity)."
+[R55] 6.200 Notes: Ideal Op-Amp Circuits — MIT — https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf
+    "However, adding two voltages referenced to ground is a bit trickier. To accomplish this, we can use an op-amp."
+[R56] 6.200 Notes: Ideal Op-Amp Circuits — MIT — https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf
+    "If we wish to pre-weight any of the inputs, we can adjust their resistor values down (to increase the weight) or up (to decrease the weight)."
+[R57] [PDF] 2.004 Dynamics and Control II - MIT OpenCourseWare — https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/5d1ec7c7f9c99fa7a5c3e8e3693b6497_lecture_12.pdf
+    "A differential amplifier produces an output that is proportional to the difference between two inputs."
+[R58] 6.200 Notes: Ideal Op-Amp Circuits — MIT — https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf
+    "Often, one finds oneself trying to find the difference between two signals. This comes up when, for example, a small sensor is picking up a signal but in the background some large noise signal is affecting the overall system."
+[R59] Operational Amplifier Circuits — MIT OpenCourseWare (6.071J) — https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf
+    "The output voltage is thus the integral of the input."
+[R60] Operational Amplifier Circuits — MIT OpenCourseWare (6.071J) — https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf
+    "The output is thus proportional to the derivative of the input."
+[R61] Operational Amplifier Circuits — MIT OpenCourseWare (6.071J) — https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf
+    "As the integrator is sensitive to DC drifts, the differentiator is sensitive to high frequency noise."
+[R62] [PDF] 2.004 Dynamics and Control II - MIT OpenCourseWare — https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/5d1ec7c7f9c99fa7a5c3e8e3693b6497_lecture_12.pdf
+    "The unity gain amplifier is used as a buffer to minimize loading on a circuit, because it has a very high input impedance (draws no current) yet provides a low output resistance output."
+[R63] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The setpoint can be thought of as WHERE I WANT TO BE and the feedback can be thought of as WHERE I REALLY AM."
+[R64] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The difference between the setpoint and feedback is called the error (ε). The job of the controller is to eliminate the error."
+[R65] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The system attempts to maintain a constant velocity in the presence of disturbances primarily caused by changes in the slope of a road."
+[R66] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+[R67] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "In our example at the beginning, the disturbance to the cruise control regulation was any hill (or valley) that may be encountered on the road the car is traveling."
+[R68] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+Notes (claims, and the sources that support them):
+- A transducer converts a physical quantity such as temperature, strain or pressure into an electrical property such as voltage or resistance, and some sensors need signal conditioning before the signal is usable. [R1][R2]
+- An RTD is a resistor whose resistance varies with temperature, and platinum Pt100 and Pt1000 types are the most common, with 100 Ω or 1 kΩ at 0 °C. [R3][R4]
+- An RTD's resistance changes only slightly with temperature, less than 0.4 Ω/°C for a 100 Ω type, so it needs high-precision excitation current and high-gain amplifiers. [R5]
+- A strain gauge is a wire or foil whose resistance rises when stretched and falls when compressed; its gauge factor, the fractional resistance change per unit strain, is around 2 for metal gauges. [R6][R7][R8][R9]
+- Because strain and RTD sensors change resistance only slightly, a Wheatstone bridge turns the small resistance change into a differential voltage. [R10][R11][R12][R13][R14]
+- Usually one, two or four strain gauges are arranged in a Wheatstone bridge, sometimes called a load cell, to give a differential output voltage in response to pressure or weight. [R15][R16]
+- A bridge's output is small: a typical load cell gives 1 to 3 mV per volt of excitation, and signal conditioners include amplifiers to boost it. [R17][R18][R19][R20]
+- In a 4–20 mA loop the transmitter sends 4 mA for the bottom of the range and 20 mA for the top, a 16 mA span. [R21][R22]
+- In the 4–20 mA loop the accuracy of the signal is not affected by voltage drop in the wiring, and the loop can also supply the operating power to the device. [R23]  [CONTESTED: Sources give two reasons for the 4 mA live zero, and one calls the broken-wire explanation a myth: Fluke and Texas Instruments stress fault detection, while Inst Tools says the real reason is loop power and that faults do not always read 0 mA.]
+- The 4 mA live zero lets the receiver tell a genuine zero reading from a broken wire or lost power, . [R24][R25][R26]
+- The 4 mA minimum also lets a two-wire transmitter be powered from the loop itself, so the signal wires carry power as well as the measurement. [R27][R26]
+- A signal conditioner turns the loop current into a voltage by passing it through a precision resistor, so the voltage across the resistor follows the current. [R28]
+- A low-pass filter passes low frequencies and reduces those above its cutoff, and a simple RC low-pass filter has its cut-off, the −3 dB point, at ƒc = 1/(2πRC). [R29][R30]
+- Signal conditioners can include filters to reject unwanted noise, such as the 50 or 60 Hz picked up from power lines; a low-pass filter before an ADC also blocks frequencies that would alias. [R31][R32][R33]
+- An ADC's resolution is the number of bits it outputs: 10 bits can represent 1024 values, and each extra bit doubles the count. [R34][R35][R36]
+- A 12-bit ADC over a 5 V range has 4096 levels, so each step is about 1.22 mV. [R37][R38]
+- The highest frequency an ADC can capture in theory is the Nyquist frequency, half its sample frequency. [R39]
+- A DAC has the same kind of resolution, set by its bits: a higher-resolution DAC produces smaller steps in its analog output. [R40][R41]
+- An ideal op-amp with negative feedback has two rules: no current flows into either input, and the voltage between the two inputs is driven toward zero. [R42][R43]  (from an idea this one builds on)
+- With feedback from the output to the inverting input, the output takes whatever value drives the voltage between the two inputs toward zero, so the inputs end up at the same voltage. [R44][R43]  (from an idea this one builds on)
+- In an inverting amplifier the inverting input sits at zero volts (a virtual ground) but takes no current to ground, so the current through the input resistor equals the current through the feedback resistor. [R45][R46]  (from an idea this one builds on)
+- The inverting amplifier has negative gain, the output having the opposite sign to the input, and its gain depends only on the feedback and gain resistors, not on the op-amp itself. [R47][R48]  (from an idea this one builds on)
+- Resistor size does not set the gain, the ratio of the two resistors does: with RF = RG = 10 kΩ or RF = RG = 100 kΩ the noninverting gain is still two. [R49][R50]  (from an idea this one builds on)
+- In a non-inverting amplifier the output drives current into the feedback resistor until the inverting input equals the input voltage; the two resistors form a divider that sets the gain. [R51][R52][R53]  (from an idea this one builds on)
+- A non-inverting amplifier's closed-loop gain is never less than one. [R54]  (from an idea this one builds on)
+- A summing amplifier adds voltages using an op-amp, and the weight of each input is set by its own resistor: a smaller resistor gives that input more weight. [R55][R56]  (from an idea this one builds on)
+- A differential amplifier's output is proportional to the difference between its two inputs, so it can extract a small signal from shared noise; one strain gauge transducer gives only 30 mV on a 5 V common-mode level. [R57][R58][R20]  (from an idea this one builds on)
+- An op-amp integrator gives an output that is the integral of its input, and a differentiator gives an output proportional to the derivative of its input; the differentiator is sensitive to high-frequency noise. [R59][R60][R61]  (from an idea this one builds on)
+- A unity-gain amplifier is used as a buffer: its very high input impedance means it draws no current, and its low output resistance helps minimise loading on a circuit. [R62]  (from an idea this one builds on)
+- A control loop compares where you want to be (the setpoint) with where you are (the measured feedback). The difference is the error, and the controller's job is to remove it. [R63][R64]  (whole topic)
+- A car's cruise control is a feedback system: it measures the car's speed and adjusts the throttle to hold a constant speed against disturbances such as changes in the slope of the road. [R65][R66][R67]  (whole topic)
+- The 4–20 mA current loop is perhaps the most common analog standard in industry for sending sensor data from the field to a PLC. [R68]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i2",
+ "title": "Sensors and signal conditioning",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the current rising from 4 to 20 mA as you warm the sensor.",
+  "title": "From sensor to signal",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "First, a Wheatstone bridge on a 10 V supply. It is two dividers side by side. Three arms are fixed 100 Ω resistors. The bottom-left arm is a Pt100 RTD, drawn as a resistor marked with a temperature symbol. A millivolt meter joins the two middle points, and each middle point shows its voltage.\n\nA slider sets the RTD's resistance from 100 Ω to 102 Ω, in 0.1 Ω steps. It opens on 100 Ω. There both middles read 5 V, and the meter reads 0 mV. Raise the RTD, and its side's middle rises, by the divider rule. At 101 Ω it reads about 5.025 V, and the meter about 25 mV. At 102 Ω the meter reads about 50 mV. The other middle stays at 5 V the whole time.\n\nThen a differential amplifier with a gain of 100 takes the meter's place. Its output is 100 times the bridge's output, so 25 mV becomes 2.5 V.\n\nNext comes a 4–20 mA loop. It has a temperature transmitter ranged 0 to 100 °C, two long wires, a 24 V supply and the controller. At the controller the current flows through a 250 Ω resistor, which shows its voltage. A meter in the loop reads the current. A graph plots current against temperature. It is a straight line, from 4 mA at 0 °C to 20 mA at 100 °C.\n\nA temperature slider runs from 0 to 100 °C, in 5 °C steps. The current follows the straight line, and a dot moves along it. At 50 °C the meter reads 12 mA, and the resistor 3 V. While a value is asked, it shows as ?.\n\nA cable slider adds resistance to the wires, from 0 to 200 Ω in 20 Ω steps. The current stays the same, because the transmitter sets it. Only the voltage across the cable changes.\n\nA broken-wire switch opens one wire. The meter falls to 0 mA, below any real reading, and turns red. With the wire whole at 0 °C, the loop still carries 4 mA. A label shows that current also powering the transmitter.\n\nLast, the controller's voltage is cleaned and counted. A trace shows it with 50 Hz hum on top, then smooth after the low-pass filter. Then a bits slider, from 2 to 12, turns a 0 to 5 V range into steps. With 2 bits there are 4 steps of 1.25 V. With 12 bits there are 4,096 steps of about 1.22 mV.",
+  "ignores": "The three fixed arms are exact, and the bridge's supply holds 10 V. Here you set the RTD's resistance by hand. The picture does not turn it into a temperature, because that needs the sensor's own calibration. The bridge's output is not quite a straight line. It bends a little as the RTD moves further from balance. The loop supply always has volts to spare here. A real loop works only while its supply covers the transmitter, the cable and the resistor. The filter and the ADC are ideal. Many real transmitters do the bridge, the amplifying and the scaling inside one box.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Pt100 resistance at 0 °C, in ohms",
+    "value": 100,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Pt100 change per °C, less than, in ohms",
+    "value": 0.4,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Strain-gauge factor, about",
+    "value": 2,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Example stretch, parts in 1,000",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Resistance rise for that stretch, parts in 1,000",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Bridge supply, in volts",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Each fixed arm, in ohms",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "RTD slider, opening and lowest, in ohms",
+    "value": 100,
+    "kind": "control"
+   },
+   {
+    "label": "RTD slider, highest, in ohms",
+    "value": 102,
+    "kind": "assumed"
+   },
+   {
+    "label": "RTD slider step, in ohms",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Each middle point when balanced, in volts",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Bridge output when balanced, in millivolts",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "RTD in the worked example, in ohms",
+    "value": 101,
+    "kind": "control"
+   },
+   {
+    "label": "Left divider total, in ohms",
+    "value": 201,
+    "kind": "computed"
+   },
+   {
+    "label": "RTD side's middle point, about, in volts",
+    "value": 5.025,
+    "kind": "computed"
+   },
+   {
+    "label": "Bridge output at 101 ohms, about, in millivolts",
+    "value": 25,
+    "kind": "computed"
+   },
+   {
+    "label": "Bridge output at 102 ohms, about, in millivolts",
+    "value": 50,
+    "kind": "computed"
+   },
+   {
+    "label": "Differential amplifier gain",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Amplifier output at 101 ohms, in volts",
+    "value": 2.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Loop current at the bottom of the range, in mA",
+    "value": 4,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Loop current at the top of the range, in mA",
+    "value": 20,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Span of the loop, in mA",
+    "value": 16,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Transmitter range, bottom, in °C",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Transmitter range, top, in °C",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Loop supply, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Controller's resistor, in ohms",
+    "value": 250,
+    "kind": "assumed"
+   },
+   {
+    "label": "Temperature slider step, in °C",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Slope, in °C per mA",
+    "value": 6.25,
+    "kind": "computed"
+   },
+   {
+    "label": "Loop reading in the worked example, in mA",
+    "value": 12,
+    "kind": "control"
+   },
+   {
+    "label": "Reading less the 4 mA, in mA",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Temperature at 12 mA, in °C",
+    "value": 50,
+    "kind": "computed"
+   },
+   {
+    "label": "Resistor voltage at 4 mA, in volts",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Resistor voltage at 20 mA, in volts",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Resistor voltage at 12 mA, in volts",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you pressure range top, in bar",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now-you loop reading, in mA",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now-you pressure, in bar",
+    "value": 2.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Cable slider, highest, in ohms",
+    "value": 200,
+    "kind": "assumed"
+   },
+   {
+    "label": "Cable slider step, in ohms",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Broken-wire reading, in mA",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "Mains hum, in hertz",
+    "value": 50,
+    "kind": "constant",
+    "source": 5
+   },
+   {
+    "label": "Ships' mains hum, in hertz",
+    "value": 60,
+    "kind": "constant",
+    "source": 5
+   },
+   {
+    "label": "Filter resistor, in kilohms",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Filter capacitor, in microfarads",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Filter cut-off, about, in hertz",
+    "value": 1.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Bits slider, lowest",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Bits slider, highest",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Steps with 2 bits",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Step size with 2 bits, in volts",
+    "value": 1.25,
+    "kind": "computed"
+   },
+   {
+    "label": "ADC range, in volts",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Steps with 12 bits",
+    "value": 4096,
+    "kind": "computed"
+   },
+   {
+    "label": "Step size with 12 bits, about, in millivolts",
+    "value": 1.22,
+    "kind": "computed"
+   },
+   {
+    "label": "Load cell output per volt of supply, in mV, from",
+    "value": 1,
+    "kind": "constant",
+    "source": 6
+   },
+   {
+    "label": "Load cell output per volt of supply, in mV, to",
+    "value": 3,
+    "kind": "constant",
+    "source": 6
+   },
+   {
+    "label": "Practice: tank level range, top, in metres",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: loop reading, in mA",
+    "value": 14,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: slope, in metres per mA",
+    "value": 0.25,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: reading less the 4 mA, in mA",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: tank level, in metres",
+    "value": 2.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: controller's voltage, in volts",
+    "value": 3.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice now-you level, in metres",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice now-you current, in mA",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Wrong answer from dividing by 20 mA, in °C",
+    "value": 60,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A sensor such as an RTD or a strain gauge turns heat or strain into a tiny change in resistance. A bridge turns that change into a small voltage, and an op-amp boosts it. A 4–20 mA loop then carries it down a long cable, and a converter turns it into a number.\n\n**1. What a sensor gives you**\nHow does a controller know the temperature in a pipe? It reads a sensor. A sensor, or transducer, turns heat, strain or pressure into a voltage or a resistance.[^7]\nFor temperature, one common sensor is a resistor whose value changes with heat. It is a resistance temperature detector, or [[RTD]].[^8] A platinum RTD's resistance rises as it warms. The common Pt100 type is 100 Ω at 0 °C.[^1]\nThe problem is how little it changes. A Pt100 changes by less than 0.4 Ω for each °C.[^2]\nA strain gauge has the same problem. It is a metal foil whose resistance rises when stretched.[^9] Squash it, and its resistance falls.[^10] Stretch a metal gauge by 1 part in 1,000, and its resistance rises by only about 2 parts in 1,000.[^3]\nMost sensor signals must be made bigger and cleaner before a controller can read them reliably.[^11] That work is called signal conditioning.\n\n**2. The bridge: from a tiny change to a voltage**\nHow do you see a change of 1 Ω in 100 Ω? Put the sensor in a Wheatstone bridge.[^12] You know it from fault location. It is two dividers side by side, across one supply.[^13] Its output is the difference between their two middle points.[^14]\nSay the supply is 10 V. Three arms are fixed 100 Ω resistors, and the fourth is the RTD. At 0 °C all four are 100 Ω. Both middles sit at 5 V, so the output is 0 mV.\nNow the RTD warms a few degrees, to 101 Ω.\n1. Find the RTD side's middle. The RTD now holds just over half the resistance, so it takes just over half the volts. By the divider rule: 10 V × 101 ÷ 201 = about 5.025 V.\n2. Take away the fixed side's middle, still 5 V: 5.025 V − 5 V = 0.025 V, about 25 mV.\nOn its own, the RTD's side moves only from 5 V to 5.025 V. The bridge takes away the 5 V both sides share, and leaves just the change. A differential amplifier then boosts it, say 100 times, to 2.5 V.[^15]\n\n**3. Why send a current: the 4–20 mA loop**\nHow do you send that signal down a long cable to a control room? A voltage would shrink on the way, because the cable's resistance drops some of it.\nSo a transmitter near the sensor sends a current instead, from 4 to 20 mA.[^16] The loop is one series circuit: transmitter, cable, controller and supply. In a series circuit, the same current flows all the way round. The transmitter sets that current. So the cable's voltage drop does not change what the controller reads.[^17]\n4 mA means the bottom of the range, and 20 mA the top. That leaves a span of 16 mA.[^4]\nAt the controller, the current flows through a precision resistor, say 250 Ω.[^18] Cover V on the VIR triangle: 4 mA × 250 Ω = 1 V, and 20 mA × 250 Ω = 5 V. So the controller sees 1 to 5 V.\nThis loop is perhaps the most common way to send a sensor's reading to a PLC.[^19]\n\n**4. Reading the loop: rise over run**\nWhat temperature does 12 mA mean? Plot temperature against current. It is a straight line, from 4 mA at the bottom of the range to 20 mA at the top. So use rise over run.\nFor a range that starts at zero, the rule to remember: reading = (I − 4 mA) × range ÷ 16 mA. Read it as: take off the 4 mA, then scale by the range over the 16 mA span.\nSay a transmitter is ranged 0 to 100 °C, and the loop reads 12 mA.\n1. Take off the 4 mA: 12 mA − 4 mA = 8 mA.\n2. Find the slope, rise over run: 100 °C ÷ 16 mA = 6.25 °C per mA.\n3. Multiply: 8 mA × 6.25 °C per mA = 50 °C.\nQuick check: 8 mA is half the 16 mA span, so it is half the range.\nNow you: a 0 to 10 bar pressure transmitter reads 8 mA. You should get 2.5 bar.\n\n**5. Why 4 mA, not 0 mA: the live zero**\nWhy does the scale start at 4 mA? A zero that still carries current is called a [[live zero]]. It gives two things, and engineers disagree about which one is the real reason for it.\nFirst, a fault stands out. A healthy loop reads 4 mA at the bottom of its range, so 0 mA cannot be a real reading. It means a broken wire or lost power.[^20]\nSecond, the loop can power the transmitter. Even at the bottom of the range, 4 mA flows. A two-wire transmitter can run on that, if it needs no more than 4 mA.[^21] So the same two wires carry both its power and its signal.[^22]\nSome engineers say spotting faults is the reason. Others say power is the real reason, and call the fault story a myth. Either way, both effects are real.\n\n**6. Cleaning and counting: filters and ADCs**\nTwo jobs are left: clean the signal, then turn it into a number.\nCables pick up 50 or 60 Hz hum from power cables and machinery.[^5] A low-pass filter lets slow changes through and reduces fast ones.[^23] A temperature changes slowly, so it gets through, and the hum is cut down.\nAn ADC, an analogue-to-digital converter, turns a voltage into a count. Its [[resolution]] is its number of bits.[^24] Each extra bit doubles the count.[^25]\n1. Count the steps for 12 bits: 2¹² = 4,096.[^26]\n2. Share out a 5 V range: 5 V ÷ 4,096 = about 0.00122 V.\n3. Convert: about 1.22 mV for each step.[^27]\nA DAC does the reverse, turning a count into a voltage. More bits give smaller steps.[^28]\n\nA cruise control can only correct its speed once it has measured it.[^29] In a control loop, sensors and their signals do the measuring.\n\n**A bridge turns a sensor's tiny change into a voltage, and a 4–20 mA loop carries it down the cable.[^14]**"
+ },
+ "analogy": {
+  "text": "Think of a bike chain. Every link moves at the same speed, all the way round, however long the chain is. The pedals set that speed. A 4–20 mA loop is the same: one current flows all round, set by the transmitter. Now say the chain always creeps round a little, even at the slowest setting. If it ever stops dead, you know something has snapped. That is the live zero.",
+  "breaks": "A rider pushes the chain round with their own effort. In a two-wire loop, the transmitter does not push the current. The loop supply does, and the transmitter throttles it, like a valve."
+ },
+ "practice": {
+  "text": "- Before you open a loop to put a meter in it, check what the controller does at 0 mA. It may raise an alarm or trip a pump.\n- Read the loop current with a meter in series.\n- Take off the 4 mA, then scale by the range over the 16 mA span.\n- If the range starts above zero, add the bottom of the range at the end.\n- At 0 mA, or well below 4 mA, suspect the wiring or the loop's power first.[^20]\n\n**Rules of thumb:** 4 mA is the bottom of the range, 12 mA the middle and 20 mA the top. Each mA is a sixteenth of the range. A bridge gives only millivolts. A typical load cell gives 1 to 3 mV for each volt of supply.[^6] So it usually needs an amplifier.[^15] A filter of one resistor and one capacitor has its cut-off at f_c = 1 ÷ (2πRC).[^30] With 10 kΩ and 10 µF, that is about 1.6 Hz, well below 50 Hz hum.\n\n**Worked example:** say a level transmitter on a tank is ranged 0 to 4 m. The loop reads 14 mA.\n1. Take off the 4 mA: 14 mA − 4 mA = 10 mA.\n2. Find the slope, rise over run: 4 m ÷ 16 mA = 0.25 m per mA.\n3. Multiply: 10 mA × 0.25 m per mA = 2.5 m.\n4. Check the controller's voltage, with the VIR triangle: 14 mA × 250 Ω = 3.5 V.\nNow you: what current means 3 m? You should get 16 mA.\n\n**Common mistakes**\n- Forgetting the 4 mA. On a 0 to 100 °C range, 12 mA is 50 °C, not 60 °C.\n- Dividing by 20 mA instead of the 16 mA span.\n- Reading 0 mA as the bottom of the range. It means no current is flowing at all.\n- Expecting volts from a bridge. It gives millivolts, so it needs an amplifier.\n- Measuring the RTD's own voltage. The change hides on top of a large voltage, which a bridge would take away."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "contested",
+ "contested": {
+  "views": [
+   {
+    "label": "So a broken wire shows",
+    "text": "A healthy loop reads 4 mA at the bottom of its range. So a reading of 0 mA can only mean a fault, such as a broken wire or lost power. Many instrument makers stress this as the point of the live zero."
+   },
+   {
+    "label": "So the loop can power the transmitter",
+    "text": "The 4 mA is there so a two-wire transmitter can run on the loop's own current. Some instrument engineers call the broken-wire reason a myth. They point out that a faulty transmitter does not always fall to 0 mA."
+   }
+  ]
+ },
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-4-20"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Overview of Sensor Signal Paths | Analog Devices",
+   "url": "https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html",
+   "quote": "For Pt-RTDs, the most common values for nominal resistance at 0°C are 100Ω and 1kΩ, although other values are available."
+  },
+  {
+   "n": 2,
+   "title": "Signal Conditioning Tutorial — National Instruments",
+   "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+   "quote": "With relatively low resistance (100 Ω) that changes only slightly with temperature (less than 0.4 Ω/°C), RTDs require signal conditioners with high-precision excitation current sources, high-gain amplifiers"
+  },
+  {
+   "n": 3,
+   "title": "Measuring Strain with Strain Gages - NI",
+   "url": "https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html",
+   "quote": "The GF for metallic strain gages is usually around 2."
+  },
+  {
+   "n": 4,
+   "title": "4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments",
+   "url": "https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf",
+   "quote": "The zero-value process variable is represented by 4 mA. The full scale process variable is represented by 20 mA. Therefore, a 16-mA span is available to represent the entire measurement information range."
+  },
+  {
+   "n": 5,
+   "title": "Signal Conditioning Tutorial — National Instruments",
+   "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+   "quote": "Almost all DAQ applications are subject to some degree of 50 or 60 Hz noise picked up from power lines or machinery."
+  },
+  {
+   "n": 6,
+   "title": "A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900",
+   "quote": "A typical bridge load cell has a sensitivity of 1 mV/V to 3 mV/V"
+  },
+  {
+   "n": 7,
+   "title": "Signal Conditioning Tutorial — National Instruments",
+   "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+   "quote": "Transducers are devices that convert physical phenomena, such as temperature, strain, pressure, or light, into electrical properties, such as voltage or resistance."
+  },
+  {
+   "n": 8,
+   "title": "Overview of Sensor Signal Paths | Analog Devices",
+   "url": "https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html",
+   "quote": "Resistance temperature detectors (RTDs) are resistors whose resistance varies with temperature. Platinum is the most common, most accurate wire material; platinum RTDs are referred to as Pt-RTDs."
+  },
+  {
+   "n": 9,
+   "title": "A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900",
+   "quote": "A strain gauge is a wire or metallic foil whose resistance changes as the element deforms. When the strain gauge is tensioned (stretched), the foil elongates, causing the resistance to increase."
+  },
+  {
+   "n": 10,
+   "title": "A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900",
+   "quote": "When the strain gauge is compressed, the foil shortens, causing the resistance to decrease."
+  },
+  {
+   "n": 11,
+   "title": "Signal Conditioning Tutorial — National Instruments",
+   "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+   "quote": "However, most real-world sensors and transducers generate signals that you must condition before a DAQ device can reliably and accurately acquire the signal."
+  },
+  {
+   "n": 12,
+   "title": "Signal Conditioning Tutorial — National Instruments",
+   "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+   "quote": "Because strain measurement requires detecting very small changes in resistance, the Wheatstone bridge circuit is used predominantly."
+  },
+  {
+   "n": 13,
+   "title": "A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900",
+   "quote": "The circuit has two parallel resistive branches that act as voltage dividers for the excitation voltage, VEXCITATION."
+  },
+  {
+   "n": 14,
+   "title": "Driving Strain-Gauge Bridge Sensors with Signal-Conditioning ICs | Analog Devices",
+   "url": "https://www.analog.com/en/resources/technical-articles/driving-straingauge-bridge-sensors-with-signalconditioning-ics.html",
+   "quote": "The Wheatstone bridge converts the gauge's strain-induced resistance changes into a differential voltage (Figure 1)."
+  },
+  {
+   "n": 15,
+   "title": "Engineer’s Guide to Accurate Sensor Measurements — National Instruments",
+   "url": "https://www.ni.com/content/dam/web/pdfs/Engineers_Guide_to_Accurate_Sensor_Measurements_EN%20(1).pdf",
+   "quote": "Therefore, signal conditioners for bridge-based sensors usually include amplifiers to boost the signal level, increase measurement resolution, and improve signal-to-noise ratios."
+  },
+  {
+   "n": 16,
+   "title": "PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices",
+   "url": "https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html",
+   "quote": "The transmitter typically uses 4mA output to represent the calibrated zero input and 20mA output to depict the calibrated full-scale input signal."
+  },
+  {
+   "n": 17,
+   "title": "4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments",
+   "url": "https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf?ts=1788259360177",
+   "quote": "The key advantages of the current loop are that the accuracy of the signal is not affected by voltage drop in the interconnecting wiring and the loop can supply the operating power to the device."
+  },
+  {
+   "n": 18,
+   "title": "Signal Conditioning Tutorial — National Instruments",
+   "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+   "quote": "Signal conditioners convert current signals to a voltage signal by passing the input current signal through a precision resistor, as shown in Figure 8."
+  },
+  {
+   "n": 19,
+   "title": "PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices",
+   "url": "https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html",
+   "quote": "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+  },
+  {
+   "n": 20,
+   "title": "What Is a 4-20 mA Current Loop? | Fluke",
+   "url": "https://www.fluke.com/en-us/learn/blog/calibration/what-is-a-4-20-ma-current-loop",
+   "quote": "The 4 mA \"live zero\" allows the system to distinguish between a valid zero reading and a fault condition like a broken wire or power loss."
+  },
+  {
+   "n": 21,
+   "title": "4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments",
+   "url": "https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf",
+   "quote": "The residual 4-mA current at zero point also allows the transmitter to be powered up if the current requirement is within 4 mA."
+  },
+  {
+   "n": 22,
+   "title": "What is Live Zero in 4-20 mA Current Loop? - Inst Tools",
+   "url": "https://instrumentationtools.com/live-zero-in-4-20-ma-current-loop",
+   "quote": "A live zero provides a minimum current for the signal source which enables the device to be powered from the receiver."
+  },
+  {
+   "n": 23,
+   "title": "Bode Plot — Microchip",
+   "url": "https://skills.microchip.com/introduction-to-operational-amplifiers/691764",
+   "quote": "A low-pass filter is a filter that passes low frequencies well but attenuates (or reduces) frequencies higher than the cutoff frequency."
+  },
+  {
+   "n": 24,
+   "title": "Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits",
+   "quote": "Resolution is the number of binary bits output by the converter."
+  },
+  {
+   "n": 25,
+   "title": "Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits",
+   "quote": "An 11-bit ADC will have twice as many states to its output (2048, or 2 ¹¹ ), representing twice as many unique conditions of signal measurement between 0% and 100%."
+  },
+  {
+   "n": 26,
+   "title": "Analog-to-digital converters basics — Arrow Electronics",
+   "url": "https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html",
+   "quote": "Plug in 12 to n on equation 4 and N will be 4096. With that known and the voltage reference set to 5V, you’ll have: Step Size = 5V/4096."
+  },
+  {
+   "n": 27,
+   "title": "Analog-to-digital converters basics — Arrow Electronics",
+   "url": "https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html",
+   "quote": "You will find that the step size will be around 0.00122V (or 1.22mV)."
+  },
+  {
+   "n": 28,
+   "title": "Types of ADCs and DACs | Analog Devices",
+   "url": "https://www.analog.com/en/resources/technical-articles/types-of-adcs-and-dacs.html",
+   "quote": "For DACs, resolution is similar but reversed—incrementing the code applied to a higher resolution DAC produces smaller step sizes in the analog output."
+  },
+  {
+   "n": 29,
+   "title": "Feedback Systems — Caltech Computing + Mathematical Sciences",
+   "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+   "quote": "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+  },
+  {
+   "n": 30,
+   "title": "Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials",
+   "url": "https://www.electronics-tutorials.ws/filter/filter_2.html",
+   "quote": "The cut-off frequency or -3dB point, can be found using the standard formula, ƒc = 1/(2πRC)."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

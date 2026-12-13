@@ -1,0 +1,135 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "The mesh rule writes the grid: each mesh's whole ohms on the diagonal (6, 6, 6 at a 1 Ω link), minus the shared ohms elsewhere (load B's 3, the 2 Ω feed, the link's 1), mirrored across the diagonal",
+        "ok": true
+      },
+      {
+        "label": "Expanding along the top row: the small determinants are 35, −20 and 15, so det = 6 × 35 − (−3) × (−20) + (−2) × 15 = 120",
+        "ok": true
+      },
+      {
+        "label": "Cramer: the swapped determinants are 840, 480 and 360, so I_1 = 7 A, I_2 = 4 A, I_3 = 3 A and the link carries 1 A from B to C",
+        "ok": true
+      },
+      {
+        "label": "Checked with volts and Kirchhoff: the terminal is at 17 V, load B at 9 V and load C at 8 V, so the link's 1 V drives 1 A through 1 Ω; the currents at B balance (4 in, 3 down, 1 across)",
+        "ok": true
+      },
+      {
+        "label": "A 5 Ω link: det 260, the link carries about 0.46 A and the supply about 6.92 A; a 2 Ω link: det 155, I_2 = 3.87 A, I_3 = 3.10 A, about 0.77 A in the link",
+        "ok": true
+      },
+      {
+        "label": "The 2 × 2 grid of two supplies sharing a load: det = 6 × 8 − (−4) × (−4) = 32, and Cramer gives I_A = (28 × 8 − (−4) × (−24)) ÷ 32 = 4 A",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "Rlink"
+    ],
+    "readouts": [],
+    "outputs": [
+      "det",
+      "D1",
+      "D2",
+      "D3",
+      "I1",
+      "I2",
+      "I3",
+      "Ilink",
+      "VS",
+      "VB",
+      "VC"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "steps": [
+          "Three meshes, three equations",
+          "Mesh 2 with a 5 Ω link",
+          "Write it as a grid",
+          "Let the calculator solve it",
+          "One number from a grid",
+          "Now you: a small det",
+          "Add them with the signs",
+          "Cramer's rule",
+          "Now you: I₃ by Cramer",
+          "Read the answers and check",
+          "Last one: the 5 Ω link"
+        ],
+        "value": 0
+      },
+      {
+        "id": "Rlink",
+        "kind": "control",
+        "label": "Link resistance",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "log": false,
+        "value": 1,
+        "shown": true
+      }
+    ],
+    "actions": [],
+    "answers": [
+      {
+        "id": "kc6",
+        "answer": -40,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc9",
+        "answer": 3.23,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "Rlink = 4"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/engineering-maths/i2.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/engineering-maths/i2.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/engineering-maths/i2.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/engineering-maths/i2.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/engineering-maths/i2.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/engineering-maths/i2.a1-1280-dark-end.png"
+  ]
+}

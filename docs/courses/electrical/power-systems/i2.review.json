@@ -1,0 +1,58 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 5
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "interactive (canvas/network.js feederState, layout 'open'): card steps 4, 5 and 10",
+   "problem": "Known canvas bug 2, confirmed in the browser. On the ring run open, a fault on P–A or on D–P trips nothing: every lamp stays lit while the flash is still fed. A fault on C–D opens P–A's breaker: A, B and C go dark, and D stays lit, still feeding the fault. The right result for C–D is the opposite: the open point is at C's end, so C–D is fed from D, and P's breaker on D–P should trip, darkening D only. Cause: feedEnd is taken as f.a whenever f.a is reached, without checking that the device at that end is closed (C–D's C end is the open point), and when the reached end is P the walk-back loop never runs, so no feeder is found. Dan reaches it by clicking a cable (pointer cursor) on step 4 after answering, on step 5, and on step 10 after choosing Open ring. It teaches a false picture of how an open ring trips.",
+   "fix": "In feederState's 'open' branch, choose the end that is fed through a closed device, and trip the section's own P-end breaker when that end is P: `function endLive(e) { return !(f.dev[e] && f.open[e]); } var feedEnd = d0[f.a] != null && endLive('a') ? f.a : d0[f.b] != null && endLive('b') ? f.b : null; var feeder = feedEnd === 'P' ? f : null;` then walk back only when feedEnd is not P (as now). The existing `end = feeder.a === 'P' ? 'a' : 'b'` then works for f itself. Expected: P–A trips P–A at P (A, B, C dark); D–P trips D–P at P (D dark); C–D trips D–P at P (D dark; A, B, C lit); A–B and B–C unchanged (A, B, C dark). With restore on a C–D fault, f is the open point: switch it out and close D–P's breaker again, so all four light. Add a K.check for P–A, D–P and C–D on the open ring."
+  },
+  {
+   "severity": "blocking",
+   "where": "interactive (canvas/network.js onHit): card steps 4, 5 and 10",
+   "problem": "Known canvas bug 1, confirmed and reachable. Cables carry a pointer cursor and can be clicked on every feeder step, even with no cable control shown. That is the route to the open-ring fault above. On step 10 a click also breaks the step's own premise, 'The same cable, B–C, fails each time'. When the faulted cable is C–D on the open ring, the flash also lands on the 'open point' label.",
+   "fix": "In canvas/network.js onHit, act only when the step offers the matching control: after the asking() check add `var want = S().controls || []; if (v === 'sld' && !has(want, 'fault')) return; if (v === 'feeder' && !has(want, 'sect')) return;`. In drawFeeder (and drawSld's bus()), add the .hitl / .hit targets only when that control is offered, so no pointer cursor shows where nothing can be clicked. Steps 1, 3 and 6 offer 'sect', so they keep working."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10",
+   "problem": "'Each extra route buys security of supply, and you pay in fault current.' A buy-and-pay metaphor, and 'security of supply' is never explained on the card.",
+   "fix": "text and read: 'Each extra route keeps more lamps lit through a fault. But it also raises the fault current.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7",
+   "problem": "Simplest method. For two equal transformers, 'two equal in parallel: just halve one' gets 0.025 in one step. Dan knows it from the ring final, where two equal legs give (r1 + r2) ÷ 4. Product over sum is the general rule and is needed for the unequal pair next, so it should be shown once as the same sum.",
+   "fix": "Replace the three numbered lines with: '1. Two equal routes in parallel just halve: Z = 0.05 ÷ 2 = **0.025 per unit**.\\n2. Product over sum gives the same, for any pair: Z = (0.05 × 0.05) ÷ (0.05 + 0.05) = 0.0025 ÷ 0.1 = 0.025.' Keep 'Half the impedance gives twice the current.' (text and read)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 foot",
+   "problem": "'Real meshed networks are mostly at transmission voltage.' The sources say transmission networks are interconnected. They do not say meshed networks are 'mostly' there, and some city distribution networks are meshed.",
+   "fix": "'Drawn small here. High-voltage transmission networks are built this way.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5",
+   "problem": "'Every substation gets supply back' is stronger than the source, which says most affected customers. It is true for the A–B fault drawn here.",
+   "fix": "'Every substation here gets supply back, without waiting for the repair.' (text and read)"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "'One step makes T2 0.075 per unit, which gives 0.03.' Two steps use 0.075: step 9 (0.03 with the bus section closed) and step 11 (T2 lost, 0.05).",
+   "fix": "'Two steps make T2 0.075 per unit. With both in, product over sum gives 0.03. With T2 lost, the fault sees T1's 0.05 alone.'"
+  }
+ ],
+ "summary": "The best of the three to read: one route, two, many, each with a lamp test, then the price in fault current on one board. The required results hold: the closed ring with C–D failing keeps all four lit; the ring run open with A–B failing darkens A, B and C; the ring final is in words only, with an honest break (one device at its origin); T2 at 0.075 gives 0.03 per unit by product over sum; T2 lost with the bus section closed gives 0.05. Every question is asked before the part that works it. Wrong options name their misconceptions. Card height 369 to 626 px. Two blocking faults, both in the shared canvas: the open ring trips the wrong breaker (P–A and D–P trip nothing; C–D trips P–A instead of D–P at P), and Dan can reach it because cables are clickable on steps with no cable control (steps 4, 5 and 10). Polish: a buy-and-pay metaphor on step 10, halving before product over sum for the equal pair, and two claims tightened to their sources."
+}

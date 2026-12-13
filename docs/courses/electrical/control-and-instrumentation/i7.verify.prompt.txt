@@ -1,0 +1,517 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Control systems and instrumentation
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i7 "PLCs" — A PLC, a plant's programmable controller, repeats one scan: read the inputs, solve the ladder rungs in order, set the outputs. [process]
+This is the last idea in the course.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] PLC Technician Handbook — https://www.plctechnician.com/handbook/PLC-Technician-Handbook-2022-EditionF.pdf
+    "First, the inputs are read, next the program instructions are executed after which diagnostics and any required communications occurs, and finally, the outputs are updated."
+[R2] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "The program works from a snapshot of the inputs. A sensor that changes halfway through a scan is not seen until the next one."
+[R3] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "A rung sees the result of any rung above it in the same scan, but it sees a rung below it only on the next scan."
+[R4] 2 Fundamentals of PLC Software — Engineering Institute of Technology — https://cdn.eit.edu.au/cms/images/Webinar_Slides/03_SK_Chapter-02_r4.pdf
+    "It is a graphical programming language evolved from electrical relay circuits."
+[R5] 2 Fundamentals of PLC Software — Engineering Institute of Technology — https://cdn.eit.edu.au/cms/images/Webinar_Slides/03_SK_Chapter-02_r4.pdf
+    "The output device of a rung is energized if electric power can conceptually flow from the left side of the rung to the right side."
+[R6] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "A relay contact is a piece of metal that physically opens and closes. A PLC contact is a bit in memory, and the instruction only reads its state."
+[R7] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Contacts in series make AND logic. Every contact must be true for the coil to turn on."
+[R8] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Contacts in parallel make OR logic. One true branch is enough."
+[R9] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Press start and the Motor_Run coil turns on. The Motor_Run contact in parallel with start then closes and keeps the rung true, so the motor keeps running after you release start."
+[R10] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Press stop, and the path opens, the coil drops out, and the seal-in contact opens with it. Releasing stop does not restart the motor."
+[R11] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Stop buttons are wired NC, so the input is on while the machine is healthy."
+[R12] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "A broken stop-button wire then reads the same as a press, so the machine stops instead of running on."
+[R13] TON: Generate on-delay (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens — https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/timer-operations-s7-1200-s7-1200-g2-s7-1500/ton-generate-on-delay-s7-1200-s7-1200-g2-s7-1500
+    "You can use the "Generate on-delay" instruction to delay the setting of the Q parameter for the programmed duration PT."
+[R14] TON: Generate on-delay (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens — https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/timer-operations-s7-1200-s7-1200-g2-s7-1500/ton-generate-on-delay-s7-1200-s7-1200-g2-s7-1500
+    "If the signal state of the IN parameter changes from "1" to "0", the parameter Q will be reset."
+[R15] Timer On Delay (TON) — Rockwell Automation — https://www.rockwellautomation.com/en-us/docs/factorytalk-design-studio/current/contents-ditamap/instructions/instruction-set/timer-and-counter-instructions/timer-on-delay--ton-.html
+    "The TON instruction is a non-retentive timer that accumulates time when the instruction is enabled."
+[R16] Timer On Delay (TON) — Rockwell Automation — https://www.rockwellautomation.com/en-us/docs/factorytalk-design-studio/current/contents-ditamap/instructions/instruction-set/timer-and-counter-instructions/timer-on-delay--ton-.html
+    "The timer will set the .DN bit to true when the timer completes."
+[R17] CTU: Count up (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens — https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/counter-operations-s7-1200-s7-1200-g2-s7-1500/ctu-count-up-s7-1200-s7-1200-g2-s7-1500
+    "When the signal state of the parameter CU changes from "0" to "1" (positive signal edge), the instruction is executed and the current counter value of the parameter CV is incremented by one."
+[R18] CTU: Count up (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens — https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/counter-operations-s7-1200-s7-1200-g2-s7-1500/ctu-count-up-s7-1200-s7-1200-g2-s7-1500
+    "The value of the CV parameter is reset to zero when the signal state at the R parameter changes to "1"."
+[R19] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Counters track events, such as parts or batches passing a sensor. A CTU counts up and a CTD counts down. Both count on a false-to-true change of their rung, not on every scan."
+[R20] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+[R21] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Transducers are devices that convert physical phenomena, such as temperature, strain, pressure, or light, into electrical properties, such as voltage or resistance."
+[R22] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "However, most real-world sensors and transducers generate signals that you must condition before a DAQ device can reliably and accurately acquire the signal."
+[R23] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "Resistance temperature detectors (RTDs) are resistors whose resistance varies with temperature. Platinum is the most common, most accurate wire material; platinum RTDs are referred to as Pt-RTDs."
+[R24] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "For Pt-RTDs, the most common values for nominal resistance at 0°C are 100Ω and 1kΩ, although other values are available."
+[R25] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "With relatively low resistance (100 Ω) that changes only slightly with temperature (less than 0.4 Ω/°C), RTDs require signal conditioners with high-precision excitation current sources, high-gain amplifiers"
+[R26] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "A strain gauge is a wire or metallic foil whose resistance changes as the element deforms. When the strain gauge is tensioned (stretched), the foil elongates, causing the resistance to increase."
+[R27] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "When the strain gauge is compressed, the foil shortens, causing the resistance to decrease."
+[R28] Measuring Strain with Strain Gages - NI — https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html
+    "GF is the ratio of the fractional change in electrical resistance to the fractional change in length, or strain"
+[R29] Measuring Strain with Strain Gages - NI — https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html
+    "The GF for metallic strain gages is usually around 2."
+[R30] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Because strain measurement requires detecting very small changes in resistance, the Wheatstone bridge circuit is used predominantly."
+[R31] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "The circuit has two parallel resistive branches that act as voltage dividers for the excitation voltage, VEXCITATION."
+[R32] Driving Strain-Gauge Bridge Sensors with Signal-Conditioning ICs | Analog Devices — https://www.analog.com/en/resources/technical-articles/driving-straingauge-bridge-sensors-with-signalconditioning-ics.html
+    "The Wheatstone bridge converts the gauge's strain-induced resistance changes into a differential voltage (Figure 1)."
+[R33] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "As strain is applied to the gauges, their resistance values change, causing a change in the voltage at VMEAS."
+[R34] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "The variation in temperature creates a change in galvanic resistance of the wheatstone bridge, due to change in the resistivity of the RTD element."
+[R35] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "Usually, one, two, or four of these active resistive elements (strain gauges) are arranged in a Wheatstone bridge configuration (sometimes called a load cell) to produce a differential output voltage in response to pressure or weight."
+[R36] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "The Wheatstone bridge circuit consists of four resistive elements with a voltage excitation supply applied to the ends of the bridge."
+[R37] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "A typical bridge load cell has a sensitivity of 1 mV/V to 3 mV/V"
+[R38] Engineer’s Guide to Accurate Sensor Measurements — National Instruments — https://www.ni.com/content/dam/web/pdfs/Engineers_Guide_to_Accurate_Sensor_Measurements_EN%20(1).pdf
+    "For example, most strain gage bridges output less than 10 mV/V, or 10 millivolts of output per volt of excitation voltage."
+[R39] Engineer’s Guide to Accurate Sensor Measurements — National Instruments — https://www.ni.com/content/dam/web/pdfs/Engineers_Guide_to_Accurate_Sensor_Measurements_EN%20(1).pdf
+    "Therefore, signal conditioners for bridge-based sensors usually include amplifiers to boost the signal level, increase measurement resolution, and improve signal-to-noise ratios."
+[R40] AN-43: Bridge Circuits | Analog Devices — https://www.analog.com/en/resources/app-notes/an-43f.html
+    "A typical 10V powered strain gauge transducer produces only 30mV of signal “riding” on 5V of common mode level."
+[R41] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The zero-value process variable is represented by 4 mA. The full scale process variable is represented by 20 mA. Therefore, a 16-mA span is available to represent the entire measurement information range."
+[R42] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "The transmitter typically uses 4mA output to represent the calibrated zero input and 20mA output to depict the calibrated full-scale input signal."
+[R43] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf?ts=1788259360177
+    "The key advantages of the current loop are that the accuracy of the signal is not affected by voltage drop in the interconnecting wiring and the loop can supply the operating power to the device."
+[R44] What Is a 4-20 mA Current Loop? | Fluke — https://www.fluke.com/en-us/learn/blog/calibration/what-is-a-4-20-ma-current-loop
+    "The 4 mA "live zero" allows the system to distinguish between a valid zero reading and a fault condition like a broken wire or power loss."
+[R45] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The residual 4-mA current at zero-point allows easy detection of a wire-break condition."
+[R46] What is Live Zero in 4-20 mA Current Loop? - Inst Tools — https://instrumentationtools.com/live-zero-in-4-20-ma-current-loop
+    "A live zero provides a minimum current for the signal source which enables the device to be powered from the receiver."
+[R47] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The residual 4-mA current at zero point also allows the transmitter to be powered up if the current requirement is within 4 mA."
+[R48] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Signal conditioners convert current signals to a voltage signal by passing the input current signal through a precision resistor, as shown in Figure 8."
+[R49] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "A low-pass filter is a filter that passes low frequencies well but attenuates (or reduces) frequencies higher than the cutoff frequency."
+[R50] Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials — https://www.electronics-tutorials.ws/filter/filter_2.html
+    "The cut-off frequency or -3dB point, can be found using the standard formula, ƒc = 1/(2πRC)."
+[R51] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Almost all DAQ applications are subject to some degree of 50 or 60 Hz noise picked up from power lines or machinery."
+[R52] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Additionally, signal conditioners can include filters to reject unwanted noise within a certain frequency range."
+[R53] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "A practical means of preventing aliasing is to place a low-pass filter before the input of the ADC, to block any signal frequencies greater than the practical limit."
+[R54] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "Resolution is the number of binary bits output by the converter."
+[R55] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "an ADC with a 10-bit output can represent up to 1024 (2 ¹⁰ ) unique conditions of signal measurement."
+[R56] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "An 11-bit ADC will have twice as many states to its output (2048, or 2 ¹¹ ), representing twice as many unique conditions of signal measurement between 0% and 100%."
+[R57] Analog-to-digital converters basics — Arrow Electronics — https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html
+    "Plug in 12 to n on equation 4 and N will be 4096. With that known and the voltage reference set to 5V, you’ll have: Step Size = 5V/4096."
+[R58] Analog-to-digital converters basics — Arrow Electronics — https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html
+    "You will find that the step size will be around 0.00122V (or 1.22mV)."
+[R59] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "In data acquisition terminology, the highest-frequency waveform that an ADC can theoretically capture is the so-called Nyquist frequency, equal to one-half of the ADC’s sample frequency."
+[R60] Microsoft Word - Chapter 5 Testing Converters F.doc — Analog Devices Data Conversion Handbook — https://www.analog.com/media/en/training-seminars/design-handbooks/Data-Conversion-Handbook/Chapter5.pdf
+    "The resolution of a DAC refers to the number of unique output voltage levels that the DAC is capable of producing."
+[R61] Types of ADCs and DACs | Analog Devices — https://www.analog.com/en/resources/technical-articles/types-of-adcs-and-dacs.html
+    "For DACs, resolution is similar but reversed—incrementing the code applied to a higher resolution DAC produces smaller step sizes in the analog output."
+[R62] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The PID controller looks at the current value of an error (ε), the integral of the error over a time interval (∫ε) and the rate of change of the error (Δε) to determinate how much of a correction to apply."
+[R63] Control Response at Different Feedback Structures - PID — Siemens — https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures
+    "A sustained control deviation is generated at controllers with proportional action only. This effect can be eliminated by means of an integral action in the controller."
+[R64] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "In the absence of a feedforward term, the output never reaches the reference, and hence we are left with nonzero steady-state error."
+[R65] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The system becomes unstable for kp = 8."
+[R66] Control Response at Different Feedback Structures - PID — Siemens — https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures
+    "An integral action in the controller adds the control deviation as a function of the time. This means that the controller corrects the system until the control deviation is eliminated."
+[R67] CTM: PID Tutorial — https://www3.diism.unisi.it/~control/ctm/PID/PID.html
+    "An integral control (Ki) will have the effect of eliminating the steady-state error, but it may make the transient response worse."
+[R68] Control Tutorials for MATLAB and Simulink - Motor Position: PID Controller Design — University of Michigan — https://ctms.engin.umich.edu/CTMS?example=MotorPosition&section=ControlPID
+    "The integral control has reduced the steady-state error to zero, even when a step disturbance is present; that was the goal for adding the integral term."
+[R69] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The response creeps slowly toward the reference for small values of ki and converges more quickly for larger integral gains, but the system also becomes more oscillatory."
+[R70] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The steady-state error is eliminated when integral gain action is used."
+[R71] CTM: PID Tutorial — https://www3.diism.unisi.it/~control/ctm/PID/PID.html
+    "A derivative control (Kd) will have the effect of increasing the stability of the system, reducing the overshoot, and improving the transient response."
+[R72] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The system attempts to maintain a constant velocity in the presence of disturbances primarily caused by changes in the slope of a road."
+[R73] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "In our example at the beginning, the disturbance to the cruise control regulation was any hill (or valley) that may be encountered on the road the car is traveling."
+[R74] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+[R75] CONTROLLING FLOW RATE AND FLUID LEVEL BY VARIABLE FREQUENCY DRIVE UNIT 1. Introduction 1.1. Energy efficiency with motor speed control — https://journals.pan.pl/Content/107417/PDF/157.pdf
+    "With this application, the water level (PID set point) must be kept constant in the water tank, irrespectively of the amount of water that flows into the tank."
+[R76] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The setpoint can be thought of as WHERE I WANT TO BE and the feedback can be thought of as WHERE I REALLY AM."
+[R77] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The difference between the setpoint and feedback is called the error (ε). The job of the controller is to eliminate the error."
+Notes (claims, and the sources that support them):
+- A PLC repeats a scan: it reads the inputs, runs the program, handles diagnostics and communications, then updates the outputs. [R1]
+- The program works from a snapshot of the inputs taken at the start of the scan, so a change part-way through is not seen until the next scan. [R2]
+- A rung sees the result of rungs above it in the same scan, but rungs below it only on the next scan, so rung order matters. [R3]
+- Ladder logic is a graphical language that grew out of electrical relay circuits, and a rung's output is energised when power can flow left to right. [R4][R5]
+- A relay contact is a physical piece of metal; a PLC contact is a bit in memory that the instruction only reads. [R6]
+- Contacts in series give AND logic and contacts in parallel give OR logic. [R7][R8]
+- A start-stop seal-in rung puts a contact of the motor's own output in parallel with the start button, so the motor keeps running after start is released, until stop opens the path. [R9][R10]
+- Stop buttons are wired normally closed, so the input is on while the machine is healthy, and a broken stop-button wire reads like a press, so the machine stops. [R11][R12]
+- An on-delay timer (TON) starts timing when its input goes true and sets its output after the preset time; if the input goes false it resets. [R13][R14][R15][R16]
+- A count-up counter adds one on each false-to-true change of its input, and a reset input sets the count back to zero. [R17][R18][R19]
+- A 4–20 mA signal from a transmitter is a common analog input to a PLC. [R20]
+- A transducer converts a physical quantity such as temperature, strain or pressure into an electrical property such as voltage or resistance, and some sensors need signal conditioning before the signal is usable. [R21][R22]  (from an idea this one builds on)
+- An RTD is a resistor whose resistance varies with temperature, and platinum Pt100 and Pt1000 types are the most common, with 100 Ω or 1 kΩ at 0 °C. [R23][R24]  (from an idea this one builds on)
+- An RTD's resistance changes only slightly with temperature, less than 0.4 Ω/°C for a 100 Ω type, so it needs high-precision excitation current and high-gain amplifiers. [R25]  (from an idea this one builds on)
+- A strain gauge is a wire or foil whose resistance rises when stretched and falls when compressed; its gauge factor, the fractional resistance change per unit strain, is around 2 for metal gauges. [R26][R27][R28][R29]  (from an idea this one builds on)
+- Because strain and RTD sensors change resistance only slightly, a Wheatstone bridge turns the small resistance change into a differential voltage. [R30][R31][R32][R33][R34]  (from an idea this one builds on)
+- Usually one, two or four strain gauges are arranged in a Wheatstone bridge, sometimes called a load cell, to give a differential output voltage in response to pressure or weight. [R35][R36]  (from an idea this one builds on)
+- A bridge's output is small: a typical load cell gives 1 to 3 mV per volt of excitation, and signal conditioners include amplifiers to boost it. [R37][R38][R39][R40]  (from an idea this one builds on)
+- In a 4–20 mA loop the transmitter sends 4 mA for the bottom of the range and 20 mA for the top, a 16 mA span. [R41][R42]  (from an idea this one builds on)
+- In the 4–20 mA loop the accuracy of the signal is not affected by voltage drop in the wiring, and the loop can also supply the operating power to the device. [R43]  [CONTESTED: Sources give two reasons for the 4 mA live zero, and one calls the broken-wire explanation a myth: Fluke and Texas Instruments stress fault detection, while Inst Tools says the real reason is loop power and that faults do not always read 0 mA.]  (from an idea this one builds on)
+- The 4 mA live zero lets the receiver tell a genuine zero reading from a broken wire or lost power, . [R44][R45][R46]  (from an idea this one builds on)
+- The 4 mA minimum also lets a two-wire transmitter be powered from the loop itself, so the signal wires carry power as well as the measurement. [R47][R46]  (from an idea this one builds on)
+- A signal conditioner turns the loop current into a voltage by passing it through a precision resistor, so the voltage across the resistor follows the current. [R48]  (from an idea this one builds on)
+- A low-pass filter passes low frequencies and reduces those above its cutoff, and a simple RC low-pass filter has its cut-off, the −3 dB point, at ƒc = 1/(2πRC). [R49][R50]  (from an idea this one builds on)
+- Signal conditioners can include filters to reject unwanted noise, such as the 50 or 60 Hz picked up from power lines; a low-pass filter before an ADC also blocks frequencies that would alias. [R51][R52][R53]  (from an idea this one builds on)
+- An ADC's resolution is the number of bits it outputs: 10 bits can represent 1024 values, and each extra bit doubles the count. [R54][R55][R56]  (from an idea this one builds on)
+- A 12-bit ADC over a 5 V range has 4096 levels, so each step is about 1.22 mV. [R57][R58]  (from an idea this one builds on)
+- The highest frequency an ADC can capture in theory is the Nyquist frequency, half its sample frequency. [R59]  (from an idea this one builds on)
+- A DAC has the same kind of resolution, set by its bits: a higher-resolution DAC produces smaller steps in its analog output. [R60][R61]  (from an idea this one builds on)
+- A PID controller acts on the present error, the integral of the error over time, and the rate of change of the error. [R62]  (from an idea this one builds on)
+- With proportional action only, a sustained control deviation remains; integral action removes it. [R63][R64]  (from an idea this one builds on)
+- In one worked example the proportional-only loop becomes unstable at kp = 8. [R65]  (from an idea this one builds on)
+- Integral action adds up the error over time and corrects the system until the control deviation is eliminated. [R66]  (from an idea this one builds on)
+- Integral action eliminates steady-state error, even with a step disturbance present, but may make the transient response worse and more oscillatory. [R67][R68][R69][R70]  (from an idea this one builds on)
+- Derivative action reacts to how fast the error is changing: a derivative controller increases stability, reduces overshoot and improves the transient response. [R71]  (from an idea this one builds on)
+- For cruise control the disturbance is the slope of the road, such as a hill; the controller measures the car's speed and adjusts the throttle. [R72][R73][R74]  (from an idea this one builds on)
+- A level loop on a water tank keeps the level at its set point whatever the inflow, by changing the pump speed. [R75]  (from an idea this one builds on)
+- A control loop compares where you want to be (the setpoint) with where you are (the measured feedback). The difference is the error, and the controller's job is to remove it. [R76][R77]  (whole topic)
+- A car's cruise control is a feedback system: it measures the car's speed and adjusts the throttle to hold a constant speed against disturbances such as changes in the slope of the road. [R72][R74][R73]  (whole topic)
+- The 4–20 mA current loop is perhaps the most common analog standard in industry for sending sensor data from the field to a PLC. [R20]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i7",
+ "title": "PLCs: read, solve, write, repeat",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the seal-in contact holding the coil on when you release start.",
+  "title": "Start and stop, scan by scan",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left are two push buttons, Start and Stop, wired to the PLC's inputs. Start is normally open. Stop is normally closed, so its input is on until you press it. Below them is the motor's contactor, wired to one of the PLC's outputs.\n\nOn the right is the ladder. Two upright rails stand at the left and right. Rung 1 runs between them. It has a Stop contact, then a Start contact with a Motor_Run contact in parallel. The Motor_Run coil is at the right. Each contact is drawn open, so it is true when its bit is 1. Wherever a path of true contacts reaches from the left rail, the rung is highlighted up to there. If the path reaches the coil, the coil turns on.\n\nAlong the top, a strip shows the stages of a scan: read the inputs, solve the rungs, write the outputs. The highlighted stage moves on as you step. A small table shows each bit as 1 or 0: Start, Stop and Motor_Run. You can press a button at any stage. But its bit in the table changes only at the read stage. The contactor changes only at the write stage.\n\nOn later steps, rung 2 holds an on-delay timer, started by a Motor_Run contact. Its preset is 5 s, chosen for the example. Its clock counts up while its rung is true. Rung 3 turns on a second motor's coil from the timer's output. On the last steps, a 0 to 10 bar pressure transmitter sends 4 to 20 mA to an analog input. The picture shows the current in mA and the reading in bar. The reading is worked out as (current − 4 mA) × 10 bar ÷ 16 mA.",
+  "ignores": "The scan is slowed to one stage a step, so you can follow it. A real PLC repeats its scan many times a second. The PLC's power supply, input and output cards and their wiring are left out. The strip leaves out the PLC's own checks and communications, which also run in each scan. Some PLCs can also read an input or write an output straight away, outside the normal order, for urgent jobs. The 4 to 20 mA reading is shown exact. A real analog input rounds it to the steps its converter can show.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Bit value for on",
+    "value": 1,
+    "kind": "constant"
+   },
+   {
+    "label": "Bit value for off",
+    "value": 0,
+    "kind": "constant"
+   },
+   {
+    "label": "Timer preset, seconds",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Timer example: rung goes true at, seconds",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Timer example: rung drops at, seconds",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Loop current at the bottom of range, mA",
+    "value": 4,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Loop current at the top of range, mA",
+    "value": 20,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Span of the loop, mA",
+    "value": 16,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Transmitter range bottom, bar",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Transmitter range top, bar",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: loop current, mA",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: current above live zero, mA",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: current above zero times range",
+    "value": 80,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: share of the span, a half",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: pressure reading, bar",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: loop current, mA",
+    "value": 16,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now you: pressure reading, bar",
+    "value": 7.5,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A PLC is the computer that runs a plant's control logic. It repeats one scan over and over: read every input, work through its rungs in order, then set every output. Each rung reads just like the control circuits you already wire.\n\n**1. What a PLC does: one scan, over and over**\nWhat does a PLC do, moment to moment? PLC stands for programmable logic controller.[^2] Wires from buttons and sensors land on its inputs. Its outputs switch contactor coils, lamps and valves.\nIt repeats one cycle, called a [[scan]]:\n1. Read the inputs.\n2. Run the program.\n3. Do its own checks and any communications.\n4. Update the outputs.[^3]\nThe program works from a snapshot of the inputs, a copy taken at the read stage. A sensor that changes halfway through a scan is not seen until the next one.[^4]\nThe program's rungs are solved in order, from the top. A rung sees the result of any rung above it in the same scan. It sees a rung below it only on the next scan.[^5]\nThe rule to remember: read, solve, write, repeat.\n\n**2. Reading a rung: a control circuit you already know**\nHow do you read a PLC program? It is often drawn as [[ladder logic]], which grew out of relay circuits.[^6] Two upright rails stand left and right, like the two supply lines on a control-circuit drawing. Each rung runs across between them.\nA rung's coil turns on if power could flow from the left rail to the right.[^7] Contacts in series make AND: every one must be true.[^8] Contacts in parallel make OR: one true branch is enough.[^9]\nA relay contact is a piece of metal that opens and closes. A PLC contact is a bit in memory, a 1 or a 0, and the rung only reads it.[^10]\nTextbooks add that a ladder has two kinds of contact. One drawn open is true when its bit is 1. One drawn with a slash is true when its bit is 0.\n\n**3. The start-stop rung, built from your holding circuit**\nHow does a PLC keep a motor running after you let go of start? The same way your hard-wired circuit does. There, stop is in series with start. An auxiliary contact of the contactor sits across start, and holds the coil in after you let go.\nThe rung is the same shape. The buttons become the Stop and Start contacts, in series. The auxiliary contact becomes a Motor_Run contact, in parallel with Start.[^11] The contactor's coil becomes the Motor_Run coil. That parallel contact is called the [[seal-in]].\nThe stop button is wired normally closed, so its input is on while all is well.[^12] That is why the rung's Stop contact is drawn open. It reads 1, true, until someone presses stop. A broken stop wire then reads like a press, so the machine stops.[^13]\n\n**4. Worked example: start and stop, scan by scan**\nWhat does the rung do on each scan? Write it as logic: Motor_Run = Stop AND (Start OR Motor_Run). In words: the motor runs when stop is healthy, and start is pressed or the motor is already running.\n1. Start at rest: Motor_Run = 1 AND (0 OR 0) = 0. The motor is off.\n2. Press start. The next scan reads Start = 1: Motor_Run = 1 AND (1 OR 0) = 1.\n3. Release start: Motor_Run = 1 AND (0 OR 1) = 1. The coil's own bit, set on the scan before, holds it on.\n4. Press stop. Stop reads 0: Motor_Run = 0 AND (0 OR 1) = 0. The coil drops out, and the seal-in opens with it.\n5. Release stop: Motor_Run = 1 AND (0 OR 0) = 0. Releasing stop does not restart the motor.[^14]\nNow you: someone holds start and presses stop. You should find Motor_Run = 0 AND (1 OR 1) = 0. Stop wins.\n\n**5. Timers and counters**\nHow does a PLC wait, or count? With timer and counter blocks on a rung.\nAn on-delay timer, written TON, starts timing when its rung goes true. After its preset time, its output turns on.[^15] If the rung goes false, its output resets.[^16] You know this as the timer relay in a star-delta starter.\nSay the preset is 5 s. The rung goes true at 0 s, and the output turns on at 5 s. If the rung drops at 3 s instead, the timer resets. It keeps none of those 3 s.[^17]\nA count-up counter, CTU, adds one each time its rung changes from false to true.[^18] It does not add one on every scan.[^19] A box can sit in front of a sensor for many scans, yet it is one box. A reset input sets the count back to zero.[^20]\n\n**6. The 4–20 mA input: the measurement comes in**\nHow does a measurement reach the PLC? Often on the 4–20 mA loop from Sensors and signal conditioning. It is perhaps the most common way to send a reading to a PLC.[^2]\nRemember: 4 mA is the bottom of the range and 20 mA the top, a 16 mA span.[^1] Each scan reads the loop current along with the other inputs. The same rule turns it into a reading. For a range that starts at zero, reading = (I − 4 mA) × range ÷ 16 mA.\nSay a 0 to 10 bar pressure transmitter sends 12 mA.\n1. Take off the live zero: reading = (12 − 4) × 10 ÷ 16 = 8 × 10 ÷ 16.\n2. Multiply: reading = 80 ÷ 16.\n3. Divide: reading = 5 bar. Check: 8 mA is half the span, so it is half the range.\nNow you: 16 mA from the same transmitter should give 7.5 bar.\n\nLike the cruise control that never sees the hill, a PLC never sees why the pressure changed. It just reads the measurement each scan and acts on it.\n\n**A PLC repeats one scan: read the inputs, solve the rungs in order, then set the outputs.[^3]**"
+ },
+ "analogy": {
+  "text": "Think of doing a round of a plant room with a clipboard. First you note every gauge and switch. Back at the desk, you work down your checklist line by line, using only your notes. Then you go out and set every valve and switch in one go. Then you start the next round. That is a scan: read, solve, write, repeat.",
+  "breaks": "A round on foot takes minutes, while a PLC repeats its scan many times a second. And you might act at once on something you spot on the way. In its basic scan, a PLC waits: it sets its outputs only at the write stage."
+ },
+ "practice": {
+  "text": "**Safety first:** a PLC's outputs switch real contactors and valves. Isolate and prove dead before you work on its wiring, as on any control panel. A change to the program can start a machine, so make sure everyone is clear first.\n\n**Finding a fault on a rung**\n- Find the rung that drives the output that is misbehaving.\n- Read it left to right, like a control circuit: series is AND, parallel is OR.\n- Check each contact's bit, 1 or 0, on the programming laptop.\n- Find the first contact that breaks the path to the coil.\n- Trace that contact's bit back to its input. Test the device and the field wiring there.\n\n**Rules of thumb:** a coil is on only when a path of true contacts reaches it.[^7] A normally closed stop button reads 1 while all is well.[^12] So a stop input reading 0, with nobody pressing stop, points to a broken wire.[^13] Inputs are read once a scan, so a change shows up on the next scan.[^4]\n\n**Worked example:** say a pump runs while you hold start, but stops when you let go. The seal-in is not holding.\n1. Write the rung: Pump_Run = Stop AND (Start OR X). X is the contact in parallel with start.\n2. Hold start: Pump_Run = 1 AND (1 OR X) = 1. The pump runs.\n3. Let go: Pump_Run = 1 AND (0 OR X). To stay on, X must be 1.\n4. Check X's address. Say it was copied from the start contact, so X = Start = 0: Pump_Run = 1 AND (0 OR 0) = 0.\n5. Fix it: address X to Pump_Run, the coil's own bit. Now Pump_Run = 1 AND (0 OR 1) = 1, and it holds.\n\n**Common mistakes**\n- Drawing a normally closed stop button as a slashed contact. Its input reads 1 while all is well, so the slashed contact is false. The rung then works backwards: the motor can run only while stop is held down. Use the open contact.\n- Expecting the program to see a change part-way through a scan. It works from the snapshot taken at the start.[^4]\n- Using a result above the rung that makes it. The upper rung then sees it one scan late.[^5]\n- Testing a PLC contact with a meter. It is a bit in memory, not metal.[^10] Test the input wiring instead.\n- Expecting a counter to add one every scan. It adds one only when its rung changes from false to true.[^19]\n- Expecting an on-delay timer to keep its time when its rung drops. Its output resets.[^16] The next run starts from zero.[^17]"
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments",
+   "url": "https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf",
+   "quote": "The zero-value process variable is represented by 4 mA. The full scale process variable is represented by 20 mA. Therefore, a 16-mA span is available to represent the entire measurement information range."
+  },
+  {
+   "n": 2,
+   "title": "PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices",
+   "url": "https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html",
+   "quote": "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+  },
+  {
+   "n": 3,
+   "title": "PLC Technician Handbook",
+   "url": "https://www.plctechnician.com/handbook/PLC-Technician-Handbook-2022-EditionF.pdf",
+   "quote": "First, the inputs are read, next the program instructions are executed after which diagnostics and any required communications occurs, and finally, the outputs are updated."
+  },
+  {
+   "n": 4,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "The program works from a snapshot of the inputs. A sensor that changes halfway through a scan is not seen until the next one."
+  },
+  {
+   "n": 5,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "A rung sees the result of any rung above it in the same scan, but it sees a rung below it only on the next scan."
+  },
+  {
+   "n": 6,
+   "title": "2 Fundamentals of PLC Software — Engineering Institute of Technology",
+   "url": "https://cdn.eit.edu.au/cms/images/Webinar_Slides/03_SK_Chapter-02_r4.pdf",
+   "quote": "It is a graphical programming language evolved from electrical relay circuits."
+  },
+  {
+   "n": 7,
+   "title": "2 Fundamentals of PLC Software — Engineering Institute of Technology",
+   "url": "https://cdn.eit.edu.au/cms/images/Webinar_Slides/03_SK_Chapter-02_r4.pdf",
+   "quote": "The output device of a rung is energized if electric power can conceptually flow from the left side of the rung to the right side."
+  },
+  {
+   "n": 8,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Contacts in series make AND logic. Every contact must be true for the coil to turn on."
+  },
+  {
+   "n": 9,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Contacts in parallel make OR logic. One true branch is enough."
+  },
+  {
+   "n": 10,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "A relay contact is a piece of metal that physically opens and closes. A PLC contact is a bit in memory, and the instruction only reads its state."
+  },
+  {
+   "n": 11,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Press start and the Motor_Run coil turns on. The Motor_Run contact in parallel with start then closes and keeps the rung true, so the motor keeps running after you release start."
+  },
+  {
+   "n": 12,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Stop buttons are wired NC, so the input is on while the machine is healthy."
+  },
+  {
+   "n": 13,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "A broken stop-button wire then reads the same as a press, so the machine stops instead of running on."
+  },
+  {
+   "n": 14,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Press stop, and the path opens, the coil drops out, and the seal-in contact opens with it. Releasing stop does not restart the motor."
+  },
+  {
+   "n": 15,
+   "title": "TON: Generate on-delay (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+   "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/timer-operations-s7-1200-s7-1200-g2-s7-1500/ton-generate-on-delay-s7-1200-s7-1200-g2-s7-1500",
+   "quote": "You can use the \"Generate on-delay\" instruction to delay the setting of the Q parameter for the programmed duration PT."
+  },
+  {
+   "n": 16,
+   "title": "TON: Generate on-delay (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+   "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/timer-operations-s7-1200-s7-1200-g2-s7-1500/ton-generate-on-delay-s7-1200-s7-1200-g2-s7-1500",
+   "quote": "If the signal state of the IN parameter changes from \"1\" to \"0\", the parameter Q will be reset."
+  },
+  {
+   "n": 17,
+   "title": "Timer On Delay (TON) — Rockwell Automation",
+   "url": "https://www.rockwellautomation.com/en-us/docs/factorytalk-design-studio/current/contents-ditamap/instructions/instruction-set/timer-and-counter-instructions/timer-on-delay--ton-.html",
+   "quote": "The TON instruction is a non-retentive timer that accumulates time when the instruction is enabled."
+  },
+  {
+   "n": 18,
+   "title": "CTU: Count up (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+   "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/counter-operations-s7-1200-s7-1200-g2-s7-1500/ctu-count-up-s7-1200-s7-1200-g2-s7-1500",
+   "quote": "When the signal state of the parameter CU changes from \"0\" to \"1\" (positive signal edge), the instruction is executed and the current counter value of the parameter CV is incremented by one."
+  },
+  {
+   "n": 19,
+   "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+   "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+   "quote": "Counters track events, such as parts or batches passing a sensor. A CTU counts up and a CTD counts down. Both count on a false-to-true change of their rung, not on every scan."
+  },
+  {
+   "n": 20,
+   "title": "CTU: Count up (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+   "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/counter-operations-s7-1200-s7-1200-g2-s7-1500/ctu-count-up-s7-1200-s7-1200-g2-s7-1500",
+   "quote": "The value of the CV parameter is reset to zero when the signal state at the R parameter changes to \"1\"."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

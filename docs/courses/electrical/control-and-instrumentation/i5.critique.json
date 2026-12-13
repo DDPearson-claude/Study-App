@@ -1,0 +1,111 @@
+{
+ "lesson": "i5",
+ "rounds": [
+  {
+   "draft": 1,
+   "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (the idea in one line, the rule in words, one worked example from the rule, the misconception shown failing, an analogy with where it breaks, practice, a recap)",
+    "CLAUDE.md How to explain and the shortcuts: PID as cruise control (P the error now, I the steady sag, D the overshoot); the VIR-style triangle for a three-letter product (push = Kp × error, three single values)",
+    "WRITE.md Plain words (8 to 15 words, none over 20), format steps, 3 to 6 numbered parts of up to about 120 words, practiceSkills [], step control only",
+    "the research lead's note: P, I and D in plain words first (now, so far, where it is heading), then their effects; lean on Siemens, Yaskawa and the Michigan and CTM notes; derivative and noise only as far as the maker's table goes (that table is not in this idea's research, so the noise point rests on the differentiator Dan met in lesson 1 and a 'textbooks add'); tank level and motor speed as examples",
+    "prior lessons i1, i2 and i4 (finalised): terms kept (step response, steady-state error; the integrator and differentiator from i1); the same speed loop and 1500 rpm setpoint as i4; a new analogy (cruise control, not the shower)",
+    "lesson i6 (finalised, after this one): the same plant (three equal 1.1 s lags), D on the measured speed, Ki per second and Kd in seconds; every model number recomputed by simulation (Kp 2: 1000 rpm; Kp 4: 1200 rpm, 54%; Kp 2 + Ki 0.6: 1500 rpm, 25.4%, peak 1880 rpm, settles 9.1 s; Ki 0.2: no overshoot, 24.7 s; + Kd 1: 11.8%, 5.8 s); i6's own ZN numbers reproduced (52.3%, 8.5 s; half Ki 27.4%)",
+    "validator: ok, no problems, no warnings"
+   ],
+   "faults": [
+    {
+     "fault": "repetition",
+     "where": "opening paragraph and part 1",
+     "finding": "Both list what P, I and D look at, line for line.",
+     "fix": "Opening: three short sentences on the three pushes. Part 1: the cruise-control question, the three everyday questions and the rule."
+    },
+    {
+     "fault": "the names never taught",
+     "where": "parts 1, 3, 5",
+     "finding": "Proportional, integral and derivative never appear, yet he will meet them on every drive and controller.",
+     "fix": "Name each in part 1; mark integral action and derivative action as terms where they are explained."
+    },
+    {
+     "fault": "citation on reasoning the quote lacks",
+     "where": "part 2 '[^2]' on 'To keep pushing, it needs some error left'; part 3 '[^6]' on 'The lags carry the speed on past'",
+     "finding": "Siemens backs that P alone leaves an error, not the why; CTM backs 'may make the transient response worse', not the lag story.",
+     "fix": "Move [^2] to 'That is why P alone leaves an error'; '[^6]' on 'I can make the swing worse', keeping its 'may' as 'can', then the why uncited."
+    },
+    {
+     "fault": "a comparison that misleads",
+     "where": "whatAmILookingAt, P alone's 30% overshoot beside PI's 25%",
+     "finding": "Read side by side, adding I seems to cut the swing, because the two percentages are of different final values.",
+     "fix": "Drop the 30% there; compare I only with I (Ki 0.2 against 0.6)."
+    },
+    {
+     "fault": "stacked comparisons",
+     "where": "part 3",
+     "finding": "The integrator and amp-hours one after the other.",
+     "fix": "Keep amp-hours (his trade) for I; keep the differentiator for D's noise, where it carries the reason."
+    },
+    {
+     "fault": "worked example too long",
+     "where": "part 4 (209 words)",
+     "finding": "Triangle set-up in two sentences; two closing lines.",
+     "fix": "One line for the triangle; one closing line, cited to the Michigan note."
+    },
+    {
+     "fault": "unclear phrase",
+     "where": "part 5, 'D's push works against the other two'",
+     "finding": "Makes him picture three pushes fighting.",
+     "fix": "'So D pulls the output back, and the controller eases off early.'"
+    },
+    {
+     "fault": "teaching model not named in the explanation",
+     "where": "parts 2, 3 and 5 quote the model's numbers",
+     "finding": "Confidence 'settled' with model numbers and no closing sentence on what a real drive adds.",
+     "fix": "Confidence 'simplified', and one closing sentence: a real drive adds limits and noise, so its numbers differ."
+    },
+    {
+     "fault": "vague unit",
+     "where": "whatAmILookingAt, 'in units per second'",
+     "finding": "Means nothing.",
+     "fix": "'Ki is set per second, and Kd in seconds.'"
+    }
+   ]
+  },
+  {
+   "draft": 2,
+   "finalDraft": 4,
+   "faults": [
+    {
+     "fault": "the letter I read as a pronoun",
+     "where": "part 1 'how far off am I now?'; part 3 'I can make the swing worse'",
+     "finding": "Beside 'I, for integral', both read as 'I, me'.",
+     "fix": "'how far off is it now?'; 'Integral action can make the swing worse.'"
+    },
+    {
+     "fault": "jargon not earned",
+     "where": "part 4, 'a disturbance like this'",
+     "finding": "Disturbance never explained.",
+     "fix": "'even while the extra inflow carries on'."
+    },
+    {
+     "fault": "subject mismatch",
+     "where": "part 2, 'Kp = 2 settles at 1000 rpm'",
+     "finding": "A gain does not settle; the speed does.",
+     "fix": "'with Kp = 2, the speed settles at 1000 rpm.'"
+    },
+    {
+     "fault": "no try-it on the worked example",
+     "where": "part 4",
+     "finding": "The breakdown ends on a similar problem to try.",
+     "fix": "Now you: Kp 100% per metre gives 10 ÷ 100 = 0.1 m."
+    },
+    {
+     "fault": "'this model' never named in the explanation",
+     "where": "part 6 closing sentence",
+     "finding": "The model is named in the picture, not the text.",
+     "fix": "'differ from the picture's'."
+    }
+   ],
+   "result": "validator ok (also with --final), no problems, no warnings; no sentence over 20 words; three key terms"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+  "scores": {
+    "plainWords": 4,
+    "ideaLands": 4,
+    "whyComplete": 4,
+    "canvasShowsCause": 5,
+    "tradeHonest": 5,
+    "nothingInvented": 4,
+    "pleasure": 4,
+    "claudeBreakdown": 4,
+    "blueprint": 3
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card step 3",
+      "problem": "The predict question 'Predict: a hidden fault' is filed under section 3, so the panel marks and scrolls to part 3 while he answers. Part 3 works this exact case: a socket radial, cpc broken halfway, a nicked line core touching a metal-clad socket, insulation reading a pass, and 'Test continuity first, and R1 + R2 reads open.' The answer is beside the question. (The card row itself is fine: the Continuity and Insulation cards are hidden behind ? marks, so the row does not give the order away.)",
+      "fix": "In i4.card.js, step 3 ('Predict: a hidden fault'): change section: 3 to section: 2. Part 2 ('The rule: dead tests first, then live') sits beside the question and does not answer it. Steps 4 and 5 keep section: 3, so part 3 arrives just after he has answered."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 3",
+      "problem": "'Which hidden test finds it, power off?' The title says 'hidden fault' and the task says 'hidden test', so a tired reader has to work out what is hidden. 'it' is also loose.",
+      "fix": "task: 'The cpc is broken halfway. Past the break, a nicked line core touches the case. Two test cards are hidden. With the power off, which test finds this fault?'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 3 (option 'Insulation: its 500 V finds the nick')",
+      "problem": "'The break comes before the nick' is a spatial riddle. He has to picture the meter's return path to see what 'before' means.",
+      "fix": "why: 'That is the trap. The insulation meter needs the cpc as its way back. The cpc is broken between the board and the case. So nothing comes back, and it reads a pass.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 5",
+      "problem": "Continuity finds the break, not the nick. Nothing says what happens to the nick, so he may think continuity found it. One link of the story is missing.",
+      "fix": "text, first paragraph: 'Now test continuity first. R1 + R2 reads open, so you find the break with the power off. The padlock stays shut. Mend the cpc, and insulation then finds the nick. Press Next test, or switch Test order to compare.' (Same added sentence in read. Step 5 measures 589 px, so one more line still fits.)"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 4",
+      "problem": "'Press Next test: the breaker holds.' The picture already shows 'case live, breaker holds' before he presses anything, so the instruction promises a change that has already happened. The cause also skips a link: no path back means no fault current, so the breaker has nothing to trip on.",
+      "fix": "text, second paragraph: 'Now the case is live. No current can flow back through the broken cpc. So the breaker never trips. Press Next test to see the live row.' read: 'Now the case is live. No current can flow back through the broken cpc. So the breaker never trips.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 1",
+      "problem": "'watch each result lean on the ones before it' is a metaphor; the button just lights the next card.",
+      "fix": "text, second paragraph: 'You know each test already. What matters here is the order. Press Next test. A result only counts once the tests before it have passed.' (read: the same without 'Press Next test.')"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 2",
+      "problem": "'all three dead tests' sounds like the whole list. A real board has more dead tests, such as ring and bonding continuity (the lesson's ignores says so).",
+      "fix": "'The supply goes on only once continuity, insulation and polarity all pass.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 6 and step 7 (why)",
+      "problem": "'Then check it against its device's limit.' A Zs worked from cold readings is not compared with the limit as it stands. The capstone (i6) says 'work it hot' for the same figure, so the two lessons read differently.",
+      "fix": "Step 6 text and read, and step 7 why: replace the last line with 'Then allow for the cable warming in use, and check it against the device's limit.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 1 to 10 (canvas/wizard.js drawCircuit)",
+      "problem": "The 'supply off' / 'supply on' label is drawn at y 150, on the board box's bottom edge and over the cpc terminal, so it looks clipped in every step. In step 5 the 'link' label also sits on the wires. The same label reads 'board' in i6's test-plan view.",
+      "fix": "In drawCircuit, move the label clear of the box edge and the cpc terminal: draw it under the box (about y 176, centred at x 58) or make the boardbox 140 tall and keep the label at y 162. Check it clears the 'look first' line and the dead-test row."
+    }
+  ],
+  "summary": "A strong, safe lesson. It teaches the order and the reasons, not how to use a meter: isolate and lock off for the dead tests, supply on only after they pass, live tests by a competent person with proper kit. The broken cpc hiding a nick from the insulation test is drawn clearly, with the padlock and the live case. Both typed answers check out: 0.35 + 0.55 = 0.90 ohms, and 0.76 - 0.35 = 0.41 ohms. Each slip names its own mistake, and nothing in the picture or the line under the cards gives either answer away. The card row hides Continuity and Insulation while the order question is open. One blocking fault: the predict question is filed under part 3, and part 3 works the same case beside it. Move it to section 2. The rest is polish: complete the cause on steps 4 and 5, clearer wording on step 3, a temperature note on the Zs check to match i6, and the board label sitting on its box edge. Heights are fine: the tallest is 611 px, on step 3 after Why. The interactive fields match the card."
+}

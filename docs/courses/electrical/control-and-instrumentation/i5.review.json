@@ -1,0 +1,82 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "polish",
+   "where": "card steps 7 and 8 (STEPS[6] 'Worked example: the tank's sag', STEPS[7] 'Now you: Kp = 25'), canvas tank view",
+   "problem": "On step 8 after the answer, the level's label \"0.40 m high\" runs into \"I: the running total\". The label sits right of the tank wall, at the height of the I bar's label. While the question is open, its ? sits in the same spot, beside I's bar label, so it can read as if I's running total is what is asked.",
+   "fix": "In canvas/tuner.js drawTank: put the level's label and its ? inside the tank, left of the double arrow (text-anchor end, about 8 units left of the arrow, over the water), clear of the bars. Or move the bars' column about 30 units to the right."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6] 'Worked example: the tank's sag'), name, text and read; step 8 why; explain part 4 heading",
+   "problem": "Three small snags. (1) \"Kp is 50% per metre\" does not say 50% of what, per metre of what. (2) The link \"P speeds the pump up only while the level sits high\" is missing, so \"How high does the level sit?\" takes for granted that it sits high. (3) \"Sag\" names a level that rises, which reads the wrong way round.",
+   "fix": "Name: \"Worked example: the level that sits high\". Text (and read the same up to the steps): \"A pump empties a tank, and P sets its speed from the level. Extra water flows in, so the pump needs 10% more speed. P only speeds the pump up while the level sits above the setpoint. Kp is 50% per metre: each metre of error adds 50% of full speed. How high does the level sit?\\n1. Cover the error: error = push ÷ Kp.\\n2. error = 10 ÷ 50 = **0.2 m** high.\\nNow switch on Add I. The level comes back.\" Step 8 why, last line: \"Half the Kp, twice the error.\" Explain part 4 heading: \"**4. Worked example: a tank level that sits high**\". (Step 7 is 507 px, so there is room.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9] 'Take I away')",
+   "problem": "The answer itself is right. With P and D but no I, the speed settles where P alone does: 1,000 rpm, 500 rpm short. The canvas after Why shows final 1,000 rpm and error 500 rpm, and the model gives 1,000.0 rpm, so \"still\" means \"as with P alone\". But the panel beside it, part 5, says \"D does nothing about a steady error. If the error is not changing, D gives no push.\" Part 2 gives 1,000 rpm for Kp = 2. So the right option can be picked straight from the panel.",
+   "fix": "Ask it at Kp = 3 as a typed answer, so he has to use both ideas. State Kp: 3, Ki: 0, Kd: 1, marks final and error, ask 'curve', controls ['Kd']. The model settles on 1,125 rpm in 6.6 s. Task: \"Take I away: Ki = 0, with Kp = 3 and Kd = 1 s. Where does the speed settle?\" answer: {value: 1125, unit: 'rpm', decimals: 0, slips: [{value: 1500, why: 'That is what I does, by adding up the error. D reads only how fast the error changes. A steady error is not changing, so D gives nothing.'}, {value: 375, why: 'That is the error left: 1,500 − 1,125. The question asks for the speed.'}, {value: 1000, why: 'That is P alone at Kp = 2. Work it with Kp = 3: 1,500 × 3 ÷ 4.'}, {value: 4500, why: 'That is 1,500 × 3 on its own. Divide it by 1 + Kp = 4.'}]}, hint: 'D gives no push once the speed is steady. So use P alone: 1,500 × Kp ÷ (1 + Kp).', why: 'D pushes only while the error is changing. Once the speed is steady, D gives nothing. So P alone sets the final value: 1,500 × 3 ÷ 4 = **1,125 rpm**.' Update the lesson's numbers entry ('P and D with no I') to Kp 3 and 1,125 rpm."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2] 'Predict: more P'), after the answer; canvas error mark",
+   "problem": "At Kp = 5 the error bracket is only about 20 units tall. \"error 250 rpm\" sits between \"setpoint 1,500 rpm\" and \"final 1,250 rpm\", and the swinging curve runs through it. It is readable, but crowded.",
+   "fix": "In canvas/tuner.js: give mark labels a background halo (stroke var(--bg), stroke-width about 4, paint-order: stroke). When the error bracket is under about 40 units tall, write its label left of the bracket at mid-height."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1] 'One error, three questions'), text",
+   "problem": "The 70-character rule wraps over three lines and breaks mid-term (\"Ki ×\" / \"error added up\").",
+   "fix": "Replace \"The rule: `output = Kp × error now + Ki × error added up + Kd × how fast it changes`.\\nThree pushes, added together.\" with \"The rule is three pushes, added together:\\n`output = P + I + D`\\n`P = Kp × error now`\\n`I = Ki × error added up`\\n`D = Kd × how fast it changes`\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4] 'I: add the error up'), text",
+   "problem": "It shows that I overshoots (25%) but not why. The panel's link is missing from the card: I's push is already big when the error reaches zero.",
+   "fix": "Replace \"At Ki = 0.6 the speed settles on **1,500 rpm**, after a 25% overshoot.\" with \"At Ki = 0.6 the speed settles on **1,500 rpm**. It overshoots by 25% first. By the time the error reaches zero, I's push is big. So the speed carries on past.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7] 'Now you: Kp = 25'), foot",
+   "problem": "\"the bottom of the slider\" points at a slider he never sees. The tank's Kp slider is not offered on steps 7 or 8.",
+   "fix": "\"Kp = 25% per metre is an example value.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'Close the gap'), text and read",
+   "problem": "\"Here only P is on\" jumps from the car to a motor's speed loop without saying so. \"Turn up Ki\" comes before Ki is explained.",
+   "fix": "Text: \"... It only sees the error: the setpoint minus the speed.\\n\\nHere a motor's speed loop has only P on, and 500 rpm of error stays. Turn up Ki, the setting for I, and watch the gap close.\" Read: \"... With only P on, a motor's speed loop keeps 500 rpm of error. With Ki turned up, the gap closes.\""
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 5",
+   "problem": "\"Textbooks add that D does the same\" narrates where the point comes from (CLAUDE.md: explain in your own words). The point is sourced in research.json: Liquid Instruments, \"D (Derivative): ... Too high? Your system will face noise sensitivity.\"",
+   "fix": "\"D does the same: too much D makes the output jump about with noise.[^n]\", citing that Liquid Instruments quote as a new source."
+  },
+  {
+   "severity": "polish",
+   "where": "explain parts 2 and 6",
+   "problem": "These talk about the course. CLAUDE.md says never talk about the course: \"P is the gain you turned in the last lesson.\" and \"That is the next lesson.\"",
+   "fix": "Part 2: \"P is the plain gain, K, that you met on the step response.\" Part 6: delete \"That is the next lesson.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11] 'Last one: who is still pushing?'), canvas",
+   "problem": "The step graph shows only the speed, so after the answer the picture cannot show the cause: I holding the whole push while P and D read zero. The tank view's bars show exactly this, but the speed view does not. Optional.",
+   "fix": "Optional: on the 'step' view after the answer, add a small readout at the end of the trace: \"push now: P 0, I 1,500, D 0 rpm\" (the model gives I 1,500, P 0.001)."
+  }
+ ],
+ "summary": "A good PID lesson. The idea lands: P is the error now, I a running total that holds its push at zero error, D eases off as the error closes. Every figure checks against the model (re-run here, D unfiltered). Kp 5 leaves 1,500 × 5 ÷ 6 = 1,250 rpm, so 250 rpm short. Ki 1 peaks at 2,233 rpm, 48.9%, shown as 2,230 rpm and 49%. Ki 0.6 peaks at 1,881 rpm, 25%, and settles in 9.1 s. Ki 0.2 never overshoots and settles in 25.0 s. Kd 1 gives 11.8% and settles in 5.76 s: the graph prints 5.8 s and the words say about 6 s. P with D but no I settles at 1,000.0 rpm, 500 rpm short, as with P alone, so 'still 1,000 rpm' is right. At the end, I holds the whole 1,500 rpm push. The tank is worked with push = Kp × error on a triangle of three single values: 10 ÷ 50 = 0.2 m, and 10 ÷ 25 = 0.4 m at Kp 25. The tuning-safety lines are sound: agree it with the plant, write down the old settings, one gain at a time in small steps, be ready to go to manual. Nothing blocks. On the builder's notes: step 10 can be picked from panel part 5, so make it a typed answer at Kp 3. Step 12 is not answered by part 6. The stacked labels on step 3 are readable but need a halo. The tank's '0.40 m high' runs into 'I: the running total', so move it inside the tank. Cards measure 335 to 615 px."
+}

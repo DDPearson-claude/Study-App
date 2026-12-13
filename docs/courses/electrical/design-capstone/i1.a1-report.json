@@ -1,0 +1,219 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "The schedule: 11 ÷ 0.88 = 12.5 kW; connected 2 + 6 + 8 + 12.5 = 28.5 kW; at a sockets' share of 0.25 the maximum demand is 22.5 kW and 22,500 ÷ (√3 × 400) = 32.5 A; at 0, 20.5 kW and 29.6 A; at 0.5, 24.5 kW and 35.4 A; at 1, about 41 A",
+        "ok": true
+      },
+      {
+        "label": "The submain chain at 30 m and Cg 0.8: It ≥ 40 ÷ 0.752 = 53.2 A, so 10 mm² (57 A) with Iz = 42.9 A; drop 3.8 × 32.5 × 30 ÷ 1000 = 3.7 V; S = √(300² × 0.4) ÷ 115 = 1.65 mm², rounded up to 2.5 mm²",
+        "ok": true
+      },
+      {
+        "label": "The cable jumps with length near 49 m and 77 m: 45 m keeps 10 mm² (5.6 V), 50 m takes 16 mm², 75 m keeps 16 mm², 80 m takes 25 mm²; Cg 0.75 keeps 10 mm², 0.7 takes 16 mm²; 10 mm² pinned at 60 m drops 7.4 V and fails at link 4; 25 mm² passes at 120 m and Cg 0.5",
+        "ok": true
+      },
+      {
+        "label": "The compressor: It ≥ 25 ÷ 0.94 = 26.6 A, so 2.5 mm² (26 A) is short and 4 mm² gives Iz = 32.9 A; drop 9.5 × 21 × 15 ÷ 1000 = 3.0 V, 5.3 V with the 16 mm² submain's 2.3 V; S = 100 ÷ 115 = 0.87 mm²; Zs = 0.35 + 0.0645 + 0.129 = 0.5435 Ω, so 423 A (0.58 Ω and 395 A on 10 mm²)",
+        "ok": true
+      },
+      {
+        "label": "The tests: Zs = 0.35 + 0.48 = 0.83 Ω (0.62 gives 0.97 Ω); a broken cpc with continuity first reads open and keeps the padlock shut; skip continuity and the padlock opens, then the case is live; with no fault every card passes",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "share",
+      "len",
+      "cg",
+      "r12",
+      "sub",
+      "fault",
+      "order"
+    ],
+    "readouts": [],
+    "outputs": [
+      "md",
+      "I",
+      "cable",
+      "vd",
+      "zs",
+      "Ifault"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "One row a load",
+          "The compressor's row",
+          "The plate is the output",
+          "Power in from power out",
+          "Not everything runs at once",
+          "Now you: the demand",
+          "Your call, with a reason",
+          "What the demand sizes",
+          "Worked: the current per line",
+          "Now you: the current",
+          "The whole schedule",
+          "Listed at the plate"
+        ],
+        "value": 0
+      },
+      {
+        "id": "share",
+        "kind": "control",
+        "label": "Sockets' share running at once",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "log": false,
+        "value": 0.25,
+        "shown": true
+      },
+      {
+        "id": "len",
+        "kind": "control",
+        "label": "Run length",
+        "min": 10,
+        "max": 120,
+        "step": 5,
+        "log": false,
+        "value": 30,
+        "shown": false
+      },
+      {
+        "id": "cg",
+        "kind": "control",
+        "label": "Grouping factor Cg",
+        "min": 0.5,
+        "max": 1,
+        "step": 0.05,
+        "log": false,
+        "value": 0.8,
+        "shown": false
+      },
+      {
+        "id": "r12",
+        "kind": "control",
+        "label": "R1 + R2 reading",
+        "min": 0.1,
+        "max": 1.5,
+        "step": 0.01,
+        "log": false,
+        "value": 0.48,
+        "shown": false
+      },
+      {
+        "id": "sub",
+        "kind": "choice",
+        "label": "Submain cable",
+        "options": [
+          10,
+          16
+        ],
+        "labels": [
+          "10 mm²",
+          "16 mm²"
+        ],
+        "value": 10,
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "fault",
+        "kind": "toggle",
+        "label": "Fault: a broken cpc",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "order",
+        "kind": "choice",
+        "label": "Test order",
+        "options": [
+          "first",
+          "skip"
+        ],
+        "labels": [
+          "Continuity first",
+          "Skip continuity"
+        ],
+        "value": "first",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Next test",
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc6",
+        "answer": 26.5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc10",
+        "answer": 29.6,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "share = 0.75",
+    "len = 92.5",
+    "cg = 0.875",
+    "r12 = 1.15",
+    "sub = 16",
+    "fault = true",
+    "order = \"skip\"",
+    "pressed \"Next test\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/design-capstone/i1.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i1.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i1.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i1.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i1.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i1.a1-1280-dark-end.png"
+  ]
+}

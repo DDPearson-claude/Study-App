@@ -1,0 +1,124 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 3,
+  "pleasure": 4,
+  "claudeBreakdown": 3,
+  "blueprint": 3
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "explain part 3, and card step 6 ('A floor') text and read",
+   "problem": "Source narration, which CLAUDE.md forbids: 'Textbooks add that the curve levels off for very big currents.' It is in the explanation and in both the card's text and read, so the read-through carries it too.",
+   "fix": "Explain part 3: 'The curve also levels off for very big currents. That is the definite minimum time: a floor the wait never drops below.' Card step 6 text: 'The curve also levels off for very big currents. That is the definite minimum time: a floor the wait never drops below. Slide the multiple right, and the wait stops falling.' read: the same without the last sentence. The foot already says the floor is a shape only. Re-run guide.mjs."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 6 ('A floor') canvas (canvas/protection.js line 493) and interactive.whatAmILookingAt",
+   "problem": "The floor gets a figure. Slide the multiple past 20 and the dot reads 'floor 2.27 s' (checked at 50 times; the read-through still, set to 50 times, shows it too). The foot beside it says 'The floor is drawn as a shape only, with no figure of its own', and whatAmILookingAt says the same. No source gives a floor height or where it starts, so 2.27 s is invented. It is the curve's own value at 20 times, held flat by the picture.",
+   "fix": "When s.floor is on and the multiple is over 20, draw the dot with no seconds label (the curve already carries 'floor'). For example, line 493: `else if (!(floor && Mv > 20)) txt(g, mxp + 10, myp - 12, 'tb', secs(tM));`. Re-run guide.mjs, as the still uses M = 50."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 12 ('Last one: crossed settings') why, and card step 4 foot ('The IDMT curve')",
+   "problem": "Not broken down the CLAUDE.md way. The why is one chart-reading line: 'At 6000 A the fault line now meets B's curve below A's.' It shows no working. And no step says what the time multiplier does to a wait. Step 4's foot only says 'That second setting makes every wait longer or shorter'. So Dan cannot work the answer, only read it off a chart the card never explains. The simple working uses figures he has already seen: 6.30 s at 3 times (step 4's slider) and 2.52 s for relay A (step 1's chart). research.json backs the scaling: 'response time is 3.84 x TM, so a time multiplier setting of 0.25 gives 0.96 seconds.'",
+   "fix": "why: '1. Relay B gets 6000 ÷ 2000 = 3 A, so 3 times setting. At time multiplier 1, it would wait 6.3 s.\\n2. A time multiplier of 0.1 cuts every wait to a tenth: 6.3 × 0.1 = 0.63 s.\\n3. Relay A gets 6000 ÷ 400 = 15 A, so 15 times. It waits 2.52 s.\\n4. 0.63 s is the shorter wait. So **the incomer trips first**, and the whole board loses supply.' Right option's why: 'Right. B now waits 0.63 s and A 2.52 s. So B's wait runs out first, and the incomer opens.' Step 4 foot: 'The standard inverse curve, with the time multiplier, TMS, at 1. The time multiplier scales every wait: at 0.1, each wait is a tenth.' Add the same rule to explain part 3 after 'This second setting makes every wait longer or shorter': 'It multiplies the wait: at 0.5, each wait halves.', with the research quote as its footnote."
+  },
+  {
+   "severity": "blocking",
+   "where": "card steps 9 and 10 ('An earth leak', 'Now you: the earth-fault relay')",
+   "problem": "The answer is on the screen before the question. Step 9 opens with the leak on, and its picture writes the whole working: 'EF: 60 ÷ 400 = 0.15 A' and 'EF: 0.15 ÷ 0.1 = 1.5 × setting'. Step 10 then asks for that 1.5, with the same numbers. The Practice tab also works exactly this example (60 A, 400/1, 0.1 A, 1.5 times). So step 10 is a copy, not 'a similar problem to try'. Its task also leaves out the 400/1 CTs. Only the canvas line 'EF: 60 ÷ 400 = ?' supplies them, and that line hands over the first step of the working.",
+   "fix": "Best (a small canvas change): let the ef panel take a per-step leak (state.leakA over LESSON.ef.leak), and ask at 80 A. Task: '80 A leaks to earth. The CTs are 400/1, and the earth-fault relay is set at 0.1 A. What multiple of its setting does it see?' answer 2; slips: 0.2 'That is the relay's current in amps. Now divide it by the 0.1 A setting.'; 800 'That divides the line's 80 A by the setting. The relay only gets the CT's copy: 80 ÷ 400 = 0.2 A. Divide that by 0.1.'; 0.95 'That is the phase relay's current, 380 ÷ 400. The earth-fault relay sees only the 80 A that leaks: 80 ÷ 400 = 0.2 A.'; 0.02 'That multiplies by the setting. Divide by it instead: 0.2 ÷ 0.1.' hint: 'First its current: 80 ÷ 400. Then divide by its 0.1 A setting.' why: '1. Find the relay's current: 80 ÷ 400 = 0.2 A.\\n2. Find its multiple: 0.2 ÷ 0.1 = **2 times** setting.\\nSo it starts its wait, then trips. The phase relays get at most 380 ÷ 400 = 0.95 A, under 1 A.' foot: '80 A leaking through a high resistance is an example value.' While ask is 'ef', show 'EF: ?' only, with no '80 ÷ 400 ='. Card only, if the canvas cannot change: ask for the pick-up instead. Task: 'The earth-fault relay is set at 0.1 A, on 400/1 CTs. Above what leak to earth does it start?' answer 40 A; slips: 400 'That is the phase relay's pick-up, 1 A × 400. The earth-fault relay is set at 0.1 A: 0.1 × 400.'; 0.1 'That is the setting at the relay. In the line it is 0.1 × 400.'; 0.00025 'That divides by the CT ratio. The relay gets the line current ÷ 400, so the line current is 0.1 × 400.' why: '1. The relay starts above its setting, 0.1 A.\\n2. Through 400/1 CTs, that is 0.1 × 400 = **40 A** in the line.\\nSo it catches the 60 A leak. The phase relays start only above 400 A.' Add the numbers to interactive.numbers either way."
+  },
+  {
+   "severity": "blocking",
+   "where": "interactive (canvas/protection.js onHit): card steps 2 and 7 ('How a relay sees the current', 'Worked example')",
+   "problem": "Known canvas issue, confirmed and reachable. The fault points (feeder, further, final) are click targets on steps with no fault control. On step 7 a click on 'further' puts 1500 A on. Relay B then reads '0.75 A, 0.75 × setting', which is step 8's answer, while the words still work 8000 A. Step 2 is the same against its 6000 A words. The left label is also clipped, reading '.75 × setting', at the canvas edge. (The 'values' busbar issue is not reachable here: i5 sets no busbar fault point.)",
+   "fix": "In onHit, and when drawing the fault-point hit targets, act only when the step's state.controls includes 'fault'. Steps 1 and 11 keep their clicks. Move relay B's values label right so a four-character figure fits."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 ('How a relay sees the current')",
+   "problem": "Plain words. 'Its relay reads a small copy' uses 'relay' before saying what it is; the card's words never introduce it. 'Both are over their 1 A setting' uses 'setting' before saying what a setting is. The two divisions are given as results, not worked.",
+   "fix": "text: 'How does a big breaker know there is a fault? A separate box, a protection relay, trips it. The relay reads a small copy of the current from a current transformer, or CT. Each relay here is set at 1 A. Above its setting, it starts a wait.\\n\\nSay the fault draws 6000 A. Relay A, on feeder 1, has a 400/1 CT: 6000 ÷ 400 = 15 A. Relay B, on the incomer, has a 2000/1 CT: 6000 ÷ 2000 = 3 A. Both are over 1 A, so both start their wait.' Re-measure the height (404 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 2",
+   "problem": "'Above its setting, the relay starts its wait.' 'Setting' is new here and not explained.",
+   "fix": "'Each relay has a setting: the current it is set to act at. Above its setting, the relay starts its wait.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 ('A fault on feeder 1')",
+   "problem": "'Its current flows from the generators' can read as feeder 1's current. The sentence means the fault's.",
+   "fix": "'The fault current flows from the generators, through the incomer, then through feeder 1's breaker.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 ('An earth leak')",
+   "problem": "'Load current sums to zero' is stated with no condition. It holds on three wires; on a four-wire board with a neutral, unbalanced load current does not sum to zero over the three lines. The why is also skipped: the card never says that the leak comes back through the earth, not the lines. The RCD link helps, but the explanation's own chain is missing.",
+   "fix": "Second paragraph: 'An earth-fault relay adds up the three line currents. On three wires, what goes out on one line comes back on the others. So load current sums to zero. Leaking current comes back through the earth, so the sum is no longer zero. It works like an RCD.' Also first paragraph: 'A phase relay' becomes 'The relays so far, the phase relays, are set above full load, so they may never start.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 ('A zone of its own')",
+   "problem": "'CTs on each side of G1 compare current in with current out.' A CT measures; the relay compares.",
+   "fix": "'A CT on each side of G1 measures the current in and the current out. A relay compares the two.' (text and read)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 ('A floor')",
+   "problem": "One step holds two ideas. 'Why inverse?' belongs with the inverse rule on step 4, and the floor is a second idea.",
+   "fix": "Move 'Why inverse? A small overload can safely run a while. A big fault does damage fast, so it must go fast.' to the end of step 4's first paragraph (text and read). Step 6 then opens with the floor sentence from the first finding. Re-measure step 4."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 ('What does relay B do?')",
+   "problem": "The panel beside it (section 2) states the answer in so many words: 'The current stops, so the others never finish.' Step 1's picture also showed B never finishing.",
+   "fix": "Tag the quiz section: 1. Part 1 sets up the reasoning (only the nearest should open; the waits grow towards the source) without stating the outcome. Or keep it as a say-it-back check."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 5 and 8 canvas ('Twenty times', 'Further down the feeder')",
+   "problem": "The picture answers before he does. On step 5 the dot already sits at 20 times, visibly below the 3 s point; only its seconds are hidden. On step 8 the 1500 A line falls left of B's curve, so B never crosses. Reading a curve is fair, but the card never says how to read the time-current chart (current along the bottom, the wait up the side, the red line the fault current).",
+   "fix": "Step 5: while ask is 'tM', mark 20 on the axis and hold the dot back until answered. Step 8: either accept it as chart reading (he knows time-current curves from BS 7671), or hide B's curve while this question is open and show it, with 'B never starts: under its setting', after he answers. Do not change ask 'first' for every step, as step 12 uses it too. Step 1 foot: 'The chart is relay A's time-current curve, like an MCB's in BS 7671. The fault currents are example values.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 order",
+   "problem": "The steps follow the parts 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, then 4 again. The last question goes back to part 4 after part 6.",
+   "fix": "Move 'Last one: crossed settings' to sit after step 8 ('Further down the feeder'), renamed 'Crossed settings'. The differential step then closes the lesson. Or keep it last as a recap; the brief prefers part order."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive (canvas/protection.js ef panel, line 652): card steps 9 and 10",
+   "problem": "Known canvas issue, and Dan can see it on both steps (and read-through pages 8 and 9). The leak's red flash sits on the 'load' label, which reads as a struck-through 'oad'.",
+   "fix": "Draw 'load' above the load box (txt(g, xl + 13, ys[0] - 20, 'tm', 'load', 'middle')) or the flash on the left of the earth drop."
+  },
+  {
+   "severity": "polish",
+   "where": "the read-through (i5.guide.json pages 0 and 10)",
+   "problem": "Setting the fault control for the still re-renders the card's text, not its read. So the stills say 'Try the other fault points too.' and 'Try each fault point.' on pictures with no buttons.",
+   "fix": "Have guide.mjs put back the step's read words after the still runs, or rely on state.fault (already 'near' and 'gen') and drop the still objects that set fault. Re-run guide.mjs."
+  },
+  {
+   "severity": "polish",
+   "where": "practice (Safety first)",
+   "problem": "The CT line gives the rule but not the why. 'An open secondary can rise to a dangerous voltage' does not say what drives it. Module 9's special-transformers lesson taught the cause.",
+   "fix": "'Never open a CT's secondary while its line is live. Short it first, with its test links. With the secondary open, nothing cancels the line's flux in the core. The fast-changing flux makes very high voltage peaks.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.numbers",
+   "problem": "The canvas shows waits the list does not name: 6.30 s at 3 times (step 4), 2.27 s at 20 times (steps 5 and 7), 4.98 s at 4 times (step 7's slider) and 5.23 s at 1500 A (step 8 after Why). The 'TMS 1' label on the chart is also never spelled out on the card (fixed by the step 4 foot above).",
+   "fix": "Add each as kind 'computed', from the IEC standard inverse curve (constants 0.14 and 0.02, in research.json)."
+  }
+ ],
+ "summary": "Scores: plain words 4, idea lands 4, why complete 4, canvas shows the cause 4, trade honest 5, nothing invented 3, pleasure 4, CLAUDE.md breakdown 3, blueprint 3. Read from a fresh sheet (shots/i5-review.png), the STEPS, the guide's stills and live tests of the click targets and sliders. Card height 361 to 649 px; step 8 after Why is 649, right at the limit. The figures check. 6000 A gives 15 A on a 400/1 CT and 3 A on a 2000/1. The standard inverse curve trips in 3 s at ten times setting (cited), and the canvas's 2.52, 2.27, 6.30, 4.98 and 5.23 s all match its formula. Twenty times waits under 3 s. 8000 A gives 20 and 4 times, so feeder 1 trips first. At 1500 A relay B gets 0.75 A and never starts. The earth-fault relay sees 60 ÷ 400 = 0.15 A, 1.5 times. A fault inside G1 opens G1's breaker. With B at a time multiplier of 0.1, the incomer trips first (0.63 s against 2.52 s) and the whole board loses supply. The CT safety line is right (never open a live CT's secondary; short it first). The 0.4 s grading margin never appears: not in the words, the guide, or any reachable canvas state ('could trip too' and the margin line need a gap under 0.4 s, which no i5 fault gives). No triangles; the divisions are the simplest method. Five blocking faults. 'Textbooks add' narrates a source. The floor reads '2.27 s', though the foot says it has no figure. The crossed-settings why reads a chart instead of working the sum, and the time multiplier's effect is never stated. The earth-leak step shows the next question's answer, 1.5, by default. And the fault points are clickable on steps 2 and 7, where a click shows step 8's answer. Known canvas issues: the 'values' busbar issue and ask 'S' are not reachable in i5. The ef flash over 'load' is visible on steps 9 and 10 (polish). The click targets on steps with no fault control are blocking here. The task brief names network.js, but both lessons are built on canvas/protection.js."
+}

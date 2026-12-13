@@ -1,0 +1,373 @@
+{
+  "iid": "i3",
+  "title": "Open and closed loops",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is a load slowing the motor far less when you close the loop.",
+    "title": "Close the loop",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "Along the top is a block diagram of a motor-speed loop. The setpoint, 1,000 rpm, comes in from the left to a circle. The circle takes away the feedback and passes on the error. A box marked G stands for the controller, the drive and the motor together. It turns the error into speed. A box marked H, the speed sensor, carries the speed back to the circle. H is 1 here, so the sensor reports the speed exactly. Each arrow shows its value live.\n\nBelow is a graph of speed against time, with the setpoint as a dashed line. The motor takes a moment to speed up, so the line curves before it levels off.\n\nA switch opens or closes the loop. Open, the path through H is cut, and the drive is simply set for 1,000 rpm. Closed, the circle compares, and G acts on the error.\n\nA slider sets G from 1 to 100, in steps of 1. It opens on 9. With the loop closed, the speed settles at G ÷ (1 + GH) of the setpoint. That is 500 rpm at G = 1, 900 rpm at G = 9 and 990 rpm at G = 100. While a value is asked, it shows as ?.\n\nA Load button adds a load that costs 200 rpm with the loop open. Open, the speed falls from 1,000 rpm to 800 rpm and stays there. Closed, the sensor sees the drop, the error grows, and G pushes harder. The speed then loses only the 200 rpm divided by 1 + GH. At G = 9 that is 20 rpm, so it settles at 880 rpm. At G = 100 it loses about 2 rpm.\n\nOn the rule's steps the arrows show the check round the loop. The output is 900 rpm, the feedback 900 rpm and the error 100 rpm. G times the error is 9 × 100 = 900 rpm.\n\nOn the last step the diagram shows a loop inside a loop. The inner loop folds into one box first, then the boxes in a row, then the outer loop.",
+    "ignores": "The motor here has one simple lag. With it, no setting of G makes the speed swing. Real loops have delays, and too much G can make them overshoot or swing. The drive here can push as hard as it is asked. A real drive runs out of push, and then the loop cannot win back a big load. The sensor is perfect and instant. The controller only multiplies the error by G. Real controllers do more. The time axis is a sketch, with no times marked.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Setpoint, in rpm",
+        "value": 1000,
+        "kind": "assumed"
+      },
+      {
+        "label": "H, the speed sensor's gain",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "G slider, lowest",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "G slider, highest",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "G slider step",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "G, opening setting",
+        "value": 9,
+        "kind": "control"
+      },
+      {
+        "label": "Settled speed at G = 1, in rpm",
+        "value": 500,
+        "kind": "computed"
+      },
+      {
+        "label": "GH at G = 9",
+        "value": 9,
+        "kind": "computed"
+      },
+      {
+        "label": "1 + GH at G = 9",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Closed-loop gain at G = 9",
+        "value": 0.9,
+        "kind": "computed"
+      },
+      {
+        "label": "Settled speed at G = 9, in rpm",
+        "value": 900,
+        "kind": "computed"
+      },
+      {
+        "label": "Error at G = 9, in rpm",
+        "value": 100,
+        "kind": "computed"
+      },
+      {
+        "label": "Now-you G",
+        "value": 19,
+        "kind": "control"
+      },
+      {
+        "label": "Now-you closed-loop gain",
+        "value": 0.95,
+        "kind": "computed"
+      },
+      {
+        "label": "Now-you speed, in rpm",
+        "value": 950,
+        "kind": "computed"
+      },
+      {
+        "label": "Closed-loop gain at G = 100",
+        "value": 0.99,
+        "kind": "computed"
+      },
+      {
+        "label": "Settled speed at G = 100, in rpm",
+        "value": 990,
+        "kind": "computed"
+      },
+      {
+        "label": "G after halving",
+        "value": 50,
+        "kind": "control"
+      },
+      {
+        "label": "Closed-loop gain at G = 50",
+        "value": 0.98,
+        "kind": "computed"
+      },
+      {
+        "label": "Settled speed at G = 50, in rpm",
+        "value": 980,
+        "kind": "computed"
+      },
+      {
+        "label": "Speed lost by halving G, closed, in rpm",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Load's cost with the loop open, in rpm",
+        "value": 200,
+        "kind": "assumed"
+      },
+      {
+        "label": "Open-loop speed with the load, in rpm",
+        "value": 800,
+        "kind": "computed"
+      },
+      {
+        "label": "Closed-loop loss from the load at G = 9, in rpm",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Closed-loop speed with the load at G = 9, in rpm",
+        "value": 880,
+        "kind": "computed"
+      },
+      {
+        "label": "Closed-loop loss from the load at G = 100, about, in rpm",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Op-amp feedback H, a tenth",
+        "value": 0.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Op-amp chip's own gain G, an example",
+        "value": 100000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Op-amp GH",
+        "value": 10000,
+        "kind": "computed"
+      },
+      {
+        "label": "Op-amp 1 + GH",
+        "value": 10001,
+        "kind": "computed"
+      },
+      {
+        "label": "Op-amp closed-loop gain",
+        "value": 9.999,
+        "kind": "computed"
+      },
+      {
+        "label": "Op-amp gain from 1 ÷ H",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Inner loop G",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Inner loop H",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Inner loop 1 + GH",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Inner loop shrunk",
+        "value": 0.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Box in a row after the inner loop",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Forward path after multiplying",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Outer loop H",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Outer loop GH",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Outer loop 1 + GH",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Whole diagram's gain",
+        "value": 1.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: tank level setpoint, in metres",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: G",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: 1 + GH",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: closed-loop gain",
+        "value": 0.96,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: level, in metres",
+        "value": 1.92,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: gap, in metres",
+        "value": 0.08,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice now-you G",
+        "value": 49,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice now-you level, in metres",
+        "value": 1.96,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "An open loop sends a command and never checks the result. A closed loop measures its output, compares it with what you want, and corrects the difference. Closing the loop changes the gain from G to G ÷ (1 + GH).\n\n**1. Open loop: set it and never check**\nHow do you set a motor's speed? The simplest way is to set its supply voltage and leave it.[^1] Nothing measures the speed. That is an [[open loop]]: the command goes out, and nothing comes back.\nNow add a load, say a pump working harder. The motor slows. Nothing notices, so nothing corrects it. An open loop cannot correct a disturbance like this.[^2]\nA hill is the same kind of disturbance for a car.[^3] Hold the throttle still, and the car slows on the way up.\n\n**2. Closed loop: measure, compare, correct**\nWhat does a cruise control add? It measures the speed and adjusts the throttle.[^4] It does three jobs, over and over.\n1. Measure: a sensor reads where you really are.\n2. Compare: take that from the [[setpoint]], where you want to be.[^5] The difference is the error.\n3. Correct: the controller acts to remove the error.[^6]\nFeeding the measurement back like this makes a [[closed loop]].[^7] A tank level loop does the same three jobs. Its level transmitter measures, and a valve corrects.\nNow add the load again. The speed starts to fall, so the error grows. The controller pushes the motor harder, and wins most of the speed back.\nThis is the negative feedback you met in the op-amp. A rising output shrinks the error, so the loop pushes back towards the setpoint.\n\n**3. Reading a block diagram**\nHow do you draw a loop on paper? Use a block diagram: boxes joined by arrows. Each arrow carries a signal. Each box multiplies the signal going in by its own gain.\nThe circle on the left takes the feedback away from the setpoint. What comes out is the error.\nG is the forward path: everything from the error to the output. In a speed loop, that is the controller, the drive and the motor.\nH is the feedback path, usually the sensor. It turns the output into the measurement.\nRead the loop in words. The error is the setpoint less H times the output. The output is G times the error.\nG and H can be whole transfer functions. Plain numbers show the idea just as well.\n\n**4. The closed-loop rule: G ÷ (1 + GH)**\nG on its own is called the open-loop gain.[^8] How does closing the loop change it?\nThe rule to remember: closed-loop gain = G ÷ (1 + GH).[^9] Read it as: G over one plus G times H. The plus in 1 + GH comes from the minus at the circle, where the feedback is taken away.\nIt is just the two lines from part 3 put together. The check below shows the two lines agree.\nSay G is 9, H is 1 and the setpoint is 1,000 rpm.\n1. Multiply round the loop: GH = 9 × 1 = 9.\n2. Add 1: 1 + GH = 1 + 9 = 10.\n3. Divide: G ÷ (1 + GH) = 9 ÷ 10 = 0.9.\n4. Scale the setpoint: 0.9 × 1,000 rpm = 900 rpm.\nCheck it round the loop. 900 rpm comes back, so the error is 1,000 − 900 = 100 rpm. G times that is 9 × 100 = 900 rpm. It balances.\nNotice the 100 rpm gap. The loop needs some error left to keep the motor pushing.\nNow you: make G 19. You should get 950 rpm.\n\n**5. Why feedback is worth it**\nMake G bigger, and the speed gets closer to the setpoint. With G at 100: 100 ÷ 101 = 0.99, so 990 rpm.\nAn open loop is only right while nothing changes. Now say G halves to 50. Then 50 ÷ 51 = 0.98, so 980 rpm. Halving G cost only 10 rpm. In an open loop, halving G would halve the speed.\nSo negative feedback makes the output depend much less on the parts in G. It also shrinks the effect of a load.[^10]\nWhen GH is large, 1 + GH is almost GH. So G ÷ (1 + GH) is almost G ÷ GH, which is 1 ÷ H. The sensor sets the answer.\nThat is the op-amp again. In the non-inverting amplifier, the divider feeds back a tenth, so H = 0.1. Say the chip's own G is 100,000. The gain is 100,000 ÷ 10,001 = 9.999. That is almost exactly 1 ÷ 0.1 = 10, which is why the resistors set it.[^11]\n\n**6. Shrinking a bigger diagram**\nWhat if a diagram has more boxes? Two boxes in a row multiply, because each one multiplies what the last one gave it. A loop shrinks to one box of G ÷ (1 + GH). If one loop sits inside another, solve the inner one first.[^12]\nSay an inner loop has G = 4 and H = 1. It feeds a box of 10, and the outer loop has H = 0.5.\n1. Shrink the inner loop: 4 ÷ (1 + 4 × 1) = 4 ÷ 5 = 0.8.\n2. Multiply the boxes in a row: 0.8 × 10 = 8.\n3. Shrink the outer loop: 8 ÷ (1 + 8 × 0.5) = 8 ÷ 5 = 1.6.\nSo the whole diagram is one box, with a gain of 1.6.\n\nSo a cruise control never needs to see the hill. It sees the speed fall, and the error tells it to press harder.[^4]\n\n**A closed loop measures its output and corrects the error, which turns the gain G into G ÷ (1 + GH).[^9]**"
+  },
+  "analogy": {
+    "text": "Think of running a bath. Open loop is turning the tap on and coming back in ten minutes. If the water pressure drops, the bath comes up short, and you never knew. Closed loop is standing over it and watching the level. You turn the tap down as the water nears your line. Now a drop in pressure hardly matters. What matters is how well you can see the line.",
+    "breaks": "You can watch the line and stop exactly on it. A loop that only multiplies the error by G settles just short of its setpoint. It needs some error left to keep pushing. You also see the water straight away, while real sensors and drives take time to respond."
+  },
+  "practice": {
+    "text": "- Find the setpoint, the output and what measures the output.\n- Mark the forward path G, from the error to the output. Mark the feedback path H, usually the sensor.\n- Solve any inner loop first.[^12]\n- Multiply boxes that sit in a row.\n- Use closed-loop gain = G ÷ (1 + GH).\n- Check round the loop: G times the error should equal the output.\n\n**Rules of thumb:** An open loop cannot correct a load or a hill.[^2] A closed loop with a big GH has a gain of almost 1 ÷ H. So the sensor sets the accuracy. A loop that only multiplies its error settles a little short of the setpoint.\n\n**Worked example:** say a tank level loop has a setpoint of 2 m. The level transmitter reads true, so H = 1. G is 24.\n1. Multiply round the loop: GH = 24 × 1 = 24.\n2. Add 1: 1 + GH = 25.\n3. Divide: 24 ÷ 25 = 0.96.\n4. Scale the setpoint: 0.96 × 2 m = 1.92 m.\n5. Check: the error is 2 − 1.92 = 0.08 m, and 24 × 0.08 = 1.92 m.\nSo the level settles 8 cm short. Now you: make G 49. You should get 1.96 m.\n\n**Common mistakes**\n- Writing 1 − GH. With negative feedback, the bottom line is 1 + GH.\n- Forgetting the 1. With G = 9 and H = 1, the gain is 0.9, not 1.\n- Expecting gain alone to reach the setpoint exactly. It needs some error left to keep pushing.\n- Trusting the output when the sensor reads wrong. The loop holds the measurement at the setpoint, not the real value.\n- Thinking feedback adds power. It only steers the drive, and the drive can push no harder than its limit."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-closed-loop"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley",
+      "url": "https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf",
+      "quote": "Motor voltage speed control (input: voltage, output: speed)"
+    },
+    {
+      "n": 2,
+      "title": "EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley",
+      "url": "https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf",
+      "quote": "Has poor sensitivity to disturbances, i.e., it cannot compensate for disturbances that add at the input nor output of the plant"
+    },
+    {
+      "n": 3,
+      "title": "Application Note - Introduction to PID Control — Yaskawa",
+      "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf",
+      "quote": "In our example at the beginning, the disturbance to the cruise control regulation was any hill (or valley) that may be encountered on the road the car is traveling."
+    },
+    {
+      "n": 4,
+      "title": "Feedback Systems — Caltech Computing + Mathematical Sciences",
+      "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+      "quote": "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+    },
+    {
+      "n": 5,
+      "title": "Application Note - Introduction to PID Control — Yaskawa",
+      "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf",
+      "quote": "The setpoint can be thought of as WHERE I WANT TO BE and the feedback can be thought of as WHERE I REALLY AM."
+    },
+    {
+      "n": 6,
+      "title": "Application Note - Introduction to PID Control — Yaskawa",
+      "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf",
+      "quote": "The difference between the setpoint and feedback is called the error (ε). The job of the controller is to eliminate the error."
+    },
+    {
+      "n": 7,
+      "title": "EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley",
+      "url": "https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf",
+      "quote": "Corrects for disturbances by gathering measurements, feeding measurements back through a feedback (FB) path, and comparing measurements to previous and future inputs"
+    },
+    {
+      "n": 8,
+      "title": "Lecture 13 Feedback: static and dynamic — Stanford",
+      "url": "https://web.stanford.edu/class/ee102/lectures/feedback.pdf",
+      "quote": "is called the closed-loop system gain ( A is called open-loop system gain)"
+    },
+    {
+      "n": 9,
+      "title": "Transient Response, Stability and Steady-State Values – Control Systems — University of Kansas",
+      "url": "https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error",
+      "quote": "C(s) (1+ G (s) H (s)) = G (s)R(s)"
+    },
+    {
+      "n": 10,
+      "title": "Feedback Systems — Caltech Computing + Mathematical Sciences",
+      "url": "http://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-principles_24Jul2020.pdf",
+      "quote": "Combining these three sets of analyses, we see that negative feedback increases the range of linearity of the system, decreases the sensitivity of the system to parameter uncertainty, and attenuates load disturbances."
+    },
+    {
+      "n": 11,
+      "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+      "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+      "quote": "Notice that the gain is only a function of the feedback and gain resistors, so the feedback has accomplished its function of making the gain independent of the op amp parameters."
+    },
+    {
+      "n": 12,
+      "title": "Transient Response, Stability and Steady-State Values – Control Systems — University of Kansas",
+      "url": "https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error",
+      "quote": "Inner loops should be solved first."
+    }
+  ]
+}

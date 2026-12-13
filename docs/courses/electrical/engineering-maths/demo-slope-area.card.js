@@ -1,0 +1,27 @@
+// canvas: slope
+// A demo lesson that exercises the area view's state keys (lesson i4; the tangent view's are in demo-slope).
+const STEPS = [
+  { name: 'A battery', mode: 'explore', section: 1,
+    text: 'Current times time is charge: the area.',
+    state: { view: 'area', curve: 'battery', end: 4, controls: ['end'] }, foot: 'Example values.' },
+  { name: 'Strips', mode: 'explore', section: 1,
+    text: 'Thinner strips get closer to the area.',
+    state: { view: 'area', curve: 'falling', strips: true, controls: ['end', 'n'] }, foot: 'A sketch.' },
+  { name: 'A hump', mode: 'explore', section: 2,
+    text: 'The hump\'s area is 2.',
+    state: { view: 'area', curve: 'sine', bounds: true, strips: true, end: 180, controls: ['end'], readouts: ['area', 'strips'] }, foot: 'Peak 1.' },
+  { name: 'Its average', mode: 'quiz', section: 3,
+    task: 'What is the average over one hump?', state: { view: 'area', curve: 'sine', end: 180, avg: true, ask: 'avg' },
+    options: [{ label: '0.637', right: true, why: '2 ÷ π.' }, { label: '0.707', why: 'That is the RMS.' }],
+    why: 'Average = area ÷ width = 2 ÷ π = 0.637.' },
+  { name: 'Squared', mode: 'synthesise', section: 4,
+    text: 'sin² and cos² fill the box between them.',
+    state: { view: 'area', curve: 'sin2', cos2: true, fill: true, avg: true, end: 360, readouts: ['area', 'avg', 'rms'] }, foot: 'Over a whole cycle.' },
+  { name: 'The heater', mode: 'explore', section: 5,
+    text: 'Its average is half its peak.',
+    state: { view: 'area', curve: 'power', avg: true, controls: ['end'] }, foot: 'A 1 kW heater on 230 V.' },
+  { name: 'Two seconds', mode: 'quiz', section: 6,
+    task: 'After 2 s, how much energy is stored?', state: { view: 'area', curve: 'capP', end: 2, ask: 'area', readouts: ['Vc', 'P', 'area'] },
+    answer: { value: 0.288, unit: 'J', decimals: 3, slips: [{ value: 0.144, why: 'That is half the power, not the area.' }] },
+    hint: '½ × 2 × 0.288.', why: 'A triangle: ½ × 2 s × 0.288 W = 0.288 J.' },
+];

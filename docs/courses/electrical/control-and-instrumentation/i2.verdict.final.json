@@ -1,0 +1,185 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Balanced at 100 Ω, both middles sit at 5 V and the bridge gives 0 mV; at 101 Ω the RTD side is 10 × 101 ÷ 201 = 5.025 V, about 25 mV; at 102 Ω about 50 mV",
+        "ok": true
+      },
+      {
+        "label": "A differential amplifier of gain 100 turns about 25 mV into about 2.5 V",
+        "ok": true
+      },
+      {
+        "label": "On a 0 to 100 °C range: 0 °C gives 4 mA, 50 °C gives 12 mA and 100 °C gives 20 mA; through 250 Ω that is 1 V, 3 V and 5 V",
+        "ok": true
+      },
+      {
+        "label": "200 Ω of cable leaves 12 mA at 12 mA (it drops 12 mA × 200 Ω = 2.4 V), and 20 mA through 250 Ω and 200 Ω needs only 9 V of the 24 V; a broken wire reads 0 mA",
+        "ok": true
+      },
+      {
+        "label": "2 bits give 4 steps of 1.25 V; 12 bits give 4,096 steps of 5 ÷ 4,096 ≈ 1.22 mV",
+        "ok": true
+      },
+      {
+        "label": "10 kΩ and 10 µF cut off at 1 ÷ (2π × 0.1 s) ≈ 1.6 Hz, so 50 Hz hum comes through at about 3% of its size",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "Rrtd",
+      "T",
+      "Rc",
+      "broken",
+      "bits",
+      "filter"
+    ],
+    "readouts": [],
+    "outputs": [
+      "bridgeMv",
+      "loopMa"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "A resistor that feels heat",
+          "The bridge",
+          "Boost the difference",
+          "Send a current",
+          "Add some cable",
+          "Reading the loop",
+          "Now you: read the loop",
+          "Why start at 4 mA?",
+          "A broken wire",
+          "Cut the hum",
+          "Put together: count it",
+          "Now you: step size"
+        ],
+        "value": 0
+      },
+      {
+        "id": "Rrtd",
+        "kind": "control",
+        "label": "RTD resistance",
+        "min": 100,
+        "max": 102,
+        "step": 0.1,
+        "log": false,
+        "value": 100,
+        "shown": true,
+        "snap": [
+          101
+        ]
+      },
+      {
+        "id": "T",
+        "kind": "control",
+        "label": "Process temperature",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "log": false,
+        "value": 50,
+        "shown": false
+      },
+      {
+        "id": "Rc",
+        "kind": "control",
+        "label": "Cable resistance",
+        "min": 0,
+        "max": 200,
+        "step": 20,
+        "log": false,
+        "value": 0,
+        "shown": false
+      },
+      {
+        "id": "broken",
+        "kind": "toggle",
+        "label": "Break a wire",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "bits",
+        "kind": "control",
+        "label": "ADC bits",
+        "min": 2,
+        "max": 8,
+        "step": 1,
+        "log": false,
+        "value": 2,
+        "shown": false
+      },
+      {
+        "id": "filter",
+        "kind": "toggle",
+        "label": "Filter in",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      }
+    ],
+    "actions": [],
+    "answers": [
+      {
+        "id": "kc7",
+        "answer": 75,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc12",
+        "answer": 4.88,
+        "accept": [
+          4.9
+        ],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

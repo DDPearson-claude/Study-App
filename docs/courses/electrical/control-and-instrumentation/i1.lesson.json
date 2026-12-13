@@ -1,0 +1,361 @@
+{
+ "iid": "i1",
+ "title": "Op-amps",
+ "format": "steps",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the output moving until both inputs match, when you change a resistor.",
+  "title": "Feedback holds the inputs equal",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "An op-amp, drawn as a triangle pointing right. Its minus input is at the top left and its plus input at the bottom left. Its output is the point on the right. Each of these three points shows its voltage. R_f, the feedback resistor, runs from the output back to the minus input. R_1 runs from the minus input to the left. Arrows on the wires show the current.\n\nFirst the op-amp is wired as a non-inverting amplifier. The input, V_in, is 0.5 V on the plus input. R_1 is 10 kΩ and goes down to 0 V. R_f is 90 kΩ. The minus input reads 0.5 V, the same as the plus input. That is rule 2 at work. The output reads 5 V. No arrow enters either input, which is rule 1.\n\nWhy 5 V? R_1 is 10 kΩ of the 100 kΩ divider, a tenth. So the minus input gets a tenth of the output. A tenth of 5 V is 0.5 V, which matches the plus input.\n\nOn the explore steps, a slider sets R_f from 0 to 190 kΩ in 10 kΩ steps. It opens on 90 kΩ. The output is always 1 + R_f ÷ R_1 times the input. At 190 kΩ the gain is 20 and the output reads 10 V. At 0 Ω the gain is 1, and the output copies the input. That is a buffer.\n\nThen the circuit becomes an inverting amplifier. V_in goes into R_1, and the plus input goes to 0 V. R_f is now 100 kΩ. The minus input reads 0 V, the virtual earth. The same 0.05 mA flows through R_1 and on through R_f, so the two arrows match. The output reads −5 V. While a value is asked, it shows as ?.\n\nA ratio step sets both resistors to 10 kΩ, then both to 100 kΩ, on the non-inverting amplifier. The arrows shrink to a tenth, but the output stays at 1 V. The gain is 2 both times.\n\nThe last two steps name four more circuits. A summing amplifier shows two input arrows joining at the virtual earth. A differential amplifier shows two inputs and boosts only their difference. An integrator swaps R_f for a capacitor, and its output creeps steadily while the input holds. A differentiator puts the capacitor at the input instead.",
+  "ignores": "This is an ideal op-amp. No current at all enters its inputs, and they sit at exactly the same voltage. A real chip takes a tiny input current and leaves a tiny gap. For the amplifiers here, both are too small to see. The output here changes the moment you move a slider. A real op-amp takes a short time, and it boosts fast signals less. Its supply connections are left off the picture. A real output cannot swing past the chip's supply voltages, and every setting here stays inside them. The resistors are exact, and the wires have no resistance.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Input voltage V_in, in volts",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "R_1, in kilohms",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "R_f in the non-inverting amplifier, opening setting, in kilohms",
+    "value": 90,
+    "kind": "control"
+   },
+   {
+    "label": "R_f slider, lowest, in kilohms",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "R_f slider, highest, in kilohms",
+    "value": 190,
+    "kind": "assumed"
+   },
+   {
+    "label": "R_f slider step, in kilohms",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Whole divider, R_f plus R_1, in kilohms",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "R_1's share of the divider",
+    "value": "a tenth",
+    "kind": "computed"
+   },
+   {
+    "label": "Minus input voltage, in volts",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Non-inverting output, in volts",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Non-inverting gain",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you R_f, non-inverting, in kilohms",
+    "value": 40,
+    "kind": "control"
+   },
+   {
+    "label": "Now-you gain, non-inverting",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you output, non-inverting, in volts",
+    "value": 2.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Gain with R_f at 190 kilohms",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Output with R_f at 190 kilohms, in volts",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Buffer gain, with R_f at 0 ohms",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "R_f in the inverting amplifier, in kilohms",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Virtual earth voltage, in volts",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "Current through R_1 and R_f, in milliamps",
+    "value": 0.05,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage across R_f, in volts",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Inverting output, in volts",
+    "value": -5,
+    "kind": "computed"
+   },
+   {
+    "label": "Inverting gain",
+    "value": -10,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you input, inverting, in volts",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now-you R_f, inverting, in kilohms",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now-you gain, inverting",
+    "value": -2,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you output, inverting, in volts",
+    "value": -2,
+    "kind": "computed"
+   },
+   {
+    "label": "Ratio step: both resistors, first, in kilohms",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Ratio step: both resistors, second, in kilohms",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Ratio step: gain both times",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Ratio step: output both times, in volts",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: sensor's top output, in volts",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: drive input's top, in volts",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: gain needed",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: R_f over R_1",
+    "value": 19,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: R_1, in kilohms",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: R_f, in kilohms",
+    "value": 190,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "An op-amp is a small chip that boosts the difference between two voltages. Feed part of its output back to its minus input, and it holds its two inputs equal. Then the ratio of two resistors sets how much it boosts a signal.\n\n**1. What an op-amp does**\nWhat does an op-amp actually do? Its full name is operational amplifier. It is a chip with two inputs, marked plus and minus, and one output. It boosts the difference between its two inputs.\nTextbooks add that the boost is huge. So on its own, even a tiny difference sends the output as far as it can go.\nSo you wire part of the output back to the minus input. Say the plus input sits a little above the minus input. The chip boosts that difference, so the output rises. The rising output lifts the minus input, so the difference shrinks. The output stops moving once the difference is almost nothing.[^3]\nFeeding the output back so it shrinks the difference is called [[negative feedback]].\n\n**2. The two golden rules**\nTwo rules are all you need to work out the circuits below. Remember them.\nRule 1: no current flows into either input.[^1]\nRule 2: the output does whatever makes the two inputs equal.[^2]\nIn symbols, rule 2 is V+ = V−. Read it as: the plus input's voltage equals the minus input's voltage.\nRule 2 needs negative feedback. Rule 1 holds either way.\nThese rules describe an ideal op-amp, a teaching model. A real chip takes a tiny input current and leaves a tiny difference. For the amplifiers here, both are small enough to ignore.\n\n**3. Making a signal bigger: the non-inverting amplifier**\nHow do you make a small voltage bigger, the same way up? Feed it into the plus input. R_f, the feedback resistor, runs from the output to the minus input. R_1 runs on from the minus input to 0 V.\nSay the input, V_in, is 0.5 V, with R_f at 90 kΩ and R_1 at 10 kΩ.\n1. Use rule 2: the minus input sits at 0.5 V too.[^10]\n2. Use rule 1: no current leaves at the minus input. So R_f and R_1 are a plain divider across the output.[^12]\n3. Find R_1's share: 10 kΩ out of 100 kΩ is a tenth. So the minus input gets a tenth of the output.\n4. Scale up: a tenth of the output is 0.5 V, so the output is 5 V.\nThe gain is how many times bigger the output is. The rule to remember: gain = 1 + R_f ÷ R_1. Read it as: one plus R_f divided by R_1. Here, 1 + 90 ÷ 10 = 10.\nNow you: make R_f 40 kΩ. You should get 2.5 V out.\n\n**4. Bigger and flipped: the inverting amplifier**\nWhat if the input goes in through R_1, and the plus input goes to 0 V? Rule 2 holds the minus input at 0 V too. It sits at 0 V, yet no current flows into it.[^4] That point is a [[virtual earth]].\nSay V_in is 0.5 V, R_1 is 10 kΩ and R_f is 100 kΩ.\n1. Find the current in R_1. It has 0.5 V across it, from the input down to the virtual earth. Cover I on the VIR triangle: I = 0.5 V ÷ 10 kΩ = 0.05 mA.\n2. Send it all on through R_f, by rule 1.[^5] Cover V: V = 0.05 mA × 100 kΩ = 5 V.\n3. Find the output. Current flows from higher voltage to lower. It flows from the virtual earth, at 0 V, through R_f to the output. So the output sits 5 V below 0 V: −5 V.\nThe rule to remember: gain = −R_f ÷ R_1. Read it as: minus R_f divided by R_1. Here, −100 ÷ 10 = −10. The minus sign means the output is flipped, opposite in sign to the input.[^6]\nNow you: put in 1 V, with R_f at 20 kΩ. You should get −2 V out.\n\n**5. Ratio, not size, and the buffer**\nDo bigger resistors give more gain? No. Only their ratio counts.[^8]\nWith R_f and R_1 both 10 kΩ, the non-inverting gain is 1 + 1 = 2. Make them both 100 kΩ and it is still 2.[^9] Bigger resistors carry less current. But the divider still shares the voltage in the same proportion.\nA non-inverting gain never falls below 1.[^13] Make R_f a plain wire, 0 Ω, and the gain is 1 + 0 = 1. The output then copies the input. That circuit is called a buffer.\nA buffer takes no current from what feeds it, yet it can drive a load.[^22] A load on a divider pulls its output down. A buffer between them stops that.\n\n**6. Four more circuits, in words**\nThe same two rules run four more circuits.\nA summing amplifier feeds several inputs into the virtual earth, each through its own resistor.[^14] By rule 1, their currents all flow on through R_f. So the output adds the inputs, flipped. A smaller input resistor gives that input more weight.[^15]\nA [[differential amplifier]] boosts the difference between two inputs.[^16] So it can pick a small sensor signal off a large voltage both wires share.[^17]\nAn integrator swaps R_f for a capacitor. A steady input pushes a steady current into it, so it charges steadily. The output keeps a running total of the input.[^19] A differentiator puts the capacitor in place of R_1. It passes current only while the input changes. So the output follows how fast the input changes.[^20] Noise changes fast, so it comes out large.[^21]\n\nNegative feedback is also how a cruise control holds its speed. It measures its speed and corrects any difference from the setting.[^26]\n\n**With negative feedback, an op-amp holds its two inputs equal, so the ratio of two resistors sets the gain.[^7]**"
+ },
+ "analogy": {
+  "text": "Think of a pinch bar on a pivot, with arms of 10 cm and 100 cm. Push the short end down 1 cm. The long end rises 10 cm. How far it rises depends only on the ratio of the arms. A bar ten times longer, with the same ratio, moves just the same. The inverting amplifier works like this. The virtual earth is the pivot, and R_1 and R_f are the arms. The output moves the opposite way to the input.",
+  "breaks": "Your push supplies the work that lifts the far end of the bar. In the amplifier, the output's power comes from the chip's own supply. The input only sets where the output goes. And a real pivot is a fixed pin. The virtual earth stays at 0 V only because the output keeps correcting it. That holds only while the output stays inside its supply."
+ },
+ "practice": {
+  "text": "- Check for negative feedback: a path from the output back to the minus input. Without it, rule 2 does not hold.\n- Use rule 2: the minus input sits at the plus input's voltage.\n- Use rule 1: no current enters either input. So the resistors meeting at the minus input carry the same current.\n- Find that current with the VIR triangle, or the share with the divider rule.\n- Find the output, then check its sign.\n- Check the output is inside the chip's supply.\n\n**Rules of thumb:** Non-inverting: gain = 1 + R_f ÷ R_1, and never below 1.[^13] Inverting: gain = −R_f ÷ R_1, and the output is flipped.[^6] Only the ratio of the resistors counts.[^8] Textbooks add that the output cannot go past the chip's supply voltages.\n\n**Worked example:** say a sensor gives 0 to 0.5 V. A drive's speed input wants 0 to 10 V. You choose a non-inverting amplifier, so the signal stays the same way up.\n1. Find the gain: 10 V ÷ 0.5 V = 20.\n2. Take away the 1: R_f ÷ R_1 = 20 − 1 = 19.\n3. Pick R_1 = 10 kΩ.\n4. Scale up: R_f = 19 × 10 kΩ = 190 kΩ.\n5. Check: 1 + 190 ÷ 10 = 20, and 20 × 0.5 V = 10 V.\n\n**Common mistakes**\n- Forgetting the 1. With 90 kΩ and 10 kΩ, the non-inverting gain is 10, not 9.\n- Dropping the minus sign. An inverting amplifier flips the signal.\n- Thinking bigger resistors give more gain. Only their ratio counts.\n- Using rule 2 with no feedback path. Without feedback the inputs are not held equal.\n- Asking for more than the supply. The output stops at its limit, however big the gain."
+ },
+ "practiceSkills": [
+  "ee-opamp"
+ ],
+ "say": null,
+ "checks": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/sboa092b/sboa092b.pdf",
+   "quote": "No current flows into either input terminal of the ideal operational amplifier."
+  },
+  {
+   "n": 2,
+   "title": "Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/sboa092b/sboa092b.pdf",
+   "quote": "When negative feedback is applied around the ideal operational amplifier, the differential input voltage approaches zero."
+  },
+  {
+   "n": 3,
+   "title": "Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/sboa092b/sboa092b.pdf",
+   "quote": "When the amplifier output is fed back to the inverting input, the output voltage will always take on the value required to drive the signal between the inputs toward zero."
+  },
+  {
+   "n": 4,
+   "title": "Microsoft Word - op-amps1.doc — MIT OpenCourseWare (6.071J)",
+   "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/e7b81789ae20fd3cac8c1855359b3e10_22_op_amps1.pdf",
+   "quote": "It simply implies that the inverting terminal is at ground potential (zero volts) but it does not provide a current path to ground."
+  },
+  {
+   "n": 5,
+   "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+   "quote": "The current flow in the input leads is assumed to be zero, hence the current flowing through RG equals the current flowing through RF."
+  },
+  {
+   "n": 6,
+   "title": "6.200 Notes: Ideal Op-Amp Circuits — MIT",
+   "url": "https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf",
+   "quote": "One of the most common and useful op-amp circuits is the inverting amplifier. This circuit has negative gain, meaning the output voltage has opposite sign to the input."
+  },
+  {
+   "n": 7,
+   "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+   "quote": "Notice that the gain is only a function of the feedback and gain resistors, so the feedback has accomplished its function of making the gain independent of the op amp parameters."
+  },
+  {
+   "n": 8,
+   "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+   "quote": "The impedance level does not set the gain; the ratio of RF/RG does."
+  },
+  {
+   "n": 9,
+   "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+   "quote": "If RF = 10K and RG = 10K the gain is two as shown in equation 2, and if RF = 100K and RG = 100K the gain is still two."
+  },
+  {
+   "n": 10,
+   "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+   "quote": "The op amp output drives current into RF until the negative input is at the voltage, VIN. This action causes VIN to appear across RG."
+  },
+  {
+   "n": 12,
+   "title": "Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/sboa092b/sboa092b.pdf",
+   "quote": "Since no current flows into the inverting input, RO and RI form a simple voltage divider (figure 16)."
+  },
+  {
+   "n": 13,
+   "title": "Non-inverting Operational Amplifier Circuit Configuration — Electronics Tutorials",
+   "url": "https://www.electronics-tutorials.ws/opamp/opamp_3.html",
+   "quote": "We can see from the equation above, that the overall closed-loop gain of a non-inverting amplifier will always be greater but never less than one (unity)."
+  },
+  {
+   "n": 14,
+   "title": "6.200 Notes: Ideal Op-Amp Circuits — MIT",
+   "url": "https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf",
+   "quote": "However, adding two voltages referenced to ground is a bit trickier. To accomplish this, we can use an op-amp."
+  },
+  {
+   "n": 15,
+   "title": "6.200 Notes: Ideal Op-Amp Circuits — MIT",
+   "url": "https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf",
+   "quote": "If we wish to pre-weight any of the inputs, we can adjust their resistor values down (to increase the weight) or up (to decrease the weight)."
+  },
+  {
+   "n": 16,
+   "title": "[PDF] 2.004 Dynamics and Control II - MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/5d1ec7c7f9c99fa7a5c3e8e3693b6497_lecture_12.pdf",
+   "quote": "A differential amplifier produces an output that is proportional to the difference between two inputs."
+  },
+  {
+   "n": 17,
+   "title": "6.200 Notes: Ideal Op-Amp Circuits — MIT",
+   "url": "https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf",
+   "quote": "Often, one finds oneself trying to find the difference between two signals. This comes up when, for example, a small sensor is picking up a signal but in the background some large noise signal is affecting the overall system."
+  },
+  {
+   "n": 19,
+   "title": "Operational Amplifier Circuits — MIT OpenCourseWare (6.071J)",
+   "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf",
+   "quote": "The output voltage is thus the integral of the input."
+  },
+  {
+   "n": 20,
+   "title": "Operational Amplifier Circuits — MIT OpenCourseWare (6.071J)",
+   "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf",
+   "quote": "The output is thus proportional to the derivative of the input."
+  },
+  {
+   "n": 21,
+   "title": "Operational Amplifier Circuits — MIT OpenCourseWare (6.071J)",
+   "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf",
+   "quote": "As the integrator is sensitive to DC drifts, the differentiator is sensitive to high frequency noise."
+  },
+  {
+   "n": 22,
+   "title": "[PDF] 2.004 Dynamics and Control II - MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/5d1ec7c7f9c99fa7a5c3e8e3693b6497_lecture_12.pdf",
+   "quote": "The unity gain amplifier is used as a buffer to minimize loading on a circuit, because it has a very high input impedance (draws no current) yet provides a low output resistance output."
+  },
+  {
+   "n": 26,
+   "title": "Feedback Systems — Caltech Computing + Mathematical Sciences",
+   "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+   "quote": "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+  }
+ ],
+ "confidence": "simplified",
+ "contested": null
+}

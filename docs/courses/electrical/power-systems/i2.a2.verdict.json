@@ -1,0 +1,243 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Zbase = kV² ÷ MVA: 121 Ω at 11 kV and 0.16 Ω at 400 V on 1 MVA; their ratio is 27.5² = 756.25",
+        "ok": true
+      },
+      {
+        "label": "The 4.84 Ω line is 0.04 per unit from both sides (4.84 ÷ 121, and 0.0064 Ω ÷ 0.16 Ω); with the 5 % transformer the chain is 0.09 per unit, 0.0144 Ω at 400 V",
+        "ok": true
+      },
+      {
+        "label": "A 500 kVA 4 % transformer: own base 0.32 Ω, 0.0128 Ω, 0.08 per unit on 1 MVA; 250 kVA 4 % is 0.16 per unit (half the base counts double)",
+        "ok": true
+      },
+      {
+        "label": "Faults: 400 V board 0.01 + 0.04 + 0.05 = 0.10 per unit, 10 per unit, 14.4 kA, 10 MVA; transformer alone 20 per unit, 28.9 kA; 11 kV busbar 100 MVA, 5.25 kA; line end 20 MVA, 1.05 kA; no line 24.1 kA",
+        "ok": true
+      },
+      {
+        "label": "Two 0.05 per unit transformers in parallel give 0.025 (twice the fault current); 0.05 with 0.1 gives 0.033",
+        "ok": true
+      },
+      {
+        "label": "Radial: a fault on B–C leaves A and B lit, C and D dark; a closed ring or meshed network keeps all lit for any one cable; an open ring loses the faulted half until switched",
+        "ok": true
+      },
+      {
+        "label": "X = 2π × 50 × 0.00077 = 0.24 Ω per km, ten times the 0.024 Ω of resistance",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "units",
+      "xf",
+      "fault",
+      "layout",
+      "sect",
+      "restore",
+      "bs",
+      "lost"
+    ],
+    "readouts": [],
+    "outputs": [],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "steps": [
+          "One route",
+          "Join the far end back",
+          "Two routes",
+          "A ring run open",
+          "Switch, then restore",
+          "Many routes",
+          "More routes, more fault current",
+          "Closed or open?",
+          "Now you: an unequal pair",
+          "Put it together",
+          "A transformer lost"
+        ],
+        "value": 0
+      },
+      {
+        "id": "units",
+        "kind": "choice",
+        "label": "Labels",
+        "options": [
+          "ohm",
+          "pu"
+        ],
+        "labels": [
+          "Ohms",
+          "Per unit"
+        ],
+        "value": "ohm",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "xf",
+        "kind": "choice",
+        "label": "Transformer",
+        "options": [
+          0,
+          1,
+          2
+        ],
+        "labels": [
+          "1 MVA 5 %",
+          "500 kVA 4 %",
+          "250 kVA 4 %"
+        ],
+        "value": 0,
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "fault",
+        "kind": "choice",
+        "label": "Fault on",
+        "options": [
+          "none",
+          "hv",
+          "end",
+          "lv"
+        ],
+        "labels": [
+          "None",
+          "11 kV",
+          "Line end",
+          "400 V"
+        ],
+        "value": "none",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "layout",
+        "kind": "choice",
+        "label": "Layout",
+        "options": [
+          "radial",
+          "open",
+          "closed",
+          "mesh"
+        ],
+        "labels": [
+          "Radial",
+          "Open ring",
+          "Closed ring",
+          "Meshed"
+        ],
+        "value": "radial",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "sect",
+        "kind": "choice",
+        "label": "Fault on cable",
+        "options": [
+          "none",
+          "PA",
+          "AB",
+          "BC",
+          "CD",
+          "DP"
+        ],
+        "labels": [
+          "None",
+          "P–A",
+          "A–B",
+          "B–C",
+          "C–D",
+          "D–P"
+        ],
+        "value": "BC",
+        "index": 3,
+        "shown": true
+      },
+      {
+        "id": "restore",
+        "kind": "toggle",
+        "label": "Cut out the fault, close the open point",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "bs",
+        "kind": "toggle",
+        "label": "Bus section closed",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "lost",
+        "kind": "toggle",
+        "label": "T2 lost",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc9",
+        "answer": 0.03,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

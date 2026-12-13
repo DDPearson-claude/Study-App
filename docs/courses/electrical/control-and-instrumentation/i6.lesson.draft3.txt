@@ -1,0 +1,314 @@
+{
+  "iid": "i6",
+  "title": "Tuning a loop: test the swing, then trim",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the swings holding steady when you raise Kp to 8.",
+    "title": "Find the swing, set the gains",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nThe picture is a motor-speed loop and a graph of its speed. A drive turns the motor. A sensor measures the speed. A PID controller compares it with the set speed and sets the drive. The set speed steps up at time zero. On the graph, the set speed is a flat line at 100%. The measured speed is a trace, as a percentage of the set speed. Time runs along the bottom in seconds.\n\nThree sliders set the controller: Kp, Ki and Kd. Kp is the proportional gain, the push on the error now. Ki is the integral gain, the push that builds up while an error lasts. Kd is the derivative gain, the push against how fast the error is changing. The error is the set speed minus the measured speed. Here D works from the measured speed only, so the step in the set speed gives it no sudden kick.\n\nThe motor and drive are a teaching model. They are three lags in a row. Each lag is like a capacitor charging through a resistor. Its time constant is 1.1 s, chosen for the example. Each lag delays the speed a little more. Those delays are what let the loop swing.\n\nOn the test steps, Ki and Kd sit at zero, so only P acts. Raise Kp and the speed overshoots further and takes longer to settle. With P alone, it settles short of 100%. That leftover error is what I removes. At Kp = 8 the swings neither grow nor die away. Above 8 they grow. A bracket marks two neighbouring peaks, about 4.0 s apart. That is the time for one full swing.\n\nOn later steps the sliders take the Ziegler–Nichols values: Kp = 4.8, Ki = 2.4 per second and Kd = 2.4 s. The speed overshoots by about 52%. It then stays within 5% of the set speed from about 8 s on. Halve Ki to 1.2 per second, and the overshoot falls to about 27%. A soft tune, Kp = 1 and Ki = 0.2 per second with no D, never overshoots. But it creeps, and takes about 19 s to get within 5%.",
+    "ignores": "The trace comes from a teaching model, three equal lags, not from a real drive and motor. A real plant has its own delays, so its Ku and Tu differ. The model's drive has no limit, so above Kp = 8 its swings grow without end. A real drive stops at its maximum output, so real swings stop growing at some size. Starting from rest, a real drive would also limit its current. The measured speed is drawn perfectly smooth. A real sensor has some noise, and too much D makes the controller's output jump with it. The load never changes, so the picture shows a set-point change, not a load change.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Set speed line, per cent",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "Lags in the teaching model",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Time constant of each lag, seconds",
+        "value": 1.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Critical gain Ku, where swings hold steady",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Swing period Tu, seconds",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Ziegler–Nichols fraction for Kp",
+        "value": 0.6,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "Ziegler–Nichols divisor for Ti",
+        "value": 2,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "Ziegler–Nichols divisor for Td",
+        "value": 8,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "Ziegler–Nichols Kp",
+        "value": 4.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Ziegler–Nichols Ti, seconds",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Ziegler–Nichols Td, seconds",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Ziegler–Nichols Ki, per second",
+        "value": 2.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Ziegler–Nichols Kd, seconds",
+        "value": 2.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Ziegler–Nichols overshoot, about, per cent",
+        "value": 52,
+        "kind": "computed"
+      },
+      {
+        "label": "Settling band, per cent of set speed",
+        "value": 5,
+        "kind": "constant",
+        "source": 15
+      },
+      {
+        "label": "Ziegler–Nichols settling time, about, seconds",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Aimed decay per swing, a quarter",
+        "value": 0.25,
+        "kind": "constant",
+        "source": 6
+      },
+      {
+        "label": "Trimmed Ki, half of 2.4, per second",
+        "value": 1.2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Trimmed Ti, seconds",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Trimmed overshoot, about, per cent",
+        "value": 27,
+        "kind": "computed"
+      },
+      {
+        "label": "Soft tune Kp",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Soft tune Ki, per second",
+        "value": 0.2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Soft tune time to within 5%, about, seconds",
+        "value": 19,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: critical gain Ku",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: swing period Tu, seconds",
+        "value": 8,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: Kp",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: Ti, seconds",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: Td, seconds",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: critical gain Ku",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: swing period Tu, seconds",
+        "value": 80,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: Kp",
+        "value": 2.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: Ti, seconds",
+        "value": 40,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: Td, seconds",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: Ki, per second",
+        "value": 0.06,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: Kd, seconds",
+        "value": 24,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Tuning means choosing the three PID settings for a loop. Done well, the loop reaches its set point quickly without swinging about. The Ziegler–Nichols method gives you a first set from one test. You turn up P until the loop swings steadily. Two readings from that swing then give all three settings.\n\n**1. How a badly tuned loop behaves**\nHow can you tell a loop is badly tuned? Change its set point a little and watch.\nThe error is the set point minus the measured value. A PID controller adds up three pushes. P pushes on the error now. I pushes on the error that has built up. D pushes against how fast the error is changing.[^29]\nTuning sets how hard the controller reacts to the error.[^1] Too much P, and the value overshoots and swings. Too little, and it responds slowly.[^9] Too much I, and it overshoots and may never settle. Too little, and a leftover error clears slowly.[^10] Too much D, and the controller's output jumps about with any noise on the measurement.[^11]\nThe rule to remember: too much P or I makes a loop swing. Too little makes it slow.\n\n**2. The test: turn up P until the swings hold steady**\nHow do you tune a loop when you know nothing about the plant? Test the loop itself. You do not need its equations.\n1. Switch off I and D, so only P acts.[^2]\n2. Raise Kp a little, change the set point a little, and watch.\n3. Repeat until the swings neither grow nor die away.[^2]\nNote two readings. The gain you have reached is the [[critical gain]], Ku. The time from one peak to the next is the swing's period, Tu.\nOn the picture's teaching model, the swings hold steady at Kp = 8, with peaks about 4 s apart. So Ku = 8 and Tu = 4 s.\nWhy does it swing at all? One way to picture it: delays round the loop make each correction arrive late.\nTake care: on some plants, a swing like this is dangerous.[^4]\n\n**3. The rule: three settings from two readings**\nWhat settings do Ku and Tu give you? Three fixed fractions of them.\nThe rule to remember: Kp = 0.6 × Ku, Ti = Tu ÷ 2 and Td = Tu ÷ 8.[^3]\nRead it out. The proportional gain is six tenths of the critical gain. The [[integral time]], Ti, is half the swing's period. The [[derivative time]], Td, is an eighth of it.\nTi and Td are times, in seconds. A shorter Ti means a stronger I. A longer Td means a stronger D. Textbooks add that, where a controller asks for gains, Ki = Kp ÷ Ti and Kd = Kp × Td.\nYou do not need to know where the fractions come from. It is a rule of thumb, so you just apply it.\n\n**4. Worked example: the picture's loop**\nWhat does the rule give for Ku = 8 and Tu = 4 s?\n1. Find Kp: Kp = 0.6 × Ku = 0.6 × 8 = 4.8.\n2. Find Ti: Ti = Tu ÷ 2 = 4 ÷ 2 = 2 s.\n3. Find Td: Td = Tu ÷ 8 = 4 ÷ 8 = 0.5 s.\n4. Turn Ti into Ki: Ki = Kp ÷ Ti = 4.8 ÷ 2 = 2.4 per second.\n5. Turn Td into Kd: Kd = Kp × Td = 4.8 × 0.5 = 2.4 s.\nIt works like scaling a ratio off a drawing. Each setting is a fixed fraction of a reading.\nNow you: a loop swings steadily at Kp = 5, with peaks 8 s apart. You should find Kp = 3, Ti = 4 s and Td = 1 s.\n\n**5. What the first tune looks like**\nPut Kp = 4.8, Ki = 2.4 and Kd = 2.4 into the sliders. What happens? The speed rises fast and overshoots by about 52%. It swings below, then above, each time smaller. It settles within 5% of the set speed in about 8 s.[^15]\nSome swing is expected. After a load change, the original rules aimed for each swing to be a quarter of the one before.[^6] A load change is a sudden extra drag, like a hill for a cruise control.\nSo is it a good tune? Engineers still argue about that. Some call it a useful starting point, above all for a plant you know little about.[^7] Others criticise it as too swingy. They say it can unsettle a loop and make its value vary more.[^8]\nEither way, it is a first guess that you trim by hand.\n\n**6. Trim it by hand**\nHow do you trim it? Change one setting at a time, in small steps. After each change, make the same set-point change and compare.\nUse the signs from part 1. Too swingy: weaken I or P. Too slow: strengthen P or I. A jumpy output: weaken D.\n1. Read the trace. It overshoots by about 52%, so it is too swingy.\n2. Weaken I. Halve Ki, from 2.4 to 1.2 per second. That is the same as doubling Ti, from 2 s to 4 s.\n3. Read it again. The overshoot falls to about 27%, and it settles sooner.\n4. Still too swingy for the job? Lower Kp a little, and read it again.\nA real plant has its own Ku and Tu, so its numbers will differ from the picture's.\n\n**Ziegler–Nichols turns one swing test into a first tune: Kp = 0.6 × Ku, Ti = Tu ÷ 2 and Td = Tu ÷ 8.[^3] Treat it as a starting point, and trim it by hand.[^7]**"
+  },
+  "analogy": {
+    "text": "Think of a microphone near a speaker. Turn the volume up, and at one setting it starts to howl. That howl is a loop: the speaker feeds the microphone, and the microphone feeds the speaker. Right at the edge, the howl holds steady at one note. Ziegler–Nichols runs the same test on purpose. It finds the gain at the edge and the time of one swing. Then it backs the gain off to six tenths.",
+    "breaks": "A howl usually grows until the amplifier runs out of volts. The test wants swings that just hold steady, no bigger. And on a PA you only turn the volume back down. Ziegler–Nichols also uses the swing's period to set I and D, which a PA has no knobs for."
+  },
+  "practice": {
+    "text": "**Safety first:** this test makes the plant swing on purpose, and on some plants that is dangerous.[^5] Agree it with whoever runs the plant first. Know how to put the controller into manual. Keep every set-point change small.\n\n- Put the loop in automatic with I and D switched off. Check how your controller switches them off.\n- Set a low Kp. Make a small set-point change and watch the trend.\n- Raise Kp a little and repeat. Stop when the swings hold the same size.[^2]\n- Note Ku, the gain you have reached, and Tu, the time from one peak to the next.\n- Work out Kp = 0.6 × Ku, Ti = Tu ÷ 2 and Td = Tu ÷ 8.[^3]\n- Put them in. Make the same set-point change and judge the response.\n- Trim one setting at a time until it settles the way the job needs.\n\n**Rules of thumb:** too much P makes a loop overshoot and swing, and too little makes it slow.[^9] I works much the same way.[^10] Treat the Ziegler–Nichols values as a first guess.[^7] Level loops tend to swing on their own, so go gently with them.[^12]\n\n**Worked example:** say a heated tank's temperature loop swings steadily at Kp = 4, with peaks 80 s apart. These are example values.\n1. Find Kp: Kp = 0.6 × Ku = 0.6 × 4 = 2.4.\n2. Find Ti: Ti = Tu ÷ 2 = 80 ÷ 2 = 40 s.\n3. Find Td: Td = Tu ÷ 8 = 80 ÷ 8 = 10 s.\n4. If the controller asks for gains, turn Ti into Ki: Ki = Kp ÷ Ti = 2.4 ÷ 40 = 0.06 per second.\n5. Turn Td into Kd: Kd = Kp × Td = 2.4 × 10 = 24 s.\nThen make a small set-point change and watch. Expect some swing, because the rules aim for swings that shrink to a quarter each time.[^6] Trim from there.\n\n**Common mistakes**\n- Leaving I or D on during the test. The test needs P alone, so Ku comes out wrong.[^2]\n- Timing half a swing. Tu runs from one peak to the next peak, not from a peak to a dip.\n- Reading Ti as a gain. A longer Ti means a weaker I. Check whether your controller wants Ti in seconds or Ki as a gain.\n- Taking the first tune as final. It is a starting point to trim.[^7]\n- Changing two settings at once. You then cannot tell which change did what.\n- Pushing Kp past the steady swing. The swings then grow, and the test never needs that."
+  },
+  "practiceSkills": [
+    "ee-zn"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Auto-Tuning Control Using Ziegler-Nichols - Control Engineering",
+      "url": "https://www.controleng.com/auto-tuning-control-using-ziegler-nichols",
+      "quote": "Then, as now, the point of “tuning” a PID loop is to adjust how aggressively the controller reacts to errors between the measured process variable and desired setpoint."
+    },
+    {
+      "n": 2,
+      "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+      "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+      "quote": "Disable I and D and increase P until sustained oscillations occur."
+    },
+    {
+      "n": 3,
+      "title": "4.2.2. Zeigler-Nichols Tuning Algorithms — EGLM03 Modern Control Systems",
+      "url": "https://cpjobling.github.io/eglm03-textbook/04/1/zeigler.html",
+      "quote": "Kprop = 0.6 * Ku ; Ti = Tu / 2 ; Td = Tu / 8 ;"
+    },
+    {
+      "n": 4,
+      "title": "4.2.2. Zeigler-Nichols Tuning Algorithms — EGLM03 Modern Control Systems",
+      "url": "https://cpjobling.github.io/eglm03-textbook/04/1/zeigler.html",
+      "quote": "It can be found experimentally, but requires that the gain be increased in closed-loop operation until the response becomes a sustained oscillation. This may be a dangerous mode of operation in some process control applications!"
+    },
+    {
+      "n": 5,
+      "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+      "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+      "quote": "Note: This method can force your plant into oscillation, which could be dangerous. Use this method with caution."
+    },
+    {
+      "n": 6,
+      "title": "Evolving PID tuning rules - Control Engineering",
+      "url": "http://www.controleng.com/evolving-pid-tuning-rules",
+      "quote": "The original Ziegler-Nichols tuning rules were designed to provide a quarter amplitude damped response to a load disturbance."
+    },
+    {
+      "n": 7,
+      "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+      "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+      "quote": "Ziegler-Nichols tuning rules can serve as a useful starting point for tuning, especially when plant dynamics are unknown."
+    },
+    {
+      "n": 8,
+      "title": "Evolving PID tuning rules - Control Engineering",
+      "url": "http://www.controleng.com/evolving-pid-tuning-rules",
+      "quote": "Once considered ideal, the underdamped and oscillatory nature of Ziegler-Nichols tuning has been criticized for destabilizing control loops, actually increasing variability instead of reducing it."
+    },
+    {
+      "n": 9,
+      "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+      "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+      "quote": "P (Proportional): Reacts to present error. Too high? You’ll see overshoot & oscillations. Too low? You’ll get a slow response."
+    },
+    {
+      "n": 10,
+      "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+      "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+      "quote": "I (Integral): Reacts to past errors. Too high? You’ll see overshoot & instability. Too low? You’ll get a slow correction of steady-state error."
+    },
+    {
+      "n": 11,
+      "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+      "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+      "quote": "D (Derivative): Reacts to future trends. Too high? Your system will face noise sensitivity. Too low? You’ll get a sluggish response."
+    },
+    {
+      "n": 12,
+      "title": "LOOP-PRO: How to Tune a Level Controller — Control Station",
+      "url": "https://help.controlstation.com/s/article/How-to-Tune-a-Level-Controller",
+      "quote": "Level loops are difficult because they have a tendency to oscillate while operated in automatic mode (i.e., closed-loop)."
+    },
+    {
+      "n": 15,
+      "title": "Feedback Systems: An Introduction for Scientists and Engineers — Caltech",
+      "url": "http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf",
+      "quote": "The settling time, Ts, is the amount of time required for the signal to stay within 5% of its final value for all future times."
+    },
+    {
+      "n": 29,
+      "title": "Application Note - Introduction to PID Control — Yaskawa",
+      "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf",
+      "quote": "The PID controller looks at the current value of an error (ε), the integral of the error over a time interval (∫ε) and the rate of change of the error (Δε) to determinate how much of a correction to apply."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

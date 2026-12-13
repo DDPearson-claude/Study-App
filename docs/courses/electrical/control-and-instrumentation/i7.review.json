@@ -1,0 +1,70 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 3,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 5,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 4 (STEPS[3] 'The seal-in'), text, read and foot",
+   "problem": "The card never explains the classic stop-button confusion. The picture shows the Stop button 'closed at rest' in the field, yet the rung draws Stop as an open contact. The only words are in the foot: 'Stop is wired normally closed, so its input reads 1 until someone presses it.' The card never says why the rung's contact is drawn open: it is true while its bit is 1. It also never says why stop is wired normally closed: a broken wire then reads like a press, so the motor stops. That is the fail-safe reason, and explain part 3 gives it ([^12], [^13]). A tired electrician who sees a normally open symbol for a normally closed button will stop here.",
+   "fix": "text: 'How does a PLC keep a motor running after you let go of start? Just as your holding circuit does. A Motor_Run contact sits across Start, in place of the contactor\\'s auxiliary contact. That is the [[seal-in]]. Release Start, and the coil\\'s own bit holds it on.\\n\\nWhy is Stop drawn open, when the button is normally closed? The button holds its input at 1 until someone presses it. An open contact is true while its bit is 1. So Stop lets the rung through until someone presses it.'\nread: the same text.\nfoot: 'A broken stop wire also reads 0, just like a press. So the motor stops. That is why stop buttons are wired normally closed.'\nRe-measure the step at 1440 px. It is 529 px now, and it must stay under 650 px."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'One scan'), text and read",
+   "problem": "'It reads the inputs, solves the rungs, then writes the outputs.' uses 'rungs' two steps before step 3 explains what a rung is. 'Its bit changes only at the read stage.' leaves Dan to work out whose bit is meant, and 'bit' has not been tied to the table yet.",
+   "fix": "text: 'What does a PLC do, moment to moment? A PLC, a programmable logic controller, repeats one cycle, called a [[scan]]. It reads the inputs, runs the program, then writes the outputs.\\n\\nPress Start, then step through a scan. Start\\'s 1 or 0 in the table changes only at the read stage. The contactor changes only at the write stage.'\nread: the same, with the second paragraph 'A button\\'s 1 or 0 in the table changes only at the read stage. The contactor changes only at the write stage.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2] 'Reading a rung'), text and read",
+   "problem": "'Contacts in series make AND: every one must be true.' relies on 'true' before the card says what makes a contact true. The rule is in explain part 2 ('One drawn open is true when its bit is 1') but not on the card.",
+   "fix": "After 'two rails, with rungs across.' add: 'A contact drawn open, like these, is true when its bit is 1.' Leave the rest as it is."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4] 'The E-stop'), text, read and foot",
+   "problem": "The last sentence, 'The motor stays off until someone presses Start.', answers step 6's question ('Is the motor running?') one screen early. 'An emergency stop is hard-wired, outside the PLC.' reads as true of every machine. Standards also allow the stop to run through a safety relay or a safety-rated controller. What always holds is that it never relies on the ordinary PLC's program. Interlocks are not named, though the same rule covers them (practice: 'Never rely on the program alone to make a machine safe').",
+   "fix": "text: 'An emergency stop never relies on the PLC\\'s program. Here it is hard-wired, outside the PLC, so it works even if the PLC fails. One contact breaks the contactor\\'s coil wire, so the motor stops at once. A second contact opens the Stop input, so the PLC lets go too.\\n\\nPress the E-stop, then reset it. Watch what the motor does.'\nread: the same first paragraph, then 'Press the E-stop and the motor stops at once, whatever the PLC does.'\nfoot: 'Safety interlocks follow the same rule. Never rely on the program alone to make a machine safe.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5] 'After the E-stop'), why; explain part 3 and sources",
+   "problem": "'Resetting an E-stop must never start a machine again.' is right, but neither the verified lesson nor research.json backs it. The verified lesson only describes the model: 'When the E-stop is reset, the motor stays off until someone presses Start.' The rule is ISO 13850:2015 clause 4.1.1.2 ('The reset shall not initiate machine start up') and IEC 60204-1:2016 clause 9.2.3.4.2.",
+   "fix": "Keep the card's why. In i7.lesson.verified.json explain part 3, after 'An emergency stop is also hard-wired, so it works even if the PLC fails.', add 'Resetting it must not start the machine again.[^21]'. Add source {\"n\": 21, \"title\": \"Group Safety Standard: IEC 60204-1: 2016 — IDEC\", \"url\": \"https://www.idec.com/en-eu/solutions/safety/law/iso-iec/iec60204\", \"quote\": \"Resetting an emergency stop shall not initiate a restart.\"}."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'The on-delay timer'), text and read",
+   "problem": "'After its preset, 5 s here, its output turns on.' uses 'preset' as a noun with no explanation. The card also skips the link to what Dan already knows, which explain part 5 makes: the timer relay in a star-delta starter.",
+   "fix": "Replace 'After its preset, 5 s here, its output turns on.' with 'Its output turns on after a set time, called the preset: 5 s here. It does the job of the timer relay in a star-delta starter.' in both text and read. Re-measure: the step is 586 px now."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10] 'The measurement comes in'), text and read",
+   "problem": "'Then it scales it' has two pronouns. Neither clearly means the program or the current, and 'scales' is a technical word. The formula is given as general, but it only holds for a range that starts at zero, as explain part 6 says. 'Live zero' is used in step 12's why and slips, but the card never recalls it. It was taught in i2.",
+   "fix": "text: 'How does a measurement reach the PLC? Often on a 4–20 mA loop. 4 mA, the [[live zero]], is the bottom of the range. 20 mA is the top: a 16 mA span. Each scan reads the current with the other inputs. Then the program turns it into a reading. For a range that starts at 0: `reading = (I − 4 mA) × range ÷ 16 mA`.\\n\\nSlide the current, and the working follows.'\nread: the same, without the last sentence. Re-measure: the step is 582 px now."
+  },
+  {
+   "severity": "polish",
+   "where": "practice (practiceSkills)",
+   "problem": "practiceSkills is empty, so the Practice tab has no drill with New numbers. The blueprint asks for parameterised drills. Module 14 already has the 'ee-4-20' drill for the 4–20 mA reading that part 6 teaches. i7 depends on i2, so the drill's offset ranges are already known.",
+   "fix": "Set i7 practiceSkills to [\"ee-4-20\"]."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11] 'Last one: a change mid-scan'), canvas state (optional, needs a ladder.js key)",
+   "problem": "The question is about the live current against the snapshot. The picture shows only the snapshot, 8.0 mA in the analog input box. Step 2 teaches the same idea well by drawing the live wire beside the table's old bit. Here the field side shows no current, so the canvas cannot show why the program uses 8 mA.",
+   "fix": "If ladder.js can take it, add a field current to the state (e.g. state {analog: true, mA: 8, live: 16, ...}). Draw '16 mA' on the transmitter's loop and keep '8.0 mA → ?' in the analog input box until he answers. Leave the card's words as they are. Step 12 is 649 px after Why?, so do not add words to it."
+  }
+ ],
+ "summary": "The scan lands well. Read, solve, write, repeat is in the strip, and step 2's 'pressed just after the read' question shows the live wire beside the table's old bit, which is the cause made visible. The start-stop rung is built from Dan's own holding circuit. The worked example is numbered, with the logic written out on every line. The timer and 4–20 mA questions use example values, are worked correctly, and have whys that name each slip. The E-stop is drawn hard-wired: one contact in the coil's wire and one in the Stop input, so a reset never restarts the motor. No scan time is given as a number. One blocking gap: the card never explains why the normally closed stop button is drawn as an open contact in the rung, or why stop is wired normally closed (a broken wire stops the motor). That is the classic confusion, and only a foot touches it. Polish: rung, bit, true and preset are used before they are explained. Step 5 gives away step 6's answer. The E-stop sentence reads as universal, and interlocks are not named. The rule that a reset must never restart a machine needs its source added to the lesson (ISO 13850 / IEC 60204-1). Step 11 says 'it scales it'. There is no Practice drill. Heights are all under 650 px, the tallest being 649 px on step 12 after Why? and 645 px on step 8 after Why?; the three steps that gain words need re-measuring. The first heights.mjs run under load reported a flat 575 px on every step; with 1500 ms waits it gives the real figures."
+}

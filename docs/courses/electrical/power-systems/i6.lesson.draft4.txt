@@ -1,0 +1,387 @@
+{
+  "iid": "i6",
+  "title": "Grading relays so the nearest trips first",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-grading"
+  ],
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the trip-time gap shrink below the margin when you lower relay B's TMS.",
+    "title": "Grading two relay curves",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left is a single-line diagram. The incomer ACB sits at the top, worked by relay B. A busbar runs below it. A feeder breaker leaves the busbar, worked by relay A. Click a point on the diagram to put a fault there, and its fault current shows beside it.\n\nOn the right is a time-current chart with log-log axes. Current runs across and time runs up. Each main grid line is ten times the last. Relay A's curve and relay B's curve are both standard inverse. A vertical line marks the fault current. Where it crosses each curve is that relay's trip time. The gap between the two times shows in seconds.\n\nEach curve follows t = TMS × 0.14 ÷ (M^0.02 − 1). Here t is the trip time in seconds and TMS is the time multiplier setting. M is the multiple of setting: the fault current ÷ the relay's current setting.\n\nOn some steps you move a relay's TMS with a slider. Every time on its curve changes by the same factor. On log-log axes, that slides the whole curve up or down without changing its shape. Turn relay B's TMS down far enough and the gap falls below the grading margin. A ? then shows why discrimination fails: both breakers could trip.",
+    "ignores": "The curves are drawn as thin lines. Real ones are bands, to allow for the relay's tolerances. Only two relays and one fault are shown. A real study checks every device in the chain, for faults at many points. The fault current is a chosen value. A real one comes from a fault study. The breaker's own opening time is not drawn: it sits inside the grading margin. Each relay uses only its standard inverse curve. Many real relays add a fast stage for very high currents, or a fixed-time stage. Currents are shown as primary amps. A real relay sees the smaller current from its current transformer.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Each main grid line, times the last",
+        "value": 10,
+        "kind": "constant"
+      },
+      {
+        "label": "Current axis main lines, in amps",
+        "value": "100, 1000, 10 000",
+        "kind": "assumed"
+      },
+      {
+        "label": "Time axis main lines, in seconds",
+        "value": "0.01, 0.1, 1, 10",
+        "kind": "assumed"
+      },
+      {
+        "label": "Grid lines a TMS of 0.1 drops the curve",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Halfway from 100 A to 1000 A on a log axis, in amps",
+        "value": 316,
+        "kind": "computed"
+      },
+      {
+        "label": "Halfway on an ordinary axis, in amps",
+        "value": 550,
+        "kind": "computed"
+      },
+      {
+        "label": "Standard inverse constant, the top number",
+        "value": 0.14,
+        "kind": "constant",
+        "source": 16
+      },
+      {
+        "label": "Standard inverse constant, the power",
+        "value": 0.02,
+        "kind": "constant",
+        "source": 16
+      },
+      {
+        "label": "TMS 1 trip time at ten times setting, in seconds",
+        "value": 3,
+        "kind": "constant",
+        "source": 26
+      },
+      {
+        "label": "Same time from the curve, in seconds",
+        "value": 2.97,
+        "kind": "computed"
+      },
+      {
+        "label": "Multiple of setting in the cited check",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "TMS 1 time at six times setting, in seconds",
+        "value": 3.84,
+        "kind": "computed"
+      },
+      {
+        "label": "TMS in the cited check",
+        "value": 0.25,
+        "kind": "constant",
+        "source": 28
+      },
+      {
+        "label": "Trip time in the cited check, in seconds",
+        "value": 0.96,
+        "kind": "constant",
+        "source": 28
+      },
+      {
+        "label": "Example TMS for the 3 s case",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Trip time at TMS 0.1 and ten times setting, in seconds",
+        "value": 0.3,
+        "kind": "computed"
+      },
+      {
+        "label": "Usual margin between inverse-time relays, in seconds",
+        "value": "0.3 to 0.4",
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Margin reasonable with modern breakers, in seconds",
+        "value": 0.4,
+        "kind": "constant",
+        "source": 4
+      },
+      {
+        "label": "Breaker opening share of the margin, in seconds",
+        "value": 0.08,
+        "kind": "constant",
+        "source": 20
+      },
+      {
+        "label": "Relay run-on share, in seconds",
+        "value": 0.1,
+        "kind": "constant",
+        "source": 20
+      },
+      {
+        "label": "Safety share, in seconds",
+        "value": "0.12 to 0.22",
+        "kind": "constant",
+        "source": 20
+      },
+      {
+        "label": "Example fault current, in amps",
+        "value": 3000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Relay A current setting, in amps",
+        "value": 300,
+        "kind": "assumed"
+      },
+      {
+        "label": "Relay A TMS",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Relay B current setting, in amps",
+        "value": 500,
+        "kind": "assumed"
+      },
+      {
+        "label": "Relay A multiple of setting",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Relay B multiple of setting",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Relay A trip time, in seconds",
+        "value": 0.3,
+        "kind": "computed"
+      },
+      {
+        "label": "Relay B time needed, in seconds",
+        "value": 0.7,
+        "kind": "computed"
+      },
+      {
+        "label": "Relay B TMS worked out",
+        "value": 0.18,
+        "kind": "computed"
+      },
+      {
+        "label": "TMS step size",
+        "value": 0.05,
+        "kind": "assumed"
+      },
+      {
+        "label": "Relay B TMS chosen",
+        "value": 0.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Relay B trip time, in seconds",
+        "value": 0.77,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap between the trip times, in seconds",
+        "value": 0.47,
+        "kind": "computed"
+      },
+      {
+        "label": "Smaller fault current checked, in amps",
+        "value": 1000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Relay A trip time at 1000 A, in seconds",
+        "value": 0.57,
+        "kind": "computed"
+      },
+      {
+        "label": "Relay B trip time at 1000 A, in seconds",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap at 1000 A, in seconds",
+        "value": 1.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Time axis main lines named in the text, in seconds",
+        "value": "0.1, 1, 10",
+        "kind": "assumed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Grading means setting each protective device so the one nearest a fault trips first. Every device further up waits a little longer at the same current. You set that wait by sliding each relay's curve up or down. Then you check the gaps on one chart of time against current.\n\n**1. What grading is for**\nSay a final circuit on a distribution board has a fault. Which device should open? Only that circuit's MCB. The MCCB feeding the board and the ACB at the incomer should stay closed.\nAll three carry the fault current. Each would trip after its own time. The quickest opens first, and the current stops for all three. So the nearest must be the quickest, and each one above slower.[^13]\nThe time left between two neighbours is the [[grading margin]].[^1] With too little, more than one device trips. You lose supply you did not need to lose.[^3]\nAn MCB and the MCCB above it usually discriminate just by how they are made.[^37] Higher up, relays trip the breakers, and you set the gaps yourself.\n\n**2. The time multiplier sets how long a relay waits**\nAn IDMT relay trips sooner the bigger the current.[^44] How do you make one wait longer? Turn up its [[time multiplier setting]], or TMS.[^42]\nFirst find M, the multiple of setting: fault current ÷ the relay's current setting.[^24] Then use the rule to remember: time = TMS × the time at TMS 1.\nThe most common curve is standard inverse.[^18] At M = 10, a standard inverse relay at TMS 1 trips in 3 s.[^26] So at TMS 0.1 it trips in 0.1 × 3 = 0.3 s.\nRead TMS 1 times off the curve, or from a table.[^17] Both come from the standard inverse curve in IEC 60255.[^15] It reads t = TMS × 0.14 ÷ (M^0.02 − 1), where t is the trip time.[^16] At M = 10 it gives 2.97 s, the 3 s above. You will rarely need to work it by hand.\n\n**3. Reading a time-current chart**\nHow do you compare two relays? Draw both curves on one chart, with current across and time up. Makers draw them on [[log-log axes]].[^8] Each main grid line is ten times the last: 100 A, 1000 A, 10 000 A. Time works the same way: 0.1 s, 1 s, 10 s. So load amps and fault amps fit on one page. The point halfway between the 100 A and 1000 A lines is about 316 A, not 550 A.\nBelow and left of its curve, a device stays closed. Above and right, it has opened.[^9]\nTMS 0.1 makes every time ten times shorter. On a log axis, ten times is one main grid line. So the curve drops one main grid line and keeps its shape. Each TMS gives its own curve.[^11]\nGood grading shows clear space between the curves, with the upstream one above.[^12]\n\n**4. The grading margin: how big, and where to check it**\nHow much later must the upstream relay trip? The rule to remember: upstream time ≥ downstream time + grading margin.\nBetween inverse-time relays, a margin of 0.3 to 0.4 s is the usual target.[^5] With faster modern breakers, 0.4 s is reasonable.[^4]\nWhat does it cover? After its relay trips, the downstream breaker still takes time to open. The upstream relay can keep timing a moment after the current stops. Relays and CTs have small errors. A safety margin goes on top.[^6] It might split as breaker 0.08 s, safety 0.12 to 0.22 s, and 0.1 s of run-on on electromechanical relays.[^20]\nWhere do you check it? Both curves fall as the current rises, and the gap usually closes up. So grade at the biggest fault current both relays see, then check smaller ones.[^19]\n\n**5. Worked example: set the incomer relay's TMS**\nRelay A trips a feeder breaker. Relay B trips the incomer ACB above it. The biggest fault both see is just past the feeder breaker. Further out, the cable's impedance cuts the current, as with Zs. Say that fault draws 3000 A. A is set to 300 A at TMS 0.1. B is set to 500 A.\n1. Find each multiple. A: M = 3000 ÷ 300 = 10. B: M = 3000 ÷ 500 = 6.\n2. Read the TMS 1 times off the curve. A at M = 10: 3 s. B at M = 6: 3.84 s.\n3. Work out A's time. tA = 0.1 × 3 = 0.3 s.\n4. Add the margin. tB = 0.3 + 0.4 = 0.7 s.\n5. Turn the rule round. TMS = time needed ÷ TMS 1 time = 0.7 ÷ 3.84 = 0.18.\n6. Round up, to keep the gap. Say the relay sets in steps of 0.05: TMS = 0.2.\n7. Check. tB = 0.2 × 3.84 = 0.77 s. The gap is 0.77 − 0.3 = 0.47 s, more than 0.4 s.\n8. Check a smaller fault. At 1000 A, A takes 0.57 s and B takes 2.0 s. The gap grows to 1.4 s.\nNow you: set A to TMS 0.2. Answer: A takes 0.6 s and B needs 1.0 s. 1.0 ÷ 3.84 = 0.26, so TMS 0.3.\n\n**Slide each upstream curve up with its TMS until it trips a grading margin after the device below.[^1]**"
+  },
+  "analogy": {
+    "text": "Think of three people who share one phone line. The one at the desk answers at once. The next picks up only after three rings, and the third after six. Most days the first one answers, and the other two stay put. If he is away, the second picks up after three rings.",
+    "breaks": "Each person's wait is a fixed number of rings. A relay's wait gets shorter as the current grows, so the gap between two relays shrinks at high current. That is why you check the gap at the biggest fault current. A relay also cannot tell where the fault is. It only sees how big the current is and how long it lasts."
+  },
+  "practice": {
+    "text": "**Grading two relays in series**\n- Find the biggest fault current both relays see. That is a fault just past the downstream breaker.\n- Find each relay's multiple of setting: fault current ÷ its current setting.\n- Read each relay's TMS 1 time off its curve, or from a table.\n- Work out the downstream time: its TMS × its TMS 1 time.\n- Add the grading margin, such as 0.4 s. That gives the upstream time you need.\n- Find the upstream TMS: the time you need ÷ its TMS 1 time.\n- Round up to the relay's next step, so the gap stays big enough.\n- Check the gap on the log-log chart at smaller currents too.\n\n**Rules of thumb:** time scales with TMS, so half the TMS gives half the time. At ten times setting, a standard inverse relay at TMS 1 trips in about 3 s. At six times, TMS 1 gives 3.84 s, so TMS 0.25 gives 0.96 s.[^28] Keep 0.3 to 0.4 s between neighbouring inverse-time relays. On the chart, the upstream curve sits above the downstream one, with clear space between.\n\n**Worked example:** a feeder relay is set to 200 A at TMS 0.05. The incomer relay above it is set to 400 A. The biggest fault both see is 2000 A. What TMS does the incomer relay need?\n1. Find the multiples. Feeder: 2000 ÷ 200 = 10. Incomer: 2000 ÷ 400 = 5.\n2. Read the TMS 1 times. Feeder: 3 s at 10 times. Incomer: 4.28 s at 5 times.\n3. Work out the feeder time: 0.05 × 3 = 0.15 s.\n4. Add the margin: incomer time = 0.15 + 0.4 = 0.55 s.\n5. Turn the rule round: incomer TMS = 0.55 ÷ 4.28 = 0.13.\n6. Round up to the next step of 0.05: TMS = 0.15.\n7. Check: 0.15 × 4.28 = 0.64 s. The gap is 0.64 − 0.15 = 0.49 s, more than 0.4 s.\n\n**Common mistakes**\n- Grading at a small fault current only. The gap usually closes up as the current rises.\n- Rounding the TMS down. In the example above, TMS 0.1 gives 0.43 s, a gap of only 0.28 s.\n- Using one multiple for both relays. Each relay divides the fault current by its own setting.\n- Reading log axes like ordinary ones. Halfway from 100 A to 1000 A is about 316 A.\n- Changing one relay's TMS on its own. The gaps to the relays above and below it both change."
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET)",
+      "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf",
+      "quote": "The time interval that must be allowed between the operation of two adjacent relays in order to achieve correct discrimination between them is called the grading margin."
+    },
+    {
+      "n": 3,
+      "title": "INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET)",
+      "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf",
+      "quote": "If a grading margin is not provided, or is insufficient, more than one relay will operate for a fault, leading to difficulties in determining the location of the fault and unnecessary loss of supply to some consumers."
+    },
+    {
+      "n": 4,
+      "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+      "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+      "quote": "At one time 0.5 s was a normal grading margin. With faster modern circuit breakers and a lower relay overshoot time, 0.4 s is reasonable, while under the best conditions even lower intervals may be practical."
+    },
+    {
+      "n": 5,
+      "title": "TSEWG TP-7 Protection System Design — Tri-Service Electrical Working Group (US DoD)",
+      "url": "https://legacy.wbdg.org/FFC/DOD/STC/twewg_tp7.pdf",
+      "quote": "When coordinating inverse time overcurrent relays, the time interval or margin should be set between 0.3 to 0.4 second."
+    },
+    {
+      "n": 6,
+      "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+      "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+      "quote": "This more precise margin comprises a fixed time, covering circuit breaker fault interrupting time, relay overshoot time and a safety margin, plus a variable time that allows for relay and CT errors."
+    },
+    {
+      "n": 8,
+      "title": "and Overcurrent Protection for Distribution Systems — OSTI (US Department of Energy)",
+      "url": "https://www.osti.gov/servlets/purl/42481",
+      "quote": "Manufacturers of protective equipment and software program developers depict time-current curves as a band of values plotted on a log-log scale of current in amperes"
+    },
+    {
+      "n": 9,
+      "title": "and Overcurrent Protection for Distribution Systems — OSTI (US Department of Energy)",
+      "url": "https://www.osti.gov/servlets/purl/42481",
+      "quote": "A circuit breaker will stay closed for currents and times to the left and below the band; it will have opened in the region above and to the right of the band."
+    },
+    {
+      "n": 11,
+      "title": "Exp. 1: Inverse Definite Minimum Time (IDMT) Over Current Relay — NITTTR Kolkata",
+      "url": "http://www.nitttrkol.ac.in/vlab-ee-psp-exp-1.php",
+      "quote": "While plotting the time current characteristics, if PSM is plotted on the X-axis, there will be one curve for each trip time setting (TMS) of the relay."
+    },
+    {
+      "n": 12,
+      "title": "[PDF] MSC Guidelines for Review of Circuit Breaker Coordination Study — US Coast Guard Marine Safety Center",
+      "url": "https://www.dco.uscg.mil/Portals/9/MSC/PRG/PRG.E2-04.2010.11.04.Coordination_Study.pdf",
+      "quote": "For individual circuit breakers operating in series, optimum coordination is achieved if an open area exists between individual circuit breaker characteristics."
+    },
+    {
+      "n": 13,
+      "title": "Selectivity, Cascading and Coordination Guide 2025 — Schneider Electric",
+      "url": "https://community.se.com/krefy84679/attachments/krefy84679/power-distribution-digital/3885/1/Selectivity,%20Cascading%20and%20Coordination%20Guide%202025.pdf",
+      "quote": "This method is implemented by adjusting the time-delayed tripping units, so that downstream relays have the shortest operating times, with progressively longer delays towards the source."
+    },
+    {
+      "n": 15,
+      "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+      "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+      "quote": "For these purposes, IEC 60255 defines a number of standard characteristics as follows:"
+    },
+    {
+      "n": 16,
+      "title": "INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET)",
+      "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf",
+      "quote": "IEC Standard Inverse Operate 0.14 0.02 0"
+    },
+    {
+      "n": 17,
+      "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+      "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+      "quote": "The relay operating time can be ascertained from Table 1 below."
+    },
+    {
+      "n": 18,
+      "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+      "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+      "quote": "A standard inverse characteristic is most commonly used."
+    },
+    {
+      "n": 19,
+      "title": "INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET)",
+      "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf",
+      "quote": "Grading is initially carried out for the maximum fault level at the relaying point under consideration, but a check is also made that the required grading margin exists for all current levels between relay pick-up current and maximum fault level."
+    },
+    {
+      "n": 20,
+      "title": "TSEWG TP-7 Protection System Design — Tri-Service Electrical Working Group (US DoD)",
+      "url": "https://legacy.wbdg.org/FFC/DOD/STC/twewg_tp7.pdf",
+      "quote": "The interval might consist of the following components: • Circuit breaker opening time (5 cycles)—0.08 second. • Overtravel—0.10 second (electromechanical relays only). • Safety factor—0.12 to 0.22 second."
+    },
+    {
+      "n": 24,
+      "title": "Technical Manual — GE Vernova (P14x)",
+      "url": "https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf",
+      "quote": "The ratio I/Is is sometimes defined as ‘M’ or ‘PSM’ (Plug Setting Multiplier)."
+    },
+    {
+      "n": 26,
+      "title": "Technical Manual — GE Vernova (P14x)",
+      "url": "https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf",
+      "quote": "This characteristic is commonly known as the 3/10 characteristic, i.e. at ten times setting current and TMS of 1 the relay will operate in 3 seconds."
+    },
+    {
+      "n": 28,
+      "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+      "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+      "quote": "Consequently with a time multiplier setting of 0.25 the relay response time is = 3.84 x 0.25 = 0.96 seconds."
+    },
+    {
+      "n": 37,
+      "title": "International standard requirements for selectivity with ABB products - Selectivity | For low and medium voltage devices | Focus on | ABB",
+      "url": "https://new.abb.com/low-voltage/solutions/selectivity/focus-on/standard-requirements",
+      "quote": "Due to their basic construction MCBs to IEC 60898-1 are generally highly selective against MCCBs to IEC 60947-2."
+    },
+    {
+      "n": 42,
+      "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+      "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+      "quote": "Time Multiplier. Used in conjunction with the IDMT protection characteristic to adapt the period of delay."
+    },
+    {
+      "n": 44,
+      "title": "Distribution Automation Handbook — ABB",
+      "url": "https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf",
+      "quote": "while the operating time of inverse time relays is shorter the higher the fault current magnitude is."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

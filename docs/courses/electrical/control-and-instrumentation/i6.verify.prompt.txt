@@ -1,0 +1,500 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Control systems and instrumentation
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i6 "Tuning a loop" — Ziegler-Nichols is a rule of thumb that sets the three PID gains from one simple test on the loop. [skill]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i7 PLCs — A PLC, a plant's programmable controller, repeats one scan: read the inputs, solve the ladder rungs in order, set the outputs.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Auto-Tuning Control Using Ziegler-Nichols - Control Engineering — https://www.controleng.com/auto-tuning-control-using-ziegler-nichols
+    "Then, as now, the point of “tuning” a PID loop is to adjust how aggressively the controller reacts to errors between the measured process variable and desired setpoint."
+[R2] PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments — https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf
+    "Disable I and D and increase P until sustained oscillations occur."
+[R3] 4.2.2. Zeigler-Nichols Tuning Algorithms — EGLM03 Modern Control Systems — https://cpjobling.github.io/eglm03-textbook/04/1/zeigler.html
+    "Kprop = 0.6 * Ku ; Ti = Tu / 2 ; Td = Tu / 8 ;"
+[R4] 4.2.2. Zeigler-Nichols Tuning Algorithms — EGLM03 Modern Control Systems — https://cpjobling.github.io/eglm03-textbook/04/1/zeigler.html
+    "It can be found experimentally, but requires that the gain be increased in closed-loop operation until the response becomes a sustained oscillation. This may be a dangerous mode of operation in some process control applications!"
+[R5] PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments — https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf
+    "Note: This method can force your plant into oscillation, which could be dangerous. Use this method with caution."
+[R6] Evolving PID tuning rules - Control Engineering — http://www.controleng.com/evolving-pid-tuning-rules
+    "The original Ziegler-Nichols tuning rules were designed to provide a quarter amplitude damped response to a load disturbance."
+[R7] PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments — https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf
+    "Ziegler-Nichols tuning rules can serve as a useful starting point for tuning, especially when plant dynamics are unknown."
+[R8] Evolving PID tuning rules - Control Engineering — http://www.controleng.com/evolving-pid-tuning-rules
+    "Once considered ideal, the underdamped and oscillatory nature of Ziegler-Nichols tuning has been criticized for destabilizing control loops, actually increasing variability instead of reducing it."
+[R9] PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments — https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf
+    "P (Proportional): Reacts to present error. Too high? You’ll see overshoot & oscillations. Too low? You’ll get a slow response."
+[R10] PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments — https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf
+    "I (Integral): Reacts to past errors. Too high? You’ll see overshoot & instability. Too low? You’ll get a slow correction of steady-state error."
+[R11] PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments — https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf
+    "D (Derivative): Reacts to future trends. Too high? Your system will face noise sensitivity. Too low? You’ll get a sluggish response."
+[R12] LOOP-PRO: How to Tune a Level Controller — Control Station — https://help.controlstation.com/s/article/How-to-Tune-a-Level-Controller
+    "Level loops are difficult because they have a tendency to oscillate while operated in automatic mode (i.e., closed-loop)."
+[R13] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The rise time, Tr, is the amount of time required for the signal to go from 10% of its final value to 90% of its final value."
+[R14] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The overshoot, Mp, is the percentage of the final value by which the signal initially rises above the final value."
+[R15] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The settling time, Ts, is the amount of time required for the signal to stay within 5% of its final value for all future times."
+[R16] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The steady state value, yss, of a step response is the final level of the output, assuming it converges."
+[R17] 2.04A Lecture Notes – Lecture 10 — MIT OpenCourseWare — https://ocw.mit.edu/courses/2-04a-systems-and-controls-spring-2013/e1a7408acfaa5b79f0b3147e84d93bdd_MIT2_04AS13_Lecture10.pdf
+    "Unit step input: Steady-state error = unit step – output as t→∞"
+[R18] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "In the absence of a feedforward term, the output never reaches the reference, and hence we are left with nonzero steady-state error."
+[R19] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The settling time is also sometimes defined as reaching 1% or 2% of the final value (see Exercise 5)."
+[R20] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "The Bode plot describes the output response of a frequency-dependent system for a sine wave input. It is a combination of a Bode magnitude plot and Bode phase plot."
+[R21] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "A Bode magnitude plot is a graph of log magnitude against log frequency."
+[R22] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "A Bode phase plot is a graph of phase against log frequency, usually used in conjunction with the magnitude plot, to evaluate how much a frequency will be phase-shifted."
+[R23] Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials — https://www.electronics-tutorials.ws/filter/filter_2.html
+    "The Bode Plot shows the Frequency Response of the filter to be nearly flat for low frequencies and all of the input signal is passed directly to the output"
+[R24] Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials — https://www.electronics-tutorials.ws/filter/filter_2.html
+    "After this cut-off frequency point the response of the circuit decreases to zero at a slope of -20dB/ Decade or (-6dB/Octave) “roll-off”."
+[R25] Control Tutorials for MATLAB and Simulink - Introduction: Frequency Domain Methods for Controller Design — University of Michigan — https://ctms.engin.umich.edu/CTMS?example=Introduction&section=ControlFrequency
+    "The gain margin is defined as the change in open-loop gain required to make the closed-loop system unstable."
+[R26] Control Tutorials for MATLAB and Simulink - Introduction: Frequency Domain Methods for Controller Design — University of Michigan — https://ctms.engin.umich.edu/CTMS?example=Introduction&section=ControlFrequency
+    "The phase margin is defined as the change in open-loop phase shift required to make the closed-loop system unstable."
+[R27] Gain and phase margins — MIT OpenCourseWare (2.004) — https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/8c15f4312a7b9030915dfd84710aa644_lecture32.pdf
+    "A system is stable if the gain and phase margins are both positive"
+[R28] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The system becomes unstable for kp = 8."
+[R29] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The PID controller looks at the current value of an error (ε), the integral of the error over a time interval (∫ε) and the rate of change of the error (Δε) to determinate how much of a correction to apply."
+[R30] Control Response at Different Feedback Structures - PID — Siemens — https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures
+    "A sustained control deviation is generated at controllers with proportional action only. This effect can be eliminated by means of an integral action in the controller."
+[R31] Control Response at Different Feedback Structures - PID — Siemens — https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures
+    "An integral action in the controller adds the control deviation as a function of the time. This means that the controller corrects the system until the control deviation is eliminated."
+[R32] CTM: PID Tutorial — https://www3.diism.unisi.it/~control/ctm/PID/PID.html
+    "An integral control (Ki) will have the effect of eliminating the steady-state error, but it may make the transient response worse."
+[R33] Control Tutorials for MATLAB and Simulink - Motor Position: PID Controller Design — University of Michigan — https://ctms.engin.umich.edu/CTMS?example=MotorPosition&section=ControlPID
+    "The integral control has reduced the steady-state error to zero, even when a step disturbance is present; that was the goal for adding the integral term."
+[R34] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The response creeps slowly toward the reference for small values of ki and converges more quickly for larger integral gains, but the system also becomes more oscillatory."
+[R35] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The steady-state error is eliminated when integral gain action is used."
+[R36] CTM: PID Tutorial — https://www3.diism.unisi.it/~control/ctm/PID/PID.html
+    "A derivative control (Kd) will have the effect of increasing the stability of the system, reducing the overshoot, and improving the transient response."
+[R37] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The system attempts to maintain a constant velocity in the presence of disturbances primarily caused by changes in the slope of a road."
+[R38] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "In our example at the beginning, the disturbance to the cruise control regulation was any hill (or valley) that may be encountered on the road the car is traveling."
+[R39] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+[R40] CONTROLLING FLOW RATE AND FLUID LEVEL BY VARIABLE FREQUENCY DRIVE UNIT 1. Introduction 1.1. Energy efficiency with motor speed control — https://journals.pan.pl/Content/107417/PDF/157.pdf
+    "With this application, the water level (PID set point) must be kept constant in the water tank, irrespectively of the amount of water that flows into the tank."
+[R41] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The setpoint can be thought of as WHERE I WANT TO BE and the feedback can be thought of as WHERE I REALLY AM."
+[R42] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The difference between the setpoint and feedback is called the error (ε). The job of the controller is to eliminate the error."
+[R43] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+Notes (claims, and the sources that support them):
+- Tuning a PID loop means setting how aggressively it reacts to the error between the measured value and the setpoint. [R1]
+- In Ziegler-Nichols closed-loop tuning, integral and derivative gains are set to zero and proportional gain is raised until the system starts to oscillate; the critical gain and the oscillation period then set the PID values. [R2][R3]
+- For a PID controller the Ziegler-Nichols closed-loop rule is Kp = 0.6 Ku, Ti = Tu/2, Td = Tu/8, with Ku and Tu measured in the oscillation test. [R3]
+- Raising the gain to sustained oscillation can be a dangerous way to operate some processes, so use the method with caution. [R4][R5]
+- The original Ziegler-Nichols rules aim for a quarter-amplitude damped response to a load disturbance. [R6]
+- Ziegler-Nichols rules are a useful starting point, especially when the plant is unknown, but critics call the resulting response underdamped and oscillatory. [R7][R8]  [CONTESTED: Sources differ on the Ziegler-Nichols rules: Liquid Instruments calls them a useful starting point, while Control Engineering says they were once considered ideal but are now criticised as underdamped and oscillatory.]
+- Too much proportional gain gives overshoot and oscillation and too little gives a slow response; too much integral gives overshoot and instability and too little a slow correction; too much derivative gives noise sensitivity and too little a sluggish response. [R9][R10][R11]
+- Level loops tend to oscillate in automatic mode. [R12]
+- A step response is described by rise time (10% to 90% of final value), overshoot (percentage above the final value), settling time (time to stay within 5% of final value) and steady-state value. [R13][R14][R15][R16]  (from an idea this one builds on)
+- Steady-state error for a step is the step minus the output as time goes to infinity; with proportional control alone and no feedforward the output never reaches the reference. [R17][R18]  (from an idea this one builds on)
+- Settling time is commonly taken as staying within 5% of the final value, but is also defined as reaching 1% or 2% of the final value. [R15][R19]  (from an idea this one builds on)
+- A Bode plot describes the output of a frequency-dependent system for a sine-wave input as two graphs: magnitude against log frequency and phase against log frequency. [R20][R21][R22]  (from an idea this one builds on)
+- A first-order low-pass filter's Bode plot is flat at low frequencies, with a gain of nearly 1, until the cutoff, after which gain falls at 20 dB per decade. [R23][R24]  (from an idea this one builds on)
+- Gain margin is the change in open-loop gain that makes the closed loop unstable, and phase margin is the change in open-loop phase shift that does so. [R25][R26]  (from an idea this one builds on)
+- A system is stable if both its gain margin and its phase margin are positive. [R27]  (from an idea this one builds on)
+- In a worked proportional-only example the loop becomes unstable at kp = 8, and without a feedforward term the output never reaches the reference. [R28][R18]  (from an idea this one builds on)
+- A PID controller acts on the present error, the integral of the error over time, and the rate of change of the error. [R29]  (from an idea this one builds on)
+- With proportional action only, a sustained control deviation remains; integral action removes it. [R30][R18]  (from an idea this one builds on)
+- In one worked example the proportional-only loop becomes unstable at kp = 8. [R28]  (from an idea this one builds on)
+- Integral action adds up the error over time and corrects the system until the control deviation is eliminated. [R31]  (from an idea this one builds on)
+- Integral action eliminates steady-state error, even with a step disturbance present, but may make the transient response worse and more oscillatory. [R32][R33][R34][R35]  (from an idea this one builds on)
+- Derivative action reacts to how fast the error is changing: a derivative controller increases stability, reduces overshoot and improves the transient response. [R36]  (from an idea this one builds on)
+- For cruise control the disturbance is the slope of the road, such as a hill; the controller measures the car's speed and adjusts the throttle. [R37][R38][R39]  (from an idea this one builds on)
+- A level loop on a water tank keeps the level at its set point whatever the inflow, by changing the pump speed. [R40]  (from an idea this one builds on)
+- A control loop compares where you want to be (the setpoint) with where you are (the measured feedback). The difference is the error, and the controller's job is to remove it. [R41][R42]  (whole topic)
+- A car's cruise control is a feedback system: it measures the car's speed and adjusts the throttle to hold a constant speed against disturbances such as changes in the slope of the road. [R37][R39][R38]  (whole topic)
+- The 4–20 mA current loop is perhaps the most common analog standard in industry for sending sensor data from the field to a PLC. [R43]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i6",
+ "title": "Tuning a loop: test the swing, then trim",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the swings holding steady when you raise Kp to 8.",
+  "title": "Find the swing, set the gains",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nThe picture is the speed loop on a motor drive from How a loop responds. A drive turns the motor. A sensor measures the speed. A PID controller compares it with the setpoint and sets the drive. The graph shows the motor's speed in rpm against time in seconds. At time zero, the setpoint jumps from 0 to 1500 rpm, and a line marks it.\n\nThree sliders set the controller: Kp, Ki and Kd. Kp is the proportional gain, the push on the error now. Ki is the integral gain, the push that builds up while an error lasts. Kd is the derivative gain, the push against how fast the error is changing. The error is the setpoint minus the measured speed. Here D works from the measured speed only, so the jump in the setpoint gives it no sudden kick.\n\nThe motor and drive are the same teaching model as before: three lags in a row. Each lag is like a capacitor charging through a resistor. Its time constant is 1.1 s, chosen for the example. Each lag delays the speed a little more. Those delays are what let the loop swing.\n\nOn the test steps, Ki and Kd sit at zero, so only P acts. Raise Kp and the speed overshoots further and takes longer to settle. With P alone, it settles short of 1500 rpm. That steady-state error is what I removes. At Kp = 8 the swings neither grow nor die away. Above 8 they grow. A bracket marks two neighbouring peaks, about 4.0 s apart. That is the time for one full swing.\n\nOn later steps the sliders take the Ziegler–Nichols values: Kp = 4.8, Ki = 2.4 per second and Kd = 2.4 s. The speed overshoots by about 52%. It then stays within 5% of 1500 rpm from about 8 s on. Halve Ki to 1.2 per second, and the overshoot falls to about 27%. A soft tune, Kp = 1 and Ki = 0.2 per second with no D, never overshoots. But it creeps, and takes about 19 s to get within 5%.",
+  "ignores": "The trace comes from a teaching model, three equal lags, not from a real drive and motor. A real plant has its own delays, so its Ku and Tu differ. The model's drive has no limit, so above Kp = 8 its swings grow without end. A real drive stops at its maximum output, so real swings stop growing at some size. Starting from rest, a real drive would also limit its current. The measured speed is drawn perfectly smooth. A real sensor has some noise, and too much D makes the controller's output jump with it. The load never changes, so the picture shows a setpoint change, not a load change.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Setpoint before the jump, rpm",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Setpoint after the jump, rpm",
+    "value": 1500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Lags in the teaching model",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Time constant of each lag, seconds",
+    "value": 1.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Critical gain Ku, where swings hold steady",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Swing period Tu, seconds",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Ziegler–Nichols fraction for Kp",
+    "value": 0.6,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Ziegler–Nichols divisor for Ti",
+    "value": 2,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Ziegler–Nichols divisor for Td",
+    "value": 8,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Ziegler–Nichols Kp",
+    "value": 4.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Ziegler–Nichols Ti, seconds",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Ziegler–Nichols Td, seconds",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Ziegler–Nichols Ki, per second",
+    "value": 2.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Ziegler–Nichols Kd, seconds",
+    "value": 2.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Ziegler–Nichols overshoot, about, per cent",
+    "value": 52,
+    "kind": "computed"
+   },
+   {
+    "label": "Settling band, per cent of the setpoint",
+    "value": 5,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Ziegler–Nichols settling time, about, seconds",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Aimed decay per swing, a quarter",
+    "value": 0.25,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Trimmed Ki, half of 2.4, per second",
+    "value": 1.2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Trimmed Ti, seconds",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Trimmed overshoot, about, per cent",
+    "value": 27,
+    "kind": "computed"
+   },
+   {
+    "label": "Soft tune Kp",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Soft tune Ki, per second",
+    "value": 0.2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Soft tune time to within 5%, about, seconds",
+    "value": 19,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: critical gain Ku",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now you: swing period Tu, seconds",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now you: Kp",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: Ti, seconds",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: Td, seconds",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: critical gain Ku",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: swing period Tu, seconds",
+    "value": 80,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: Kp",
+    "value": 2.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: Ti, seconds",
+    "value": 40,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: Td, seconds",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: Ki, per second",
+    "value": 0.06,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: Kd, seconds",
+    "value": 24,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "Tuning means choosing the three PID settings for a loop. Done well, the loop reaches its setpoint quickly without swinging about. The Ziegler–Nichols method gives you a first set from one test. You turn up P until the loop swings steadily. Two readings from that swing then give all three settings.\n\n**1. How a badly tuned loop behaves**\nHow can you tell a loop is badly tuned? Change its setpoint a little and watch.\nThe error is the setpoint minus the measured value. A PID controller adds up three pushes. P pushes on the error now. I pushes on the error that has built up. D pushes against how fast the error is changing.[^4]\nTuning sets how hard the controller reacts to the error.[^5] Too much P, and the value overshoots and swings. Too little, and it responds slowly.[^6] Too much I, and it overshoots and may never settle. Too little, and the steady-state error clears slowly.[^7] Too much D, and the controller's output jumps about with any noise on the measurement.[^8]\nThe rule to remember: too much P or I makes a loop swing. Too little makes it slow.\n\n**2. The test: turn up P until the swings hold steady**\nHow do you tune a loop when you know nothing about the plant? Test the loop itself. You do not need its equations.\n1. Switch off I and D, so only P acts.[^9]\n2. Raise Kp a little, change the setpoint a little, and watch.\n3. Repeat until the swings neither grow nor die away.[^9]\nNote two readings. The gain you have reached is the [[critical gain]], Ku. The time from one peak to the next is the swing's period, Tu.\nOn the picture's teaching model, the swings hold steady at Kp = 8, with peaks about 4 s apart. So Ku = 8 and Tu = 4 s.\nRemember why a loop swings: delays round the loop make each correction come back late. At the critical gain, each swing comes back as big as it left.\nTake care: on some plants, a swing like this is dangerous.[^10]\n\n**3. The rule: three settings from two readings**\nWhat settings do Ku and Tu give you? Three fixed fractions of them.\nThe rule to remember: Kp = 0.6 × Ku, Ti = Tu ÷ 2 and Td = Tu ÷ 8.[^1]\nRead it out. The proportional gain is six tenths of the critical gain. The [[integral time]], Ti, is half the swing's period. The [[derivative time]], Td, is an eighth of it.\nTi and Td are times, in seconds. A shorter Ti means a stronger I. A longer Td means a stronger D. Textbooks add that, where a controller asks for gains, Ki = Kp ÷ Ti and Kd = Kp × Td.\nYou do not need to know where the fractions come from. It is a rule of thumb, so you just apply it.\n\n**4. Worked example: the picture's loop**\nWhat does the rule give for Ku = 8 and Tu = 4 s?\n1. Find Kp: Kp = 0.6 × Ku = 0.6 × 8 = 4.8.\n2. Find Ti: Ti = Tu ÷ 2 = 4 ÷ 2 = 2 s.\n3. Find Td: Td = Tu ÷ 8 = 4 ÷ 8 = 0.5 s.\n4. Turn Ti into Ki: Ki = Kp ÷ Ti = 4.8 ÷ 2 = 2.4 per second.\n5. Turn Td into Kd: Kd = Kp × Td = 4.8 × 0.5 = 2.4 s.\nIt works like scaling a ratio off a drawing. Each setting is a fixed fraction of a reading.\nNow you: a loop swings steadily at Kp = 5, with peaks 8 s apart. You should find Kp = 3, Ti = 4 s and Td = 1 s.\n\n**5. What the first tune looks like**\nPut Kp = 4.8, Ki = 2.4 and Kd = 2.4 into the sliders. What happens? The speed rises fast and overshoots by about 52%. It swings below, then above, each time smaller. It settles within 5% of the setpoint in about 8 s.[^2]\nSome swing is expected. After a load change, the original rules aimed for each swing to be a quarter of the one before.[^3] A load change is a sudden extra drag, like a hill for a cruise control.\nSo is it a good tune? Engineers still argue about that. Some call it a useful starting point, above all for a plant you know little about.[^11] Others criticise it as too swingy. They say it can unsettle a loop and make its value vary more.[^12]\nEither way, it is a first guess that you trim by hand.\n\n**6. Trim it by hand**\nHow do you trim it? Change one setting at a time, in small steps. After each change, make the same setpoint change and compare the step responses.\nUse the signs from part 1. Too swingy: weaken I or P. Too slow: strengthen P or I. A jumpy output: weaken D.\n1. Read the trace. It overshoots by about 52%, so it is too swingy.\n2. Weaken I. Halve Ki, from 2.4 to 1.2 per second. That is the same as doubling Ti, from 2 s to 4 s.\n3. Read it again. The overshoot falls to about 27%, and it settles sooner.\n4. Still too swingy for the job? Lower Kp a little, and read it again.\nA real plant has its own Ku and Tu, so its numbers will differ from the picture's.\n\n**Ziegler–Nichols turns one swing test into a first tune: Kp = 0.6 × Ku, Ti = Tu ÷ 2 and Td = Tu ÷ 8.[^1] Treat it as a starting point, and trim it by hand.[^11]**"
+ },
+ "analogy": {
+  "text": "Think of a microphone near a speaker. Turn the volume up, and at one setting it starts to howl. That howl is a loop: the speaker feeds the microphone, and the microphone feeds the speaker through the amplifier. Right at the edge, the howl holds steady at one note. Ziegler–Nichols runs the same test on purpose. It finds the gain at the edge and the time of one swing. Then it backs the gain off to six tenths.",
+  "breaks": "A howl usually grows until the amplifier runs out of volts. The test wants swings that just hold steady, no bigger. And with the microphone, you only turn the volume back down. Ziegler–Nichols also uses the swing's period to set I and D, which an amplifier has no knobs for."
+ },
+ "practice": {
+  "text": "**Safety first:** this test makes the plant swing on purpose, and on some plants that is dangerous.[^13] Agree it with whoever runs the plant first. Know how to put the controller into manual. Keep every setpoint change small.\n\n- Put the loop in automatic, so the controller is in charge. Switch I and D off, in whatever way your controller does it.\n- Set a low Kp. Make a small setpoint change and watch the value.\n- Raise Kp a little and repeat. Stop when the swings hold the same size.[^9]\n- Note Ku, the gain you have reached, and Tu, the time from one peak to the next.\n- Work out Kp = 0.6 × Ku, Ti = Tu ÷ 2 and Td = Tu ÷ 8.[^1]\n- Put them in. Make the same setpoint change and judge the response.\n- Trim one setting at a time until it settles the way the job needs.\n\n**Rules of thumb:** too much P makes a loop overshoot and swing, and too little makes it slow.[^6] I works much the same way.[^7] Treat the Ziegler–Nichols values as a first guess.[^11] Level loops tend to swing on their own, so go gently with them.[^14]\n\n**Worked example:** say a heated tank's temperature loop swings steadily at Kp = 4, with peaks 80 s apart. These are example values.\n1. Find Kp: Kp = 0.6 × Ku = 0.6 × 4 = 2.4.\n2. Find Ti: Ti = Tu ÷ 2 = 80 ÷ 2 = 40 s.\n3. Find Td: Td = Tu ÷ 8 = 80 ÷ 8 = 10 s.\n4. If the controller asks for gains, turn Ti into Ki: Ki = Kp ÷ Ti = 2.4 ÷ 40 = 0.06 per second.\n5. Turn Td into Kd: Kd = Kp × Td = 2.4 × 10 = 24 s.\nThen make a small setpoint change and watch. Expect some swing. After a load change, the rules aim for each swing to be a quarter of the one before.[^3] Trim from there.\n\n**Common mistakes**\n- Leaving I or D on during the test. The test is done with P alone. With I or D on, Ku comes out wrong.[^9]\n- Timing half a swing. Tu runs from one peak to the next peak, not from a peak to a dip.\n- Reading Ti as a gain. A longer Ti means a weaker I. Check whether your controller wants Ti in seconds or Ki as a gain.\n- Taking the first tune as final. It is a starting point to trim.[^11]\n- Changing two settings at once. You then cannot tell which change did what.\n- Pushing Kp past the steady swing. The swings then grow. The test only needs swings that hold steady."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-zn"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "4.2.2. Zeigler-Nichols Tuning Algorithms — EGLM03 Modern Control Systems",
+   "url": "https://cpjobling.github.io/eglm03-textbook/04/1/zeigler.html",
+   "quote": "Kprop = 0.6 * Ku ; Ti = Tu / 2 ; Td = Tu / 8 ;"
+  },
+  {
+   "n": 2,
+   "title": "Feedback Systems: An Introduction for Scientists and Engineers — Caltech",
+   "url": "http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf",
+   "quote": "The settling time, Ts, is the amount of time required for the signal to stay within 5% of its final value for all future times."
+  },
+  {
+   "n": 3,
+   "title": "Evolving PID tuning rules - Control Engineering",
+   "url": "http://www.controleng.com/evolving-pid-tuning-rules",
+   "quote": "The original Ziegler-Nichols tuning rules were designed to provide a quarter amplitude damped response to a load disturbance."
+  },
+  {
+   "n": 4,
+   "title": "Application Note - Introduction to PID Control — Yaskawa",
+   "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf",
+   "quote": "The PID controller looks at the current value of an error (ε), the integral of the error over a time interval (∫ε) and the rate of change of the error (Δε) to determinate how much of a correction to apply."
+  },
+  {
+   "n": 5,
+   "title": "Auto-Tuning Control Using Ziegler-Nichols - Control Engineering",
+   "url": "https://www.controleng.com/auto-tuning-control-using-ziegler-nichols",
+   "quote": "Then, as now, the point of “tuning” a PID loop is to adjust how aggressively the controller reacts to errors between the measured process variable and desired setpoint."
+  },
+  {
+   "n": 6,
+   "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+   "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+   "quote": "P (Proportional): Reacts to present error. Too high? You’ll see overshoot & oscillations. Too low? You’ll get a slow response."
+  },
+  {
+   "n": 7,
+   "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+   "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+   "quote": "I (Integral): Reacts to past errors. Too high? You’ll see overshoot & instability. Too low? You’ll get a slow correction of steady-state error."
+  },
+  {
+   "n": 8,
+   "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+   "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+   "quote": "D (Derivative): Reacts to future trends. Too high? Your system will face noise sensitivity. Too low? You’ll get a sluggish response."
+  },
+  {
+   "n": 9,
+   "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+   "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+   "quote": "Disable I and D and increase P until sustained oscillations occur."
+  },
+  {
+   "n": 10,
+   "title": "4.2.2. Zeigler-Nichols Tuning Algorithms — EGLM03 Modern Control Systems",
+   "url": "https://cpjobling.github.io/eglm03-textbook/04/1/zeigler.html",
+   "quote": "It can be found experimentally, but requires that the gain be increased in closed-loop operation until the response becomes a sustained oscillation. This may be a dangerous mode of operation in some process control applications!"
+  },
+  {
+   "n": 11,
+   "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+   "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+   "quote": "Ziegler-Nichols tuning rules can serve as a useful starting point for tuning, especially when plant dynamics are unknown."
+  },
+  {
+   "n": 12,
+   "title": "Evolving PID tuning rules - Control Engineering",
+   "url": "http://www.controleng.com/evolving-pid-tuning-rules",
+   "quote": "Once considered ideal, the underdamped and oscillatory nature of Ziegler-Nichols tuning has been criticized for destabilizing control loops, actually increasing variability instead of reducing it."
+  },
+  {
+   "n": 13,
+   "title": "PID Controller tuning with the Ziegler-Nichols method — Liquid Instruments",
+   "url": "https://download.liquidinstruments.com/content/PID+Controller+Tuning+Cheat+Sheet.pdf",
+   "quote": "Note: This method can force your plant into oscillation, which could be dangerous. Use this method with caution."
+  },
+  {
+   "n": 14,
+   "title": "LOOP-PRO: How to Tune a Level Controller — Control Station",
+   "url": "https://help.controlstation.com/s/article/How-to-Tune-a-Level-Controller",
+   "quote": "Level loops are difficult because they have a tendency to oscillate while operated in automatic mode (i.e., closed-loop)."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

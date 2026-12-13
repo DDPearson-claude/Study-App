@@ -1,0 +1,177 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Non-inverting, 0.5 V in, R1 10 kΩ, Rf 90 kΩ: gain 1 + 90 ÷ 10 = 10, so 5 V out, the minus input held at 0.5 V, 0.05 mA through both resistors",
+        "ok": true
+      },
+      {
+        "label": "Inverting, 0.5 V in, R1 10 kΩ, Rf 100 kΩ: the minus input sits at 0 V, 0.05 mA flows on through Rf, the output is −5 V (gain −10)",
+        "ok": true
+      },
+      {
+        "label": "Ratio, not size: 10 kΩ and 10 kΩ, or 100 kΩ and 100 kΩ, both give a gain of 2 and 1 V out; the current drops to a tenth",
+        "ok": true
+      },
+      {
+        "label": "Rf at 190 kΩ gives a gain of 20 (10 V out); Rf at 0 Ω gives 1, a buffer; 1 V at a gain of 20 asks for 20 V, so the output stops at the 15 V supply and the inputs no longer match",
+        "ok": true
+      },
+      {
+        "label": "Summing 0.5 V and 0.3 V through 10 kΩ each into Rf 10 kΩ: 0.05 + 0.03 = 0.08 mA through Rf, out −0.8 V; the differential amplifier gives 10 × (5.05 − 5) = 0.5 V; the integrator falls 0.5 V a second (RC = 1 s) and stops at −15 V",
+        "ok": true
+      },
+      {
+        "label": "The differentiator gives −RC × the rate: −0.5 V while the input climbs 0.5 V a second, 0 V while it holds, +0.5 V on the way down",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "Rf",
+      "R1",
+      "Vin",
+      "circuit",
+      "noise"
+    ],
+    "readouts": [
+      "gain"
+    ],
+    "outputs": [
+      "gain"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Feedback holds the inputs equal",
+          "Predict the minus input",
+          "The two golden rules",
+          "Making a signal bigger",
+          "Now you: the same way up",
+          "Bigger and flipped",
+          "Now you: flipped",
+          "Ratio, not size",
+          "Both doubled",
+          "Boosting a difference",
+          "Put together: the integrator",
+          "Adding two signals"
+        ],
+        "value": 0
+      },
+      {
+        "id": "Rf",
+        "kind": "control",
+        "label": "Feedback resistor Rf",
+        "min": 0,
+        "max": 190,
+        "step": 10,
+        "log": false,
+        "value": 90,
+        "shown": true
+      },
+      {
+        "id": "R1",
+        "kind": "control",
+        "label": "Resistor R1",
+        "min": 10,
+        "max": 100,
+        "step": 10,
+        "log": false,
+        "value": 10,
+        "shown": false
+      },
+      {
+        "id": "Vin",
+        "kind": "control",
+        "label": "Input voltage Vin",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "log": false,
+        "value": 0.5,
+        "shown": false
+      },
+      {
+        "id": "circuit",
+        "kind": "choice",
+        "label": "Circuit",
+        "options": [
+          "noninv",
+          "inv"
+        ],
+        "labels": [
+          "Non-inverting",
+          "Inverting"
+        ],
+        "value": "noninv",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "noise",
+        "kind": "toggle",
+        "label": "Noise on the input",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Empty the capacitor",
+      "Run"
+    ],
+    "answers": [
+      {
+        "id": "kc5",
+        "answer": 2.4,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc7",
+        "answer": -3,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

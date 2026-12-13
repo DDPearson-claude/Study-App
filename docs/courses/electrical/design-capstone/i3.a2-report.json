@@ -1,0 +1,128 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "As drawn: 80 ÷ 3.2 puts node A at 25 V; the charger gives 2 × (28 − 25) = 6 A, 1 × (25 − 24) = 1 A goes into the battery, the load takes 0.2 × 25 = 5 A, and 6 = 1 + 5",
+        "ok": true
+      },
+      {
+        "label": "A 50 Ω load typed in the netlist puts node A at 80 ÷ 3.02 = 26.5 V, a 1 Ω load at 80 ÷ 4 = 20 V; the drawing's answer stays 25 V",
+        "ok": true
+      },
+      {
+        "label": "A short across the load: node A at 0 V, the charger drives 28 ÷ 0.5 = 56 A, the battery 24 ÷ 1 = 24 A out, and 80 A flows in the short; the load takes none",
+        "ok": true
+      },
+      {
+        "label": "Node A rises towards the sources as the load grows lighter, and never reaches the charger's 28 V",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "RL",
+      "short"
+    ],
+    "readouts": [],
+    "outputs": [
+      "VA",
+      "Ich",
+      "Ibat",
+      "IL",
+      "Isc"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "steps": [
+          "Try it before you build it",
+          "It balances each node",
+          "What will the simulator say?",
+          "Check it by hand",
+          "A fault on screen",
+          "The fault currents",
+          "A typing slip",
+          "Find the slip",
+          "Now you: a 1 Ω slip",
+          "What a match tells you",
+          "Last one: what a match proves"
+        ],
+        "value": 0
+      },
+      {
+        "id": "RL",
+        "kind": "control",
+        "label": "Load typed in the netlist",
+        "min": 1,
+        "max": 50,
+        "step": 1,
+        "log": false,
+        "value": 5,
+        "shown": true
+      },
+      {
+        "id": "short",
+        "kind": "toggle",
+        "label": "Short across the load in the model",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [],
+    "answers": [
+      {
+        "id": "kc9",
+        "answer": 20,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "RL = 37.75",
+    "short = true"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/design-capstone/i3.a2-1280-light.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i3.a2-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i3.a2-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i3.a2-1280-dark.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i3.a2-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i3.a2-1280-dark-end.png"
+  ]
+}

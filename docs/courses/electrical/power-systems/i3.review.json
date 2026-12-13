@@ -1,0 +1,94 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 4,
+  "nothingInvented": 3,
+  "pleasure": 4,
+  "claudeBreakdown": 3,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "practice",
+   "problem": "Safety. 'So a breaking capacity of at least 8.37 kA covers a stiff 440 V board. A real one is not stiff, so the true figure is lower.' This is not safe. The sum adds the cable's 0.02 and the transformer's 0.04 as plain sizes. That makes Z too big, so the current comes out too small. The cable is mostly resistance and the transformer mostly reactance. Added properly, with j, Z can be as low as about 0.045 per unit, which is about 11 kA. A breaker chosen at 8.37 kA could be too small. The 'not stiff, so lower' line then reassures in the wrong direction.",
+   "fix": "Replace those two sentences with: 'Treat 8.37 kA as a first estimate only. Adding the impedances as plain sizes makes the total too big. So the real fault current can be higher. Choose the breaking capacity from a full study, with R and X added separately.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 12 ('A smaller transformer')",
+   "problem": "Simplest method (CLAUDE.md: 'a detour is a fault even when it is correct'). The why moves the 4 % onto the 1 MVA base (0.04 × 2), then works 1 ÷ 0.08, then × 1.443 kA. On a stiff supply the transformer's own rating is the easy base: fault level = 0.5 MVA ÷ 0.04 = 12.5 MVA, and MVA ÷ (√3 × kV) gives kA, 12.5 ÷ (√3 × 0.4) = 18.0 kA. That is two steps, using two rules this lesson teaches. The step is also tagged section 6 (uneven faults), so the panel beside it explains symmetrical components, not what the question uses. Its foot ('from per unit') points back to the earlier lesson instead of saying what the values are.",
+   "fix": "why: '1. Find the fault level on its own rating: 0.5 MVA ÷ 0.04 = 12.5 MVA.\\n2. Turn MVA into kA: 12.5 ÷ (√3 × 0.4) = **18.0 kA**.\\nOn the 1 MVA base it is 0.08 per unit, and 12.5 × 1.443 kA gives the same.' Options: '18.0 kA' right: 'Right. On its own rating the fault level is 0.5 ÷ 0.04 = 12.5 MVA. In kA: 12.5 ÷ (√3 × 0.4) = 18.0 kA.' '36.1 kA': 'That puts the 4 % on the 1 MVA base as it stands: 1 ÷ 0.04 = 25 MVA. But the 4 % is on its own 500 kVA rating. So the fault level is 0.5 ÷ 0.04 = 12.5 MVA.' '12.5 kA': 'That reads the fault level, 12.5 MVA, as kA. To turn MVA into kA, divide by √3 × 0.4 kV.' foot: 'Example values: a 500 kVA, 4 % transformer fed from a stiff supply.' Move the step to sit straight after 'Put it together', with section: 5, so the steps keep the parts' order and part 5's fault-level rule is beside it. Then 'Uneven faults' closes the lesson, and the verified lesson's whatAmILookingAt ('The last steps show an uneven fault's three sets') becomes true. Re-measure the height after Why (645 px now)."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 11 ('Uneven faults')",
+   "problem": "Plain words, and a missing link in the why. 'Positive turns A, B, C.' is clipped shorthand: what turns? 'Laid head to tail, zero adds up instead of cancelling. So it needs a way back' skips the link. A balanced set's three currents add to nothing, so they need no return path. The zero set's do not cancel, so their sum must flow back somewhere. The screen crams five ideas into one step: uneven faults, the method, the three orders, the sums and the return path.",
+   "fix": "text: 'What about an uneven fault, like one phase to earth? The three currents differ. So one phase no longer tells you the other two.\\n\\nThe usual method, [[symmetrical components]], splits them into three balanced sets. The positive set turns in the normal order, A, B, C. The negative set turns the other way, C, B, A. The zero set has all three in step.\\n\\nNow add each set's three currents. Positive and negative cancel to nothing, like a balanced load. The zero set adds up to three times one current. That current needs a way back, through neutral or earth.' In the canvas seq view (only i3 uses it), change the label 'each set laid head to tail' to 'each set's three added up'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4",
+   "problem": "'For amps, multiply by the base current at the fault's voltage.' Base current is new in this lesson, and the card never says what it is. Only the footnote's formula hints at it.",
+   "fix": "'For amps, multiply by the base current. That is the current 1 MVA draws at the fault's voltage.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5",
+   "problem": "Two links are missing. Twenty times the voltage across the same impedance drives twenty times the current. And step 2 multiplies by 1.443 kA without saying that this transformer's full load is the base current, because its rating is the base. The foot 'that is the most this transformer can pass to the board' is too absolute: the first peak of a real fault is higher. The practice rule of thumb 'lets through at most 100 ÷ Z times' has the same problem.",
+   "fix": "text: 'What does a transformer's 5 % mean? At full load, 5 % of its voltage drops across its own impedance. In a dead short, the whole 100 % drops there. Twenty times the voltage drives twenty times the current: 100 ÷ 5 = 20.\\n1. Find it in per unit: I = 1 ÷ 0.05 = 20 per unit.\\n2. Its rating is the base, so full load is the base current, 1.443 kA.\\n3. Convert to amps: I = 20 × 1.443 kA = **28.9 kA**.' foot: 'With a stiff supply, that is the most steady fault current it can pass. The first peak can be higher.' Practice rule of thumb: 'Fed from a stiff supply, a transformer of Z % lets through about 100 ÷ Z times its full-load current.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10",
+   "problem": "'So the fault level falls: 100 MVA, then 20, then 10.' The bare 20 and 10 do not say where they are, though the read version does.",
+   "fix": "text: 'So the fault level falls: 100 MVA at the 11 kV busbar, 20 MVA at the line end, 10 MVA at the board.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8",
+   "problem": "'A fault is often given as a power instead' starts with no everyday question, and 'given' is vague.",
+   "fix": "'How big is a fault, as a power? Engineers quote it as the [[fault level]], in MVA. The rule: fault level = base MVA ÷ Z, with Z in per unit.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 6 (closing paragraph)",
+   "problem": "The closing caveat names only the error that lowers the current ('A real fault has some impedance of its own, so it draws less'). It leaves out the one that raises it: adding impedances as plain sizes overstates Z. That is the one that matters for breaking capacity.",
+   "fix": "After 'so it draws less.' add: 'Adding impedances as plain sizes also makes Z too big. So the true fault current can be higher than these sums.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive (canvas/network.js fault box): card steps 1 to 7",
+   "problem": "The fault box prints 'fault level … MVA' from the first click on step 1, and in the working on steps 5 and 6. The fault level is not taught until step 8.",
+   "fix": "Add a state key that hides the box's fault-level row (e.g. `level: false`) and set it on i3 steps 1 to 7. Keep the default showing, so other lessons on the canvas are unchanged."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive (canvas/network.js onHit): card steps 2 and 4",
+   "problem": "Known canvas bug 1 on i3. The board can be clicked on steps with no fault control. I checked every question: none leaks an answer. Clicks are locked while a question is open, and each asked set-up (stiff grid with the line, the grid without the line, the 500 kVA unit) appears first in its own question. So for i3 alone this is polish. It is blocking for i1 and i2.",
+   "fix": "The same gating as i1/i2: onHit acts only when the step's controls include 'fault'. Steps 1 and 10 offer it, so they keep working."
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 4 and 12 (canvas layout)",
+   "problem": "With no line drawn, 'base 52.5 A' under the 11 kV busbar sits right on top of 'transformer'. They read as one label.",
+   "fix": "In drawSld, when the line is left out and the base currents show, start the transformer 20 units lower (Y.x1 = y + 54)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2",
+   "problem": "The formula wraps in the left column: 'Cover I: I = V ÷' then 'Z.'",
+   "fix": "Kit: `.kc code { white-space: nowrap; }`. Or put the formula on its own line: 'Cover I, and the rule left is:\\n`I = V ÷ Z`.'"
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "The worked example uses √3 × 0.115 kV, a three-phase sum, but never says three-phase. 115 V on board is three-phase, never single-phase.",
+   "fix": "'Worked example: remember the 440 V three-phase board feeding a 115 V three-phase board?'"
+  }
+ ],
+ "summary": "The figures all check: 28.9 kA from a stiff supply; 14.4 kA for the whole chain; the stiff-grid line end at 1.31 kA from the 11 kV base current (52.5 A); 16.7 MVA without the line; 100, 20 and 10 MVA by busbar; 500 kVA at 4 % giving 18.0 kA. √3 is never dropped. The VIR triangle (V, I, Z) is drawn wherever I = V ÷ Z is used, and the fault level gets a plain rule, not a triangle. The 440/115 V example stays in words. The opening (a dead short, the Thevenin view, then 'twenty times full load') lands well. Three blocking faults. The practice says 8.37 kA of breaking capacity 'covers' the board, but adding impedances as plain sizes understates the current, so the line is unsafe. The last question works the 500 kVA unit by moving it onto the 1 MVA base, when its own rating and MVA ÷ (√3 × kV) is the simpler method; it also sits beside the wrong part. The symmetrical-components step is crammed and skips why the zero set needs a return path. Card height 351 to 645 px."
+}

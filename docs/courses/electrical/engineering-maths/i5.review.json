@@ -1,0 +1,88 @@
+{
+  "scores": {
+    "plainWords": 3,
+    "ideaLands": 4,
+    "whyComplete": 3,
+    "canvasShowsCause": 4,
+    "tradeHonest": 5,
+    "nothingInvented": 5,
+    "pleasure": 3,
+    "claudeBreakdown": 3,
+    "blueprint": 4
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card step 1 (index 0) 'The circuit's own rule', text and read",
+      "problem": "The card states `dv/dt = (V − v) ÷ τ` with no cause. Nothing says the gap sits across the resistor and so sets the current that fills the capacitor. dv/dt, V and v are not read out. 'So the tangent always meets 12 V one τ later' skips its link: a slope of gap ÷ τ, kept for one τ, climbs the whole gap. τ is never named the time constant on the card.",
+      "fix": "text: 'What rule does a charging capacitor follow? The gap still left to 12 V sits across the resistor. So the gap sets the current that fills the capacitor. A big gap means a fast climb.\\n\\nThe rule: `dv/dt = (V − v) ÷ τ`. Read dv/dt as \"how fast v climbs\". V is the 12 V supply, v the capacitor's voltage, and τ the time constant, RC. Slide the dot. Kept up for one τ, its slope climbs the whole gap. So the tangent always meets 12 V one τ later. An equation about a value's own rate of change is a [[differential equation]].' read: the same without 'Slide the dot.' Check the height stays under 650 px (now 519)."
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 3 (index 2) 'Its answer: a dying exponential', text",
+      "problem": "It jumps from 'the climb slows' to the rule `v = V × (1 − e^(−t/τ))`. The links are missing: the gap shrinks in step with its own size, which is what a dying exponential does, and e^(−t/τ) is that gap as a share of V. e itself is first explained a step later, in step 4's footnote. The formula also wraps mid-way ('e^(−t/' | 'τ))') on the sheet.",
+      "fix": "text: 'What curve climbs at a rate set by the gap? As v rises, the gap shrinks, so the climb slows. So the gap shrinks in step with its own size. A curve that does that is a dying exponential. The dashed curve is the gap itself, dying away.\\n\\nThe rule to remember:\\n`v = V × (1 − e^(−t/τ))`\\nRead it as: v equals V times one minus e to the minus t over τ. e is the fixed number, about 2.718. The e^(−t/τ) part is the gap, as a share of V. After one τ, v has gone 63.2% of the way.'"
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 7 (index 6) 'A coil follows the same rule', text and read",
+      "problem": "'It is the same equation, so the same curve' is asserted with no why. The card never says how a coil's voltage sets how fast its current climbs, so the step's whole point is taken on trust.",
+      "fix": "text: 'What does a coil's current do at switch-on? The coil's voltage sets how fast its current climbs. That voltage is what the resistor leaves of the supply. It shrinks as the current grows. So the current climbs at a rate set by the gap to V ÷ R, its final value.\\n\\nSame equation, same curve: `i = (V ÷ R) × (1 − e^(−t/τ))`, with `τ = L ÷ R`. A bigger L slows the rise. A bigger R speeds it up. Slide the dot: the tangent still meets the end one τ later.' read: the last sentence becomes 'The tangent still meets the end one τ later.'"
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 8 (index 7) 'Two stores: a second-order equation', text",
+      "problem": "This step packs four ideas into five sentences, and a tired electrician would read it twice. It does not say why a rate of change of a rate of change appears: the coil's voltage follows the current's change, and the current already follows dv/dt. d²v/dt² is not read out. s is never said to be a number to find. The step from the equation, with V on the left, to a quadratic equal to 0 drops the link that the gap left over obeys it with 0 for V.",
+      "fix": "text: 'What changes when a coil joins the capacitor? The coil's voltage follows how fast the current changes. The current already follows how fast v changes. So a rate of change of a rate of change appears, like acceleration. It is written d²v/dt², read \"d two v by d t squared\":\\n`V = LC × d²v/dt² + RC × dv/dt + v`\\nOnce settled, v = V. So the gap left over obeys this with 0 for V.\\n1. Try a gap shaped like `e^(st)`, where s is a number to find.\\n2. Each rate of change multiplies it by s. Divide out e^(st), never zero: `LC × s² + RC × s + 1 = 0`.\\nIts two roots are the dots on the plane.' Measure the height (now 431 px); it must stay under 650."
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 9 (index 8) 'The roots decide the swing', text",
+      "problem": "'Its root is a j number, and that means a swing' skips the cause: a j in the power of e makes a sine. α, ω0 and ζ are never read out, and 'the three ways to settle' are not named on the card.",
+      "fix": "text: 'Where do the three ways to settle come from: swing, creep, or the fastest settle with no swing? The roots: `s = −α ± √(α² − ω0²)`. Here α, read \"alpha\", is `R ÷ 2L`. ω0, read \"omega nought\", is `1 ÷ √(LC)`.\\n\\nAt 2 Ω, α is below ω0, so α² − ω0² is a minus number. Its root is a j number. A j in the power of e makes a sine, so it swings. When α equals ω0, the roots meet. Above that, they are plain negative numbers, and it creeps. So the [[damping ratio]], `ζ = α ÷ ω0`, read \"zeta\", decides the shape.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 2 (index 1) 'How fast at 1 s?', task",
+      "problem": "The task relies on τ = 1 s, which appeared only in step 1's footnote.",
+      "fix": "'At 1 s the voltage is 7.6 V, and τ is 1 s. How fast is it climbing there?'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 4 (index 3) 'Now you: after 2 s', why",
+      "problem": "Line 4 does two actions: it takes from 1 and multiplies.",
+      "fix": "'4. Take it from 1: v = 12 × 0.865.\\n5. Multiply: v = **10.4 V**.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 11 (index 10) 'Worked: the filter that rings', text, read and foot",
+      "problem": "The worked steps have no action names and skip their rules, so '2 ÷ 0.02' leaves 0.02 (2L, in henries) unexplained. 'Swing speed' is new and not linked to the roots, though it is the j part of −100 ± j995 on the plane. The footnote's f0 is not defined until a wrong-answer why on step 12.",
+      "fix": "text: 'Does the filter ring at 2 Ω, and how fast? L is 0.01 H and C is 0.0001 F.\\n1. Find α = R ÷ 2L = 2 ÷ 0.02 = 100 per second.\\n2. Find ω0 = 1 ÷ √(LC) = 1 ÷ √(0.01 × 0.0001) = 1000 rad/s.\\n3. Find ζ = α ÷ ω0 = 100 ÷ 1000 = 0.1. Below 1, so it swings.\\n4. Find the swing speed, the j part of the roots: √(1,000,000 − 10,000) = **995 rad/s**.\\nThe dashed envelope dies away as e^(−αt). Drag R and watch the roots meet, then split.' (read: last sentence 'As R rises, the roots meet, then split.') foot: 'It rings at 995 ÷ 2π, about 158 Hz. That is just under f0, about 159 Hz, its ring with no resistance.' The step is 598 px now: measure it, and if it passes 650 px drop 'L is 0.01 H and C is 0.0001 F.'"
+    },
+    {
+      "severity": "polish",
+      "where": "canvas (canvas/switching.js), first-order labels, card steps 3, 5 and 6 (indices 2, 4 and 5)",
+      "problem": "On step 3 (t = 1.5 s) the 'τ = 1 s' label is struck through by the tangent and the curve, and 'gap' floats above the 12 V line away from its bracket. On step 6 (t = 0.5 s emptying) 'gap' and 'τ = 1 s' sit on the tangent. On steps 5 and 6, 'under 1% left' runs past the plot's right edge.",
+      "fix": "Place the τ label on the side of its bracket away from the tangent (above it when charging, below it when emptying). Put 'gap' beside its own vertical bracket. Anchor 'under 1% left' with text-anchor 'end' a few units left of the 5τ line."
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 3 (the coil's 'Now you')",
+      "problem": "It works the whole answer for him (τ = 2 ÷ 48, 24 ÷ 48 = 0.5 A, 0.632 × 0.5), so there is nothing left to try.",
+      "fix": "'Now you: a 2 H contactor coil is on 24 V, with 48 Ω. Find its τ, its final current and its current after one τ. You should get about 42 ms, 0.5 A and 0.32 A.'"
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 5",
+      "problem": "α, ω0 and ζ are used but never read out in words.",
+      "fix": "'Here α, read \"alpha\", is R ÷ 2L, and ω0, read \"omega nought\", is 1 ÷ √(LC)...' and 'That comparison is the damping ratio: ζ, read \"zeta\", = α ÷ ω0.'"
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 6 (the 'Now you' line)",
+      "problem": "'with one root at −1000': at ζ = 1 both roots sit at −1000. The card's own option reads '−1000, twice'.",
+      "fix": "'So ζ = 1, with both roots at −1000.'"
+    }
+  ],
+  "summary": "i5 reads a switching transient as an equation about its own rate of change, with real electrical examples: an RC charge, a bleeder emptying, a 2 H / 48 Ω contactor coil and a 24 V LC filter. The tangent that always meets 12 V one τ later is a fine picture of the cause. Every number is computed from a shown rule or named as an example: 4.4 V/s at 1 s; 12 × (1 − e^(−2)) = 10.4 V; 12 × e^(−0.5) = 7.3 V; τ = 2 ÷ 48, about 42 ms; at 60 Ω, −3000 ± √8,000,000 = −172 and −5828; at 10 Ω, √750,000 = 866 rad/s ÷ 2π = 138 Hz; 158 and 159 Hz at 2 Ω. The bleeder safety line is kept, on step 5's footnote and first in the practice text, and it is right: wait five τ, then prove it dead with a meter, as a bleeder can fail. The exponential is read out in words the first time (step 3), but e itself is explained only on step 4. The 'e^(−1t)' canvas fix is in the Laplace view (i6) and does not touch any i5 screen. i5's working (e^(−2), e^(−0.5 ÷ 1), e^(−αt)) reads cleanly, except one mid-formula wrap on step 3. No triangle is drawn on a product or power. Every card fits under 650 px (largest 625). The panel never works a question's answer beside it. Blocking: the card skips the cause on steps 1 (why the slope is gap ÷ τ), 3 (why an exponential), 7 (why a coil gives the same equation) and 9 (why a j root means a swing), and step 8 is too dense to read once."
+}

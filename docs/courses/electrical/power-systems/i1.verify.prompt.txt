@@ -1,0 +1,635 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Electrical power systems and distribution
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i1 "Lines and the per-unit system" — A line has resistance, inductance, capacitance and leakage, and working per unit of chosen base values removes transformer ratios from the sums. [quantity]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i2 Network layouts — Radial, ring and interconnected layouts offer one, two or many routes for power, which trades security of supply against fault current.
+- i3 Fault currents — A balanced three-phase fault draws the supply voltage divided by the impedance back to the source, and uneven faults are studied as balanced parts.
+- i4 Switchgear and arcs — Opening a breaker under fault draws an arc, and its breaking capacity must be at least the fault current the system could deliver.
+- i5 Protection and discrimination — An overcurrent relay trips sooner the bigger the current, and discrimination means only the breaker nearest the fault opens.
+- i6 Grading — Moving each relay's curve with its time multiplier, and leaving a margin between curves on a log-log plot, makes upstream devices slower than downstream ones.
+- i7 Earthing systems — The earthing arrangement, TN-S, TN-C-S, TT or IT, decides how large the first earth fault current is and whether supply must be cut.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] TRANSMISSION LINE PARAMETERS — Baylor University lecture notes — http://web.ecs.baylor.edu/faculty/lee/ELC4340/Lecture%20note/Chapter4_GSO5.pdf
+    "In this chapter, we discuss the four basic transmission-line parameters: series resistance, series inductance. shunt capacitance, and shunt conductance."
+[R2] Power Transmission — NJIT ECE 449 lecture notes — https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf
+    "The active resistance R is determined by the conductor's material, cross-section and, naturally, length. The inductance L accounts for the magnetic field generated when a current flows through a conductor loop."
+[R3] TRANSMISSION LINE PARAMETERS — Baylor University lecture notes — http://web.ecs.baylor.edu/faculty/lee/ELC4340/Lecture%20note/Chapter4_GSO5.pdf
+    "Series impedance, including resistance and inductive reactance, gives rise to series-voltage drops along the line. Shunt capacitance gives rise to line-charging currents."
+[R4] Power System Analysis — Caltech (Steven Low) — https://netlab.caltech.edu/assets/book/slides-202410/Low-PSAslides-Ch2-LineModels-v20251005.pdf
+    "Shunt conductance accounts for real power loss between conductors or conductors and ground"
+[R5] Power Transmission — NJIT ECE 449 lecture notes — https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf
+    "The dissipation losses caused by leakage currents and, in particular, corona losses at high currents, are described by the conductance G."
+[R6] EE 340 – Transmission Lines — UNLV — http://www.egr.unlv.edu/~eebag/TRANSMISSION%20LINES.pdf
+    "Overhead transmission lines shorter than 50 miles can be modeled as a series resistance and inductance, since the shunt capacitance can be neglected over short distances."
+[R7] EE 340 – Transmission Lines — UNLV — http://www.egr.unlv.edu/~eebag/TRANSMISSION%20LINES.pdf
+    "The greater the spacing between the phases of a transmission line, the greater the inductance of the line."
+[R8] EE 340 – Transmission Lines — UNLV — http://www.egr.unlv.edu/~eebag/TRANSMISSION%20LINES.pdf
+    "The greater the spacing between the phases of a transmission line, the lower the capacitance of the line."
+[R9] EE 340 – Transmission Lines — UNLV — http://www.egr.unlv.edu/~eebag/TRANSMISSION%20LINES.pdf
+    "The greater the radius of the conductors in a transmission line, the lower the inductance of the line."
+[R10] Power Transmission — NJIT ECE 449 lecture notes — https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf
+    "The employed models represent a 300-km long (186.4 mi), 380-kV overhead transmission line with the constants R', X', C'."
+[R11] Power Transmission — NJIT ECE 449 lecture notes — https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf
+    "The experiments use a 380-kV overhead transmission line model."
+[R12] Power Transmission — NJIT ECE 449 lecture notes — https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf
+    "R’ = 0.024 Ω / km, L’ = 0.77 mH / km, CB’ = 13.07 nF / km."
+[R13] SECTION 3: POWER TRANSFORMERS — Oregon State University (ESE 470) — https://web.engr.oregonstate.edu/~webbky/ESE470_files/Section%203%20Power%20Transformers.pdf
+    "System analysis would require always referring impedances from one side of transformers to the other"
+[R14] ECEN 615_Lect1 - overbye.engr.tamu.edu — Texas A&M University — https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/02/ECEN460_Spring2025_Lect07.pdf
+    "A key problem in analyzing power systems is the large number of transformers."
+[R15] ECEN 615_Lect1 - overbye.engr.tamu.edu — Texas A&M University — https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/02/ECEN460_Spring2025_Lect07.pdf
+    "This problem is avoided by a normalization of all variables."
+[R16] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "At least two base values must be specified in order to find all the other base values."
+[R17] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "The power base (Sbase) is the most universal base value since it isn't changed by transformers-- it's the same across the entire system."
+[R18] ECEN 615_Lect1 — Texas A&M University — https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/09/ECEN615_Fall2025_Lect3.pdf
+    "Pick a voltage base for each different voltage level, VB. Voltage bases are related by transformer turns ratios."
+[R19] 3.7: Introduction To Per-Unit Systems — Engineering LibreTexts (Kirtley, MIT) — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_(Kirtley)/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems
+    "Each segment of the system should have the same base power. Base voltages transform according to transformer voltage ratios."
+[R20] SECTION 3: POWER TRANSFORMERS — Oregon State University (ESE 470) — https://web.engr.oregonstate.edu/~webbky/ESE470_files/Section%203%20Power%20Transformers.pdf
+    "Transformers are eliminated from the per-unit schematic"
+[R21] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "The Vpu, Ipu, Zpu and Spu values are not affected by transformers."
+[R22] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "The voltage, current and impedance bases WILL change at each transformer. The power base will NOT."
+[R23] Power System Analysis — Caltech (Steven Low) — https://netlab.caltech.edu/assets/book/PSA/Low-PSA-v20260612.pdf
+    "Hence the per-unit quantities generally have different magnitudes from, but always the same phase as, the corresponding actual quantities. Furthermore they are dimensionless."
+[R24] Power System Analysis — Caltech (Steven Low) — https://netlab.caltech.edu/assets/book/PSA/Low-PSA-v20260612.pdf
+    "We can convert the result of the analysis back to the original quantities by multiplying the per-unit quantities by their base values."
+[R25] ECEN 615_Lect1 - overbye.engr.tamu.edu — Texas A&M University — https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/02/ECEN460_Spring2025_Lect07.pdf
+    "To convert back to actual values just multiply the per unit values by their per unit base"
+[R26] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "If per-unit values are given by the manufacturer of a generator, transformer or other device, then the manufacturer will use the device ratings as base values."
+[R27] 3.7: Introduction To Per-Unit Systems — Engineering LibreTexts (Kirtley, MIT) — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_(Kirtley)/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems
+    "Very often data such as transformer leakage inductance is given in per-unit terms, on some base (perhaps the units rating),"
+[R28] POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant — https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf
+    "It is observed from equation (3) that the pu value of impedance is proportional directly to the base MVA and inversely to the square of the base KV."
+[R29] POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant — https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf
+    "On the other hand, the change of base can also be done by first converting the given pu impedance to its ohmic value and then calculating its pu value on the new set of base values."
+[R30] SECTION 3: POWER TRANSFORMERS — Oregon State University (ESE 470) — https://web.engr.oregonstate.edu/~webbky/ESE470_files/Section%203%20Power%20Transformers.pdf
+    "Transformer impedances are typically specified in per-unit or as percent of base impedance values"
+[R31] ECE 3600 Per-Unit Notes — University of Utah — https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf
+    "Usually a power company will use a nice round number, like 10MVA or 100MVA."
+[R32] POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant — https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf
+    "Base impedance, Zb = (Vb/Ib) = (KVb ² / MVAb)"
+[R33] POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant — https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf
+    "In 3-phase systems, KVb is the line-to-line value & MVAb is the 3-phase MVA."
+[R34] 3.7: Introduction To Per-Unit Systems — Engineering LibreTexts (Kirtley, MIT) — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_(Kirtley)/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems
+    "A one-line diagram is a way of conveying a lot of information about a power system without becoming cluttered with repetitive pieces of data."
+Notes (claims, and the sources that support them):
+- Overhead lines are described by four parameters: series resistance, series inductance, shunt capacitance and shunt conductance. [R1][R2]
+- Series resistance and inductive reactance together give the voltage drop along the line, and shunt capacitance gives line-charging currents. [R3]
+- Shunt conductance stands for leakage and corona power loss between conductors or to ground. [R4][R5]
+- A short overhead line, under 50 miles, can be modelled as series resistance and inductance only, because shunt capacitance can be neglected over short distances. [R6]
+- Wider spacing between phases raises a line's inductance and lowers its capacitance, and thicker conductors lower inductance. [R7][R8][R9]
+- A lab model of a 380 kV overhead line is described by R, X and C constants; one set has R of 0.024 ohm per km, L of 0.77 mH per km and capacitance of 13.07 nF per km. [R10][R11][R12]
+- Power systems contain so many transformers that referring every impedance across each one would be tedious, and the per-unit system avoids this by dividing each quantity by a base value. [R13][R14][R15]
+- Choose one power base for the whole system and a voltage base for each voltage level, related by the transformer ratios. [R16][R17][R18][R19]
+- With bases chosen this way the transformers drop out of the per-unit diagram, because per-unit voltage, current, impedance and power are not changed by a transformer. [R20][R21][R22]
+- To go to per unit divide by the base; to come back multiply by the base. Per-unit values have no units, though a per-unit value keeps the same phase angle as the real one. [R23][R24][R25]
+- Equipment makers give impedances on the equipment's own rating, so these must be moved to the system base: the per-unit value rises with the base power and falls with the square of the base voltage. [R26][R27][R28][R29][R30]
+- Power companies usually pick a round number such as 10 MVA or 100 MVA for the system power base. [R31]
+- The base impedance is the base voltage divided by the base current, which works out as base voltage squared over base power; in three-phase work the voltage base is line-to-line and the power base is three-phase. [R32][R33]
+- A power system analysis normally draws the network as a single-line diagram, because drawing all three phases repeats information that most studies do not need. [R34]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i1",
+ "title": "Lines and the per-unit system",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the 11 kV line read 0.04 per unit from both sides of the transformer when you switch the labels from ohms to per unit.",
+  "title": "One ladder through the transformer",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A single-line diagram, with one line standing for all three phases. At the top is the 11 kV busbar. An 11 kV line runs down from it to a transformer. The transformer is drawn as two linked circles, marked 11 kV / 400 V, 1 MVA, 5 %. Below that is the 400 V busbar of a main switchboard. Each part has a label with its impedance. A switch flips every label between ohms and per unit.\n\nThe first steps open up a short stretch of line. R and L sit in series along the conductor. C and G sit across, to the next conductor. A current arrow runs through R and L, because they carry the load current and cause the voltage drop. A thinner arrow crosses through C: the charging current. For one 380 kV line, the labels read 0.024 Ω and 0.77 mH per kilometre. At 50 Hz, X = 2πfL turns the 0.77 mH into 0.24 Ω. That is about ten times the resistance.\n\nNext each level shows its base impedance, from Zbase = kV² ÷ MVA on a 1 MVA base. It is 121 Ω at 11 kV and 0.16 Ω at 400 V. The line reads 4.84 Ω. Seen from the 400 V side it reads 0.0064 Ω, because the ratio, 27.5, squared is 756.25. Flip the switch to per unit and both read 0.04. The transformer's two circles fade to a plain box marked 0.05, its impedance. The line and the box join into one chain of 0.09 per unit. Converted back at 400 V, the chain reads 0.0144 Ω.\n\nLast, a 500 kVA transformer of 4 % takes the first one's place. Its own base at 400 V is 0.32 Ω, so its 4 % is 0.0128 Ω. On the 1 MVA base that is 0.08 per unit. While a value is being asked, it shows a ?.",
+  "ignores": "The diagram draws one line for three balanced phases. Each impedance is one number in ohms. So the chain adds sizes, as Zs = Ze + (R1 + R2) does. Adding resistance and reactance separately, with j, can give a smaller total. The line's R, L, C and G are drawn as one short stretch. On a real line they are spread along its whole length. The 0.24 Ω per km is for one 380 kV line at 50 Hz. Other lines differ. The transformer's ratio is taken as exactly 11 kV to 400 V. Tap settings and load shift a real transformer's voltages a little.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Overhead line length below which C is left out, miles",
+    "value": 50,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "The same length, in kilometres",
+    "value": 80,
+    "kind": "computed"
+   },
+   {
+    "label": "Example line's voltage, in kilovolts",
+    "value": 380,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Example line's resistance per kilometre, in ohms",
+    "value": 0.024,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Example line's inductance per kilometre, in millihenries",
+    "value": 0.77,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "The same inductance, in henries",
+    "value": 0.00077,
+    "kind": "computed"
+   },
+   {
+    "label": "Frequency used for the sum, in hertz",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "2 × π × 50, rounded",
+    "value": 314,
+    "kind": "computed"
+   },
+   {
+    "label": "Example line's reactance per kilometre, in ohms",
+    "value": 0.24,
+    "kind": "computed"
+   },
+   {
+    "label": "Reactance divided by resistance",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Divide a per cent by this for per unit",
+    "value": 100,
+    "kind": "constant"
+   },
+   {
+    "label": "First transformer's impedance, in per cent",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "First transformer's impedance, per unit",
+    "value": 0.05,
+    "kind": "computed"
+   },
+   {
+    "label": "Transformer high voltage, in kilovolts",
+    "value": 11,
+    "kind": "assumed"
+   },
+   {
+    "label": "Transformer low voltage, in volts",
+    "value": 400,
+    "kind": "assumed"
+   },
+   {
+    "label": "Low voltage, in kilovolts",
+    "value": 0.4,
+    "kind": "computed"
+   },
+   {
+    "label": "First transformer's rating and the power base, MVA",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Base impedance at 11 kV, in ohms",
+    "value": 121,
+    "kind": "computed"
+   },
+   {
+    "label": "Base impedance at 400 V, in ohms",
+    "value": 0.16,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage ratio, 11 kV ÷ 0.4 kV",
+    "value": 27.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage ratio squared",
+    "value": 756.25,
+    "kind": "computed"
+   },
+   {
+    "label": "11 kV line's impedance, in ohms",
+    "value": 4.84,
+    "kind": "assumed"
+   },
+   {
+    "label": "11 kV line's impedance, per unit",
+    "value": 0.04,
+    "kind": "computed"
+   },
+   {
+    "label": "Line plus transformer, per unit",
+    "value": 0.09,
+    "kind": "computed"
+   },
+   {
+    "label": "Line plus transformer in ohms, at 400 V",
+    "value": 0.0144,
+    "kind": "computed"
+   },
+   {
+    "label": "Line seen from the 400 V side, in ohms",
+    "value": 0.0064,
+    "kind": "computed"
+   },
+   {
+    "label": "Second transformer's rating, in kVA",
+    "value": 500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Second transformer's rating, in MVA",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Second transformer's impedance, in per cent",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Second transformer's own base at 400 V, ohms",
+    "value": 0.32,
+    "kind": "computed"
+   },
+   {
+    "label": "Second transformer's impedance, in ohms",
+    "value": 0.0128,
+    "kind": "computed"
+   },
+   {
+    "label": "Base MVA ratio, 1 ÷ 0.5",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Second transformer on the 1 MVA base, per unit",
+    "value": 0.08,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you transformer's rating, in kVA",
+    "value": 250,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now-you transformer on the 1 MVA base, per unit",
+    "value": 0.16,
+    "kind": "computed"
+   },
+   {
+    "label": "Round power bases power companies use, MVA",
+    "value": 10,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Round power bases power companies use, MVA",
+    "value": 100,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Practice: higher board voltage, in volts",
+    "value": 440,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: lower board voltage, in volts",
+    "value": 115,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: 440 V in kilovolts",
+    "value": 0.44,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: 115 V in kilovolts",
+    "value": 0.115,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: transformer rating and base, in kVA",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: the same base, in MVA",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: transformer impedance, in per cent",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: cable impedance at 440 V, in ohms",
+    "value": 0.0387,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: base impedance at 440 V, in ohms",
+    "value": 1.936,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: base impedance at 115 V, in ohms",
+    "value": 0.132,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: cable, per unit",
+    "value": 0.02,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: transformer, per unit",
+    "value": 0.04,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: cable plus transformer, per unit",
+    "value": 0.06,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: cable plus transformer in ohms, at 115 V",
+    "value": 0.0079,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: cable seen from the 115 V side, ohms",
+    "value": 0.0026,
+    "kind": "computed"
+   },
+   {
+    "label": "Analogy: full-load current at 11 kV, in amps",
+    "value": 52.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Analogy: full-load current at 400 V, in amps",
+    "value": 1443,
+    "kind": "computed"
+   },
+   {
+    "label": "Analogy: full-load current on its own base, per unit",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Analogy: 500 kVA unit's full load on 1 MVA, per unit",
+    "value": 0.5,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A long line has four electrical properties. Two hold the current back as it flows along the line. Two let some current pass across, between the conductors or to earth. A network joins many lines through transformers. Seen through a transformer, an impedance scales by the voltage ratio squared. Writing every value as a fraction of a chosen base is called [[per unit]]. Then the ratios drop out, and a network of many voltages adds up as one simple chain.\n\n**1. What a line does to the current**\nWhat does a long line do to the current it carries? Each of its four properties does something.[^5] Resistance, R, turns some of the power into heat. Inductance, L, comes from the magnetic field round the conductors.[^6] On AC it gives a reactance, which also drops voltage. R and L act along the line, so they cause the voltage drop.[^7] Capacitance, C, acts across the line, from one conductor to the next. It draws a charging current.[^7] One way to picture it: two conductors with air between them make a capacitor. Leakage, G, also acts across. It is power lost between conductors, or to earth.[^8] On an overhead line under 50 miles, about 80 km, C can be left out.[^1] Then it is drawn as just R and L in series.\n\n**2. Which matters more: resistance or reactance?**\nOn a big overhead line, which holds the current back more, R or L? Take one 380 kV line as an example.[^2] Each kilometre has 0.024 Ω of resistance and 0.77 mH of inductance.[^3] To compare, turn L into a reactance in ohms. You know the rule: X = 2πfL. Read it as: reactance equals two pi, times the frequency, times the inductance in henries.\n1. Put in 50 Hz, and 0.77 mH as 0.00077 H: X = 2 × π × 50 × 0.00077.\n2. Multiply 2 × π × 50: X = 314 × 0.00077.\n3. Multiply out: X = 0.24 Ω per km.\n4. Compare it with R: 0.24 ÷ 0.024 = 10.\nSo on this line, the reactance is about ten times the resistance. Its magnetic field does most of the holding back.\n\n**3. Per unit: each value as a fraction of a base**\nWhy not just add up impedances in ohms? Each transformer scales them by its ratio squared. A real network has many transformers.[^9] So you would scale every impedance across every one.[^10] Per unit avoids that.[^11]\nWhat if every value were a fraction of its normal size? You already do this with a transformer's percentage impedance.[^12] Per unit is the same figure as a fraction: 5 % is 0.05 per unit.\nThe rule: per unit = actual ÷ base. Use the triangle: actual on top, per unit and base side by side. Cover per unit and it is actual ÷ base. Cover actual and it is per unit × base.[^13]\n\n**4. Choosing the bases**\nHow do you pick the bases? Two of them fix all the rest.[^14] Take one power base for the whole network, because a transformer does not change power.[^15] Take a voltage base for each level, in the transformer's ratio.[^16] Each level's [[base impedance]] then follows. The rule: Zbase = kV² ÷ MVA.[^17] Read it as: base ohms equal base kilovolts squared, over base MVA. Use the line voltage and the three-phase power.[^18]\nSay an 11 kV to 400 V transformer is rated 1 MVA. Use 1 MVA as the base.\n1. Find the base at 11 kV: Zbase = 11² ÷ 1 = 121 Ω.\n2. Find the base at 400 V: Zbase = 0.4² ÷ 1 = 0.16 Ω.\n3. Compare them: 121 ÷ 0.16 = 756.25.\nThat is the voltage ratio squared: 11 kV ÷ 0.4 kV = 27.5, and 27.5² = 756.25. So the base shrinks across the transformer exactly as an impedance does.\n\n**5. The transformer drops out: a worked example**\nSay an 11 kV line of 4.84 Ω feeds that transformer, which is 5 %. What do the two add up to at the 400 V board?\n1. Convert the line: 4.84 ÷ 121 = 0.04 per unit.\n2. Convert the transformer: 5 ÷ 100 = 0.05 per unit. Its rating is the base, so that is all.\n3. Add them, as you add Ze and R1 + R2: 0.04 + 0.05 = 0.09 per unit.\n4. Convert back to ohms at 400 V: 0.09 × 0.16 = 0.0144 Ω.[^19]\nSeen from 400 V, the line shrinks by the ratio squared: 4.84 ÷ 756.25 = 0.0064 Ω. Its base shrank by the same amount. So it is still 0.0064 ÷ 0.16 = 0.04 per unit. In per unit, the transformer's ratio drops out. Only its 0.05 impedance stays.[^20]\n\n**6. Moving a nameplate onto your base**\nWhat if a nameplate uses a different rating from your base? Makers quote impedance on the unit's own rating.[^21] Say a 500 kVA, 11 kV to 400 V transformer is 4 %. Your base is 1 MVA. The easy way is ohms and back.[^22]\n1. Find its own base at 400 V: 0.4² ÷ 0.5 = 0.32 Ω.\n2. Go to ohms: 0.04 × 0.32 = 0.0128 Ω.\n3. Come back on your base: 0.0128 ÷ 0.16 = 0.08 per unit.\nThe same sum fits one line: new per unit = old per unit × (new MVA ÷ old MVA) × (old kV ÷ new kV)².[^23] Here 0.04 × (1 ÷ 0.5) × (0.4 ÷ 0.4)² = 0.04 × 2 × 1 = 0.08. The ohms route gives the same answer, so the formula is optional. A unit half your base size counts double. Now you: try a 250 kVA unit at 4 %. You should get 0.16 per unit.\n\nThese sums treat each impedance as one number. A full study adds resistance and reactance separately, with j. Every fault current you meet next depends on the impedance back to the source. Per unit is how you add that impedance up across every voltage level. **With one power base, and voltage bases in the transformer ratios, the transformers drop out of a per-unit diagram.[^20]**"
+ },
+ "analogy": {
+  "text": "Think of a transformer at full load. A 1 MVA, 11 kV to 400 V unit carries about 52.5 A on its 11 kV side. On its 400 V side it carries about 1443 A. The amps look nothing alike, yet both are its full-load current. So on a 1 MVA base, each is 1.0 per unit. Per unit measures each value against the base on its own side. That is why a transformer leaves per-unit values unchanged.",
+  "breaks": "Full load is each transformer's own rating. Per unit uses one power base, chosen by you, for the whole network. So a transformer rated below that base reads less than 1.0 at full load. On a 1 MVA base, a 500 kVA unit at full load carries 0.5 per unit."
+ },
+ "practice": {
+  "text": "- Draw the network as a single-line diagram, one line for all three phases.[^24] Mark each voltage level.\n- Pick one power base for the whole diagram.\n- Set a voltage base for each level, following the transformer ratios.\n- Work out each level's base impedance: Zbase = kV² ÷ MVA.\n- Convert every impedance. For ohms, divide by that level's base. For a nameplate per cent, divide by 100, then move it to your base if its rating differs.\n- Add the impedances along the path to the point you care about.\n- Convert the answer back to ohms with that level's base.\n\n**Rules of thumb:** Power companies often pick a round 10 MVA or 100 MVA as the base.[^4] Using one transformer's own rating saves moving its nameplate figure. A per-unit impedance is the same from both sides of a transformer, so you can check one from either side. A unit smaller than your base shows a bigger per-unit value than its nameplate.\n\n**Worked example:** say a 440 V board feeds a 115 V board through a 100 kVA transformer of 4 %. A cable of 0.0387 Ω runs from the 440 V board to the transformer. What is the impedance up to the 115 V board?\n1. Pick the bases: 100 kVA, which is 0.1 MVA, with 440 V and 115 V.\n2. Find the base at 440 V: 0.44² ÷ 0.1 = 1.936 Ω.\n3. Find the base at 115 V: 0.115² ÷ 0.1 = 0.132 Ω.\n4. Convert the cable: 0.0387 ÷ 1.936 = 0.02 per unit.\n5. Convert the transformer: 4 ÷ 100 = 0.04 per unit.\n6. Add them: 0.02 + 0.04 = 0.06 per unit.\n7. Convert back at 115 V: 0.06 × 0.132 = 0.0079 Ω.\nSeen from the 115 V side, the cable counts as only 0.02 × 0.132 = 0.0026 Ω.\n\n**Common mistakes**\n- Using phase voltage with three-phase power. Use the line voltage and the three-phase MVA together.\n- Mixing volts and kilovolts. kV² ÷ MVA gives ohms. V² ÷ MVA does not.\n- Using a nameplate per cent as it stands when the unit's rating differs from your base.\n- Converting back with the wrong level's base.\n- Setting voltage bases that do not follow the transformer ratio. Then the ratio does not cancel."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-per-unit"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "EE 340 – Transmission Lines — UNLV",
+   "url": "http://www.egr.unlv.edu/~eebag/TRANSMISSION%20LINES.pdf",
+   "quote": "Overhead transmission lines shorter than 50 miles can be modeled as a series resistance and inductance, since the shunt capacitance can be neglected over short distances."
+  },
+  {
+   "n": 2,
+   "title": "Power Transmission — NJIT ECE 449 lecture notes",
+   "url": "https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf",
+   "quote": "The employed models represent a 300-km long (186.4 mi), 380-kV overhead transmission line with the constants R', X', C'."
+  },
+  {
+   "n": 3,
+   "title": "Power Transmission — NJIT ECE 449 lecture notes",
+   "url": "https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf",
+   "quote": "R’ = 0.024 Ω / km, L’ = 0.77 mH / km, CB’ = 13.07 nF / km."
+  },
+  {
+   "n": 4,
+   "title": "ECE 3600 Per-Unit Notes — University of Utah",
+   "url": "https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf",
+   "quote": "Usually a power company will use a nice round number, like 10MVA or 100MVA."
+  },
+  {
+   "n": 5,
+   "title": "TRANSMISSION LINE PARAMETERS — Baylor University lecture notes",
+   "url": "http://web.ecs.baylor.edu/faculty/lee/ELC4340/Lecture%20note/Chapter4_GSO5.pdf",
+   "quote": "In this chapter, we discuss the four basic transmission-line parameters: series resistance, series inductance. shunt capacitance, and shunt conductance."
+  },
+  {
+   "n": 6,
+   "title": "Power Transmission — NJIT ECE 449 lecture notes",
+   "url": "https://ecelabs.njit.edu/ece449/ln/2_Power%20Transmission%20Course2_3.pdf",
+   "quote": "The active resistance R is determined by the conductor's material, cross-section and, naturally, length. The inductance L accounts for the magnetic field generated when a current flows through a conductor loop."
+  },
+  {
+   "n": 7,
+   "title": "TRANSMISSION LINE PARAMETERS — Baylor University lecture notes",
+   "url": "http://web.ecs.baylor.edu/faculty/lee/ELC4340/Lecture%20note/Chapter4_GSO5.pdf",
+   "quote": "Series impedance, including resistance and inductive reactance, gives rise to series-voltage drops along the line. Shunt capacitance gives rise to line-charging currents."
+  },
+  {
+   "n": 8,
+   "title": "Power System Analysis — Caltech (Steven Low)",
+   "url": "https://netlab.caltech.edu/assets/book/slides-202410/Low-PSAslides-Ch2-LineModels-v20251005.pdf",
+   "quote": "Shunt conductance accounts for real power loss between conductors or conductors and ground"
+  },
+  {
+   "n": 9,
+   "title": "ECEN 615_Lect1 - overbye.engr.tamu.edu — Texas A&M University",
+   "url": "https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/02/ECEN460_Spring2025_Lect07.pdf",
+   "quote": "A key problem in analyzing power systems is the large number of transformers."
+  },
+  {
+   "n": 10,
+   "title": "SECTION 3: POWER TRANSFORMERS — Oregon State University (ESE 470)",
+   "url": "https://web.engr.oregonstate.edu/~webbky/ESE470_files/Section%203%20Power%20Transformers.pdf",
+   "quote": "System analysis would require always referring impedances from one side of transformers to the other"
+  },
+  {
+   "n": 11,
+   "title": "ECEN 615_Lect1 - overbye.engr.tamu.edu — Texas A&M University",
+   "url": "https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/02/ECEN460_Spring2025_Lect07.pdf",
+   "quote": "This problem is avoided by a normalization of all variables."
+  },
+  {
+   "n": 12,
+   "title": "SECTION 3: POWER TRANSFORMERS — Oregon State University (ESE 470)",
+   "url": "https://web.engr.oregonstate.edu/~webbky/ESE470_files/Section%203%20Power%20Transformers.pdf",
+   "quote": "Transformer impedances are typically specified in per-unit or as percent of base impedance values"
+  },
+  {
+   "n": 13,
+   "title": "ECEN 615_Lect1 - overbye.engr.tamu.edu — Texas A&M University",
+   "url": "https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/02/ECEN460_Spring2025_Lect07.pdf",
+   "quote": "To convert back to actual values just multiply the per unit values by their per unit base"
+  },
+  {
+   "n": 14,
+   "title": "ECE 3600 Per-Unit Notes — University of Utah",
+   "url": "https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf",
+   "quote": "At least two base values must be specified in order to find all the other base values."
+  },
+  {
+   "n": 15,
+   "title": "ECE 3600 Per-Unit Notes — University of Utah",
+   "url": "https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf",
+   "quote": "The power base (Sbase) is the most universal base value since it isn't changed by transformers-- it's the same across the entire system."
+  },
+  {
+   "n": 16,
+   "title": "ECEN 615_Lect1 — Texas A&M University",
+   "url": "https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2025/09/ECEN615_Fall2025_Lect3.pdf",
+   "quote": "Pick a voltage base for each different voltage level, VB. Voltage bases are related by transformer turns ratios."
+  },
+  {
+   "n": 17,
+   "title": "POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant",
+   "url": "https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf",
+   "quote": "Base impedance, Zb = (Vb/Ib) = (KVb ² / MVAb)"
+  },
+  {
+   "n": 18,
+   "title": "POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant",
+   "url": "https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf",
+   "quote": "In 3-phase systems, KVb is the line-to-line value & MVAb is the 3-phase MVA."
+  },
+  {
+   "n": 19,
+   "title": "Power System Analysis — Caltech (Steven Low)",
+   "url": "https://netlab.caltech.edu/assets/book/PSA/Low-PSA-v20260612.pdf",
+   "quote": "We can convert the result of the analysis back to the original quantities by multiplying the per-unit quantities by their base values."
+  },
+  {
+   "n": 20,
+   "title": "SECTION 3: POWER TRANSFORMERS — Oregon State University (ESE 470)",
+   "url": "https://web.engr.oregonstate.edu/~webbky/ESE470_files/Section%203%20Power%20Transformers.pdf",
+   "quote": "Transformers are eliminated from the per-unit schematic"
+  },
+  {
+   "n": 21,
+   "title": "ECE 3600 Per-Unit Notes — University of Utah",
+   "url": "https://my.ece.utah.edu/~ece3600/Notes_PerUnit.pdf",
+   "quote": "If per-unit values are given by the manufacturer of a generator, transformer or other device, then the manufacturer will use the device ratings as base values."
+  },
+  {
+   "n": 22,
+   "title": "POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant",
+   "url": "https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf",
+   "quote": "On the other hand, the change of base can also be done by first converting the given pu impedance to its ohmic value and then calculating its pu value on the new set of base values."
+  },
+  {
+   "n": 23,
+   "title": "POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant",
+   "url": "https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf",
+   "quote": "It is observed from equation (3) that the pu value of impedance is proportional directly to the base MVA and inversely to the square of the base KV."
+  },
+  {
+   "n": 24,
+   "title": "3.7: Introduction To Per-Unit Systems — Engineering LibreTexts (Kirtley, MIT)",
+   "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_(Kirtley)/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems",
+   "quote": "A one-line diagram is a way of conveying a lot of information about a power system without becoming cluttered with repetitive pieces of data."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

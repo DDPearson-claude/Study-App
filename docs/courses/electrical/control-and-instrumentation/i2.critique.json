@@ -1,0 +1,112 @@
+{
+  "lesson": "i2",
+  "draft": 1,
+  "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (idea in one line, rule in words, one worked example, misconception shown failing, trade analogy with where it breaks, practice, recap)",
+    "WRITE.md 'Plain words: the first rule'",
+    "brief.md lesson 2: transducers; the Wheatstone bridge with a strain gauge or RTD; the 4–20 mA loop and why 4 mA is the live zero; filtering; ADCs and DACs",
+    "caller's research notes: Pt100 100 Ω at 0 °C and under 0.4 Ω per °C only (no 0.00385 alpha); the live zero taught as contested in plain words; 4–20 mA scaling as rise over run; bridges built on Module 2's dividers",
+    "i1 (finalised, --prior): negative feedback, virtual earth and differential amplifier used without re-defining; a different analogy (a bike chain, not a lever)",
+    "validator: ok, no problems, no warnings"
+  ],
+  "faults": [
+    {
+      "fault": "plain words: sentence over 20 words",
+      "where": "whatAmILookingAt, the loop's opening sentence (24 words)",
+      "fix": "Split: 'Next comes a 4–20 mA loop. It has a temperature transmitter ranged 0 to 100 °C, two long wires, a 24 V supply and the controller.'"
+    },
+    {
+      "fault": "plain words: hard to read",
+      "where": "part 1: 'the resistance changes by about twice the stretch, as a fraction'",
+      "fix": "Say it with the example only: 'Stretch a metal gauge by 1 part in 1,000, and its resistance rises by about 2 parts in 1,000.'"
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "part 2 step 2",
+      "finding": "Why the RTD side's middle rises is not said.",
+      "fix": "'The RTD now has a little more than half the resistance, so it takes a little more than half the volts.' (Module 2: a bigger resistance takes a bigger share.)"
+    },
+    {
+      "fault": "skipped causal step (the heart of the bridge)",
+      "where": "part 2, after the sum",
+      "finding": "It never says why you would not just measure the RTD's own voltage: the change is a tiny wobble on 5 V.",
+      "fix": "'On its own, the RTD's side moves only from 5 V to 5.025 V. The bridge takes away the 5 V both sides share.'"
+    },
+    {
+      "fault": "false absolute",
+      "where": "part 5, the first contested view and practice: 'A working loop never reads below 4 mA'",
+      "finding": "Many transmitters can dip a little under 4 mA when the process goes below range, so 'never' is too strong.",
+      "fix": "'A healthy loop reads 4 mA at the bottom of its range, so 0 mA cannot be a real reading.' Practice: 'At 0 mA, or well below 4 mA, suspect the wiring or the loop's power first.'"
+    },
+    {
+      "fault": "a claim its footnote does not carry",
+      "where": "part 5: 'Instrument makers often give the broken wire as the reason.[^25]'",
+      "finding": "The quote says the 4 mA allows wire-break detection, not that makers call it the reason.",
+      "fix": "State the debate plainly without a footnote on the 'who says': 'Some engineers say spotting faults is the reason. Others say power is the real reason, and call the fault story a myth.' 'Either way, both effects are real.'"
+    },
+    {
+      "fault": "a rule stated wider than it holds",
+      "where": "part 4: 'reading = (I − 4 mA) × range ÷ 16 mA'",
+      "fix": "Say 'For a range that starts at zero'; practice already adds the bottom of the range for others."
+    },
+    {
+      "fault": "steps out of order with the rule as read out",
+      "where": "part 4",
+      "fix": "Take off the 4 mA first, then the slope, then multiply."
+    },
+    {
+      "fault": "length (laptop format)",
+      "where": "parts 4 (193) and 6 (206)",
+      "fix": "Move the 250 Ω resistor into part 3 (it ends the loop's story at the controller). Move the RC cut-off rule and its example to practice; part 6 keeps the filter's job, the ADC worked steps and the DAC line."
+    },
+    {
+      "fault": "analogy mixes its picture",
+      "where": "analogy: 'even at the bottom of the range' said of a bike chain",
+      "fix": "'Now say the chain always creeps round a little, even at the slowest setting.'"
+    },
+    {
+      "fault": "too wide",
+      "where": "lead: 'A sensor turns heat or strain into a tiny change in resistance'",
+      "fix": "'A sensor such as an RTD or a strain gauge ...' (not every sensor changes resistance)."
+    }
+  ],
+  "kept": [
+    "RTD bridge worked with Module 2's divider rule (10 V, three 100 Ω arms, 101 Ω), no alpha used; 'a few degrees' kept loose because 1 Ω needs more than 2.5 °C at under 0.4 Ω per °C.",
+    "Loop current explained from Module 2's one-path-one-current, so cable drop does not change the reading.",
+    "Rise over run with the halfway check as the shortcut.",
+    "Contested block with stance labels; the canvas shows both effects (0 mA on a broken wire, 4 mA powering the transmitter) and takes no side.",
+    "Safety first in practice: check what the controller does at 0 mA before opening a loop."
+  ],
+  "draft2": {
+    "faults": [
+      {
+        "fault": "plain words: sentence over 20 words",
+        "where": "part 2 step 2 (21 words)",
+        "fix": "'The RTD now holds just over half the resistance, so it takes just over half the volts.'"
+      },
+      {
+        "fault": "length (laptop format)",
+        "where": "part 2 (206)",
+        "fix": "Fold the fixed side's 5 V into the subtraction step: two steps instead of three."
+      },
+      {
+        "fault": "footnote that carries only half its sentence",
+        "where": "part 5: 'Either way, both effects are real.[^25]'; part 1: one footnote on 'rises when stretched and falls when squashed'",
+        "fix": "Drop [^25] there (both effects are footnoted above it). Split the strain-gauge sentence: rises [^6], falls [^7]."
+      },
+      {
+        "fault": "qualifier lost",
+        "where": "part 1: 'a sensor's signal must be made bigger and cleaner'",
+        "finding": "The quote says most real-world sensors.",
+        "fix": "'Most sensor signals must be made bigger and cleaner before a controller can read them reliably.' Then name the work: signal conditioning."
+      },
+      {
+        "fault": "question left unanswered",
+        "where": "part 1 opening",
+        "fix": "'How does a controller know the temperature in a pipe? It reads a sensor.'"
+      }
+    ],
+    "result": "draft3 validated ok; copied to i2.lesson.json and finalised (ok, no problems, no warnings)"
+  }
+}

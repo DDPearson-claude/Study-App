@@ -1,0 +1,52 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 5,
+  "tradeHonest": 4,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 10 (and explain part 5)",
+   "problem": "The lesson's last idea skips a link. Step 10 says: 'A match means the model and your sums agree. The model is still only what you typed. So the real installation must still be proved by testing.' A tired reader concludes that a correctly typed model proves the build. The card never says why a match cannot prove the build: the hand sums and the netlist both start from the same drawing, so a mistake in the drawing gives both the same wrong answer. And the model leaves real effects out. The missing reason appears only in a wrong option's why on step 11. Panel part 5 has the same gap.",
+   "fix": "Step 10, second paragraph (text and read): 'A match means the model and your sums agree. Both start from the same drawing. A mistake in the drawing gives them both the same wrong answer. The model also leaves things out, such as how a real charger controls its output. So only testing the built circuit proves it.' Explain part 5, last paragraph: 'A match means the model and your sums agree. Both start from the same drawing, so a mistake in the drawing gives both the same wrong answer. The model also leaves things out, such as how a real charger controls its output. A prototype still teaches practical things, like how easy the design is to make.[^11] And only testing proves the built circuit.' (Step 10 measures 555 px, so two more lines still fit under 650.)"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 2",
+   "problem": "'At node A, the charger's current plus the battery's equals the load's.' This counts the battery as feeding node A, but in this circuit the battery is charging. Read once, 6 A + 1 A = 5 A does not add up. Step 4's foot then says the opposite: '6 A from the charger = 1 A into the battery + 5 A in the load.' The missing link is the sign rule of the node balance: count both sources as feeding the node, and a negative answer means the current flows the other way.",
+   "fix": "Second paragraph: 'The balance counts both sources as feeding node A. Their currents add up to the load's current. If one comes out negative, it really flows the other way. Here the battery's does, because it is charging. Each resistance becomes a conductance, 1 ÷ R: 2 S, 1 S and 0.2 S.' (Step 2 measures 379 px.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 10 and 11",
+   "problem": "Step 11 asks 'What does that match prove?' and the right option, 'Your sums and the model agree', repeats step 10's sentence word for word ('A match means the model and your sums agree'). Part 5 in the panel beside it says the same. The question becomes a memory test of the previous screen.",
+   "fix": "Swap steps 10 and 11. Ask 'Last one: what a match proves' first, on the matched netlist (state as now). Then end on 'What a match tells you' with its slider, as the summing-up."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 4",
+   "problem": "The panel says the model's short takes node A to 'almost 0 V' and that 'About 80 A flows in the short'. The canvas's short is ideal, and the card beside it says exactly 0 V and 80 A. Step 5's foot ('The model's short is ideal: no resistance at all. A real one has a little.') reconciles the two, so this is acceptable. But 'almost' is said of the model, where it is exactly 0.",
+   "fix": "'It joins node A to the bottom rail, so in the model node A falls to 0 V.' and 'So 80 A flows in the short. A real short has a little resistance, so node A would sit just above 0 V.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 foot",
+   "problem": "'A real battery has far less resistance inside it than 1 Ω.' The panel says 'usually'. As written it is absolute.",
+   "fix": "'A real battery usually has far less resistance inside it than 1 Ω. So a real short would draw far more.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (wording)",
+   "problem": "'the real installation': the circuit in this lesson is a charger, a battery and a load, not an installation.",
+   "fix": "Say 'the built circuit' (as in the blocking fix above)."
+  }
+ ],
+ "summary": "A good new idea for Dan. The netlist is a list a simulator reads, solved by the same node balance he did in Module 6. A hand check catches a typing slip, and the canvas shows the cause well: the slider changes only the netlist, the simulator's column moves, the hand column stays, and the verdict turns red. Every figure checks: 2(28 − V) + (24 − V) = 0.2V gives 80 = 3.2V and 25 V, with 6, 1 and 5 A; the short gives 56 + 24 = 80 A and the load 0 A; 2 Ω gives 22.9 V; 1 Ω gives 80 = 4V and 20 V; 50 Ω gives 26.5 V. The slips (25, 22.9, 26.7, 15.2) are all right. Ohm's law uses the VIR triangle in words. The card writes node A's voltage as plain V, introduced as 'Call node A's voltage V', while the canvas and panel draw V with a subscript A. That is acceptable. The ideal short (exactly 0 V and 80 A on the card, 'almost' and 'about' in the panel) is reconciled by step 5's foot (polish only). The agree or disagree verdict follows netlist against drawing and stays hidden on every question. No slider shows the simulator's answer before a question. Every card is under 650 px (tallest 645 px, step 7 answered). No leadership content. Two blocking causal gaps. Step 2's node balance says the battery's current adds to the charger's, which contradicts step 4's foot without the sign rule. Step 10 says a match does not prove the built circuit, but never says why: both start from the same drawing, and the model leaves things out."
+}

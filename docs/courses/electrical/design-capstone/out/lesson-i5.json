@@ -1,0 +1,603 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:48:34.280Z",
+ "startedAt": "2026-12-12T23:48:34.280Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i5",
+  "title": "Designing for reliability",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the submain's loss falling by over a third when you step it up to 16 mm².",
+   "title": "Failures, spares and lost watts",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "The picture has three views, one after another.\n\nFirst, a block of power supplies, each running day and night: 40 of them, and 80 on one question. Under it, one bar adds up a year's running hours for all of them: 40 × 8,760 = 350,400 hours. A tick cuts the bar at every MTBF's worth of hours, and each tick is one failure to expect. A thin bar under it shows one supply alone, 8,760 hours a year, on the same scale. On the first step an MTBF slider sets the mean time between failures. It runs from 50,000 to 500,000 hours, and opens at 200,000. Below, the rule is worked: failures a year = 40 × 8,760 ÷ 200,000 = 1.75. The MTBF in years is 200,000 ÷ 8,760 = 22.8. A label says this is an average over many units, not one unit's lifetime.\n\nNext, a supply feeds a board and its motor by two paths, A and B. Each path is a breaker and a cable. A Fail choice breaks one path, shown by a red cross. The arrows show the current taking the path still working. A label says the load needs 1 path and has 2: N + 1. On one step both paths run through one shared switch before they split, and that switch fails. Then the motor shows whether the load stays on.\n\nLast, the workshop submain: 30 m of three-phase cable, with its three line cores drawn side by side. Each carries 25 A and glows with its heat. A Cable size choice picks 10, 16 or 25 mm², and the cores thicken. Under them the rule is worked. One core's R = ρ × L ÷ A = 0.0172 × 30 ÷ 10 = 0.0516 Ω. The loss is P = 3 × I² × R: 96.75 W at 10 mm², 60.5 W at 16 mm² and 38.7 W at 25 mm². A bar shows what the loss costs over 40 years, at 2,000 hours a year and 25p a kWh. It reads £1,935 at 10 mm² and £1,209 at 16 mm². Above 10 mm², a dashed line marks the 10 mm² cost, and the saving is written: £726 at 16 mm². On one step a slider also sets the current in each line, from 20 A up to the workshop's 32.5 A peak.",
+   "ignores": "The supplies are identical and all run day and night. Real kit runs for different hours, in different heat, and that changes how often it fails. The expected failures are an average: some years see none, others more. The feed's resistance is worked at 20 °C. A loaded cable runs warmer, so its loss is a little higher. The bigger cable runs cooler, so the saving is a little bigger than shown. The current is held steady at 25 A. A real workshop's current rises and falls, and the loss follows the square of the current. Energy prices change over 40 years, and the bar ignores that.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Power supplies in the example",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "MTBF, example, in hours",
+     "value": 200000,
+     "kind": "assumed"
+    },
+    {
+     "label": "MTBF slider, lowest, in hours",
+     "value": 50000,
+     "kind": "assumed"
+    },
+    {
+     "label": "MTBF slider, highest, in hours",
+     "value": 500000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Hours in a day",
+     "value": 24,
+     "kind": "constant"
+    },
+    {
+     "label": "Days in a year",
+     "value": 365,
+     "kind": "constant"
+    },
+    {
+     "label": "Hours in a year",
+     "value": 8760,
+     "kind": "computed"
+    },
+    {
+     "label": "Total running hours a year, 40 units",
+     "value": 350400,
+     "kind": "computed"
+    },
+    {
+     "label": "Failures to expect a year",
+     "value": 1.75,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: power supplies",
+     "value": 80,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: failures to expect a year",
+     "value": 3.5,
+     "kind": "computed"
+    },
+    {
+     "label": "MTBF of 200,000 hours, in years",
+     "value": 22.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Submain length, from the calculation pack, in metres",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Current in each line on a typical day, example, in amps",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Workshop maximum demand, per line, in amps",
+     "value": 32.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Cores carrying current, balanced three-phase",
+     "value": 3,
+     "kind": "constant"
+    },
+    {
+     "label": "Copper resistivity, in ohm mm² per metre",
+     "value": 0.0172,
+     "kind": "constant"
+    },
+    {
+     "label": "Submain cable size from the calculation pack, in mm²",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bigger cable size, in mm²",
+     "value": 16,
+     "kind": "assumed"
+    },
+    {
+     "label": "Largest size on the switch, in mm²",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Resistance of one 10 mm² core, in ohms",
+     "value": 0.0516,
+     "kind": "computed"
+    },
+    {
+     "label": "Loss in three 10 mm² cores, in watts (about 97)",
+     "value": 96.75,
+     "kind": "computed"
+    },
+    {
+     "label": "Area ratio, 10 ÷ 16",
+     "value": 0.625,
+     "kind": "computed"
+    },
+    {
+     "label": "Loss in three 16 mm² cores, in watts",
+     "value": 60.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Loss in three 25 mm² cores, in watts",
+     "value": 38.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Power saved by 16 mm², about, in watts",
+     "value": 36.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Energy saved a year, in kWh",
+     "value": 72.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Money saved a year, in pounds",
+     "value": 18.15,
+     "kind": "computed"
+    },
+    {
+     "label": "Money saved over 40 years, in pounds",
+     "value": 726,
+     "kind": "computed"
+    },
+    {
+     "label": "Loss cost over 40 years at 10 mm², in pounds",
+     "value": 1935,
+     "kind": "computed"
+    },
+    {
+     "label": "Loss cost over 40 years at 16 mm², in pounds",
+     "value": 1209,
+     "kind": "computed"
+    },
+    {
+     "label": "Current squared, in amps squared",
+     "value": 625,
+     "kind": "computed"
+    },
+    {
+     "label": "Running hours a year, example",
+     "value": 2000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Price of energy, example, in pounds per kWh",
+     "value": 0.25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Typical life of an underground power cable, in years",
+     "value": 40,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Practice: LED drivers",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: hours each ran last year",
+     "value": 4000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: drivers that failed",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: MTBF from the records, in hours",
+     "value": 80000,
+     "kind": "computed"
+    },
+    {
+     "label": "Card's now you: MTBF, in hours",
+     "value": 250000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card's now you: failures to expect a year, 80 supplies",
+     "value": 2.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Card's quiet-day current in each line, example, in amps",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Loss in three 10 mm² cores at 20 A, in watts",
+     "value": 61.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Extra cost of going up to 16 mm², example, in pounds",
+     "value": 900,
+     "kind": "assumed"
+    },
+    {
+     "label": "Current slider, lowest, in amps",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Current slider, highest, in amps",
+     "value": 32.5,
+     "kind": "assumed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A design can pass every check and still let you down. Parts fail, and someone has to fix them. Every cable also wastes a little energy, every hour it carries current, for years. So failures, repairs and running costs are design inputs too.\n\n**1. Reliability and MTBF, in plain words**\nWill a board keep a workshop running all year? Nobody can promise that. You can only say how likely it is. Reliability is that chance: the chance an item does its job for a stated time, in stated conditions.[^2] Change the time or the conditions, and the chance changes.\nData sheets often give an [[MTBF]] instead, the mean time between failures. It is the average time a product runs before a failure.[^3] It is a statistical average, so it describes many units, not one.[^4]\nSo read an MTBF of 200,000 hours like this. Add up the hours all the units run. Expect one failure for every 200,000 of them. The rule to remember: failures expected = total running hours ÷ MTBF. It holds in the middle of a part's life, while failures come at a steady rate.\n\n**2. How many failures a year?**\nSay a building has 40 power supplies, each with an MTBF of 200,000 hours. They run day and night. How many fail in a year?\n1. Find the hours in a year: 24 × 365 = 8,760 hours.\n2. Find the total running hours: 40 × 8,760 = 350,400 hours.\n3. Divide by the MTBF: failures = 350,400 ÷ 200,000.\n4. Work it out: failures = 1.75 a year.\nSo expect about two a year, and keep a spare on the shelf.\nTurn the MTBF into years: 200,000 ÷ 8,760 = 22.8 years. Does each supply last 22.8 years? No. Reading MTBF as a service life is a common mistake.[^5] Forty supplies add up running hours forty times as fast as one. So failures come every year.\nNow you: 80 supplies. You should get 3.5 a year.\n\n**3. Redundancy: a second path**\nWhat keeps a load running when a part fails? With one path, the load needs the cable, the breaker and the contactor all working. Any one failure stops it.\nAdd a second path beside the first, and one can cover for the other.[^6] That is [[redundancy]]. Remember the duty and standby pumps? One does the job, and the other covers a failure.\nN is the number of paths the load needs. One spare path makes it N+1. You can then switch one path off for maintenance while the other runs.[^7] But the two paths must not share a weak point, such as one part they both pass through. A part whose failure stops everything is a single point of failure. An N+1 check can show them up.[^8]\n\n**4. Maintainability: easy to put right**\nWhen something does fail, how fast can you fix it? [[Maintainability]] is how easily and quickly an item can be kept working, or brought back to work.[^9] You decide much of it when you design.\nA good design can be maintained with little interruption and little protective kit.[^10] That means room to reach the kit and an isolator for each part you might work on. It also means clear labels, and spares you can get. Simpler systems usually cost less to maintain and cause fewer mistakes.[^11]\nTake the workshop's compressor. A local isolator beside it lets you isolate it and lock it off right there. The lights and sockets stay on while you do.\n\n**5. The energy a cable wastes**\nWhy fit a cable bigger than the calculation pack asks for? Every cable wastes some energy as heat: current squared times resistance, the I²R loss.[^12]\nRemember the workshop submain: 30 m of 10 mm². Say it carries 25 A in each line on a typical day, below its 32.5 A peak. Balanced lines leave the neutral almost idle, so three cores carry current. So the rule is P = 3 × I² × R, one I²R for each core. ρ, copper's resistivity, is 0.0172 Ω·mm²/m at 20 °C.\n1. Find one core's resistance: R = ρ × L ÷ A = 0.0172 × 30 ÷ 10 = 0.0516 Ω.\n2. Put it in the rule: P = 3 × 25² × 0.0516.\n3. Square the current: P = 3 × 625 × 0.0516.\n4. Multiply: P = 96.75 W, about 97 W.\nDouble the area, and the resistance halves. So a bigger conductor loses less for the same current.[^13] A 16 mm² cable loses 10 ÷ 16 as much: 96.75 × 0.625 = 60.5 W. That saves about 36.3 W.\n\n**6. What the bigger cable saves over its life**\nIs 36.3 W worth the extra copper? Say the workshop runs 2,000 hours a year, and energy costs 25p a kWh.\n1. Find the energy saved a year: 36.3 W × 2,000 h ÷ 1,000 = 72.6 kWh. Dividing by 1,000 turns watt-hours into kWh.\n2. Find the money saved a year: 72.6 × £0.25 = £18.15.\n3. Multiply by its life. Say 40 years, typical for an underground power cable: £18.15 × 40 = £726.[^1]\nIf the bigger cable, glands and containment cost less extra than that, it pays for itself.[^14]\nThe rule to remember: choose the size with the lowest total. That is the cost to buy and install, plus the cost of its losses over its life.[^15] That is why an engineer may fit a cable bigger than the sums demand.\n\n**Failures, repairs and a cable's lifetime losses are all design inputs.**"
+  },
+  "analogy": {
+   "text": "Think of buying a work van. The cheapest one to buy may use more diesel. Over ten years, the extra fuel can cost more than the price gap. So you compare the price plus the running cost. A cable works the same way. The copper is the price, and the I²R loss is the fuel.",
+   "breaks": "A van's fuel use goes up roughly in step with the miles. A cable's loss goes up with the square of the current. So a lightly loaded cable wastes very little, and a heavily loaded one wastes a lot. The van also says nothing about failures or repairs."
+  },
+  "practice": {
+   "text": "- List the parts whose failure would stop the job. Find each one's MTBF on its data sheet.\n- Work the failures to expect a year: units × running hours ÷ MTBF. Keep spares to match.\n- Look for single points of failure: one cable, one breaker or one switch that everything needs.[^8]\n- Where losing the supply matters, add a spare path: N+1.[^7] Run it on its own route, so the two paths share no weak point.\n- Plan the upkeep now, so the kit can be maintained with little interruption.[^10] Leave room to reach it, an isolator for each part, labels and spares.\n- For each long, busy cable, work the loss at the smallest size that passes, and one size up.\n- Turn the saving into money over the cable's life. Compare it with the extra cost of the cable, glands and containment.[^14]\n\n**Rules of thumb:** a smaller cable is not always the cheapest overall.[^16] For kit running day and night, failures a year = units × 8,760 ÷ MTBF. The loss goes with 1 ÷ area: going from 10 to 16 mm² leaves 10 ÷ 16 of the loss. Counting lifetime cost, a larger size may be the better choice.[^17] At the best size, the buying cost and the lifetime loss cost come out about equal.[^18]\n\n**Worked example: MTBF from your own records.** A site has 60 LED drivers. Last year each ran 4,000 hours, and 3 failed. What MTBF does that give?\n1. Write the rule: MTBF = total running hours ÷ failures.\n2. Find the total running hours: MTBF = 60 × 4,000 ÷ 3.\n3. Multiply: MTBF = 240,000 ÷ 3.\n4. Divide: MTBF = 80,000 hours.\nSo across these drivers, expect about one failure for every 80,000 hours of running. Three failures is a small count, so treat it as rough.\n\n**Common mistakes**\n- Reading an MTBF in years as how long one unit lasts.[^5] It is an average over many units.\n- Adding a second path that runs through the same switch or board. The shared part is still a single point of failure.\n- Working the loss at the peak current for every hour. The loss goes with the square of the current, so at half the current the loss is a quarter.\n- Forgetting the cost of bigger glands, trays and enclosures when you go up a size.[^14]\n- Adding so much spare kit that the system becomes hard to run. Simpler systems usually see fewer mistakes.[^11]"
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-mtbf"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Underground power cables | Engineering & Technology Reference",
+    "url": "https://digital-library.theiet.org/doi/full/10.1049/etr.2016.0171?doi=10.1049%2Fetr.2016.0171",
+    "quote": "Selection of cable size based solely on the minimum cross-section suitable for the required current will minimise the initial investment but does not take account of the cost of losses over the anticipated life of the cable, which would typically be 40 years."
+   },
+   {
+    "n": 2,
+    "title": "Reliability of Manufactured Products | FDA",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-technical-guides/reliability-manufactured-products",
+    "quote": "The reliability of a manufactured product is defined as the probability that it will perform satisfactorily for a specified period of time under stated use conditions."
+   },
+   {
+    "n": 3,
+    "title": "Reliability of Manufactured Products | FDA",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-technical-guides/reliability-manufactured-products",
+    "quote": "This is the average time that the product will operate before a failure will occur."
+   },
+   {
+    "n": 4,
+    "title": "Mean Time between Failure (MTBF) - Siemens",
+    "url": "https://cache.industry.siemens.com/dl/files/490/16818490/att_838360/v3/16818490_mtbf_en.pdf",
+    "quote": "The Mean Time Between Failures (MTBF) is a statistical mean value for error-free operation of an electronic device."
+   },
+   {
+    "n": 5,
+    "title": "Mean Time between Failure (MTBF) - Siemens",
+    "url": "https://cache.industry.siemens.com/dl/files/490/16818490/att_838360/v3/16818490_mtbf_en.pdf",
+    "quote": "The specification of this statistical value in years often leads to it being wrongly interpreted as the service life of the component."
+   },
+   {
+    "n": 6,
+    "title": "System Reliability — Risk and Reliability for Engineers",
+    "url": "https://interactivetextbooks.tudelft.nl/risk-reliability/reliability-system/overview.html",
+    "quote": "Within a parallel system, failure of one component can be compensated by the performance of another component; it represents the concept of redundancy."
+   },
+   {
+    "n": 7,
+    "title": "A Practical Guide for Electrical Reliability | Electronic Design",
+    "url": "https://www.ecmweb.com/content/article/20892346/a-practical-guide-for-electrical-reliability",
+    "quote": "A system with one redundant path would be termed an N+1 design. This would allow for one of the paths to be de-energized for maintenance while the other is still energized, allowing maintenance without system shutdown."
+   },
+   {
+    "n": 8,
+    "title": "A Practical Guide for Electrical Reliability | Electronic Design",
+    "url": "https://www.ecmweb.com/content/article/20892346/a-practical-guide-for-electrical-reliability",
+    "quote": "An N+1 or N+2 assessment of a system can reveal single points of failure within the system."
+   },
+   {
+    "n": 9,
+    "title": "IEC 60300-3-10:2025 - IEC 60300-3-10:2025 - cdn.standards.iteh.ai",
+    "url": "https://cdn.standards.iteh.ai/samples/iec/iec-60300-3-10-2025/79bd0322b04248499e576a2af235c8e3/iec-60300-3-10-2025.pdf",
+    "quote": "Maintainability relates to the ease and speed with which an item can be retained in, or restored to, a state to perform as required."
+   },
+   {
+    "n": 10,
+    "title": "Electrical Distribution Fundamentals Design Guide Data Bulletin",
+    "url": "https://productinfo.se.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20(bookmap).pdf",
+    "quote": "Enhanced maintainability: The system can be maintained with minimum interruption to service and with minimum personnel protective equipment."
+   },
+   {
+    "n": 11,
+    "title": "Basics of power system design",
+    "url": "https://www.eaton.com/content/dam/eaton/products/design-guides---consultant-audience/eaton-basics-of-power-system-design-dg081001en.pdf",
+    "quote": "Usually the simpler the electrical system design and the simpler the electrical equipment, the lower the associated maintenance costs and operator errors."
+   },
+   {
+    "n": 12,
+    "title": "Principlesof Economic and Energy Efficient Cable Sizing",
+    "url": "https://copper.com.au/wordpress/wp-content/uploads/Principles-of-Economic-and-Energy-Efficient-Cable-Sizing-AusEng-Sep-...1.pdf",
+    "quote": "the lifetime cost of energy lost in the cable due to its resistance (henceforth I ² R losses)"
+   },
+   {
+    "n": 13,
+    "title": "Principlesof Economic and Energy Efficient Cable Sizing",
+    "url": "https://copper.com.au/wordpress/wp-content/uploads/Principles-of-Economic-and-Energy-Efficient-Cable-Sizing-AusEng-Sep-...1.pdf",
+    "quote": "a larger size of conductor than would be chosen based on minimum initial cost will lead to a lower power loss for the same current"
+   },
+   {
+    "n": 14,
+    "title": "Amps per Pound",
+    "url": "https://electrical.theiet.org/wiring-matters/years/2020/81-july-2020/amps-per-pound",
+    "quote": "any selection of larger conductors will also bring increased cost associated with bigger containment, enclosures, etc. and these will need to be considered in detail for each installation."
+   },
+   {
+    "n": 15,
+    "title": "Principlesof Economic and Energy Efficient Cable Sizing",
+    "url": "https://copper.com.au/wordpress/wp-content/uploads/Principles-of-Economic-and-Energy-Efficient-Cable-Sizing-AusEng-Sep-...1.pdf",
+    "quote": "The most economical size of conductor is achieved when the sum of the future costs of energy losses and the initial cost of purchase and installation are minimised."
+   },
+   {
+    "n": 16,
+    "title": "Amps per Pound",
+    "url": "https://electrical.theiet.org/wiring-matters/years/2020/81-july-2020/amps-per-pound",
+    "quote": "The calculation does, however, show clearly that a smaller cable is not always the most economic choice overall."
+   },
+   {
+    "n": 17,
+    "title": "Underground power cables | Engineering & Technology Reference",
+    "url": "https://digital-library.theiet.org/doi/full/10.1049/etr.2016.0171?doi=10.1049%2Fetr.2016.0171",
+    "quote": "Taking into account life-time total costs, a larger conductor size might be chosen."
+   },
+   {
+    "n": 18,
+    "title": "Amps per Pound",
+    "url": "https://electrical.theiet.org/wiring-matters/years/2020/81-july-2020/amps-per-pound",
+    "quote": "the most economic installation occurs when the cable installation capital cost and the lifetime energy running cost are effectively equal"
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: reliability -->\n<style>\n/* Reliability's drawing roles: every colour is a kit role, so dark mode follows. Red is a failure or a load gone off\n   only; amber is heat and the asked tag; navy the main thing (the hours added up, the cost); teal small labels and the\n   current's direction. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .th { font-size: 16px; font-weight: 700; fill: var(--k-accent); letter-spacing: .01em; }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .tt { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .q { font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .unit { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }\n#scene .unitl { stroke: var(--k-ink); stroke-width: 1.6; stroke-linecap: round; fill: none; }\n#scene .bar { fill: var(--k-accent2); }\n#scene .bar.one { fill: var(--k-accent2); }\n#scene .barbox { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .cut { stroke: var(--k-bg); stroke-width: 3; }\n#scene .tick { stroke: var(--k-ink); stroke-width: 2; }\n#scene .ref { stroke: var(--k-ink); stroke-width: 2; stroke-dasharray: 5 4; }\n#scene .slot { fill: none; stroke: var(--k-strong); stroke-width: 1.4; stroke-dasharray: 5 4; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .boardbox { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .node { fill: var(--k-ink); }\n#scene .motor { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .motor.off { stroke: var(--k-warn); stroke-width: 3; }\n#scene .x { fill: none; stroke: var(--k-warn); stroke-width: 3.4; stroke-linecap: round; }\n#scene .arr { fill: var(--k-accent); }\n#scene .core { fill: var(--k-strong); }\n#scene .glow { fill: var(--k-fill2); }\n#scene .dim { stroke: var(--k-muted); stroke-width: 1.4; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== Designing for reliability: Module 16's canvas for lesson i5 =====\n   Three views (state key `view`), each worked by a rule the lesson teaches; every number is a control, an example value\n   from the lesson, or worked from them.\n   'mtbf'   a block of power supplies (40 by default), each running day and night. Under it, one bar: the running hours\n            of a year with every unit's hours added up, 40 × 8,760 = 350,400 h, cut by a tick at every MTBF's worth of\n            hours: each tick is one failure to expect. Under that, a thin bar for one supply alone, 8,760 h a year, on\n            the same scale: forty supplies add up hours forty times as fast. Then the rule worked:\n            failures a year = 40 × 8,760 ÷ 200,000 = 1.75, and MTBF in years = 200,000 ÷ 8,760 = 22.8 years, \"an\n            average over many units, not one unit's lifetime\". The 'mtbf' slider sets the MTBF (default 50,000 to\n            500,000 h in 10,000 h steps, opening on 200,000).\n   'paths'  a supply feeding a board and its load (a motor) by one path, or by two paths (path A and path B, each a\n            breaker and a cable): N + 1, \"the load needs 1 path, and has 2\". The 'fail' choice fails one part (a red\n            cross): with two paths the load stays on (the teal arrows run along the path still working); with one path,\n            or with both paths through one shared switch that fails, the load goes off (its motor outlined red, \"load\n            off\"), and the shared switch is named as a single point of failure.\n   'loss'   the workshop submain: 30 m of three-phase cable, its three line cores drawn side by side, each carrying 25 A\n            (teal arrows), each glowing amber with its I²R heat. The 'size' choice picks 10, 16 or 25 mm² (the cores\n            thicken). Worked under them: R = ρ × L ÷ A = 0.0172 × 30 ÷ 10 = 0.0516 Ω a core, and\n            P = 3 × I² × R = 3 × 25² × 0.0516 = 96.75 W (60.5 W at 16 mm², 38.7 W at 25 mm²). Then the energy over 40\n            years at 2,000 h a year (96.75 W × 2,000 h × 40 ÷ 1,000 = 7,740 kWh: the ÷ 1,000 turns watt-hours into kWh,\n            added after review) and a bar of its cost at 25p a kWh: £1,935 at\n            10 mm², £1,209 at 16 mm², £774 at 25 mm². Above 10 mm² a dashed line marks the 10 mm² cost and the saving\n            is written: £726 over 40 years at 16 mm². Resistances at 20 °C.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file). A kit slider's range is fixed when it is made:\n     mtbf    {min, max, step, value} the MTBF slider in hours (default 50,000 to 500,000 in 10,000 steps, opening 200,000)\n     I       {min, max, step, value} a current slider for the loss view in A (default 5 to 40 in 2.5 A steps, opening 25)\n     units   the power supplies in the 'mtbf' view (default 40)\n     view    the view for every step that does not name one (default 'mtbf')\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     view       'mtbf' | 'paths' | 'loss' (default LESSON.view)\n     mtbf, I    set those sliders on entering the step (left out: kept as they were)\n     units      the power supplies drawn and counted on this step (default LESSON.units: 80 for the \"now you\": 3.5 a year)\n     size       10 | 16 | 25: set the cable size on entering the step (default 10)\n     fail       'none' | 'A' | 'B' | 'shared': set the fail choice on entering the step (default 'none')\n     paths      1 | 2: one path or two (default 2)\n     shared     true: both paths run through one shared switch before they split\n     offers     the fail choice's buttons on this step (default: ['none', 'A', 'B'], with shared ['none', 'A', 'shared'],\n                with one path ['none', 'A'])\n     controls   what Dan may use (two sliders at most): any of 'mtbf', 'I' (sliders), 'fail', 'size' (choices).\n                Default none. A slider whose quantity is asked hides until answered.\n     ask        what the open question asks; its place shows \"?\" and nothing else gives it away (no working line):\n                mtbf: 'fail' (the failures a year; the ticks hide) | 'years' (the MTBF in years) | 'hours' (the hours\n                added up; the failures line hides too)\n                paths: 'load' (whether the load stays on: its status, the arrows and the notes hide)\n                loss: 'R' (a core's resistance, and what follows it) | 'P' (the loss; the glow and the cost hide) |\n                'cost' (the energy and the cost bar) | 'save' (the saving)\n   The figure is cropped to what it draws on each step.\n*/\nconst CANVAS = (function () {\n  // ---- constants: the lesson's example values ----\n  var HY = 8760;                       // hours in a year, 24 × 365\n  var RHO = 0.0172, LEN = 30;          // copper's resistivity in Ω·mm²/m (at 20 °C) and the submain's length in m\n  var HOURS = 2000, PRICE = 0.25, YEARS = 40;   // running hours a year, £ a kWh, the cable's life in years\n\n  var cfg, card, svg, last = null, crop = null, scaleStep = -1, costTop = 2000;\n  var C = {};\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function niceUp(x) { if (!(x > 0)) return 1; var e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return (m <= 1 ? 1 : m <= 1.5 ? 1.5 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 3 ? 3 : m <= 4 ? 4 : m <= 5 ? 5 : m <= 6 ? 6 : m <= 8 ? 8 : 10) * e; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function nf(v, d, keep) { var s = K.fmt(v, { decimals: d == null ? 2 : d }); if (!keep && s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\\.$/, ''); return s; }\n\n  // ---- the models (pure) ----\n  function failuresOf(units, mtbf) { var hrs = units * HY; return { hours: hrs, fails: hrs / mtbf, years: mtbf / HY }; }\n  function lossOf(S, I) {\n    var R = RHO * LEN / S, P = 3 * I * I * R, kWh = P * HOURS * YEARS / 1000;\n    return { R: R, P: P, kWh: kWh, cost: kWh * PRICE };\n  }\n  function pathsOf(n, shared, fail) {\n    var aOk = fail !== 'A' && fail !== 'shared', bOk = n >= 2 && fail !== 'B' && fail !== 'shared';\n    if (!shared && fail === 'shared') { aOk = true; bOk = n >= 2; }\n    return { aOk: aOk, bOk: bOk, on: aOk || bOk };\n  }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function tx(g, x, y, cls, s, anchor) { return add(g, 'text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }, s); }\n  function askTag(g, x, y, w, s, h) {\n    h = h || 26;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 7 });\n    tx(g, x, y + 7, 'q', s || '?', 'middle');\n  }\n  // A line of text ending in a \"?\" tag: the tag sits just after the words.\n  function textAsk(g, x, y, cls, s) {\n    var t = tx(g, x, y, cls, s), w = 0;\n    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }\n    if (!(w > 0)) w = s.length * 8.2;\n    askTag(g, x + w + 30, y - 6, 48);\n  }\n  function arrowR(g, x, y) { add(g, 'path', { class: 'arr', d: 'M' + (x + 8) + ' ' + y + 'l-12 -7v14z' }); }\n  function cross(g, x, y) { add(g, 'path', { class: 'x', d: 'M' + (x - 9) + ' ' + (y - 9) + 'l18 18M' + (x + 9) + ' ' + (y - 9) + 'l-18 18' }); }\n\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function viewOf(s) { var v = s.view || cfg.view; return ['mtbf', 'paths', 'loss'].indexOf(v) >= 0 ? v : 'mtbf'; }\n  function unitsOf(s) { return Math.max(1, Math.round(+(s.units || cfg.units))); }\n\n  // ==== MTBF: failures a year ====\n  function drawMtbf(L, s, p, ask) {\n    var n = unitsOf(s), m = +p.mtbf, f = failuresOf(n, m), cols = n <= 40 ? 10 : 20, rows = Math.ceil(n / cols);\n    var cw = 520 / cols, iw = cols === 10 ? 36 : 18, ih = 18, gy = 40;\n    tx(L.labels, 8, 22, 'th', nf(n, 0) + ' power supplies, each running day and night');\n    for (var k = 0; k < n; k++) {\n      var x = 20 + (k % cols) * cw + (cw - iw) / 2, y = gy + Math.floor(k / cols) * 26;\n      add(L.parts, 'rect', { class: 'unit', x: r1(x), y: y, width: iw, height: ih, rx: 3 });\n      if (iw > 20) add(L.parts, 'path', { class: 'unitl', d: 'M' + r1(x + 8) + ' ' + (y + 9) + 'q4 -6 8 0t8 0' });\n    }\n    // The year's running hours, every unit's added up, cut at every MTBF's worth.\n    var by = gy + rows * 26 + 40, BW = 520, bh = 28, sx = function (h) { return 20 + BW * h / f.hours; };\n    tx(L.labels, 20, by - 10, 'ta', 'running hours in a year, all ' + nf(n, 0) + ' added up');\n    if (ask === 'hours') askTag(L.labels, 510, by - 16, 48);\n    else tx(L.labels, 540, by - 10, 'tb', nf(f.hours, 0) + ' h', 'end');\n    add(L.parts, 'rect', { class: 'bar', x: 20, y: by, width: BW, height: bh });\n    var ticks = Math.floor(f.fails + 1e-9), hideTicks = ask === 'fail' || ask === 'hours', step = BW * m / f.hours;\n    if (!hideTicks) {\n      for (var t = 1; t <= ticks; t++) {\n        var xt = sx(t * m);\n        if (xt > 538) continue;\n        add(L.parts, 'line', { class: 'cut', x1: r1(xt), y1: by, x2: r1(xt), y2: by + bh });\n        add(L.parts, 'line', { class: 'tick', x1: r1(xt), y1: by + bh, x2: r1(xt), y2: by + bh + 8 });\n        if (step >= 22 || t % 2 === 0) tx(L.labels, xt, by + bh + 26, 't', String(t), 'middle');\n      }\n      tx(L.labels, 20, by + bh + 50, 'tm', 'each tick: one failure to expect, every ' + nf(m, 0) + ' h');\n    }\n    // One supply alone, on the same scale.\n    var oy = by + bh + 96;\n    tx(L.labels, 20, oy - 10, 'ta', 'one supply alone: ' + nf(HY, 0) + ' h a year');\n    add(L.back, 'rect', { class: 'barbox', x: 20, y: oy, width: BW, height: 14 });\n    add(L.parts, 'rect', { class: 'bar one', x: 20, y: oy, width: r1(Math.max(2, BW / n)), height: 14 });\n    // The rule worked.\n    var ly = oy + 46;\n    if (ask === 'fail' || ask === 'hours') textAsk(L.labels, 8, ly, 'tb', 'failures a year =');\n    else tx(L.labels, 8, ly, 'tb', 'failures a year = ' + nf(n, 0) + ' × ' + nf(HY, 0) + ' ÷ ' + nf(m, 0) + ' = ' + nf(f.fails, 2, true));\n    if (ask === 'years') textAsk(L.labels, 8, ly + 28, 'tb', 'MTBF in years =');\n    else tx(L.labels, 8, ly + 28, 'tb', 'MTBF in years = ' + nf(m, 0) + ' ÷ ' + nf(HY, 0) + ' = ' + nf(f.years, 1, true));\n    tx(L.labels, 8, ly + 54, 'tm', 'an average over many units, not one unit\\'s lifetime');\n    return nf(n, 0) + ' power supplies running day and night add up ' + nf(f.hours, 0) + ' hours a year. With an MTBF of ' + nf(m, 0) + ' hours, ' +\n      (ask ? 'the asked figure is hidden.' : 'expect ' + nf(f.fails, 2) + ' failures a year. The MTBF is ' + nf(f.years, 1) + ' years of one unit\\'s hours, an average, not a lifetime.');\n  }\n\n  // ==== redundancy: one path or two ====\n  function drawPaths(L, s, p, ask) {\n    var n = +s.paths === 1 ? 1 : 2, shared = !!s.shared && n === 2, fail = p.fail, st = pathsOf(n, shared, fail), hush = ask === 'load';\n    var ym = 130, yA = n === 2 ? 78 : ym, yB = 182, xj = 150, xb = 400;\n    // The supply, and the shared switch when there is one.\n    add(L.back, 'rect', { class: 'boardbox', x: 8, y: ym - 26, width: 78, height: 52, rx: 6 });\n    tx(L.labels, 47, ym + 6, 'tb', 'supply', 'middle');\n    if (shared) {\n      add(L.wires, 'line', { class: 'wire', x1: 86, y1: ym, x2: 100, y2: ym });\n      add(L.wires, 'line', { class: 'wire', x1: 100, y1: ym, x2: 124, y2: ym - 14 });\n      add(L.parts, 'circle', { class: 'term', cx: 100, cy: ym, r: 4 }); add(L.parts, 'circle', { class: 'term', cx: 128, cy: ym, r: 4 });\n      add(L.wires, 'line', { class: 'wire', x1: 132, y1: ym, x2: xj, y2: ym });\n      tx(L.labels, 114, ym + 30, 'tm', 'shared', 'middle');\n      tx(L.labels, 114, ym + 50, 'tm', 'switch', 'middle');\n      if (fail === 'shared') cross(L.marks, 114, ym - 6);\n    } else add(L.wires, 'line', { class: 'wire', x1: 86, y1: ym, x2: xj, y2: ym });\n    // The paths: each a breaker and a cable.\n    var drawPath = function (y, name, ok, failed) {\n      if (y !== ym) { add(L.wires, 'line', { class: 'wire', x1: xj, y1: ym, x2: xj, y2: y }); add(L.wires, 'line', { class: 'wire', x1: xb, y1: y, x2: xb, y2: ym }); }\n      add(L.wires, 'line', { class: 'wire', x1: xj, y1: y, x2: 196, y2: y });\n      add(L.parts, 'rect', { class: 'res', x: 196, y: y - 10, width: 34, height: 20 });\n      add(L.wires, 'line', { class: 'wire', x1: 230, y1: y, x2: xb, y2: y });\n      tx(L.labels, 213, y + (y < ym || n === 1 ? -18 : 34), 'tm', 'breaker', 'middle');\n      tx(L.labels, 316, y + (y < ym || n === 1 ? -12 : 26), 'ta', name, 'middle');\n      if (failed) { cross(L.marks, 316, y); tx(L.labels, 316, y + (y < ym || n === 1 ? 32 : -16), 'tw', 'failed', 'middle'); }\n      if (ok && st.on && !hush) { arrowR(L.marks, 270, y); arrowR(L.marks, 366, y); }\n    };\n    drawPath(yA, n === 2 ? 'cable A' : 'cable', st.aOk, fail === 'A');\n    if (n === 2) {\n      drawPath(yB, 'cable B', st.bOk, fail === 'B');\n      add(L.parts, 'circle', { class: 'node', cx: xj, cy: ym, r: 4 });\n      add(L.parts, 'circle', { class: 'node', cx: xb, cy: ym, r: 4 });\n    }\n    // The board and the load.\n    add(L.wires, 'line', { class: 'wire', x1: xb, y1: ym, x2: 416, y2: ym });\n    add(L.back, 'rect', { class: 'boardbox', x: 416, y: ym - 24, width: 56, height: 48, rx: 6 });\n    tx(L.labels, 444, ym + 6, 'tm', 'board', 'middle');\n    add(L.wires, 'line', { class: 'wire', x1: 472, y1: ym, x2: 494, y2: ym });\n    add(L.parts, 'circle', { class: 'motor' + (!st.on && !hush ? ' off' : ''), cx: 520, cy: ym, r: 24 });\n    tx(L.labels, 520, ym + 7, 'tt', 'M', 'middle');\n    if (hush) askTag(L.labels, 520, ym + 46, 48);\n    else tx(L.labels, 520, ym + 52, st.on ? 'tb' : 'tw', st.on ? 'load on' : 'load off', 'middle');\n    // What it shows.\n    var ny = (n === 2 ? yB : ym) + 62;\n    if (!hush) {\n      tx(L.labels, 8, ny, 'ta', n === 2 ? 'the load needs 1 path and has 2: N + 1' : 'one path: any part that fails stops the load');\n      if (shared) tx(L.labels, 8, ny + 26, fail === 'shared' ? 'tw' : 'tm', 'the shared switch is a single point of failure');\n    }\n    return (n === 2 ? 'A supply feeds a board by two paths, each a breaker and a cable' + (shared ? ', both through one shared switch' : '') : 'A supply feeds a board by one path, a breaker and a cable') +\n      '; the board feeds a motor. ' + (fail === 'none' ? 'Nothing has failed.' : (fail === 'shared' ? 'The shared switch' : 'Cable ' + fail) + ' has failed.') + (hush ? ' Whether the load stays on is the question.' : st.on ? ' The load stays on.' : ' The load is off.');\n  }\n\n  // ==== a cable's lifetime loss ====\n  function drawLoss(L, s, p, ask) {\n    var Sz = +p.size || 10, I = +p.I, o = lossOf(Sz, I), base = lossOf(10, I), hideP = /^(R|P)$/.test(ask), hideCost = /^(R|P|cost)$/.test(ask);\n    var ys = [62, 104, 146], x0 = 64, x1 = 468, th = 3 * Math.sqrt(Sz), top = lossOf(10, cfg.Imax).P / 3;\n    tx(L.labels, 8, 22, 'th', 'workshop submain: 30 m, three line cores, ' + nf(I, 1) + ' A each');\n    ys.forEach(function (y, k) {\n      if (!hideP) { var g = 4 + 12 * Math.min(1, (o.P / 3) / top); add(L.back, 'rect', { class: 'glow', x: x0 - 4, y: r1(y - th / 2 - g), width: x1 - x0 + 8, height: r1(th + 2 * g), rx: 8, 'fill-opacity': r1(0.35 + 0.65 * Math.min(1, (o.P / 3) / top)) / 1 }); }\n      add(L.parts, 'rect', { class: 'core', x: x0, y: r1(y - th / 2), width: x1 - x0, height: r1(th), rx: r1(th / 2) });\n      tx(L.labels, x0 - 14, y + 6, 'tb', 'L' + (k + 1), 'end');\n      arrowR(L.marks, x1 + 22, y);\n      if (k === 0) tx(L.labels, x1 + 36, y + 6, 'tn', nf(I, 1) + ' A');\n    });\n    add(L.back, 'line', { class: 'dim', x1: x0, y1: 184, x2: x1, y2: 184 });\n    add(L.back, 'line', { class: 'dim', x1: x0, y1: 177, x2: x0, y2: 191 });\n    add(L.back, 'line', { class: 'dim', x1: x1, y1: 177, x2: x1, y2: 191 });\n    tx(L.labels, (x0 + x1) / 2 - 60, 206, 'tm', '30 m', 'middle');\n    tx(L.labels, (x0 + x1) / 2 + 60, 206, 'tm', nf(Sz, 0) + ' mm² each', 'middle');\n    // The rule worked.\n    var y1 = 240, y2 = 268;\n    if (ask === 'R') textAsk(L.labels, 8, y1, 'tb', 'R = ρ × L ÷ A =');\n    else tx(L.labels, 8, y1, 'tb', 'R = ρ × L ÷ A = ' + RHO + ' × ' + LEN + ' ÷ ' + nf(Sz, 0) + ' = ' + nf(o.R, 4) + ' Ω a core');\n    if (ask === 'R') tx(L.labels, 8, y2, 'tm', 'P = 3 × I² × R, worked once you answer');\n    else if (hideP) textAsk(L.labels, 8, y2, 'tb', 'P = 3 × I² × R =');\n    else tx(L.labels, 8, y2, 'tb', 'P = 3 × I² × R = 3 × ' + nf(I, 1) + '² × ' + nf(o.R, 4) + ' = ' + nf(o.P, 2) + ' W');\n    // Its cost over the cable's life.\n    var cy = 310, BW = 420, sc = function (v) { return BW * Math.min(v, costTop) / costTop; };\n    tx(L.labels, 8, cy - 12, 'ta', 'over ' + YEARS + ' years at ' + nf(HOURS, 0) + ' h a year, 25p a kWh:');\n    if (hideCost) {\n      add(L.back, 'rect', { class: 'slot', x: 20, y: cy, width: BW, height: 26 });\n      if (ask === 'cost') askTag(L.labels, 20 + BW / 2, cy + 13, 48);\n    } else {\n      add(L.parts, 'rect', { class: 'bar', x: 20, y: cy, width: r1(Math.max(2, sc(o.cost))), height: 26 });\n      tx(L.labels, 28 + sc(o.cost), cy + 19, 'tb', '£' + nf(o.cost, 0));\n      if (Sz !== 10) {\n        add(L.marks, 'line', { class: 'ref', x1: r1(20 + sc(base.cost)), y1: cy - 4, x2: r1(20 + sc(base.cost)), y2: cy + 34 });\n        var xr = 20 + sc(base.cost);\n        tx(L.labels, xr > 200 ? xr - 6 : xr + 6, cy + 52, 'tm', '10 mm²: £' + nf(base.cost, 0), xr > 200 ? 'end' : 'start');\n      }\n    }\n    var ey = cy + (Sz !== 10 && !hideCost ? 80 : 56);\n    if (hideCost) tx(L.labels, 8, ey, 'tm', 'energy and cost shown once you answer');\n    else tx(L.labels, 8, ey, 't', nf(o.P, 2) + ' W × ' + nf(HOURS, 0) + ' h × ' + YEARS + ' ÷ 1,000 = ' + nf(o.kWh, 0) + ' kWh, at £0.25 a kWh');\n    if (Sz !== 10 && !hideCost) {\n      if (ask === 'save') textAsk(L.labels, 8, ey + 28, 'tb', 'it saves, against 10 mm²:');\n      else tx(L.labels, 8, ey + 28, 'tb', 'it saves £' + nf(base.cost - o.cost, 0) + ' over ' + YEARS + ' years against 10 mm²');\n    }\n    return 'Three line cores of ' + nf(Sz, 0) + ' mm², 30 m long, each carrying ' + nf(I, 1) + ' A and warming with its loss. ' +\n      (ask ? 'The asked figure is hidden.' : 'Each core is ' + nf(o.R, 4) + ' ohms, so the three lose ' + nf(o.P, 2) + ' watts, which costs £' + nf(o.cost, 0) + ' over 40 years.');\n  }\n\n  // ---- drawing ----\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, s = S(), ask = askOf(), v = viewOf(s);\n    if (card.index() !== scaleStep) {   // the cost bar's scale: this step's dearest case\n      scaleStep = card.index();\n      var want = s.controls || [];\n      costTop = niceUp(lossOf(10, want.indexOf('I') >= 0 ? cfg.I.max : +p.I).cost);\n    }\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var root = add(svg, 'g', {});\n    var L = { back: add(root, 'g', {}), wires: add(root, 'g', {}), parts: add(root, 'g', {}), marks: add(root, 'g', {}), labels: add(root, 'g', {}) };\n    var words = v === 'paths' ? drawPaths(L, s, p, ask) : v === 'loss' ? drawLoss(L, s, p, ask) : drawMtbf(L, s, p, ask);\n    svg.setAttribute('aria-label', words);\n    var b = null;\n    try { b = root.getBBox(); } catch (e) { b = null; }\n    if (!b || b.height < 20) { svg.setAttribute('viewBox', '0 0 560 420'); return; }\n    var y0 = Math.floor(Math.min(0, b.y - 6)), y1 = Math.ceil(b.y + b.height + 10);\n    if (crop) { y0 = Math.min(y0, crop[0]); y1 = Math.max(y1, crop[1]); }\n    crop = [y0, y1];\n    svg.setAttribute('viewBox', '0 ' + y0 + ' 560 ' + (y1 - y0));\n  }\n\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), want = s.controls || [], has = function (k) { return want.indexOf(k) >= 0; };\n    vis(C.mtbf, has('mtbf'));\n    vis(C.I, has('I'));\n    vis(C.fail, has('fail'));\n    vis(C.size, has('size'));\n    var n = +s.paths === 1 ? 1 : 2, shared = !!s.shared && n === 2;\n    var offers = Array.isArray(s.offers) ? s.offers : n === 1 ? ['none', 'A'] : shared ? ['none', 'A', 'shared'] : ['none', 'A', 'B'];\n    if (C.fail) C.fail.el.querySelectorAll('button').forEach(function (b, k) { b.style.display = offers.indexOf(['none', 'A', 'B', 'shared'][k]) >= 0 ? '' : 'none'; });\n    card.readouts.style.display = 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      mtbf: deep({ min: 50000, max: 500000, step: 10000, value: 200000 }, lesson.mtbf),\n      I: deep({ min: 5, max: 40, step: 2.5, value: 25 }, lesson.I),\n      units: lesson.units || 40,\n      view: lesson.view || 'mtbf',\n    };\n    cfg.Imax = cfg.I.max;\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 420', width: '100%', role: 'img', 'aria-label': 'Reliability, redundancy and a cable\\'s lifetime loss' });\n    card.fig.appendChild(svg);\n    var into = card.controls;\n    C.mtbf = K.control({ id: 'mtbf', label: 'MTBF', min: cfg.mtbf.min, max: cfg.mtbf.max, step: cfg.mtbf.step, value: cfg.mtbf.value, fmt: function (v) { return K.fmt(v, { decimals: 0 }) + ' h'; }, into: into });\n    C.I = K.control({ id: 'I', label: 'Current in each line', min: cfg.I.min, max: cfg.I.max, step: cfg.I.step, value: cfg.I.value, unit: 'A', into: into });\n    C.fail = K.choice({ id: 'fail', label: 'Fail', options: [{ value: 'none', label: 'Nothing' }, { value: 'A', label: 'Path A' }, { value: 'B', label: 'Path B' }, { value: 'shared', label: 'Shared switch' }], value: 'none', into: into });\n    C.size = K.choice({ id: 'size', label: 'Cable size', options: [{ value: 10, label: '10 mm²' }, { value: 16, label: '16 mm²' }, { value: 25, label: '25 mm²' }], value: 10, into: into });\n    K.model(function (p) { var f = failuresOf(cfg.units, +p.mtbf), o = lossOf(+p.size || 10, +p.I); return { fails: f.fails, years: f.years, loss: o.P, cost: o.cost }; });\n    K.update(function (p, o) { last = { p: p, o: o }; arrange(); draw(); });\n\n    // Known answers, worked by hand.\n    K.check('40 supplies running day and night add up 40 × 8,760 = 350,400 h a year; at an MTBF of 200,000 h that is 1.75 failures a year (80 supplies: 3.5); 200,000 ÷ 8,760 = 22.8 years', function () {\n      var a = failuresOf(40, 200000), b = failuresOf(80, 200000);\n      return a.hours === 350400 && K.near(a.fails, 1.752, 1e-9) && K.near(b.fails, 3.504, 1e-9) && K.near(a.years, 22.83, 0.005);\n    });\n    K.check('Ten times the MTBF means a tenth of the failures: 500,000 h gives 0.70 a year, 50,000 h gives 7.0', function () {\n      return K.near(failuresOf(40, 500000).fails, 0.7008, 1e-9) && K.near(failuresOf(40, 50000).fails, 7.008, 1e-9);\n    });\n    K.check('The submain\\'s loss: 0.0172 × 30 ÷ 10 = 0.0516 Ω a core, 3 × 25² × 0.0516 = 96.75 W; 16 mm² loses ten sixteenths, 60.5 W; 25 mm² 38.7 W; half the current, a quarter of the loss', function () {\n      var a = lossOf(10, 25), b = lossOf(16, 25), c2 = lossOf(25, 25);\n      return K.near(a.R, 0.0516, 1e-12) && K.near(a.P, 96.75, 1e-9) && K.near(b.P, 60.47, 0.005) && K.near(b.P / a.P, 0.625, 1e-12) && K.near(c2.P, 38.7, 1e-9) && K.near(lossOf(10, 12.5).P, a.P / 4, 1e-9);\n    });\n    K.check('Over 40 years at 2,000 h a year and 25p a kWh: £1,935 at 10 mm², £1,209 at 16 mm², so 16 mm² saves about £726', function () {\n      var a = lossOf(10, 25), b = lossOf(16, 25);\n      return K.near(a.kWh, 7740, 1e-9) && K.near(a.cost, 1935, 1e-9) && K.near(b.cost, 1209.4, 0.05) && K.near(a.cost - b.cost, 725.6, 0.05);\n    });\n    K.check('Two paths keep the load on when one fails; one path, or a shared switch that fails, puts it off', function () {\n      return pathsOf(2, false, 'A').on && pathsOf(2, false, 'B').on && !pathsOf(1, false, 'A').on && !pathsOf(2, true, 'shared').on && pathsOf(2, true, 'A').on && pathsOf(2, false, 'none').on;\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.mtbf) return;\n    if (state.mtbf != null) C.mtbf.set(state.mtbf, true);\n    if (state.I != null) C.I.set(state.I, true);\n    C.fail.set(['none', 'A', 'B', 'shared'].indexOf(state.fail) >= 0 ? state.fail : 'none', true);\n    C.size.set([10, 16, 25].indexOf(+state.size) >= 0 ? +state.size : 10, true);\n    crop = null; scaleStep = -1;\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: reliability\n// Lesson i5, Designing for reliability. Three views of the reliability canvas: 'mtbf' (40 supplies running day and\n// night; failures a year = units × 8,760 ÷ MTBF), 'paths' (one path or N + 1, a Fail choice, a shared switch) and\n// 'loss' (the workshop submain's three 30 m cores at 25 A; R = ρ × L ÷ A, P = 3 × I² × R, 40 years at 2,000 h and 25p\n// a kWh). Both rules are worked as numbered steps, never as triangles. The panel works 40 supplies (1.75 a year), its\n// \"now you\" is 80 supplies at 200,000 h (3.5), and it works the loss at 25 A (96.75 W) and the £726 saving. So the\n// card's own questions use other cases: 80 supplies at 250,000 h (2.8 a year), the shared switch, 20 A on a quieter day\n// (3 × 20² × 0.0516 = 61.9 W) and an example extra cost of £900 against the £726 saving. Maintainability (part 4) is\n// not drawn: its words sit beside the paths view, with path B carrying the load while path A is put right. The\n// current slider runs 20 A to 32.5 A, the workshop's peak: below about 20 A the cost bar's label meets the 10 mm² line.\n// Fixes after review: step 1 says what the 40 supplies are; \"N + 1\" is written with non-breaking spaces so it never\n// splits; step 8 names the 30 m and 10 mm²; step 10 (and the canvas's energy line) shows the ÷ 1,000 from Wh to kWh.\nconst LESSON = { view: 'mtbf', units: 40, mtbf: { min: 50000, max: 500000, step: 10000, value: 200000 }, I: { min: 20, max: 32.5, step: 2.5, value: 25 } };\nconst STEPS = [\n  { name: 'Will it keep running?', mode: 'explore', section: 1,\n    text: 'Will a board keep a workshop running all year? Nobody can promise that. You can only say how likely it is: its [[reliability]].\\n\\nData sheets do not give that chance. They give an [[MTBF]]: the mean time between failures. Say a building has 40 power supplies, running day and night. The bar adds up their running hours for a year. Each tick is one failure to expect. Slide the MTBF.',\n    read: 'Will a board keep a workshop running all year? Nobody can promise that. You can only say how likely it is: its [[reliability]].\\n\\nData sheets do not give that chance. They give an [[MTBF]]: the mean time between failures. Say a building has 40 power supplies, running day and night. The bar adds up their running hours for a year. Each tick is one failure to expect. A longer MTBF means fewer ticks.',\n    state: { view: 'mtbf', units: 40, mtbf: 200000, controls: ['mtbf'] },\n    foot: 'The rule holds in the middle of a part\\'s life, while failures come at a steady rate.' },\n\n  { name: 'Failures in a year', mode: 'explore', section: 2,\n    text: 'So how many of the 40 supplies fail in a year? The rule: failures = total running hours ÷ MTBF.\\n1. Find the hours in a year: 24 × 365 = 8,760 h.\\n2. Add up all 40: 40 × 8,760 = 350,400 h.\\n3. Divide by the MTBF: failures = 350,400 ÷ 200,000.\\n4. So failures = **1.75 a year**.\\nSo keep a spare on the shelf.',\n    state: { view: 'mtbf', units: 40, mtbf: 200000 },\n    foot: '200,000 h is 22.8 years. That is an average over many units, not how long one lasts.' },\n\n  { name: 'Now you: 80 supplies', mode: 'quiz', section: 2,\n    task: 'Now 80 supplies run day and night. Their MTBF is 250,000 h, about 28.5 years. How many failures should you expect each year?',\n    answer: { value: 2.8, unit: '', decimals: 1, slips: [\n      { value: 0, why: 'That reads 28.5 years as how long each supply lasts. MTBF is an average over many units, not a lifetime. Eighty supplies add up their hours fast, so some fail every year.' },\n      { value: 1.4, why: 'That counts 40 supplies, not 80. Add up all 80: 80 × 8,760 = 700,800 hours a year.' },\n      { value: 3.5, why: 'That uses an MTBF of 200,000 h. These supplies are better, so divide by 250,000.' },\n      { value: 0.36, why: 'That divides the wrong way round: MTBF ÷ hours. The rule is total running hours ÷ MTBF.' },\n      { value: 28.5, why: 'That is the MTBF in years, 250,000 ÷ 8,760. The question asks for failures a year: total running hours ÷ MTBF.' },\n    ] },\n    hint: 'Add up the hours first: 80 × 8,760. Then divide by the MTBF, 250,000.',\n    why: '1. Add up the hours: 80 × 8,760 = 700,800 h.\\n2. Divide by the MTBF: failures = 700,800 ÷ 250,000.\\n3. So failures = **2.8 a year**.\\nSo even with 28.5 years on the data sheet, expect about three failures a year.',\n    state: { view: 'mtbf', units: 80, mtbf: 250000, ask: 'hours' },\n    foot: 'Reading an MTBF in years as a service life is a common mistake.' },\n\n  { name: 'A second path', mode: 'explore', section: 3,\n    text: 'What keeps a load running when a part fails? With one path, any one failure stops it. Add a second path, and one covers for the other. That is [[redundancy]].\\n\\nFail either path. The other carries the load. The load needs 1 path and has 2. N is the number of paths it needs, so this is N\\u00a0+\\u00a01.',\n    read: 'What keeps a load running when a part fails? With one path, any one failure stops it. Add a second path, and one covers for the other. That is [[redundancy]].\\n\\nIf either path fails, the other carries the load. The load needs 1 path and has 2. N is the number of paths it needs, so this is N\\u00a0+\\u00a01.',\n    still: { fail: 'A' },\n    state: { view: 'paths', paths: 2, fail: 'none', controls: ['fail'] },\n    foot: 'Remember the duty and standby pumps? One does the job, and the other covers a failure.' },\n\n  { name: 'A shared switch', mode: 'quiz', section: 3,\n    task: 'Now both paths run through one shared switch before they split. That switch fails. Does the load stay on?',\n    options: [\n      { label: 'No: both paths need that switch', right: true, why: 'Right. Both paths start at that one switch. When it fails, neither path gets supply, so the load goes off.' },\n      { label: 'Yes: path B takes over the load', why: 'Path B would take over if only path A failed. But path B starts at the same switch as path A. When the switch fails, path B has no supply either.' },\n      { label: 'Partly: only path A goes off', why: 'The switch sits before the two paths split, so it feeds both of them. When it fails, path A and path B both lose supply.' },\n    ],\n    why: '1. Both paths start at the shared switch.\\n2. When it fails, neither path gets any supply.\\n3. So **the load goes off**. A part whose failure stops everything is a [[single point of failure]].',\n    state: { view: 'paths', paths: 2, shared: true, fail: 'shared', ask: 'load' },\n    foot: 'An N\\u00a0+\\u00a01 check can show up a single point of failure like this one.' },\n\n  { name: 'Easy to put right', mode: 'explore', section: 4,\n    text: 'When something does fail, how fast can you fix it? That is [[maintainability]]. You decide much of it when you design.\\n\\nLeave room to reach the kit. Fit an isolator for each part you might work on. Add clear labels, and choose spares you can get. Here, path B keeps the load on while you fix path A.',\n    state: { view: 'paths', paths: 2, fail: 'A' },\n    foot: 'A local isolator beside the workshop\\'s compressor lets you lock it off right there. The lights and sockets stay on.' },\n\n  { name: 'Lost watts', mode: 'explore', section: 5,\n    text: 'Why fit a cable bigger than the sums ask for? Every cable wastes some energy as heat, every hour it carries current. Here the workshop submain\\'s three line cores each carry 25 A.\\n\\nPick a bigger size. The glow fades and the cost bar shrinks. Double the area, and the resistance halves.',\n    read: 'Why fit a cable bigger than the sums ask for? Every cable wastes some energy as heat, every hour it carries current. Here the workshop submain\\'s three line cores each carry 25 A.\\n\\nA bigger size glows less, and its cost bar is shorter. Double the area, and the resistance halves.',\n    still: { size: 16 },\n    state: { view: 'loss', size: 10, I: 25, controls: ['size'] },\n    foot: '25 A is the current in each line on a typical day, below the 32.5 A peak.' },\n\n  { name: 'Work out the loss', mode: 'explore', section: 5,\n    text: 'Each core loses power as heat: its current squared times its resistance, I²R. With the three lines balanced, the neutral carries almost nothing. So only the three line cores lose power: `P = 3 × I² × R`.\\n1. One core is 30 m of 10 mm² copper: R = ρ × L ÷ A = 0.0172 × 30 ÷ 10 = 0.0516 Ω.\\n2. Put it in: P = 3 × 25² × 0.0516.\\n3. Square the current: P = 3 × 625 × 0.0516.\\n4. Multiply: P = **96.75 W**.',\n    state: { view: 'loss', size: 10, I: 25 },\n    foot: 'ρ is copper\\'s resistivity, 0.0172 Ω·mm²/m at 20 °C. A loaded cable runs warmer, so it loses a little more.' },\n\n  { name: 'Now you: a quieter day', mode: 'quiz', section: 5,\n    task: 'On a quieter day, each line carries 20 A. What do the three 10 mm² cores lose?',\n    answer: { value: 61.9, unit: 'W', decimals: 1, slips: [\n      { value: 96.75, why: 'That is the loss at 25 A. Put 20 A in the rule: P = 3 × 20² × 0.0516.' },\n      { value: 20.64, why: 'That is one core: 20² × 0.0516. Three cores carry current, so multiply by 3.' },\n      { value: 3.1, why: 'That leaves the current unsquared: 3 × 20 × 0.0516. The loss goes with the current squared: 20² = 400.' },\n      { value: 77.4, why: 'That scales 96.75 W by 20 ÷ 25. The loss goes with the square of the current, so it falls faster than the current.' },\n    ] },\n    hint: 'One core is still 0.0516 Ω. So P = 3 × 20² × 0.0516.',\n    why: '1. One core is still 0.0516 Ω.\\n2. Put it in: P = 3 × 20² × 0.0516.\\n3. Square the current: P = 3 × 400 × 0.0516.\\n4. Multiply: P = **61.9 W**.',\n    state: { view: 'loss', size: 10, I: 20, ask: 'P' },\n    foot: 'A real workshop\\'s current rises and falls, and the loss follows its square.' },\n\n  { name: 'What the bigger cable saves', mode: 'explore', section: 6,\n    text: 'Is the bigger cable worth the extra copper? Price its loss over its life: 2,000 hours a year for 40 years, at 25p a kWh.\\n1. At 10 mm²: 96.75 W × 2,000 h × 40 ÷ 1,000 = 7,740 kWh. The ÷ 1,000 turns watt-hours into kWh. At £0.25 a kWh, that is £1,935.\\n2. At 16 mm², the loss is 60.47 W. The same sum gives £1,209.\\n3. Take one from the other: £1,935 − £1,209 = **£726** saved.',\n    state: { view: 'loss', size: 16, I: 25 },\n    foot: '40 years is typical for an underground power cable. 2,000 hours and 25p are example values.' },\n\n  { name: 'The lowest total', mode: 'synthesise', section: 6,\n    text: 'Put it together. Drag the current: the loss grows with its square. Pick each size and watch the cost bar.\\n\\nThe rule: choose the size with the lowest total. That is the cost to buy and fit it, plus the cost of its losses over its life.',\n    read: 'Put it together. The loss grows with the square of the current. A bigger size makes the cost bar shorter.\\n\\nThe rule: choose the size with the lowest total. That is the cost to buy and fit it, plus the cost of its losses over its life.',\n    still: { size: 16 },\n    state: { view: 'loss', size: 16, I: 25, controls: ['I', 'size'] },\n    foot: 'A bigger size also needs bigger glands, trays and enclosures. Count those in its cost.' },\n\n  { name: 'Last one: is it worth it?', mode: 'quiz', section: 6,\n    task: 'Going up to 16 mm² costs £900 more to buy and fit, with its bigger glands and trays. Over 40 years, is it worth it?',\n    options: [\n      { label: 'No: it costs £174 more than it saves', right: true, why: 'Right. It saves £726 in losses but costs £900 more. So its total is £174 higher, and 10 mm² wins here.' },\n      { label: 'Yes: a bigger cable always pays', why: 'A bigger cable pays only when its losses save more than it costs extra. Here it saves £726 but costs £900 more. So the smaller cable wins this time.' },\n      { label: 'Yes: it saves £1,209 in losses', why: 'That is what the 16 mm² loss itself costs over 40 years. The saving is the difference: £1,935 − £1,209 = £726. That is less than the £900 extra.' },\n    ],\n    why: '1. The saving: £1,935 − £1,209 = £726 over 40 years.\\n2. The extra cost: £900.\\n3. £900 − £726 = £174, so **it costs £174 more overall**. The size with the lowest total wins: here, 10 mm².',\n    state: { view: 'loss', size: 16, I: 25, ask: 'save' },\n    foot: 'The £900 extra cost is an example figure.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Failures, spares and lost watts",
+  "brief": "The one thing you should see is the submain's loss falling by over a third when you step it up to 16 mm².",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "40 supplies running day and night add up 40 × 8,760 = 350,400 h a year; at an MTBF of 200,000 h that is 1.75 failures a year (80 supplies: 3.5); 200,000 ÷ 8,760 = 22.8 years",
+     "ok": true
+    },
+    {
+     "label": "Ten times the MTBF means a tenth of the failures: 500,000 h gives 0.70 a year, 50,000 h gives 7.0",
+     "ok": true
+    },
+    {
+     "label": "The submain's loss: 0.0172 × 30 ÷ 10 = 0.0516 Ω a core, 3 × 25² × 0.0516 = 96.75 W; 16 mm² loses ten sixteenths, 60.5 W; 25 mm² 38.7 W; half the current, a quarter of the loss",
+     "ok": true
+    },
+    {
+     "label": "Over 40 years at 2,000 h a year and 25p a kWh: £1,935 at 10 mm², £1,209 at 16 mm², so 16 mm² saves about £726",
+     "ok": true
+    },
+    {
+     "label": "Two paths keep the load on when one fails; one path, or a shared switch that fails, puts it off",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "mtbf",
+    "I",
+    "fail",
+    "size"
+   ],
+   "readouts": [],
+   "outputs": [
+    "fails",
+    "years",
+    "loss",
+    "cost"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Will it keep running?",
+      "Failures in a year",
+      "Now you: 80 supplies",
+      "A second path",
+      "A shared switch",
+      "Easy to put right",
+      "Lost watts",
+      "Work out the loss",
+      "Now you: a quieter day",
+      "What the bigger cable saves",
+      "The lowest total",
+      "Last one: is it worth it?"
+     ],
+     "value": 0
+    },
+    {
+     "id": "mtbf",
+     "kind": "control",
+     "label": "MTBF",
+     "min": 50000,
+     "max": 500000,
+     "step": 10000,
+     "log": false,
+     "value": 200000,
+     "shown": true
+    },
+    {
+     "id": "I",
+     "kind": "control",
+     "label": "Current in each line",
+     "min": 20,
+     "max": 32.5,
+     "step": 2.5,
+     "log": false,
+     "value": 25,
+     "shown": false
+    },
+    {
+     "id": "fail",
+     "kind": "choice",
+     "label": "Fail",
+     "options": [
+      "none",
+      "A",
+      "B",
+      "shared"
+     ],
+     "labels": [
+      "Nothing",
+      "Path A",
+      "Path B",
+      "Shared switch"
+     ],
+     "value": "none",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "size",
+     "kind": "choice",
+     "label": "Cable size",
+     "options": [
+      10,
+      16,
+      25
+     ],
+     "labels": [
+      "10 mm²",
+      "16 mm²",
+      "25 mm²"
+     ],
+     "value": 10,
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [],
+   "answers": [
+    {
+     "id": "kc3",
+     "answer": 2.8,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc9",
+     "answer": 61.9,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 4
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:48:34.280Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "The MTBF count rule holds only while failures come at a steady rate; resistivity varies with temperature, so 0.0172 needs 'at 20 °C'; 'falls in step with area' reads backwards; 'can reveal' became 'shows'; an isolator alone does not make work safe."
+   },
+   {
+    "path": "practice.text",
+    "problem": "Three failures is a very small sample, so an MTBF worked from them is a rough estimate, not a figure to 'expect' with confidence."
+   }
+  ],
+  "notes": [
+   {
+    "path": "practice.text",
+    "problem": "The rule of thumb that the buying cost and lifetime loss cost come out about equal at the best size is quoted faithfully, but strictly it is the size-dependent parts of the cost that balance; fixed installation costs do not. Left as sourced."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "The picture describes an MTBF slider, a Fail switch and a Cable size switch, but the frozen controls list holds only the stepper; the canvas builder needs to know these are in-picture toggles on given steps."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

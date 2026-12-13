@@ -1,0 +1,373 @@
+TASK: repair-interactive
+
+The interactive below, written for Dan's learning app, failed its automatic checks. Fix every problem listed and return the complete corrected body. Keep what already works.
+
+## The idea
+Topic: Engineering mathematics for electrical work
+Idea: Fourier series and harmonics (Any repeating wave is a sum of sine waves at whole-number multiples of its frequency, and the unwanted ones are what total harmonic distortion measures.)
+Kind: quantity
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the sum squaring up, and the THD climbing from 0% to 41.4%, as you add the odd harmonics up to the 7th.
+Title (the app shows it above the frame, so do not repeat it): Build a wave from harmonics
+The rule (the app shows it just above the frame, under "What you're looking at"): A short lesson in twelve steps on one picture, with Back and Next.
+
+The graph shows one cycle of a 50 Hz wave, which takes 20 ms. Thin lines show each harmonic on its own, the newest in teal. A thick line shows their sum. On most steps a dashed outline shows the square wave they build towards, of height 1. A key above the graph names the lines and gives the newest harmonic's frequency.
+
+On two steps the Highest harmonic slider runs over the odd numbers from 1 to 15. On the others the highest harmonic is set for you. Every odd harmonic up to it is added, at the fundamental's size divided by its number. So the 3rd, at 150 Hz, is a third the size. The 5th, at 250 Hz, is a fifth. The fundamental peaks at 4 ÷ π, about 1.27, so the sum fits a square of height 1.
+
+On some steps bars under the graph give each harmonic's size as a share of the fundamental: 33.3% for the 3rd, 20% for the 5th, 14.3% for the 7th and 11.1% for the 9th. On one step a dashed teal copy of the second half of the cycle, flipped upside down, lies on the first half. With odd harmonics only, it matches exactly.
+
+On one step a 2nd harmonic is added instead, at half the fundamental's size. The flipped second half no longer matches the first half, so it can no longer be a square wave.
+
+On the THD steps a line under the graph works the THD out. It squares each harmonic's size, adds them, takes the root, and divides by the fundamental's size. With only the fundamental it is a pure sine, and THD is 0%. Up to the 3rd, THD is 33.3%, and the top dips in the middle. Up to the 5th it is 38.9%, and up to the 7th 41.4%. Up to the 9th it is 42.9%, and up to the 15th 45.0%. Each new harmonic adds less, because each is smaller. A perfect square wave would reach about 48.3%.
+
+One step is a sketch, with no numbers, of a drive's front end. It shows the supply voltage, the level the drive's capacitor holds near each peak, and the current flowing only in short pulses near each peak.
+
+On the drive steps, the graph shows a drive's supply current over one 60 Hz cycle, 16.7 ms. It is a 20 A fundamental plus the 5th harmonic, at 300 Hz, and the 7th, at 420 Hz, all RMS. On some steps, under it, the 5th and the 7th are drawn at right angles, and the harmonics together are the slope between them. Bars compare the fundamental, the harmonics together, and the two added straight, which is wrong. A readout gives the THD. On the last step two sliders set the 5th and the 7th, from 0 A to 10 A in steps of 1 A. They open on 4 A and 3 A: 5 A together, and THD 25%. At 6 A and 4 A it reads 36.1%, and at 8 A and 6 A, 50%.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The waves are drawn perfect. The sum shows ripples and a small overshoot at each jump. More harmonics make the ripples finer, but the overshoot stays at about 9% of the jump. A true square wave needs harmonics far beyond the 15th. Every harmonic here starts lined up with the fundamental. Real harmonics can be shifted along, which changes the shape but not the THD. The drive's current is built from three parts only. A real drive's current also holds the 11th, 13th and higher. The drive's front end is a sketch, not a measurement.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Step, from 0 to 11 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Step (the stepper): 0 (control)
+- UK supply frequency, in Hz: 50 (constant)
+- Supply frequency on many ships, in Hz: 60 (constant)
+- One cycle at 50 Hz, in ms: 20 (computed)
+- 3rd harmonic on 50 Hz, in Hz: 150 (computed)
+- 5th harmonic on 50 Hz, in Hz: 250 (computed)
+- 5th harmonic on 60 Hz, in Hz: 300 (computed)
+- 7th harmonic on 60 Hz, in Hz: 420 (computed)
+- Square wave's height, as drawn: 1 (assumed)
+- Fundamental's peak for a square of height 1 (4 ÷ π): 1.27 (constant, source [1])
+- 3rd harmonic's size, share of fundamental, in %: 33.3 (computed)
+- 5th harmonic's size, share of fundamental, in %: 20 (computed)
+- 7th harmonic's size, share of fundamental, about, in %: 14.3 (computed)
+- Highest harmonic slider, lowest: 1 (control)
+- Highest harmonic slider, highest: 15 (assumed)
+- Highest harmonic slider step: 2 (assumed)
+- 3rd's size squared: 0.111 (computed)
+- 5th's size squared: 0.04 (computed)
+- 7th's size squared: 0.02 (computed)
+- Sum of squares, 3rd and 5th: 0.151 (computed)
+- Sum of squares, 3rd to 7th: 0.171 (computed)
+- THD with the fundamental only, in %: 0 (computed)
+- THD up to the 3rd, in %: 33.3 (computed)
+- THD up to the 5th, in %: 38.9 (computed)
+- THD up to the 7th, in %: 41.4 (computed)
+- THD up to the 15th, in %: 45 (computed)
+- THD of a perfect square wave, about, in %: 48.3 (computed)
+- 2nd harmonic's size on its step, share of fundamental: 0.5 (assumed)
+- Overshoot at each jump, about, % of the jump: 9 (constant)
+- Six-pulse drive harmonics: lowest orders: 5, 7, 11, 13 (constant, source [2])
+- Drive example: supply voltage, in volts: 440 (assumed)
+- Drive example: fundamental current, in amps: 20 (assumed)
+- Drive example: 5th harmonic current, opening, in amps: 4 (control)
+- Drive example: 7th harmonic current, opening, in amps: 3 (control)
+- Harmonic sliders, lowest, in amps: 0 (assumed)
+- Harmonic sliders, highest, in amps: 10 (assumed)
+- Harmonic sliders step, in amps: 1 (assumed)
+- Drive example: harmonics' RMS together, in amps: 5 (computed)
+- Drive example: THD, in %: 25 (computed)
+- Drive example: harmonics added straight, in amps: 7 (computed)
+- Drive example: THD if added straight, in %: 35 (computed)
+- Now you: harmonics' RMS at 8 A and 6 A, in amps: 10 (computed)
+- Now you: THD at 8 A and 6 A, in %: 50 (computed)
+- Practice: fundamental current, in amps: 50 (assumed)
+- Practice: 5th harmonic current, in amps: 12 (assumed)
+- Practice: 7th harmonic current, in amps: 9 (assumed)
+- Practice: harmonics' RMS together, in amps: 15 (computed)
+- Practice: THD, in %: 30 (computed)
+- Practice: total RMS current, about, in amps: 52.2 (computed)
+- Practice: harmonics over total current, about, in %: 28.7 (computed)
+- 7th harmonic on 50 Hz, in Hz: 350 (computed)
+- 9th harmonic on 50 Hz, in Hz: 450 (computed)
+- 9th harmonic's size, share of fundamental, about, in %: 11.1 (computed)
+- 9th's size squared: 0.0123 (computed)
+- Sum of squares, 3rd to 9th: 0.1838 (computed)
+- THD up to the 9th, in %: 42.9 (computed)
+- One cycle at 60 Hz, about, in ms: 16.7 (computed)
+- Card now you: 5th harmonic current, in amps: 6 (assumed)
+- Card now you: 7th harmonic current, in amps: 4 (assumed)
+- Card now you: harmonics' RMS together, about, in amps: 7.21 (computed)
+- Card now you: THD, about, in %: 36.1 (computed)
+- Card now you: total RMS current, about, in amps: 21.3 (computed)
+- Card now you: harmonics over total current, about, in %: 33.9 (computed)
+
+## What the checks found (at 340, 720 and 1040 px wide)
+- While sweeping the controls: Dan cannot reach any control when the page opens: control "step", control "top", control "I5" are hidden (inside .k-after-move or a hidden box). Keep the controls in view from the start; hide only the answer
+- Text cut off: SVG text "5" has a line through it (<line.leg7>): move the label off the line (K.labels with avoid: [that line]) or stop the line short of it (at every control at its highest)
+- Text cut off: SVG text "the harmonics add like the sides of a r…" has a line through it (<line.leg7>): move the label off the line (K.labels with avoid: [that line]) or stop the line short of it (at every control at its highest)
+- Text cut off: SVG text "5" has a line through it (<line.hyp>): move the label off the line (K.labels with avoid: [that line]) or stop the line short of it (at every control at its highest)
+- Text cut off: SVG text "the harmonics add like the sides of a r…" has a line through it (<line.hyp>): move the label off the line (K.labels with avoid: [that line]) or stop the line short of it (at every control at its highest)
+
+## How to fix the usual problems
+- A thrown error (also from a K.button press or a K.anim step): go to the body line it names; check element ids, variable names and the kit call signatures.
+- NaN or Infinity: guard the maths at the ends of every control's range (division by zero, log of 0, square root of a negative), or start the range where the rule makes sense.
+- A model output that is a list or object: K.model returns single numbers or short strings; keep lists in your own variables.
+- Too wide at 340 px: let rows wrap (flex-wrap), use width:100% and max-width:100%, give SVG a viewBox with width 100%, no fixed widths over 300 px, shorter labels.
+- Text cut off: shorten it or let it wrap, or give it room (a wider box, a bigger viewBox); never cut it off or hide the overflow. SVG labels printed over each other, even by a letter or two: move one, or place them with K.labels. A plot's axis title too long for a phone: shorten it (about 30 characters). A word split across two lines (often at Text size XL): size its grid columns or tiles in rem, not px (minmax(6rem, 1fr)), so they reflow to fewer, wider columns; or use a shorter word.
+- SVG text too small on a phone: font-size 13-16 in a drawing about 340 wide. A line or arrowhead through a label: place the label with K.labels and pass that line in avoid, or stop the line short of it. More labels than room (K.labels says avoid cannot be honoured): label fewer things, or move the names into a key under the drawing or a list beside it.
+- A readout's value printed elsewhere (a label, an aria-label or a plot label that follows it): while Dan answers a check the app hides only the readout and the .say line, so show the number in the readout alone and name the thing elsewhere.
+- Text hard to read (contrast) or a colour name: ink, muted, accent2, accent, warn or good (on-accent2 on navy), as var(--k-…) or K.color set in K.update, so it follows the theme.
+- A blank hole before Dan moves: hide only the answer (a line, a mark, a sentence), never a whole figure.
+- The first control far below the main figure (phone layout): put the visual and its controls together with K.stage(visual, controls), secondary figures below.
+- K.sound: frequencies 20 to 20,000 Hz (200 to 2,000 for anything Dan must hear on a phone), dur above 0 and at most 10 s, gain 0 to 1, a listed type; play it from a K.button press.
+- Navigation, links out, connections or frames: everything stays on this page (no <a href> or forms, no location changes, no WebSocket, XMLHttpRequest or iframes); name sources in words.
+- A failing check: work the expected value out again by hand. Fix whichever is wrong, the model or the check. Never delete a correct check or change its expected answer to pass. A tolerance that was unrealistically tight (a millionth, where square roots or small steps meet rounding) may be widened to a sensible one (a thousandth of the size).
+- Slow updates: sample curves less densely and do not rebuild large parts of the page on every change.
+- Missing ids: use exactly the ids listed; an output must be a key of the object K.model returns.
+- An unlisted web address: delete it, and the {source} that held it.
+- A target out of reach: make the model follow the lesson's rule with the lesson's ranges and opening values, so moving that one control brings the output to the target.
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Square Wave Signals | Mixed-Frequency AC Signals | Electronics Textbook (https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/square-wave-signals): "(the fraction 4/π multiplied by 1, 1/3, 1/5, 1/7, etc. for each of the increasing odd harmonics)"
+[2] Harmonic sources | What causes harmonics (https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html): "6-pulse drive/rectifier | 5, 7, 11, 13, 17, 19…"
+[3] 9.3: Basic Fourier Analysis - Engineering LibreTexts (https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/09%3A_AC_Signal_Fundamentals/9.03%3A_Basic_Fourier_Analysis): "The Fourier theorem, named after the French mathematician Jean-Baptiste Joseph Fourier, states that any repetitive waveform can be represented as a collection of sine and cosine waves of the proper amplitude and frequency."
+[4] Total harmonic distortion | IEEE Technology Navigator (http://technav.ieee.org/topic/total-harmonic-distortion): "Total harmonic distortion (THD) is a measure of how much a periodic electrical signal deviates from a pure sinusoidal waveform due to the presence of harmonics, which are voltage or current components at integer multiples of the fundamenta…"
+[5] Representing Periodic Functions by Fourier Series (https://sheffield.ac.uk/media/32043/download?attachment): "In this Section we show how a periodic function can be expressed as a series of sines and cosines."
+[6] Square Wave Signals | Mixed-Frequency AC Signals | Electronics Textbook (https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/square-wave-signals): "In particular, it has been found that square waves are mathematically equivalent to the sum of a sine wave at that same frequency, plus an infinite series of odd-multiple frequency sine waves at diminishing amplitude"
+[7] 9.3: Basic Fourier Analysis - Engineering LibreTexts (https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/09%3A_AC_Signal_Fundamentals/9.03%3A_Basic_Fourier_Analysis): "For example, a 100 Hz square consists of a 100 Hz sine, plus a 300 Hz sine at 1/3 amplitude, plus a 500 Hz sine at 1/5 amplitude, plus a 700 Hz sine at 1/7 amplitude, and so on."
+[8] The Fourier Series - Linear Physical Systems Analysis (https://lpsa.swarthmore.edu/Fourier/Series/WhyFS.html): "Because of the symmetry of the waveform, only odd harmonics (1, 3, 5, ...) are needed to approximate the function."
+[9] Total harmonic distortion | IEEE Technology Navigator (http://technav.ieee.org/topic/total-harmonic-distortion): "Defined as the ratio of the root mean square of all harmonic components to the root mean square of the fundamental component, THD is expressed as a percentage"
+[10] Whitepaper — Harmonics in power systems (https://assets.new.siemens.com/siemens/assets/api/uuid:8ab2a02e-ad94-41cb-a362-438f016aa704/drive-harmonics-in-power-systems-whitepaper.pdf): "A load is considered “non-linear” if its impedance changes with the applied voltage."
+[11] Harmonic sources | What causes harmonics (https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html): "Harmonics flow into the electrical system because of nonlinear electronic switching devices, such as variable frequency drives (VFDs), computer power supplies and energy-efficient lighting."
+[12] Harmonic sources | What causes harmonics (https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html): "Harmonics are the result of nonlinear loads that convert AC line voltage to DC."
+[13] Harmonic sources | What causes harmonics (https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html): "Harmonic magnitude decreases as harmonic order increases"
+[14] Whitepaper — Harmonics in power systems (https://assets.new.siemens.com/siemens/assets/api/uuid:8ab2a02e-ad94-41cb-a362-438f016aa704/drive-harmonics-in-power-systems-whitepaper.pdf): "These non-sinusoidal currents generate harmonic currents that interact with the impedance of the power distribution system, leading to non-linear voltage drops and resulting voltage distortion."
+[15] ABB DRIVES Technical guide No. 6 Guide to harmonics with AC ... (https://library.e.abb.com/public/bc35ffb4386c4c039e3a8ec20cef89c5/Technical_guide_No_6_3AFE64292714_RevF_EN.pdf): "Harmonic distortion is a form of pollution in the electric plant that can cause problems if the voltage distribution caused by harmonic currents increases above certain limits."
+[16] Guidance Notes on Control of Harmonics in Electrical Power Systems 2006 (https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/conventional_ocean_service/150_ctrlofharmonicsinelecpowersystems/electrical-harmonics-gn.pdf): "Onboard ship or on offshore installations, a common type of three-phase nonlinear load is variable speed drives, either AC or DC."
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+Wide mode: in a frame 700 px or wider, a steps lesson's drawings, `.k-controls`, `.k-readouts`
+and a drawing's `.key` or `.replay` row, as direct children of `#stepbox`, move to a phone-wide
+column right of the words; a screen showing no drawing keeps one column, 46rem wide.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## The body that failed
+The body you just wrote (/home/user/Study-App/build/electrical/engineering-maths/i7.body1.x.html). You already have it; it is not repeated here. Return the complete corrected body.
+
+## Output
+Return ONLY the complete corrected body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

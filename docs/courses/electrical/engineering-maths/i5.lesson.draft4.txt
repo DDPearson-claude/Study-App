@@ -1,0 +1,459 @@
+{
+ "iid": "i5",
+ "title": "Differential equations for switching transients",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-first-order"
+ ],
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the charging curve's slope shrinking in step with the gap still left, so its tangent always reaches 12 V exactly one time constant later, as you move the point along the curve.",
+  "title": "A circuit's own rate of change",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Next.\n\nOn the first steps the picture is a graph of a capacitor charging. A 10 kΩ resistor feeds a 100 µF capacitor from 12 V, so τ is 1 s. Time runs along the bottom for 5 s. A dashed line marks 12 V, where the voltage ends up. A dot sits on the curve, and a Time slider moves it. Through the dot runs its tangent, a straight line with the curve's slope there. Readouts give the voltage, the gap still left, and the slope.\n\nThe gap is 12 V minus the voltage. The slope is always the gap ÷ τ, as the circuit's equation says. At the start the gap is 12 V, so the slope is 12 V per second. At 1 s the voltage is 7.6 V, so the gap is 4.4 V. The slope is 4.4 V per second. A slope of gap ÷ τ, kept up for one τ, climbs exactly the gap. So the tangent always reaches 12 V exactly 1 s, one τ, after the dot. Marks at 1 s and 5 s show 63.2% and over 99%.\n\nNext the same capacitor empties from 12 V through the resistor. The curve falls toward zero, with the same slope rule.\n\nOn the later steps a 10 mH coil joins the circuit, on 24 V. A Resistance slider runs from 1 Ω to 60 Ω, opening on 2 Ω. Beside the graph is a small Argand plane, with real numbers across and j numbers up. Two dots on it are the equation's two roots, s = −α ± √(α² − ω0²). A readout gives ζ = α ÷ ω0.\n\nAt 2 Ω, ζ is 0.1. The roots sit at −100 ± j995, off the real line. The voltage swings past 24 V and rings. Raise the resistance and the roots move toward the line. At 20 Ω, ζ is 1, and the two roots meet at −1000: the voltage rises without a swing. Above 20 Ω they split apart along the line, and the voltage creeps up more slowly.",
+  "ignores": "Every part is ideal. The capacitor leaks nothing, and the coil's winding resistance is counted in the resistor. The switch acts far quicker than any curve here, and the supply holds its voltage whatever current flows. Every second-order curve starts from rest, with the capacitor empty and no current. On paper an exponential never quite arrives. After five time constants it is within 1%, and a meter will usually read it as settled. A real coil's inductance can change with its current, so a real circuit only roughly follows these curves. The Argand plane is drawn to a rough scale so all the roots fit.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "RC picture: resistor, in kΩ",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "RC picture: capacitor, in µF",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "RC picture: supply, in volts",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "RC picture: time constant, in seconds",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Graph's time axis, in seconds",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Slope at the start, in volts per second",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage at 1 s, in volts",
+    "value": 7.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Gap at 1 s, in volts",
+    "value": 4.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Slope at 1 s, in volts per second",
+    "value": 4.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Share of the way after one time constant, in %",
+    "value": 63.2,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Share of the way after five time constants, over, in %",
+    "value": 99,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "e, about",
+    "value": 2.718,
+    "kind": "constant"
+   },
+   {
+    "label": "e to the minus 1, about",
+    "value": 0.368,
+    "kind": "computed"
+   },
+   {
+    "label": "One minus e to the minus 1, about",
+    "value": 0.632,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: time, in seconds",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "e to the minus 2, about",
+    "value": 0.135,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: voltage after 2 s, in volts",
+    "value": 10.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Coil: inductance, in henries",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Coil: supply, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Coil: resistance, in ohms",
+    "value": 48,
+    "kind": "assumed"
+   },
+   {
+    "label": "Coil: time constant, about, in ms",
+    "value": 42,
+    "kind": "computed"
+   },
+   {
+    "label": "Coil: final current, in amps",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "f0 for the filter, about, in Hz",
+    "value": 159,
+    "kind": "computed"
+   },
+   {
+    "label": "Coil: current after one time constant, in amps",
+    "value": 0.32,
+    "kind": "computed"
+   },
+   {
+    "label": "RLC picture: coil, in mH",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "RLC picture: supply, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Resistance slider, lowest, in ohms",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Resistance slider, highest, in ohms",
+    "value": 60,
+    "kind": "assumed"
+   },
+   {
+    "label": "Resistance slider, opening, in ohms",
+    "value": 2,
+    "kind": "control"
+   },
+   {
+    "label": "Damping ratio at 2 Ω",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Damping ratio at the critical border",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Resistance for ζ = 1, in ohms",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Coil, in henries",
+    "value": 0.01,
+    "kind": "computed"
+   },
+   {
+    "label": "Capacitor, in farads",
+    "value": 0.0001,
+    "kind": "computed"
+   },
+   {
+    "label": "Two times L, in henries",
+    "value": 0.02,
+    "kind": "computed"
+   },
+   {
+    "label": "α at 2 Ω, per second",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Square root of LC, in seconds",
+    "value": 0.001,
+    "kind": "computed"
+   },
+   {
+    "label": "ω0, in rad/s",
+    "value": 1000,
+    "kind": "computed"
+   },
+   {
+    "label": "ω0 squared",
+    "value": 1000000,
+    "kind": "computed"
+   },
+   {
+    "label": "ω0 squared minus α squared",
+    "value": 990000,
+    "kind": "computed"
+   },
+   {
+    "label": "α squared at 2 Ω",
+    "value": 10000,
+    "kind": "computed"
+   },
+   {
+    "label": "Swing speed at 2 Ω, in rad/s",
+    "value": 995,
+    "kind": "computed"
+   },
+   {
+    "label": "Roots at 2 Ω, real part",
+    "value": -100,
+    "kind": "computed"
+   },
+   {
+    "label": "Envelope time constant at 2 Ω, in seconds",
+    "value": 0.01,
+    "kind": "computed"
+   },
+   {
+    "label": "Envelope time constant at 2 Ω, in ms",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Ringing frequency at 2 Ω, about, in Hz",
+    "value": 158,
+    "kind": "computed"
+   },
+   {
+    "label": "Time for swings to fall under 1%, about, in ms",
+    "value": 50,
+    "kind": "computed"
+   },
+   {
+    "label": "Share left of the swing after five envelope time constants, under, in %",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Filter: capacitor, in µF",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Filter: resistance, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now you: resistance, in ohms",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now you: α at 20 Ω, per second",
+    "value": 1000,
+    "kind": "computed"
+   },
+   {
+    "label": "Root at 20 Ω",
+    "value": -1000,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: capacitor, in µF",
+    "value": 470,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: capacitor, in farads",
+    "value": 0.00047,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: starting voltage, in volts",
+    "value": 400,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: bleeder resistor, in kΩ",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: bleeder resistor, in ohms",
+    "value": 100000,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: time constant, in seconds",
+    "value": 47,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: time after switch-off, in seconds",
+    "value": 60,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: t over τ",
+    "value": 1.277,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: e to the minus 1.277, about",
+    "value": 0.279,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: voltage left after a minute, about, in volts",
+    "value": 112,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: five time constants, in seconds",
+    "value": 235,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: five time constants, about, in minutes",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Gap left after one time constant, about, in %",
+    "value": 37,
+    "kind": "computed"
+   },
+   {
+    "label": "Left after one time constant when emptying, in %",
+    "value": 36.8,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "Switch a circuit on or off, and its current and voltage take time to settle. While they settle, they follow a rule that links each value to how fast it is changing. That rule is a [[differential equation]]. Its answer is a curve, not a number. With one energy store, a capacitor or a coil, it is an exponential. With a coil and a capacitor together, it can swing as it settles. On the job you will rarely solve one by hand. What you need is to read it: τ for one store, ζ for two.\n\n**1. The circuit's own equation**\nWhat rule does a charging capacitor follow? Start from what you know. The supply's voltage shares between the resistor and the capacitor: V = iR + v. Here v is the capacitor's voltage.\nA capacitor's current is set by how fast its voltage changes: i = C × dv/dt.[^13] Read dv/dt as \"how fast v is changing\".\n1. Write the shares: V = iR + v.\n2. Put in the current: V = RC × dv/dt + v.\n3. Move v across: RC × dv/dt = V − v.\n4. Divide by RC, which is τ: dv/dt = (V − v) ÷ τ.\nV − v is the gap: how far v still has to climb. Read it as: the voltage climbs at a rate set by the gap still left, divided by τ. It is an equation about v's own rate of change. With one store and a resistor, only the first rate of change appears, so it is first order.[^1]\n\n**2. Its answer: an exponential**\nWhat curve climbs at a rate set by the gap left? At the start the gap is the whole supply, so it climbs fastest. As v rises, the gap shrinks, so the climb slows. The voltage rises at gap ÷ τ. The gap shrinks exactly as fast as the voltage rises. So the gap shrinks at gap ÷ τ, in step with its own size. A curve that does that is a dying exponential. You could also get it with the integral, from the last lesson.[^2]\nThe rule to remember: v = V × (1 − e^(−t/τ)). Read it as: v equals V times one minus e to the minus t over tau. The e^(−t/τ) is the gap, as a share of V. e is a fixed number like π, about 2.718. Your calculator's eˣ key works it out.\n1. Put in one τ, t = τ: v = V × (1 − e^(−1)).\n2. Work out e^(−1): v = V × (1 − 0.368).\n3. Take it from 1: v = 0.632 × V.\nThat is the 63.2% you already know.[^4] After five τ the gap is e^(−5), under 1%.\n\n**3. Emptying, and a coil**\nWhat if the capacitor empties through the resistor? It heads for 0 V. The gap is then v itself, so v = V0 × e^(−t/τ). Read V0 as \"V nought\", where it started.\nA coil's voltage is set by how fast its current changes: L × di/dt.[^14] Take the same steps as for the capacitor.\n1. Write the shares: V = iR + L × di/dt.\n2. Move iR across: L × di/dt = V − iR.\n3. Divide by L: di/dt = (V − iR) ÷ L.\n4. Take out R, as L ÷ R is τ: di/dt = (V ÷ R − i) ÷ τ.\nIt is the same equation. The current climbs at a rate set by the gap to its final value, V ÷ R. So i = (V ÷ R) × (1 − e^(−t/τ)). A bigger L slows the rise. A bigger R speeds it up.[^5]\nNow you: a 2 H contactor coil on 24 V, with 48 Ω. Its τ = 2 ÷ 48, about 42 ms. Its final current is 24 ÷ 48 = 0.5 A. After one τ you should get 0.632 × 0.5 = 0.32 A.\n\n**4. Two stores: a second-order equation**\nWhat changes when a coil joins the RC circuit? The supply now shares three ways: V = iR + L × di/dt + v.\nThe current is still i = C × dv/dt. So di/dt is C times the rate of change of dv/dt. That is a rate of change of a rate of change, like acceleration. It is written d²v/dt², read \"d two v by d t squared\". Put both in:\nV = LC × d²v/dt² + RC × dv/dt + v.\nThe second rate of change makes it second order. Once settled, v = V and every rate of change is zero. So take V off. The gap left over obeys the same equation, with 0 on the left instead of V.\nThe first-order answer was an exponential, so try a gap shaped like e^(st). Here s is a number to find. An exponential changes in step with its own size. So each rate of change of e^(st) just multiplies it by s.\n1. Put in the gap: LC × s² × e^(st) + RC × s × e^(st) + e^(st) = 0.\n2. Divide by e^(st), which is never zero: LC × s² + RC × s + 1 = 0.\nThat is a plain quadratic in s.\n\n**5. The roots decide the swing**\nWhere do the three ways an RLC circuit settles come from? The roots of that quadratic.\n1. Divide by LC: s² + (R ÷ L) × s + 1 ÷ LC = 0.\n2. Use the quadratic formula: s = −R ÷ 2L ± √((R ÷ 2L)² − 1 ÷ LC).\n3. Name the parts: s = −α ± √(α² − ω0²).\nHere α = R ÷ 2L and ω0 = 1 ÷ √(LC), the two speeds you met with damping. What sits under the root gives three forms.[^7]\nα above ω0 means a large resistance for this L and C.[^8] Two real roots, both negative, give two dying exponentials and no swing: overdamped.\nα equal to ω0 gives one root. It settles quickly with no swing: critically damped.[^9]\nα below ω0 puts a minus number under the root, so j appears. With j in the power, e^(st) gives a sine. So it swings inside a dying exponential, e^(−αt): underdamped.[^10]\nSo everything turns on α compared with ω0. That comparison is the damping ratio: ζ = α ÷ ω0. ζ decides the shape.[^12] For series RLC it works out as ζ = (R ÷ 2) × √(C ÷ L).\n\n**6. Worked example: the filter that rings**\nRemember the filter: 24 V DC, a 10 mH choke, a 100 µF capacitor and 2 Ω. Its ζ was 0.1. What do the roots add? These are example values.\n1. Find α: α = R ÷ 2L = 2 ÷ 0.02 = 100 per second.\n2. Find ω0: ω0 = 1 ÷ √(0.01 × 0.0001) = 1 ÷ 0.001 = 1000 rad/s.\n3. Find ζ: ζ = α ÷ ω0 = 100 ÷ 1000 = 0.1. Below 1, so it swings.\n4. Find the swing's speed: √(ω0² − α²) = √(1,000,000 − 10,000) = √990,000 = 995 rad/s.\n5. Find the swing's time constant: 1 ÷ α = 1 ÷ 100 = 0.01 s, or 10 ms.\nSo it rings at 995 ÷ 2π, about 158 Hz. That is a little under f0, about 159 Hz. Each swing is smaller, because the resistor turns energy into heat.[^11] The swings shrink to under 1% in about five of those 10 ms: 50 ms.\nNow you: raise R to 20 Ω. You should get α = 1000, equal to ω0. So ζ = 1, with one root at −1000.\n\n**A switched circuit follows an equation about its own rate of change. Its answer is built from exponentials, with a swing when ζ is below 1.**"
+ },
+ "analogy": {
+  "text": "Think of a mug of hot tea cooling on a bench. When it is much hotter than the room, it cools fast. As it nears room temperature, it cools more and more slowly. Its rate of cooling is set by the gap still left, just as a charging capacitor's climb is. So it follows much the same dying curve.",
+  "breaks": "Real tea only roughly follows the rule. Some heat leaves as steam, and the cooling rate is not exactly in step with the gap. And tea never cools past room temperature and back. It has one store of heat, so there is nothing to swing against. A swing needs two stores, like a coil and a capacitor."
+ },
+ "practice": {
+  "text": "- Safety first. A capacitor emptying through a bleeder follows v = V0 × e^(−t/τ), so it never quite reaches zero. Work out τ and wait at least five τ. Then prove it dead with proper equipment.\n- Count the stores. One store and a resistor is first order. A coil and a capacitor together is second order.\n- First order: find τ. τ = RC for a capacitor, τ = L ÷ R for a coil.\n- Charging: v = V × (1 − e^(−t/τ)). Emptying: v = V0 × e^(−t/τ). A coil's current: i = (V ÷ R) × (1 − e^(−t/τ)).\n- Work out −t ÷ τ first, then use the eˣ key.\n- Second order: find α = R ÷ 2L, ω0 = 1 ÷ √(LC) and ζ = α ÷ ω0. Below 1 it swings. At 1 it is critical. Above 1 it creeps.\n\n**Rules of thumb:** e^(−1) is about 0.37, so one τ leaves 37% of the gap. Five τ leaves under 1%. Keep t and τ in the same unit, both seconds or both milliseconds.\n\n**Worked example:** a 470 µF capacitor is charged to 400 V. A 100 kΩ bleeder resistor sits across it. These are example values. What is left one minute after switch-off?\n1. Find τ: τ = RC = 100,000 × 0.00047 = 47 s.\n2. Write the emptying curve: v = V0 × e^(−t/τ).\n3. Put in the numbers: v = 400 × e^(−60 ÷ 47).\n4. Work out the power: v = 400 × e^(−1.277).\n5. Use the eˣ key: v = 400 × 0.279.\n6. Multiply: v = 112 V, about.\nAfter a full minute, about 112 V is still there. That can still hurt. Five τ is 235 s, about 4 minutes. Wait at least that long, then prove it dead.\n\n**Common mistakes**\n- Using 63.2% for an emptying capacitor. After one τ it has lost 63.2%, so 36.8% is left.\n- Dropping the minus sign in e^(−t/τ). Without it the curve grows without end.\n- Mixing units. Put milliseconds with milliseconds, and henries and farads in the rules.\n- Using one τ for a coil and a capacitor together. A second-order circuit needs α, ω0 and ζ.\n- Expecting the swing at exactly ω0. It swings at √(ω0² − α²), which is slower."
+ },
+ "say": null,
+ "checks": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "#4: First and Second Order Circuits – EEL 3123 Linear Circuits II Lab Manual",
+   "url": "https://www.ece.ucf.edu/labs/EEL3123/experiments/expriment-4-first-order-circuits",
+   "quote": "First-order transient circuits are described by a first order differential equation. First-order circuits contain a resistor and only one type of storage element, either an inductor or a capacitor, i.e. RL or RC circuits."
+  },
+  {
+   "n": 2,
+   "title": "10.5 RC Circuits - University Physics Volume 2 | OpenStax",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits",
+   "quote": "This differential equation can be integrated to find an equation for the charge on the capacitor as a function of time."
+  },
+  {
+   "n": 4,
+   "title": "RC Time Constant Calculator - Engineering Calculators & Tools",
+   "url": "https://www.allaboutcircuits.com/tools/resistor-capacitor-time-constant-calculator",
+   "quote": "After one time constant, the capacitor has charged to 63.21% of what will be its final, fully charged value. After a time period equal to five time constants, the capacitor should be charged to over 99%."
+  },
+  {
+   "n": 5,
+   "title": "25.3: RL Circuits",
+   "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/25%3A_Inductance/25.03%3A_RL_Circuits",
+   "quote": "A larger inductance slows the rise, since the inductor opposes change more strongly; a larger resistance speeds it up, because the final current, and so the change the inductor must oppose, is smaller."
+  },
+  {
+   "n": 7,
+   "title": "6.3: The RLC Circuit - Mathematics LibreTexts",
+   "url": "https://math.libretexts.org/Courses/Monroe_Community_College/MTH_225_Differential_Equations/06:_Applications_of_Linear_Second_Order_Equations/6.03:_The_RLC_Circuit",
+   "quote": "There are three cases to consider, all analogous to the cases considered in Section 6.2 for free vibrations of a damped spring-mass system."
+  },
+  {
+   "n": 8,
+   "title": "RLC natural response - variations (article) | Khan Academy",
+   "url": "https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-natural-and-forced-response/a/ee-rlc-natural-response-variations",
+   "quote": "A circuit will be overdamped if the resistance is high relative to the resonant frequency."
+  },
+  {
+   "n": 9,
+   "title": "Microsoft Word - RLC_free_Intro.doc",
+   "url": "https://people.umass.edu/physlabs/labresources/P184/manuals/Ex10_184_RLC_free.pdf",
+   "quote": "A critically damped door is just right, and closes relatively quickly, without oscillating."
+  },
+  {
+   "n": 10,
+   "title": "RLC natural response - variations (article) | Khan Academy",
+   "url": "https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-natural-and-forced-response/a/ee-rlc-natural-response-variations",
+   "quote": "The current looks like a sine wave that diminishes over time. Think of the sound a bell makes when you strike it."
+  },
+  {
+   "n": 11,
+   "title": "14.6 RLC Series Circuits - University Physics Volume 2 | OpenStax",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits",
+   "quote": "Notice that the amplitude of the oscillations decreases as energy is dissipated in the resistor."
+  },
+  {
+   "n": 12,
+   "title": "EE2CI5_lab4_2011.dvi",
+   "url": "https://www.ece.mcmaster.ca/faculty/davidson/EE2CI5/labs/EE2CI5_lab4_2011.pdf",
+   "quote": "From this equation it can be seen that ζ plays a significant role in the nature of the solutions."
+  },
+  {
+   "n": 13,
+   "title": "Capacitors and Calculus | Capacitors | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-13/capacitors-and-calculus",
+   "quote": "Or, stated in simpler terms, a capacitor’s current is directly proportional to how quickly the voltage across it is changing."
+  },
+  {
+   "n": 14,
+   "title": "Inductor Voltage and Current Relationship | Inductors | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-15/inductors-and-calculus",
+   "quote": "The instantaneous voltage drop across an inductor is directly proportional to the rate of change of the current passing through the inductor."
+  }
+ ],
+ "confidence": "settled",
+ "contested": null
+}

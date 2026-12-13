@@ -1,0 +1,88 @@
+{
+  "scores": {
+    "plainWords": 4,
+    "ideaLands": 5,
+    "whyComplete": 4,
+    "canvasShowsCause": 4,
+    "tradeHonest": 4,
+    "nothingInvented": 4,
+    "pleasure": 4,
+    "claudeBreakdown": 4,
+    "blueprint": 3
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card step 2 (and canvas/earthing.js draw)",
+      "problem": "The predict question is answered before Dan answers, twice over. (1) With ask 'path', the canvas hides only the path. The readout still says 'fault current: a leak' and 'no trip'. That rules out 'No current flows at all' and 'Along a protective conductor' (a big current). The only other way back drawn is the three capacitors labelled 'stray C'. (2) The step's section 2 puts part 2 beside it, and part 2 says it outright: 'It can only leak back through the stray capacitance to earth of the healthy lines.'",
+      "fix": "Canvas, in draw(): show the fault current as a ? while the path is asked. Change `if (ask === 'I') askTag(g, px, py, 48, '?');` to `if (ask === 'I' || ask === 'path' || ask === 'trip') askTag(g, px, py, 48, '?');`. Hide the verdict for it: `if (ask !== 'trip' && ask !== 'path' && s.trip !== false)`. Card: step 2 `section: 1`, so the predict sits before the part that explains it, as in i1. Answered height (641 px) does not change."
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 5 (and canvas/earthing.js draw)",
+      "problem": "The picture contradicts the words and nudges the wrong answer. The task says 'Now L2 faults to earth at frame 2', but the state has no second fault. The picture shows the first fault only, with the readout 'fault current: a leak'. Those are the very words of the wrong option 'A small leak flows, and it alarms'. After the right answer or Why?, the picture still says 'a leak' and 'no trip', beside a why that says a big current flows and the breaker trips. He has to find the toggle himself to see it. And section 4 puts part 4 beside the question, which spells out the answer ('That is a short circuit from L2 to L1, through the metalwork ... The overcurrent protection now trips').",
+      "fix": "state: { sys: 'IT', fault: true, second: true, meters: false, ask: 'trip', controls: ['second'] }, section: 3. meters: false keeps the 'to earth' list off: while the second fault's current flows, 'L2 440 V' is no longer true (see the finding on steps 7 and 8). Canvas: with the ask change above, the current shows ? while ask is 'trip'. Also do not draw the loop while it is asked: `var showPath = f1 && ask !== 'path' && ask !== 'trip' && !tripped;`. The flash at frame 2 still shows the second fault. After the answer, the L2-metal-L1 loop lights, 880 A shows, and the breaker opens: the why's story. Part 4 then has no step of its own. That is the price of not showing the answer beside the question; step 6's working (the loop runs L2 to L1, so the line voltage drives it) carries part 4's point. Height 607 px answered, no change."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 10",
+      "problem": "The closing recap's right option is stated in part 6 beside it ('until that fault is cleared, the healthy lines sit at line voltage to earth'). The readout also shows 'a leak' and 'no trip' while it asks, which rules out 'The breaker has tripped'. As a last recap of step 3 this is mild.",
+      "fix": "Canvas: hide the verdict line while the voltages are asked, by adding `&& ask !== 'V'` to the verdict condition. Leave the section as 6."
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 7 and 8 (state)",
+      "problem": "While a second-fault current flows, the 'to earth' list still reads L1 0 V, L2 440 V, L3 440 V. That is the first-fault picture. Once L2 is also joined to the earthed metalwork, L2 is no longer 440 V from earth; the line voltage is dropped along the loop instead. Step 7 holds that state for as long as the question is open. Step 8's still (1 Ω, 440 A, no instant trip) shows it with no end. Step 6 shows it only for the moment before the breaker opens, which then puts things back to true.",
+      "fix": "Add `meters: false` to the state of steps 7 and 8 (and to step 5's, as above). Nothing in their words uses the voltages to earth."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 2 (why and foot); explain part 2",
+      "problem": "'Stray capacitance' is used before it is explained: in the options, the why and the foot ('Stray capacitance is spread along every cable'). The why also skips the link that lets current through: AC passes through a capacitor. Part 2 has the same gap: 'It can only leak back through the stray capacitance to earth of the healthy lines.'",
+      "fix": "Step 2 foot: 'Each line and the earthed metal near it act like a small capacitor. Here each line has one.' Step 2 why: 'No metal leads back to the star point. But AC can pass through a capacitor. So a small current leaks back through the stray capacitance of L2 and L3.' The answered height is 641 px. If the why wraps to a fourth line and goes over 650 px, cut the foot to its first sentence. Part 2: before 'It can only leak back...' add 'Every cable acts like a small capacitor to earth. Its conductor and the earthed metal near it are the plates. AC can pass through it.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 1",
+      "problem": "508 A and about 5 A appear without the loops that make them (0.5 Ω, 50 Ω). So they are neither worked from a shown rule nor called examples. 'It is small, about 5 A, so an RCD disconnects it' also skips a link: 5 A is too little to trip the breaker.",
+      "fix": "foot: 'Example values: 440 V, so 254 V from each line to earth; a 0.5 Ω loop in TN; 50 Ω through the soil in TT.' TT sentence (text and read): 'It is small, about 5 A. That is too little to trip the breaker, so an RCD disconnects it.' (547 px now.)"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 3; explain part 2",
+      "problem": "'A fault with some resistance can push one a little above 440 V.' has no why on the card. It has no note in research.json, and no footnote in part 2. It is true. I checked it: with a resistive fault the star point's shift traces a half circle, and one healthy line peaks about 5 % above the line voltage, about 460 V here. But it is unsourced and not labelled as worked out.",
+      "fix": "Card (text and read): 'A real fault often has some resistance. Then one healthy line can go a little above 440 V.' Either cite a source for it in part 2, or keep it out of the card and leave it in interactive.ignores, where it already is."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 8",
+      "problem": "'Then this breaker no longer trips at once.' stops before the so-what. Dan is left asking what happens then.",
+      "fix": "Add (text and read): 'Its slower overload part must clear it, which takes longer. So keep the loop short, as you do with Zs.' (479 px now.)"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 9 (contested); explain parts 3 and 6",
+      "problem": "The argument is taught as contested, which is right, but one-sided. The insulated side gets its cost (440 V to earth until cleared). The earthed side gets only its benefit, not that the circuit loses supply at the first fault. 'Earthed through a high resistance' is new and unexplained. 'Ship rules' (foot; parts 3 and 6) is vague.",
+      "fix": "text and read: 'Many ship power systems are insulated. Others are earthed through a high resistance, which also keeps a first fault small. Which is better? Marine engineers have argued over it.' Second paragraph ends: 'An earthed one clears the fault quickly, but that circuit loses its supply.' Keep 'Switch between IT and TN-S to compare.' in text only. Foot: 'Where feeders stay on through an earth fault, classification rules for ships can ask for line-voltage insulation.' Part 3: 'Rules for ships ask for one too.' becomes 'Classification rules for ships ask for one too.' Part 6: 'ship rules can ask for' becomes 'classification rules for ships can ask for'. (491 px now.)"
+    },
+    {
+      "severity": "polish",
+      "where": "interactive.ignores (canvas/earthing.js, steps 5 to 8)",
+      "problem": "On a second fault, 880 A flows through both frames' breakers (L1 through frame 1's, L2 through frame 2's). The picture opens only frame 2's, and the words say 'the breaker'. An electrician will ask why frame 1's breaker stayed shut.",
+      "fix": "Add to interactive.ignores: 'On a second fault both breakers carry the current. The picture opens only frame 2’s.' Or open both: `var open1 = tripped, open2 = tripped && sys === 'IT';` and say 'the breakers trip' in step 5's why."
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 6 and 7 (canvas/earthing.js)",
+      "problem": "The working says 'Use the VIR triangle and cover I. V sits over R, so divide', but no triangle is drawn. The earthing canvas has none, so this is not a broken rule. But Dan learns Ohm's law by looking at the triangle.",
+      "fix": "Add a state key (e.g. `tri: true`) that draws a small VIR triangle in the panel under the current, with I covered: V on top, I and R side by side, I shaded. Borrow the triangle from dc-theory/canvas/loop.js. Set it on steps 6 and 7, then re-measure (494 and 379/499 px now)."
+    },
+    {
+      "severity": "polish",
+      "where": "practice",
+      "problem": "i7 has no practiceSkills, so its Practice tab has no drill with New numbers. The lesson has two drillable sums: the second-fault current (I = line voltage ÷ loop, against 10 × In) and the healthy lines' voltage to earth after a first fault.",
+      "fix": "Add an 'ee-it-second-fault' skill to the ee-psys group in app/src/js/56-drill.js. Level 1: line to earth = VL ÷ √3, then VL after a first fault. Level 2: I = VL ÷ loop by the VIR triangle, compared with 10 × In for type C. Use example supplies of 440 V and 115 V. List it in i7.lesson.verified.json practiceSkills and in the Module 15 group."
+    }
+  ],
+  "summary": "A clear lesson that lands: TN and TT disconnect at the first fault, IT runs on with a leak through stray capacitance, the healthy lines rise from 254 V to 440 V, the IMD alarm means act now, and a second fault on another line is a line-to-line short through the metalwork. Every figure checks: 254 ÷ 0.5 = 508 A; 254 ÷ 50 = about 5 A; 254 × 1.732 = 440 V; 440 ÷ 0.5 = 880 A against 10 × 63 = 630 A; 440 ÷ 0.55 = 800 A (slips 462, 242 and 880 all correct); 440 ÷ 630 = 0.7 Ω. The resistive-fault overshoot is true (about 5 % above line voltage) but unsourced. Insulated against earthed is taught as contested, every value is called an example, and nothing claims how any ship, boat or the Royal Navy is wired. No source narration. The VIR triangle is used in words with I covered (none is drawn). Cards are 379 to 641 px tall. The canvas shows the cause well (lit paths, voltages to earth). Blocking: (1) step 2's predict is given away by the readout ('a leak', 'no trip') and by part 2 beside it: show the current as ? while the path is asked, and move the step to section 1; (2) step 5 asks about a second fault the picture does not show, reads 'a leak' (the wrong option's words) before and after the answer, and has part 4 beside it: put the second fault in the state, hide the current and path while asked, and move it to section 3. Blueprint is 3 because two of the four questions are spoiled. The rest is polish: stray capacitance never explained in plain words, 508 A and 5 A without their loops, the earthed side's cost missing from the contested step, and no drill on the Practice tab."
+}

@@ -1,0 +1,129 @@
+{
+ "lesson": "i4",
+ "rounds": [
+  {
+   "lesson": "i4",
+   "draft": 1,
+   "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (the idea in one line, the rule in words, one worked example from the rule, the misconception shown failing, an analogy with where it breaks, practice, a recap)",
+    "CLAUDE.md How to explain: everyday question, symbols read out, rule in one line, shown on the example at once, numbered one-action steps with the expression rewritten, tied to what he knows, ends on a result and a try-it",
+    "WRITE.md Plain words (sentences 8 to 15 words, none over 20; one idea each; no riddles; every number says what it is), format steps, 3 to 6 numbered parts of up to about 120 words, practiceSkills [], step control only",
+    "brief.md lesson 4 (rise, overshoot, settling, steady-state error; a Bode plot in words; stability in outline) and the research lead's note: build on Module 6's damping (ringing, under- and overdamped) and the time constant without re-teaching them",
+    "the canvas brief (closed-loop step response on a simulated motor-speed plant); the model chosen is three equal 1 s lags, the same plant as the cited kp = 8 example, so the canvas's unstable gain matches the source; every model number recomputed by simulation (K = 2: final 1000 rpm, 10% at 0.69 s, 90% at 2.04 s, peak 1298.5 rpm, settles 5% at 7.29 s; K = 4: 1200 rpm, 54.3%; K = 8: steady swings every 3.63 s)",
+    "validator: ok, no problems, no warnings"
+   ],
+   "faults": [
+    {
+     "fault": "parts too long, two ideas jammed together (Dan's first complaint)",
+     "where": "explain parts 4 to 6 (174, 183 and 227 words)",
+     "finding": "Part 6 carried instability, the cause of the kp = 8 edge, both margins and the closing caveat. Part 4 carried both the steady error and what more gain does.",
+     "fix": "Split by idea: 4 why some error stays (rule and try-it only); 5 what more gain does on the step response, up to the unstable edge and its cause; 6 the Bode plot in words and the two margins. Move the three-lag model into part 1, where it explains the slow start."
+    },
+    {
+     "fault": "a worked step doing two actions",
+     "where": "explain part 3 steps 5 and 6",
+     "finding": "Step 5 subtracts and divides in one line; step 6 finds the band and reads the time.",
+     "fix": "Put the overshoot rule in part 2, then one action a step: put in the numbers, subtract, work it out; band and settling time as two steps. Move the steady error to open part 4, where it is explained."
+    },
+    {
+     "fault": "re-teaching the previous lesson",
+     "where": "explain part 1",
+     "finding": "Setpoint, measured value and error each got their own sentence: lesson 3's ground.",
+     "fix": "One sentence: the error is the setpoint minus the measured speed, and the controller works to remove it."
+    },
+    {
+     "fault": "skipped link in the cause",
+     "where": "explain part 4, 'Here the controller uses gain alone'",
+     "finding": "Does not say what gain alone means, and 'that takes an error of 500 rpm' leaves him to do the sum.",
+     "fix": "'The controller just multiplies the error by a fixed number, its gain.' Then 'because 2 × 500 = 1000'."
+    },
+    {
+     "fault": "detour that teaches nothing the question needs",
+     "where": "explain part 5, the RC filter's 45 and 90 degrees",
+     "finding": "A textbook aside the lesson never uses; the 60 degrees per lag is computed for the model instead.",
+     "fix": "Drop it."
+    },
+    {
+     "fault": "sentence over 20 words; a semicolon; an unclear phrase",
+     "where": "whatAmILookingAt (21 words), ignores (semicolon), practice mistake 'Working in whole values'",
+     "finding": "Breaks the Plain words rule.",
+     "fix": "Split the sentence; two sentences for the semicolon; 'Measuring from zero after a step from a steady level.'"
+    },
+    {
+     "fault": "jargon not explained",
+     "where": "practice, 'on a trend'",
+     "finding": "Trend not explained the first time.",
+     "fix": "'on a trend, a live graph against time'."
+    },
+    {
+     "fault": "rule of thumb wider than the evidence",
+     "where": "practice rules of thumb",
+     "finding": "'More gain gives ... longer settling' holds across this model's slider but not on every loop.",
+     "fix": "'usually'."
+    }
+   ],
+   "kept": [
+    "The misconception shown failing: the speed overshoots its final value yet never reaches the setpoint, so overshoot is measured against the final value.",
+    "The steady error explained from cause (a steady speed needs an equal steady demand, and the demand is gain times error), then the closed-loop rule as a one-line rule, never a triangle.",
+    "Instability explained from cause in the model's own numbers: 180 degrees round three 60 degree lags, each halving the swing, so a gain of 8 brings each swing back as big; matches the cited kp = 8.",
+    "Analogy from daily life (a shower with a long pipe) with where it breaks (you wait; a gain-only loop stops short)."
+   ]
+  },
+  {
+   "draft": 2,
+   "finalDraft": 5,
+   "faults": [
+    {
+     "fault": "parts still long",
+     "where": "explain parts 1, 4, 5, 6 (143 to 167 words after the split)",
+     "finding": "Over the about-120-words guide.",
+     "fix": "Drafts 3 to 5: one setup sentence in part 1, the gain-4 example cut to settle and overshoot, step defined in the opening question; the causal chains kept whole (parts 4 and 5 stay near 145 words, the worked example 102)."
+    },
+    {
+     "fault": "riddle-like apposition",
+     "where": "part 5, 'At one frequency, one swing about every 3.6 s, the three lags make it half a cycle late'",
+     "finding": "Two asides in one sentence; 'it' unclear.",
+     "fix": "Two sentences: the three lags delay it by half a cycle; here that is about one swing every 3.6 s."
+    },
+    {
+     "fault": "not tied to what he knows",
+     "where": "part 6, phase lag",
+     "finding": "Phase lag defined from scratch, though he reads lagging current in degrees every day.",
+     "fix": "'It also arrives late, like a lagging current in AC.'"
+    },
+    {
+     "fault": "unexplained step in the rule",
+     "where": "part 4, 'H is 1'",
+     "finding": "No reason given.",
+     "fix": "'H is 1, because the speed is fed back as it is.'"
+    },
+    {
+     "fault": "sum not written out",
+     "where": "part 4 rule on the example and the Now you",
+     "finding": "1500 × 2 ÷ 3 = 1000 jumps the middle line.",
+     "fix": "1500 × 2 ÷ 3 = 3000 ÷ 3 = 1000 rpm; 1500 × 5 ÷ 6 = 7500 ÷ 6 = 1250 rpm."
+    },
+    {
+     "fault": "ambiguous 'past it'; odd grammar",
+     "where": "whatAmILookingAt gain 4; practice 'at the edge of unstable'",
+     "finding": "Unclear referent; awkward phrase.",
+     "fix": "'peaking 54% above that'; 'on the edge of going unstable'."
+    }
+   ],
+   "result": "validator ok, no problems, no warnings; no sentence over 20 words; three key terms"
+  },
+  {
+   "draft": 6,
+   "faults": [
+    {
+     "fault": "model out of step with lesson 6",
+     "where": "interactive and explain parts 1, 3, 5",
+     "finding": "Lesson 6, finalised meanwhile, uses the same three-lag plant with 1.1 s lags (swings every 4.0 s at Kp = 8). With 1 s lags here, one shared canvas could not show both lessons' numbers.",
+     "fix": "Lags set to 1.1 s, chosen for the example; every number recomputed: 10% at 0.76 s, 90% at 2.25 s (read as 0.75 and 2.25, rise 1.5 s), settles in 8.0 s, gain 4 settles in 15.7 s (about 16 s), swing period 3.99 s (about 4 s). Rates and percentages unchanged."
+    }
+   ],
+   "result": "validator ok (also with --final), no problems, no warnings"
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "lesson": "i5",
+ "draft": 1,
+ "checkedAgainst": [
+  "the seven faults (RUNBOOK section 3)",
+  "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+  "CLAUDE.md How to explain: numbered parts with plain headings, the everyday question, symbols read out, the rule in one line, numbered imperative steps with the expression written again, tie to what he knows, end on a result and a similar problem; always the simplest method",
+  "WRITE.md Plain words: one idea a sentence, most 8 to 15 words, none over 20, every number says what it is",
+  "brief.md lesson 5: the RC and RL first-order equations and their exponential solutions; the RLC second-order equation and its three cases, joined to Module 6's damping ratio",
+  "the caller's research notes: join to Module 3's time constants (docs/courses/electrical/electromagnetism i7: τ = RC, τ = L ÷ R, 63.2%, five τ, the 10 kΩ / 100 µF / 12 V delay, the 2 H / 24 V / 48 Ω contactor coil) and Module 6's damping ratio (build/electrical/circuit-theorems i8: α, ω0, ζ, the 24 V / 10 mH / 100 µF / 2 Ω filter); state ζ = α ÷ ω0 and (R ÷ 2) × √(C ÷ L) as a derived rule, not a cited one",
+  "prior lessons i4 (finalised, used as --prior from the start) and i1 (finalised during the work, added as --prior for draft 5): the integral, the complex plane with plain and j numbers, j as the square root of minus one, e and Euler's formula from exponential form",
+  "validator: ok, no problems, no warnings"
+ ],
+ "faults": [
+  {
+   "fault": "causal step skipped",
+   "where": "explain part 2",
+   "finding": "'The gap shrinks at a rate in proportion to its own size' did not show where that comes from.",
+   "fix": "'The voltage rises at gap ÷ τ. The gap shrinks exactly as fast as the voltage rises. So the gap shrinks at gap ÷ τ, in step with its own size.'"
+  },
+  {
+   "fault": "working off the page",
+   "where": "explain part 3, the coil",
+   "finding": "'Divide by R, and the current climbs at a rate set by the gap to V ÷ R' jumped three algebra steps in one 24-word sentence.",
+   "fix": "Four numbered steps, the same as the capacitor's, each with the equation written again, ending di/dt = (V ÷ R − i) ÷ τ."
+  },
+  {
+   "fault": "causal step skipped",
+   "where": "explain part 5",
+   "finding": "'Take off the final value' gave no reason the gap obeys the same equation with no supply, and 'try e^(st)' came from nowhere.",
+   "fix": "'Once settled, v = V and every rate of change is zero. So take V off.' Then 'The first-order answer was an exponential, so try a gap shaped like e^(st).'"
+  },
+  {
+   "fault": "working off the page",
+   "where": "explain part 5",
+   "finding": "'a plain quadratic is left' and 'its roots are' skipped putting e^(st) in, dividing it out and the quadratic formula.",
+   "fix": "Numbered steps: put in the gap, divide by e^(st), divide by LC, use the quadratic formula, name the parts α and ω0."
+  },
+  {
+   "fault": "part too long",
+   "where": "explain part 5 (draft 2)",
+   "finding": "251 words once the steps were written out.",
+   "fix": "The equation and the e^(st) substitution move into part 4; the emptying curve moves from part 2 into part 3; parts land near 200 words."
+  },
+  {
+   "fault": "derived rule presented as cited",
+   "where": "explain part 5",
+   "finding": "'So the damping ratio, ζ, decides the shape.[^12] It is ζ = α ÷ ω0' read as if the footnote gave the formula.",
+   "fix": "'So everything turns on α compared with ω0. That comparison is the damping ratio: ζ = α ÷ ω0. ζ decides the shape.[^12]' The formula is derived from the roots; the footnote sits only on 'decides the shape'."
+  },
+  {
+   "fault": "takeaway wider than its footnote",
+   "where": "closing takeaway",
+   "finding": "[^1] supports first-order circuits only, but the sentence covers every switched circuit.",
+   "fix": "Takeaway left unfootnoted: it sums up the derivations above."
+  },
+  {
+   "fault": "false absolute",
+   "where": "practice, common mistakes",
+   "finding": "'It swings at √(ω0² − α²), a little slower' is only a little slower when α is small; near ζ = 1 it is much slower.",
+   "fix": "'which is slower'."
+  },
+  {
+   "fault": "safety step too wide",
+   "where": "practice, safety line",
+   "finding": "'A switched-off capacitor empties along v = V0 × e^(−t/τ)' is only true with a discharge path.",
+   "fix": "'A capacitor emptying through a bleeder follows v = V0 × e^(−t/τ)'."
+  },
+  {
+   "fault": "no 'what you need and what you do not'",
+   "where": "explain opening",
+   "finding": "Nothing said he will rarely solve one by hand.",
+   "fix": "'On the job you will rarely solve one by hand. What you need is to read it: τ for one store, ζ for two.'"
+  },
+  {
+   "fault": "sentences over 20 words (Plain words)",
+   "where": "explain parts 3, 5 and 6; whatAmILookingAt; breaks",
+   "finding": "Seven sentences of 21 to 25 words.",
+   "fix": "Each split in two or shortened."
+  }
+ ],
+ "kept": [
+  "The circuit's own equation built from the voltage shares he already uses (V = iR + v) and i = C × dv/dt, written out step by step, then read in words: the voltage climbs at a rate set by the gap still left, divided by τ.",
+  "The exponential reached by reasoning about the gap, the simplest route, with integration named as the other way (tied to the integral from i4).",
+  "Module 3's 63.2% and five τ derived from e^(−1) and e^(−5), so the numbers he knows now have a reason.",
+  "One gap idea carried through: emptying (the gap is v itself), the coil (the gap to V ÷ R) and the second-order equation (take the final value off).",
+  "The three ways an RLC circuit settles shown to come from the roots: plain-number roots give dying exponentials, a minus under the root gives j and so a sine.",
+  "ζ = α ÷ ω0 and ζ = (R ÷ 2) × √(C ÷ L) derived, joined to Module 6, and the filter example reused so the roots add something new: a swing at 995 rad/s (158 Hz) dying with a 10 ms time constant.",
+  "A tea analogy whose break names the lesson's second half: one store cannot swing."
+ ],
+ "sourceGaps": [
+  "No source gives the trial solution e^(st), the quadratic or its roots; they are derived on the page as computed results, with the damping ratio's role footnoted only where the quote says ζ decides the form of the solution.",
+  "No source gives ζ = α ÷ ω0 or (R ÷ 2) × √(C ÷ L) in plain text; both are stated as derived from the roots, as the caller asked.",
+  "No source gives the damped ringing frequency √(ω0² − α²) or the envelope time constant 1 ÷ α; both are computed from the roots shown.",
+  "The tea analogy is not sourced; it is a comparison, and its break says it only roughly follows the rule.",
+  "The bleeder, contactor coil and filter are example values carried over from Modules 3 and 6; no trade example for a differential equation was in the research."
+ ],
+ "rounds": [
+  {
+   "draft": 3,
+   "faults": [
+    {
+     "fault": "symbol not defined",
+     "where": "explain part 1",
+     "finding": "'the gap' appeared without saying what it is.",
+     "fix": "'V − v is the gap: how far v still has to climb.'"
+    },
+    {
+     "fault": "vague word",
+     "where": "explain opening",
+     "finding": "'one store' unexplained.",
+     "fix": "'one energy store, a capacitor or a coil'."
+    },
+    {
+     "fault": "missing why",
+     "where": "explain part 4",
+     "finding": "'Each rate of change of e^(st) just multiplies it by s' had no reason.",
+     "fix": "'An exponential changes in step with its own size.'"
+    },
+    {
+     "fault": "working off the page",
+     "where": "explain part 6, step 4",
+     "finding": "√(1,000,000 − 10,000) = 995 skipped the subtraction.",
+     "fix": "'= √990,000 = 995 rad/s'."
+    },
+    {
+     "fault": "missing why on the picture",
+     "where": "whatAmILookingAt",
+     "finding": "The tangent reaching 12 V one τ later was stated, not explained.",
+     "fix": "'A slope of gap ÷ τ, kept up for one τ, climbs exactly the gap.'"
+    }
+   ],
+   "result": "draft 4: validator ok, no problems; no sentence over 20 words."
+  },
+  {
+   "draft": 4,
+   "faults": [
+    {
+     "fault": "names differ from an earlier lesson",
+     "where": "explain parts 2 and 5, whatAmILookingAt, ignores",
+     "finding": "i1, finalised during this work, calls it the complex plane with plain numbers across and j numbers up, introduces e in exponential form, says j is the square root of minus one and gives Euler's formula. Draft 4 said Argand plane, real roots and the real line, and defined e again.",
+     "fix": "Complex plane, plain numbers, the flat line; 'e is the fixed number from exponential form'; 'Its root is a j number, as j is the square root of minus one. Euler's formula, e^(jθ) = cos θ + j sin θ, turns a j in the power into a sine.'"
+    }
+   ],
+   "result": "draft 5: validator ok, no problems, no warnings; prompt regenerated with --prior i1, i4."
+  }
+ ]
+}

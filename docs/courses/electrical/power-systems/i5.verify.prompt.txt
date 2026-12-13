@@ -1,0 +1,515 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Electrical power systems and distribution
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i5 "Protection and discrimination" — An overcurrent relay trips sooner the bigger the current, and discrimination means only the breaker nearest the fault opens. [mechanism]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i6 Grading — Moving each relay's curve with its time multiplier, and leaving a margin between curves on a log-log plot, makes upstream devices slower than downstream ones.
+- i7 Earthing systems — The earthing arrangement, TN-S, TN-C-S, TT or IT, decides how large the first earth fault current is and whether supply must be cut.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] [PDF] PROTECTION &AUTOMATION — GE Vernova — https://www.gevernova.com/grid-solutions/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf
+    "With this characteristic, the time of operation is inversely proportional to the fault current level and the actual characteristic is a function of both ‘time’ and 'current' settings."
+[R2] Technical Manual — GE Vernova (P14x) — https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf
+    "The old electromechanical relays countered this problem somewhat due to their natural operate time v. fault current characteristic, whereby the higher the fault current, the quicker the operate time."
+[R3] [PDF] PROTECTION &AUTOMATION — GE Vernova — https://www.gevernova.com/grid-solutions/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf
+    "For a large variation in fault current between the two ends of the feeder, faster operating times can be achieved by the relays nearest to the source, where the fault level is the highest."
+[R4] Technical Manual — GE Vernova (P14x) — https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf
+    "The ratio I/Is is sometimes defined as ‘M’ or ‘PSM’ (Plug Setting Multiplier)."
+[R5] Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246
+    "Inverse definite minimum time (IDMT) protection relay operating time depends upon the ratio of fault current (IF) to the relay current setting (IS), the time-current characteristic, and Time Multiplier (TM) setting."
+[R6] Technical Manual — GE Vernova (P14x) — https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf
+    "This characteristic is commonly known as the 3/10 characteristic, i.e. at ten times setting current and TMS of 1 the relay will operate in 3 seconds."
+[R7] Technical Manual — GE Vernova (P14x) — https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf
+    "In the above equations: top is the operating time T is the time multiplier setting I is the measured current Is is the current threshold setting."
+[R8] Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246
+    "Consequently with a time multiplier setting of 0.25 the relay response time is = 3.84 x 0.25 = 0.96 seconds."
+[R9] Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide — https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf
+    "More sensitive protection against earthfaults can be obtained by using a relay that responds only to the residual current of the system, since a residual component exists only when fault current flows to earth."
+[R10] Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide — https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf
+    "The earthfault relay is therefore completely unaffected by load currents, whether balanced or not"
+[R11] Advanced protection and control IEDs from ... — ABB — https://library.e.abb.com/public/7935e843e4d24392afbf3acbb7d18c12/2015%20Intro%20to%20protection%20and%20control_Hedding_1.pdf
+    "Differential protection is based on Kirchoff’s current law."
+[R12] [PDF] Technical guide Protection criteria for medium voltage networks - ABB — https://new.abb.com/docs/librariesprovider27/default-document-library/gt_criteri-protezione-mt(en)b_1vcp000280-01-2016.pdf?sfvrsn=2
+    "the sum of the currents in a node must be equal to zero, if the summation of the currents is different from zero it means there is a fault."
+[R13] Relay Protection | IEEE Technology Navigator — https://technav.ieee.org/topic/relay-protection
+    "Differential protection is inherently selective because it responds only to faults inside its defined boundary."
+[R14] International standard requirements for selectivity with ABB products - Selectivity | For low and medium voltage devices | Focus on | ABB — https://new.abb.com/low-voltage/solutions/selectivity/focus-on/standard-requirements
+    "over-current selectivity where, in the presence of two over-current protective devices in series, the protective device on the load side effects the protection without causing the other protective device to operate"
+[R15] NZM Selectivity Basic Guide — Eaton — https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/emea---nzm-moulded-case-circuit-braker/eaton-mccb-selectivity-basic-guide-br012020en-en-us.pdf?source=post%3A1868330964155156632
+    "Selectivity between two serially connected circuit breakers in an electrical installation is determined by two factors: the maximum short-circuit current on the load side, and the tripping characteristics of both devices."
+[R16] Selectivity, Cascading and Coordination Guide 2025 — Schneider Electric — https://community.se.com/krefy84679/attachments/krefy84679/power-distribution-digital/3885/1/Selectivity,%20Cascading%20and%20Coordination%20Guide%202025.pdf
+    "This method is implemented by adjusting the time-delayed tripping units, so that downstream relays have the shortest operating times, with progressively longer delays towards the source."
+[R17] NZM Selectivity Basic Guide — Eaton — https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/emea---nzm-moulded-case-circuit-braker/eaton-mccb-selectivity-basic-guide-br012020en-en-us.pdf?source=post%3A1868330964155156632
+    "As the name suggests, this type of selectivity depends on differences in the response intervals between upstream and downstream devices, whereby the circuit breakers closer to the power source will take longer to trip than those on the load side."
+[R18] International standard requirements for selectivity with ABB products - Selectivity | For low and medium voltage devices | Focus on | ABB — https://new.abb.com/low-voltage/solutions/selectivity/focus-on/standard-requirements
+    "Due to their basic construction MCBs to IEC 60898-1 are generally highly selective against MCCBs to IEC 60947-2."
+[R19] Selectivity, Cascading and Coordination Guide 2025 — Schneider Electric — https://community.se.com/krefy84679/attachments/krefy84679/power-distribution-digital/3885/1/Selectivity,%20Cascading%20and%20Coordination%20Guide%202025.pdf
+    "Selectivity category B circuit breakers are designed for time based selectivity, the selectivity limit will be the upstream short time withstand value (Icw)."
+[R20] [PDF] Technical guide Protection criteria for medium voltage networks - ABB — https://new.abb.com/docs/librariesprovider27/default-document-library/gt_criteri-protezione-mt(en)b_1vcp000280-01-2016.pdf?sfvrsn=2
+    "selectivity: it must operate only and when necessary, guaranteeing maximum service continuity with minimum disconnection of the network"
+[R21] Relay Protection | IEEE Technology Navigator — https://technav.ieee.org/topic/relay-protection
+    "Protection coordination is the process of setting the pickup currents, time delays, and reach settings of all relays in a system so that faults are cleared selectively and quickly."
+[R22] Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246
+    "A protection characteristic where the operating time is purposely delayed and the period of delay is inversely proportional to the magnitude of the current."
+[R23] Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246
+    "Time Multiplier. Used in conjunction with the IDMT protection characteristic to adapt the period of delay."
+[R24] Distribution Automation Handbook — ABB — https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf
+    "The principle is to grade the operating times of the relays in such a way that the relay closest to the fault spot operates first."
+[R25] Distribution Automation Handbook — ABB — https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf
+    "while the operating time of inverse time relays is shorter the higher the fault current magnitude is."
+[R26] Ground Fault Detection and Insulation Monitoring — Norbert Doerry — http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf
+    "The time-current profiles of the circuit breakers between the fault and the source of power (usually either a generator or a transformer) are selected such that the closest circuit breaker upstream of the fault trips."
+[R27] Ground Fault Detection and Insulation Monitoring — Norbert Doerry — http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf
+    "Coordinated circuit breakers result in the circuit breaker upstream and the closest to the fault tripping; the number of impacted loads is thereby minimized."
+[R28] 3 Calculation of Short-Circuit Currents in Three-Phase Systems — ABB Switchgear Manual — http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_03_druck.pdf
+    "Prospective (available) short-circuit current: the short-circuit current which would arise if the short circuit were replaced by an ideal connection having negligible impedance without alteration of the incoming supply."
+[R29] System Protection - 0100DB2301 Electrical Distribution Fundamentals Design Guide — Schneider Electric — https://www.productinfo.schneider-electric.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/SystemProtection-A4A695C5
+    "The Thevenin impedance for a power system at a given point in the system is referred to as the short-circuit impedance."
+[R30] POWER SYSTEMS-III (R20- R20A0209) LECTURE NOTES B. TECH (III YEAR – II SEM) (2023-2024) Prepared by: RAJA SAI KIRAN Assistant — https://mrcet.com/downloads/digital_notes/EEE/09022024/POWER%20SYSTEM-III%20DIGITAL%20NOTES.pdf
+    "The calculation of fault current can then be very easily done by applying this theorem after obtaining the open circuit emf and network impedance as seen from the fault point."
+[R31] Phase to Phase – Networks for Electricity Distribution, Chapter 10 — https://www.phasetophase.nl/book/book_2_10.html
+    "Because the fault is a three-phase symmetrical short circuit, only the network of the positive-sequence component is relevant for the calculation."
+[R32] Microsoft PowerPoint - Unit 3 Symmetrical Fault Analysis — SRM Institute of Science and Technology — https://webstor.srmist.edu.in/web_assets/srm_mainsite/files/2018/symmetrical_fault_analysis.pdf
+    "Short circuit MVA = prefault voltage in p.u. x fault current in p.u. x Base MVA"
+[R33] Guideline for Parallel Grid Exit Point Connection — Transpower — https://static.transpower.co.nz/public/bulk-upload/documents/Guideline_for_Parallel_Grid_Exit_Point_Connection.pdf?VersionId=K7LtCrJJSAjlm7jNi.CSuNwGlu9cLzLI
+    "The connected equipment must be able to withstand the possible fault current, and break this current if appropriate."
+[R34] System Protection - 0100DB2301 Electrical Distribution Fundamentals Design Guide — Schneider Electric — https://www.productinfo.schneider-electric.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/SystemProtection-A4A695C5
+    "In the method of symmetrical components, unbalanced currents and voltages are broken into three distinct components: positive sequence, negative sequence, and zero sequence."
+[R35] CALCULATION OF ESDD-02-006 SYSTEM FAULT LEVELS Issue No. 4 1 SCOPE This document sets out the principles and methodologies relating — https://www.spenergynetworks.co.uk/userfiles/file/ESDD-02-006.pdf
+    "The evaluation of asymmetrical fault currents is often necessary when investigating the performance of protective equipment, and for this purpose the method of symmetrical components is most often used."
+[R36] System Protection - 0100DB2301 Electrical Distribution Fundamentals Design Guide — Schneider Electric — https://www.productinfo.schneider-electric.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/SystemProtection-A4A695C5
+    "The positive sequence set rotates in the standard A-B-C phase rotation. The negative sequence set rotates in the negative or C-B-A phase rotation."
+[R37] Short-Circuit | PSP-UFU — https://thales1330.github.io/PSP/docs/fault
+    "Zero-sequence components: three phasors equal in magnitude and with zero phase shift."
+[R38] CALCULATION OF ESDD-02-006 SYSTEM FAULT LEVELS Issue No. 4 1 SCOPE This document sets out the principles and methodologies relating — https://www.spenergynetworks.co.uk/userfiles/file/ESDD-02-006.pdf
+    "In all static plant (transformers, regulators, lines, etc.) the positive and negative sequence impedances are equal, but the zero sequence impedances are not always equal to the other sequence impedances."
+[R39] Guideline for Parallel Grid Exit Point Connection — Transpower — https://static.transpower.co.nz/public/bulk-upload/documents/Guideline_for_Parallel_Grid_Exit_Point_Connection.pdf?VersionId=K7LtCrJJSAjlm7jNi.CSuNwGlu9cLzLI
+    "The change in fault level may cause protection discrimination problems and protection operating times may be affected."
+[R40] GUIDELINES FOR THE SUBMISSION OF THE FINAL PAPER — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/2033
+    "A high fault level is often a good indicator of the strength of the distribution network, where there is low impedance between source and load."
+[R41] 1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers. — https://www.nrc.gov/docs/ML1123/ML11238A225.pdf
+    "All circuit breakers have contacts, and when the contacts separate during an opening operation they draw an arc, assuming that power is flowing through the device."
+[R42] AC High Voltage Circuit Breakers — IEEE PES Switchgear Committee tutorial — https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf
+    "When a circuit breaker is opened in a circuit where current is flowing, current is carried through an electric arc after contacts separation."
+[R43] Live Tank Circuit Breakers Application Guide — ABB — http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/documenti_abb/ABB_Live_Tank_Circuit_Breaker_Application_Guide%20Ed1.1.pdf
+    "When the circuit breaker contacts separate, an electric arc will be established, and current will continue to flow through the arc. Interruption will take place at an instant when the alternating current reaches zero."
+[R44] https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf — https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf
+    "The high electric field causes any gas between the contacts to ionize and support current flow through it, or arc."
+[R45] Live Tank Circuit Breakers Application Guide — ABB — http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/documenti_abb/ABB_Live_Tank_Circuit_Breaker_Application_Guide%20Ed1.1.pdf
+    "Thermal regime: The hot arc channel has to be cooled down to a temperature low enough that it ceases to be electrically conducting."
+[R46] AC High Voltage Circuit Breakers — IEEE PES Switchgear Committee tutorial — https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf
+    "When the arc temperature decreases, ions and electrons recombine and the medium resumes its isolating properties."
+[R47] https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf — https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf
+    "This causes the arc resistance to rise, thus the arc current to drop, the arc temperature to decrease, and ultimately results in insufficient energy in the arc to keep it ionized."
+[R48] DS 5-19 Switchgear and Circuit Breakers (Data Sheet) — FM — https://www.fm.com/FMAApi/data/ApprovalStandardsDownload?itemId=%7B292B92CA-650D-4ACF-A051-81864DBC7CE1%7D
+    "This type of circuit breaker makes use of a magnetic field to force the arc deep into a specially designed arc chute. The chute cools and lengthens the arc to the point of extinction."
+[R49] 1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers. — https://www.nrc.gov/docs/ML1123/ML11238A225.pdf
+    "ACB contacts open in air and use a combination of the characteristic of the arc, air and a magnetic field to extinguish the arc."
+[R50] Instructions for the use, operation, and maintenance of VCP-WG/VCP-WRG vacuum circuit breakers — Eaton — https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/medium-voltage-vacuum-circuit-breakers/mv-vcp-wg-vaccum-circuit-breakers/5-15kv-vcp-wg-instruction-booklet.pdf
+    "The arc burns in an ionized metal vapor which continually leaves the contact area and condenses on the surrounding metal shield."
+[R51] Instructions for the use, operation, and maintenance of VCP-WG/VCP-WRG vacuum circuit breakers — Eaton — https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/medium-voltage-vacuum-circuit-breakers/mv-vcp-wg-vaccum-circuit-breakers/5-15kv-vcp-wg-instruction-booklet.pdf
+    "At current zero, the arc is extinguished and vapor production ceases."
+[R52] — Technical Application Papers No. 26 Medium voltage switching devices: technologies and applications — https://library.e.abb.com/public/619009ca06434972a40b3479a1ed3c69/AP_Apparecchi-manovra-MT(EN)C_1VCP000735.pdf
+    "Sulfur hexafluoride or SF6 is a synthetic gas with excellent insulating capabilities and optimum thermal and chemical stability."
+[R53] 1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers. — https://www.nrc.gov/docs/ML1123/ML11238A225.pdf
+    "The arc generated during opening is extinguished in a chamber filled with pressurized sulfur hexafluoride gas."
+[R54] 1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers. — https://www.nrc.gov/docs/ML1123/ML11238A225.pdf
+    "There are environmental concerns with the SF6 gas if it leaks."
+[R55] — Technical Application Papers No. 26 Medium voltage switching devices: technologies and applications — https://library.e.abb.com/public/619009ca06434972a40b3479a1ed3c69/AP_Apparecchi-manovra-MT(EN)C_1VCP000735.pdf
+    "The breaking capacity of a circuit breaker is defined as the maximum prospective current the apparatus is able to break at a given voltage and in a given circuit."
+[R56] SPM 11kV Network Group Fault Level Mitigation — SP Energy Networks — https://www.spenergynetworks.co.uk/userfiles/file/ED2-LRE-SPM-007-CV3-EJP%20-%20SPM%2011kV%20Network%20Group%20Fault%20Level%20Mitigation%20-%20Issue%202.pdf
+    "The design fault level limit for 11kV network is 250MVA/13.12kV (RMS Break) and the 11kV switchgear is usually rated equal to the design limits."
+[R57] AC High Voltage Circuit Breakers — IEEE PES Switchgear Committee tutorial — https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf
+    "The arc core that has a very high temperature of 20 000 K to 25 000 K."
+[R58] GUIDELINES FOR THE SUBMISSION OF THE FINAL PAPER — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/2033
+    "If the fault level on a system exceeds the ratings of any connected equipment, this can cause catastrophic failures leading to loss of customer power supplies and potential injury to the public and personnel."
+[R59] Microsoft PowerPoint - Unit 3 Symmetrical Fault Analysis — SRM Institute of Science and Technology — https://webstor.srmist.edu.in/web_assets/srm_mainsite/files/2018/symmetrical_fault_analysis.pdf
+    "The circuit breaker breaking capacity must be equal to or greater than the short circuit MVA."
+[R60] 3.7: Introduction To Per-Unit Systems — Engineering LibreTexts (Kirtley, MIT) — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_(Kirtley)/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems
+    "A one-line diagram is a way of conveying a lot of information about a power system without becoming cluttered with repetitive pieces of data."
+Notes (claims, and the sources that support them):
+- An inverse-time overcurrent relay operates in a time inversely related to fault current, so heavier faults trip faster, and the characteristic depends on both its time and current settings. [R1][R2]
+- Relays closer to the source can be made faster at the high fault levels there, which avoids the drawbacks of grading by time or current alone. [R3]
+- An IDMT relay's operating time depends on the ratio of fault current to its current setting (the plug setting multiplier), on the curve chosen and on the time multiplier. [R4][R5]
+- The standard inverse curve is the 3/10 characteristic: at ten times setting current and a time multiplier of 1 the relay operates in 3 seconds. [R6][R7]
+- In one worked example a standard inverse relay's response time is 3.84 x TM, so a time multiplier setting of 0.25 gives 0.96 seconds. [R8]
+- An earth-fault relay that responds only to the residual current is unaffected by load current, and so can be more sensitive than a phase overcurrent relay. [R9][R10]
+- Differential protection sums the currents into and out of a protected item, which is zero for a healthy item by Kirchhoff's current law, so a difference means a fault inside. [R11][R12][R13]
+- Differential protection responds only to faults inside its own zone, so it needs no time grading with other protection and can trip at once. [R13][R12]
+- Selectivity (discrimination) means the device on the load side clears the overcurrent without making the other device in series operate. [R14][R15]
+- Time selectivity delays upstream devices more than downstream ones, with the longest delay nearest the source; circuit breakers closer to the supply take longer to trip. [R16][R17]
+- MCBs are generally highly selective against MCCBs, and category B circuit breakers (with a short-time withstand rating) are designed for time-based selectivity. [R18][R19]
+- Protection must operate only when needed, giving the most continuity of service with the least disconnection of the network, and a protection coordination study sets settings so only the nearest device clears the fault. [R20][R21]
+- IDMT stands for inverse definite minimum time: the delay is inversely related to the current, and the time multiplier adapts the period of delay. [R22][R23]
+- Time grading works by grading relay operating times so the relay closest to the fault operates first, and inverse-time relays are quicker at higher fault currents. [R24][R25]
+- On ships described in one marine source, breaker time-current profiles are chosen so that the closest breaker upstream of the fault trips, which removes the fault while de-energising the fewest loads. [R26][R27]
+- The prospective short-circuit current is the current that would flow if the short circuit were replaced by an ideal connection of negligible impedance, with the supply unchanged. [R28]  (from an idea this one builds on)
+- The Thevenin impedance seen at a point in the system is called the short-circuit impedance, and fault current follows from the voltage and the network impedance seen from the fault point. [R29][R30]  (from an idea this one builds on)
+- A three-phase fault is symmetrical, so only the positive-sequence network (one phase) is needed to find its current. [R31]  (from an idea this one builds on)
+- In per unit, the short-circuit MVA at a point equals the prefault voltage times the per-unit fault current times the base MVA. [R32]  (from an idea this one builds on)
+- Equipment connected to a network must be able to withstand the possible fault current, and break it where that is its job. [R33]  (from an idea this one builds on)
+- Unbalanced faults are studied by symmetrical components: unbalanced currents and voltages are split into positive, negative and zero sequence sets. [R34][R35]  (from an idea this one builds on)
+- The positive set has the normal phase order, the negative set the reverse order, and the zero set has three phasors equal in size and in phase. [R36][R37]  (from an idea this one builds on)
+- In transformers, lines and other static plant the positive and negative sequence impedances are equal, but the zero sequence impedance can differ. [R38]  (from an idea this one builds on)
+- Joining networks together may change the fault level enough to cause protection discrimination problems. [R39]  (from an idea this one builds on)
+- A high fault level indicates a strong network, with low impedance between source and load. [R40]  (from an idea this one builds on)
+- When a breaker's contacts part while current flows, the current carries on through an electric arc between them. [R41][R42][R43]  (from an idea this one builds on)
+- The high electric field between the just-parted contacts ionises the gas, which supports the arc, and the arc must be put out for the current to stop. [R44]  (from an idea this one builds on)
+- In a high-voltage breaker the arc is established when the contacts separate, and interruption takes place at the instant the alternating current reaches zero. [R43]  (from an idea this one builds on)
+- Putting an arc out needs the hot arc channel to cool until it stops conducting, and as its temperature falls ions and electrons recombine. [R45][R46]  (from an idea this one builds on)
+- One way to put an arc out is to lengthen it until its resistance rises and its current drops, as an air circuit breaker's arc chute does using a magnetic field. [R47][R48][R49]  (from an idea this one builds on)
+- In a vacuum breaker the arc burns in metal vapour, and at current zero the arc is extinguished and vapour production stops. [R50][R51]  (from an idea this one builds on)
+- SF6 is a synthetic gas with excellent insulating ability, used in the arc chamber of some breakers; leaks are an environmental concern. [R52][R53][R54]  (from an idea this one builds on)
+- A breaker's breaking capacity is the largest prospective current it can break at a given voltage, so it must at least equal the fault current the network could deliver. [R55][R33]  (from an idea this one builds on)
+- In one real 11 kV network the switchgear rating is usually equal to the design fault level limit. [R56]  (from an idea this one builds on)
+- The arc core can reach a very high temperature, of 20 000 K to 25 000 K in one high-voltage breaker tutorial. [R57]  (from an idea this one builds on)
+- If the fault level exceeds the rating of any connected equipment, failures can follow, so the breaking capacity of the breaker must equal or exceed the short-circuit MVA at its point. [R58][R59]  (from an idea this one builds on)
+- A power system analysis normally draws the network as a single-line diagram, because drawing all three phases repeats information that most studies do not need. [R60]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i5",
+ "title": "Protection and discrimination",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is only the nearest breaker opening, when you put a fault on a busbar.",
+  "title": "Which breaker trips?",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left is the single-line diagram. Generators feed a 440 V main switchboard through an incomer breaker. Feeders leave the board, each through its own breaker. A CT sits beside each breaker. It gives that breaker's relay a small copy of the current. Tap a busbar or a feeder to put a fault on it. The fault current then flows from the sources, through every breaker on the way, to the fault.\n\nOn the right is a plot of trip time against current. Each relay's curve shows how long it waits at each current. Bigger currents sit further right, and longer waits higher up. Both axes go up in steps of ten. A line marks the fault current. Where that line crosses a relay's curve is that relay's wait. The lowest crossing trips first.\n\nWith these settings, the breaker nearest the fault opens, and the rest stay closed. On one step the two curves cross. Then a big fault trips both breakers, and a ? asks why.\n\nA dashed box round one generator marks its differential zone, with a CT on each side. A fault inside the box trips it with no time delay. A fault outside the box leaves it alone.\n\nThe worked example: an 8000 A fault on a feeder. The feeder's relay has a 400/1 CT, and the incomer's a 2000/1 CT. Both relays are set at 1 A. So the feeder's relay sees 20 times its setting, and the incomer's sees 4 times.",
+  "ignores": "The curves are drawn as thin lines. Real device curves are bands, because of tolerances. A breaker opens the moment its relay trips. A real breaker takes some milliseconds more to clear the fault. The fault current is drawn as one steady value. A real fault current starts higher and then settles. The CTs are drawn as perfect copies. Real CTs have small errors, and can saturate on very big faults. Every relay here uses the standard inverse curve. Other curve shapes exist.",
+  "numbers": [
+   {
+    "label": "Step (the stepper), opening setting",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Switchboard voltage, in volts",
+    "value": 440,
+    "kind": "assumed"
+   },
+   {
+    "label": "CT example: ratio, primary amps per secondary amp",
+    "value": 2000,
+    "kind": "assumed"
+   },
+   {
+    "label": "CT example: current to the relay at 2000 A, in amps",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Standard inverse curve: multiple of setting at its 3 s point",
+    "value": 10,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Standard inverse curve: trip time there, in seconds",
+    "value": 3,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Standard inverse curve: time multiplier for that point",
+    "value": 1,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Worked example: fault current, in amps",
+    "value": 8000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: feeder CT ratio",
+    "value": 400,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: incomer CT ratio",
+    "value": 2000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: both relays' setting, in amps",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: feeder relay current, in amps",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: feeder relay multiple of setting",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: incomer relay current, in amps",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: incomer relay multiple of setting",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: fault current, in amps",
+    "value": 4000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now you: feeder relay current and multiple",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: incomer relay current and multiple",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: feeder voltage, in kV",
+    "value": 11,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: feeder full-load current, in amps",
+    "value": 300,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: CT ratio",
+    "value": 400,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: phase relay setting, in amps at the relay",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: phase relay pick-up in the line, in amps",
+    "value": 400,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: earth-fault relay setting, in amps at the relay",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: earth-fault pick-up in the line, in amps",
+    "value": 40,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: current leaking to earth, in amps",
+    "value": 60,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: most current in any line, in amps",
+    "value": 360,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: earth-fault relay current, in amps",
+    "value": 0.15,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: earth-fault relay multiple of setting",
+    "value": 1.5,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A fault anywhere sends its current through every breaker between the source and the fault. Only the breaker nearest the fault should open. On a big system, relays make that happen. Each one watches its own current and trips its breaker after a wait. The bigger the current, the shorter the wait. The breakers nearer the source wait longer. So the nearest one wins, when the settings are right.\n\n**1. Only the nearest breaker should open**\nWhich breaker should open for a fault? Say a fault hits a feeder cable from a 440 V main switchboard. Its current comes from the generators, through the incomer, along the busbar and through the feeder's breaker. Every breaker on that path carries the same fault current. Only the feeder's breaker needs to open. Then only that feeder loses supply.[^2]\nThe rule to remember: only the device nearest the fault should trip.[^3] You know this as discrimination, from fuse ratios and device curves.\nSo how does each breaker know it is not its turn? It cannot see the fault. It only sees its own current. So the answer is timing. Downstream devices trip soonest, and the waits grow towards the source.[^4]\n\n**2. How a relay sees the current**\nHow does a big breaker know there is a fault? An MCB has its trip built in. A big breaker is often tripped by a separate protection relay. The relay cannot take the line's full current. So it reads a small copy, from a current transformer, or CT. You met the CT with transformers.\nSay a CT is 2000/1. Then 2000 A in the line gives 1 A to the relay. Above its setting, the relay starts its wait.[^5] If the current is still there when the wait runs out, it trips the breaker. If the current stops first, it does nothing.\nThat is how each breaker knows it is not its turn. Every relay on the path starts its wait. The nearest finishes first and opens its breaker.[^6] The current stops, so the others never finish.\n\n**3. The IDMT curve: a bigger fault trips sooner**\nHow long does a relay wait? It depends on how big the current is. The rule to remember: the bigger the current, the shorter the wait.[^7] That is the I in [[IDMT]], inverse definite minimum time.[^8]\nWhy inverse? A small overload can safely run a while. A big fault does damage fast, so it must go fast.\nThe relay works on the multiple of setting: its current ÷ its setting.[^9] On the standard inverse curve, ten times setting trips in 3 s.[^1] That is with the time multiplier at 1. This second setting makes every wait longer or shorter.[^10]\nTextbooks add that the curve levels off for very big currents. That is the definite minimum time, a floor the wait never drops below.\n\n**4. Worked example: which breaker trips first?**\nSay a fault on a feeder draws 8000 A. The feeder's relay has a 400/1 CT, and the incomer's a 2000/1 CT. Both are set at 1 A, with the time multiplier at 1. Which trips first? You do not need the curve's formula: the 3 s point is enough.\n1. Follow the path: the same 8000 A flows through both breakers.\n2. Find the feeder relay's current: 8000 ÷ 400 = 20 A.\n3. Find its multiple: 20 ÷ 1 = 20 times setting.\n4. Do the same for the incomer: 8000 ÷ 2000 = 4 A, so 4 times setting.\n5. Compare with the 3 s point. A bigger multiple means a shorter wait. So at 20 times the feeder waits under 3 s. At 4 times the incomer waits over 3 s.\nSo the feeder's breaker opens first. The fault current stops before the incomer's wait runs out.\nNow you: try a 4000 A fault. Check: the feeder's relay sees 10 times and trips in 3 s. The incomer's sees 2 times and waits longer.\n\n**5. Earth-fault relays: catching small leaks**\nWhat if a fault leaks to earth through a high resistance? Its current can be less than the full-load current. A phase relay is set above full load, so this fault never starts its wait.\nAn earth-fault relay looks at the sum of the line currents instead. On a healthy three-wire circuit, the three line currents add to zero. What goes out on one line comes back on the others. Current that leaks to earth comes back through the earth, not the lines. So the sum is no longer zero.[^11] It works like an RCD, on a bigger scale.\nOn three wires, load current sums to zero, balanced or not. So the earth-fault relay ignores it.[^12] That lets it be set far below full load, to catch small earth faults.[^11]\n\n**6. Differential protection: a zone of its own**\nCan a relay trip with no wait at all? Yes, if it only ever sees faults in its own area. [[differential protection]] does this.\nPut a CT on each side of one piece of kit, such as a generator's winding. Compare the current going in with the current coming out. Current in must equal current out, by Kirchhoff's current law.[^13] If they differ, current is escaping inside, so there is a fault inside.[^14]\nThe CTs mark the edges of its [[zone]]. A fault outside sends current straight through: in still equals out, so the relay does nothing. It reacts only to faults inside its zone.[^15] So it needs no wait, and can trip fast.\n\n**The bigger the fault, the sooner an overcurrent relay trips.[^7] With the waits set longer towards the source, only the breaker nearest the fault opens.[^6]**"
+ },
+ "analogy": {
+  "text": "Picture the water pipes in a block of flats. A leak under one sink should be stopped by the valve under that sink. The main stopcock should stay open, so everyone else keeps their water. Now say every valve shuts by itself when too much water rushes through, after a wait. Give the sink valve the shortest wait, and the main stopcock the longest. Then the valve nearest the leak always shuts first.",
+  "breaks": "A plain valve's wait never changes. An IDMT relay's wait gets shorter as the fault gets bigger. And leaked water is simply lost, so no valve can check that what went out came back. An earth-fault relay and a differential relay do exactly that with current."
+ },
+ "practice": {
+  "text": "**Safety first:** never open a CT's secondary while its line is live. Short it first, with its test links. An open secondary can rise to a dangerous voltage.\n\n- Find the fault on the single-line diagram. Follow the path back to every source.\n- List every breaker on that path. The same fault current flows through each one.\n- For each relay, find its current: fault current ÷ CT ratio. Then its multiple: relay current ÷ setting.\n- Read each relay's wait off its curve. The nearest must be the fastest, with clear time before the next.\n- Check at the biggest fault current the nearest breaker can see.[^16] Then check smaller faults too.\n- Check earth faults on their own, with the earth-fault relays' settings.\n\n**Rules of thumb:** only the device nearest the fault should trip. The bigger the fault, the sooner an IDMT relay trips, down to its floor. Waits grow longer towards the source.[^4] An earth-fault relay can be set below full-load current, because load current on three wires sums to zero.[^12]\n\n**Worked example:** an 11 kV three-wire feeder carries 300 A at full load. Its relays use three 400/1 CTs, one per line. Say the phase relay is set at 1 A, so it acts above 400 A in the line. Say the earth-fault relay is set at 0.1 A, so it acts above 40 A to earth. A high-resistance earth fault leaks 60 A. Which relay sees it?\n1. Check the phase relay. The worst line carries at most 300 + 60 = 360 A. That is under 400 A, so it never starts.\n2. Check the earth-fault relay. The three line currents now sum to 60 A, the current leaking to earth.\n3. Through the CTs, the relay gets 60 ÷ 400 = 0.15 A.\n4. Find its multiple: 0.15 ÷ 0.1 = 1.5 times setting. It starts its wait, then trips when the wait runs out.\nSo only the earth-fault relay catches this fault.\n\n**Common mistakes**\n- Thinking the biggest breaker opens first. The nearest one should.\n- Forgetting the CT ratio. The relay sees the line current ÷ the CT ratio.\n- Thinking a smaller fault trips sooner. On an inverse curve, smaller means slower.\n- Expecting an IDMT relay to get ever faster. Its wait levels off at a floor.\n- Expecting a differential relay to trip for a fault outside its zone. It should not. Other protection covers that fault.\n- Setting an earth-fault relay above full load. Then it is no more sensitive than a phase relay."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-idmt"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Technical Manual — GE Vernova (P14x)",
+   "url": "https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf",
+   "quote": "This characteristic is commonly known as the 3/10 characteristic, i.e. at ten times setting current and TMS of 1 the relay will operate in 3 seconds."
+  },
+  {
+   "n": 2,
+   "title": "Ground Fault Detection and Insulation Monitoring — Norbert Doerry",
+   "url": "http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf",
+   "quote": "Coordinated circuit breakers result in the circuit breaker upstream and the closest to the fault tripping; the number of impacted loads is thereby minimized."
+  },
+  {
+   "n": 3,
+   "title": "International standard requirements for selectivity with ABB products - Selectivity | For low and medium voltage devices | Focus on | ABB",
+   "url": "https://new.abb.com/low-voltage/solutions/selectivity/focus-on/standard-requirements",
+   "quote": "over-current selectivity where, in the presence of two over-current protective devices in series, the protective device on the load side effects the protection without causing the other protective device to operate"
+  },
+  {
+   "n": 4,
+   "title": "Selectivity, Cascading and Coordination Guide 2025 — Schneider Electric",
+   "url": "https://community.se.com/krefy84679/attachments/krefy84679/power-distribution-digital/3885/1/Selectivity,%20Cascading%20and%20Coordination%20Guide%202025.pdf",
+   "quote": "This method is implemented by adjusting the time-delayed tripping units, so that downstream relays have the shortest operating times, with progressively longer delays towards the source."
+  },
+  {
+   "n": 5,
+   "title": "Relay Protection | IEEE Technology Navigator",
+   "url": "https://technav.ieee.org/topic/relay-protection",
+   "quote": "Protection coordination is the process of setting the pickup currents, time delays, and reach settings of all relays in a system so that faults are cleared selectively and quickly."
+  },
+  {
+   "n": 6,
+   "title": "Distribution Automation Handbook — ABB",
+   "url": "https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf",
+   "quote": "The principle is to grade the operating times of the relays in such a way that the relay closest to the fault spot operates first."
+  },
+  {
+   "n": 7,
+   "title": "Distribution Automation Handbook — ABB",
+   "url": "https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf",
+   "quote": "while the operating time of inverse time relays is shorter the higher the fault current magnitude is."
+  },
+  {
+   "n": 8,
+   "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+   "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+   "quote": "A protection characteristic where the operating time is purposely delayed and the period of delay is inversely proportional to the magnitude of the current."
+  },
+  {
+   "n": 9,
+   "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+   "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+   "quote": "Inverse definite minimum time (IDMT) protection relay operating time depends upon the ratio of fault current (IF) to the relay current setting (IS), the time-current characteristic, and Time Multiplier (TM) setting."
+  },
+  {
+   "n": 10,
+   "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+   "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+   "quote": "Time Multiplier. Used in conjunction with the IDMT protection characteristic to adapt the period of delay."
+  },
+  {
+   "n": 11,
+   "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+   "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+   "quote": "More sensitive protection against earthfaults can be obtained by using a relay that responds only to the residual current of the system, since a residual component exists only when fault current flows to earth."
+  },
+  {
+   "n": 12,
+   "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+   "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+   "quote": "The earthfault relay is therefore completely unaffected by load currents, whether balanced or not"
+  },
+  {
+   "n": 13,
+   "title": "Advanced protection and control IEDs from ... — ABB",
+   "url": "https://library.e.abb.com/public/7935e843e4d24392afbf3acbb7d18c12/2015%20Intro%20to%20protection%20and%20control_Hedding_1.pdf",
+   "quote": "Differential protection is based on Kirchoff’s current law."
+  },
+  {
+   "n": 14,
+   "title": "[PDF] Technical guide Protection criteria for medium voltage networks - ABB",
+   "url": "https://new.abb.com/docs/librariesprovider27/default-document-library/gt_criteri-protezione-mt(en)b_1vcp000280-01-2016.pdf?sfvrsn=2",
+   "quote": "the sum of the currents in a node must be equal to zero, if the summation of the currents is different from zero it means there is a fault."
+  },
+  {
+   "n": 15,
+   "title": "Relay Protection | IEEE Technology Navigator",
+   "url": "https://technav.ieee.org/topic/relay-protection",
+   "quote": "Differential protection is inherently selective because it responds only to faults inside its defined boundary."
+  },
+  {
+   "n": 16,
+   "title": "NZM Selectivity Basic Guide — Eaton",
+   "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/emea---nzm-moulded-case-circuit-braker/eaton-mccb-selectivity-basic-guide-br012020en-en-us.pdf?source=post%3A1868330964155156632",
+   "quote": "Selectivity between two serially connected circuit breakers in an electrical installation is determined by two factors: the maximum short-circuit current on the load side, and the tripping characteristics of both devices."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

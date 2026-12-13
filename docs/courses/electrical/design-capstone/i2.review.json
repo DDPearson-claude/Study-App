@@ -1,0 +1,70 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 4,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 4 task (also card steps 3 and 4 hint, explain parts 2 and 6)",
+   "problem": "The symbol It, the cable's table figure, is written in plain words where it reads as the pronoun 'it'. Step 4's question 'What table figure It must the cable now reach?' does not parse on a first read. Step 3's 'So It must reach In ÷ (Ca × Cg × Ci)' reads as 'so it [the cable] must reach'. The hint opens 'It ≥ In ÷ …'. Panel part 2 says 'So It must reach In ÷ (Ca × Cg × Ci)', and part 6 asks 'What must It reach?'.",
+   "fix": "Card step 4 task: 'Say the grouping factor Cg falls to 0.6. What table figure, `It`, must the cable now reach?' Hint: '`It ≥ In ÷ (Ca × Cg × Ci)`. Multiply the three factors first.' Card step 3 first lines: 'Iz is the cable's table figure, `It`, times three rating factors. Ca allows for air temperature, Cg for grouping and Ci for thermal insulation. So the table figure must reach `In ÷ (Ca × Cg × Ci)`.' Explain part 2: 'So the table figure, It, must reach In ÷ (Ca × Cg × Ci).' Explain part 6: 'Now you: at 30 m, say Cg falls to 0.7. What table figure must the cable reach? You should find 60.8 A.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1",
+   "problem": "The card never ties the chain to what Dan already does. He sizes circuits to BS 7671 at Level 4. The panel opens with 'You know every check that sizes a circuit', but the card beside it does not.",
+   "fix": "Start the text: 'You know every one of these checks already. Why does one cable need so many? Each one guards against a different harm.' Keep the rest."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3, worked step 2",
+   "problem": "'2. Multiply the bottom: It ≥ 40 ÷ 0.752 = 53.2 A.' does two actions in one step. The quiz's own working (step 4's why) splits them.",
+   "fix": "'2. Multiply the bottom: It ≥ 40 ÷ 0.752.\\n3. Divide: It ≥ 53.2 A.' Then renumber: '4. Take the smallest cable that reaches it: 10 mm², 57 A.' and '5. Work Iz: 57 × 0.752 = **42.9 A**. So 32.5 ≤ 40 ≤ 42.9, and it passes.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 1, 2, 5, 9 and 10 (feet), or the canvas",
+   "problem": "On these steps the canvas shows the example cables (57, 76 and 96 A), 3.8 mV/A/m and k = 115, but nothing on the step names them as examples. Steps 3, 4, 6, 7, 8 and 11 do say 'use your own tables'. Step 5's foot names Ca and Ci as examples, yet its own text quotes '57 A' with no label.",
+   "fix": "Best: a small canvas caption under the cable chips, 'example cables: use your own tables'. Otherwise, step 1's foot: 'The submain carries the workshop's 32.5 A maximum demand. Every cable figure here is an example: use your own tables.' Step 5's foot: 'Ca 0.94, Ci 1 and the cable ratings are example figures: use your own tables.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 text and foot",
+   "problem": "'The mV/A/m is the drop for 1 A over 1 m' leaves out the unit that the later ÷ 1000 depends on. The foot 'The 6 V budget is 1.5% of 400 V' reads as a fixed figure. It is the designer's choice: the panel says 'Say the submain may use 1.5%'.",
+   "fix": "Text: 'The mV/A/m is the drop in millivolts for 1 A over 1 m.' Foot (steps 6 and 7): 'The 6 V budget is a choice: 1.5% of 400 V kept for the submain. Example mV/A/m figures: use your own tables.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 6 and 7",
+   "problem": "Step 6 hands Dan the length slider with the drop worked live in box 4. Dragged to 40 m, it reads 4.9 V, the answer step 7 asks for next. The Cg part of this lesson gets the order right: the question (step 4) comes before the slider (step 5).",
+   "fix": "Follow the Cg pattern. Step 6: remove `controls: ['len']` and end the text after the rule ('The mV/A/m is the drop in millivolts for 1 A over 1 m.'). Keep step 7, the 40 m question. Then add an explore step, section 3, 'Length moves the cable', state { view: 'chain', len: 30, cg: 0.8, upto: 4, focus: 4, controls: ['len'] }, text: 'Drag the run longer. The drop grows in step with the length. Near 49 m the 10 mm² drop goes over the 6 V budget. So the cable jumps to 16 mm², and every box after it is checked again.' That makes 12 steps: set interactive.controls max to 11."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8",
+   "problem": "'k is a factor for the core's metal and its temperatures.' 'Its temperatures' is vague. The panel says 'start and finish temperatures'.",
+   "fix": "'k is a factor for the core's metal and the temperatures it starts and ends at.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9",
+   "problem": "'The 40 A fuse feeding the whole board stays closed.' Electricians do not say a fuse 'stays closed'.",
+   "fix": "'The 40 A fuse feeding the whole board does not blow.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10",
+   "problem": "The step says every box after a cable change is checked again, but never says why the fault and discrimination boxes depend on the cable. That reason is the point of the chain. The canvas holds the fault figures fixed, as the foot admits, so only the words can carry it.",
+   "fix": "After 'checked again with the new cable.' add: 'A new cable has a new resistance. So the fault current changes, and boxes 5 and 6 must be redone.' (Also in `read`.)"
+  }
+ ],
+ "summary": "The lesson makes the chain the lesson, which suits Dan's Level 4: six linked boxes, each with its reason, and a cable change that rechecks everything after it. It never teaches how to read tables. Every figure checks: 40 ÷ 0.752 = 53.2 A and Iz 42.9 A; Cg 0.6 gives 40 ÷ 0.564 = 70.9 A, with slips 53.2, 22.56, 66.67, 42.55 and 57.62 all right; 10 mm² falls short below Cg about 0.75 (0.7465); a 40 m run gives 3.8 × 32.5 × 40 ÷ 1000 = 4.94 V with the cable pinned at 10 mm²; the jumps come at 48.6 m and 76.9 m; at 80 m the drops are 9.9, 6.2 and 3.9 V, so 25 mm²; fault heat √36,000 = 190, ÷ 115 = 1.65, rounded up to 2.5 mm². S = √(I²t) ÷ k and the drop rule are one-line rules, never triangles. The 'say' figures (57, 76, 96 A; 3.8, 2.4, 1.5 mV/A/m; k 115) are labelled 'use your own tables' on the question steps, but not on every step that shows them (polish). The wizard's red failing-drop line never gives an answer away. No question uses ask 'link' or 'pass'. On the 80 m question, boxes 4 to 6 show their titles only, and the cable chips stay unpicked until he answers. Every card is under 650 px (tallest 635 px, step 10). No leadership content. The one blocking fault is the symbol It written where it reads as the pronoun: the step 4 question does not parse on a first read."
+}

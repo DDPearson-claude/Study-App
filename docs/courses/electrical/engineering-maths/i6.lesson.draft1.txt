@@ -1,0 +1,303 @@
+{
+  "iid": "i6",
+  "title": "Laplace transforms: transients by algebra",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the bracket (s + 1) become (s + 0.5), and the charging curve stretch to twice as long, when you double the resistance to 20 kΩ.",
+    "title": "An RC switch-on in the s-world",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Next.\n\nOn the left is a circuit: a 12 V DC supply, a switch, a resistor and a 100 µF capacitor in series. Each part has two labels. One is its value. The other is its swap in the s-world. The supply becomes 12 ÷ s, the resistor stays in ohms, and the capacitor becomes 1 ÷ sC. When a step asks you for a swap, that label shows a ? until you answer.\n\nBeside the circuit, the working runs down one line at a time. Each line is one action, with the whole expression written again. It goes from the swap, to the transfer function, to the answer in s, to the split, and back to time.\n\nBelow is a graph of the capacitor's voltage against time, from 0 to 10 s. The curve is the one the table gives back. A dashed line marks 7.58 V, which is 63.2% of 12 V. A mark on the time axis shows one τ.\n\nThe Resistance slider runs from 5 kΩ to 20 kΩ in steps of 5 kΩ, opening on 10 kΩ. Every line of the working recomputes as you move it. The transfer function is H(s) = 1 ÷ (sRC + 1). At 10 kΩ, RC = 10,000 × 0.0001 = 1 s. So the bracket is (s + 1), and the curve is 12(1 − e^(−t)). At 20 kΩ, RC = 2 s. The working halves top and bottom, so the bracket starts with plain s: (s + 0.5). The curve stretches to twice as long, and crosses 7.58 V at 2 s. At 5 kΩ the bracket is (s + 2), and the curve crosses 7.58 V at 0.5 s. At 15 kΩ it is near (s + 0.67). At every setting, the number added to s is 1 ÷ RC, which is 1 ÷ τ.\n\nAt every setting the split gives A = 12 and B = −12. So the curve is the final 12 V, minus a dying curve that starts at 12 V.",
+    "ignores": "The parts are ideal. The capacitor leaks nothing, and the supply and wires add no resistance. The switch closes in no time. The capacitor starts empty, as the swap list needs. A part that starts charged needs an extra term, which this lesson does not show. The table here has only the two pairs a switch-on needs. A full table has many more. On paper the curve never quite reaches 12 V. A real circuit settles to within what a meter can see.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Supply voltage, in volts",
+        "value": 12,
+        "kind": "assumed"
+      },
+      {
+        "label": "Capacitance, in µF",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "Capacitance, in farads",
+        "value": 0.0001,
+        "kind": "computed"
+      },
+      {
+        "label": "Resistance, opening setting, in kΩ",
+        "value": 10,
+        "kind": "control"
+      },
+      {
+        "label": "Resistance slider, lowest, in kΩ",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Resistance slider, highest, in kΩ",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "Resistance slider step, in kΩ",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Time axis, longest, in seconds",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Capacitor's swap at 100 µF, ohms times s (10,000 ÷ s)",
+        "value": 10000,
+        "kind": "computed"
+      },
+      {
+        "label": "RC at 10 kΩ, in seconds",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "RC at 20 kΩ, in seconds",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "RC at 5 kΩ, in seconds",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "RC at 15 kΩ, in seconds",
+        "value": 1.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Number added to s at 10 kΩ, per second",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Number added to s at 20 kΩ, per second",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Number added to s at 5 kΩ, per second",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Number added to s at 15 kΩ, near, per second",
+        "value": 0.67,
+        "kind": "computed"
+      },
+      {
+        "label": "Top of the fraction at 20 kΩ after halving",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Share of the way after one τ, in %",
+        "value": 63.2,
+        "kind": "constant",
+        "source": 50
+      },
+      {
+        "label": "e to the minus 1, rounded",
+        "value": 0.368,
+        "kind": "computed"
+      },
+      {
+        "label": "1 minus 0.368",
+        "value": 0.632,
+        "kind": "computed"
+      },
+      {
+        "label": "Capacitor voltage at one τ, in volts",
+        "value": 7.58,
+        "kind": "computed"
+      },
+      {
+        "label": "Cover-up result A, in volts",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Cover-up result B, in volts",
+        "value": -12,
+        "kind": "computed"
+      },
+      {
+        "label": "Contactor coil inductance, in henries",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Contactor coil winding resistance, in ohms",
+        "value": 48,
+        "kind": "assumed"
+      },
+      {
+        "label": "Contactor coil supply, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Coil example: top after halving",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Coil example: number added to s, per second",
+        "value": 24,
+        "kind": "computed"
+      },
+      {
+        "label": "Coil example: final current, in amps",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Coil example: time constant, about, in ms",
+        "value": 42,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Working out a switch-on takes calculus. A [[Laplace transform]] swaps that calculus for plain algebra.[^1] Each part becomes an impedance, so you solve the circuit with Ohm's law. Then a table turns the answer back into a curve against time.\n\n**1. Why a switch-on needs a shortcut**\nWhat makes a switch-on hard? A coil's voltage is v = L × di/dt. Read it as: the voltage is L times how fast the current changes.[^29] A capacitor's current is i = C × dv/dt: C times how fast its voltage changes.[^28]\nSo the equation for the circuit has a rate of change in it. Solving it takes calculus. Each extra coil or capacitor makes it harder.\nNow the everyday question. What if a coil and a capacitor could be treated like resistors, even during a switch-on? That is what the Laplace transform does. You transform every term in the circuit's equation.[^3] The rates of change turn into plain multiplying and dividing.\nIt pays off most on a network with several loops. Its equations become plain simultaneous equations, like a DC network's.[^2]\n\n**2. The swap list: R, sL and 1 ÷ sC**\nHow does each part change? Guess the direction first. On AC, a coil's reactance rises with frequency and a capacitor's falls.\nOne way to picture it: s stands for how fast things change. So expect a coil to grow with s, and a capacitor to shrink with s.\nThe rule to remember is the swap list:\n- A resistor stays R.[^4]\n- A coil that starts with no current becomes sL, read \"s L\".[^5]\n- A capacitor that starts empty becomes 1 ÷ sC, read \"one over s C\".[^6]\nEach one is an impedance, in ohms. Capital V and I mean the voltage and current after the swap. So the coil's v = L × di/dt becomes V = sL × I. That is Ohm's law, with sL in R's place.\nTake 12 V charging an empty 100 µF capacitor through 10 kΩ. The 10 kΩ stays 10,000 Ω. The capacitor becomes 1 ÷ (0.0001s), which is 10,000 ÷ s ohms.\nTextbooks add that putting s = jω gives back the AC impedances, jωL and 1 ÷ jωC.\n\n**3. The transfer function: output over input**\nWhat does a circuit do to whatever you feed in? In the s-world, the answer is one fraction. Output divided by input is the circuit's [[transfer function]].[^8] Write it H(s), read \"H of s\".\nIn the RC circuit, the output is the capacitor's voltage. The resistor and the capacitor share the supply, like a voltage divider. So use the divider rule, with impedances in place of resistances. Output over input is the capacitor's impedance over the total.\n1. Write the divider: H(s) = (1 ÷ sC) ÷ (R + 1 ÷ sC).\n2. Multiply top and bottom by sC: H(s) = 1 ÷ (sRC + 1).\n3. Put in RC = 10,000 × 0.0001 = 1 s, the time constant: H(s) = 1 ÷ (s + 1).\nH(s) depends only on the parts, not on the supply. Multiply any input by H(s) and you get the output.\n\n**4. The table: the way back to time**\nThe algebra gives the answer in the s-world, not the curve itself.[^9] A table of pairs turns it back into time.[^10] Textbooks add these two pairs, and they cover a switch-on:\n- V ÷ s turns back into V, a steady level. A switch closing onto a steady V is this one.\n- V ÷ (s + a) turns back into V × e^(−at), a curve that dies away.\nRead e^(−at) as \"e to the minus a t\". It starts at 1 and falls towards zero. The number a sets how fast it falls: a is 1 ÷ τ.\nSo in a bracket like (s + a), the number added to s gives you the time constant.\n\n**5. Partial fractions: split it to fit the table**\nThe answer often has two brackets underneath, like 12 ÷ (s(s + 1)). No pair in the table looks like that. So split it into one fraction for each bracket. This is called [[partial fractions]]. The cover-up rule does it fast:\n1. Write the shape: 12 ÷ (s(s + 1)) = A ÷ s + B ÷ (s + 1).\n2. Find A: cover the s, then put s = 0 in what is left: A = 12 ÷ (0 + 1) = 12.\n3. Find B: cover the (s + 1), then put s = −1 in what is left: B = 12 ÷ (−1) = −12.\n4. Write it out: 12 ÷ (s(s + 1)) = 12 ÷ s − 12 ÷ (s + 1).\nEach time, you put in the s that makes the covered bracket zero. To check, put the two back over one bottom: (12(s + 1) − 12s) ÷ (s(s + 1)) = 12 ÷ (s(s + 1)).\n\n**6. Worked example: the RC switch-on by Laplace**\nBack to 12 V, 10 kΩ and 100 µF. The time constant says it reaches 63.2% of 12 V after one τ, which is 1 s.[^50] That is 7.58 V. Does Laplace agree?\nVc(s), read \"V c of s\", is the capacitor's voltage in the s-world. vc(t) is the same voltage against time.\n1. Swap the supply: 12 V switched on becomes 12 ÷ s.\n2. Multiply by the transfer function: Vc(s) = (12 ÷ s) × 1 ÷ (s + 1) = 12 ÷ (s(s + 1)).\n3. Split it: Vc(s) = 12 ÷ s − 12 ÷ (s + 1).\n4. Turn each piece back with the table: vc(t) = 12 − 12e^(−t).\n5. Take out the 12: vc(t) = 12(1 − e^(−t)).\n6. Put in t = 1 s: vc = 12 × (1 − 0.368) = 12 × 0.632 = 7.58 V.\nIt agrees. Solving the differential equation from an empty start is the other way to get there.[^11]\nFor one resistor and one capacitor, the time constant is quicker. Laplace earns its keep on networks with several loops, and on RLC circuits.\nNow you: make R 20 kΩ. You should get 12 ÷ (s(2s + 1)). Halve top and bottom so the bracket starts with plain s: 6 ÷ (s(s + 0.5)). So vc(t) = 12(1 − e^(−0.5t)), and τ is 2 s.\n\n**Swap in R, sL and 1 ÷ sC, solve the circuit like a DC one, then turn back with the table.[^7]**"
+  },
+  "analogy": {
+    "text": "Before calculators, people multiplied big numbers with log tables. You looked up each number's log, added the logs, then looked the answer back up. Adding is far easier than multiplying. Laplace works the same way. Swap into the s-world, do easy algebra in place of calculus, then use the table to swap back.",
+    "breaks": "A log table swaps one number for one number. Laplace swaps a whole curve, over all time, for one expression in s. And the way back often needs a split into partial fractions first, which a log never does."
+  },
+  "practice": {
+    "text": "- Check the start. A coil must start with no current.[^5] A capacitor must start empty.[^6]\n- Swap every part. R stays R, a coil becomes sL, and a capacitor becomes 1 ÷ sC. A steady V switched on becomes V ÷ s.\n- Solve it like a DC circuit, with the VIR triangle, the voltage divider, and series and parallel.[^7]\n- Get each bracket underneath to start with plain s. Divide top and bottom if you need to.\n- Split it with the cover-up rule. For each bracket, put in the s that makes it zero.\n- Turn each piece back with the table. V ÷ s gives V. V ÷ (s + a) gives V × e^(−at).\n- Check it. The steady part should be the final value you expect. And 1 ÷ a should be τ.\n\n**Rules of thumb:** a coil multiplies by s, and a capacitor divides by s. The number added to s in a bracket is 1 ÷ τ. From rest, A comes out as the final value and B as minus the same value. For one resistor and one coil or capacitor, τ is quicker. Use Laplace when there are several loops or both a coil and a capacitor.\n\n**Worked example:** a 2 H contactor coil has a 48 Ω winding. It is switched onto 24 V DC. These are example values. What does its current do? I(s) is the current in the s-world, and i(t) is the current against time.\n1. Swap each part: the supply is 24 ÷ s, the winding stays 48 Ω, and the coil is 2s ohms.\n2. Add them in series: Z = 2s + 48.\n3. Cover I on the VIR triangle, with Z in R's place: I(s) = (24 ÷ s) ÷ (2s + 48).\n4. Tidy the bottom: I(s) = 24 ÷ (s(2s + 48)).\n5. Halve top and bottom, so the bracket starts with plain s: I(s) = 12 ÷ (s(s + 24)).\n6. Find A with the cover-up rule, putting s = 0: A = 12 ÷ (0 + 24) = 0.5.\n7. Find B, putting s = −24: B = 12 ÷ (−24) = −0.5.\n8. Turn each piece back with the table: i(t) = 0.5 − 0.5e^(−24t) = 0.5(1 − e^(−24t)) A.\nThe current climbs towards 0.5 A. The 24 in the bracket gives τ = 1 ÷ 24 s, about 42 ms. That matches τ = L ÷ R = 2 ÷ 48.\n\n**Common mistakes**\n- Stopping at the s-world answer. 12 ÷ (s(s + 1)) is not the curve yet. Turn it back with the table.[^9]\n- Leaving a number in front of s inside a bracket. Make 2s + 1 into s + 0.5 before you use the table.\n- Writing the supply as 12 instead of 12 ÷ s. A steady 12 V switched on becomes 12 ÷ s.\n- Mixing up the two swaps. The coil's sL grows with s, as its reactance grows with frequency. The capacitor's 1 ÷ sC shrinks.\n- Using the swap list on a part that starts charged. That needs an extra term, which this lesson does not show."
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Lecture 7 Circuit analysis via Laplace transform",
+      "url": "https://web.stanford.edu/~boyd/ee102/laplace_ckts.pdf",
+      "quote": "the differential equations become algebraic equations:"
+    },
+    {
+      "n": 2,
+      "title": "Chapter 13 The Laplace Transform in Circuit Analysis",
+      "url": "https://www.ee.nthu.edu.tw/sdyang/Courses/Circuits/Ch13_Std.pdf",
+      "quote": "It is also useful for circuits with multiple essential nodes and meshes, for the simultaneous ODEs have been reduced to simultaneous algebraic equations."
+    },
+    {
+      "n": 3,
+      "title": "Differential Equations - Solving IVP's with Laplace Transforms",
+      "url": "https://tutorial.math.lamar.edu/classes/de/IVPWithLaplace.aspx",
+      "quote": "The first step in using Laplace transforms to solve an IVP is to take the transform of every term in the differential equation."
+    },
+    {
+      "n": 4,
+      "title": "Lecture 7 Circuit analysis via Laplace transform",
+      "url": "https://web.stanford.edu/~boyd/ee102/laplace_ckts.pdf",
+      "quote": "a resistor has an impedance R"
+    },
+    {
+      "n": 5,
+      "title": "Lecture 7 Circuit analysis via Laplace transform",
+      "url": "https://web.stanford.edu/~boyd/ee102/laplace_ckts.pdf",
+      "quote": "an inductor with zero initial current has an impedance Z(s) = sL (admittance 1/(sL))"
+    },
+    {
+      "n": 6,
+      "title": "Lecture 7 Circuit analysis via Laplace transform",
+      "url": "https://web.stanford.edu/~boyd/ee102/laplace_ckts.pdf",
+      "quote": "a capacitor with zero initial voltage has an impedance Z(s) = 1/(sC) (admittance sC)"
+    },
+    {
+      "n": 7,
+      "title": "Lecture 7 Circuit analysis via Laplace transform",
+      "url": "https://web.stanford.edu/~boyd/ee102/laplace_ckts.pdf",
+      "quote": "LRC circuits can be solved exactly like static circuits"
+    },
+    {
+      "n": 8,
+      "title": "Chapter 13 The Laplace Transform in Circuit Analysis",
+      "url": "https://www.ee.nthu.edu.tw/sdyang/Courses/Circuits/Ch13_Std.pdf",
+      "quote": "The ratio of a circuit’s output to its input in the s-domain:"
+    },
+    {
+      "n": 9,
+      "title": "Differential Equations - Solving IVP's with Laplace Transforms",
+      "url": "https://tutorial.math.lamar.edu/classes/de/IVPWithLaplace.aspx",
+      "quote": "What we’ve managed to find at this point is not the solution, but its Laplace transform. So, in order to find the solution all that we need to do is to take the inverse transform."
+    },
+    {
+      "n": 10,
+      "title": "Differential Equations - Solving IVP's with Laplace Transforms",
+      "url": "https://tutorial.math.lamar.edu/classes/de/IVPWithLaplace.aspx",
+      "quote": "Using the appropriate formulas from our table of Laplace transforms gives us the following."
+    },
+    {
+      "n": 11,
+      "title": "Transient response of RC and RL circuits",
+      "url": "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides/transient.pdf",
+      "quote": "Solving this differential equation, then applying the initial conditions we found above, would yield (in volts)"
+    },
+    {
+      "n": 25,
+      "title": "ECE252 Lesson 11",
+      "url": "https://engineering.louisville.edu/raise/ECE252/L11.htm",
+      "quote": "Transform inductors by converting L to jωL. The units of jωL are ohms."
+    },
+    {
+      "n": 26,
+      "title": "ECE252 Lesson 11",
+      "url": "https://engineering.louisville.edu/raise/ECE252/L11.htm",
+      "quote": "Transform capacitors by converting C to 1/jωC. The units of 1/jωC are ohms."
+    },
+    {
+      "n": 28,
+      "title": "Capacitors and Calculus | Capacitors | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-13/capacitors-and-calculus",
+      "quote": "Or, stated in simpler terms, a capacitor’s current is directly proportional to how quickly the voltage across it is changing."
+    },
+    {
+      "n": 29,
+      "title": "Inductor Voltage and Current Relationship | Inductors | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-15/inductors-and-calculus",
+      "quote": "The instantaneous voltage drop across an inductor is directly proportional to the rate of change of the current passing through the inductor."
+    },
+    {
+      "n": 50,
+      "title": "RC Time Constant Calculator - Engineering Calculators & Tools",
+      "url": "https://www.allaboutcircuits.com/tools/resistor-capacitor-time-constant-calculator",
+      "quote": "After one time constant, the capacitor has charged to 63.21% of what will be its final, fully charged value. After a time period equal to five time constants, the capacitor should be charged to over 99%."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+    "ee-laplace"
+  ]
+}

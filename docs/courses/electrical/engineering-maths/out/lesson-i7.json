@@ -1,0 +1,650 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:48:34.139Z",
+ "startedAt": "2026-12-12T23:48:34.139Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i7",
+  "title": "Fourier series: harmonics and distortion",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the sum squaring up as you add the odd harmonics, each smaller than the last.",
+   "title": "Build a wave from harmonics",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Next.\n\nThe first step shows a drive's supply current over one 60 Hz cycle: a 20 A fundamental plus a 5th and a 7th harmonic, set by two sliders. It shows no THD yet.\n\nOn the next steps the graph shows one cycle of a 50 Hz wave, which takes 20 ms. From the fourth step it builds a square wave: general maths, not a real current. Thin lines show each harmonic on its own, the newest in teal. A thick line shows their sum. On most steps a dashed outline shows the square wave they build towards, of height 1. A key above the graph names the lines and gives the newest harmonic's frequency.\n\nOn one step the Highest harmonic slider runs over the odd numbers from 1 to 15. On the others the highest harmonic is set for you. Every odd harmonic up to it is added, at the fundamental's size divided by its number. So the 3rd, at 150 Hz, is a third the size. The 5th, at 250 Hz, is a fifth. The fundamental peaks at 4 ÷ π, about 1.27, so the sum fits a square of height 1.\n\nOn some steps bars under the graph give each harmonic's size as a share of the fundamental: 33.3% for the 3rd, 20% for the 5th, 14.3% for the 7th and 11.1% for the 9th. With odd harmonics only, the second half of the cycle is the first half upside down.\n\nOn one step a 2nd harmonic is added instead, at half the fundamental's size. A dashed teal copy of the second half, flipped upside down, lies on the first half. It no longer matches, so this wave can never be a square wave.\n\nOn the THD steps a line under the graph works the THD out. It squares each harmonic's size, adds them, takes the root, and divides by the fundamental's size. Each size is a share of the fundamental, taken as 1. On the first THD step it works up to the 7th: 41.4%. On the next it adds the 9th, and shows a ? until you answer: 42.9%. Each new harmonic adds less, because each is smaller. A perfect square wave would reach about 48.3%.\n\nOne step is a sketch, with no numbers, of a drive's front end. It shows the supply voltage, the level the drive's capacitor holds near each peak, and the current flowing only in short pulses near each peak.\n\nOn the later drive steps, the graph shows the drive's current again, over one 60 Hz cycle of 16.7 ms. It is a 20 A fundamental plus the 5th harmonic, at 300 Hz, and the 7th, at 420 Hz, all RMS. On some steps, under it, the 5th and the 7th are drawn at right angles, and the harmonics together are the slope between them. Bars compare the fundamental, the harmonics together, and the two added straight, which is wrong. On the last two steps a readout gives the THD. On the first and last steps two sliders set the 5th, from 0 A to 10 A, and the 7th, from 0 A to 6 A, in steps of 1 A. They open on 4 A and 3 A: 5 A together, and THD 25%. At 6 A and 4 A it reads 36.1%, and at 8 A and 6 A, 50%.",
+   "ignores": "The waves are drawn perfect. The sum shows ripples and a small overshoot at each jump. More harmonics make the ripples finer, but the overshoot stays at about 9% of the jump. A true square wave needs harmonics far beyond the 15th. Every harmonic here starts lined up with the fundamental. Real harmonics can be shifted along, which changes the shape but not the THD. The drive's current is built from three parts only. A real drive's current also holds the 11th, 13th and higher. The drive's front end is a sketch, not a measurement.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "UK supply frequency, in Hz",
+     "value": 50,
+     "kind": "constant"
+    },
+    {
+     "label": "Supply frequency on many ships, in Hz",
+     "value": 60,
+     "kind": "constant"
+    },
+    {
+     "label": "One cycle at 50 Hz, in ms",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "3rd harmonic on 50 Hz, in Hz",
+     "value": 150,
+     "kind": "computed"
+    },
+    {
+     "label": "5th harmonic on 50 Hz, in Hz",
+     "value": 250,
+     "kind": "computed"
+    },
+    {
+     "label": "5th harmonic on 60 Hz, in Hz",
+     "value": 300,
+     "kind": "computed"
+    },
+    {
+     "label": "7th harmonic on 60 Hz, in Hz",
+     "value": 420,
+     "kind": "computed"
+    },
+    {
+     "label": "Square wave's height, as drawn",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Fundamental's peak for a square of height 1 (4 ÷ π)",
+     "value": 1.27,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "3rd harmonic's size, share of fundamental, in %",
+     "value": 33.3,
+     "kind": "computed"
+    },
+    {
+     "label": "5th harmonic's size, share of fundamental, in %",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "7th harmonic's size, share of fundamental, about, in %",
+     "value": 14.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Highest harmonic slider, lowest",
+     "value": 1,
+     "kind": "control"
+    },
+    {
+     "label": "Highest harmonic slider, highest",
+     "value": 15,
+     "kind": "assumed"
+    },
+    {
+     "label": "Highest harmonic slider step",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "3rd's size squared",
+     "value": 0.111,
+     "kind": "computed"
+    },
+    {
+     "label": "5th's size squared",
+     "value": 0.04,
+     "kind": "computed"
+    },
+    {
+     "label": "7th's size squared",
+     "value": 0.02,
+     "kind": "computed"
+    },
+    {
+     "label": "Sum of squares, 3rd and 5th",
+     "value": 0.151,
+     "kind": "computed"
+    },
+    {
+     "label": "Sum of squares, 3rd to 7th",
+     "value": 0.171,
+     "kind": "computed"
+    },
+    {
+     "label": "THD with the fundamental only, in %",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "THD up to the 3rd, in %",
+     "value": 33.3,
+     "kind": "computed"
+    },
+    {
+     "label": "THD up to the 5th, in %",
+     "value": 38.9,
+     "kind": "computed"
+    },
+    {
+     "label": "THD up to the 7th, in %",
+     "value": 41.4,
+     "kind": "computed"
+    },
+    {
+     "label": "THD up to the 15th, in %",
+     "value": 45,
+     "kind": "computed"
+    },
+    {
+     "label": "THD of a perfect square wave, about, in %",
+     "value": 48.3,
+     "kind": "computed"
+    },
+    {
+     "label": "2nd harmonic's size on its step, share of fundamental",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Overshoot at each jump, about, % of the jump",
+     "value": 9,
+     "kind": "constant"
+    },
+    {
+     "label": "Six-pulse drive harmonics: lowest orders",
+     "value": "5, 7, 11, 13",
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Drive example: supply voltage, in volts",
+     "value": 440,
+     "kind": "assumed"
+    },
+    {
+     "label": "Drive example: fundamental current, in amps",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Drive example: 5th harmonic current, opening, in amps",
+     "value": 4,
+     "kind": "control"
+    },
+    {
+     "label": "Drive example: 7th harmonic current, opening, in amps",
+     "value": 3,
+     "kind": "control"
+    },
+    {
+     "label": "Harmonic sliders, lowest, in amps",
+     "value": 0,
+     "kind": "assumed"
+    },
+    {
+     "label": "Harmonic sliders step, in amps",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Drive example: harmonics' RMS together, in amps",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Drive example: THD, in %",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Drive example: harmonics added straight, in amps",
+     "value": 7,
+     "kind": "computed"
+    },
+    {
+     "label": "Drive example: THD if added straight, in %",
+     "value": 35,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: harmonics' RMS at 8 A and 6 A, in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: THD at 8 A and 6 A, in %",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: fundamental current, in amps",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: 5th harmonic current, in amps",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: 7th harmonic current, in amps",
+     "value": 9,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: harmonics' RMS together, in amps",
+     "value": 15,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: THD, in %",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: total RMS current, about, in amps",
+     "value": 52.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: harmonics over total current, about, in %",
+     "value": 28.7,
+     "kind": "computed"
+    },
+    {
+     "label": "7th harmonic on 50 Hz, in Hz",
+     "value": 350,
+     "kind": "computed"
+    },
+    {
+     "label": "9th harmonic on 50 Hz, in Hz",
+     "value": 450,
+     "kind": "computed"
+    },
+    {
+     "label": "9th harmonic's size, share of fundamental, about, in %",
+     "value": 11.1,
+     "kind": "computed"
+    },
+    {
+     "label": "9th's size squared",
+     "value": 0.0123,
+     "kind": "computed"
+    },
+    {
+     "label": "Sum of squares, 3rd to 9th",
+     "value": 0.1838,
+     "kind": "computed"
+    },
+    {
+     "label": "THD up to the 9th, in %",
+     "value": 42.9,
+     "kind": "computed"
+    },
+    {
+     "label": "One cycle at 60 Hz, about, in ms",
+     "value": 16.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Card now you: 5th harmonic current, in amps",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card now you: 7th harmonic current, in amps",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card now you: harmonics' RMS together, about, in amps",
+     "value": 7.21,
+     "kind": "computed"
+    },
+    {
+     "label": "Card now you: THD, about, in %",
+     "value": 36.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Card now you: total RMS current, about, in amps",
+     "value": 21.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Card now you: harmonics over total current, about, in %",
+     "value": 33.9,
+     "kind": "computed"
+    },
+    {
+     "label": "5th harmonic slider, highest, in amps",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "7th harmonic slider, highest, in amps",
+     "value": 6,
+     "kind": "assumed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A variable speed drive's supply current is lumpy, not a smooth sine. Yet any wave that repeats, however lumpy, is a sum of smooth sine waves.[^3] Their frequencies are whole-number multiples of the wave's own. The extra ones are harmonics, and one number says how big they are.\n\n**1. A repeating wave is a sum of sine waves**\nCan smooth sines really make a lumpy wave? Try adding two. Take a sine at 50 Hz. Add one a third the size at 150 Hz, lined up as the picture draws them. The top of the wave now dips in the middle. Add more sines, of the right sizes and timings, and you can build any shape that repeats.[^3] A wave not centred on zero also needs a steady DC level.\nYou only ever need sines at whole-number multiples of the wave's own frequency.[^4] The sine at the wave's own frequency is the fundamental. The others are [[harmonics]]. The 3rd harmonic runs at 3 times the fundamental: 150 Hz on a 50 Hz supply. The 5th runs at 250 Hz.\nEach harmonic has its own size and phase angle. So each one is an arrow, a complex number, of its own.\nWriting a wave as this sum is a [[Fourier series]].[^5]\n\n**2. A square wave is odd harmonics only**\nWhich harmonics build a square wave? Only the odd ones: the 3rd, 5th, 7th and so on.[^6]\nThe rule to remember: each odd harmonic is the fundamental's size divided by its number.[^7]\nSo the 3rd is a third of the fundamental, 33.3%. The 5th is a fifth, 20%. The 7th is a seventh, about 14.3%. For a square of height 1, the fundamental peaks at 4 ÷ π, about 1.27.[^1] That is taller than the square.\nWhy odd only? It comes from the square wave's symmetry.[^8] One way to picture it: its second half is its first half upside down. So every sine in it must flip over halfway through too. Half a cycle of the fundamental is one and a half cycles of the 3rd. After one and a half cycles, a sine is upside down. So the 3rd flips, and so does every odd harmonic. The 2nd fits exactly one whole cycle into that same stretch. It comes back the same way up, so it would spoil the match.\n\n**3. THD: how much of the wave is harmonics**\nHow far is a wave from a pure sine? [[Total harmonic distortion]], or THD, puts a number on it.[^4] The rule to remember:\nTHD = the RMS of all the harmonics together ÷ the RMS of the fundamental × 100%.[^9]\nThe waves add point by point, but their RMS values do not add straight. Each harmonic heats a resistor just as it would on its own, and the heats add. Heat goes with current squared, so the squares add. It works like Pythagoras: square each one, add them, then take the root.\nShow it on the square wave, with the fundamental as 1:\n1. Add the 3rd at 0.333: THD = 0.333 ÷ 1 = 33.3%.\n2. Add the 5th at 0.2: THD = √(0.333² + 0.2²) = √(0.111 + 0.04) = √0.151 = 38.9%.\n3. Add the 7th at 0.143: THD = √(0.151 + 0.143²) = √(0.151 + 0.020) = √0.171 = 41.4%.\nEach harmonic adds less than the last, because each is smaller.\n\n**4. Why a drive bends its current**\nWhy is a drive's current lumpy, when a heater's is a smooth sine? A heater's resistance stays put, so its current follows the voltage. A load whose impedance changes with the voltage is called non-linear.[^10] Its current does not follow the voltage. Drives, computer power supplies and energy-efficient lighting are all non-linear.[^11]\nA drive's front end turns the AC supply into DC.[^12] Diodes charge a capacitor, which holds the DC near the supply's peak voltage. A diode only conducts while the supply is above the capacitor's voltage. That happens only near each peak. So the current comes in short pulses.\nThose pulses are a sum of harmonics. A six-pulse drive, with six diodes on a three-phase supply, makes the 5th, 7th, 11th, 13th and so on.[^2] They get smaller as the number rises.[^13]\n\n**5. Bent current bends the voltage**\nWhy should the other loads care? The harmonic currents flow back through the supply: the generator or transformer, and the cables. These have impedance. So each harmonic current makes its own voltage drop. Cover V on the VIR triangle: V = I × Z. Those drops bend the voltage that every other load sees.[^14]\nA supply's impedance is mostly the reactance of its windings. Reactance rises with frequency. So at the 5th harmonic, the supply's reactance is about 5 times bigger. Each amp of 5th harmonic makes a bigger voltage drop than an amp of fundamental.\nPast certain limits, the voltage distortion can cause problems.[^15] On ships, variable speed drives are a common three-phase non-linear load.[^16]\n\n**6. Worked example: a drive's current THD**\nSay a drive on a 440 V, 60 Hz three-phase supply draws 20 A at the fundamental. It also draws 4 A at the 5th harmonic, 300 Hz, and 3 A at the 7th, 420 Hz. These are example values, all RMS, with the higher harmonics left out. I1, read \"I one\", is the fundamental's current. I5 and I7 are the harmonics' currents.\n1. Write the rule: THD = √(I5² + I7²) ÷ I1 × 100%.\n2. Square the harmonics: THD = √(16 + 9) ÷ 20 × 100%.\n3. Add them: THD = √25 ÷ 20 × 100%.\n4. Take the root: THD = 5 ÷ 20 × 100%.\n5. Divide: THD = 0.25 × 100% = 25%.\nThe harmonics together come to 5 A, not 4 + 3 = 7 A. Adding them straight gives 35%, which is too high.\nNow you: make the 5th 8 A and the 7th 6 A. You should get 10 A of harmonics, and a THD of 50%.\n\n**Any repeating wave is a fundamental plus harmonics. THD is the harmonics' RMS over the fundamental's, as a percentage.[^9]**"
+  },
+  "analogy": {
+   "text": "A tuning fork gives an almost pure sine wave. A guitar playing the same note sounds richer. Its string also vibrates at 2, 3, 4 and more times that note's frequency. Those are its harmonics, and your ear hears them as the guitar's tone. THD is like asking how much of the guitar's sound is not the main note.",
+   "breaks": "A guitar string makes even harmonics as well as odd ones. And in music the harmonics are wanted, because they are the tone. On a supply they are unwanted, because they bend the voltage for every other load."
+  },
+  "practice": {
+   "text": "- Safety first. Harmonic readings are taken live. Use an analyser and leads rated for the supply, and follow your live-working rules.\n- You will not work out the series by hand. A power quality analyser shows the current of each harmonic.\n- Measure the current of the fundamental and of each harmonic, as RMS values.\n- Square each harmonic's current, add them, and take the root. That is the harmonics' RMS together.\n- Divide by the fundamental's current, and times by 100%.\n- Say which THD you mean. Current THD and voltage THD are different numbers.\n\n**Rules of thumb:** the nth harmonic runs at n times the supply frequency. On 50 Hz the 5th is 250 Hz, and on 60 Hz it is 300 Hz. A wave whose second half is its first half upside down has odd harmonics only. A six-pulse drive's current has the 5th, 7th, 11th and 13th.[^2] Harmonics' RMS values add by their squares, never straight.\n\n**Worked example:** a drive's current has 50 A at the fundamental. It has 12 A at the 5th and 9 A at the 7th. These are example values. What is its THD?\n1. Write the rule: THD = √(I5² + I7²) ÷ I1 × 100%.\n2. Square the harmonics: THD = √(144 + 81) ÷ 50 × 100%.\n3. Add them: THD = √225 ÷ 50 × 100%.\n4. Take the root: THD = 15 ÷ 50 × 100%.\n5. Divide: THD = 0.3 × 100% = 30%.\n\n**Common mistakes**\n- Adding harmonics straight. 12 + 9 = 21 A is wrong. Square, add and root: 15 A.\n- Dividing by the total current instead of the fundamental. The total here is √(50² + 15²), about 52.2 A. That gives about 28.7%, a different number. Some analysers offer this version too. Check which one yours shows.\n- Calling the 5th harmonic 5 Hz. It is 5 times the supply frequency: 250 Hz on 50 Hz, and 300 Hz on 60 Hz.\n- Looking for even harmonics in a wave whose halves match. If the second half is the first half upside down, it has none.\n- Mixing up current THD and voltage THD."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-thd"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Square Wave Signals | Mixed-Frequency AC Signals | Electronics Textbook",
+    "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/square-wave-signals",
+    "quote": "(the fraction 4/π multiplied by 1, 1/3, 1/5, 1/7, etc. for each of the increasing odd harmonics)"
+   },
+   {
+    "n": 2,
+    "title": "Harmonic sources | What causes harmonics",
+    "url": "https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html",
+    "quote": "6-pulse drive/rectifier | 5, 7, 11, 13, 17, 19…"
+   },
+   {
+    "n": 3,
+    "title": "9.3: Basic Fourier Analysis - Engineering LibreTexts",
+    "url": "https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/09%3A_AC_Signal_Fundamentals/9.03%3A_Basic_Fourier_Analysis",
+    "quote": "The Fourier theorem, named after the French mathematician Jean-Baptiste Joseph Fourier, states that any repetitive waveform can be represented as a collection of sine and cosine waves of the proper amplitude and frequency."
+   },
+   {
+    "n": 4,
+    "title": "Total harmonic distortion | IEEE Technology Navigator",
+    "url": "http://technav.ieee.org/topic/total-harmonic-distortion",
+    "quote": "Total harmonic distortion (THD) is a measure of how much a periodic electrical signal deviates from a pure sinusoidal waveform due to the presence of harmonics, which are voltage or current components at integer multiples of the fundamental frequency."
+   },
+   {
+    "n": 5,
+    "title": "Representing Periodic Functions by Fourier Series",
+    "url": "https://sheffield.ac.uk/media/32043/download?attachment",
+    "quote": "In this Section we show how a periodic function can be expressed as a series of sines and cosines."
+   },
+   {
+    "n": 6,
+    "title": "Square Wave Signals | Mixed-Frequency AC Signals | Electronics Textbook",
+    "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/square-wave-signals",
+    "quote": "In particular, it has been found that square waves are mathematically equivalent to the sum of a sine wave at that same frequency, plus an infinite series of odd-multiple frequency sine waves at diminishing amplitude"
+   },
+   {
+    "n": 7,
+    "title": "9.3: Basic Fourier Analysis - Engineering LibreTexts",
+    "url": "https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/09%3A_AC_Signal_Fundamentals/9.03%3A_Basic_Fourier_Analysis",
+    "quote": "For example, a 100 Hz square consists of a 100 Hz sine, plus a 300 Hz sine at 1/3 amplitude, plus a 500 Hz sine at 1/5 amplitude, plus a 700 Hz sine at 1/7 amplitude, and so on."
+   },
+   {
+    "n": 8,
+    "title": "The Fourier Series - Linear Physical Systems Analysis",
+    "url": "https://lpsa.swarthmore.edu/Fourier/Series/WhyFS.html",
+    "quote": "Because of the symmetry of the waveform, only odd harmonics (1, 3, 5, ...) are needed to approximate the function."
+   },
+   {
+    "n": 9,
+    "title": "Total harmonic distortion | IEEE Technology Navigator",
+    "url": "http://technav.ieee.org/topic/total-harmonic-distortion",
+    "quote": "Defined as the ratio of the root mean square of all harmonic components to the root mean square of the fundamental component, THD is expressed as a percentage"
+   },
+   {
+    "n": 10,
+    "title": "Whitepaper — Harmonics in power systems",
+    "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:8ab2a02e-ad94-41cb-a362-438f016aa704/drive-harmonics-in-power-systems-whitepaper.pdf",
+    "quote": "A load is considered “non-linear” if its impedance changes with the applied voltage."
+   },
+   {
+    "n": 11,
+    "title": "Harmonic sources | What causes harmonics",
+    "url": "https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html",
+    "quote": "Harmonics flow into the electrical system because of nonlinear electronic switching devices, such as variable frequency drives (VFDs), computer power supplies and energy-efficient lighting."
+   },
+   {
+    "n": 12,
+    "title": "Harmonic sources | What causes harmonics",
+    "url": "https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html",
+    "quote": "Harmonics are the result of nonlinear loads that convert AC line voltage to DC."
+   },
+   {
+    "n": 13,
+    "title": "Harmonic sources | What causes harmonics",
+    "url": "https://www.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/harmonic-sources---what-causes-harmonics.html",
+    "quote": "Harmonic magnitude decreases as harmonic order increases"
+   },
+   {
+    "n": 14,
+    "title": "Whitepaper — Harmonics in power systems",
+    "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:8ab2a02e-ad94-41cb-a362-438f016aa704/drive-harmonics-in-power-systems-whitepaper.pdf",
+    "quote": "These non-sinusoidal currents generate harmonic currents that interact with the impedance of the power distribution system, leading to non-linear voltage drops and resulting voltage distortion."
+   },
+   {
+    "n": 15,
+    "title": "ABB DRIVES Technical guide No. 6 Guide to harmonics with AC ...",
+    "url": "https://library.e.abb.com/public/bc35ffb4386c4c039e3a8ec20cef89c5/Technical_guide_No_6_3AFE64292714_RevF_EN.pdf",
+    "quote": "Harmonic distortion is a form of pollution in the electric plant that can cause problems if the voltage distribution caused by harmonic currents increases above certain limits."
+   },
+   {
+    "n": 16,
+    "title": "Guidance Notes on Control of Harmonics in Electrical Power Systems 2006",
+    "url": "https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/conventional_ocean_service/150_ctrlofharmonicsinelecpowersystems/electrical-harmonics-gn.pdf",
+    "quote": "Onboard ship or on offshore installations, a common type of three-phase nonlinear load is variable speed drives, either AC or DC."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: harmonic -->\n<style>\n/* The harmonic synthesiser's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tc3 { font-size: 16px; font-weight: 700; fill: var(--k-cat3); }\n#scene .eq { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .q { font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .h { paint-order: stroke; stroke: var(--k-bg); stroke-width: 5px; stroke-linejoin: round; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .sum { fill: none; stroke: var(--k-accent2); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }\n#scene .harm { fill: none; stroke: var(--k-muted); stroke-width: 1.4; }\n#scene .new { fill: none; stroke: var(--k-accent); stroke-width: 2.4; }\n#scene .h7 { fill: none; stroke: var(--k-cat3); stroke-width: 2.2; }\n#scene .sq { fill: none; stroke: var(--k-ink); stroke-width: 1.8; stroke-dasharray: 7 5; }\n#scene .flip { fill: none; stroke: var(--k-accent); stroke-width: 2.6; stroke-dasharray: 6 5; }\n#scene .volt { fill: none; stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 6 5; }\n#scene .level { stroke: var(--k-ink); stroke-width: 1.8; stroke-dasharray: 8 5; }\n#scene .bar { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.6; }\n#scene .barNew { fill: var(--k-fill1); stroke: var(--k-accent); stroke-width: 2.4; }\n#scene .barH { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 1.6; }\n#scene .barX { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-dasharray: 5 4; }\n#scene .leg5 { stroke: var(--k-accent); stroke-width: 4; stroke-linecap: round; }\n#scene .leg7 { stroke: var(--k-cat3); stroke-width: 4; stroke-linecap: round; }\n#scene .hyp { stroke: var(--k-amber-line); stroke-width: 4; stroke-linecap: round; }\n#scene .corner { fill: none; stroke: var(--k-ink); stroke-width: 1.4; }\n#scene .key { stroke-width: 3; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The harmonic synthesiser: Module 13's canvas for lesson i7 (Engineering mathematics: Fourier series) =====\n   One cycle of a wave against time. Three views.\n   'square'  A 50 Hz cycle (20 ms). Thin lines are each odd harmonic on its own, the newest teal; a thick navy line is their\n              sum; a dashed outline is the square wave they build towards, of height 1. The Highest harmonic slider runs\n              over the odd numbers 1 to 15: every odd harmonic up to it is added at the fundamental's size divided by its\n              number (the 3rd, 150 Hz, a third; the 5th, 250 Hz, a fifth), the fundamental peaking at 4 ÷ π, about 1.27,\n              so the sum fits a square of height 1. The THD readout squares each harmonic's size, adds them, takes the\n              root and divides by the fundamental's: 0% at 1, 33.3% at 3, 38.9% at 5, 41.4% at 7, 45.0% at 15 (a perfect\n              square, about 48.3%). On one step a 2nd harmonic at half size goes in instead: the second half of the cycle\n              no longer matches the first half turned upside down, which a dashed copy can show. A bar chart below can\n              give each harmonic's size as a share of the fundamental.\n   'drive'   A drive's supply current on a 60 Hz supply (16.7 ms): a 20 A fundamental plus a 5th (300 Hz) and a 7th\n              (420 Hz), all RMS, set by two sliders (0 to 10 A, opening on 4 A and 3 A: THD 25%; at 8 A and 6 A, 50%). Below\n              it, the Pythagoras picture: the 5th and 7th at right angles, the harmonics together the slope (5 A, not\n              4 + 3 = 7 A), beside bars of the fundamental and the harmonics together.\n   'pulses'  A sketch, with no numbers, of why a drive's front end bends its current: the supply voltage, the level its\n              capacitor holds near the peak, and the current flowing only in short pulses near each peak.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file; a slider's range is fixed when made). Sliders are\n   {min, max, step, value}:\n     top    the Highest harmonic slider (default 1 to 15 in steps of 2, opening on 1)\n     I5, I7 the drive's 5th and 7th in A (default 0 to 10 in 1 A steps, opening on 4 and 3)\n   and plain numbers: f (the square view's frequency, default 50 Hz), fd (the drive's, default 60 Hz), I1 (the drive's\n   fundamental in A, default 20).\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     view       'square' (default) | 'drive' | 'pulses'\n     top        the highest odd harmonic on entering (left out: kept as it was); I5, I7 the drive's on entering\n     controls   what Dan may use: square ['top'] (the default); drive any of 'I5', 'I7' (default both); pulses none\n     readouts   ['thd'] (the default in square and drive) | [] (none)\n     ---- square ----\n     even       true: the fundamental plus a 2nd harmonic at half its size, in place of the odd ones (the slider goes)\n     halves     true: the second half of the cycle, turned upside down and slid back onto the first half, dashed teal:\n                it lies on the first half exactly when only odd harmonics are in\n     parts      false: no thin lines for the harmonics on their own (default shown)\n     square     false: no dashed square outline (default shown)\n     bars       true: under the graph, a bar for each harmonic in, its size as a share of the fundamental (\"33.3%\")\n     work       true: under the graph, THD worked out (\"THD = √(0.333² + 0.2²) ÷ 1 = √0.151 = 38.9%\", each size a share of\n                the fundamental, taken as 1) in place of the readout; asked, it stops at \"÷ 1 =\" and a \"?\" follows\n     ---- drive ----\n     pyth       true: under the graph, the 5th and 7th at right angles with the harmonics together as the slope, and bars\n                of the fundamental, the harmonics together, and the two added straight (dashed)\n     parts      false: no thin lines for the three parts (default shown)\n     ask        what the open question asks; its place shows \"?\" and nothing that gives it away shows:\n                'thd' (the readout, any working line, the drive's \"together\" value and its bar) | 'shape' (the sum: \"?\"\n                on the graph) | 'size' (the newest harmonic's bar value) | 'freq' (the newest harmonic's frequency in the\n                key) | 'together' (the slope of the drive's triangle and its bar).\n*/\nconst CANVAS = (function () {\n  var GX0 = 70, GX1 = 546;\n  var cfg, card, svg, art, last = null;\n  var C = {}, RO = {};\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function viewOf(s) { return s.view === 'drive' || s.view === 'pulses' ? s.view : 'square'; }\n  function fx(v, d) { if (!isFinite(v)) return '—'; var p = Math.pow(10, d == null ? 2 : d), r = Math.round(v * p) / p; if (Math.abs(r) < 1e-12) r = 0; return String(r).replace('-', '−'); }\n  function pct(v) { return (Math.round(v * 1000) / 10).toFixed(1) + '%'; }\n  function ord(n) { var t = n % 100; return n + (t >= 11 && t <= 13 ? 'th' : n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th'); }\n\n  // ---- the model: harmonics as {n, a} (size; the fundamental's is a1), their sum, and THD ----\n  function squareSet(s) {\n    var a1 = 4 / Math.PI;\n    if (s.even) return [{ n: 1, a: a1 }, { n: 2, a: a1 / 2 }];\n    var top = +C.top.get(), out = [];\n    for (var n = 1; n <= top; n += 2) out.push({ n: n, a: a1 / n });\n    return out;\n  }\n  function driveSet() { var r2 = Math.SQRT2; return [{ n: 1, a: r2 * cfg.I1, rms: cfg.I1 }, { n: 5, a: r2 * +C.I5.get(), rms: +C.I5.get() }, { n: 7, a: r2 * +C.I7.get(), rms: +C.I7.get() }]; }\n  function sumAt(set, u) { var v = 0; set.forEach(function (h) { v += h.a * Math.sin(2 * Math.PI * h.n * u); }); return v; }   // u: the fraction of a cycle\n  function thdOf(set) { var a1 = set[0].a, q = 0; set.slice(1).forEach(function (h) { q += h.a * h.a; }); return Math.sqrt(q) / a1; }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function path(pts) { return pts.map(function (q, i) { return (i ? 'L' : 'M') + r1(q[0]) + ' ' + r1(q[1]); }).join(''); }\n  function askTag(g, x, y, w, s, anchor) {\n    var h = 30, x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;\n    add(g, 'rect', { class: 'askbox', x: r1(x0), y: r1(y - h / 2), width: r1(w), height: h, rx: 7 });\n    add(g, 'text', { class: 'q', x: r1(x0 + w / 2), y: r1(y + 7), 'text-anchor': 'middle' }, s);\n  }\n  function text(g, x, y, cls, anchor, s) { return add(g, 'text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }, s); }\n  function wOf(s) { return String(s).length * 8.9; }\n  // A key: rows of [line class, words], each a short line sample then its words, laid left to right.\n  function key(g, rows, y) {   // each row starts a new line; an item that would run past the right edge wraps\n    var r = 0;\n    rows.forEach(function (row, ri) {\n      var x = GX0;\n      if (ri) r++;\n      row.forEach(function (it) {\n        var w = it[0] === '?' ? 52 : 30 + wOf(it[1]) + 22;\n        if (x > GX0 && x + w - 22 > GX1) { r++; x = GX0; }\n        if (it[0] === '?') { askTag(g, x, y + r * 24 - 6, 40, '?', 'start'); x += w; return; }\n        add(g, 'line', { class: it[0] + ' key', x1: x, y1: r1(y + r * 24 - 5), x2: x + 24, y2: r1(y + r * 24 - 5) });\n        text(g, x + 30, y + r * 24, it[2] || 'tb', 'start', it[1]);\n        x += w;\n      });\n    });\n    return r + 1;\n  }\n  function wave(g, fn, X, Y, cls, u0, u1) {\n    var pts = [], a = u0 || 0, b = u1 == null ? 1 : u1;\n    for (var k = 0; k <= 360; k++) { var u = a + (b - a) * k / 360; pts.push([X(u), Y(fn(u))]); }\n    return add(g, 'path', { class: cls, d: path(pts) });\n  }\n  function frame(back, lab, Y0, Y1, ticks, T, unit, X, Y, tickFmt) {\n    add(back, 'rect', { class: 'gbox', x: GX0, y: Y0, width: GX1 - GX0, height: Y1 - Y0 });\n    add(back, 'line', { class: 'axis', x1: GX0, y1: r1(Y(0)), x2: GX1, y2: r1(Y(0)) });\n    ticks.forEach(function (v) { text(lab, GX0 - 8, Y(v) + 5, 'tm', 'end', tickFmt ? tickFmt(v) : fx(v, 2)); });\n    var tt = T > 18 ? [0, 5, 10, 15, 20] : [0, 5, 10, 15];\n    tt.forEach(function (t, i) { if (t <= T + 1e-9) text(lab, X(t / T), Y1 + 21, 'tm', i === 0 ? 'start' : Math.abs(t - T) < 1e-9 ? 'end' : 'middle', fx(t, 1) + (i === tt.length - 1 ? ' ' + unit : '')); });\n  }\n\n  // ================= square =================\n  function drawSquare(g, s, ask) {\n    var set = squareSet(s), back = add(g, 'g', {}), mid = add(g, 'g', {}), lab = add(g, 'g', {}), T = 1000 / cfg.f;\n    var newest = set[set.length - 1], hidden = ask === 'shape';\n    // The key over the graph (it wraps onto a third row when it must, and the graph moves down).\n    var row1 = [['sum', set.length > 1 ? 'their sum' : 'the fundamental']], row2 = [];\n    if (s.square !== false && !s.even) row1.push(['sq', 'square wave, height 1']);\n    if (set.length > 1 && s.parts !== false) row2.push(['harm', 'each harmonic', 'tm']);\n    if (set.length > 1) row2.push(ask === 'freq' ? ['?'] : ['new', ord(newest.n) + ': ' + fx(newest.n * cfg.f, 0) + ' Hz', 'ta']);\n    if (s.halves && !hidden) row2.push(['flip', 'second half, flipped', 'ta']);\n    var nk = key(lab, row2.length ? [row1, row2] : [row1], 20);\n    var big = 1.5;   // the graph reaches ±1.5, or further when the sum does (a 2nd harmonic's lopsided wave)\n    for (var q = 0; q <= 400; q++) big = Math.max(big, 1.08 * Math.abs(sumAt(set, q / 400)));\n    var Y0 = 62 + 24 * Math.max(0, nk - 2), Y1 = Y0 + 188, ym = (Y0 + Y1) / 2, X = function (u) { return GX0 + u * (GX1 - GX0); }, Y = function (v) { return ym - v / big * (Y1 - Y0) / 2; };\n    frame(back, lab, Y0, Y1, [-1, 0, 1], T, 'ms', X, Y);\n    if (s.square !== false && !s.even) add(back, 'path', { class: 'sq', d: 'M' + X(0) + ' ' + r1(Y(0)) + 'V' + r1(Y(1)) + 'H' + r1(X(0.5)) + 'V' + r1(Y(-1)) + 'H' + X(1) + 'V' + r1(Y(0)) });\n    if (s.parts !== false && set.length > 1) set.forEach(function (h) { wave(mid, function (u) { return h.a * Math.sin(2 * Math.PI * h.n * u); }, X, Y, h === newest ? 'new' : 'harm'); });\n    if (hidden) askTag(lab, (GX0 + GX1) / 2, Y(0.75), 56, '?');\n    else {\n      wave(mid, function (u) { return sumAt(set, u); }, X, Y, 'sum');\n      if (s.halves) wave(mid, function (u) { return -sumAt(set, u + 0.5); }, X, Y, 'flip', 0, 0.5);\n    }\n    var y = Y1 + 34, thd = thdOf(set);\n    // Each harmonic's size, as a share of the fundamental.\n    if (s.bars) {\n      var by = y + 112, sc = 70, n = set.length, gap = Math.min(56, (GX1 - GX0 - 20) / n);\n      text(lab, GX0, y + 16, 'tm', 'start', 'each harmonic\\'s size, as a share of the fundamental');\n      set.forEach(function (h, i) {\n        var x = GX0 + 14 + i * gap, frac = h.a / set[0].a, hgt = Math.max(frac * sc, 1.5);\n        add(mid, 'rect', { class: h === newest && n > 1 ? 'barNew' : 'bar', x: r1(x), y: r1(by - hgt), width: 28, height: r1(hgt) });\n        text(lab, x + 14, by + 19, 'tm', 'middle', ord(h.n));\n        if (ask === 'size' && h === newest && n > 1) askTag(lab, x + 14, by - hgt - 18, 40, '?');\n        else text(lab, x + 14, by - hgt - 7, i === 0 ? 'tb' : 'ta', 'middle', frac === 1 ? '100%' : pct(frac).replace('.0%', '%'));\n      });\n      y = by + 40;\n    }\n    if (s.work && set.length > 1) {\n      var terms = set.slice(1).map(function (h) { return fx(h.a / set[0].a, 3) + '²'; });\n      if (terms.length > 3) terms = [terms[0], terms[1], '…', terms[terms.length - 1]];\n      // Each size is a share of the fundamental, taken as 1, so the line divides by 1. It shows the sum of the squares\n      // before the answer, and puts the answer (or the \"?\") straight after its \"=\", measured, never estimated.\n      var sq = 0; set.slice(1).forEach(function (h) { var r = +fx(h.a / set[0].a, 3); sq += r * r; });   // the squares of the sizes as shown\n      var line = 'THD = √(' + terms.join(' + ') + ') ÷ 1 = ' + (ask === 'thd' ? '' : '√' + fx(sq, 3) + ' = ' + pct(thd));\n      var lt = text(lab, 16, y + 16, 'eq', 'start', line);\n      if (ask === 'thd') { var lw = 0; try { lw = lt.getComputedTextLength(); } catch (e) { lw = 0; } askTag(lab, 16 + (lw || wOf(line) * 17 / 16) + 6, y + 10, 56, '?', 'start'); }\n      y += 44;\n    }\n    return { y: y - 10, words: 'One cycle of a ' + fx(cfg.f, 0) + ' Hz wave: ' + (s.even ? 'the fundamental with a 2nd harmonic at half its size added' : set.length > 1 ? 'the odd harmonics up to the ' + ord(newest.n) + ' added' : 'the fundamental alone, a pure sine') + (hidden ? '; their sum is the question.' : ', their sum drawn thick' + (s.square !== false && !s.even ? ' against a square wave of height 1.' : '.')) + (s.halves ? ' The second half, flipped, is laid on the first half.' : '') };\n  }\n\n  // ================= a drive's current =================\n  function drawDrive(g, s, ask) {\n    var set = driveSet(), back = add(g, 'g', {}), mid = add(g, 'g', {}), lab = add(g, 'g', {}), T = 1000 / cfg.fd;\n    var Y0 = 64, Y1 = s.pyth ? 204 : 250, ym = (Y0 + Y1) / 2, X = function (u) { return GX0 + u * (GX1 - GX0); }, Y = function (v) { return ym - v / 60 * (Y1 - Y0) / 2; };\n    frame(back, lab, Y0, Y1, [-40, 0, 40], T, 'ms', X, Y, function (v) { return fx(v, 0); });\n    text(lab, GX0 - 8, Y0 - 8, 'tm', 'end', 'A');\n    var cls = ['harm', 'new', 'h7'];\n    if (s.parts !== false) set.forEach(function (h, i) { if (h.a > 0) wave(mid, function (u) { return h.a * Math.sin(2 * Math.PI * h.n * u); }, X, Y, cls[i]); });\n    if (ask === 'shape') askTag(lab, (GX0 + GX1) / 2, Y(30), 56, '?');\n    else wave(mid, function (u) { return sumAt(set, u); }, X, Y, 'sum');\n    var rows = [[['sum', 'the drive\\'s current'], ['harm', 'fundamental, ' + fx(cfg.I1, 0) + ' A', 'tm']]];\n    if (s.parts !== false) rows.push([['new', '5th: ' + fx(5 * cfg.fd, 0) + ' Hz', 'ta'], ['h7', '7th: ' + fx(7 * cfg.fd, 0) + ' Hz', 'tc3']]);\n    key(lab, rows, 20);\n    var y = Y1 + 34;\n    if (s.pyth) {\n      var I5 = set[1].rms, I7 = set[2].rms, tog = Math.sqrt(I5 * I5 + I7 * I7), k = 12, ox = GX0 + 20, oy = y + 106, hideT = ask === 'thd' || ask === 'together';\n      text(lab, GX0, y + 14, 'tm', 'start', 'the harmonics add like the sides of a right-angled triangle');\n      if (I5 > 0) add(mid, 'line', { class: 'leg5', x1: ox, y1: oy, x2: ox + I5 * k, y2: oy });\n      if (I7 > 0) add(mid, 'line', { class: 'leg7', x1: ox + I5 * k, y1: oy, x2: ox + I5 * k, y2: oy - I7 * k });\n      if (I5 > 0 && I7 > 0) add(mid, 'path', { class: 'corner', d: 'M' + (ox + I5 * k - 10) + ' ' + oy + 'V' + (oy - 10) + 'H' + (ox + I5 * k) });\n      if (tog > 0 && !hideT) add(mid, 'line', { class: 'hyp', x1: ox, y1: oy, x2: ox + I5 * k, y2: oy - I7 * k });\n      text(lab, ox, oy + 22, 'ta', 'start', '5th ' + fx(I5, 0) + ' A');\n      text(lab, ox + I5 * k + 8, oy - I7 * k / 2 + 5, 'tc3', 'start', '7th ' + fx(I7, 0) + ' A');\n      // Bars on one scale: the fundamental, the harmonics together, and the two added straight.\n      var bx = 290, bk = 12.5, bars = [['fundamental', cfg.I1, 'bar', 'tn'], ['harmonics together', tog, 'barH', 'tb'], ['added straight (wrong)', I5 + I7, 'barX', 'tm']];\n      bars.forEach(function (b, i) {\n        var yy = y + 46 + i * 34, w = Math.max(b[1] * bk, 1.5), hidden = hideT && i === 1;\n        if (!hidden) add(mid, 'rect', { class: b[2], x: bx, y: yy, width: r1(w), height: 14 });\n        if (hidden) { text(lab, bx, yy - 5, b[3], 'start', b[0] + ':'); askTag(lab, bx + wOf(b[0] + ':') + 6, yy - 10, 40, '?', 'start'); }\n        else text(lab, bx, yy - 5, b[3], 'start', b[0] + ', ' + fx(b[1], 2) + ' A');\n      });\n      y = oy + 40;\n    }\n    return { y: y - 10, words: 'One cycle of a drive\\'s supply current: a ' + fx(cfg.I1, 0) + ' A fundamental with a ' + fx(set[1].rms, 0) + ' A 5th and a ' + fx(set[2].rms, 0) + ' A 7th harmonic' + (ask === 'shape' ? '; its shape is the question.' : ', their sum drawn thick.') + (s.pyth ? ' Below, the 5th and 7th at right angles, the harmonics together as the slope.' : '') };\n  }\n\n  // ================= the drive's front end, sketched =================\n  function drawPulses(g, s) {\n    var back = add(g, 'g', {}), mid = add(g, 'g', {}), lab = add(g, 'g', {}), Y0 = 64, Y1 = 250, ym = (Y0 + Y1) / 2, L = 0.9;\n    var X = function (u) { return GX0 + u * (GX1 - GX0); }, Y = function (v) { return ym - v / 1.25 * (Y1 - Y0) / 2; };\n    add(back, 'rect', { class: 'gbox', x: GX0, y: Y0, width: GX1 - GX0, height: Y1 - Y0 });\n    add(back, 'line', { class: 'axis', x1: GX0, y1: r1(ym), x2: GX1, y2: r1(ym) });\n    [L, -L].forEach(function (l) { add(back, 'line', { class: 'level', x1: GX0, y1: r1(Y(l)), x2: GX1, y2: r1(Y(l)) }); });\n    wave(mid, function (u) { return Math.sin(2 * Math.PI * u); }, X, Y, 'volt');\n    // A current only while the supply is above what the capacitor holds: short pulses near each peak.\n    wave(mid, function (u) { var v = Math.sin(2 * Math.PI * u), e = Math.max(0, Math.abs(v) - L) / (1 - L); return (v < 0 ? -1 : 1) * 0.95 * Math.sin(Math.PI / 2 * e) * Math.min(1, e * 1.6); }, X, Y, 'sum');\n    key(lab, [[['sum', 'current: pulses near each peak'], ['volt', 'supply voltage', 'tm']], [['level', 'what the capacitor holds', 'tb']]], 20);\n    text(lab, (GX0 + GX1) / 2, Y1 + 24, 'tm', 'middle', 'a sketch of one cycle, not measured');\n    return { y: Y1 + 36, words: 'A sketch of one cycle: the supply voltage, the level the drive\\'s capacitor holds near the peak, and the current flowing only in short pulses near each peak.' };\n  }\n\n  // ---- draw ----\n  function draw() {\n    if (!svg || !last) return;\n    var s = S(), ask = askOf(), v = viewOf(s);\n    while (art.firstChild) art.removeChild(art.firstChild);\n    var g = add(art, 'g', {}), r = v === 'drive' ? drawDrive(g, s, ask) : v === 'pulses' ? drawPulses(g, s) : drawSquare(g, s, ask);\n    svg.setAttribute('viewBox', '0 0 560 ' + Math.round(r.y));\n    svg.setAttribute('aria-label', r.words);\n    var want = s.readouts || (v === 'pulses' ? [] : ['thd']), on = want.indexOf('thd') >= 0 && v !== 'pulses' && !(v === 'square' && s.work);\n    if (on) {   // as the lesson writes them: 0%, 33.3%, 38.9% … 45.0% for the square; 25% and 50% for the drive\n      var th = thdOf(v === 'drive' ? driveSet() : squareSet(s)), whole = Math.abs(th * 100 - Math.round(th * 100)) < 0.05;\n      RO.thd.set(th < 0.0005 ? '0%' : v === 'drive' && whole ? Math.round(th * 100) + '%' : pct(th));\n    }\n    RO.thd.el.style.display = on ? '' : 'none';\n    card.readouts.style.display = on ? '' : 'none';\n  }\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), v = viewOf(s), ask = askOf(), want = s.controls || (v === 'drive' ? ['I5', 'I7'] : v === 'square' ? ['top'] : []);\n    vis(C.top, v === 'square' && !s.even && want.indexOf('top') >= 0 && ask !== 'freq');\n    vis(C.I5, v === 'drive' && want.indexOf('I5') >= 0);\n    vis(C.I7, v === 'drive' && want.indexOf('I7') >= 0);\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      f: lesson.f || 50, fd: lesson.fd || 60, I1: lesson.I1 || 20,\n      top: deep({ min: 1, max: 15, step: 2, value: 1 }, lesson.top), I5: deep({ min: 0, max: 10, step: 1, value: 4 }, lesson.I5), I7: deep({ min: 0, max: 10, step: 1, value: 3 }, lesson.I7),\n    };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 290', width: '100%', role: 'img', 'aria-label': 'Harmonics adding into a wave' });\n    art = add(svg, 'g', {});\n    card.fig.appendChild(svg);\n    var mk = function (id, label, f) { var r = cfg[id]; return K.control({ id: id, label: label, min: r.min, max: r.max, step: r.step, value: r.value, fmt: f, into: card.controls }); };\n    C.top = mk('top', 'Highest harmonic', function (v) { return ord(Math.round(v)) + ', ' + fx(Math.round(v) * cfg.f, 0) + ' Hz'; });\n    C.I5 = mk('I5', '5th harmonic', function (v) { return fx(v, 0) + ' A'; });\n    C.I7 = mk('I7', '7th harmonic', function (v) { return fx(v, 0) + ' A'; });\n    RO.thd = K.readout({ id: 'thd', label: 'THD, harmonics ÷ fundamental', fmt: function (x) { return String(x); }, into: card.readouts });\n    K.model(function (p) { return { topN: +p.top }; });\n    K.update(function (p, o) { last = { p: p, o: o }; arrange(); draw(); });\n\n    // Known answers, worked by hand (and the waves checked against the shapes they build).\n    var odd = function (top) { var a1 = 4 / Math.PI, out = []; for (var n = 1; n <= top; n += 2) out.push({ n: n, a: a1 / n }); return out; };\n    K.check('A square of height 1 is odd harmonics only, each the fundamental\\'s size ÷ its number (33.3%, 20%, 14.3%), the fundamental peaking at 4 ÷ π = 1.27; the 3rd on 50 Hz is 150 Hz, the 5th on 60 Hz 300 Hz and the 7th 420 Hz', function () {\n      var h = odd(7);\n      return pct(h[1].a / h[0].a) === '33.3%' && pct(h[2].a / h[0].a) === '20.0%' && pct(h[3].a / h[0].a) === '14.3%' && fx(4 / Math.PI, 2) === '1.27' && 3 * 50 === 150 && 5 * 60 === 300 && 7 * 60 === 420;\n    });\n    K.check('THD: 0% for the fundamental alone, 33.3% up to the 3rd, 38.9% up to the 5th, 41.4% up to the 7th, 45.0% up to the 15th; a perfect square, √(π² ÷ 8 − 1), about 48.3%', function () {\n      return pct(thdOf(odd(1))) === '0.0%' && pct(thdOf(odd(3))) === '33.3%' && pct(thdOf(odd(5))) === '38.9%' && pct(thdOf(odd(7))) === '41.4%' && pct(thdOf(odd(15))) === '45.0%' && pct(Math.sqrt(Math.PI * Math.PI / 8 - 1)) === '48.3%';\n    });\n    K.check('The sum squares up: up to the 15th it sits within a few % of 1 across the middle of the top, and overshoots by about 9% of the jump (2) beside it; with odd harmonics the second half is the first turned upside down, and a 2nd harmonic breaks that', function () {\n      var h = odd(15), mx = 0, flat = true;\n      for (var k = 1; k < 2000; k++) { var u = k / 4000; mx = Math.max(mx, sumAt(h, u)); if (u > 0.15 && u < 0.35 && Math.abs(sumAt(h, u) - 1) > 0.06) flat = false; }\n      var sym = K.linspace(0, 0.5, 26).every(function (u) { return K.near(sumAt(h, u + 0.5), -sumAt(h, u), 1e-9); });\n      var ev = [{ n: 1, a: 4 / Math.PI }, { n: 2, a: 2 / Math.PI }];\n      return flat && mx > 1.15 && mx < 1.2 && sym && !K.near(sumAt(ev, 0.6), -sumAt(ev, 0.1), 0.01) && pct(thdOf(ev)) === '50.0%';\n    });\n    K.check('A drive drawing 20 A with 4 A of 5th and 3 A of 7th: the harmonics together are √(16 + 9) = 5 A, not 7 A, so THD = 5 ÷ 20 = 25% (35% if added straight, wrongly); at 8 A and 6 A, 10 A and 50%', function () {\n      var set = function (a, b) { return [{ n: 1, a: 20 }, { n: 5, a: a }, { n: 7, a: b }]; };\n      return K.near(Math.sqrt(16 + 9), 5, 1e-12) && pct(thdOf(set(4, 3))) === '25.0%' && pct((4 + 3) / 20) === '35.0%' && pct(thdOf(set(8, 6))) === '50.0%' && K.near(Math.sqrt(64 + 36), 10, 1e-12);\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.top) return;\n    if (state.top != null) C.top.set(state.top, true);\n    if (state.I5 != null) C.I5.set(state.I5, true);\n    if (state.I7 != null) C.I7.set(state.I7, true);\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: harmonic\n// Lesson i7, Fourier series: harmonics and distortion. The square view is a 50 Hz cycle (20 ms) built from odd harmonics,\n// each the fundamental's size ÷ its number; the drive view is an example drive's current on 60 Hz, a 20 A fundamental plus\n// a 5th and a 7th (all RMS); the pulses view is a sketch with no numbers. Part 5 (harmonic currents bending the supply\n// voltage) has no picture of its own, so its step shows the drive's current that causes it. THD is a rule, never a\n// triangle. The questions ask what the panel beside them does not work out: the 7th's frequency on 50 Hz (part 1), the\n// 9th's size (part 2), THD up to the 9th (part 3) and a drive with 6 A and 4 A (part 6). No slider or readout that could\n// show a question's answer comes before it: the opening drive step has its two sliders but no THD, no bars and no\n// triangle; the Highest harmonic slider first shows after the 7th's frequency is asked, with no THD and no bars; the\n// THD rule is worked at the 7th with the slider hidden; and the drive's THD shows only on the last two steps.\n// The 7th's slider stops at 6 A: above that the drive's right-angle picture reaches the time axis's labels and the\n// caption over it. The 7th is the smaller of the two on a drive anyway.\nconst LESSON = { I7: { min: 0, max: 6, step: 1, value: 3 } };\nconst STEPS = [\n  { name: 'A drive\\'s lumpy current', mode: 'explore', section: 1,\n    text: 'What does a variable speed drive\\'s supply current look like? It is lumpy. Here it is a 60 Hz sine plus two smaller, faster sines. Drag their sizes and watch the lumps change.\\n\\nAny wave that repeats, however lumpy, is a sum of smooth sines. Their frequencies are whole-number multiples of the wave\\'s own.',\n    read: 'What does a variable speed drive\\'s supply current look like? It is lumpy. Here it is a 60 Hz sine plus two smaller, faster sines. The bigger they are, the lumpier the current.\\n\\nAny wave that repeats, however lumpy, is a sum of smooth sines. Their frequencies are whole-number multiples of the wave\\'s own.',\n    state: { view: 'drive', I5: 4, I7: 3, controls: ['I5', 'I7'], readouts: [] },\n    foot: 'Example values on a 60 Hz supply, as on many ships: 20 A, with 4 A of 5th and 3 A of 7th, all RMS.' },\n\n  { name: 'Sines add up', mode: 'explore', section: 1,\n    text: 'Can smooth sines make a lumpy wave? Here a 50 Hz sine has a 150 Hz sine added at a third of its size. The fundamental is the sine at the wave\\'s own frequency, here 50 Hz. The thick line is their sum. Its top dips in the middle.\\n\\nThe 150 Hz sine is the 3rd [[harmonic]]: 3 times the fundamental\\'s frequency. Writing a wave as a sum like this is a [[Fourier series]]. A wave not centred on zero also needs a steady DC level.',\n    state: { view: 'square', top: 3, square: false, controls: [], readouts: [] },\n    foot: 'One cycle at 50 Hz takes 20 ms, the width of the graph.' },\n\n  { name: 'The 7th on 50 Hz', mode: 'quiz', section: 1,\n    task: 'Harmonics run at whole-number multiples of the fundamental. On this 50 Hz wave, what frequency is the 7th harmonic?',\n    answer: { value: 350, unit: 'Hz', decimals: 0, slips: [\n      { value: 57, why: 'That adds 7 to 50. A harmonic multiplies: the 7th runs at 7 times the fundamental, 7 × 50 Hz.' },\n      { value: 7, why: 'That is just its number. It runs at 7 times the fundamental\\'s frequency: 7 × 50 Hz.' },\n      { value: 420, why: 'That is the 7th on a 60 Hz supply. This wave is 50 Hz, so 7 × 50 Hz.' },\n    ] },\n    hint: 'Multiply the harmonic\\'s number by the fundamental\\'s frequency.',\n    why: '1. Write the rule: frequency = number × fundamental.\\n2. Put in the 7th on 50 Hz: frequency = 7 × 50.\\n3. Multiply: frequency = **350 Hz**.\\nIt fits 7 whole cycles into the fundamental\\'s one.',\n    state: { view: 'square', top: 7, square: false, ask: 'freq', controls: [], readouts: [] },\n    foot: '50 Hz is the UK supply. Many ships run at 60 Hz.' },\n\n  { name: 'Odd harmonics build a square', mode: 'explore', section: 2,\n    text: 'A square wave is the classic example. It is general maths, chosen because its harmonics follow one simple rule. Which harmonics build a square wave? Only the odd ones: the 3rd, 5th, 7th and so on. Raise the highest harmonic and watch the sum square up.\\n\\nThe rule to remember: each odd harmonic is the fundamental\\'s size ÷ its number. So the 3rd is a third, and the 5th a fifth. To fit a square 1 high, the fundamental peaks a little higher: 4 ÷ π, about 1.27.',\n    read: 'A square wave is the classic example. It is general maths, chosen because its harmonics follow one simple rule. Which harmonics build a square wave? Only the odd ones: the 3rd, 5th, 7th and so on. As more are added, the sum squares up.\\n\\nThe rule to remember: each odd harmonic is the fundamental\\'s size ÷ its number. So the 3rd is a third, and the 5th a fifth. To fit a square 1 high, the fundamental peaks a little higher: 4 ÷ π, about 1.27.',\n    state: { view: 'square', top: 5, controls: ['top'], readouts: [] },\n    still: { top: 7 },\n    foot: 'A true square wave needs harmonics far beyond the 15th.' },\n\n  { name: 'The 9th\\'s size', mode: 'quiz', section: 2,\n    task: 'Now the 9th is added. How big is it, as a share of the fundamental?',\n    options: [\n      { label: '11.1%, a ninth', right: true, why: 'Right. Each odd harmonic is the fundamental\\'s size ÷ its number. 1 ÷ 9 = 0.111, or 11.1%.' },\n      { label: '9%, its number', why: 'That uses the number itself as a percentage. The size is the fundamental\\'s ÷ the number, so 1 ÷ 9. That is 11.1%.' },\n      { label: '1.2%, an 81st', why: 'That divides by the number squared, 9 × 9 = 81. The size divides by the number only once: 1 ÷ 9 = 11.1%. Squares come in later, for THD.' },\n      { label: '14.3%, a seventh', why: 'That is the 7th\\'s size, the one before it. The 9th is smaller again: 1 ÷ 9 = 11.1%.' },\n    ],\n    why: '1. Write the rule: size = fundamental ÷ number.\\n2. Put in the 9th, with the fundamental as 100%: size = 100% ÷ 9.\\n3. Divide: size = **11.1%**.',\n    state: { view: 'square', top: 9, bars: true, ask: 'size', controls: [], readouts: [] },\n    foot: 'On a 50 Hz wave, the 9th runs at 450 Hz.' },\n\n  { name: 'Why odd only?', mode: 'explore', section: 2,\n    text: 'Why only odd ones? A square wave\\'s second half is its first half upside down. So every sine in it must flip over halfway through too. Half a fundamental cycle holds one and a half cycles of the 3rd. After one and a half cycles, a sine is upside down. So the 3rd flips, and so does every odd harmonic.\\n\\nA 2nd harmonic fits one whole cycle into that half. It comes back the same way up. Now the dashed copy, the second half flipped, no longer matches.',\n    state: { view: 'square', even: true, halves: true, controls: [], readouts: [] },\n    foot: 'The 2nd harmonic at half the fundamental\\'s size is an example value.' },\n\n  { name: 'THD: how far from a sine', mode: 'explore', section: 3,\n    text: 'How far is a wave from a pure sine? [[Total harmonic distortion]], THD, puts a number on it. The rule: THD = the harmonics\\' RMS together ÷ the fundamental\\'s RMS × 100%.\\n\\nEach harmonic heats a resistor just as it would on its own, and the heats add. Heat goes with current squared, so the squares add. Square each size, add them, then take the root. Here each size is a share of the fundamental, taken as 1.',\n    state: { view: 'square', top: 7, work: true, controls: [], readouts: [] },\n    foot: 'With only the fundamental, THD is 0%: a pure sine.' },\n\n  { name: 'Now you: up to the 9th', mode: 'quiz', section: 3,\n    task: 'Now add the 9th, at 0.111 of the fundamental. What is the THD up to the 9th?',\n    answer: { value: 42.9, unit: '%', decimals: 1, accept: [42.8], slips: [\n      { value: 41.4, why: 'That is the THD up to the 7th. Add the 9th\\'s square too: 0.111² is about 0.0123.' },\n      { value: 78.7, why: 'That adds the sizes straight: 0.333 + 0.2 + 0.143 + 0.111. RMS values add by their squares. Square, add, then take the root.' },\n      { value: 18.4, why: 'That stops before the root. The squares add to 0.1838. Take its root: 0.429, or 42.9%.' },\n      { value: 18.3, why: 'That stops before the root. The squares add to about 0.183. Take its root: about 0.429, or 42.9%.' },\n    ] },\n    hint: 'Square each size: 0.333, 0.2, 0.143 and 0.111. Add them, then take the root.',\n    why: '1. Square each size: 0.1111, 0.0400, 0.0204 and 0.0123.\\n2. Add them: 0.1111 + 0.0400 + 0.0204 + 0.0123 = 0.1838.\\n3. Take the root: √0.1838 = 0.429.\\n4. Times 100%: THD = **42.9%**.\\nThe 9th adds only 1.5%, because it is small.',\n    state: { view: 'square', top: 9, work: true, ask: 'thd', controls: [], readouts: [] },\n    foot: 'A perfect square wave would reach about 48.3%.' },\n\n  { name: 'Why a drive bends its current', mode: 'explore', section: 4,\n    text: 'Why is a drive\\'s current lumpy, when a heater\\'s is a smooth sine? A heater\\'s resistance stays put, so its current follows the voltage. A drive is a [[non-linear load]]: its current does not follow the voltage. Its front end turns AC into DC. Diodes charge a capacitor, which holds its voltage near the supply\\'s peak.\\n\\nA diode only conducts while the supply is above the capacitor\\'s voltage. That happens only near each peak. So the current comes in short pulses, and pulses are a sum of harmonics.',\n    state: { view: 'pulses' },\n    foot: 'A six-pulse drive, with six diodes on a three-phase supply, makes the 5th, 7th, 11th, 13th and higher harmonics.' },\n\n  { name: 'Bent current bends the voltage', mode: 'explore', section: 5,\n    text: 'Why should the other loads care? This lumpy current flows back through the generator or transformer, and the cables. Each has impedance. Cover V on the VIR triangle, with Z in R\\'s place. I and Z sit side by side, so multiply: `V = I × Z`. So each harmonic current makes its own voltage drop.\\n\\nMost of the supply\\'s impedance is the reactance of its windings. Reactance rises with frequency, so at the 5th it is about 5 times bigger. Those drops bend the voltage every other load sees.',\n    state: { view: 'drive', I5: 4, I7: 3, controls: [], readouts: [] },\n    foot: 'On ships, variable speed drives are a common three-phase non-linear load.' },\n\n  { name: 'Now you: a drive\\'s THD', mode: 'quiz', section: 6,\n    task: 'Say the drive draws 20 A at the fundamental, 6 A at the 5th and 4 A at the 7th. What is its current THD?',\n    answer: { value: 36.1, unit: '%', decimals: 1, accept: [36], slips: [\n      { value: 50, why: 'That adds them straight: 6 + 4 = 10 A. RMS values add by their squares: √(36 + 16) = 7.21 A.' },\n      { value: 260, why: 'That skips the root: 52 ÷ 20 = 2.6. Take the root of 52 first, which is 7.21 A.' },\n      { value: 7.2, why: 'That is the harmonics together, in amps. Divide by the 20 A fundamental, then times by 100%.' },\n      { value: 33.9, why: 'That divides by the total current, about 21.3 A. THD divides by the fundamental alone: 20 A.' },\n    ] },\n    hint: 'Square the 5th and the 7th, add them, take the root, then divide by 20 A.',\n    why: '1. Write the rule: THD = √(I5² + I7²) ÷ I1 × 100%.\\n2. Square the harmonics: THD = √(36 + 16) ÷ 20 × 100%.\\n3. Add them: THD = √52 ÷ 20 × 100%.\\n4. Take the root: THD = 7.21 ÷ 20 × 100%.\\n5. Divide: THD = **36.1%**.',\n    state: { view: 'drive', I5: 6, I7: 4, pyth: true, ask: 'thd', controls: [], readouts: ['thd'] },\n    foot: '6 A and 4 A are example values, all RMS, with the higher harmonics left out.' },\n\n  { name: 'Put it together', mode: 'synthesise', section: 6,\n    text: 'Drag the 5th and the 7th. The 5th and the 7th are the two short sides of a right-angled triangle. Together they make the long side. At 4 A and 3 A they make 5 A together, not 7 A. So THD = 5 ÷ 20 = 25%.\\n\\nAny repeating wave is a fundamental plus harmonics. THD is the harmonics\\' RMS over the fundamental\\'s, as a percentage.',\n    read: 'The 5th and the 7th are the two short sides of a right-angled triangle. Together they make the long side. At 4 A and 3 A they make 5 A together, not 7 A. So THD = 5 ÷ 20 = 25%.\\n\\nAny repeating wave is a fundamental plus harmonics. THD is the harmonics\\' RMS over the fundamental\\'s, as a percentage.',\n    state: { view: 'drive', I5: 4, I7: 3, pyth: true, controls: ['I5', 'I7'], readouts: ['thd'] },\n    foot: 'Some analysers divide by the total current instead. Check which THD yours shows.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Build a wave from harmonics",
+  "brief": "The one thing you should see is the sum squaring up as you add the odd harmonics, each smaller than the last.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "A square of height 1 is odd harmonics only, each the fundamental's size ÷ its number (33.3%, 20%, 14.3%), the fundamental peaking at 4 ÷ π = 1.27; the 3rd on 50 Hz is 150 Hz, the 5th on 60 Hz 300 Hz and the 7th 420 Hz",
+     "ok": true
+    },
+    {
+     "label": "THD: 0% for the fundamental alone, 33.3% up to the 3rd, 38.9% up to the 5th, 41.4% up to the 7th, 45.0% up to the 15th; a perfect square, √(π² ÷ 8 − 1), about 48.3%",
+     "ok": true
+    },
+    {
+     "label": "The sum squares up: up to the 15th it sits within a few % of 1 across the middle of the top, and overshoots by about 9% of the jump (2) beside it; with odd harmonics the second half is the first turned upside down, and a 2nd harmonic breaks that",
+     "ok": true
+    },
+    {
+     "label": "A drive drawing 20 A with 4 A of 5th and 3 A of 7th: the harmonics together are √(16 + 9) = 5 A, not 7 A, so THD = 5 ÷ 20 = 25% (35% if added straight, wrongly); at 8 A and 6 A, 10 A and 50%",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "top",
+    "I5",
+    "I7"
+   ],
+   "readouts": [
+    "thd"
+   ],
+   "outputs": [
+    "topN"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "A drive's lumpy current",
+      "Sines add up",
+      "The 7th on 50 Hz",
+      "Odd harmonics build a square",
+      "The 9th's size",
+      "Why odd only?",
+      "THD: how far from a sine",
+      "Now you: up to the 9th",
+      "Why a drive bends its current",
+      "Bent current bends the voltage",
+      "Now you: a drive's THD",
+      "Put it together"
+     ],
+     "value": 0
+    },
+    {
+     "id": "top",
+     "kind": "control",
+     "label": "Highest harmonic",
+     "min": 1,
+     "max": 15,
+     "step": 2,
+     "log": false,
+     "value": 1,
+     "shown": false
+    },
+    {
+     "id": "I5",
+     "kind": "control",
+     "label": "5th harmonic",
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "log": false,
+     "value": 4,
+     "shown": true
+    },
+    {
+     "id": "I7",
+     "kind": "control",
+     "label": "7th harmonic",
+     "min": 0,
+     "max": 6,
+     "step": 1,
+     "log": false,
+     "value": 3,
+     "shown": true
+    }
+   ],
+   "actions": [],
+   "answers": [
+    {
+     "id": "kc3",
+     "answer": 350,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc8",
+     "answer": 42.9,
+     "accept": [
+      42.8
+     ],
+     "ok": true
+    },
+    {
+     "id": "kc11",
+     "answer": 36.1,
+     "accept": [
+      36
+     ],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 4
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:48:34.139Z",
+  "applied": [
+   {
+    "path": "practice.text",
+    "problem": "Dividing by the total RMS current is a second definition that some analysers offer (often marked THD-R or %r), not only a slip; the mistake should say to check which one the meter shows, keeping the fundamental-based IEEE definition as the rule."
+   },
+   {
+    "path": "explain.text",
+    "problem": "'Any wave that repeats is a sum of sine waves' omits the steady DC term a Fourier series has when the wave is not centred on zero (a rectified current, for one); one short sentence keeps it true."
+   }
+  ],
+  "notes": [
+   {
+    "path": "interactive.brief",
+    "problem": "The brief says THD climbs to 41.4% at the 7th, while the slider runs to the 15th (45.0%); not wrong, but the builder should know the readout goes past 41.4%."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

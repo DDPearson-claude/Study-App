@@ -1,0 +1,185 @@
+{
+ "id": "control-systems-and-instrumentation-t7pbw",
+ "title": "Control systems and instrumentation",
+ "query": "Control systems and instrumentation",
+ "createdAt": "2026-12-12T23:51:47.358Z",
+ "updatedAt": "2026-12-12T23:51:47.358Z",
+ "plannedAt": "2026-12-12T23:51:47.358Z",
+ "status": "ready",
+ "error": null,
+ "hook": "A cruise control holds your speed up a long hill, yet it never sees the hill. How does it know to press harder?",
+ "oneBreath": "A control system measures what a machine is doing, compares it with what you want, and corrects the difference. Tuning sets how hard it reacts. Too hard, and it swings past the target. Too soft, and it is slow. A PLC, the plant's programmable controller, runs the start-stop and timing logic.",
+ "level": "some",
+ "hue": 119,
+ "mode": "read",
+ "intake": {
+  "questions": [
+   {
+    "id": "q1",
+    "q": "What do you want from this course?",
+    "options": [
+     "To understand the physics so I can work with it",
+     "A quick refresher of the methods",
+     "Exam practice"
+    ],
+    "multi": false,
+    "other": false
+   },
+   {
+    "id": "q2",
+    "q": "Where will you use it?",
+    "options": [
+     "On the job and in everyday life",
+     "For further study",
+     "Just curiosity"
+    ],
+    "multi": false,
+    "other": false
+   },
+   {
+    "id": "q3",
+    "q": "How do you like to learn?",
+    "options": [
+     "Hands-on, with the why explained in full",
+     "Rules and worked examples only",
+     "Lots of practice questions"
+    ],
+    "multi": false,
+    "other": false
+   }
+  ],
+  "answers": {
+   "q1": {
+    "picked": [
+     "To understand the physics so I can work with it"
+    ],
+    "other": "Solid physical intuition for control systems and instrumentation, as a Stage 4 (Level 5) module, in a Level 2 to Level 5 electrical curriculum."
+   },
+   "q2": {
+    "picked": [
+     "On the job and in everyday life"
+    ],
+    "other": "I am a qualified electrician."
+   },
+   "q3": {
+    "picked": [
+     "Hands-on, with the why explained in full"
+    ],
+    "other": null
+   }
+  }
+ },
+ "ideas": [
+  {
+   "id": "i1",
+   "title": "Op-amps",
+   "oneLine": "Feedback makes an op-amp, a voltage-boosting chip, hold its two inputs equal, so resistors alone set the gain.",
+   "deps": [],
+   "kind": "quantity"
+  },
+  {
+   "id": "i2",
+   "title": "Sensors and signal conditioning",
+   "oneLine": "A bridge and a 4–20 mA loop turn a sensor's tiny change into a clean signal that a chip can read.",
+   "deps": [
+    "i1"
+   ],
+   "kind": "mechanism"
+  },
+  {
+   "id": "i3",
+   "title": "Open and closed loops",
+   "oneLine": "A closed loop measures its output and corrects the error, which changes the gain from G to G ÷ (1 + GH).",
+   "deps": [
+    "i1",
+    "i2"
+   ],
+   "kind": "mechanism"
+  },
+  {
+   "id": "i4",
+   "title": "How a loop responds",
+   "oneLine": "A step response shows how fast a loop rises, how far it overshoots, when it settles and what error stays.",
+   "deps": [
+    "i3"
+   ],
+   "kind": "process"
+  },
+  {
+   "id": "i5",
+   "title": "PID control",
+   "oneLine": "A PID controller acts on the error now, the error so far and how fast the error is changing.",
+   "deps": [
+    "i3",
+    "i4"
+   ],
+   "kind": "mechanism"
+  },
+  {
+   "id": "i6",
+   "title": "Tuning a loop",
+   "oneLine": "Ziegler-Nichols is a rule of thumb that sets the three PID gains from one simple test on the loop.",
+   "deps": [
+    "i4",
+    "i5"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "i7",
+   "title": "PLCs",
+   "oneLine": "A PLC, a plant's programmable controller, repeats one scan: read the inputs, solve the ladder rungs in order, set the outputs.",
+   "deps": [
+    "i2",
+    "i5"
+   ],
+   "kind": "process"
+  }
+ ],
+ "calibration": [
+  {
+   "id": "c1",
+   "iid": "i1",
+   "q": "An amplifier makes its output 10 times its input, using two resistors of 10 kΩ and 100 kΩ. You swap in 20 kΩ and 200 kΩ. What happens to the 10 times?",
+   "options": [
+    "It doubles, because the resistors are twice as big",
+    "It stays at 10, because only how the two compare matters",
+    "It halves, because less current flows"
+   ],
+   "answer": 1,
+   "why": "Only the ratio of the two resistors matters, and 200 ÷ 20 is still 10. Bigger resistors do change the currents, but they cancel out of the gain."
+  },
+  {
+   "id": "c2",
+   "iid": "i2",
+   "q": "A temperature transmitter sends 4 to 20 mA to a controller. The controller suddenly reads 0 mA. What is the most likely reason?",
+   "options": [
+    "The temperature has fallen to the bottom of its range",
+    "The sensor is reading its highest temperature",
+    "The loop is broken or the transmitter has lost power"
+   ],
+   "answer": 2,
+   "why": "A working transmitter never goes below 4 mA, even at the bottom of its range. So 0 mA cannot mean a low temperature. It means no current is flowing at all."
+  }
+ ],
+ "drillSet": "ee",
+ "readyMade": {
+  "shelf": "electrical",
+  "course": "control-and-instrumentation"
+ },
+ "overviewChecked": true,
+ "guideV": 3,
+ "checked": {
+  "ready": 7,
+  "checked": 7
+ },
+ "research": {
+  "status": "done",
+  "at": "2026-12-12T23:51:47.358Z",
+  "sources": 133,
+  "dropped": 0,
+  "error": null,
+  "reason": null,
+  "tries": 0
+ }
+}

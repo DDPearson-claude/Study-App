@@ -1,0 +1,588 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Electrical power systems and distribution
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i6 "Grading" — Moving each relay's curve with its time multiplier, and leaving a margin between curves on a log-log plot, makes upstream devices slower than downstream ones. [skill]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i7 Earthing systems — The earthing arrangement, TN-S, TN-C-S, TT or IT, decides how large the first earth fault current is and whether supply must be cut.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET) — https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf
+    "The time interval that must be allowed between the operation of two adjacent relays in order to achieve correct discrimination between them is called the grading margin."
+[R2] Distribution Automation Handbook — ABB — https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf
+    "The grading time is the time difference between two consecutive protection stages"
+[R3] INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET) — https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf
+    "If a grading margin is not provided, or is insufficient, more than one relay will operate for a fault, leading to difficulties in determining the location of the fault and unnecessary loss of supply to some consumers."
+[R4] Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide — https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf
+    "At one time 0.5 s was a normal grading margin. With faster modern circuit breakers and a lower relay overshoot time, 0.4 s is reasonable, while under the best conditions even lower intervals may be practical."
+[R5] TSEWG TP-7 Protection System Design — Tri-Service Electrical Working Group (US DoD) — https://legacy.wbdg.org/FFC/DOD/STC/twewg_tp7.pdf
+    "When coordinating inverse time overcurrent relays, the time interval or margin should be set between 0.3 to 0.4 second."
+[R6] Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide — https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf
+    "This more precise margin comprises a fixed time, covering circuit breaker fault interrupting time, relay overshoot time and a safety margin, plus a variable time that allows for relay and CT errors."
+[R7] TSEWG TP-7 Protection System Design — Tri-Service Electrical Working Group (US DoD) — https://legacy.wbdg.org/FFC/DOD/STC/twewg_tp7.pdf
+    "The coordination time interval is intended to allow the device closest to the fault the time necessary to detect, respond, and clear the fault before other upstream devices respond or suffer damage."
+[R8] and Overcurrent Protection for Distribution Systems — OSTI (US Department of Energy) — https://www.osti.gov/servlets/purl/42481
+    "Manufacturers of protective equipment and software program developers depict time-current curves as a band of values plotted on a log-log scale of current in amperes"
+[R9] and Overcurrent Protection for Distribution Systems — OSTI (US Department of Energy) — https://www.osti.gov/servlets/purl/42481
+    "A circuit breaker will stay closed for currents and times to the left and below the band; it will have opened in the region above and to the right of the band."
+[R10] [PDF] MSC Guidelines for Review of Circuit Breaker Coordination Study — US Coast Guard Marine Safety Center — https://www.dco.uscg.mil/Portals/9/MSC/PRG/PRG.E2-04.2010.11.04.Coordination_Study.pdf
+    "A coordination study submittal must be plotted on log-log graph paper."
+[R11] Exp. 1: Inverse Definite Minimum Time (IDMT) Over Current Relay — NITTTR Kolkata — http://www.nitttrkol.ac.in/vlab-ee-psp-exp-1.php
+    "While plotting the time current characteristics, if PSM is plotted on the X-axis, there will be one curve for each trip time setting (TMS) of the relay."
+[R12] [PDF] MSC Guidelines for Review of Circuit Breaker Coordination Study — US Coast Guard Marine Safety Center — https://www.dco.uscg.mil/Portals/9/MSC/PRG/PRG.E2-04.2010.11.04.Coordination_Study.pdf
+    "For individual circuit breakers operating in series, optimum coordination is achieved if an open area exists between individual circuit breaker characteristics."
+[R13] Selectivity, Cascading and Coordination Guide 2025 — Schneider Electric — https://community.se.com/krefy84679/attachments/krefy84679/power-distribution-digital/3885/1/Selectivity,%20Cascading%20and%20Coordination%20Guide%202025.pdf
+    "This method is implemented by adjusting the time-delayed tripping units, so that downstream relays have the shortest operating times, with progressively longer delays towards the source."
+[R14] INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET) — https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf
+    "The resultant settings are then traditionally plotted in suitable log/log format to show pictorially that a suitable grading margin exists between the relays at adjacent substations."
+[R15] Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide — https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf
+    "For these purposes, IEC 60255 defines a number of standard characteristics as follows:"
+[R16] INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET) — https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf
+    "IEC Standard Inverse Operate 0.14 0.02 0"
+[R17] Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246
+    "The relay operating time can be ascertained from Table 1 below."
+[R18] Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246
+    "A standard inverse characteristic is most commonly used."
+[R19] INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET) — https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf
+    "Grading is initially carried out for the maximum fault level at the relaying point under consideration, but a check is also made that the required grading margin exists for all current levels between relay pick-up current and maximum fault level."
+[R20] TSEWG TP-7 Protection System Design — Tri-Service Electrical Working Group (US DoD) — https://legacy.wbdg.org/FFC/DOD/STC/twewg_tp7.pdf
+    "The interval might consist of the following components: • Circuit breaker opening time (5 cycles)—0.08 second. • Overtravel—0.10 second (electromechanical relays only). • Safety factor—0.12 to 0.22 second."
+[R21] [PDF] PROTECTION &AUTOMATION — GE Vernova — https://www.gevernova.com/grid-solutions/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf
+    "With this characteristic, the time of operation is inversely proportional to the fault current level and the actual characteristic is a function of both ‘time’ and 'current' settings."
+[R22] Technical Manual — GE Vernova (P14x) — https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf
+    "The old electromechanical relays countered this problem somewhat due to their natural operate time v. fault current characteristic, whereby the higher the fault current, the quicker the operate time."
+[R23] [PDF] PROTECTION &AUTOMATION — GE Vernova — https://www.gevernova.com/grid-solutions/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf
+    "For a large variation in fault current between the two ends of the feeder, faster operating times can be achieved by the relays nearest to the source, where the fault level is the highest."
+[R24] Technical Manual — GE Vernova (P14x) — https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf
+    "The ratio I/Is is sometimes defined as ‘M’ or ‘PSM’ (Plug Setting Multiplier)."
+[R25] Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246
+    "Inverse definite minimum time (IDMT) protection relay operating time depends upon the ratio of fault current (IF) to the relay current setting (IS), the time-current characteristic, and Time Multiplier (TM) setting."
+[R26] Technical Manual — GE Vernova (P14x) — https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf
+    "This characteristic is commonly known as the 3/10 characteristic, i.e. at ten times setting current and TMS of 1 the relay will operate in 3 seconds."
+[R27] Technical Manual — GE Vernova (P14x) — https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf
+    "In the above equations: top is the operating time T is the time multiplier setting I is the measured current Is is the current threshold setting."
+[R28] Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246
+    "Consequently with a time multiplier setting of 0.25 the relay response time is = 3.84 x 0.25 = 0.96 seconds."
+[R29] Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide — https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf
+    "More sensitive protection against earthfaults can be obtained by using a relay that responds only to the residual current of the system, since a residual component exists only when fault current flows to earth."
+[R30] Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide — https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf
+    "The earthfault relay is therefore completely unaffected by load currents, whether balanced or not"
+[R31] Advanced protection and control IEDs from ... — ABB — https://library.e.abb.com/public/7935e843e4d24392afbf3acbb7d18c12/2015%20Intro%20to%20protection%20and%20control_Hedding_1.pdf
+    "Differential protection is based on Kirchoff’s current law."
+[R32] [PDF] Technical guide Protection criteria for medium voltage networks - ABB — https://new.abb.com/docs/librariesprovider27/default-document-library/gt_criteri-protezione-mt(en)b_1vcp000280-01-2016.pdf?sfvrsn=2
+    "the sum of the currents in a node must be equal to zero, if the summation of the currents is different from zero it means there is a fault."
+[R33] Relay Protection | IEEE Technology Navigator — https://technav.ieee.org/topic/relay-protection
+    "Differential protection is inherently selective because it responds only to faults inside its defined boundary."
+[R34] International standard requirements for selectivity with ABB products - Selectivity | For low and medium voltage devices | Focus on | ABB — https://new.abb.com/low-voltage/solutions/selectivity/focus-on/standard-requirements
+    "over-current selectivity where, in the presence of two over-current protective devices in series, the protective device on the load side effects the protection without causing the other protective device to operate"
+[R35] NZM Selectivity Basic Guide — Eaton — https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/emea---nzm-moulded-case-circuit-braker/eaton-mccb-selectivity-basic-guide-br012020en-en-us.pdf?source=post%3A1868330964155156632
+    "Selectivity between two serially connected circuit breakers in an electrical installation is determined by two factors: the maximum short-circuit current on the load side, and the tripping characteristics of both devices."
+[R36] NZM Selectivity Basic Guide — Eaton — https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/molded-case-circuit-breakers/emea---nzm-moulded-case-circuit-braker/eaton-mccb-selectivity-basic-guide-br012020en-en-us.pdf?source=post%3A1868330964155156632
+    "As the name suggests, this type of selectivity depends on differences in the response intervals between upstream and downstream devices, whereby the circuit breakers closer to the power source will take longer to trip than those on the load side."
+[R37] International standard requirements for selectivity with ABB products - Selectivity | For low and medium voltage devices | Focus on | ABB — https://new.abb.com/low-voltage/solutions/selectivity/focus-on/standard-requirements
+    "Due to their basic construction MCBs to IEC 60898-1 are generally highly selective against MCCBs to IEC 60947-2."
+[R38] Selectivity, Cascading and Coordination Guide 2025 — Schneider Electric — https://community.se.com/krefy84679/attachments/krefy84679/power-distribution-digital/3885/1/Selectivity,%20Cascading%20and%20Coordination%20Guide%202025.pdf
+    "Selectivity category B circuit breakers are designed for time based selectivity, the selectivity limit will be the upstream short time withstand value (Icw)."
+[R39] [PDF] Technical guide Protection criteria for medium voltage networks - ABB — https://new.abb.com/docs/librariesprovider27/default-document-library/gt_criteri-protezione-mt(en)b_1vcp000280-01-2016.pdf?sfvrsn=2
+    "selectivity: it must operate only and when necessary, guaranteeing maximum service continuity with minimum disconnection of the network"
+[R40] Relay Protection | IEEE Technology Navigator — https://technav.ieee.org/topic/relay-protection
+    "Protection coordination is the process of setting the pickup currents, time delays, and reach settings of all relays in a system so that faults are cleared selectively and quickly."
+[R41] Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246
+    "A protection characteristic where the operating time is purposely delayed and the period of delay is inversely proportional to the magnitude of the current."
+[R42] Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid — https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246
+    "Time Multiplier. Used in conjunction with the IDMT protection characteristic to adapt the period of delay."
+[R43] Distribution Automation Handbook — ABB — https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf
+    "The principle is to grade the operating times of the relays in such a way that the relay closest to the fault spot operates first."
+[R44] Distribution Automation Handbook — ABB — https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf
+    "while the operating time of inverse time relays is shorter the higher the fault current magnitude is."
+[R45] Ground Fault Detection and Insulation Monitoring — Norbert Doerry — http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf
+    "The time-current profiles of the circuit breakers between the fault and the source of power (usually either a generator or a transformer) are selected such that the closest circuit breaker upstream of the fault trips."
+[R46] Ground Fault Detection and Insulation Monitoring — Norbert Doerry — http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf
+    "Coordinated circuit breakers result in the circuit breaker upstream and the closest to the fault tripping; the number of impacted loads is thereby minimized."
+[R47] 3.7: Introduction To Per-Unit Systems — Engineering LibreTexts (Kirtley, MIT) — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_(Kirtley)/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems
+    "A one-line diagram is a way of conveying a lot of information about a power system without becoming cluttered with repetitive pieces of data."
+Notes (claims, and the sources that support them):
+- The grading margin is the time interval left between the operation of two adjacent relays so that only the one nearer the fault operates. [R1][R2]
+- With too little margin more than one relay operates for a fault, so the fault is hard to locate and supply is lost unnecessarily. [R3]
+- A margin of 0.5 s was once normal; 0.4 s is reasonable with faster breakers and less relay overshoot, and 0.3 to 0.4 s is given for inverse overcurrent relays in a design guide. [R4][R5]
+- The margin allows for the breaker's fault interrupting time, the relay's overshoot time, a safety margin, and relay and CT errors. [R6][R7]
+- Time-current curves are drawn on log-log axes, with current across and time up; a device stays closed left of and below its curve and has opened above and right of it. [R8][R9][R10]
+- Plotted against the plug setting multiplier, there is one curve for each time multiplier setting of the relay. [R11]
+- Good coordination leaves an open area between the curves of breakers in series, and overlapping curves will not coordinate. [R12]
+- Time-delayed tripping units give downstream devices the shortest operating times and progressively longer delays towards the source. [R13]
+- The settings are traditionally plotted in log/log form to show that a suitable grading margin exists between relays at adjacent substations. [R14]
+- IEC 60255 defines a set of standard IDMT characteristics, standard inverse among them, and the standard inverse curve uses the constants 0.14 and 0.02. [R15][R16]
+- An IDMT relay operating time can be read from a table of operating times against the ratio of fault current to setting, each given as a multiple of the time multiplier; the standard inverse characteristic is the one most commonly used. [R17][R18]
+- Grading is first done at the maximum fault level at the relay, then checked for every current between pick-up and that maximum; one design guide splits a 0.3 to 0.4 s margin into breaker opening time 0.08 s, relay overtravel 0.10 s (electromechanical relays only) and a safety factor of 0.12 to 0.22… [R19][R20]
+- An inverse-time overcurrent relay operates in a time inversely related to fault current, so heavier faults trip faster, and the characteristic depends on both its time and current settings. [R21][R22]  (from an idea this one builds on)
+- Relays closer to the source can be made faster at the high fault levels there, which avoids the drawbacks of grading by time or current alone. [R23]  (from an idea this one builds on)
+- An IDMT relay's operating time depends on the ratio of fault current to its current setting (the plug setting multiplier), on the curve chosen and on the time multiplier. [R24][R25]  (from an idea this one builds on)
+- The standard inverse curve is the 3/10 characteristic: at ten times setting current and a time multiplier of 1 the relay operates in 3 seconds. [R26][R27]  (from an idea this one builds on)
+- In one worked example a standard inverse relay's response time is 3.84 x TM, so a time multiplier setting of 0.25 gives 0.96 seconds. [R28]  (from an idea this one builds on)
+- An earth-fault relay that responds only to the residual current is unaffected by load current, and so can be more sensitive than a phase overcurrent relay. [R29][R30]  (from an idea this one builds on)
+- Differential protection sums the currents into and out of a protected item, which is zero for a healthy item by Kirchhoff's current law, so a difference means a fault inside. [R31][R32][R33]  (from an idea this one builds on)
+- Differential protection responds only to faults inside its own zone, so it needs no time grading with other protection and can trip at once. [R33][R32]  (from an idea this one builds on)
+- Selectivity (discrimination) means the device on the load side clears the overcurrent without making the other device in series operate. [R34][R35]  (from an idea this one builds on)
+- Time selectivity delays upstream devices more than downstream ones, with the longest delay nearest the source; circuit breakers closer to the supply take longer to trip. [R13][R36]  (from an idea this one builds on)
+- MCBs are generally highly selective against MCCBs, and category B circuit breakers (with a short-time withstand rating) are designed for time-based selectivity. [R37][R38]  (from an idea this one builds on)
+- Protection must operate only when needed, giving the most continuity of service with the least disconnection of the network, and a protection coordination study sets settings so only the nearest device clears the fault. [R39][R40]  (from an idea this one builds on)
+- IDMT stands for inverse definite minimum time: the delay is inversely related to the current, and the time multiplier adapts the period of delay. [R41][R42]  (from an idea this one builds on)
+- Time grading works by grading relay operating times so the relay closest to the fault operates first, and inverse-time relays are quicker at higher fault currents. [R43][R44]  (from an idea this one builds on)
+- On ships described in one marine source, breaker time-current profiles are chosen so that the closest breaker upstream of the fault trips, which removes the fault while de-energising the fewest loads. [R45][R46]  (from an idea this one builds on)
+- A power system analysis normally draws the network as a single-line diagram, because drawing all three phases repeats information that most studies do not need. [R47]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i6",
+ "title": "Grading relays so the nearest trips first",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the trip-time gap shrink below the margin when you lower relay B's TMS.",
+  "title": "Grading two relay curves",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left is a single-line diagram. The incomer ACB sits at the top, worked by relay B. A busbar runs below it. A feeder breaker leaves the busbar, worked by relay A. Click a point on the diagram to put a fault there, and its fault current shows beside it.\n\nOn the right is a time-current chart with log-log axes. Current runs across and time runs up. Each main grid line is ten times the last. Relay A's curve and relay B's curve are both standard inverse. A vertical line marks the fault current. Where it crosses each curve is that relay's trip time. The gap between the two times shows in seconds.\n\nEach curve follows t = TMS × 0.14 ÷ (M^0.02 − 1). Here t is the trip time in seconds and TMS is the time multiplier setting. M is the multiple of setting: the fault current ÷ the relay's current setting.\n\nOn some steps you move a relay's TMS with a slider. Every time on its curve changes by the same factor. On log-log axes, that slides the whole curve up or down without changing its shape. Turn relay B's TMS down far enough and the gap falls below the grading margin. A ? then shows why discrimination fails: both breakers could trip.",
+  "ignores": "The curves are drawn as thin lines. Real ones are bands, to allow for the relay's tolerances. Only two relays and one fault are shown. A real study checks every device in the chain, for faults at many points. The fault current is a chosen value. A real one comes from a fault study. The breaker's own opening time is not drawn: it sits inside the grading margin. Each relay uses only its standard inverse curve. Many real relays add a fast stage for very high currents, or a fixed-time stage. Currents are shown as primary amps. A real relay sees the smaller current from its current transformer.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Each main grid line, times the last",
+    "value": 10,
+    "kind": "constant"
+   },
+   {
+    "label": "Current axis main lines, in amps",
+    "value": "100, 1000, 10 000",
+    "kind": "assumed"
+   },
+   {
+    "label": "Time axis main lines, in seconds",
+    "value": "0.01, 0.1, 1, 10",
+    "kind": "assumed"
+   },
+   {
+    "label": "Grid lines a TMS of 0.1 drops the curve",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Halfway from 100 A to 1000 A on a log axis, in amps",
+    "value": 316,
+    "kind": "computed"
+   },
+   {
+    "label": "Halfway on an ordinary axis, in amps",
+    "value": 550,
+    "kind": "computed"
+   },
+   {
+    "label": "Multiplier for each half of a decade",
+    "value": 3.16,
+    "kind": "computed"
+   },
+   {
+    "label": "Standard inverse constant, the top number",
+    "value": 0.14,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Standard inverse constant, the power",
+    "value": 0.02,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "TMS 1 trip time at ten times setting, in seconds",
+    "value": 3,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Same time from the curve, in seconds",
+    "value": 2.97,
+    "kind": "computed"
+   },
+   {
+    "label": "Multiple of setting in the cited check",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "TMS 1 time at six times setting, in seconds",
+    "value": 3.84,
+    "kind": "computed"
+   },
+   {
+    "label": "TMS in the cited check",
+    "value": 0.25,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Trip time in the cited check, in seconds",
+    "value": 0.96,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Example TMS for the 3 s case",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Trip time at TMS 0.1 and ten times setting, in seconds",
+    "value": 0.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Usual margin between inverse-time relays, in seconds",
+    "value": "0.3 to 0.4",
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Margin reasonable with modern breakers, in seconds",
+    "value": 0.4,
+    "kind": "constant",
+    "source": 5
+   },
+   {
+    "label": "Breaker opening share of the margin, in seconds",
+    "value": 0.08,
+    "kind": "constant",
+    "source": 6
+   },
+   {
+    "label": "Relay run-on share, in seconds",
+    "value": 0.1,
+    "kind": "constant",
+    "source": 6
+   },
+   {
+    "label": "Safety share, in seconds",
+    "value": "0.12 to 0.22",
+    "kind": "constant",
+    "source": 6
+   },
+   {
+    "label": "Example fault current, in amps",
+    "value": 3000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay A current setting, in amps",
+    "value": 300,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay A TMS",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay B current setting, in amps",
+    "value": 500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay A multiple of setting",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay B multiple of setting",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay A trip time, in seconds",
+    "value": 0.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay B time needed, in seconds",
+    "value": 0.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay B TMS worked out",
+    "value": 0.18,
+    "kind": "computed"
+   },
+   {
+    "label": "TMS step size",
+    "value": 0.05,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay B TMS chosen",
+    "value": 0.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay B trip time, in seconds",
+    "value": 0.77,
+    "kind": "computed"
+   },
+   {
+    "label": "Gap between the trip times, in seconds",
+    "value": 0.47,
+    "kind": "computed"
+   },
+   {
+    "label": "Smaller fault current checked, in amps",
+    "value": 1000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay A trip time at 1000 A, in seconds",
+    "value": 0.57,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay B trip time at 1000 A, in seconds",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Gap at 1000 A, in seconds",
+    "value": 1.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Time axis main lines named in the text, in seconds",
+    "value": "0.1, 1, 10",
+    "kind": "assumed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "Grading means setting each protective device so the one nearest a fault trips first. Every device further up waits a little longer at the same current. You set that wait by sliding each relay's curve up or down. Then you check the gaps on one chart of time against current.\n\n**1. What grading is for**\nSay a final circuit on a distribution board has a fault. Which device should open? Only that circuit's MCB. The MCCB feeding the board and the ACB at the incomer should stay closed.\nAll three carry the same fault current. The quickest opens first, and the current stops for all three. So each device must be slower than the one below it.[^7] Grading is choosing settings that make this true at every fault current.[^8]\nThe time left between two neighbours is the [[grading margin]].[^9] With too little, more than one device trips. You lose supply you did not need to lose.[^10]\nAn MCB and the MCCB above it usually discriminate just by how they are made.[^11] Higher up, you set the gaps on the relays.\n\n**2. The time multiplier sets how long a relay waits**\nAn IDMT relay trips sooner the bigger the current.[^12] How do you make one wait longer? Turn up its [[time multiplier setting]], or TMS.[^13]\nFirst find M, the multiple of setting: fault current ÷ the relay's current setting.[^14] Then use the rule to remember: time = TMS × the time at TMS 1.\nThe most common curve is standard inverse.[^15] At M = 10, a standard inverse relay at TMS 1 trips in 3 s.[^2] So at TMS 0.1 it trips in 0.1 × 3 = 0.3 s.\nRead TMS 1 times off the curve, or from a table.[^16] Both come from the standard inverse formula in IEC 60255.[^17] It reads t = TMS × 0.14 ÷ (M^0.02 − 1), where t is the trip time.[^1] At M = 10 it gives 2.97 s, the 3 s above. You will rarely need to work it by hand.\n\n**3. Reading a time-current chart**\nHow do you compare two relays' timings? Draw both curves on one chart, with current across and time up. Makers use [[log-log axes]].[^18] Each main grid line is ten times the last: 100 A, 1000 A, 10 000 A. Time works the same way: 0.1 s, 1 s, 10 s. That fits load amps and fault amps on one page. Halfway from 100 A to 1000 A is about 316 A, not 550 A. Each half of that gap multiplies by about 3.16.\nBelow and left of its curve, a device stays closed. Above and right, it has opened.[^19]\nTMS 0.1 makes every time ten times shorter. On a log axis, ten times is one main grid line. So the curve drops one line and keeps its shape. Each TMS gives its own curve.[^20]\nGood grading shows clear space between the curves, with the upstream one above.[^21]\n\n**4. How big the grading margin is**\nHow much later must the upstream relay trip? The rule to remember: upstream time ≥ downstream time + grading margin.\nBetween inverse-time relays, a margin of 0.3 to 0.4 s is the usual target.[^4] With faster modern breakers, 0.4 s is reasonable.[^5]\nWhat does it cover? After its relay trips, the downstream breaker still takes time to open. The upstream relay can run on, timing for a moment after the current stops. Relays and CTs have small errors. A safety margin goes on top.[^22] One split is breaker 0.08 s, run-on 0.1 s and safety 0.12 to 0.22 s.[^6] That run-on figure is for electromechanical relays.\n\n**5. Where to check the margin**\nAt which fault current do you check the gap? Both curves fall as the current rises, and the gap usually closes up. So grade at the biggest fault current both relays see. Then check the smaller currents too.[^23]\nThe biggest is a fault just past the downstream breaker. Further out, the cable's impedance cuts the current, as with Zs.\nRead both trip times off the chart at that current, and subtract. The answer must be at least the margin.\n\n**6. Worked example: set the incomer relay's TMS**\nRelay A trips a feeder breaker. Relay B trips the incomer ACB above it. Say a fault just past the feeder breaker draws 3000 A. A is set to 300 A at TMS 0.1. B is set to 500 A. Settings are in line amps.\n1. Find each multiple. A: M = 3000 ÷ 300 = 10. B: M = 3000 ÷ 500 = 6.\n2. Read the TMS 1 times off the curve. A at M = 10: 3 s. B at M = 6: 3.84 s.\n3. Work out A's time. tA = 0.1 × 3 = 0.3 s.\n4. Add the margin. tB = 0.3 + 0.4 = 0.7 s.\n5. Turn the rule round. TMS = time needed ÷ TMS 1 time = 0.7 ÷ 3.84 = 0.18.\n6. Round up, to keep the gap. Say the relay sets in steps of 0.05: TMS = 0.2.\n7. Check. tB = 0.2 × 3.84 = 0.77 s. The gap is 0.77 − 0.3 = 0.47 s, more than 0.4 s.\n8. Check a smaller fault. At 1000 A, the curves give A 0.57 s and B 2.0 s. The gap grows to 1.4 s.\nNow you: set A to TMS 0.2. Answer: A takes 0.6 s and B needs 1.0 s. 1.0 ÷ 3.84 = 0.26, so TMS 0.3.\n\n**Slide each upstream curve up with its TMS until it trips a grading margin after the device below.[^9]**"
+ },
+ "analogy": {
+  "text": "Think of three people who share one phone line. The one at the desk answers at once. The next picks up only after three rings, and the third after six. Most days the first one answers, and the other two stay put. If he is away, the second picks up after three rings.",
+  "breaks": "Each person's wait is a fixed number of rings. A relay's wait gets shorter as the current grows, so the gap between two relays shrinks at high current. That is why you check the gap at the biggest fault current. A relay also cannot tell where the fault is. It only sees how big the current is and how long it lasts."
+ },
+ "practice": {
+  "text": "**Grading two relays in series**\n- Find the biggest fault current both relays see. That is a fault just past the downstream breaker.\n- Find each relay's multiple of setting: fault current ÷ its current setting.\n- Read each relay's TMS 1 time off its curve, or from a table.\n- Work out the downstream time: its TMS × its TMS 1 time.\n- Add the grading margin, such as 0.4 s. That gives the upstream time you need.\n- Find the upstream TMS: the time you need ÷ its TMS 1 time.\n- Round up to the relay's next step, so the gap stays big enough.\n- Check the gap on the log-log chart at smaller currents too.\n\n**Rules of thumb:** time scales with TMS, so half the TMS gives half the time. At ten times setting, a standard inverse relay at TMS 1 trips in about 3 s. At six times, TMS 1 gives 3.84 s, so TMS 0.25 gives 0.96 s.[^3] Keep 0.3 to 0.4 s between neighbouring inverse-time relays. On the chart, the upstream curve sits above the downstream one, with clear space between.\n\n**Worked example:** a feeder relay is set to 200 A at TMS 0.05. The incomer relay above it is set to 400 A. The biggest fault both see is 2000 A. What TMS does the incomer relay need?\n1. Find the multiples. Feeder: 2000 ÷ 200 = 10. Incomer: 2000 ÷ 400 = 5.\n2. Read the TMS 1 times. Feeder: 3 s at 10 times. Incomer: 4.28 s at 5 times.\n3. Work out the feeder time: 0.05 × 3 = 0.15 s.\n4. Add the margin: incomer time = 0.15 + 0.4 = 0.55 s.\n5. Turn the rule round: incomer TMS = 0.55 ÷ 4.28 = 0.13.\n6. Round up to the next step of 0.05: TMS = 0.15.\n7. Check: 0.15 × 4.28 = 0.64 s. The gap is 0.64 − 0.15 = 0.49 s, more than 0.4 s.\n\n**Common mistakes**\n- Grading at a small fault current only. The gap usually closes up as the current rises.\n- Rounding the TMS down. In the example above, TMS 0.1 gives 0.43 s, a gap of only 0.28 s.\n- Using one multiple for both relays. Each relay divides the fault current by its own setting.\n- Reading log axes like ordinary ones. Halfway from 100 A to 1000 A is about 316 A.\n- Changing one relay's TMS on its own. The gaps to the relays above and below it both change."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-grading"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET)",
+   "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf",
+   "quote": "IEC Standard Inverse Operate 0.14 0.02 0"
+  },
+  {
+   "n": 2,
+   "title": "Technical Manual — GE Vernova (P14x)",
+   "url": "https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf",
+   "quote": "This characteristic is commonly known as the 3/10 characteristic, i.e. at ten times setting current and TMS of 1 the relay will operate in 3 seconds."
+  },
+  {
+   "n": 3,
+   "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+   "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+   "quote": "Consequently with a time multiplier setting of 0.25 the relay response time is = 3.84 x 0.25 = 0.96 seconds."
+  },
+  {
+   "n": 4,
+   "title": "TSEWG TP-7 Protection System Design — Tri-Service Electrical Working Group (US DoD)",
+   "url": "https://legacy.wbdg.org/FFC/DOD/STC/twewg_tp7.pdf",
+   "quote": "When coordinating inverse time overcurrent relays, the time interval or margin should be set between 0.3 to 0.4 second."
+  },
+  {
+   "n": 5,
+   "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+   "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+   "quote": "At one time 0.5 s was a normal grading margin. With faster modern circuit breakers and a lower relay overshoot time, 0.4 s is reasonable, while under the best conditions even lower intervals may be practical."
+  },
+  {
+   "n": 6,
+   "title": "TSEWG TP-7 Protection System Design — Tri-Service Electrical Working Group (US DoD)",
+   "url": "https://legacy.wbdg.org/FFC/DOD/STC/twewg_tp7.pdf",
+   "quote": "The interval might consist of the following components: • Circuit breaker opening time (5 cycles)—0.08 second. • Overtravel—0.10 second (electromechanical relays only). • Safety factor—0.12 to 0.22 second."
+  },
+  {
+   "n": 7,
+   "title": "Selectivity, Cascading and Coordination Guide 2025 — Schneider Electric",
+   "url": "https://community.se.com/krefy84679/attachments/krefy84679/power-distribution-digital/3885/1/Selectivity,%20Cascading%20and%20Coordination%20Guide%202025.pdf",
+   "quote": "This method is implemented by adjusting the time-delayed tripping units, so that downstream relays have the shortest operating times, with progressively longer delays towards the source."
+  },
+  {
+   "n": 8,
+   "title": "Relay Protection | IEEE Technology Navigator",
+   "url": "https://technav.ieee.org/topic/relay-protection",
+   "quote": "Protection coordination is the process of setting the pickup currents, time delays, and reach settings of all relays in a system so that faults are cleared selectively and quickly."
+  },
+  {
+   "n": 9,
+   "title": "INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET)",
+   "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf",
+   "quote": "The time interval that must be allowed between the operation of two adjacent relays in order to achieve correct discrimination between them is called the grading margin."
+  },
+  {
+   "n": 10,
+   "title": "INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET)",
+   "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf",
+   "quote": "If a grading margin is not provided, or is insufficient, more than one relay will operate for a fault, leading to difficulties in determining the location of the fault and unnecessary loss of supply to some consumers."
+  },
+  {
+   "n": 11,
+   "title": "International standard requirements for selectivity with ABB products - Selectivity | For low and medium voltage devices | Focus on | ABB",
+   "url": "https://new.abb.com/low-voltage/solutions/selectivity/focus-on/standard-requirements",
+   "quote": "Due to their basic construction MCBs to IEC 60898-1 are generally highly selective against MCCBs to IEC 60947-2."
+  },
+  {
+   "n": 12,
+   "title": "Distribution Automation Handbook — ABB",
+   "url": "https://library.e.abb.com/public/eccfd9ab4d23ca1dc125795f0042c8db/DAHandbook_Section_08p02_Relay_Coordination_757285_ENa.pdf",
+   "quote": "while the operating time of inverse time relays is shorter the higher the fault current magnitude is."
+  },
+  {
+   "n": 13,
+   "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+   "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+   "quote": "Time Multiplier. Used in conjunction with the IDMT protection characteristic to adapt the period of delay."
+  },
+  {
+   "n": 14,
+   "title": "Technical Manual — GE Vernova (P14x)",
+   "url": "https://www.gevernova.com/electrification/sites/default/files/2025-10/P14x-TM-EN-3.4-GEV.pdf",
+   "quote": "The ratio I/Is is sometimes defined as ‘M’ or ‘PSM’ (Plug Setting Multiplier)."
+  },
+  {
+   "n": 15,
+   "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+   "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+   "quote": "A standard inverse characteristic is most commonly used."
+  },
+  {
+   "n": 16,
+   "title": "Earthing Design Fundamentals: Part E: Earth Fault Clearance Times — National Grid",
+   "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/229246",
+   "quote": "The relay operating time can be ascertained from Table 1 below."
+  },
+  {
+   "n": 17,
+   "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+   "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+   "quote": "For these purposes, IEC 60255 defines a number of standard characteristics as follows:"
+  },
+  {
+   "n": 18,
+   "title": "and Overcurrent Protection for Distribution Systems — OSTI (US Department of Energy)",
+   "url": "https://www.osti.gov/servlets/purl/42481",
+   "quote": "Manufacturers of protective equipment and software program developers depict time-current curves as a band of values plotted on a log-log scale of current in amperes"
+  },
+  {
+   "n": 19,
+   "title": "and Overcurrent Protection for Distribution Systems — OSTI (US Department of Energy)",
+   "url": "https://www.osti.gov/servlets/purl/42481",
+   "quote": "A circuit breaker will stay closed for currents and times to the left and below the band; it will have opened in the region above and to the right of the band."
+  },
+  {
+   "n": 20,
+   "title": "Exp. 1: Inverse Definite Minimum Time (IDMT) Over Current Relay — NITTTR Kolkata",
+   "url": "http://www.nitttrkol.ac.in/vlab-ee-psp-exp-1.php",
+   "quote": "While plotting the time current characteristics, if PSM is plotted on the X-axis, there will be one curve for each trip time setting (TMS) of the relay."
+  },
+  {
+   "n": 21,
+   "title": "[PDF] MSC Guidelines for Review of Circuit Breaker Coordination Study — US Coast Guard Marine Safety Center",
+   "url": "https://www.dco.uscg.mil/Portals/9/MSC/PRG/PRG.E2-04.2010.11.04.Coordination_Study.pdf",
+   "quote": "For individual circuit breakers operating in series, optimum coordination is achieved if an open area exists between individual circuit breaker characteristics."
+  },
+  {
+   "n": 22,
+   "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+   "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+   "quote": "This more precise margin comprises a fixed time, covering circuit breaker fault interrupting time, relay overshoot time and a safety margin, plus a variable time that allows for relay and CT errors."
+  },
+  {
+   "n": 23,
+   "title": "INVERSE DEFINITE MINIMUM TIME RELAY COORDINATION IN RADIAL TRACTION SYSTEM — IAEME (IJEET)",
+   "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJEET/VOLUME_11_ISSUE_4/IJEET_11_04_018.pdf",
+   "quote": "Grading is initially carried out for the maximum fault level at the relaying point under consideration, but a check is also made that the required grading margin exists for all current levels between relay pick-up current and maximum fault level."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

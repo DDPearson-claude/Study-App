@@ -1,0 +1,46 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 5,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2] 'The swing test'), text",
+   "problem": "The test's steps leave out the kick that makes the loop swing. '2. Raise Kp a little, and watch.' does not say what to watch for, or what starts it moving. Explain part 2 and the practice both say 'change the setpoint a little'. Without it, a loop sitting still at Ku shows nothing. '3. Stop when the swings neither grow nor die away.' is a neither/nor turn a tired reader has to unpick.",
+   "fix": "text: 'How do you tune a loop when you know nothing about the plant? Test the loop itself.\\n1. Switch off I and D, so only P acts.\\n2. Raise Kp a little, make a small setpoint change, and watch.\\n3. Stop when the swings stay the same size.\\nThat gain is the [[critical gain]], Ku. The time from one peak to the next is the swing\\'s period, Tu.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4] 'Three settings from two readings'), text and foot",
+   "problem": "'The Ziegler–Nichols rule makes each one a fixed fraction:' does not say a fraction of what. This is also the screen where the factors 0.6, 2 and 8 first appear, and it does not call them a rule of thumb. That only comes at step 9. 'Integral time' and 'derivative time' arrive with no reason why a setting is a time at all.",
+   "fix": "text: 'What settings do Ku and Tu give you? The Ziegler–Nichols rule of thumb sets each one as a fixed fraction of Ku or Tu:\\n`Kp = 0.6 × Ku`, `Ti = Tu ÷ 2`, `Td = Tu ÷ 8`.\\nRead it out. Kp is six tenths of the critical gain. The [[integral time]], Ti, is half the swing\\'s period. The [[derivative time]], Td, is an eighth of it.'\nfoot: 'Some controllers ask for I and D as times, Ti and Td, in seconds. A shorter Ti means a stronger I. A longer Td means a stronger D.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7] 'The first tune'), text",
+   "problem": "'What does the first tune do?' uses a name the card has not given yet. Nothing on this screen ties 'the first tune' to the rule's settings, and the picture has no sliders to show them. The last sentence, 'The rule gives a first guess, not a finished tune.', also gives away the answer to the next step's question ('A good tune?'). Explain part 5, beside that question, states the answer again, so the question tests nothing.",
+   "fix": "text: 'What does the rule\\'s tune do? Its settings are Kp = 4.8, Ki = 2.4 per second and Kd = 2.4 s. Call it the first tune. The speed rises fast and overshoots by about 52%. It swings below, then above, each swing smaller. It stays within 5% of 1500 rpm from about 8 s.\\n\\nSome swing is expected from this rule.'\nRe-measure the step at 1440 px; it is 405 px now."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'A good tune?'), why and foot",
+   "problem": "In the why, 'it can unsettle a loop and make its value vary more' is vague. 'Its value' could be the loop's settings or the measured speed. The foot's 'After a load change' uses a term the card never explains. Explain part 5 explains it as a sudden extra drag.",
+   "fix": "why: 'Engineers still argue about it. Some call it a useful starting point, above all for a plant you know little about. Others say it is too swingy. It can unsettle a loop, so the measured value wanders more. Either way, it is a **first guess that you trim by hand**.'\nfoot: 'After a sudden extra load, the original rules aimed for each swing to be a quarter of the one before.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas tuner.js, mark labels (card steps 4 and 8)",
+   "problem": "Some mark labels are drawn under the curve. On step 4 after the answer, 'never settles: the swings grow' sits on the bottom of the graph, and the growing swings cut through it. On step 8, the rising curve and the overshoot arrow run through '5% band', and the curve clips the left edge of '52% over'.",
+   "fix": "Give every mark label a halo in the card's background colour (SVG paint-order=\"stroke\", stroke=\"var(--bg)\", stroke-width about 4, stroke-linejoin round), so a curve passing behind it never cuts the words. Place the '5% band' label at the right end of the band, under the setpoint label, where the curve is flat. Check steps 4 (after Why?) and 8 again on one sheet."
+  }
+ ],
+ "summary": "A strong lesson. Every figure on the picture checks out against its three-lag model: Ku = 8 and Tu = 4.0 s, the Ziegler–Nichols tune at 52% over and settling in 8.3 s, Ki halved giving 27%, the soft tune taking 19 s, and Kp 2 with Ki 1 /s giving 49%. I checked these with an independent simulation. The factors 0.6, 2 and 8 are cited, and the rule is taught as contested: a first guess to trim. The safety note on the swing test is right and plain: on some plants it is dangerous, so agree it with whoever runs the plant. The idea 'too hard and it swings past, too soft and it is slow' lands on step 1 and again on step 11. Worked steps are numbered with each line written out, the method is the simplest, and no triangle is misused. The rest is polish. The swing test leaves out the small setpoint change. Step 5 does not say what the factors are fractions of, or call them a rule of thumb. Step 8 gives away step 9's answer. Two labels are drawn under the curve. Heights are all under 650 px, the tallest being 629 px on step 2 after Why?."
+}

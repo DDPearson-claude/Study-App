@@ -1,0 +1,205 @@
+{
+  "iid": "i3",
+  "title": "Simulating before building",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the simulator's answer move away from yours when you change the model's load.",
+    "title": "Simulator against the hand check",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "On the left is the network. A 28 V charger with 0.5 Ω and a 24 V battery with 1 Ω both feed a 5 Ω load. They sit between a top rail and a bottom rail. The top rail is node A. The bottom rail is 0 V. Each source's + end is a node too.\n\nOn the right is the netlist the simulator reads. It has five lines, one for each part. Each line gives the part, its value and the two nodes it joins.\n\nBelow are two columns. The first is your hand answer for the circuit as drawn. Node A is at 25 V. The charger gives 6 A, the battery takes in 1 A and the load takes 5 A. The second column is the simulator's answer for the netlist.\n\nOn some steps a slider sets the load's value in the netlist. It goes from 1 Ω to 50 Ω in 1 Ω steps, and opens on 5 Ω, matching the drawing. Then both columns read 25 V. Move it, and the load's line in the netlist no longer matches the drawing. The simulator solves the netlist, so its answer moves. At 50 Ω it puts node A at 26.5 V. At 1 Ω it puts node A at 20 V. The hand column stays at 25 V, because the real load has not changed.\n\nOn one step a switch puts a short across the load in the model. Node A falls to almost 0 V. The charger drives about 56 A and the battery about 24 A. So about 80 A flows in the short.",
+    "ignores": "The model is ideal: fixed voltages behind fixed resistances, and wires with no resistance. A real charger controls its output, and a real battery's voltage rises as it charges. The 0.5 Ω and 1 Ω are picked to keep the sums round. A real battery has far less resistance inside it, so a real short would draw far more than 80 A. The simulator drawn here only solves this one network, and only its answers are shown. A real simulator takes any netlist.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Charger voltage, in volts",
+        "value": 28,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger's own and its leads' resistance, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Battery voltage, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Battery's own resistance, in ohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load as drawn, in ohms",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Node A, hand answer, in volts",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger current, in amps",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery charging current, in amps",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Load current, in amps",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Load value in the netlist, opening setting, in ohms",
+        "value": 5,
+        "kind": "control"
+      },
+      {
+        "label": "Load value slider, lowest, in ohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load value slider, highest, in ohms",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load value slider, step, in ohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Simulator's node A with a 50 Ω load, in volts",
+        "value": 26.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Simulator's node A with a 1 Ω load, in volts",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger current into the short, about, in amps",
+        "value": 56,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery current into the short, about, in amps",
+        "value": 24,
+        "kind": "computed"
+      },
+      {
+        "label": "Current in the short, about, in amps",
+        "value": 80,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A circuit simulator works out what a circuit will do before you build it. You describe the circuit. It turns your description into equations and solves them. So you can catch mistakes on screen, before they cost you on site. But it can only solve the circuit you describe.\n\n**1. What a simulator does**\nCould you try a circuit out before you build it? That is what a [[circuit simulator]] does. SPICE is one, a general-purpose simulator for electronic circuits. It predicts how a circuit behaves before it is built.[^1]\nYou describe the circuit as a [[netlist]]. That is a list of every part, its value and the two nodes it joins.\nThe simulator turns the netlist into a set of equations, then solves them.[^2] For a steady DC circuit, it finds the voltage at every node and the current in every branch.[^3] It can also follow a circuit through time, or across a range of frequencies.[^2]\nFor whole systems, engineers use tools such as Simulink. It lets you design and simulate a system before you move to hardware.[^4]\n\n**2. It does your nodal analysis for you**\nHow does it get its answers? The same way you would by hand. It does the same node analysis you do on paper, only by computer.[^5]\nRemember the 28 V charger and the 24 V battery feeding a 5 Ω load? The charger has 0.5 Ω in itself and its leads. The battery has 1 Ω.\nBy hand you balanced node A, the top rail. Each resistance became a conductance: 2 S, 1 S and 0.2 S. Then in equals out:\n2 × (28 − V_A) + 1 × (24 − V_A) = 0.2 × V_A.\nThe simulator writes a balance like that at every node. Then it solves them all together. A bigger network just means more equations for the computer.\n\n**3. Worked example: check the simulator by hand**\nDesigners check a design roughly by hand first, to see if it can work.[^6] Then they check the simulation against what the design must do.[^7] Here, solve node A by hand and compare.\n1. Write the balance. 2 × (28 − V_A) + 1 × (24 − V_A) = 0.2 × V_A.\n2. Multiply out. 56 − 2V_A + 24 − V_A = 0.2V_A.\n3. Collect like terms, as with any x. 80 = 3.2V_A.\n4. Divide by 3.2. V_A = 25 V.\n5. Work the currents. The charger gives 2 × (28 − 25) = 6 A. The battery takes in 1 × (25 − 24) = 1 A, so it is charging. The load takes 0.2 × 25 = 5 A.\n6. Compare. The simulator reports 25 V at node A, and the same three currents. They agree.\n\n**4. Why it catches mistakes early**\nWhy simulate if you can work it by hand? Because a model is quick to change. Change a value and run it again, far quicker than rebuilding. So you find errors early and avoid costly rework.[^8]\nIt also lets you try conditions that are hard to test on real kit.[^9] A fault is one.[^10] Put a short across the load in the model. It joins node A to the bottom rail, so node A falls to almost 0 V. The charger's 28 V now sits across its 0.5 Ω, so it drives 28 ÷ 0.5 = 56 A. The battery drives 24 ÷ 1 = 24 A. About 80 A flows in the short.\nThat 80 A comes from the model's 0.5 Ω and 1 Ω. A real battery usually has far less resistance inside it, so a real short would draw far more.\n\n**5. What a match tells you**\nThe simulator solves the equations built from your netlist.[^2] It cannot know what you meant. So a typing slip gives a wrong answer that looks just as sure.\nSay you type the load as 50 Ω, not 5 Ω. The simulator puts node A at 26.5 V. Your hand answer says 25 V. One of them is wrong, so find which before you trust either.\nA match means the model and your sums agree. The model is still only what you typed. A prototype still teaches practical things, like how easy the design is to make.[^11] And the real installation must still be proved by testing.\n\n**A simulator solves the model you give it, so check its answer by hand before you trust it.**"
+  },
+  "analogy": {
+    "text": "A sat-nav works out your route from its map, not from the road. If the map is right, the route is right. If the map shows a road that has since closed, it sends you there just as confidently. A circuit simulator is the same: it solves the netlist, not the circuit. Glancing at the road signs is your hand check.",
+    "breaks": "A sat-nav's map goes out of date as roads change. A model goes wrong in other ways: a wrong value, a wrong connection, or a part drawn too simply. And a sat-nav has to guess the traffic, while a simulator works its own model out precisely."
+  },
+  "practice": {
+    "text": "- Work a rough hand answer first, so you know roughly what to expect.[^6]\n- Draw the circuit and name every node. Pick one node as 0 V.\n- Write the netlist: each part, its value and the two nodes it joins. Check every line against the drawing.\n- Run the simulation. Compare it with your hand answer and with what the design must do.[^7]\n- If they disagree, find out why before you trust either. Check values, connections and units first.\n- Then try what you would never try on site, such as a short or a lost supply.\n- Keep the model with the calculation pack, so someone else can run it again.\n\n**Rules of thumb:** A simulator's answer is only as good as its netlist. If a result surprises you, suspect the netlist first. A match with your hand answer shows the model and your sums agree. The real circuit is still proved by testing it.\n\n**Worked example:** a 230 V supply feeds a heater through a cable. Say each core of the cable has 0.1 Ω, and the heater is 11.3 Ω. What voltage reaches the heater?\n1. Add the resistances. 0.1 + 0.1 + 11.3 = 11.5 Ω.\n2. Find the current. Use the VIR triangle: cover I, and V sits over R. I = 230 ÷ 11.5 = 20 A.\n3. Work the cable's drop. The two cores together have 0.2 Ω. Cover V: I and R sit side by side, so multiply. V = 20 × 0.2 = 4 V. So the heater gets 230 − 4 = 226 V.\n4. Write the netlist. Supply 230 V from node 1 to 0. Line core 0.1 Ω from node 1 to node 2. Heater 11.3 Ω from node 2 to node 3. Neutral core 0.1 Ω from node 3 to 0.\n5. Run it and compare. The simulator gives 226 V across the heater and 20 A. It agrees.\n6. Spot a slip. Say the line core was typed as 0.01 Ω. The simulator now shows a drop of about 2.2 V. Your hand answer says 4 V, so check the netlist line by line.\n\n**Common mistakes**\n- Trusting a result because a computer gave it. It solved what you typed.\n- Skipping the hand check. Without it, a slip looks just as sure as a right answer.\n- Leaving out a part that matters, such as a cable's resistance. The model then answers a different circuit.\n- Treating a match as proof of the built circuit. Testing on site still has to prove the real thing."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "SPICE | IEEE Technology Navigator",
+      "url": "https://technav.ieee.org/topic/spice",
+      "quote": "SPICE (Simulation Program with Integrated Circuit Emphasis) is a general-purpose analog electronic circuit simulator used to predict the behavior of circuits before they are physically built or fabricated."
+    },
+    {
+      "n": 2,
+      "title": "Circuit simulation | IEEE Technology Navigator",
+      "url": "http://technav.ieee.org/topic/circuit-simulation",
+      "quote": "A circuit simulator builds a system of equations from the topology and component models of a netlist, then solves those equations over time or frequency using iterative numerical solvers."
+    },
+    {
+      "n": 3,
+      "title": "Lab 02 - Introduction to SPICE Simulation",
+      "url": "https://pcb.mit.edu/labs/lab_02",
+      "quote": "DC Analysis is a steady-state simulation that determines all of the DC voltages and currents every node and branch, respectively, in the circuit."
+    },
+    {
+      "n": 4,
+      "title": "What Is Simulink? - MATLAB & Simulink",
+      "url": "https://www.mathworks.com/videos/simulink-overview-61216.html",
+      "quote": "With Simulink, you can design and simulate systems before moving to hardware"
+    },
+    {
+      "n": 5,
+      "title": "Lab 02 - Introduction to SPICE Simulation",
+      "url": "https://pcb.mit.edu/labs/lab_02",
+      "quote": "It mimics the circuit analysis you’d typically do by hand (e.g., node analysis, sinusoidal-steady-state) and does it through numerical calculations."
+    },
+    {
+      "n": 6,
+      "title": "This chapter introduces electronic circuit simulation using Spice - [1]",
+      "url": "https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html",
+      "quote": "By using approximate methods of analysis, designs can be configured and quickly analyzed by hand to determine if they have the potential for meeting the proposed specifications."
+    },
+    {
+      "n": 7,
+      "title": "This chapter introduces electronic circuit simulation using Spice - [1]",
+      "url": "https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html",
+      "quote": "The behavior of the design, as simulated by Spice, is checked against the required specifications."
+    },
+    {
+      "n": 8,
+      "title": "SPICE Simulation Overview - NI",
+      "url": "https://www.ni.com/en/shop/electronic-test-instrumentation/application-software-for-electronic-test-and-instrumentation-category/what-is-multisim/spice-simulation-fundamentals/spice-simulation-overview.html",
+      "quote": "By simulating your circuits, you can detect errors early in the process, and avoid costly and time consuming prototype reworking."
+    },
+    {
+      "n": 9,
+      "title": "Simscape Electrical - MATLAB",
+      "url": "https://www.mathworks.com/products/simscape-electrical.html",
+      "quote": "Verify system behavior under conditions that cannot be easily tested with hardware prototypes."
+    },
+    {
+      "n": 10,
+      "title": "Simscape Electrical - MATLAB",
+      "url": "https://www.mathworks.com/products/simscape-electrical.html",
+      "quote": "Minimize losses, equipment downtime, and costs by validating design under fault conditions."
+    },
+    {
+      "n": 11,
+      "title": "This chapter introduces electronic circuit simulation using Spice - [1]",
+      "url": "https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html",
+      "quote": "Prototype-building is somewhat time-consuming but produces practical experience from which to judge the manufacturability of the design."
+    }
+  ]
+}

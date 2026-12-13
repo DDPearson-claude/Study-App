@@ -1,0 +1,82 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 3,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 6 (STEPS[5] 'Why odd only?'), text; explain part 2",
+   "problem": "The why skips two links. 'A square wave's second half is its first half upside down. Half a fundamental cycle holds one and a half cycles of the 3rd. So the 3rd flips too.' It never says that every sine in the wave must flip for the sum to flip. It never says that a sine is upside down after one and a half cycles. Without those two steps 'So the 3rd flips too' does not follow, and a tired reader has to read it twice. The panel's part 2 has the same gap.",
+   "fix": "STEPS[5].text: 'Why only odd ones? A square wave\\'s second half is its first half upside down. So every sine in it must flip over halfway through too. Half a fundamental cycle holds one and a half cycles of the 3rd. After one and a half cycles, a sine is upside down. So the 3rd flips, and so does every odd harmonic.\\n\\nA 2nd harmonic fits one whole cycle into that half. It comes back the same way up. Now the dashed copy, the second half flipped, no longer matches.' Explain part 2: replace 'Half a cycle of the fundamental is one and a half cycles of the 3rd. So the 3rd ends up upside down too, and so does every odd harmonic.' with 'So every sine in it must flip over halfway through too. Half a cycle of the fundamental is one and a half cycles of the 3rd. After one and a half cycles, a sine is upside down. So the 3rd flips, and so does every odd harmonic.' Re-measure step 6 (404 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'A drive\\'s lumpy current'), text, read and foot",
+   "problem": "'a drive' is never named as a variable speed drive. The 60 Hz is used with no reason until step 3's footnote. A UK electrician expects 50 Hz.",
+   "fix": "In text and read, replace 'What does a drive\\'s supply current look like?' with 'What does a variable speed drive\\'s supply current look like?'. foot: 'Example values on a 60 Hz supply, as on many ships: 20 A, with 4 A of 5th and 3 A of 7th, all RMS.' (This keeps ships to a line about drives, and 60 Hz as \"many ships\".)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1] 'Sines add up'), text",
+   "problem": "'the fundamental' is named, not explained. The card's absolute 'Any wave that repeats … is a sum of smooth sines' (step 1) leaves out the steady DC level that the panel adds for a wave not centred on zero.",
+   "fix": "Replace 'Here a 50 Hz sine, the fundamental, has a 150 Hz sine added at a third of its size.' with 'Here a 50 Hz sine has a 150 Hz sine added at a third of its size. The fundamental is the sine at the wave\\'s own frequency, here 50 Hz.' End the second paragraph with 'A wave not centred on zero also needs a steady DC level.' Re-measure (353 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (STEPS[3] 'Odd harmonics build a square'), text and read",
+   "problem": "Steps 2 to 8 switch from the drive to a square wave with no electrical home, and the card never says so (CLAUDE.md: say plainly where a topic is general). 'The fundamental peaks at 4 ÷ π, about 1.27.' is a bare number: 1.27 of what, and why?",
+   "fix": "Start the text and read with 'A square wave is the classic example. It is general maths, chosen because its harmonics follow one simple rule.' Replace 'The fundamental peaks at 4 ÷ π, about 1.27.' with 'To fit a square 1 high, the fundamental peaks a little higher: 4 ÷ π, about 1.27.' Re-measure (410 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6] 'THD: how far from a sine'), text; canvas/harmonic.js THD work line",
+   "problem": "'Each harmonic heats a resistor as if it were alone.' reads twice. The card never says the sizes are shares of the fundamental, taken as 1. So the canvas line 'THD = √(0.333² + 0.2² + 0.143²) = 41.4%' seems to skip the '÷ the fundamental' of the rule just stated. The line jumps straight to 41.4%, not worked as steps. It also leaves a wide gap between '=' and '41.4%' that looks broken.",
+   "fix": "Replace 'Each harmonic heats a resistor as if it were alone. Heat goes with current squared, so the squares add.' with 'Each harmonic heats a resistor just as it would on its own, and the heats add. Heat goes with current squared, so the squares add.' and add at the end 'Here each size is a share of the fundamental, taken as 1.' In the canvas, write the line as 'THD = √(0.333² + 0.2² + 0.143²) ÷ 1 = √0.171 = 41.4%' (on step 8: '… + 0.111²) ÷ 1 = ?'), with the value straight after '='."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'Why a drive bends its current'), text and foot",
+   "problem": "The opening question (why is a heater's current smooth?) is never answered. Step 10's foot then uses 'non-linear load', a word the card never explains. 'which holds near the supply's peak' leaves out what it holds. The foot's 'six-pulse drive' is not explained.",
+   "fix": "First paragraph: 'Why is a drive\\'s current lumpy, when a heater\\'s is a smooth sine? A heater\\'s resistance stays put, so its current follows the voltage. A drive is a [[non-linear load]]: its current does not follow the voltage. Its front end turns AC into DC. Diodes charge a capacitor, which holds its voltage near the supply\\'s peak.' foot: 'A six-pulse drive, with six diodes on a three-phase supply, makes the 5th, 7th, 11th, 13th and higher harmonics.' Re-measure (404 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9] 'Bent current bends the voltage'), text",
+   "problem": "'The supply's reactance rises with frequency. At the 5th it is about 5 times bigger.' dangles. The card said 'impedance' and never links it to reactance. It never says what the bigger reactance does. The VIR triangle is named but not used the CLAUDE.md way. 'V = I × Z' is plain text and wraps across two lines on the sheet. 'the generator, transformer and cables' should be generator or transformer, as the panel says.",
+   "fix": "text: 'Why should the other loads care? This lumpy current flows back through the generator or transformer, and the cables. Each has impedance. Cover V on the VIR triangle, with Z in R\\'s place. I and Z sit side by side, so multiply: `V = I × Z`. So each harmonic current makes its own voltage drop.\\n\\nMost of the supply\\'s impedance is the reactance of its windings. Reactance rises with frequency, so at the 5th it is about 5 times bigger. Those drops bend the voltage every other load sees.' Re-measure (430 px now)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 12 (STEPS[11] 'Put it together'), text and read",
+   "problem": "'The harmonics add like the sides of a right-angled triangle' does not say which sides. The picture puts the 5th and the 7th as the two short sides and their total as the long side.",
+   "fix": "Replace 'The harmonics add like the sides of a right-angled triangle.' with 'The 5th and the 7th are the two short sides of a right-angled triangle. Together they make the long side.' Re-measure: this step is 644 px now, so if it passes 650, shorten the second paragraph to 'THD is the harmonics\\' RMS over the fundamental\\'s, as a percentage.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.brief",
+   "problem": "Stale. It promises 'the THD climbing from 0% to 41.4%, as you add the odd harmonics up to the 7th'. No step shows THD while the Highest harmonic slider moves: step 4 has the slider and no THD, and the THD steps have no slider.",
+   "fix": "'The one thing you should see is the sum squaring up as you add the odd harmonics, each smaller than the last.'"
+  },
+  {
+   "severity": "polish",
+   "where": "interactive.whatAmILookingAt",
+   "problem": "Stale. It says the THD line shows 0%, 33.3%, 38.9%, 41.4%, 42.9% and 45.0% as harmonics are added. On the card the line shows only at the 7th (41.4%) and at the 9th (a ? until he answers 42.9%).",
+   "fix": "Replace the sentences from 'With only the fundamental it is a pure sine' to 'and up to the 15th 45.0%.' with 'On the first THD step it works up to the 7th: 41.4%. On the next it adds the 9th, and shows a ? until you answer: 42.9%.'"
+  },
+  {
+   "severity": "polish",
+   "where": "explain parts 3, 4 and 5",
+   "problem": "Three sentences narrate where a point comes from ('Textbooks add …'), against 'Explain in your own words'. Module precedent (circuit-analysis i4 and i5 edits) states the point instead.",
+   "fix": "Part 3: replace 'Textbooks add that each harmonic heats a resistor as if it were alone.' with 'Each harmonic heats a resistor just as it would on its own, and the heats add.' Part 4: delete 'Textbooks add how that bends the current.' Part 5: replace 'Textbooks add that a supply\\'s impedance is mostly the reactance of its windings.' with 'A supply\\'s impedance is mostly the reactance of its windings.'"
+  }
+ ],
+ "summary": "A clear, well-pictured lesson. The canvas earns its place: the sum squares up as odd harmonics are added; the flipped dashed copy shows the 2nd harmonic breaking the match; the pulses sketch shows the diode conducting only near the peaks; the right-angle picture shows 4 A and 3 A making 5 A. The numbers are right: 7 × 50 = 350 Hz; the 9th is 1 ÷ 9 = 11.1%; THD up to the 9th is √0.1838 = 42.9% (42.8% accepted, from squares rounded to three places, and the 0.05 tolerance takes 42.86 to 42.94); the drive's √(36 + 16) ÷ 20 A = 36.1% divides by the 20 A fundamental, with a slip for the 21.3 A total (33.9%). The 7th's slider stops at 6 A. Ships appear only in step 3's foot ('Many ships run at 60 Hz') and step 10's foot about drives. No answer is given away: the key, bars, THD line, hypotenuse and harmonics-together bar all show ? while asked, and no slider or THD readout comes before its question. No question is worked in the panel part beside it. Every card is under 650 px (tallest 649 px, step 5 after Why?; step 12 is 644 px). No formula triangle is drawn on a product or power; THD is a rule. One blocking gap: 'Why odd only?' skips that every sine must flip for the sum to flip, and that a sine is upside down after one and a half cycles. Polish: the unexplained 60 Hz and 'drive' on step 1; the undefined 'fundamental'; the square wave never said to be general maths; the bare 1.27; the heat sentence; the unexplained 'non-linear'; the dangling 5-times reactance; a stale brief and whatAmILookingAt; 'Textbooks add' in the panel."
+}

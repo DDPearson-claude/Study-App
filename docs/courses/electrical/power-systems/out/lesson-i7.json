@@ -1,0 +1,505 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-13T00:04:35.932Z",
+ "startedAt": "2026-12-13T00:04:35.932Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i7",
+  "title": "Earthing systems: what the first fault does",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the fault current fall to a small leak when you switch to IT.",
+   "title": "Where the earth fault current goes",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Next. Every value is an example. Nothing here shows how any ship or boat is wired.\n\nOn the left is a 440 V three-phase supply, drawn with all its conductors. The source sits at the top left, with its star point. The lines L1, L2 and L3 run right, with N and PE where the system has them. Two motors hang below in earthed metal frames, frame 1 and frame 2. Each is fed through its own breaker, which is an RCD in TT. The ground runs along the bottom.\n\nA switch sets the earthing. In TN-S the star point is earthed, and a separate protective conductor, PE, runs back to it. In TN-C-S neutral and earth share one conductor, PEN, as far as the origin, then split. In TT the frames go to their own electrode, so the way back is through the ground. In IT the star point has no link to earth. An insulation monitoring device, IMD, sits between it and earth. The frames are still bonded together and earthed. Each line's stray capacitance to earth is drawn as one small capacitor at its far end.\n\nPut an earth fault on L1 at frame 1, and the path of the fault current lights up, with arrows running round it. On the right a readout gives the fault current. In TN-S and TN-C-S it is the voltage to earth ÷ the loop it flows round: 254 V round a 0.5 Ω loop gives 508 A, and the breaker disconnects it. In TT the loop through the ground is 50 Ω, so about 5 A flows, and the RCD disconnects it. In IT only a small leak flows, through the stray capacitance of the healthy lines. Nothing trips, and the IMD alarms.\n\nIn IT the readout also shows each line's voltage to earth. Before a fault each line sits at 254 V. A first fault drops L1 to 0 V and lifts L2 and L3 to 440 V, the line voltage. A note says the insulation must take 440 V.\n\nOn later steps a second fault goes on L2 at frame 2. It closes a loop from L2 through the metalwork to L1, driven by the 440 V line voltage. The readout gives that current, I = V ÷ R: 440 ÷ 0.5 = 880 A. A 63 A type C breaker trips at once above 10 × 63 = 630 A, so it trips at once. While that current flows, the voltages to earth are not shown. On two steps a small VIR triangle sits under the current, with I covered. A slider sets the second loop's impedance. Above about 0.7 Ω the current falls under 630 A, and the breaker no longer trips at once.",
+   "ignores": "The stray capacitance is drawn as one small capacitor per line. Real capacitance is spread along every cable and winding, and it grows with the size of the system. It is taken as the same on each line. So before a fault, each line sits at its phase voltage from earth. The faults are solid, with no resistance of their own. A real fault often has some, and that changes the voltages. TT's path through the ground is one fixed resistance, though real soil changes with the weather. Only one supply and one or two circuits are shown. Earthing the star point through a high resistance is not drawn. On a second fault both breakers carry the current. The picture opens only frame 2’s.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Example supply line voltage, in volts",
+     "value": 440,
+     "kind": "assumed"
+    },
+    {
+     "label": "Square root of 3",
+     "value": 1.732,
+     "kind": "constant"
+    },
+    {
+     "label": "Each line to earth before a fault, in volts",
+     "value": 254,
+     "kind": "computed"
+    },
+    {
+     "label": "Faulted line to earth, in volts",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Healthy lines to earth after a first fault, in volts",
+     "value": 440,
+     "kind": "computed"
+    },
+    {
+     "label": "TN-S example loop impedance, in ohms",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "TN-S example fault current, in amps",
+     "value": 508,
+     "kind": "computed"
+    },
+    {
+     "label": "TT example loop impedance through the ground, in ohms",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "TT example fault current, in amps",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Second-fault loop impedance, in ohms",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Second-fault current, in amps",
+     "value": 880,
+     "kind": "computed"
+    },
+    {
+     "label": "Example breaker rating, in amps",
+     "value": 63,
+     "kind": "assumed"
+    },
+    {
+     "label": "Type C instant trip, times rated current",
+     "value": 10,
+     "kind": "constant"
+    },
+    {
+     "label": "Type C instant trip current for 63 A, in amps",
+     "value": 630,
+     "kind": "computed"
+    },
+    {
+     "label": "Now-you loop impedance, in ohms",
+     "value": 0.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now-you second-fault current, in amps",
+     "value": 1100,
+     "kind": "computed"
+    },
+    {
+     "label": "Card example: second-fault loop in the now-you, in ohms",
+     "value": 0.55,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card example: second-fault current for 0.55 ohms, in amps",
+     "value": 800,
+     "kind": "computed"
+    },
+    {
+     "label": "Longest second loop that still trips at once, in ohms",
+     "value": 0.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Second-loop slider range, in ohms",
+     "value": "0.1 to 2",
+     "kind": "assumed"
+    },
+    {
+     "label": "Second-fault current at 1 ohm, in amps",
+     "value": 440,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "How a supply is earthed decides what the first earth fault does. In TN and TT systems, the fault current has a way back to the source, so the protection trips. In an IT system, the source is not tied straight to earth. A first fault passes only a small leak, so the supply runs on. A second fault on another phase is a short circuit, and that one trips.\n\n**1. TN-S, TN-C-S and TT: a quick recap**\nWhere does earth fault current go to get back to the source? You know these three from your BS 7671 work. The letters stand for earth, neutral, separate, combined and isolated.[^1]\nIn TN-S, a separate protective conductor runs all the way back to the source.[^2] In TN-C-S, neutral and earth share one conductor for part of the way.[^3] Either way, the fault current returns along metal. It is large, so a fuse or breaker disconnects it in time.[^4]\nIn TT, your own earth electrode takes the fault current into the ground.[^5] The way back is through the soil, so Ze is high and the current is small. So an RCD does the disconnecting.[^6]\nAll three disconnect at the first earth fault.\n\n**2. IT: why the first earth fault does not trip**\nWhat if the source is not tied straight to earth? That is an [[IT system]], I for isolated.[^1] The live conductors are kept apart from earth, or one point is earthed through an impedance.[^7] The metalwork is still bonded and earthed.[^8]\nTake a fully insulated supply, and say L1 touches an earthed frame. Current needs a metal path back to the source, and there is none.[^9] Every cable acts like a small capacitor to earth. Its conductor and the earthed metal near it are the plates. AC can pass through it. So the current can only leak back through the stray capacitance to earth of the healthy lines.[^10] Stray capacitance is small, so the leak is small.[^11] The overcurrent protection does not act, so the supply stays on.[^12]\nThe voltages do shift. L1 now sits at earth. So L2 and L3 sit at the full line voltage from earth, √3 times their usual value.[^13] This is for a solid fault, with no resistance of its own.\n\n**3. Insulation monitoring: knowing the first fault is there**\nIf nothing trips, how would you know about the fault? An [[insulation monitoring device]] tells you. It checks the insulation resistance to earth all the time. If that falls below a preset value, it raises the alarm.[^14]\nThis is what lets an IT system run on. BS 7671 needs no disconnection at an IT system's first fault. One condition: a device like this is permanently fitted, with an alarm you can see or hear.[^15] Classification rules for ships ask for one too.[^16]\nThe alarm is a call to act. Find the fault and clear it straight away.[^17]\n\n**4. The second fault on another phase: why it trips**\nSay the L1 fault is still there, and L2 faults to earth somewhere else. Current can now flow from L2 into the metalwork, along it to the L1 fault, and back up L1.\nThat is a short circuit from L2 to L1, through the metalwork.[^18] The line voltage drives it. With no resistance in the faults, only the cables and the metalwork hold it back. So a large current flows.[^19] The overcurrent protection now trips.[^20]\nA second fault on L1 itself would not do this. Both faults would sit at earth, so no current flows between them.\nSo find and clear the first fault before a second one comes along.[^17]\n\n**5. Worked example: a first fault, then a second**\nTake a 440 V three-phase IT supply, as an example. Say the stray capacitance is the same on each line, and both faults are solid.\n1. Find each line's voltage to earth. VP = VL ÷ √3 = 440 ÷ 1.732 = 254 V.\n2. Put a first fault on L1. L1 drops to 0 V from earth.\n3. Find the healthy lines' voltage. L2 and L3 now sit at the line voltage: 254 × √3 = 440 V from earth.\n4. Check the current. Only the small leak flows, so nothing trips. The monitor alarms.\n5. Put a second fault on L2. The loop is L2, the metalwork, then L1, driven by 440 V.\n6. Find the current with the VIR triangle. Say the loop is 0.5 Ω. Cover I: V over R, so divide. I = 440 ÷ 0.5 = 880 A.\n7. Compare it with the breaker. A 63 A Type C breaker trips at once above 10 × 63 = 630 A. 880 A is more, so it trips at once.\nNow you: the loop is 0.4 Ω. Answer: I = 440 ÷ 0.4 = 1100 A, so it trips at once.\n\n**6. Ships, and the argument over insulated supplies**\nMany ship power systems are insulated, or earthed through a high resistance. They keep running with one earth fault.[^21]\nWhich is better, an insulated neutral or an earthed one? Marine engineers have argued over it.[^22] An insulated neutral keeps the supply on at a first fault. But until that fault is cleared, the healthy lines sit at line voltage to earth. An earthed neutral lets the protection clear an earth fault quickly instead.[^4]\nChoosing insulation strong enough for the voltages that can appear is [[insulation coordination]].[^23] Where feeders stay on through an earth fault, classification rules for ships can ask for insulation rated for the line voltage.[^24]\n\n**TN and TT disconnect the first earth fault, while IT runs on until a second, on another phase, trips it.[^25]**"
+  },
+  "analogy": {
+   "text": "Think of a bird on a bare overhead line. Both its feet are on one wire, so there is no loop for current to flow round. It sits there unharmed. If its wing touches a second wire, it closes a loop, and current flows through it. In an IT system, the earthed metalwork is the bird. A first fault touches it to one line. A second fault, on another line, closes the loop.",
+   "breaks": "A bird passes almost no current. A first fault in an IT system passes a small leak through the cables' stray capacitance. A big system leaks more. The first fault also shifts the voltages: the other lines now sit at line voltage to earth. Nothing like that happens to the bird's wire."
+  },
+  "practice": {
+   "text": "**Safety first:** a first fault on an IT supply is not harmless, even though nothing trips. The healthy lines now sit at the full line voltage to earth.\n\n**When the insulation alarm sounds**\n- Treat it as a real earth fault. One line is now near earth, and the others are near line voltage to earth.\n- Read the insulation monitoring device, and note its reading and the time.\n- Find the faulty circuit and clear the fault straight away, following your site's procedure.\n- Until it is cleared, a second fault on another phase will be a short circuit.\n\n**Rules of thumb:** TN and TT disconnect at the first earth fault. IT runs on and raises an alarm. After a solid first fault in IT, the healthy lines' voltage to earth rises √3 times. A second fault on another phase is a line-to-line short through the metalwork.\n\n**Worked example:** take a 115 V three-phase IT supply. A first fault puts L3 to earth. Then L1 faults too, and the loop between the two faults is 0.25 Ω.\n1. Find each line's voltage to earth before the fault: 115 ÷ 1.732 = 66 V.\n2. After the first fault, L1 and L2 sit at the full 115 V line voltage to earth.\n3. Find the second-fault current with the VIR triangle: I = V ÷ R = 115 ÷ 0.25 = 460 A.\n4. Compare with the breaker. A 32 A Type C breaker trips at once above 10 × 32 = 320 A. 460 A is more, so it trips.\n\n**Common mistakes**\n- Thinking a first fault is harmless because nothing tripped. The healthy lines now sit at line voltage to earth.\n- Leaving the alarm for later. A second fault on another phase becomes a short circuit.\n- Mixing up TT and IT. In TT the source is earthed and your installation has its own electrode. In IT the source is not tied straight to earth.\n- Forgetting insulation coordination. During a first fault, the healthy lines sit at line voltage to earth, so phase-voltage insulation is not enough."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-it-fault"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "[PDF] EARTHING: YOUR QUESTIONS ANSWERED - IET Electrical",
+    "url": "https://electrical.theiet.org/media/1698/earthing-your-questions-answered.pdf",
+    "quote": "BS 7671 lists five types of earthing system: TN-S, TN-C-S, TT, TN-C, and IT. T = Earth (from the French word Terre) N = Neutral S = Separate C = Combined I = Isolated"
+   },
+   {
+    "n": 2,
+    "title": "Types of distribution systems for power supply — Bender",
+    "url": "https://www.bender.de/en/know-how/technology/it-system/types-of-distribution-systems-for-power-supply",
+    "quote": "TN-S: The protective earth conductor is separate throughout the system."
+   },
+   {
+    "n": 3,
+    "title": "Types of distribution systems for power supply — Bender",
+    "url": "https://www.bender.de/en/know-how/technology/it-system/types-of-distribution-systems-for-power-supply",
+    "quote": "TN-C-S: Neutral and protective functions are combined in a single conductor in a part of the system."
+   },
+   {
+    "n": 4,
+    "title": "Wiring Matters - your insight into BS 7671 — IET (IT systems in railways)",
+    "url": "https://electrical.theiet.org/media/1469/railway-systems_tm-granger.pdf",
+    "quote": "under earth fault conditions there is a large amount of fault current and thus the protective devices are able to disconnect faults within the times required by BS7671."
+   },
+   {
+    "n": 5,
+    "title": "[PDF] EARTHING: YOUR QUESTIONS ANSWERED - IET Electrical",
+    "url": "https://electrical.theiet.org/media/1698/earthing-your-questions-answered.pdf",
+    "quote": "With TT, the consumer must provide their own connection to earth, i.e. by installing a suitable earth electrode local to the installation."
+   },
+   {
+    "n": 6,
+    "title": "Wiring Matters - your insight into BS 7671 — IET (IT systems in railways)",
+    "url": "https://electrical.theiet.org/media/1469/railway-systems_tm-granger.pdf",
+    "quote": "The downside of a TT installation is the high external loop impedance (Ze) value, which results in a relatively low fault current and therefore requires an RCD at the source in order to effectively disconnect earth faults."
+   },
+   {
+    "n": 7,
+    "title": "Types of distribution systems for power supply — Bender",
+    "url": "https://www.bender.de/en/know-how/technology/it-system/types-of-distribution-systems-for-power-supply",
+    "quote": "In IT systems, all live conductors are isolated from earth or one point is connected to earth via an impedance."
+   },
+   {
+    "n": 8,
+    "title": "Characteristics of TT, TN and IT systems - Electrical Installation Guide",
+    "url": "https://www.electrical-installation.org/enwiki/Characteristics_of_TT,_TN_and_IT_systems",
+    "quote": "Interconnection and earthing of exposed conductive parts + Indication of the first fault by an insulation monitoring device (IMD)"
+   },
+   {
+    "n": 9,
+    "title": "Wiring Matters - your insight into BS 7671 — IET (IT systems in railways)",
+    "url": "https://electrical.theiet.org/media/1469/railway-systems_tm-granger.pdf",
+    "quote": "With no connection to earth at the source, there is no return path for the earth fault current, and current is therefore limited by the capacitances previously mentioned."
+   },
+   {
+    "n": 10,
+    "title": "Ground Fault Detection and Insulation Monitoring — Norbert Doerry",
+    "url": "http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf",
+    "quote": "As indicated, the current through the fault is provided via the parasitic capacitances to ground of the unfaulted phases (phase B and C) of all three feeder cables."
+   },
+   {
+    "n": 11,
+    "title": "Types of distribution systems for power supply — Bender",
+    "url": "https://www.bender.de/en/know-how/technology/it-system/types-of-distribution-systems-for-power-supply",
+    "quote": "On the occurrence of an insulation fault, therefore, only a small leakage current, essentially caused by system leakage capacitances, can flow."
+   },
+   {
+    "n": 12,
+    "title": "Technical Application Papers No.12 Generalities on naval systems and installations on board — ABB",
+    "url": "https://library.e.abb.com/public/43090d051b114afd87e05001710be684/QT12_EN.pdf",
+    "quote": "In this way, a first fault with insulation loss does not represent a hazard and allows the system to be maintained in service without the intervention of the protection."
+   },
+   {
+    "n": 13,
+    "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+    "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+    "quote": "When a single phase-earthfault occurs, the healthy phase voltages rise by a factor of √ 3"
+   },
+   {
+    "n": 14,
+    "title": "Ground Fault Detection and Insulation Monitoring — Norbert Doerry",
+    "url": "http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf",
+    "quote": "Insulation monitoring devices estimate the resistance of the insulation for each phase; if the insulation resistance falls below a preset value, then the operator is notified."
+   },
+   {
+    "n": 15,
+    "title": "Wiring Matters - your insight into BS 7671 — IET (IT systems in railways)",
+    "url": "https://electrical.theiet.org/media/1469/railway-systems_tm-granger.pdf",
+    "quote": "BS 7671 gives no requirement to disconnect the supply under first earth fault conditions as long as one of the following is permanently installed and gives an audible and/or visual signal"
+   },
+   {
+    "n": 16,
+    "title": "Part VIII – Electrical Installations and Control Systems – July 2026 (MOR) — Polish Register of Shipping",
+    "url": "https://prs.pl/wp-content/uploads/mor_p8.pdf",
+    "quote": "a device capable of continuously monitoring the insulation level to earth and of giving an audible or visual indication of abnormally low insulation values shall be provided."
+   },
+   {
+    "n": 17,
+    "title": "TSPS Engineering Manual — Massachusetts Maritime Academy",
+    "url": "https://weh.maritime.edu/campus/tsps/manual/elecGen.html",
+    "quote": "Although a single ground fault on an ungrounded system does not cause an interruption in service, it is important that the fault be located and cleared immediately."
+   },
+   {
+    "n": 18,
+    "title": "TSPS Engineering Manual — Massachusetts Maritime Academy",
+    "url": "https://weh.maritime.edu/campus/tsps/manual/elecGen.html",
+    "quote": "If not remedied and a second ground fault occurs on any one of the other two phases, a short circuit current will result."
+   },
+   {
+    "n": 19,
+    "title": "Wiring Matters - your insight into BS 7671 — IET (IT systems in railways)",
+    "url": "https://electrical.theiet.org/media/1469/railway-systems_tm-granger.pdf",
+    "quote": "Whilst the system can happily operate with a single earth fault, should a second fault occur on the opposite phase to the first fault there is potential for significant current to flow"
+   },
+   {
+    "n": 20,
+    "title": "Characteristics of TT, TN and IT systems - Electrical Installation Guide",
+    "url": "https://www.electrical-installation.org/enwiki/Characteristics_of_TT,_TN_and_IT_systems",
+    "quote": "Interruption for the second fault using overcurrent protection (circuit-breakers or fuses)"
+   },
+   {
+    "n": 21,
+    "title": "Ground Fault Detection and Insulation Monitoring — Norbert Doerry",
+    "url": "http://doerry.org/norbert/MarineElectricalPowerSystems/documents/D_000053/20261015%20Ground%20Fault%20Detection%20and%20Insulation%20Monitoring.pdf",
+    "quote": "Many shipboard power systems employ either ungrounded or high resistance grounded power distribution system; they can continue normal operation with a single ground fault."
+   },
+   {
+    "n": 22,
+    "title": "[PDF] A 3 3 kV ELECTRICAL SYSTEM FOR LARGE CONTAINER SHIPS — IMarEST",
+    "url": "https://library.imarest.org/record/2054/files/2081.pdf",
+    "quote": "It is not within the scope of this paper to re-open the debate of insulated v. earthed neutral systems."
+   },
+   {
+    "n": 23,
+    "title": "Insulation Coordination and Voltage Transients for Industrial Electrical Power Systems — IEEE",
+    "url": "https://site.ieee.org/sas-pesias/files/2020/02/InsulationCoordination.pdf",
+    "quote": "The selection of the insulation strength of equipment in relation to the voltages, which can appear on the system for which equipment is intended and taking into account the service environment and the characteristics of the available protective devices."
+   },
+   {
+    "n": 24,
+    "title": "Part VIII – Electrical Installations and Control Systems – July 2026 (MOR) — Polish Register of Shipping",
+    "url": "https://prs.pl/wp-content/uploads/mor_p8.pdf",
+    "quote": "In high impedance earthed systems, where outgoing feeders will not be isolated in case of an earth fault, the insulation of the equipment is to be designed for the phase to phase voltage."
+   },
+   {
+    "n": 25,
+    "title": "Overcurrent Protection for Phase and Earthfaults — Schneider Electric Network Protection & Automation Guide",
+    "url": "https://www.se.com/ww/en/tools/npag-online-re14y/pdf/C1-Overcurrent_Protection_for_Phase_and_Earthfaults.pdf",
+    "quote": "While system operation is unaffected for this condition, the occurrence of a second earthfault allows substantial currents to flow."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: earthing -->\n<style>\n/* The earthing canvas's drawing roles: every colour is a kit role, so dark mode follows. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .th { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .let { font-size: 19px; font-weight: 700; fill: var(--k-accent2); }\n#scene .q { font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .bus { stroke: var(--k-ink); stroke-width: 6; stroke-linecap: butt; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .coil { fill: none; stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .plate { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: butt; }\n#scene .node { fill: var(--k-ink); }\n#scene .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .sine { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }\n#scene .xfc { fill: none; stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .blade { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }\n#scene .cross { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .flash { fill: var(--k-warn); stroke: var(--k-bg); stroke-width: 1.2; stroke-linejoin: round; }\n#scene .chev { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }\n#scene .chev2 { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n#scene .arr { fill: var(--k-accent2); }\n#scene .arr2 { fill: var(--k-accent); }\n#scene .lamp { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; }\n#scene .glow { fill: var(--k-fill2); }\n#scene .lampx { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }\n#scene .brk { fill: none; stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .barbox { fill: none; stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .bar { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }\n#scene .bar2 { fill: var(--k-fill3); stroke: var(--k-accent); stroke-width: 1.5; }\n#scene .tick { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 4 3; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; fill: none; }\n#scene .panel { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1.2; }\n#scene .hit { fill: transparent; stroke: none; cursor: pointer; }\n#scene .hitl { fill: none; stroke: transparent; stroke-width: 20; cursor: pointer; }\n#scene .lost { stroke: var(--k-warn); stroke-width: 3; stroke-linecap: round; }\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .tlet { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .cover { fill: var(--k-accent2); }\n#scene .trule { font-size: 18px; font-weight: 700; fill: var(--k-accent2); }\n#scene .ring { fill: none; stroke: var(--k-line); stroke-width: 1.4; }\n#scene .ref { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 3 4; }\n#scene .ph1 { stroke: var(--k-cat1); fill: var(--k-cat1); }\n#scene .ph2 { stroke: var(--k-cat2); fill: var(--k-cat2); }\n#scene .ph3 { stroke: var(--k-cat3); fill: var(--k-cat3); }\n#scene .pt1 { font-size: 16px; font-weight: 700; fill: var(--k-cat1); }\n#scene .pt2 { font-size: 16px; font-weight: 700; fill: var(--k-cat2); }\n#scene .pt3 { font-size: 16px; font-weight: 700; fill: var(--k-cat3); }\n#scene .hop { fill: none; stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .zone { fill: none; stroke: var(--k-accent2); stroke-width: 1.8; stroke-dasharray: 6 4; }\n#scene .relay { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2; }\n#scene .relay.hot { stroke: var(--k-warn); stroke-width: 2.6; }\n#scene .rlet { font-size: 16px; font-weight: 800; fill: var(--k-accent2); }\n#scene .ct { fill: none; stroke: var(--k-accent2); stroke-width: 2; }\n#scene .sig { fill: none; stroke: var(--k-accent2); stroke-width: 1.4; }\n#scene .trip { fill: none; stroke: var(--k-accent2); stroke-width: 1.4; stroke-dasharray: 4 3; }\n#scene .prog { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1; }\n#scene .progf { fill: var(--k-accent2); }\n#scene .tag { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .tag.bad { fill: var(--k-warn); stroke: var(--k-warn); }\n#scene .tagt { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tagt.bad { fill: var(--k-bg); }\n#scene .gridl { stroke: var(--k-line); stroke-width: 1; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }\n#scene .cA { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linejoin: round; }\n#scene .cB { fill: none; stroke: var(--k-accent); stroke-width: 3; stroke-linejoin: round; }\n#scene .dA { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .dB { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 2; }\n#scene .fline { stroke: var(--k-warn); stroke-width: 1.8; stroke-dasharray: 6 4; }\n#scene .runner { fill: var(--k-warn); }\n#scene .gapb { fill: none; stroke: var(--k-ink); stroke-width: 1.8; }\n#scene .gapb.bad { stroke: var(--k-warn); }\n#scene .why { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; cursor: pointer; }\n#scene .note { fill: var(--k-panel); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .contact { fill: var(--k-strong); stroke: var(--k-ink); stroke-width: 1.6; }\n#scene .arc { fill: none; stroke: var(--k-amber-line); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }\n#scene .arcglow { fill: var(--k-fill2); }\n#scene .plateS { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }\n#scene .shell { fill: none; stroke: var(--k-strong); stroke-width: 2; }\n#scene .vap { fill: var(--k-muted); }\n#scene .gas { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n#scene .wave { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .earth { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }\n#scene .path { fill: none; stroke: var(--k-accent2); stroke-width: 9; stroke-opacity: 0.16; stroke-linejoin: round; stroke-linecap: round; }\n#scene .frame { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-dasharray: none; }\n#scene .ground { stroke: var(--k-strong); stroke-width: 2.4; }\n#scene .hatch { stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .imd { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2; }\n#scene .imd.alarm { fill: var(--k-warn); stroke: var(--k-warn); }\n#scene .imdt { font-size: 16px; font-weight: 800; fill: var(--k-accent2); }\n#scene .imdt.alarm { fill: var(--k-bg); }\n#scene .big { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== Earthing: Module 15's earthing-systems canvas (Electrical power systems and distribution), lesson i7 =====\n   The supply drawn with all its conductors, an example only (never how any ship or boat is wired): a three-phase\n   source on the left with its star point, the lines L1, L2 and L3 (and N and PE where the system has them) running\n   right, and two loads in earthed metal frames hanging below, each fed through its own three-pole breaker (an RCD in\n   TT). The ground runs along the bottom. A switch sets the earthing:\n     TN-S    the star point earthed at the source; a separate PE runs back to it; each frame is on the PE.\n     TN-C-S  neutral and earth share one conductor (PEN) from the source to the origin, then split into N and PE.\n     TT      the star point earthed at the source; the frames go to their own electrode, so the way back is the soil.\n     IT      the star point has no link to earth (an insulation monitoring device, IMD, sits between it and earth);\n             the frames are bonded together and earthed; each line has its small stray capacitance to earth, drawn as\n             one capacitor at its far end.\n   Put an earth fault on L1 (frame 1): the path of the fault current lights up, navy arrows running round it, and\n   the panel gives the fault current: the voltage to earth ÷ the loop it flows round (VIR, I = V ÷ R). TN and TT\n   disconnect (TT by the RCD); IT passes only a small leak through the stray capacitance, nothing trips and the IMD\n   alarms. Each line's voltage to earth shows on the right: a first IT fault takes L1 to 0 V and lifts L2 and L3\n   to the line voltage. A second fault on L2 (frame 2) closes a loop from L2 through the metalwork to L1: the line\n   voltage over that loop, and the breaker trips at once when it is over the type C instant point (10 × In).\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file):\n     VL          the supply's line voltage in V (default 440: an example); each line to earth is VL ÷ √3 (254 V)\n     Zs          the TN loop impedance in Ω (default 0.5: 254 ÷ 0.5 = 508 A)\n     Ztt         the TT loop through the ground in Ω (default 50: about 5 A)\n     Z2          the second-fault loop in Ω (default 0.5: 440 ÷ 0.5 = 880 A); the 'Z2' slider's opening value\n     Z2range     {min, max, step} for the 'Z2' slider (default 0.1 to 2 Ω in 0.05 Ω steps)\n     In          the breakers' rating in A (default 63); k: the type C instant multiple (default 10: 630 A)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     sys         'TN-S' (default) | 'TN-C-S' | 'TT' | 'IT' on entering the step\n     controls    what Dan may use (default none): any of 'sys' (the earthing switch), 'fault' (the earth fault on L1),\n                 'second' (a second fault on L2: shown in IT with the first fault on), 'Z2' (the second loop's\n                 impedance slider). A control the open question is about is hidden until it is answered.\n     fault       true: the earth fault on L1 (frame 1) on entering the step\n     second      true: a second fault, on L2 (frame 2), on entering the step (IT only)\n     Z2          the second loop's impedance in Ω on entering the step (default LESSON.Z2)\n     meters      true: each line's voltage to earth in the panel (default true in IT, false otherwise). Never drawn\n                 while a second-fault current flows (L2 is then joined to the metalwork, so 440 V to earth is no\n                 longer true); it comes back once the breaker has opened.\n     insul       true: a note that the healthy lines' insulation must take the line voltage (IT, first fault)\n     tri         true: a small VIR triangle in the panel under the current, I covered (V on top, I and R side by\n                 side), with the rule I = V ÷ R and \"one over: divide\" below it\n     trip        false: hold the protection (nothing opens, no alarm): to show the path alone\n     ask         what the open question asks; its place shows \"?\" and nothing that gives it away shows. Any ask\n                 hides the verdict line ('disconnects', 'no trip', 'trips at once' and the instant point):\n                   'I' (the fault current: ?) | 'trip' (whether anything trips or alarms: the current shows ?,\n                   the path and arrows, the breakers, the IMD and the verdict wait) | 'V' (the voltages to earth)\n                   | 'path' (the fault current's path and arrows; the current shows ?, and the IMD shows no\n                   alarm or quiet label, so \"a leak\", \"no trip\" and \"alarm\" cannot rule options in or out)\n\n   CHANGES (fixes after review, i7 attempt 4):\n     - ask 'path' and 'trip' show the fault current as ? (it read \"a leak\" before); every ask hides the verdict.\n     - ask 'trip' also hides the path and arrows, so a second fault can be asked about with it drawn (its flash\n       shows at frame 2) and nothing round it gives the answer.\n     - ask 'path' leaves the IMD's alarm/quiet label off.\n     - the voltages-to-earth list is not drawn while a second-fault current flows (see meters).\n     - new key tri: the VIR triangle with I covered.\n     - On a second fault both breakers carry the current; the picture opens only frame 2's (the lesson's\n       interactive.ignores says so), which keeps the first fault, the IMD alarm and the voltages after it true.\n*/\nconst CANVAS = (function () {\n  var SQ3 = Math.sqrt(3);\n  var cfg, card, svg, anim, C = {};\n  var flow = 0, clock = 0, key = '';\n  var TRIP_AT = 1.4;   // display seconds the fault current flows before the protection opens (drawing pace only)\n\n  function strip(s) { return String(s).replace('-', '−'); }\n  function sig(v, n) { if (!isFinite(v)) return '—'; if (Math.abs(v) >= 999.5) return String(Math.round(v)); return strip(String(+(+v).toPrecision(n || 3))); }\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n\n  // ---- the model (pure) ----\n  function VP() { return cfg.VL / SQ3; }\n  // What a fault does: {I (A, or null for a small leak), trips, by, alarm, V: [L1, L2, L3 to earth]}\n  function outcome(sys, f1, f2, Z2) {\n    var vp = VP(), r = { I: null, trips: false, by: '', alarm: false, V: [vp, vp, vp], loop: null };\n    if (sys === 'IT') {\n      if (f1) { r.V = [0, cfg.VL, cfg.VL]; r.alarm = true; }\n      if (f1 && f2) { r.loop = Z2; r.I = cfg.VL / Z2; r.trips = r.I > cfg.k * cfg.In; r.by = r.trips ? 'at once' : 'not at once'; }\n      return r;\n    }\n    if (!f1) return r;\n    r.loop = sys === 'TT' ? cfg.Ztt : cfg.Zs;\n    r.I = vp / r.loop; r.trips = true; r.by = sys === 'TT' ? 'RCD' : 'breaker';\n    return r;\n  }\n\n  // ---- what the step shows ----\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function txt(g, x, y, cls, s, anchor) { return add(g, 'text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }, s); }\n  function askTag(g, x, y, w, text) {\n    add(g, 'rect', { class: 'askbox', x: r1(x), y: r1(y - 19), width: w, height: 26, rx: 6 });\n    add(g, 'text', { class: 'q', x: r1(x + w / 2), y: r1(y + 1), 'text-anchor': 'middle' }, text || '?');\n  }\n  function flash(g, x, y) { add(g, 'path', { class: 'flash', d: 'M' + (x + 3) + ' ' + (y - 22) + 'l-12 16h8l-9 15l17 -19h-8l9 -12z' }); }\n  function dot(g, x, y) { add(g, 'circle', { class: 'node', cx: x, cy: y, r: 3.6 }); }\n  function earth(g, x, y) {\n    add(g, 'line', { class: 'earth', x1: x - 10, y1: y, x2: x + 10, y2: y });\n    add(g, 'line', { class: 'earth', x1: x - 6, y1: y + 5, x2: x + 6, y2: y + 5 });\n    add(g, 'line', { class: 'earth', x1: x - 2, y1: y + 10, x2: x + 2, y2: y + 10 });\n  }\n  function chevron(g, x, y, ux, uy) {\n    var nx = -uy, ny = ux;\n    add(g, 'path', { class: 'chev', d: 'M' + r1(x - 5 * ux + 5 * nx) + ' ' + r1(y - 5 * uy + 5 * ny) + 'L' + r1(x + 4 * ux) + ' ' + r1(y + 4 * uy) + 'L' + r1(x - 5 * ux - 5 * nx) + ' ' + r1(y - 5 * uy - 5 * ny) });\n  }\n  function polyLen(pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }\n  function along(pts, s) {\n    for (var i = 1; i < pts.length; i++) {\n      var a = pts[i - 1], b = pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);\n      if (s <= L || i === pts.length - 1) { var t = K.clamp(s / L, 0, 1); return { x: a[0] + t * (b[0] - a[0]), y: a[1] + t * (b[1] - a[1]), ux: (b[0] - a[0]) / L, uy: (b[1] - a[1]) / L }; }\n      s -= L;\n    }\n    return { x: pts[0][0], y: pts[0][1], ux: 1, uy: 0 };\n  }\n  function pathOf(g, pts, gap, still) {   // the fault current's way round: a soft band, and arrows along it\n    add(g, 'path', { class: 'path', d: 'M' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join('L') });\n    var L = polyLen(pts), ph = still ? 0 : (flow * gap) % gap;\n    for (var s = 14 + ph; s < L - 8; s += gap) { var p = along(pts, s); chevron(g, p.x, p.y, p.ux, p.uy); }\n  }\n  // A breaker on a vertical drop at (x, y): gap 20, hinge below, × above; open: the blade lifts.\n  function breaker(g, x, y, open) {\n    var a = open ? 0.56 : 0, hy = y + 10;\n    add(g, 'line', { class: 'blade', x1: x, y1: hy, x2: r1(x + 20 * Math.sin(a)), y2: r1(hy - 20 * Math.cos(a)) });\n    add(g, 'line', { class: 'cross', x1: x - 4, y1: y - 14, x2: x + 4, y2: y - 6 });\n    add(g, 'line', { class: 'cross', x1: x - 4, y1: y - 6, x2: x + 4, y2: y - 14 });\n  }\n\n  // ---- the geometry ----\n  var SP = [70, 74], XL = 110, XE = 372, YL = [46, 74, 102], YN = 126, YPE = 150, YG = 330, YBR = 178, FY0 = 200, FY1 = 268, YBOND = 296;\n  var F1 = { x0: 150, x1: 240, drops: [165, 195, 225], pe: 150, bond: 228 }, F2 = { x0: 270, x1: 360, drops: [285, 315, 345], pe: 270, bond: 348 };\n\n  function draw() {\n    if (!svg) return;\n    var s = S(), ask = askOf(), sys = C.sys.get(), f1 = C.fault.get(), f2 = sys === 'IT' && f1 && C.second.get(), Z2 = C.Z2.get();\n    var o = outcome(sys, f1, f2, Z2), hold = s.trip === false || ask === 'trip' || ask === 'path' || ask === 'I';\n    var tripped = o.trips && !hold && clock >= TRIP_AT, alarm = o.alarm && s.trip !== false && ask !== 'trip' && ask !== 'path';\n    var open1 = tripped && sys !== 'IT', open2 = tripped && sys === 'IT';\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var back = add(svg, 'g', {}), g = add(svg, 'g', {});\n    var hasN = sys !== 'IT', hasPE = sys === 'TN-S' || sys === 'TN-C-S', split = 130;\n    // ---- the source: three windings from the star point ----\n    txt(g, 8, 22, 'tb', sig(cfg.VL) + ' V supply');\n    YL.forEach(function (y, i) {\n      add(g, 'line', { class: 'wire', x1: SP[0], y1: SP[1], x2: XL, y2: y });\n      add(g, 'line', { class: 'wire', x1: XL, y1: y, x2: sys === 'IT' ? XE + 6 : XE, y2: y });\n      txt(g, XL + 4, y - 6, 'tb', 'L' + (i + 1));\n    });\n    dot(g, SP[0], SP[1]);\n    if (hasN) {\n      add(g, 'path', { class: 'wire', d: 'M' + SP[0] + ' ' + SP[1] + 'V' + YN + 'H' + XE });\n      txt(g, sys === 'TN-C-S' ? 80 : XL + 4, YN - 6, 'tb', sys === 'TN-C-S' ? 'PEN' : 'N');\n      if (sys === 'TN-C-S') { txt(g, split + 6, YN - 6, 'tb', 'N'); dot(g, split, YN); }\n    }\n    if (sys === 'TN-S') { add(g, 'path', { class: 'wire', d: 'M' + SP[0] + ' ' + YN + 'V' + YPE + 'H' + XE }); dot(g, SP[0], YN); dot(g, SP[0], YPE); txt(g, XL + 4, YPE - 6, 'tb', 'PE'); }\n    if (sys === 'TN-C-S') { add(g, 'path', { class: 'wire', d: 'M' + split + ' ' + YN + 'V' + YPE + 'H' + XE }); txt(g, split + 6, YPE - 6, 'tb', 'PE'); txt(g, split - 4, YPE + 22, 'tm', 'origin', 'middle'); dot(g, SP[0], YN); }\n    // the source's own earth (TN and TT), or the IMD (IT)\n    if (sys !== 'IT') {\n      add(g, 'path', { class: 'wire', d: 'M' + SP[0] + ' ' + (sys === 'TN-S' ? YPE : YN) + 'V' + YG });\n    } else {\n      add(g, 'path', { class: 'wire', d: 'M' + SP[0] + ' ' + SP[1] + 'V' + 150 + 'M' + SP[0] + ' ' + 176 + 'V' + YG });\n      add(g, 'rect', { class: 'imd' + (alarm ? ' alarm' : ''), x: SP[0] - 26, y: 150, width: 52, height: 26, rx: 4 });\n      txt(g, SP[0], 169, 'imdt' + (alarm ? ' alarm' : ''), 'IMD', 'middle');\n      if (ask === 'trip') askTag(g, SP[0] + 32, 170, 40, '?');\n      else if (ask !== 'path') txt(g, SP[0] + 32, 169, alarm ? 'tw' : 'tm', alarm ? 'alarm' : 'quiet');\n      txt(g, 4, 62, 'tm', 'star point');\n    }\n    // ---- the ground ----\n    add(g, 'line', { class: 'ground', x1: 30, y1: YG, x2: sys === 'IT' ? 412 : XE, y2: YG });\n    for (var hx = 36; hx < (sys === 'IT' ? 412 : XE); hx += 14) add(g, 'line', { class: 'hatch', x1: hx, y1: YG, x2: hx - 8, y2: YG + 8 });\n    txt(g, 30, YG + 28, 'tm', 'ground');\n    // ---- the two loads ----\n    [[F1, open1, 1], [F2, open2, 2]].forEach(function (q) {\n      var F = q[0], open = q[1];\n      F.drops.forEach(function (x, i) {\n        dot(g, x, YL[i]);\n        add(g, 'path', { class: 'wire', d: 'M' + x + ' ' + YL[i] + 'V' + (YBR - 14) + 'M' + x + ' ' + (YBR + 10) + 'V' + FY0 });\n        breaker(g, x, YBR, open);\n      });\n      add(g, 'rect', { class: 'frame', x: F.x0, y: FY0, width: F.x1 - F.x0, height: FY1 - FY0, rx: 4 });\n      var mx = (F.x0 + F.x1) / 2;\n      add(g, 'circle', { class: 'src', cx: mx, cy: (FY0 + FY1) / 2 + 4, r: 17 });\n      txt(g, mx, (FY0 + FY1) / 2 + 10, 'tb', 'M', 'middle');\n      txt(g, F.x0, FY1 + 20, 'tm', 'frame ' + q[2]);\n      if (hasPE) { add(g, 'path', { class: 'wire', d: 'M' + F.pe + ' ' + FY0 + 'V' + YPE }); dot(g, F.pe, YPE); }\n    });\n    if (sys === 'TT') txt(g, F1.drops[2] + 8, YBR - 2, 'tm', 'RCD');\n    if (!hasPE) {   // TT and IT: the frames bonded together and to their own electrode\n      add(g, 'path', { class: 'wire', d: 'M' + F1.bond + ' ' + FY1 + 'V' + YBOND + 'H' + F2.bond + 'V' + FY1 + 'M' + F1.bond + ' ' + YBOND + 'V' + YG });\n      dot(g, F1.bond, YBOND);\n    }\n    // ---- IT: each line's stray capacitance to earth ----\n    if (sys === 'IT') {\n      YL.forEach(function (y) {\n        add(g, 'line', { class: 'plate', x1: XE + 6, y1: y - 8, x2: XE + 6, y2: y + 8 });\n        add(g, 'line', { class: 'plate', x1: XE + 13, y1: y - 8, x2: XE + 13, y2: y + 8 });\n        add(g, 'line', { class: 'wire', x1: XE + 13, y1: y, x2: 404, y2: y });\n      });\n      add(g, 'line', { class: 'wire', x1: 404, y1: YL[0], x2: 404, y2: YG });\n      txt(g, XE - 6, 22, 'tm', 'stray C', 'start');\n    }\n    // ---- the faults and the path round ----\n    var still = !!ask;\n    if (f1) flash(g, F1.drops[0] - 8, FY0 + 16);\n    if (f2) flash(g, F2.drops[1] - 8, FY0 + 16);\n    var showPath = f1 && ask !== 'path' && ask !== 'trip' && !tripped;\n    if (showPath) {\n      var a = F1.drops[0], b = F1.bond;\n      if (sys === 'TN-S') pathOf(back, [[XL, YL[0]], [a, YL[0]], [a, FY0 + 8], [F1.pe, FY0 + 8], [F1.pe, YPE], [SP[0], YPE], [SP[0], SP[1]], [XL, YL[0]]], 30, still);\n      if (sys === 'TN-C-S') pathOf(back, [[XL, YL[0]], [a, YL[0]], [a, FY0 + 8], [F1.pe, FY0 + 8], [F1.pe, YPE], [split, YPE], [split, YN], [SP[0], YN], [SP[0], SP[1]], [XL, YL[0]]], 30, still);\n      if (sys === 'TT') pathOf(back, [[XL, YL[0]], [a, YL[0]], [a, FY0 + 8], [b, FY0 + 8], [b, YG], [SP[0], YG], [SP[0], SP[1]], [XL, YL[0]]], 30, still);\n      if (sys === 'IT' && !f2) {   // a small leak back through the healthy lines' stray capacitance\n        pathOf(back, [[a, YL[0] + 4], [a, FY0 + 8], [b, FY0 + 8], [b, YG], [404, YG], [404, YL[1]], [XE + 13, YL[1]]], 60, still);\n        pathOf(back, [[404, YL[1]], [404, YL[2]], [XE + 13, YL[2]]], 60, still);\n      }\n      if (f2) pathOf(back, [[XL, YL[1]], [F2.drops[1], YL[1]], [F2.drops[1], FY0 + 8], [F2.bond, FY0 + 8], [F2.bond, YBOND], [b, YBOND], [b, FY0 + 8], [a, FY0 + 8], [a, YL[0]], [XL, YL[0]]], 30, still);\n    }\n    // ---- the panel: the fault current, what trips, each line to earth ----\n    var px = 422, py = 48;\n    if (f1) {\n      txt(g, px, py, 'ta', f2 ? 'second fault' : 'fault current'); py += 28;\n      if (ask === 'I' || ask === 'path' || ask === 'trip') askTag(g, px, py, 48, '?');\n      else txt(g, px, py, 'big', o.I == null ? 'a leak' : sys === 'TT' && !f2 ? 'about ' + sig(o.I, 1) + ' A' : sig(o.I) + ' A');\n      py += 26;\n      if (!ask && s.trip !== false) {\n        var v1 = o.I == null ? 'no trip' : o.trips ? (sys === 'TT' ? 'RCD trips' : sys === 'IT' ? 'trips at once' : 'disconnects') : 'no instant trip';\n        txt(g, px, py, o.trips ? 'tn' : 'tw', v1); py += 22;\n        if (sys === 'IT' && f2) { txt(g, px, py, 'tm', 'instant: ' + sig(cfg.k * cfg.In) + ' A'); py += 22; }\n      } else if (ask === 'trip') { askTag(g, px, py, 48, '?'); py += 22; }\n      py += 14;\n      if (s.tri) py = triangle(g, py);\n    }\n    var meters = (s.meters != null ? !!s.meters : sys === 'IT') && !(f2 && !tripped);\n    if (meters) {\n      txt(g, px, py, 'ta', 'to earth'); py += 26;\n      o.V.forEach(function (v, i) {\n        txt(g, px, py, 'tb', 'L' + (i + 1));\n        if (ask === 'V') askTag(g, px + 34, py, 48, '?');\n        else txt(g, px + 34, py, v > VP() * 1.01 ? 'tw' : 't', sig(v) + ' V');\n        py += 24;\n      });\n      if (s.insul && f1 && sys === 'IT' && ask !== 'V') { txt(g, px, py + 6, 'tm', 'insulation'); txt(g, px, py + 28, 'tm', 'must take'); txt(g, px, py + 50, 'tw', sig(cfg.VL) + ' V'); py += 60; }\n    }\n    var words = 'A ' + sig(cfg.VL) + ' V supply, ' + sys + ', drawn with all its conductors, and two loads in earthed frames.' +\n      (f1 ? ' An earth fault on L1 at frame 1' + (f2 ? ' and a second on L2 at frame 2' : '') + '.' : '') +\n      (tripped ? ' The protection has disconnected it.' : alarm ? ' The IMD alarms; nothing trips.' : '') +\n      (f1 && s.tri ? ' Under the current, the VIR triangle with I covered: I = V ÷ R.' : '');\n    svg.setAttribute('aria-label', words);\n    svg.setAttribute('viewBox', '0 0 560 ' + Math.ceil(Math.max(YG + 40, py)));\n  }\n\n  // The VIR triangle (CLAUDE.md: Ohm's law is always the VIR triangle), small, in the panel from y0; I covered.\n  function triangle(g, y0) {\n    var cx = 482, w = 104, h = 88, ty = y0 + 24, mid = ty + h * 0.52, bot = ty + h;\n    txt(g, cx, y0 + 6, 'ta', 'cover I', 'middle');\n    add(g, 'path', { class: 'tri', d: 'M' + cx + ' ' + ty + 'L' + (cx + w / 2) + ' ' + bot + 'L' + (cx - w / 2) + ' ' + bot + 'Z' });\n    add(g, 'line', { class: 'tri', x1: r1(cx - w * 0.27), y1: r1(mid), x2: r1(cx + w * 0.27), y2: r1(mid) });\n    add(g, 'line', { class: 'tri', x1: cx, y1: r1(mid), x2: cx, y2: bot });\n    txt(g, cx, mid - 8, 'tlet', 'V', 'middle');\n    add(g, 'rect', { class: 'cover', x: r1(cx - w * 0.2 - 13), y: r1(bot - 32), width: 26, height: 26, rx: 5 });\n    txt(g, cx + w * 0.2, bot - 10, 'tlet', 'R', 'middle');\n    txt(g, cx, bot + 28, 'trule', 'I = V ÷ R', 'middle');\n    txt(g, cx, bot + 50, 'tm', 'one over: divide', 'middle');\n    return bot + 64;\n  }\n\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), want = Array.isArray(s.controls) ? s.controls : [], sys = C.sys.get();\n    vis(C.sys, want.indexOf('sys') >= 0);\n    vis(C.fault, want.indexOf('fault') >= 0 && ask !== 'path');\n    vis(C.second, want.indexOf('second') >= 0 && sys === 'IT' && C.fault.get() && ask !== 'I' && ask !== 'trip');\n    vis(C.Z2, want.indexOf('Z2') >= 0 && sys === 'IT' && C.fault.get() && C.second.get() && ask !== 'I' && ask !== 'trip');\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = { VL: lesson.VL || 440, Zs: lesson.Zs || 0.5, Ztt: lesson.Ztt || 50, Z2: lesson.Z2 || 0.5, In: lesson.In || 63, k: lesson.k || 10, Z2range: deep({ min: 0.1, max: 2, step: 0.05 }, lesson.Z2range) };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 380', width: '100%', role: 'img', 'aria-label': 'A supply and its earthing' });\n    card.fig.appendChild(svg);\n    C.sys = K.choice({ id: 'sys', label: 'Earthing', options: ['TN-S', 'TN-C-S', 'TT', 'IT'], value: 'TN-S', into: card.controls });\n    C.fault = K.toggle({ id: 'fault', label: 'Earth fault on L1', value: false, into: card.controls });\n    C.second = K.toggle({ id: 'second', label: 'Second fault, on L2', value: false, into: card.controls });\n    C.Z2 = K.control({ id: 'Z2', label: 'Second loop', min: cfg.Z2range.min, max: cfg.Z2range.max, step: cfg.Z2range.step, value: cfg.Z2, unit: 'Ω', into: card.controls });\n    K.update(function () { arrange(); draw(); });\n    anim = K.anim({\n      button: false, autoplay: true, into: card.controls,\n      step: function (dt) {\n        var k2 = [C.sys.get(), C.fault.get(), C.second.get(), C.Z2.get(), card.index(), card.asking()].join('|');\n        if (k2 !== key) { key = k2; clock = 0; }\n        if (!card.asking()) { flow += dt * 0.9; clock += dt; }\n        draw();\n      },\n    });\n\n    // Known answers, worked by hand.\n    var at = function (sys, f1, f2, Z2) { return outcome(sys, f1, f2, Z2 != null ? Z2 : cfg.Z2); };\n    K.check('On 440 V each line is 440 ÷ 1.732 = 254 V to earth; an IT first fault takes L1 to 0 V and lifts L2 and L3 to 440 V (√3 times), and only alarms', function () {\n      var o = at('IT', true, false);\n      return K.near(VP(), 254.03, 0.01) && o.V[0] === 0 && K.near(o.V[1], 440, 1e-9) && K.near(o.V[1] / VP(), SQ3, 1e-9) && !o.trips && o.alarm && o.I === null;\n    });\n    K.check('TN-S: 254 V round a 0.5 Ω loop drives 508 A and disconnects; TT: round 50 Ω about 5 A, so the RCD does it', function () {\n      var tn = at('TN-S', true, false), tt = at('TT', true, false);\n      return K.near(tn.I, 508.1, 0.1) && tn.trips && K.near(tt.I, 5.08, 0.01) && tt.by === 'RCD';\n    });\n    K.check('IT second fault on another phase: 440 ÷ 0.5 = 880 A, over 10 × 63 = 630 A, trips at once; at 0.4 Ω it is 1100 A', function () {\n      var o = at('IT', true, true, 0.5), p = at('IT', true, true, 0.4);\n      return K.near(o.I, 880, 1e-9) && o.trips && K.near(cfg.k * cfg.In, 630, 1e-9) && K.near(p.I, 1100, 1e-9) && !at('IT', true, true, 1).trips;\n    });\n    K.check('No fault, no current: every line sits at its phase voltage to earth, in every system', function () {\n      return ['TN-S', 'TN-C-S', 'TT', 'IT'].every(function (sy) { var o = at(sy, false, false); return o.I === null && !o.trips && o.V.every(function (v) { return K.near(v, VP(), 1e-9); }); });\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.sys) return;\n    C.sys.set(state.sys || 'TN-S', true);\n    C.fault.set(!!state.fault, true);\n    C.second.set(!!state.second, true);\n    C.Z2.set(state.Z2 != null ? +state.Z2 : cfg.Z2, true);\n    clock = 0;\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: earthing\n// Lesson i7, earthing systems and what the first fault does. The canvas defaults are the lesson's example values:\n// a 440 V three-phase supply (254 V from each line to earth), a 0.5 Ω TN loop (508 A), a 50 Ω TT loop through the\n// ground (about 5 A), and a 0.5 Ω second-fault loop in IT (440 ÷ 0.5 = 880 A) against a 63 A type C breaker that\n// trips at once above 10 × 63 = 630 A. The panel's worked example is the 880 A loop; its now-you is 0.4 Ω (1100 A).\n// The card's own typed question uses a 0.55 Ω loop (440 ÷ 0.55 = 800 A). Every value is an example: nothing here\n// shows how any ship or boat is wired.\n// Attempt 4, fixes after review: step 2 predicts before part 2 (section 1) with the current shown as ?; step 5 shows\n// the second fault it asks about (section 3; part 4 has no step of its own); meters off while a second-fault current\n// flows (steps 5 to 8); the VIR triangle drawn on steps 6 and 7; the unsourced resistive-fault sentence dropped.\nconst STEPS = [\n  { name: 'Where does it go?', mode: 'explore', section: 1,\n    text: 'Where does earth fault current go to get back to the source? You know three systems from BS 7671. In TN-S and TN-C-S it runs back along metal. So it is large, 508 A here, and the breaker disconnects it.\\n\\nSwitch to TT. Now it runs back through the soil. It is small, about 5 A. That is too little to trip the breaker, so an RCD disconnects it.',\n    read: 'Where does earth fault current go to get back to the source? You know three systems from BS 7671. In TN-S and TN-C-S it runs back along metal. So it is large, 508 A here, and the breaker disconnects it.\\n\\nIn TT it runs back through the soil. It is small, about 5 A. That is too little to trip the breaker, so an RCD disconnects it.',\n    state: { sys: 'TN-S', fault: true, controls: ['sys', 'fault'] },\n    foot: 'Example values: 440 V, so 254 V from each line to earth; a 0.5 Ω loop in TN; 50 Ω through the soil in TT.' },\n\n  { name: 'Predict: no link to earth', mode: 'quiz', section: 1,\n    task: 'Now the star point has no link to earth: an [[IT system]], I for isolated. How does the L1 fault current get back?',\n    options: [\n      { label: 'Back through stray capacitance', right: true, why: 'There is no metal path back. So it leaks through the tiny capacitance between the healthy lines and earth.' },\n      { label: 'Along a protective conductor', why: 'IT has no conductor from the frames back to the star point. The frames are earthed, but the source is not. So there is no metal way back.' },\n      { label: 'Through the soil to the source', why: 'That is TT. Here the star point is not tied to earth. So the soil gives no way back to the source.' },\n      { label: 'No current flows at all', why: 'A little does flow. The healthy lines are linked to earth by their stray capacitance. So a small leak flows round.' },\n    ],\n    why: 'No metal leads back to the star point. But AC can pass through a capacitor. So a small current leaks back through the stray capacitance of L2 and L3.',\n    state: { sys: 'IT', fault: true, meters: false, ask: 'path' },\n    foot: 'Each line and the earthed metal near it act like a small capacitor.' },\n\n  { name: 'The voltages shift', mode: 'explore', section: 2,\n    text: 'So nothing trips, and the supply runs on. But the voltages shift. L1 now sits at earth, 0 V. L2 and L3 are each 440 V from L1. So they now sit 440 V from earth, not 254 V.\\n\\nTheir insulation must stand that. Switch the fault off and on to compare.',\n    read: 'So nothing trips, and the supply runs on. But the voltages shift. L1 now sits at earth, 0 V. L2 and L3 are each 440 V from L1. So they now sit 440 V from earth, not 254 V.\\n\\nTheir insulation must stand that.',\n    state: { sys: 'IT', fault: true, insul: true, controls: ['fault'] },\n    foot: '440 V is √3 times 254 V: 254 × 1.732 = 440 V.' },\n\n  { name: 'The insulation monitor', mode: 'explore', section: 3,\n    text: 'If nothing trips, how would you know? An [[insulation monitoring device]], or IMD, tells you. It checks the insulation to earth all the time. When that falls below a set value, the IMD raises the alarm.\\n\\nThe alarm is a call to act. Find the fault and clear it straight away.',\n    state: { sys: 'IT', fault: true, controls: ['fault'] },\n    foot: 'BS 7671 lets an IT system run on after a first fault if a monitor with an alarm is fitted.' },\n\n  { name: 'A second fault', mode: 'quiz', section: 3,\n    task: 'The L1 fault is still there. Now L2 faults to earth at frame 2. What happens?',\n    options: [\n      { label: 'A big current flows, and it trips', right: true, why: 'Both faults touch the same metalwork. So L2 and L1 are joined through metal: a short circuit between two lines.' },\n      { label: 'A small leak flows, and it alarms', why: 'The first fault already joins L1 to the metalwork. The second joins L2 to it too. So L2 and L1 are joined through metal, and a big current flows.' },\n      { label: 'Nothing flows: both sit at earth', why: 'That is true only for a second fault on L1 itself. L2 now sits 440 V from earth. Joining it to earth joins it to L1, so current flows.' },\n    ],\n    why: 'The L1 fault joins L1 to the metalwork. The L2 fault joins L2 to it too. So current flows from L2, along the metalwork, to the L1 fault, and back up L1. The line voltage drives it, so a big current flows and the breaker trips.',\n    state: { sys: 'IT', fault: true, second: true, meters: false, ask: 'trip', controls: ['second'] },\n    foot: 'Both faults are solid, with no resistance of their own.' },\n\n  { name: 'Worked example: 880 A', mode: 'explore', section: 5,\n    text: 'How big is the current? Use the VIR triangle and cover I. V sits over R, so divide.\\n1. The loop runs L2 to L1, so V = 440 V, the line voltage.\\n2. Say the loop R = 0.5 Ω. I = V ÷ R = 440 ÷ 0.5.\\n3. I = **880 A**.\\nA 63 A type C breaker trips at once above 10 × 63 = 630 A. 880 A is more, so it trips at once.',\n    state: { sys: 'IT', fault: true, second: true, meters: false, tri: true, controls: ['second'] },\n    foot: 'The 0.5 Ω loop and the 63 A type C breaker are example values.' },\n\n  { name: 'Now you: a 0.55 Ω loop', mode: 'quiz', section: 5,\n    task: 'Now you: the second-fault loop is 0.55 Ω. What current flows round it?',\n    answer: { value: 800, unit: 'A', decimals: 0, slips: [\n      { value: 462, why: 'That uses 254 V, one line to earth. The loop runs from L2 to L1, so the line voltage drives it: 440 V.' },\n      { value: 242, why: 'That multiplies 440 by 0.55. Cover I on the triangle: V sits over R, so divide.' },\n      { value: 880, why: 'That is the 0.5 Ω loop. This loop is longer, 0.55 Ω, so a little less current flows.' },\n    ] },\n    hint: 'Cover I on the VIR triangle: I = V ÷ R, with V the 440 V line voltage.',\n    why: '1. Cover I: `I = V ÷ R`.\\n2. Put in the numbers: I = 440 ÷ 0.55.\\n3. I = **800 A**.\\nThat is over 630 A, so the breaker still trips at once.',\n    state: { sys: 'IT', fault: true, second: true, Z2: 0.55, meters: false, tri: true, ask: 'I' },\n    foot: '0.55 Ω is an example loop.' },\n\n  { name: 'A longer loop', mode: 'explore', section: 5,\n    text: 'What sets the size of the current? With solid faults, only the cables and the metalwork hold it back. A longer loop passes less current.\\n\\nSlide the loop. Above about 0.7 Ω, the current falls under 630 A. Then this breaker no longer trips at once. Its slower overload part must clear the fault, which takes longer. So keep the loop short, as you do with Zs.',\n    read: 'What sets the size of the current? With solid faults, only the cables and the metalwork hold it back. A longer loop passes less current.\\n\\nAbove about 0.7 Ω, the current falls under 630 A. Then this breaker no longer trips at once. Its slower overload part must clear the fault, which takes longer. So keep the loop short, as you do with Zs.',\n    still: { Z2: 1 },\n    state: { sys: 'IT', fault: true, second: true, meters: false, controls: ['Z2'] },\n    foot: '440 ÷ 630 = 0.7 Ω, the longest loop that still trips this breaker at once.' },\n\n  { name: 'Insulated or earthed?', mode: 'synthesise', section: 6,\n    text: 'Many ship power systems are insulated. Others are earthed through a high resistance, which also keeps a first fault small. Which is better? Marine engineers have argued over it.\\n\\nAn insulated system keeps the supply on at a first fault. But the healthy lines sit at 440 V to earth until it is cleared. An earthed one clears the fault quickly, but that circuit loses its supply. Switch between IT and TN-S to compare.',\n    read: 'Many ship power systems are insulated. Others are earthed through a high resistance, which also keeps a first fault small. Which is better? Marine engineers have argued over it.\\n\\nAn insulated system keeps the supply on at a first fault. But the healthy lines sit at 440 V to earth until it is cleared. An earthed one clears the fault quickly, but that circuit loses its supply.',\n    state: { sys: 'IT', fault: true, meters: true, controls: ['sys'] },\n    foot: 'Where feeders stay on through an earth fault, classification rules for ships can ask for line-voltage insulation.' },\n\n  { name: 'Last one: left for a week', mode: 'quiz', section: 6,\n    task: 'A first fault has put L1 to earth on this 440 V IT supply. Nobody clears it for a week. Which is true?',\n    options: [\n      { label: 'L2 and L3 sit at 440 V to earth', right: true, why: 'L1 sits at earth, so the healthy lines sit a full line voltage from earth. Their insulation takes that all week.' },\n      { label: 'Every line sits at 254 V to earth', why: 'That was before the fault. L1 is now at earth, 0 V. L2 and L3 are 440 V from L1, so they sit 440 V from earth.' },\n      { label: 'The breaker has tripped', why: 'A first fault in IT passes only a small leak. Nothing trips, and the supply runs on. The IMD alarms instead.' },\n      { label: 'A second fault on L1 would trip', why: 'Both faults would sit at earth, so no current flows between them. Only a fault on another line makes a short circuit.' },\n    ],\n    why: 'L1 sits at earth, so L2 and L3 sit at **440 V** to earth all week. A fault on either now makes a short circuit to L1. That is why the alarm means act now.',\n    state: { sys: 'IT', fault: true, ask: 'V' },\n    foot: 'A 440 V IT supply, as an example, with a solid fault.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Where the earth fault current goes",
+  "brief": "The one thing you should see is the fault current fall to a small leak when you switch to IT.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "On 440 V each line is 440 ÷ 1.732 = 254 V to earth; an IT first fault takes L1 to 0 V and lifts L2 and L3 to 440 V (√3 times), and only alarms",
+     "ok": true
+    },
+    {
+     "label": "TN-S: 254 V round a 0.5 Ω loop drives 508 A and disconnects; TT: round 50 Ω about 5 A, so the RCD does it",
+     "ok": true
+    },
+    {
+     "label": "IT second fault on another phase: 440 ÷ 0.5 = 880 A, over 10 × 63 = 630 A, trips at once; at 0.4 Ω it is 1100 A",
+     "ok": true
+    },
+    {
+     "label": "No fault, no current: every line sits at its phase voltage to earth, in every system",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "sys",
+    "fault",
+    "second",
+    "Z2"
+   ],
+   "readouts": [],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "steps": [
+      "Where does it go?",
+      "Predict: no link to earth",
+      "The voltages shift",
+      "The insulation monitor",
+      "A second fault",
+      "Worked example: 880 A",
+      "Now you: a 0.55 Ω loop",
+      "A longer loop",
+      "Insulated or earthed?",
+      "Last one: left for a week"
+     ],
+     "value": 0
+    },
+    {
+     "id": "sys",
+     "kind": "choice",
+     "label": "Earthing",
+     "options": [
+      "TN-S",
+      "TN-C-S",
+      "TT",
+      "IT"
+     ],
+     "labels": [
+      "TN-S",
+      "TN-C-S",
+      "TT",
+      "IT"
+     ],
+     "value": "TN-S",
+     "index": 0,
+     "shown": true
+    },
+    {
+     "id": "fault",
+     "kind": "toggle",
+     "label": "Earth fault on L1",
+     "options": [
+      false,
+      true
+     ],
+     "value": true,
+     "shown": true
+    },
+    {
+     "id": "second",
+     "kind": "toggle",
+     "label": "Second fault, on L2",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "Z2",
+     "kind": "control",
+     "label": "Second loop",
+     "min": 0.1,
+     "max": 2,
+     "step": 0.05,
+     "log": false,
+     "value": 0.5,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc7",
+     "answer": 800,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 4
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-13T00:04:35.932Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "'A fault with some resistance shifts them less' is false: with a resistive fault on an insulated supply one healthy line can go slightly above line voltage. IT 'not tied to earth at all' clashes with [^7]'s impedance earthing; 'The condition' implies BS 7671's only one."
+   },
+   {
+    "path": "interactive.ignores",
+    "problem": "'A real fault often has some, which shifts the voltages less' is false for one healthy line: a resistive fault on an insulated supply can lift it a little above line voltage."
+   },
+   {
+    "path": "practice.text",
+    "problem": "'A first fault does not make an IT supply safe' reads as if a fault could make it safe; the √3 rise and 'at earth' hold only for a fault with no resistance; and 'the source is not tied to earth' misses IT supplies earthed through an impedance."
+   }
+  ],
+  "notes": [
+   {
+    "path": "explain.text",
+    "problem": "Checked: 440/1.732 = 254 V; 254 x √3 = 440 V; 440/0.5 = 880 A > 630 A (10 x 63 A, Type C); 440/0.4 = 1100 A. VIR triangle has three single values. Practice: 115/1.732 = 66 V, 115/0.25 = 460 A > 320 A. Readout 254/0.5 = 508 A and 254/50 = 5.08, 'about 5 A', are worded as 'say' values."
+   },
+   {
+    "path": "explain.text",
+    "problem": "Insulated v. earthed neutral: kept as 'simplified', not contested. One quote names the debate and no two named holders back the sides, so the rule gives 'simplified'. Framing honest: a debate is said to exist, each side's consequence is given, no verdict, and ships are only as Doerry says."
+   },
+   {
+    "path": "explain.text",
+    "problem": "New sources checked in context in the tool files: 157 (IET, BS 7671 first-fault rule), 158 (healthy phases rise √3), 159 (second fault, substantial current), 160 (leak via healthy phases' capacitance), 163 (IMD and earthed metalwork in IT) and 153-156, 161, 162 (i6) support what they back."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

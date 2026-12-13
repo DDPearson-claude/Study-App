@@ -1,0 +1,129 @@
+{
+  "ok": false,
+  "reachChecked": true,
+  "problems": [
+    "Text cut off: SVG labels \"time ?\" and \"Motor_2\" are printed over each other (at step = step 10, and 2 more settings)"
+  ],
+  "report": {
+    "ok": false,
+    "errors": [],
+    "overflow": false,
+    "clipped": [
+      "SVG labels \"time ?\" and \"Motor_2\" are printed over each other (at step = step 10, and 2 more settings)"
+    ],
+    "checks": [
+      {
+        "label": "At rest Motor_Run = 1 AND (0 OR 0) = 0; press Start: 1 AND (1 OR 0) = 1; release it: 1 AND (0 OR 1) = 1, the seal-in holds",
+        "ok": true
+      },
+      {
+        "label": "Press Stop: 0 AND (0 OR 1) = 0, the coil drops; release Stop: 1 AND (0 OR 0) = 0, no restart; Start held with Stop pressed: 0 AND (1 OR 1) = 0, Stop wins",
+        "ok": true
+      },
+      {
+        "label": "A press reaches the table only at the read stage, and the contactor only at the write stage",
+        "ok": true
+      },
+      {
+        "label": "The on-delay timer: its output turns on 5 s after its rung goes true; dropped at 3 s, it resets and keeps none of the time",
+        "ok": true
+      },
+      {
+        "label": "The E-stop drops the contactor at once, hard-wired, and once reset the motor stays off",
+        "ok": true
+      },
+      {
+        "label": "On a 0 to 10 bar transmitter, 4 mA reads 0 bar, 12 mA reads (12 − 4) × 10 ÷ 16 = 5 bar, 16 mA reads 7.5 bar and 20 mA 10 bar",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "mA"
+    ],
+    "readouts": [],
+    "outputs": [
+      "bar"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "One scan",
+          "Pressed after the read",
+          "Reading a rung",
+          "The seal-in",
+          "The E-stop",
+          "After the E-stop",
+          "Worked: scan by scan",
+          "Now you: Start again",
+          "The on-delay timer",
+          "Stopped, then started",
+          "The measurement comes in",
+          "Last one: a change mid-scan"
+        ],
+        "value": 0
+      },
+      {
+        "id": "mA",
+        "kind": "control",
+        "label": "Transmitter current",
+        "min": 4,
+        "max": 20,
+        "step": 0.5,
+        "log": false,
+        "value": 12,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Press Start",
+      "Press Stop",
+      "Next stage",
+      "Press E-stop",
+      "Run the scan"
+    ],
+    "answers": [
+      {
+        "id": "kc10",
+        "answer": 11,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc12",
+        "answer": 2.5,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": false
+      },
+      {
+        "width": 800,
+        "ok": false
+      },
+      {
+        "width": 1040,
+        "ok": false
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

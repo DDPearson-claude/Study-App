@@ -1,0 +1,82 @@
+{
+  "scores": {
+    "ideaLands": 5,
+    "whyComplete": 4,
+    "canvasShowsCause": 5,
+    "tradeComparisonHonest": 5,
+    "nothingInvented": 4,
+    "readsAsPleasure": 4,
+    "brokenDownClaudeWay": 4,
+    "blueprint": 4,
+    "plainWords": 4
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card step 3",
+      "problem": "The chain of cause skips its key link. It goes from 'That charge flows in through the wire' straight to 'The rule: i = C × dv/dt'. It never says that current is charge each second. The explanation's part 2 has the link, but the card does not. 'On 470 µF:' is also clipped.",
+      "fix": "text, first paragraph: 'Why does a capacitor's current follow the slope? Each extra volt needs more charge, as Q = CV says. That charge flows in through the wire. Current is charge each second. So the current is C times the volts gained each second.' Then 'The rule: `i = C × dv/dt`. The current equals the capacitance times the voltage's slope. On a 470 µF capacitor:' (the card is 575 px tall, and the left column has room)"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 4",
+      "problem": "'What sets a coil's voltage? How fast its current changes.' This gives the answer with no why. It is not tied to the kickback rule he knows, which is the link the explanation's part 3 uses.",
+      "fix": "'What sets a coil's voltage? How fast its current changes. You know the kickback rule, e = L × ΔI ÷ Δt. Shrink Δt to an instant: `v = L × di/dt`, read \"d i by d t\". The voltage equals the inductance times the current's slope.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 4",
+      "problem": "The footnote 'A diode lets the current die away gently' sits beside a 0.5 H coil on the mains. A diode across an AC coil would conduct every half cycle. It only suits a DC coil. As written, it reads as a rule for any coil.",
+      "fix": "foot: 'Switching a coil off makes di/dt huge: thousands of volts can spark across the contacts. On a DC coil, a diode across it lets the current die away gently.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 2",
+      "problem": "A readout is labelled 'Secant's rise ÷ run', but neither the card nor the explanation ever says what a secant is.",
+      "fix": "text: 'Draw a straight line through the dot and a second point. That line is a [[secant]].' Or rename the readout in canvas/slope.js to 'Line through both points: rise ÷ run'."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 5",
+      "problem": "The task tells him to 'Plot the tangent's slope below', which he cannot do while the controls are held. The options say 'before the mains', not 'before the mains peaks'.",
+      "fix": "task: 'Picture the tangent's slope plotted below, at every instant of the mains. When does that wave of slopes peak?' Option labels: 'A quarter cycle before the mains peaks' / 'At the same instant as the mains peaks' / 'A quarter cycle after the mains peaks'."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 9",
+      "problem": "The card uses 'ω × peak' as the steepest slope but never states it as a rule. It first appears as a step label here. The explanation states it in part 5, with no line of why.",
+      "fix": "Line 1: '1. Find the steepest slope. The rule: a sine's steepest slope is ω × its peak. dv/dt = 314 × 325 = 102,000 V/s.' In step 6, end the text with: 'Its peak is ω × the sine's peak, with ω = 2πf.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 10",
+      "problem": "In the task 'Now you: a 20 µF capacitor sits across the same mains, an example value.', the words 'an example value' are tacked on mid-sentence. The footnote already says it.",
+      "fix": "task: 'Now you. Say a 20 µF capacitor sits across the same mains. The steepest slope is still 102,000 V/s. What current flows in as the voltage crosses zero?'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 11",
+      "problem": "'So reactance comes straight from the slope.' is an abstract summary that a tired reader would have to read twice.",
+      "fix": "'The two agree. So the reactance rule, XC = 1 ÷ ωC, is the slope rule in another form.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 12",
+      "problem": "'On 230 V at 60 Hz, as on many ships' ties 'many ships' to the 230 V as well. Only the 60 Hz is backed as 'many ships'.",
+      "fix": "task: 'Say the same 230 V comes at 60 Hz, as many ships use. How does the 10 µF capacitor's peak current change?'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 6",
+      "problem": "On the mains graph at 0 ms, the 'tangent' label overlaps the 'steepest' mark. On later steps it sits on the tangent line itself. The sheet shows this on steps 5, 6, 9 and 11.",
+      "fix": "In canvas/slope.js, place the tangent label above and right of the line's end, clear of the 'steepest' mark."
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 6",
+      "problem": "The closing line before the summary is 22 words and figurative: 'So a coil or capacitor answers each sine wave in a drive's lumpy current with a sine wave of the same frequency.'",
+      "fix": "'So a coil or capacitor turns each sine wave in a drive's current into another sine wave. The new wave has the same frequency.'"
+    }
+  ],
+  "summary": "The best of the three. The slope is built from rise over run, then from a secant closing onto the tangent. The lower graph draws the slope wave a quarter cycle ahead. CIVIL then falls straight out of i = C × dv/dt and v = L × di/dt, and both rules are read out in words and used as plain rules, never triangles. Step 5 asks him to predict before step 6 teaches. Everything is real electrical work: a charging capacitor, a mains capacitor, a coil and contactor kickback, and 60 Hz 'as many ships use'. 115 V appears only across two lines, in the practice tab. All figures check: 120 V/s, 56 mA, 325 V peak, about 102,000 V/s, 1.02 A peak and 0.72 A RMS, 318 Ω, 2.07 A, 650 A/s, 2.04 A, 1.22 A at 60 Hz, and the practice tab's 1.23 A. The piston analogy and its 'breaks' are honest and exact. One blocking point: step 3's chain skips 'current is charge each second'. Polish: tie the coil step to the kickback rule, make the diode footnote DC only, explain the 'secant' readout, state 'steepest slope = ω × peak' as a rule, and fix wording in steps 5, 10, 11 and 12. All cards are within 650 px; the tallest is step 12 at 627 px after Why?. 'card step N' means 'Step N of 12' on screen."
+}

@@ -1,0 +1,349 @@
+{
+  "iid": "i5",
+  "title": "Designing for reliability",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the feed's power loss falling to six tenths when you step up from 6 to 10 mm².",
+    "title": "Failures, spares and lost watts",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "The picture has three views, one after another.\n\nFirst, a row of 40 power supplies, each running day and night. An MTBF slider sets their mean time between failures. It runs from 50,000 to 500,000 hours, and opens at 200,000. A readout gives the failures to expect in a year. It is the total running hours, 40 × 8,760, divided by the MTBF. At 200,000 hours it reads 1.75. A second readout turns the MTBF into years, by dividing by 8,760. At 200,000 hours it reads 22.8 years. A label under it says this is not a lifetime.\n\nNext, a board fed by two paths, each with its own cable and breaker. A Fail switch breaks one path. The load stays on, because the other path carries it. On some steps both paths run through one shared switch. Fail that switch, and the load goes off. That shared switch is a single point of failure.\n\nLast, the workshop's 30 m three-phase feed, with its three line cores drawn side by side. Each carries 25 A. A Cable size switch picks 6, 10 or 16 mm². A readout gives the power lost in the three cores. It works 3 × I² × R, with each core's R from ρ × L ÷ A. At 6 mm² it reads 161 W. At 10 mm² it reads 97 W, six tenths as much. At 16 mm² it reads 60 W. A bar below shows what the loss costs over 40 years, at 2,000 hours a year and 25p a kWh. It reads £3,220 at 6 mm² and £1,940 at 10 mm².",
+    "ignores": "The supplies are identical and all run day and night. Real kit runs for different hours, in different heat, and that changes how often it fails. The expected failures are an average: some years see none, others more. The feed's resistance is worked at 20 °C. A loaded cable runs warmer, so its loss is a little higher. The bigger cable runs cooler, so the saving is a little bigger than shown. The current is held steady at 25 A. A real workshop's current rises and falls, and the loss follows the square of the current. Energy prices change over 40 years, and the bar ignores that.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Power supplies in the example",
+        "value": 40,
+        "kind": "assumed"
+      },
+      {
+        "label": "MTBF, example, in hours",
+        "value": 200000,
+        "kind": "assumed"
+      },
+      {
+        "label": "MTBF slider, lowest, in hours",
+        "value": 50000,
+        "kind": "assumed"
+      },
+      {
+        "label": "MTBF slider, highest, in hours",
+        "value": 500000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Hours in a day",
+        "value": 24,
+        "kind": "constant"
+      },
+      {
+        "label": "Days in a year",
+        "value": 365,
+        "kind": "constant"
+      },
+      {
+        "label": "Hours in a year",
+        "value": 8760,
+        "kind": "computed"
+      },
+      {
+        "label": "Total running hours a year, 40 units",
+        "value": 350400,
+        "kind": "computed"
+      },
+      {
+        "label": "Failures to expect a year",
+        "value": 1.75,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: power supplies",
+        "value": 80,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: failures to expect a year",
+        "value": 3.5,
+        "kind": "computed"
+      },
+      {
+        "label": "MTBF of 200,000 hours, in years",
+        "value": 22.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Feed length, example, in metres",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Current in each line, example, in amps",
+        "value": 25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Cores carrying current, balanced three-phase",
+        "value": 3,
+        "kind": "constant"
+      },
+      {
+        "label": "Copper resistivity, in ohm mm² per metre",
+        "value": 0.0172,
+        "kind": "constant"
+      },
+      {
+        "label": "Smaller cable size, in mm²",
+        "value": 6,
+        "kind": "assumed"
+      },
+      {
+        "label": "Bigger cable size, in mm²",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Largest size on the switch, in mm²",
+        "value": 16,
+        "kind": "assumed"
+      },
+      {
+        "label": "Resistance of one 6 mm² core, in ohms",
+        "value": 0.086,
+        "kind": "computed"
+      },
+      {
+        "label": "Current squared, in amps squared",
+        "value": 625,
+        "kind": "computed"
+      },
+      {
+        "label": "Loss in three 6 mm² cores, in watts (about 161)",
+        "value": 161.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Area ratio, 6 ÷ 10",
+        "value": 0.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Loss in three 10 mm² cores, in watts",
+        "value": 97,
+        "kind": "computed"
+      },
+      {
+        "label": "Power saved by 10 mm², in watts",
+        "value": 64,
+        "kind": "computed"
+      },
+      {
+        "label": "Running hours a year, example",
+        "value": 2000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Energy saved a year, in kWh",
+        "value": 128,
+        "kind": "computed"
+      },
+      {
+        "label": "Price of energy, example, in pounds per kWh",
+        "value": 0.25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Money saved a year, in pounds",
+        "value": 32,
+        "kind": "computed"
+      },
+      {
+        "label": "Typical life of an underground power cable, in years",
+        "value": 40,
+        "kind": "constant",
+        "source": 14
+      },
+      {
+        "label": "Money saved over 40 years, in pounds",
+        "value": 1280,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: LED drivers",
+        "value": 60,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: hours each ran last year",
+        "value": 4000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: drivers that failed",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: MTBF from the records, in hours",
+        "value": 80000,
+        "kind": "computed"
+      },
+      {
+        "label": "Loss in three 16 mm² cores, in watts",
+        "value": 60,
+        "kind": "computed"
+      },
+      {
+        "label": "Loss cost over 40 years at 6 mm², in pounds",
+        "value": 3220,
+        "kind": "computed"
+      },
+      {
+        "label": "Loss cost over 40 years at 10 mm², in pounds",
+        "value": 1940,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A design can pass every check and still let you down. Parts fail, and someone has to fix them. Every cable also wastes a little energy, every hour, for years. So failures, repairs and running costs are design inputs too.\n\n**1. Reliability and MTBF, in plain words**\nWill a board keep a workshop running all year? Nobody can promise that. You can only say how likely it is. Reliability is that chance: the chance an item does its job for a stated time, in stated conditions.[^1] Change the time or the conditions, and the chance changes.\nData sheets often give an [[MTBF]] instead, the mean time between failures. It is the average time a product runs before a failure.[^2] It is a statistical average, so it describes many units, not one.[^3]\nSo read an MTBF of 200,000 hours as \"one failure for every 200,000 hours of running, added up across all the units\". The rule to remember: failures expected = total running hours ÷ MTBF.\n\n**2. How many failures a year?**\nSay a building has 40 power supplies, each with an MTBF of 200,000 hours. Running day and night, how many fail in a year?\n1. Find the hours in a year: 24 × 365 = 8,760 hours.\n2. Find the total running hours: 40 × 8,760 = 350,400 hours.\n3. Divide by the MTBF: failures = 350,400 ÷ 200,000.\n4. Work it out: failures = 1.75 a year.\nSo expect about two a year, and keep a spare on the shelf.\nNow, 200,000 ÷ 8,760 = 22.8 years. Does each supply last 22.8 years? No. Reading MTBF as a service life is a common mistake.[^4] Forty supplies add up running hours forty times as fast as one. So failures come every year.\nNow you: 80 supplies. You should get 3.5 a year.\n\n**3. Redundancy: a second path**\nWhat keeps a load running when a part fails? With one path, the load needs the cable, the breaker and the contactor all working. Any one failure stops it.\nAdd a second path beside the first, and one can cover for the other.[^5] That is [[redundancy]]. Remember the duty and standby pumps? One does the job, and the other covers a failure.\nN is the number of paths the load needs. One spare path makes it N+1. You can then switch one path off for maintenance while the other runs.[^6] But the two paths must not share a weak point, such as one switch. A part whose failure stops everything is a single point of failure. An N+1 check shows them up.[^7]\n\n**4. Maintainability: easy to put right**\nWhen something does fail, how fast can you fix it? [[Maintainability]] is how easily and quickly an item can be kept working, or brought back to work.[^9] You decide most of it when you design.\nA good design can be maintained with little interruption and little protective kit.[^10] That means room to reach the kit and an isolator for each part you might work on. It also means clear labels, and spares you can get. Simpler systems usually cost less to maintain and cause fewer mistakes.[^11]\nTake the workshop's compressor. A local isolator beside it lets you work on it safely. The lights and sockets stay on while you do.\n\n**5. The energy a cable wastes**\nWhy pick a cable bigger than the sums need? Every cable wastes some energy as heat. That is the I²R loss: current squared times resistance.[^16] A bigger conductor has less resistance, so it wastes less for the same current.[^19]\nSay the workshop feed is 30 m of 6 mm², with 25 A in each line. Balanced lines leave the neutral almost idle, so three cores carry current. The rule: P = 3 × I² × R, three cores each losing I²R. ρ, copper's resistivity, is 0.0172 Ω·mm²/m.\n1. Find one core's resistance: R = ρ × L ÷ A = 0.0172 × 30 ÷ 6 = 0.086 Ω.\n2. Put it in the rule: P = 3 × 25² × 0.086.\n3. Square the current: P = 3 × 625 × 0.086.\n4. Multiply: P = 161.25 W, about 161 W.\nNow scale it. Resistance falls in step with area, so 10 mm² loses 6 ÷ 10 as much: 161 × 0.6 = 97 W. That saves 64 W.\n\n**6. What the bigger cable saves over its life**\nIs 64 W worth the extra copper? Say the workshop runs 2,000 hours a year, and energy costs 25p a kWh.\n1. Find the energy saved a year: 64 W × 2,000 h = 128 kWh.\n2. Find the money saved a year: 128 × £0.25 = £32.\n3. Multiply by 40 years, a typical buried cable's life: £32 × 40 = £1,280.[^14]\nIf the bigger cable, glands and containment cost less extra than that, it pays for itself.[^21]\nThe rule to remember: choose the size with the lowest total. That is the cost to buy and install, plus the cost of its losses over its life.[^22] A smaller cable is not always the cheapest overall.[^17]\n\n**Failures, repairs and a cable's lifetime losses are all design inputs.**"
+  },
+  "analogy": {
+    "text": "Think of buying a work van. The cheapest one to buy may use more diesel. Over ten years, the extra fuel can cost more than the price gap. So you compare the price plus the running cost. A cable works the same way. The copper is the price, and the I²R loss is the fuel.",
+    "breaks": "A van's fuel use goes up roughly in step with the miles. A cable's loss goes up with the square of the current. So a lightly loaded cable wastes very little, and a heavily loaded one wastes a lot. The van also says nothing about failures or repairs."
+  },
+  "practice": {
+    "text": "- List the parts whose failure would stop the job. Find each one's MTBF on its data sheet.\n- Work the failures to expect a year: units × running hours ÷ MTBF. Keep spares to match.\n- Look for single points of failure: one cable, one breaker or one switch that everything needs.[^7]\n- Where losing the supply matters, add a spare path: N+1.[^6] Run it on its own route, so the two paths share no weak point.\n- Plan the upkeep now, so the kit can be maintained with little interruption.[^10] Leave room to reach it, an isolator for each part, labels and spares.\n- For each long, busy cable, work the loss at the chain's size and one size up.\n- Turn the saving into money over the cable's life. Compare it with the extra cost of the cable, glands and containment.[^21]\n\n**Rules of thumb:** for kit running day and night, failures a year = units × 8,760 ÷ MTBF. Going up one size from 6 to 10 mm² cuts a cable's loss by four tenths. Counting lifetime cost, a larger size may be the better choice.[^15] At the best size, the buying cost and the lifetime loss cost come out about equal.[^18]\n\n**Worked example: MTBF from your own records.** A site has 60 LED drivers. Last year each ran 4,000 hours, and 3 failed. What MTBF does that give?\n1. Write the rule: MTBF = total running hours ÷ failures.\n2. Find the total running hours: MTBF = 60 × 4,000 ÷ 3.\n3. Multiply: MTBF = 240,000 ÷ 3.\n4. Divide: MTBF = 80,000 hours.\nSo across these drivers, expect one failure for every 80,000 hours of running.\n\n**Common mistakes**\n- Reading an MTBF in years as how long one unit lasts.[^4] It is an average over many units.\n- Adding a second path that runs through the same switch or board. The shared part is still a single point of failure.\n- Working the loss at the peak current for every hour. The loss goes with the square of the current, so at half the current the loss is a quarter.\n- Forgetting the cost of bigger glands, trays and enclosures when you go up a size.[^21]\n- Adding so much spare kit that the system becomes hard to run. Simpler systems usually see fewer mistakes.[^11]"
+  },
+  "practiceSkills": [
+    "ee-mtbf"
+  ],
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "sources": [
+    {
+      "n": 1,
+      "title": "Reliability of Manufactured Products | FDA",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-technical-guides/reliability-manufactured-products",
+      "quote": "The reliability of a manufactured product is defined as the probability that it will perform satisfactorily for a specified period of time under stated use conditions."
+    },
+    {
+      "n": 2,
+      "title": "Reliability of Manufactured Products | FDA",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-technical-guides/reliability-manufactured-products",
+      "quote": "This is the average time that the product will operate before a failure will occur."
+    },
+    {
+      "n": 3,
+      "title": "Mean Time between Failure (MTBF) - Siemens",
+      "url": "https://cache.industry.siemens.com/dl/files/490/16818490/att_838360/v3/16818490_mtbf_en.pdf",
+      "quote": "The Mean Time Between Failures (MTBF) is a statistical mean value for error-free operation of an electronic device."
+    },
+    {
+      "n": 4,
+      "title": "Mean Time between Failure (MTBF) - Siemens",
+      "url": "https://cache.industry.siemens.com/dl/files/490/16818490/att_838360/v3/16818490_mtbf_en.pdf",
+      "quote": "The specification of this statistical value in years often leads to it being wrongly interpreted as the service life of the component."
+    },
+    {
+      "n": 5,
+      "title": "System Reliability — Risk and Reliability for Engineers",
+      "url": "https://interactivetextbooks.tudelft.nl/risk-reliability/reliability-system/overview.html",
+      "quote": "Within a parallel system, failure of one component can be compensated by the performance of another component; it represents the concept of redundancy."
+    },
+    {
+      "n": 6,
+      "title": "A Practical Guide for Electrical Reliability | Electronic Design",
+      "url": "https://www.ecmweb.com/content/article/20892346/a-practical-guide-for-electrical-reliability",
+      "quote": "A system with one redundant path would be termed an N+1 design. This would allow for one of the paths to be de-energized for maintenance while the other is still energized, allowing maintenance without system shutdown."
+    },
+    {
+      "n": 7,
+      "title": "A Practical Guide for Electrical Reliability | Electronic Design",
+      "url": "https://www.ecmweb.com/content/article/20892346/a-practical-guide-for-electrical-reliability",
+      "quote": "An N+1 or N+2 assessment of a system can reveal single points of failure within the system."
+    },
+    {
+      "n": 9,
+      "title": "IEC 60300-3-10:2025 - IEC 60300-3-10:2025 - cdn.standards.iteh.ai",
+      "url": "https://cdn.standards.iteh.ai/samples/iec/iec-60300-3-10-2025/79bd0322b04248499e576a2af235c8e3/iec-60300-3-10-2025.pdf",
+      "quote": "Maintainability relates to the ease and speed with which an item can be retained in, or restored to, a state to perform as required."
+    },
+    {
+      "n": 10,
+      "title": "Electrical Distribution Fundamentals Design Guide Data Bulletin",
+      "url": "https://productinfo.se.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20(bookmap).pdf",
+      "quote": "Enhanced maintainability: The system can be maintained with minimum interruption to service and with minimum personnel protective equipment."
+    },
+    {
+      "n": 11,
+      "title": "Basics of power system design",
+      "url": "https://www.eaton.com/content/dam/eaton/products/design-guides---consultant-audience/eaton-basics-of-power-system-design-dg081001en.pdf",
+      "quote": "Usually the simpler the electrical system design and the simpler the electrical equipment, the lower the associated maintenance costs and operator errors."
+    },
+    {
+      "n": 14,
+      "title": "Underground power cables | Engineering & Technology Reference",
+      "url": "https://digital-library.theiet.org/doi/full/10.1049/etr.2016.0171?doi=10.1049%2Fetr.2016.0171",
+      "quote": "Selection of cable size based solely on the minimum cross-section suitable for the required current will minimise the initial investment but does not take account of the cost of losses over the anticipated life of the cable, which would typically be 40 years."
+    },
+    {
+      "n": 15,
+      "title": "Underground power cables | Engineering & Technology Reference",
+      "url": "https://digital-library.theiet.org/doi/full/10.1049/etr.2016.0171?doi=10.1049%2Fetr.2016.0171",
+      "quote": "Taking into account life-time total costs, a larger conductor size might be chosen."
+    },
+    {
+      "n": 16,
+      "title": "Principlesof Economic and Energy Efficient Cable Sizing",
+      "url": "https://copper.com.au/wordpress/wp-content/uploads/Principles-of-Economic-and-Energy-Efficient-Cable-Sizing-AusEng-Sep-...1.pdf",
+      "quote": "the lifetime cost of energy lost in the cable due to its resistance (henceforth I ² R losses)"
+    },
+    {
+      "n": 17,
+      "title": "Amps per Pound",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2020/81-july-2020/amps-per-pound",
+      "quote": "The calculation does, however, show clearly that a smaller cable is not always the most economic choice overall."
+    },
+    {
+      "n": 18,
+      "title": "Amps per Pound",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2020/81-july-2020/amps-per-pound",
+      "quote": "the most economic installation occurs when the cable installation capital cost and the lifetime energy running cost are effectively equal"
+    },
+    {
+      "n": 19,
+      "title": "Principlesof Economic and Energy Efficient Cable Sizing",
+      "url": "https://copper.com.au/wordpress/wp-content/uploads/Principles-of-Economic-and-Energy-Efficient-Cable-Sizing-AusEng-Sep-...1.pdf",
+      "quote": "a larger size of conductor than would be chosen based on minimum initial cost will lead to a lower power loss for the same current"
+    },
+    {
+      "n": 21,
+      "title": "Amps per Pound",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2020/81-july-2020/amps-per-pound",
+      "quote": "any selection of larger conductors will also bring increased cost associated with bigger containment, enclosures, etc. and these will need to be considered in detail for each installation."
+    },
+    {
+      "n": 22,
+      "title": "Principlesof Economic and Energy Efficient Cable Sizing",
+      "url": "https://copper.com.au/wordpress/wp-content/uploads/Principles-of-Economic-and-Energy-Efficient-Cable-Sizing-AusEng-Sep-...1.pdf",
+      "quote": "The most economical size of conductor is achieved when the sum of the future costs of energy losses and the initial cost of purchase and installation are minimised."
+    }
+  ]
+}

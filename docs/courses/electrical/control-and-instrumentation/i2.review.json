@@ -1,0 +1,112 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 4,
+  "pleasure": 4,
+  "claudeBreakdown": 3,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card steps 6 and 7 (STEPS[5] 'Reading the loop', STEPS[6] 'Now you: read the loop'); canvas/sensor.js drawLine; interactive.whatAmILookingAt",
+   "problem": "Rise over run is taught on a graph drawn the other way round. The canvas puts current up the side (4, 12, 20 mA) and temperature along the bottom (0 to 100 °C). On that picture the rise is 16 mA and the run is 100 °C. But step 6 says 'The graph is a straight line, so use rise over run' and then works 'slope: 100 °C ÷ 16 mA'. That is run over rise on the drawn graph. Dan will read rise over run straight off the picture and get 0.16, not 6.25. Explain part 4 says the right thing ('Plot temperature against current'), so the canvas and whatAmILookingAt ('plots current against temperature') contradict the panel.",
+   "fix": "In canvas/sensor.js drawLine, swap the axes. Put the loop current along the bottom, from 0 to 20 mA, with marks at 4, 12 and 20 mA. Put temperature up the side: 0, 50 and 100 °C. Draw the line from (4 mA, 0 °C) to (20 mA, 100 °C). Keep the dot and its dashed guides to both axes. With a broken wire, put the red dot at 0 mA, at the process temperature, with the label '0 mA: no real reading here'. Then the rise is 100 °C and the run is 16 mA, as the words say.\nSTEPS[5].text, line 1: 'What temperature does a reading mean? The graph is a straight line, so use rise over run: 100 °C up, over 16 mA along.'\ninteractive.whatAmILookingAt: 'A graph under the loop plots temperature against current. It is a straight line, from 0 °C at 4 mA to 100 °C at 20 mA.' Also change the broken-wire sentence to 'the dot moves to 0 mA, left of any real reading.'\nRe-run the canvas checks and the sheet for steps 4 to 9 after the change."
+  },
+  {
+   "severity": "blocking",
+   "where": "card steps 11 and 12 (STEPS[10] 'Put together: count it', STEPS[11] 'Now you: step size'); canvas/sensor.js drawAdc",
+   "problem": "The last question is answered before Dan reaches it. Step 11 tells him 'Slide the bits up from 2'. Its slider runs from 2 to 12 bits, so it passes 10. At 10 the heading reads '10 bits: 1,024 steps of 4.88 mV', the exact answer to step 12. On step 12 itself the heading still shows '10 bits: 1,024 steps of ?', and the axis top shows '1,023'. Counting the steps is half the working. Three of the four slips (500, 250, 9.77 mV) are counting slips, and the hint says 'Count the steps first'.",
+   "fix": "1. In drawAdc, while ask is 'size', show the count as ? too: '10 bits: ? steps of ?'. Leave the axis top label blank, as ask 'steps' already does.\n2. Stop step 11 from showing 10 bits. Preferred: swap the two steps. The question comes first, at 10 bits, with task 'Now you. An ADC turns a voltage into a count. With 10 bits over 0 to 5 V, how big is each step?'. Then 'Put together: count it' lets him slide the bits and see 1,024 steps of 4.88 mV for himself. Move the [[resolution]] definition into the question's task or keep it in the synthesise step. Alternatively, give the card const LESSON = { bits: { min: 2, max: 8, step: 1, value: 2 } } and say 'Slide the bits up from 2 to 8'. In that case, first confirm that step 12's state bits: 10 still draws 10 bits with the slider hidden, and does not clamp to 8."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 3 (STEPS[2] 'Boost the difference'), foot",
+   "problem": "'A bridge gives only millivolts, so it needs an amplifier.' This is too absolute. The fact-check removed exactly this claim from the written lesson: a Pt100 bridge on 10 V gives about 0.8 V at 100 °C. The lesson now says 'A bridge usually gives only millivolts'. The card contradicts the checked lesson.",
+   "fix": "foot: 'A gain of 100, as an example. A bridge usually gives only millivolts, so it needs an amplifier.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 (STEPS[3] 'Send a current'), text and read",
+   "problem": "'A voltage would shrink on the way.' gives no reason. Explain part 3 gives it: the cable's resistance drops some of it. Step 5's question then tests why a current does not shrink, so only the first link needs adding here.",
+   "fix": "In text and read, replace 'A voltage would shrink on the way.' with 'A voltage would shrink on the way, because the cable drops some of it.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas (canvas/sensor.js, loop view), card steps 4 to 9; interactive.whatAmILookingAt",
+   "problem": "The transmitter box is labelled 'TT', an instrument tag that is never explained. To an electrician, TT is a BS 7671 earthing system, so the label points him the wrong way.",
+   "fix": "Label the box 'transmitter', keeping '0–100 °C' under it. In whatAmILookingAt, change 'A temperature transmitter, TT, is ranged 0 to 100 °C' to 'A temperature transmitter is ranged 0 to 100 °C'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5] 'Reading the loop'), text",
+   "problem": "Three problems. (1) The rule is shown as general, but it holds only for a range that starts at 0, which explain part 4 says. (2) It is not read out in words. (3) The steps find the slope first, while step 7's working and the panel take off the 4 mA first. The working also uses bare numbers ('12 − 4 = 8 mA', '8 × 6.25').",
+   "fix": "text: 'What temperature does a reading mean? The graph is a straight line, so use rise over run: 100 °C up, over 16 mA along.\\nFor a range from 0: `reading = (I − 4 mA) × range ÷ 16 mA`. Take off the 4 mA, then scale.\\n1. Take off the 4 mA: 12 mA − 4 mA = 8 mA.\\n2. Find the slope: 100 °C ÷ 16 mA = 6.25 °C per mA.\\n3. Multiply: 8 mA × 6.25 °C per mA = **50 °C**.'\nRe-measure at 1440 px; keep the step under 650 px."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6] 'Now you: read the loop'), why",
+   "problem": "Bare numbers in the working, and the quick check stops halfway.",
+   "fix": "why: '1. Take off the 4 mA: 16 mA − 4 mA = 12 mA.\\n2. Multiply by the slope: 12 mA × 6.25 °C per mA = **75 °C**.\\nQuick check: 12 mA is three quarters of the 16 mA span, so 75 °C is three quarters of the range.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'A broken wire'), right option's why and the step's why",
+   "problem": "The right option's why says 'A break stops all current. So before you open a loop to fit a meter, check...'. It skips the link that opening a loop is itself a break. The step's why says 'A healthy loop reads at least 4 mA'. That is firmer than the lesson, which says 4 mA at the bottom of its range.",
+   "fix": "right option why: 'Right. A break stops all current. Opening a loop to fit a meter is a break too. So first check what the controller does at 0 mA. It may raise an alarm or trip a pump.'\nwhy, second sentence: 'A healthy loop reads 4 mA at the bottom of its range, so 0 mA stands out as a fault.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9] 'Cut the hum'), text and read; explain part 6",
+   "problem": "The filter is a black box. Both say it 'lets slow changes through and cuts fast ones down' but never why. Dan knows capacitors from Module 3, so one plain link closes it.",
+   "fix": "card text and read: after 'A low-pass filter lets slow changes through and cuts fast ones down.' add 'The capacitor needs time to charge through the 10 kΩ. It keeps up with slow changes, but not with fast wiggles.'\nexplain part 6: after 'A low-pass filter lets slow changes through and reduces fast ones.[^23]' add 'The capacitor needs time to charge through the resistor. It keeps up with slow changes, but not with fast wiggles.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 (STEPS[9]) foot",
+   "problem": "'start cutting at about 1.6 Hz' is computed from a rule the card does not show (it is in the Practice tab). 'The hum's size is a sketch' is stiff.",
+   "fix": "foot: 'Example parts, 10 kΩ and 10 µF: cut-off 1 ÷ (2πRC), about 1.6 Hz. The hum\\'s size is just for show.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10] 'Put together: count it'), text and read",
+   "problem": "The step says more bits give finer steps, but never shows what coarse steps cost. The canvas shows it at 2 bits: 3 V gives a count of 2, and so would anything from 2.5 V to 3.75 V.",
+   "fix": "Second paragraph: 'With 2 bits, anything from 2.5 V to 3.75 V gives the same count, 2. Each extra bit doubles the steps, so they get finer.' In text, add 'Slide the bits up.' before 'Each extra bit'. Fit this to whichever order the step-12 finding settles on."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'A resistor that feels heat'), text and read",
+   "problem": "'A Pt100 is 100 Ω at 0 °C.' The card never says a Pt100 is a kind of RTD.",
+   "fix": "Replace with 'The common type, a Pt100, is 100 Ω at 0 °C.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1] 'The bridge'), text and read",
+   "problem": "'At 100 Ω both middles sit at 5 V' does not say why. Each side is two equal resistors, so each middle sits at half the supply.",
+   "fix": "Replace 'At 100 Ω both middles sit at 5 V, so it reads 0 mV.' with 'At 100 Ω each side is two equal resistors. So each middle sits at half of 10 V, 5 V, and the meter reads 0 mV.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card steps 5 and 9 (STEPS[4] 'Add some cable', STEPS[8] 'A broken wire')",
+   "problem": "Both questions are answered in so many words by the panel part beside them. Part 3: 'So the cable's voltage drop does not change what the controller reads.' Part 5: '0 mA cannot be a real reading. It means a broken wire or lost power.' Their distractors still test the idea, so they work as say-it-back checks. Optional: make step 5 apply the idea instead.",
+   "fix": "Optional, step 5: ask for the cable's drop with ask 'drop'. Task: 'At 25 °C this loop carries 8 mA. Now the cable has 200 Ω. How many volts does the cable drop?' Answer 1.6 V. Slips: 2 V ('That is the 250 Ω\\'s voltage: 8 mA × 250 Ω.'), 1,600 V ('That forgets the milli. 8 mA is 0.008 A, so 0.008 A × 200 Ω = 1.6 V.'), 0.04 V ('That divides 8 by 200. Cover V: V = I × R.'). Hint: 'Cover V on the VIR triangle. The current is still 8 mA.' The meter then shows 8 mA, which is the point of the step."
+  },
+  {
+   "severity": "polish",
+   "where": "canvas (canvas/sensor.js): filter view (card step 10) and loop view (card step 5)",
+   "problem": "In the filter view, the capacitor's earth symbol touches the legend 'before the filter: 50 Hz hum'. In the loop view with 200 Ω of cable, the label 'cable 200 Ω' runs into the meter's readout box.",
+   "fix": "Move the filter legend down about 14 units, or the capacitor and its earth up. End the cable label left of the meter's box: centre it over the cable resistor, or put it under the resistor."
+  },
+  {
+   "severity": "polish",
+   "where": "explain, opening paragraph",
+   "problem": "'A sensor such as an RTD or a strain gauge turns heat or strain into a tiny change in resistance.' This uses 'RTD' before part 1 explains it, and runs to 20 words.",
+   "fix": "'A sensor turns heat or strain into a tiny change in resistance.'"
+  }
+ ],
+ "summary": "The sensor lesson tells one clear story, sensor to bridge to loop to filter to count, in plain short sentences. Its numbers are right and labelled. The bridge is tied to Dan's fault-location work, and 'take away the shared 5 V' lands well. The cable question and the broken-wire question have honest distractors that each name a slip. The live zero keeps its two contested reasons. The VIR triangle is used for 4 mA × 250 Ω and the cable drop. 50 Hz is the example hum; 60 Hz appears only as a labelled, cited number ('Mains hum at 60 Hz'), never as 'at sea'. Every step is 627 px at 1440 px. Three blocking faults: (1) rise over run is taught on a graph drawn the other way round: current up, temperature along, while the words divide 100 °C by 16 mA. Swap the canvas axes to match the panel's 'temperature against current'. (2) The 10-bit step size, the last question, is shown on the step before as he slides the bits, and the step count stays visible during the question. (3) The step-3 foot repeats 'a bridge gives only millivolts', which the fact-check corrected to 'usually'. Polish: say why a voltage shrinks in a cable and how an RC filter cuts fast wiggles. Read the 4–20 mA rule in words, for a range from 0, and keep its steps in one order with units. Replace the 'TT' tag, which clashes with the BS 7671 TT system, with 'transmitter'. Fix two small label overlaps. Electrical context throughout, and nothing about the Navy or a particular boat."
+}

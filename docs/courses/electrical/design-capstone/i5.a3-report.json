@@ -1,0 +1,180 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "40 supplies running day and night add up 40 × 8,760 = 350,400 h a year; at an MTBF of 200,000 h that is 1.75 failures a year (80 supplies: 3.5); 200,000 ÷ 8,760 = 22.8 years",
+        "ok": true
+      },
+      {
+        "label": "Ten times the MTBF means a tenth of the failures: 500,000 h gives 0.70 a year, 50,000 h gives 7.0",
+        "ok": true
+      },
+      {
+        "label": "The submain's loss: 0.0172 × 30 ÷ 10 = 0.0516 Ω a core, 3 × 25² × 0.0516 = 96.75 W; 16 mm² loses ten sixteenths, 60.5 W; 25 mm² 38.7 W; half the current, a quarter of the loss",
+        "ok": true
+      },
+      {
+        "label": "Over 40 years at 2,000 h a year and 25p a kWh: £1,935 at 10 mm², £1,209 at 16 mm², so 16 mm² saves about £726",
+        "ok": true
+      },
+      {
+        "label": "Two paths keep the load on when one fails; one path, or a shared switch that fails, puts it off",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "mtbf",
+      "I",
+      "fail",
+      "size"
+    ],
+    "readouts": [],
+    "outputs": [
+      "fails",
+      "years",
+      "loss",
+      "cost"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Will it keep running?",
+          "Failures in a year",
+          "Now you: 80 supplies",
+          "A second path",
+          "A shared switch",
+          "Easy to put right",
+          "Lost watts",
+          "Work out the loss",
+          "Now you: a quieter day",
+          "What the bigger cable saves",
+          "The lowest total",
+          "Last one: is it worth it?"
+        ],
+        "value": 0
+      },
+      {
+        "id": "mtbf",
+        "kind": "control",
+        "label": "MTBF",
+        "min": 50000,
+        "max": 500000,
+        "step": 10000,
+        "log": false,
+        "value": 200000,
+        "shown": true
+      },
+      {
+        "id": "I",
+        "kind": "control",
+        "label": "Current in each line",
+        "min": 20,
+        "max": 32.5,
+        "step": 2.5,
+        "log": false,
+        "value": 25,
+        "shown": false
+      },
+      {
+        "id": "fail",
+        "kind": "choice",
+        "label": "Fail",
+        "options": [
+          "none",
+          "A",
+          "B",
+          "shared"
+        ],
+        "labels": [
+          "Nothing",
+          "Path A",
+          "Path B",
+          "Shared switch"
+        ],
+        "value": "none",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "size",
+        "kind": "choice",
+        "label": "Cable size",
+        "options": [
+          10,
+          16,
+          25
+        ],
+        "labels": [
+          "10 mm²",
+          "16 mm²",
+          "25 mm²"
+        ],
+        "value": 10,
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [],
+    "answers": [
+      {
+        "id": "kc3",
+        "answer": 2.8,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc9",
+        "answer": 61.9,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "mtbf = 387500",
+    "I = 29.375",
+    "fail = \"A\"",
+    "size = 16"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/design-capstone/i5.a3-1280-light.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i5.a3-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i5.a3-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i5.a3-1280-dark.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i5.a3-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/design-capstone/i5.a3-1280-dark-end.png"
+  ]
+}

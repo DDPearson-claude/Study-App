@@ -1,0 +1,94 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 4,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 3,
+  "pleasure": 4,
+  "claudeBreakdown": 3,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card steps 7 and 8 ('Worked example: one set', 'Now you: two sets'), the board's set labels (canvas/protection.js line 250) and interactive.whatAmILookingAt",
+   "problem": "The 20 MVA is each set's fault level at the board (the practice says 'Say its fault level is 20 MVA'), but the card calls it the set's size: 'One 20 MVA set feeds the board' and 'G2, an identical 20 MVA set'. The canvas labels each set '20 MVA' too. An electrician reads '20 MVA set' as the set's rating. Then I = 20 ÷ (√3 × 0.44) = 26.2 kA is that set's full-load current, not its fault current. It also clashes with i3, which taught that fault level = rating ÷ per-unit impedance (500 kVA at 4 % gives 12.5 MVA). The card goes beyond the verified lesson here.",
+   "fix": "Step 7 text, first line: 'G1 gives the board a fault level of 20 MVA. Can its 50 kA breakers clear a fault?' (the four numbered lines and 'That is under 50 kA, so they can.' stay). Step 8 task: 'Now G2, an identical set, runs in parallel. It also gives the board 20 MVA of fault level. Fault levels from sources on one board add. What fault current can flow at the board?' Canvas: label each running set '20 MVA fault' if it fits without touching G2's circle; if not, keep '20 MVA' and let the words carry it. whatAmILookingAt: change 'one 20 MVA set gives I = 20 ÷ (1.732 × 0.44) = 26.2 kA' to 'one set, with a fault level of 20 MVA, gives I = 20 ÷ (1.732 × 0.44) = 26.2 kA'. (i6 and i7's cards, as they stand, do not use the board layout, so the label change touches only this lesson; check again once they are built.)"
+  },
+  {
+   "severity": "blocking",
+   "where": "practice (worked example)",
+   "problem": "Simplest method. Step 4 goes to product over sum first ('By product over sum, two equal sets give half the impedance: Z × Z ÷ (Z + Z) = Z ÷ 2'), then turns half the impedance into twice the fault level. The easy method is that fault levels from sources on one board add: 20 + 20 = 40 MVA. The card already teaches it that way. CLAUDE.md: 'A detour is a fault even when it is correct.' It also ends 'a breaking capacity above 52.5 kA', where the rule and the card say 'at least'.",
+   "fix": "Replace steps 4 to 7 and the close with: '4. Add the second set. Fault levels from sources on one board add: S = 20 + 20 = 40 MVA.\\n5. Work out two sets: I = 40 ÷ 0.762 = 52.5 kA.\\n6. Compare: 52.5 kA is more than 50 kA.\\nSo the breakers are not fit for two sets in parallel. They need a breaking capacity of at least 52.5 kA.\\nAdding is close when the sets make up most of the impedance to the fault. Product over sum says the same: two equal sets halve the impedance, so the fault level doubles.' In the bullet list, after 'Find the fault level at the board', add: '- With more than one source, add their fault levels.'"
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 4 foot ('Still hot'), practice common mistakes and interactive.whatAmILookingAt",
+   "problem": "A missing link on the one point that matters most for a submarine's DC systems and main battery. 'DC never passes through zero. So on DC, read the breaker's DC rating.' The 'so' skips the reason. With no current zero, the arc gets no still moment to go out, so it is harder to break. That is why an AC rating does not hold on DC. The analogy's 'breaks' says it ('it never has a still moment'), but the card does not.",
+   "fix": "Foot: 'DC never passes through zero, so its arc is harder to put out. On DC, read the breaker's DC rating.' Practice mistake: 'Trusting an AC breaking capacity on DC. DC never passes through zero, so its arc is harder to break. Read the breaker's DC rating.' whatAmILookingAt: 'DC is not drawn. DC never passes through zero, so its arc is harder to put out. On DC you read a breaker's DC rating.'"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 ('A zero every 10 ms')",
+   "problem": "The card never says what happens when the gap is still hot. The next question asks exactly that, and the rule is only in the panel's part 2 and in the question's own why ('So a breaker's real job is to cool the gap fast').",
+   "fix": "Add to the second paragraph of text and of read: 'If the gap is still hot, the arc runs on to the next zero.' The question still needs him to find 30 ms, then 40 ms."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive (canvas/protection.js boardWork, line 289): card steps 7, 8 after Why and 9",
+   "problem": "Known canvas issue, and Dan can see it. The working writes '= 20 ÷ 0.7621 = 26.2 kA' and '40 ÷ 0.7621' beside words that say 0.762. Not blocking: the answer is the same.",
+   "fix": "Round the bottom to three decimals below 1: var d = 1.732 * f.kV; sig(d, d < 1 ? 3 : 4) (0.762 at 440 V, 19.05 at 11 kV). Then delete the interactive.numbers entry 'Card: 1.732 × 0.44, as the picture's working shows it' (0.7621)."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 4 ('Still hot') canvas",
+   "problem": "The amber ? sits right under the 'contacts part' label, at the top of the trace. It reads as asking when the contacts part, which the task gives (21.5 ms).",
+   "fix": "Put the ? on the time axis past 30 ms, where 'arc out' appears after Why, or label it 'arc out ?'."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 ('Breaking capacity') canvas",
+   "problem": "The fault current, '26.2 kA', sits at the right end of the busbar, just under G2's tag, while G2 is off. It reads as G2's current. The arc panel beside it also teaches nothing on this step.",
+   "fix": "Draw the fault current next to the fault flash at the busbar's left end, as 'fault 26.2 kA'. Give this step panel: 'none' so the board has the room."
+  },
+  {
+   "severity": "polish",
+   "where": "interactive (canvas/protection.js onHit): card steps 7 and 9",
+   "problem": "Known canvas issue. The board is a click target on steps with no fault control. On step 7 a click takes the fault off and the working disappears; on step 9 the red tags and the working vanish. A second click puts them back. Questions are locked while open, so no answer leaks.",
+   "fix": "In onHit (and when drawing hit targets), act only when the step's state.controls includes 'fault'."
+  },
+  {
+   "severity": "polish",
+   "where": "the read-through (i4.guide.json pages 0, 2 and 4, which are card steps 1, 3 and 5; pages 0 and 5 for the words)",
+   "problem": "Asked: does it matter that the guide does not run the arc animation? Yes, a little. On page 0 the still shows the contacts just parted with no arc drawn, though its sentence says the current carries on through an arc. Page 2 shows no 'arc out', though its sentence says the arc goes out at a zero. Page 4 shows no arc in the chute. The card itself is fine, and the worked example's picture (page 3) shows 'arc out' at 40 ms. Separately, pressing the fault button for the still re-renders the card's own text: the stills of pages 0 and 5 say 'Put a fault on the board, then press Open' and 'Put a fault on the board.' on a picture with no buttons.",
+   "fix": "Canvas: when Open is pressed and the animation cannot run (the guide's capture), draw the finished state at once, as opened: true does: contacts apart, the arc out at the zero, the trace done. Or expose a finish hook that the step's still function calls. For the words: start steps 1 and 6 with fault: 'board' already in their state, so no still has to press the fault button (keep the text's instruction to press Open), or have guide.mjs put back the step's read words after the still runs. Re-run tools/course/guide.mjs."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 10 ('Last one: the new breakers') canvas",
+   "problem": "While the question is open, the board's readout still shows '52.5 kA'. That rules out the 26.2 and 40 kA options from the picture alone.",
+   "fix": "Treat ask 'fit' like 'kA' for the fault-current label (draw the ? there), or drop it while asking."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 foot ('Why the current flows on')",
+   "problem": "'20 000 K to 25 000 K' uses kelvin with no word on it.",
+   "fix": "'In a high-voltage breaker, the arc's core can reach 20 000 K to 25 000 K, about 20 000 °C and more.'"
+  },
+  {
+   "severity": "polish",
+   "where": "i4.guide.json alt text, pages 7 and 9",
+   "problem": "'A 440 V board fed by G1, G2, G2 running in parallel.' The set list repeats G2.",
+   "fix": "In the canvas's words for the board: 'fed by G1 and G2, with G2 running in parallel.'"
+  },
+  {
+   "severity": "polish",
+   "where": "canvas arc glow (card steps 1 to 5)",
+   "problem": "The arc is drawn as an amber glow. CLAUDE.md keeps colour for meaning, and amber means what is due or a key term.",
+   "fix": "Draw the arc in ink with a pale grey glow, or the warning red, which fits a fault arc."
+  }
+ ],
+ "summary": "Scores: plain words 4, idea lands 4, why complete 4, canvas shows the cause 4, trade honest 5, nothing invented 3, pleasure 4, CLAUDE.md breakdown 3, blueprint 4. Read from a fresh sheet (shots/i4-review.png), the STEPS, live presses of Open on every arc step (air, vacuum, SF6), the guide's stills and the board's click targets. Card height 351 to 625 px, all under 650. The figures check. A current zero every 10 ms at 50 Hz (8.3 ms at 60 Hz). Contacts part at 21.5 ms, so the first zero is 30 ms; with the gap still hot the arc runs on to 40 ms, and the canvas uses the same times. One set at 440 V (not 11 kV): 20 ÷ (1.732 × 0.44) = 20 ÷ 0.762 = 26.2 kA; two sets add to 40 MVA, 52.5 kA, over the 50 kA tags. 250 MVA at 11 kV gives 13.1 kA, and 30 MVA at 440 V gives 39.4 kA. The √3 is never dropped, 'MVA ÷ (√3 × kV) gives kA' is the shortcut, there is no triangle on a product, and the card adds fault levels first with product over sum only in a footnote. The arc animation shows the cause well: the current runs on through the arc after the contacts part, and stops at the next zero. Three blocking faults. The card calls the 20 MVA fault level a '20 MVA set', which reads as the set's rating and clashes with i3. The practice works two sets by product over sum before the simple 'fault levels add'. And the DC line skips why DC is harder to break, the point that matters most for a submarine's DC plant. Known canvas issues: 0.7621 shows on steps 7 to 9 (Dan can see it; polish). The board is clickable on steps 7 and 9 with no fault control (polish: no answer leaks). The 'values' busbar and ask 'S' issues are not reachable in i4. The read-through stills of steps 1, 3 and 5 show the contacts just parting. That matters a little: page 1 draws no arc, and page 3 no 'arc out', against their sentences. Polish, with a canvas or guide fix."
+}

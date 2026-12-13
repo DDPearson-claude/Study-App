@@ -1,0 +1,109 @@
+{
+  "lesson": "i5",
+  "draft": 4,
+  "checkedAgainst": [
+    "WRITE.md 'Plain words: the first rule' (Dan, 12 Dec): one idea per sentence, most 8 to 15 words and none over 20, every technical word explained, what happens then why with no missing link, no twists, every number says what it is",
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+    "brief.md lesson 5: overcurrent (IDMT) relays and the time-current curve; earth-fault and differential protection; only the device nearest the fault should trip",
+    "WRITE.md: format steps, 3 to 6 numbered parts with bold headings, practiceSkills [\"ee-idmt\"], the module canvas (not yet built: described from brief.md section 3, plus a differential zone box this lesson needs)",
+    "CLAUDE.md How to explain and the easiest method: the 3 s point at ten times setting is enough to compare two relays, so no curve formula; 'only the device nearest the fault should trip' as the rule",
+    "the caller's notes: Dan knows fuses, MCBs, RCDs and BS 7671 discrimination by fuse ratios and device curves; pitch above it (CTs feeding relays, overcurrent and earth-fault relays, zones); IDMT kept to the idea (bigger fault, faster trip, never faster than a floor), with the formula and time multiplier sums left to i6; nothing about any navy or boat",
+    "earlier lessons: i4 (current zero, arc chute, breaking capacity) finalised and passed as --prior; Module 9 i7 taught the current transformer, so the CT is recalled, not re-taught; the i6 draft in $D (read only) uses 'multiple of setting' and assumes IDMT, the relay and the CT are already met, so this lesson names them that way and leaves log-log reading, margins and TMS sums to it",
+    "validator: ok, no problems, no warnings"
+  ],
+  "faults": [
+    {
+      "fault": "false absolute",
+      "where": "explain opening",
+      "finding": "'so the nearest one always wins' is false when the curves overlap, which the canvas itself shows on one step.",
+      "fix": "'so the nearest one wins, when the settings are right'."
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain parts 1 and 2",
+      "finding": "Part 1 says discrimination 'is done by timing' but never says why an upstream relay that has started its wait does not trip. The answer (the nearest trips, the current stops, the others never finish their wait) is the course's puzzle and must be spelled out.",
+      "fix": "End part 2 with: every relay on the path starts its wait; the nearest finishes first and opens its breaker; the current stops, so the others never finish."
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 4, step 5",
+      "finding": "'20 times is past 10 times, so the feeder waits less than 3 s' leans on the inverse rule without saying it.",
+      "fix": "Add 'A bigger multiple means a shorter wait.' before the comparison."
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "explain part 5",
+      "finding": "'Current that leaks to earth does not come back' leaves him asking where it goes.",
+      "fix": "'Current that leaks to earth comes back through the earth, not the lines.'"
+    },
+    {
+      "fault": "false absolute",
+      "where": "explain part 5",
+      "finding": "'Load current always sums to zero, balanced or not' is true only of the three lines of a three-wire circuit; on four wires the neutral carries the out-of-balance.",
+      "fix": "'On three wires, load current sums to zero, balanced or not.'"
+    },
+    {
+      "fault": "claim wider than its quote",
+      "where": "explain part 3",
+      "finding": "'This second setting slides the whole curve up or down' pictures what the quote calls adapting the period of delay, and edges into i6's TMS teaching.",
+      "fix": "'This second setting makes every wait longer or shorter.'"
+    },
+    {
+      "fault": "unsourced definition dressed as plain fact",
+      "where": "explain part 3, the floor",
+      "finding": "'Definite minimum time means the curve levels off' is stated as fact with no source; only the next sentence carries 'textbooks add'.",
+      "fix": "One sentence under 'Textbooks add that the curve levels off for very big currents', then name it: that is the definite minimum time, a floor the wait never drops below."
+    },
+    {
+      "fault": "How to explain: everyday question; rule in one line; needed and not needed",
+      "where": "explain parts 1, 3 and 4",
+      "finding": "Part 1 opens on 'Say a fault hits ...' with no question. Part 3 never states its rule as a rule to remember. Part 4 does not say that the curve's formula is not needed.",
+      "fix": "Part 1: 'Which breaker should open for a fault?' Part 3: 'The rule to remember: the bigger the current, the shorter the wait, down to a floor.' Part 4: 'You do not need the curve's formula: the 3 s point is enough to compare.'"
+    },
+    {
+      "fault": "plain words",
+      "where": "explain part 1; part 6; practice",
+      "finding": "'goes dark' is an idiom; 'patch' is vague; 'throws away its edge' is an idiom; 'Its relays share a 400/1 CT' is wrong for an earth-fault relay, which needs a CT on every line.",
+      "fix": "'only that feeder loses supply'; 'its own area'; 'Then it is no more sensitive than a phase relay'; 'Its relays use three 400/1 CTs, one per line.'"
+    },
+    {
+      "fault": "accuracy of an example",
+      "where": "explain part 6",
+      "finding": "'a CT on each side of ... a busbar' does not fit a busbar, which has a CT on every circuit joined to it.",
+      "fix": "Use 'such as a generator's winding' as the example."
+    },
+    {
+      "fault": "laptop format: part length",
+      "where": "explain parts 4 and 6",
+      "finding": "169 and 151 words.",
+      "fix": "Shorten the set-up and the 'Now you' line in part 4; fold part 6's last two sentences."
+    },
+    {
+      "fault": "checked and kept",
+      "where": "edges with i6 and i7",
+      "finding": "No IDMT formula, no TMS sums, no grading margin and no log-log reading: the 3 s point at ten times setting is the only curve figure, and 'Both axes go up in steps of ten' only describes the picture. The earth-fault example is an 11 kV three-wire feeder, not a ship's 440 V system, so nothing here says what an earth fault does on an insulated supply (i7's job).",
+      "fix": "None."
+    },
+    {
+      "fault": "checked and kept",
+      "where": "sources and numbers",
+      "finding": "3 s at ten times setting with the time multiplier at 1 is the cited 3/10 point. Every CT ratio, setting, fault current, load and leak is named as an example value; relay currents and multiples are computed. Differential protection's selectivity and Kirchhoff's law are cited; 'so it needs no wait' is reasoning in its own sentence. The CT safety line repeats what Module 9 taught.",
+      "fix": "None."
+    }
+  ],
+  "rewrites": [
+    {
+      "draft": 2,
+      "did": "Applied every fix above: \"when the settings are right\" in place of \"always\"; the puzzle answered (every relay on the path starts its wait, the nearest finishes first, the current stops, the others never finish); \"A bigger multiple means a shorter wait\" before the comparison; leaked current comes back through the earth, not the lines; three wires named where load current sums to zero; the time multiplier \"makes every wait longer or shorter\"; the floor wholly under \"Textbooks add\"; part 1 opens on a question, part 3 states its rule, part 4 says the formula is not needed; idioms gone; three CTs, one per line; a generator winding as the differential example."
+    },
+    {
+      "draft": 3,
+      "did": "Read as a tired electrician: \"That answers the puzzle\" (which puzzle?) became \"That is how each breaker knows it is not its turn\"; its footnote moved to the quoted words (the nearest operates first); \"down to a floor\" taken out of the cited rule, since the quote does not say it; \"so it never sees it\" (two its) became \"so this fault never starts its wait\"; \"So it is done by timing\" became \"So the answer is timing\"; \"On a big system\" added to the opening; the canvas text says \"With these settings\"."
+    },
+    {
+      "draft": 4,
+      "did": "The relay starting its wait above its setting now cites the quote on pickup currents and time delays. Re-checked against i1, finalised while this was written (per unit, base impedance): nothing here uses or contradicts it, and the research numbering is the same with i1 as prior, so the prompt was saved with i1 and i4. Parts run 128 to 179 words by a count that includes every number in the working. Validator: ok, no problems, no warnings; no sentence over 20 words. Kept as i5.lesson.json and finalised."
+    }
+  ]
+}

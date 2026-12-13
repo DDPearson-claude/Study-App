@@ -1,0 +1,633 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Control systems and instrumentation
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i3 "Open and closed loops" — A closed loop measures its output and corrects the error, which changes the gain from G to G ÷ (1 + GH). [mechanism]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i4 How a loop responds — A step response shows how fast a loop rises, how far it overshoots, when it settles and what error stays.
+- i5 PID control — A PID controller acts on the error now, the error so far and how fast the error is changing.
+- i6 Tuning a loop — Ziegler-Nichols is a rule of thumb that sets the three PID gains from one simple test on the loop.
+- i7 PLCs — A PLC, a plant's programmable controller, repeats one scan: read the inputs, solve the ladder rungs in order, set the outputs.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley — https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf
+    "Has poor sensitivity to disturbances, i.e., it cannot compensate for disturbances that add at the input nor output of the plant"
+[R2] EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley — https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf
+    "Motor voltage speed control (input: voltage, output: speed)"
+[R3] EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley — https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf
+    "Corrects for disturbances by gathering measurements, feeding measurements back through a feedback (FB) path, and comparing measurements to previous and future inputs"
+[R4] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+[R5] Transient Response, Stability and Steady-State Values – Control Systems — University of Kansas — https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error
+    "C(s) (1+ G (s) H (s)) = G (s)R(s)"
+[R6] Lecture 13 Feedback: static and dynamic — Stanford — https://web.stanford.edu/class/ee102/lectures/feedback.pdf
+    "is called the closed-loop system gain ( A is called open-loop system gain)"
+[R7] Transient Response, Stability and Steady-State Values – Control Systems — University of Kansas — https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error
+    "Inner loops should be solved first."
+[R8] Feedback Systems — Caltech Computing + Mathematical Sciences — http://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-principles_24Jul2020.pdf
+    "A comparison with equation (2.6) shows that negative feedback with gain k reduces the sensitivity to gain variations by a factor of k+1."
+[R9] Feedback Systems — Caltech Computing + Mathematical Sciences — http://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-principles_24Jul2020.pdf
+    "Combining these three sets of analyses, we see that negative feedback increases the range of linearity of the system, decreases the sensitivity of the system to parameter uncertainty, and attenuates load disturbances."
+[R10] Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/sboa092b/sboa092b.pdf
+    "No current flows into either input terminal of the ideal operational amplifier."
+[R11] Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/sboa092b/sboa092b.pdf
+    "When negative feedback is applied around the ideal operational amplifier, the differential input voltage approaches zero."
+[R12] Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/sboa092b/sboa092b.pdf
+    "When the amplifier output is fed back to the inverting input, the output voltage will always take on the value required to drive the signal between the inputs toward zero."
+[R13] Microsoft Word - op-amps1.doc — MIT OpenCourseWare (6.071J) — https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/e7b81789ae20fd3cac8c1855359b3e10_22_op_amps1.pdf
+    "It simply implies that the inverting terminal is at ground potential (zero volts) but it does not provide a current path to ground."
+[R14] Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600
+    "The current flow in the input leads is assumed to be zero, hence the current flowing through RG equals the current flowing through RF."
+[R15] 6.200 Notes: Ideal Op-Amp Circuits — MIT — https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf
+    "One of the most common and useful op-amp circuits is the inverting amplifier. This circuit has negative gain, meaning the output voltage has opposite sign to the input."
+[R16] Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600
+    "Notice that the gain is only a function of the feedback and gain resistors, so the feedback has accomplished its function of making the gain independent of the op amp parameters."
+[R17] Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600
+    "The impedance level does not set the gain; the ratio of RF/RG does."
+[R18] Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600
+    "If RF = 10K and RG = 10K the gain is two as shown in equation 2, and if RF = 100K and RG = 100K the gain is still two."
+[R19] Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600
+    "The op amp output drives current into RF until the negative input is at the voltage, VIN. This action causes VIN to appear across RG."
+[R20] Non-inverting Operational Amplifier Circuit Configuration — Electronics Tutorials — https://www.electronics-tutorials.ws/opamp/opamp_3.html
+    "Because of this virtual earth node the resistors, Rƒ and R2 form a simple potential divider network across the non-inverting amplifier with the voltage gain of the circuit being determined by the ratios of R2 and Rƒ as shown below."
+[R21] Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments — https://www.ti.com/lit/an/sboa092b/sboa092b.pdf
+    "Since no current flows into the inverting input, RO and RI form a simple voltage divider (figure 16)."
+[R22] Non-inverting Operational Amplifier Circuit Configuration — Electronics Tutorials — https://www.electronics-tutorials.ws/opamp/opamp_3.html
+    "We can see from the equation above, that the overall closed-loop gain of a non-inverting amplifier will always be greater but never less than one (unity)."
+[R23] 6.200 Notes: Ideal Op-Amp Circuits — MIT — https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf
+    "However, adding two voltages referenced to ground is a bit trickier. To accomplish this, we can use an op-amp."
+[R24] 6.200 Notes: Ideal Op-Amp Circuits — MIT — https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf
+    "If we wish to pre-weight any of the inputs, we can adjust their resistor values down (to increase the weight) or up (to decrease the weight)."
+[R25] [PDF] 2.004 Dynamics and Control II - MIT OpenCourseWare — https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/5d1ec7c7f9c99fa7a5c3e8e3693b6497_lecture_12.pdf
+    "A differential amplifier produces an output that is proportional to the difference between two inputs."
+[R26] 6.200 Notes: Ideal Op-Amp Circuits — MIT — https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf
+    "Often, one finds oneself trying to find the difference between two signals. This comes up when, for example, a small sensor is picking up a signal but in the background some large noise signal is affecting the overall system."
+[R27] AN-43: Bridge Circuits | Analog Devices — https://www.analog.com/en/resources/app-notes/an-43f.html
+    "A typical 10V powered strain gauge transducer produces only 30mV of signal “riding” on 5V of common mode level."
+[R28] Operational Amplifier Circuits — MIT OpenCourseWare (6.071J) — https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf
+    "The output voltage is thus the integral of the input."
+[R29] Operational Amplifier Circuits — MIT OpenCourseWare (6.071J) — https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf
+    "The output is thus proportional to the derivative of the input."
+[R30] Operational Amplifier Circuits — MIT OpenCourseWare (6.071J) — https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf
+    "As the integrator is sensitive to DC drifts, the differentiator is sensitive to high frequency noise."
+[R31] [PDF] 2.004 Dynamics and Control II - MIT OpenCourseWare — https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/5d1ec7c7f9c99fa7a5c3e8e3693b6497_lecture_12.pdf
+    "The unity gain amplifier is used as a buffer to minimize loading on a circuit, because it has a very high input impedance (draws no current) yet provides a low output resistance output."
+[R32] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Transducers are devices that convert physical phenomena, such as temperature, strain, pressure, or light, into electrical properties, such as voltage or resistance."
+[R33] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "However, most real-world sensors and transducers generate signals that you must condition before a DAQ device can reliably and accurately acquire the signal."
+[R34] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "Resistance temperature detectors (RTDs) are resistors whose resistance varies with temperature. Platinum is the most common, most accurate wire material; platinum RTDs are referred to as Pt-RTDs."
+[R35] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "For Pt-RTDs, the most common values for nominal resistance at 0°C are 100Ω and 1kΩ, although other values are available."
+[R36] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "With relatively low resistance (100 Ω) that changes only slightly with temperature (less than 0.4 Ω/°C), RTDs require signal conditioners with high-precision excitation current sources, high-gain amplifiers"
+[R37] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "A strain gauge is a wire or metallic foil whose resistance changes as the element deforms. When the strain gauge is tensioned (stretched), the foil elongates, causing the resistance to increase."
+[R38] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "When the strain gauge is compressed, the foil shortens, causing the resistance to decrease."
+[R39] Measuring Strain with Strain Gages - NI — https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html
+    "GF is the ratio of the fractional change in electrical resistance to the fractional change in length, or strain"
+[R40] Measuring Strain with Strain Gages - NI — https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html
+    "The GF for metallic strain gages is usually around 2."
+[R41] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Because strain measurement requires detecting very small changes in resistance, the Wheatstone bridge circuit is used predominantly."
+[R42] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "The circuit has two parallel resistive branches that act as voltage dividers for the excitation voltage, VEXCITATION."
+[R43] Driving Strain-Gauge Bridge Sensors with Signal-Conditioning ICs | Analog Devices — https://www.analog.com/en/resources/technical-articles/driving-straingauge-bridge-sensors-with-signalconditioning-ics.html
+    "The Wheatstone bridge converts the gauge's strain-induced resistance changes into a differential voltage (Figure 1)."
+[R44] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "As strain is applied to the gauges, their resistance values change, causing a change in the voltage at VMEAS."
+[R45] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "The variation in temperature creates a change in galvanic resistance of the wheatstone bridge, due to change in the resistivity of the RTD element."
+[R46] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "Usually, one, two, or four of these active resistive elements (strain gauges) are arranged in a Wheatstone bridge configuration (sometimes called a load cell) to produce a differential output voltage in response to pressure or weight."
+[R47] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "The Wheatstone bridge circuit consists of four resistive elements with a voltage excitation supply applied to the ends of the bridge."
+[R48] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "A typical bridge load cell has a sensitivity of 1 mV/V to 3 mV/V"
+[R49] Engineer’s Guide to Accurate Sensor Measurements — National Instruments — https://www.ni.com/content/dam/web/pdfs/Engineers_Guide_to_Accurate_Sensor_Measurements_EN%20(1).pdf
+    "For example, most strain gage bridges output less than 10 mV/V, or 10 millivolts of output per volt of excitation voltage."
+[R50] Engineer’s Guide to Accurate Sensor Measurements — National Instruments — https://www.ni.com/content/dam/web/pdfs/Engineers_Guide_to_Accurate_Sensor_Measurements_EN%20(1).pdf
+    "Therefore, signal conditioners for bridge-based sensors usually include amplifiers to boost the signal level, increase measurement resolution, and improve signal-to-noise ratios."
+[R51] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The zero-value process variable is represented by 4 mA. The full scale process variable is represented by 20 mA. Therefore, a 16-mA span is available to represent the entire measurement information range."
+[R52] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "The transmitter typically uses 4mA output to represent the calibrated zero input and 20mA output to depict the calibrated full-scale input signal."
+[R53] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf?ts=1788259360177
+    "The key advantages of the current loop are that the accuracy of the signal is not affected by voltage drop in the interconnecting wiring and the loop can supply the operating power to the device."
+[R54] What Is a 4-20 mA Current Loop? | Fluke — https://www.fluke.com/en-us/learn/blog/calibration/what-is-a-4-20-ma-current-loop
+    "The 4 mA "live zero" allows the system to distinguish between a valid zero reading and a fault condition like a broken wire or power loss."
+[R55] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The residual 4-mA current at zero-point allows easy detection of a wire-break condition."
+[R56] What is Live Zero in 4-20 mA Current Loop? - Inst Tools — https://instrumentationtools.com/live-zero-in-4-20-ma-current-loop
+    "A live zero provides a minimum current for the signal source which enables the device to be powered from the receiver."
+[R57] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The residual 4-mA current at zero point also allows the transmitter to be powered up if the current requirement is within 4 mA."
+[R58] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Signal conditioners convert current signals to a voltage signal by passing the input current signal through a precision resistor, as shown in Figure 8."
+[R59] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "A low-pass filter is a filter that passes low frequencies well but attenuates (or reduces) frequencies higher than the cutoff frequency."
+[R60] Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials — https://www.electronics-tutorials.ws/filter/filter_2.html
+    "The cut-off frequency or -3dB point, can be found using the standard formula, ƒc = 1/(2πRC)."
+[R61] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Almost all DAQ applications are subject to some degree of 50 or 60 Hz noise picked up from power lines or machinery."
+[R62] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Additionally, signal conditioners can include filters to reject unwanted noise within a certain frequency range."
+[R63] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "A practical means of preventing aliasing is to place a low-pass filter before the input of the ADC, to block any signal frequencies greater than the practical limit."
+[R64] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "Resolution is the number of binary bits output by the converter."
+[R65] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "an ADC with a 10-bit output can represent up to 1024 (2 ¹⁰ ) unique conditions of signal measurement."
+[R66] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "An 11-bit ADC will have twice as many states to its output (2048, or 2 ¹¹ ), representing twice as many unique conditions of signal measurement between 0% and 100%."
+[R67] Analog-to-digital converters basics — Arrow Electronics — https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html
+    "Plug in 12 to n on equation 4 and N will be 4096. With that known and the voltage reference set to 5V, you’ll have: Step Size = 5V/4096."
+[R68] Analog-to-digital converters basics — Arrow Electronics — https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html
+    "You will find that the step size will be around 0.00122V (or 1.22mV)."
+[R69] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "In data acquisition terminology, the highest-frequency waveform that an ADC can theoretically capture is the so-called Nyquist frequency, equal to one-half of the ADC’s sample frequency."
+[R70] Microsoft Word - Chapter 5 Testing Converters F.doc — Analog Devices Data Conversion Handbook — https://www.analog.com/media/en/training-seminars/design-handbooks/Data-Conversion-Handbook/Chapter5.pdf
+    "The resolution of a DAC refers to the number of unique output voltage levels that the DAC is capable of producing."
+[R71] Types of ADCs and DACs | Analog Devices — https://www.analog.com/en/resources/technical-articles/types-of-adcs-and-dacs.html
+    "For DACs, resolution is similar but reversed—incrementing the code applied to a higher resolution DAC produces smaller step sizes in the analog output."
+[R72] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The setpoint can be thought of as WHERE I WANT TO BE and the feedback can be thought of as WHERE I REALLY AM."
+[R73] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The difference between the setpoint and feedback is called the error (ε). The job of the controller is to eliminate the error."
+[R74] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The system attempts to maintain a constant velocity in the presence of disturbances primarily caused by changes in the slope of a road."
+[R75] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "In our example at the beginning, the disturbance to the cruise control regulation was any hill (or valley) that may be encountered on the road the car is traveling."
+[R76] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+Notes (claims, and the sources that support them):
+- An open-loop system has poor sensitivity to disturbances: it cannot compensate for disturbances added at the plant's input or output. A motor speed set by voltage alone is an open-loop example. [R1][R2]
+- A closed-loop system measures its output, feeds the measurement back, and corrects for disturbances; cruise control is the standard example. [R3][R4]
+- For a loop with forward block G and feedback block H, the algebra C = G(R − CH) gives C(1 + GH) = G·R, so the closed-loop transfer function is G ÷ (1 + GH). [R5][R6]
+- When reducing block diagrams, inner loops are solved first. [R7]
+- In Caltech's worked example, negative feedback with gain k reduces the sensitivity of the output to gain variations by a factor of k + 1. [R8]
+- Negative feedback also widens the range over which a system behaves linearly and reduces the effect of load disturbances. [R9]
+- An ideal op-amp with negative feedback has two rules: no current flows into either input, and the voltage between the two inputs is driven toward zero. [R10][R11]  (from an idea this one builds on)
+- With feedback from the output to the inverting input, the output takes whatever value drives the voltage between the two inputs toward zero, so the inputs end up at the same voltage. [R12][R11]  (from an idea this one builds on)
+- In an inverting amplifier the inverting input sits at zero volts (a virtual ground) but takes no current to ground, so the current through the input resistor equals the current through the feedback resistor. [R13][R14]  (from an idea this one builds on)
+- The inverting amplifier has negative gain, the output having the opposite sign to the input, and its gain depends only on the feedback and gain resistors, not on the op-amp itself. [R15][R16]  (from an idea this one builds on)
+- Resistor size does not set the gain, the ratio of the two resistors does: with RF = RG = 10 kΩ or RF = RG = 100 kΩ the noninverting gain is still two. [R17][R18]  (from an idea this one builds on)
+- In a non-inverting amplifier the output drives current into the feedback resistor until the inverting input equals the input voltage; the two resistors form a divider that sets the gain. [R19][R20][R21]  (from an idea this one builds on)
+- A non-inverting amplifier's closed-loop gain is never less than one. [R22]  (from an idea this one builds on)
+- A summing amplifier adds voltages using an op-amp, and the weight of each input is set by its own resistor: a smaller resistor gives that input more weight. [R23][R24]  (from an idea this one builds on)
+- A differential amplifier's output is proportional to the difference between its two inputs, so it can extract a small signal from shared noise; one strain gauge transducer gives only 30 mV on a 5 V common-mode level. [R25][R26][R27]  (from an idea this one builds on)
+- An op-amp integrator gives an output that is the integral of its input, and a differentiator gives an output proportional to the derivative of its input; the differentiator is sensitive to high-frequency noise. [R28][R29][R30]  (from an idea this one builds on)
+- A unity-gain amplifier is used as a buffer: its very high input impedance means it draws no current, and its low output resistance helps minimise loading on a circuit. [R31]  (from an idea this one builds on)
+- A transducer converts a physical quantity such as temperature, strain or pressure into an electrical property such as voltage or resistance, and some sensors need signal conditioning before the signal is usable. [R32][R33]  (from an idea this one builds on)
+- An RTD is a resistor whose resistance varies with temperature, and platinum Pt100 and Pt1000 types are the most common, with 100 Ω or 1 kΩ at 0 °C. [R34][R35]  (from an idea this one builds on)
+- An RTD's resistance changes only slightly with temperature, less than 0.4 Ω/°C for a 100 Ω type, so it needs high-precision excitation current and high-gain amplifiers. [R36]  (from an idea this one builds on)
+- A strain gauge is a wire or foil whose resistance rises when stretched and falls when compressed; its gauge factor, the fractional resistance change per unit strain, is around 2 for metal gauges. [R37][R38][R39][R40]  (from an idea this one builds on)
+- Because strain and RTD sensors change resistance only slightly, a Wheatstone bridge turns the small resistance change into a differential voltage. [R41][R42][R43][R44][R45]  (from an idea this one builds on)
+- Usually one, two or four strain gauges are arranged in a Wheatstone bridge, sometimes called a load cell, to give a differential output voltage in response to pressure or weight. [R46][R47]  (from an idea this one builds on)
+- A bridge's output is small: a typical load cell gives 1 to 3 mV per volt of excitation, and signal conditioners include amplifiers to boost it. [R48][R49][R50][R27]  (from an idea this one builds on)
+- In a 4–20 mA loop the transmitter sends 4 mA for the bottom of the range and 20 mA for the top, a 16 mA span. [R51][R52]  (from an idea this one builds on)
+- In the 4–20 mA loop the accuracy of the signal is not affected by voltage drop in the wiring, and the loop can also supply the operating power to the device. [R53]  [CONTESTED: Sources give two reasons for the 4 mA live zero, and one calls the broken-wire explanation a myth: Fluke and Texas Instruments stress fault detection, while Inst Tools says the real reason is loop power and that faults do not always read 0 mA.]  (from an idea this one builds on)
+- The 4 mA live zero lets the receiver tell a genuine zero reading from a broken wire or lost power, . [R54][R55][R56]  (from an idea this one builds on)
+- The 4 mA minimum also lets a two-wire transmitter be powered from the loop itself, so the signal wires carry power as well as the measurement. [R57][R56]  (from an idea this one builds on)
+- A signal conditioner turns the loop current into a voltage by passing it through a precision resistor, so the voltage across the resistor follows the current. [R58]  (from an idea this one builds on)
+- A low-pass filter passes low frequencies and reduces those above its cutoff, and a simple RC low-pass filter has its cut-off, the −3 dB point, at ƒc = 1/(2πRC). [R59][R60]  (from an idea this one builds on)
+- Signal conditioners can include filters to reject unwanted noise, such as the 50 or 60 Hz picked up from power lines; a low-pass filter before an ADC also blocks frequencies that would alias. [R61][R62][R63]  (from an idea this one builds on)
+- An ADC's resolution is the number of bits it outputs: 10 bits can represent 1024 values, and each extra bit doubles the count. [R64][R65][R66]  (from an idea this one builds on)
+- A 12-bit ADC over a 5 V range has 4096 levels, so each step is about 1.22 mV. [R67][R68]  (from an idea this one builds on)
+- The highest frequency an ADC can capture in theory is the Nyquist frequency, half its sample frequency. [R69]  (from an idea this one builds on)
+- A DAC has the same kind of resolution, set by its bits: a higher-resolution DAC produces smaller steps in its analog output. [R70][R71]  (from an idea this one builds on)
+- A control loop compares where you want to be (the setpoint) with where you are (the measured feedback). The difference is the error, and the controller's job is to remove it. [R72][R73]  (whole topic)
+- A car's cruise control is a feedback system: it measures the car's speed and adjusts the throttle to hold a constant speed against disturbances such as changes in the slope of the road. [R74][R4][R75]  (whole topic)
+- The 4–20 mA current loop is perhaps the most common analog standard in industry for sending sensor data from the field to a PLC. [R76]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i3",
+ "title": "Open and closed loops",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is a load slowing the motor far less when you close the loop.",
+  "title": "Close the loop",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Along the top is a block diagram of a motor-speed loop. The setpoint, 1,000 rpm, comes in from the left to a circle. The circle takes away the feedback and passes on the error. A box marked G stands for the controller, the drive and the motor together. It turns the error into speed. A box marked H, the speed sensor, carries the speed back to the circle. H is 1 here, so the sensor reports the speed exactly. Each arrow shows its value live.\n\nBelow is a graph of speed against time, with the setpoint as a dashed line. The motor takes a moment to speed up, so the line curves before it levels off.\n\nA switch opens or closes the loop. Open, the path through H is cut, and the drive is simply set for 1,000 rpm. Closed, the circle compares, and G acts on the error.\n\nA slider sets G from 1 to 100, in steps of 1. It opens on 9. With the loop closed, the speed settles at G ÷ (1 + GH) of the setpoint. That is 500 rpm at G = 1, 900 rpm at G = 9 and 990 rpm at G = 100. While a value is asked, it shows as ?.\n\nA Load button adds a load that costs 200 rpm with the loop open. Open, the speed falls from 1,000 rpm to 800 rpm and stays there. Closed, the sensor sees the drop, the error grows, and G pushes harder. The speed then loses only the 200 rpm divided by 1 + GH. At G = 9 that is 20 rpm, so it settles at 880 rpm. At G = 100 it loses about 2 rpm.\n\nOn the rule's steps the arrows show the check round the loop. The output is 900 rpm, the feedback 900 rpm and the error 100 rpm. G times the error is 9 × 100 = 900 rpm.\n\nOn the last step the diagram shows a loop inside a loop. The inner loop folds into one box first, then the boxes in a row, then the outer loop.",
+  "ignores": "The motor here has one simple lag. With it, no setting of G makes the speed swing. Real loops have delays, and too much G can make them overshoot or swing. The drive here can push as hard as it is asked. A real drive runs out of push, and then the loop cannot win back a big load. The sensor is perfect and instant. The controller only multiplies the error by G. Real controllers do more. The time axis is a sketch, with no times marked.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Setpoint, in rpm",
+    "value": 1000,
+    "kind": "assumed"
+   },
+   {
+    "label": "H, the speed sensor's gain",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "G slider, lowest",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "G slider, highest",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "G slider step",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "G, opening setting",
+    "value": 9,
+    "kind": "control"
+   },
+   {
+    "label": "Settled speed at G = 1, in rpm",
+    "value": 500,
+    "kind": "computed"
+   },
+   {
+    "label": "GH at G = 9",
+    "value": 9,
+    "kind": "computed"
+   },
+   {
+    "label": "1 + GH at G = 9",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Closed-loop gain at G = 9",
+    "value": 0.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Settled speed at G = 9, in rpm",
+    "value": 900,
+    "kind": "computed"
+   },
+   {
+    "label": "Error at G = 9, in rpm",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you G",
+    "value": 19,
+    "kind": "control"
+   },
+   {
+    "label": "Now-you closed-loop gain",
+    "value": 0.95,
+    "kind": "computed"
+   },
+   {
+    "label": "Now-you speed, in rpm",
+    "value": 950,
+    "kind": "computed"
+   },
+   {
+    "label": "Closed-loop gain at G = 100",
+    "value": 0.99,
+    "kind": "computed"
+   },
+   {
+    "label": "Settled speed at G = 100, in rpm",
+    "value": 990,
+    "kind": "computed"
+   },
+   {
+    "label": "G after halving",
+    "value": 50,
+    "kind": "control"
+   },
+   {
+    "label": "Closed-loop gain at G = 50",
+    "value": 0.98,
+    "kind": "computed"
+   },
+   {
+    "label": "Settled speed at G = 50, in rpm",
+    "value": 980,
+    "kind": "computed"
+   },
+   {
+    "label": "Speed lost by halving G, closed, in rpm",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Load's cost with the loop open, in rpm",
+    "value": 200,
+    "kind": "assumed"
+   },
+   {
+    "label": "Open-loop speed with the load, in rpm",
+    "value": 800,
+    "kind": "computed"
+   },
+   {
+    "label": "Closed-loop loss from the load at G = 9, in rpm",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Closed-loop speed with the load at G = 9, in rpm",
+    "value": 880,
+    "kind": "computed"
+   },
+   {
+    "label": "Closed-loop loss from the load at G = 100, about, in rpm",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Op-amp feedback H, a tenth",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Op-amp chip's own gain G, an example",
+    "value": 100000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Op-amp GH",
+    "value": 10000,
+    "kind": "computed"
+   },
+   {
+    "label": "Op-amp 1 + GH",
+    "value": 10001,
+    "kind": "computed"
+   },
+   {
+    "label": "Op-amp closed-loop gain",
+    "value": 9.999,
+    "kind": "computed"
+   },
+   {
+    "label": "Op-amp gain from 1 ÷ H",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Inner loop G",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Inner loop H",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Inner loop 1 + GH",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Inner loop shrunk",
+    "value": 0.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Box in a row after the inner loop",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Forward path after multiplying",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Outer loop H",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Outer loop GH",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Outer loop 1 + GH",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Whole diagram's gain",
+    "value": 1.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: tank level setpoint, in metres",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: G",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: 1 + GH",
+    "value": 25,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: closed-loop gain",
+    "value": 0.96,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: level, in metres",
+    "value": 1.92,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: gap, in metres",
+    "value": 0.08,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice now-you G",
+    "value": 49,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice now-you level, in metres",
+    "value": 1.96,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "An open loop sends a command and never checks the result. A closed loop measures its output, compares it with what you want, and corrects the difference. Closing the loop changes the gain from G to G ÷ (1 + GH).\n\n**1. Open loop: set it and never check**\nHow do you set a motor's speed? The simplest way is to set its supply voltage and leave it.[^1] Nothing measures the speed. That is an [[open loop]]: the command goes out, and nothing comes back.\nNow add a load, say a pump working harder. The motor slows. Nothing notices, so nothing corrects it. An open loop cannot correct a disturbance like this.[^2]\nA hill is the same kind of disturbance for a car.[^3] Hold the throttle still, and the car slows on the way up.\n\n**2. Closed loop: measure, compare, correct**\nWhat does a cruise control add? It measures the speed and adjusts the throttle.[^4] It does three jobs, over and over.\n1. Measure: a sensor reads where you really are.\n2. Compare: take that from the [[setpoint]], where you want to be.[^5] The difference is the error.\n3. Correct: the controller acts to remove the error.[^6]\nFeeding the measurement back like this makes a [[closed loop]].[^7] A tank level loop does the same three jobs. Its level transmitter measures, and a valve corrects.\nNow add the load again. The speed starts to fall, so the error grows. The controller pushes the motor harder, and wins most of the speed back.\nThis is the negative feedback you met in the op-amp. A rising output shrinks the error, so the loop pushes back towards the setpoint.\n\n**3. Reading a block diagram**\nHow do you draw a loop on paper? Use a block diagram: boxes joined by arrows. Each arrow carries a signal. Each box multiplies the signal going in by its own gain.\nThe circle on the left takes the feedback away from the setpoint. What comes out is the error.\nG is the forward path: everything from the error to the output. In a speed loop, that is the controller, the drive and the motor.\nH is the feedback path, usually the sensor. It turns the output into the measurement.\nRead the loop in words. The error is the setpoint less H times the output. The output is G times the error.\nG and H can be whole transfer functions. Plain numbers show the idea just as well.\n\n**4. The closed-loop rule: G ÷ (1 + GH)**\nG on its own is called the open-loop gain.[^8] How does closing the loop change it?\nThe rule to remember: closed-loop gain = G ÷ (1 + GH).[^9] Read it as: G over one plus G times H. The plus in 1 + GH comes from the minus at the circle, where the feedback is taken away.\nIt is just the two lines from part 3 put together. The check below shows the two lines agree.\nSay G is 9, H is 1 and the setpoint is 1,000 rpm.\n1. Multiply round the loop: GH = 9 × 1 = 9.\n2. Add 1: 1 + GH = 1 + 9 = 10.\n3. Divide: G ÷ (1 + GH) = 9 ÷ 10 = 0.9.\n4. Scale the setpoint: 0.9 × 1,000 rpm = 900 rpm.\nCheck it round the loop. 900 rpm comes back, so the error is 1,000 − 900 = 100 rpm. G times that is 9 × 100 = 900 rpm. It balances.\nNotice the 100 rpm gap. The loop needs some error left to keep the motor pushing.\nNow you: make G 19. You should get 950 rpm.\n\n**5. Why feedback is worth it**\nMake G bigger, and the speed gets closer to the setpoint. With G at 100: 100 ÷ 101 = 0.99, so 990 rpm.\nAn open loop is only right while nothing changes. Now say G halves to 50. Then 50 ÷ 51 = 0.98, so 980 rpm. Halving G cost only 10 rpm. In an open loop, halving G would halve the speed.\nSo negative feedback makes the output depend much less on the parts in G. It also shrinks the effect of a load.[^10]\nWhen GH is large, 1 + GH is almost GH. So G ÷ (1 + GH) is almost G ÷ GH, which is 1 ÷ H. The sensor sets the answer.\nThat is the op-amp again. In the non-inverting amplifier, the divider feeds back a tenth, so H = 0.1. Say the chip's own G is 100,000. The gain is 100,000 ÷ 10,001 = 9.999. That is almost exactly 1 ÷ 0.1 = 10, which is why the resistors set it.[^11]\n\n**6. Shrinking a bigger diagram**\nWhat if a diagram has more boxes? Two boxes in a row multiply, because each one multiplies what the last one gave it. A loop shrinks to one box of G ÷ (1 + GH). If one loop sits inside another, solve the inner one first.[^12]\nSay an inner loop has G = 4 and H = 1. It feeds a box of 10, and the outer loop has H = 0.5.\n1. Shrink the inner loop: 4 ÷ (1 + 4 × 1) = 4 ÷ 5 = 0.8.\n2. Multiply the boxes in a row: 0.8 × 10 = 8.\n3. Shrink the outer loop: 8 ÷ (1 + 8 × 0.5) = 8 ÷ 5 = 1.6.\nSo the whole diagram is one box, with a gain of 1.6.\n\nSo a cruise control never needs to see the hill. It sees the speed fall, and the error tells it to press harder.[^4]\n\n**A closed loop measures its output and corrects the error, which turns the gain G into G ÷ (1 + GH).[^9]**"
+ },
+ "analogy": {
+  "text": "Think of running a bath. Open loop is turning the tap on and coming back in ten minutes. If the water pressure drops, the bath comes up short, and you never knew. Closed loop is standing over it and watching the level. You turn the tap down as the water nears your line. Now a drop in pressure hardly matters. What matters is how well you can see the line.",
+  "breaks": "You can watch the line and stop exactly on it. A loop that only multiplies the error by G settles just short of its setpoint. It needs some error left to keep pushing. You also see the water straight away, while real sensors and drives take time to respond."
+ },
+ "practice": {
+  "text": "- Find the setpoint, the output and what measures the output.\n- Mark the forward path G, from the error to the output. Mark the feedback path H, usually the sensor.\n- Solve any inner loop first.[^12]\n- Multiply boxes that sit in a row.\n- Use closed-loop gain = G ÷ (1 + GH).\n- Check round the loop: G times the error should equal the output.\n\n**Rules of thumb:** An open loop cannot correct a load or a hill.[^2] A closed loop with a big GH has a gain of almost 1 ÷ H. So the sensor sets the accuracy. A loop that only multiplies its error settles a little short of the setpoint.\n\n**Worked example:** say a tank level loop has a setpoint of 2 m. The level transmitter reads true, so H = 1. G is 24.\n1. Multiply round the loop: GH = 24 × 1 = 24.\n2. Add 1: 1 + GH = 25.\n3. Divide: 24 ÷ 25 = 0.96.\n4. Scale the setpoint: 0.96 × 2 m = 1.92 m.\n5. Check: the error is 2 − 1.92 = 0.08 m, and 24 × 0.08 = 1.92 m.\nSo the level settles 8 cm short. Now you: make G 49. You should get 1.96 m.\n\n**Common mistakes**\n- Writing 1 − GH. With negative feedback, the bottom line is 1 + GH.\n- Forgetting the 1. With G = 9 and H = 1, the gain is 0.9, not 1.\n- Expecting gain alone to reach the setpoint exactly. It needs some error left to keep pushing.\n- Trusting the output when the sensor reads wrong. The loop holds the measurement at the setpoint, not the real value.\n- Thinking feedback adds power. It only steers the drive, and the drive can push no harder than its limit."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [
+  "ee-closed-loop"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley",
+   "url": "https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf",
+   "quote": "Motor voltage speed control (input: voltage, output: speed)"
+  },
+  {
+   "n": 2,
+   "title": "EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley",
+   "url": "https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf",
+   "quote": "Has poor sensitivity to disturbances, i.e., it cannot compensate for disturbances that add at the input nor output of the plant"
+  },
+  {
+   "n": 3,
+   "title": "Application Note - Introduction to PID Control — Yaskawa",
+   "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf",
+   "quote": "In our example at the beginning, the disturbance to the cruise control regulation was any hill (or valley) that may be encountered on the road the car is traveling."
+  },
+  {
+   "n": 4,
+   "title": "Feedback Systems — Caltech Computing + Mathematical Sciences",
+   "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+   "quote": "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+  },
+  {
+   "n": 5,
+   "title": "Application Note - Introduction to PID Control — Yaskawa",
+   "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf",
+   "quote": "The setpoint can be thought of as WHERE I WANT TO BE and the feedback can be thought of as WHERE I REALLY AM."
+  },
+  {
+   "n": 6,
+   "title": "Application Note - Introduction to PID Control — Yaskawa",
+   "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf",
+   "quote": "The difference between the setpoint and feedback is called the error (ε). The job of the controller is to eliminate the error."
+  },
+  {
+   "n": 7,
+   "title": "EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley",
+   "url": "https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf",
+   "quote": "Corrects for disturbances by gathering measurements, feeding measurements back through a feedback (FB) path, and comparing measurements to previous and future inputs"
+  },
+  {
+   "n": 8,
+   "title": "Lecture 13 Feedback: static and dynamic — Stanford",
+   "url": "https://web.stanford.edu/class/ee102/lectures/feedback.pdf",
+   "quote": "is called the closed-loop system gain ( A is called open-loop system gain)"
+  },
+  {
+   "n": 9,
+   "title": "Transient Response, Stability and Steady-State Values – Control Systems — University of Kansas",
+   "url": "https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error",
+   "quote": "C(s) (1+ G (s) H (s)) = G (s)R(s)"
+  },
+  {
+   "n": 10,
+   "title": "Feedback Systems — Caltech Computing + Mathematical Sciences",
+   "url": "http://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-principles_24Jul2020.pdf",
+   "quote": "Combining these three sets of analyses, we see that negative feedback increases the range of linearity of the system, decreases the sensitivity of the system to parameter uncertainty, and attenuates load disturbances."
+  },
+  {
+   "n": 11,
+   "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+   "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+   "quote": "Notice that the gain is only a function of the feedback and gain resistors, so the feedback has accomplished its function of making the gain independent of the op amp parameters."
+  },
+  {
+   "n": 12,
+   "title": "Transient Response, Stability and Steady-State Values – Control Systems — University of Kansas",
+   "url": "https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error",
+   "quote": "Inner loops should be solved first."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

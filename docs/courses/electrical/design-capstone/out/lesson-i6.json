@@ -1,0 +1,731 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:48:34.280Z",
+ "startedAt": "2026-12-12T23:48:34.280Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i6",
+  "title": "The capstone",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is every later milestone reopening when you change the submain from 10 to 16 mm².",
+   "title": "From brief to handover",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "The picture changes view as you step through the design.\n\nFirst comes the load schedule. Each row is a load, with its kW, its share running at once and the kW it adds. Beside it, two bars on one kW scale show the connected load, 28.5 kW, and the maximum demand. Under them is the current per line, I = P ÷ (√3 × V). A slider sets the sockets' share. At 0.25, the maximum demand is 22.5 kW, or 32.5 A per line.\n\nThe milestone view shows seven cards down the picture, in order. They are Specification, Load schedule, Calculation pack, Protection, Simulation, Test plan and Handover. Each card shows its key figures, and a tick once it passes. The Protection card gives the expected Zs as the cold figure, still to be worked hot and checked against the device's limit. A card in hand is outlined, and the ones after it read \"to come\". On some steps a Submain cable choice picks 10 or 16 mm². Change it, and every tick from the calculation pack down clears. Each card then rechecks in turn, top to bottom, and ticks again. The specification and load schedule stay as they are, because neither depends on the submain.\n\nThe chain view shows the compressor circuit as six boxes: design current, device, cable, voltage drop, fault heat and discrimination. Boxes 1 to 5 have a pass mark, and the header says the table figures are examples. The drop box adds the submain's drop to the compressor's own 3.0 V. The fault heat box works S = √10,000 ÷ 115 = 0.87 mm² against the 4 mm² core. The discrimination box is a sketch of two curves, not makers' curves, so it has no tick.\n\nThe loop view draws the earth fault loop at the compressor as one series circuit. A 230 V source, line to earth, feeds three resistances in series. They are Ze, the submain's R1 + R2 and the compressor cable's R1 + R2. A fault at the compressor closes the loop. Beside it is the VIR triangle with I covered. Under it, Zs is added up. Then the fault current is worked by hand, beside the model's answer. On one step, the nodes are numbered and the netlist is listed.\n\nThe test view shows the compressor circuit as a test plan. Each test card, in order, shows the reading the design predicts: R1 + R2 near 0.13 Ω and Zs near 0.54 Ω.",
+   "ignores": "The figures are example values for one workshop. Check cable ratings and drops in your own tables. The resistances are worked at 20 °C, close to the temperature you test at. For disconnection and fault heat, work them hot, as you already do. The maximum demand took the power factor as 1. The compressor's plate current includes its real power factor. So it is a little higher than 12.5 kW at a power factor of 1 would give. The model is one loop of resistances. A real fault loop has some reactance too, and the supply's Ze varies. The heaters' circuit and the spare way in the board are not drawn.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Supply voltage, line to line, in volts",
+     "value": 400,
+     "kind": "constant"
+    },
+    {
+     "label": "Compressor plate rating, shaft output, in kW",
+     "value": 11,
+     "kind": "assumed"
+    },
+    {
+     "label": "Compressor input power, in kW",
+     "value": 12.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Connected load, in kW",
+     "value": 28.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Maximum demand, in kW",
+     "value": 22.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Maximum demand per line, in amps",
+     "value": 32.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Submain fuse, in amps",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Submain cable from the calculation pack, in mm²",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Submain drop at 10 mm², in volts",
+     "value": 3.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Lifetime loss saving of 16 mm², in pounds",
+     "value": 726,
+     "kind": "computed"
+    },
+    {
+     "label": "Years of cable life in that saving",
+     "value": 40,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Bigger submain cable, in mm²",
+     "value": 16,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example voltage drop of 16 mm², in mV/A/m",
+     "value": 2.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Submain length, in metres",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Millivolts in a volt",
+     "value": 1000,
+     "kind": "constant"
+    },
+    {
+     "label": "Submain drop at 16 mm², in volts",
+     "value": 2.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Compressor full-load current from its plate, example, in amps",
+     "value": 21,
+     "kind": "assumed"
+    },
+    {
+     "label": "Compressor device rating, example, in amps",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ca, ambient temperature factor",
+     "value": 0.94,
+     "kind": "assumed"
+    },
+    {
+     "label": "Table figure the cable must reach, in amps",
+     "value": 26.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Example table figure for 2.5 mm², in amps",
+     "value": 26,
+     "kind": "assumed"
+    },
+    {
+     "label": "Smaller cable tried, in mm²",
+     "value": 2.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Compressor cable, in mm²",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example table figure for 4 mm², in amps",
+     "value": 35,
+     "kind": "assumed"
+    },
+    {
+     "label": "Iz of the 4 mm² cable, in amps",
+     "value": 32.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Example voltage drop of 4 mm², in mV/A/m",
+     "value": 9.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Compressor cable length, in metres",
+     "value": 15,
+     "kind": "assumed"
+    },
+    {
+     "label": "Compressor circuit drop, in volts",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Drop left for power circuits, in volts",
+     "value": 14,
+     "kind": "computed"
+    },
+    {
+     "label": "Total drop to the compressor, in volts",
+     "value": 5.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Clearing time below which maker's I²t is used, in seconds",
+     "value": 0.1,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Maker's let-through energy, example, in A²s",
+     "value": 10000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Square root of 10,000",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "k for a copper core in a PVC cable",
+     "value": 115,
+     "kind": "constant"
+    },
+    {
+     "label": "Smallest safe protective conductor, in mm²",
+     "value": 0.87,
+     "kind": "computed"
+    },
+    {
+     "label": "Copper resistivity, in ohm mm² per metre",
+     "value": 0.0172,
+     "kind": "constant"
+    },
+    {
+     "label": "Submain R1 + R2 at 16 mm², in ohms",
+     "value": 0.0645,
+     "kind": "computed"
+    },
+    {
+     "label": "Submain R1 + R2 at 10 mm², in ohms",
+     "value": 0.1032,
+     "kind": "computed"
+    },
+    {
+     "label": "Compressor cable R1 + R2, in ohms",
+     "value": 0.129,
+     "kind": "computed"
+    },
+    {
+     "label": "Ze at the main board, example, in ohms",
+     "value": 0.35,
+     "kind": "assumed"
+    },
+    {
+     "label": "Expected Zs at the compressor, 16 mm² submain, in ohms",
+     "value": 0.5435,
+     "kind": "computed"
+    },
+    {
+     "label": "Expected Zs at the compressor, 10 mm² submain, in ohms",
+     "value": 0.58,
+     "kind": "computed"
+    },
+    {
+     "label": "Line to earth voltage, in volts",
+     "value": 230,
+     "kind": "constant"
+    },
+    {
+     "label": "Fault current at the compressor, 16 mm² submain, in amps",
+     "value": 423,
+     "kind": "computed"
+    },
+    {
+     "label": "Fault current at the compressor, 10 mm² submain, in amps",
+     "value": 395,
+     "kind": "computed"
+    },
+    {
+     "label": "Expected R1 + R2 reading for the compressor, about, in ohms",
+     "value": 0.13,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: heater load, in kW",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: √3, about",
+     "value": 1.73,
+     "kind": "constant"
+    },
+    {
+     "label": "Practice: heater design current, in amps",
+     "value": 8.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: heater device, example, in amps",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: table figure the heater cable must reach, in amps",
+     "value": 10.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: example table figure for 1.5 mm², in amps",
+     "value": 17.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: Iz of the 1.5 mm² cable, in amps",
+     "value": 16.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: example voltage drop of 1.5 mm², in mV/A/m",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: heater cable length, in metres",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: heater circuit drop, in volts",
+     "value": 4.35,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: total drop to the heaters, in volts",
+     "value": 6.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Five per cent of 400 V, in volts",
+     "value": 20,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A capstone design takes one small job from brief to handover. Here it is the workshop: its board and its circuits. Each milestone takes its numbers from the one before. So the whole design reads as one chain, with a reason for every figure.\n\n**1. The brief and the load schedule**\nWhere does a design start? With a written brief that says what the system must do. That is the [[specification]]. For the workshop, it names the supply: 400 V three-phase. It lists each big load, its kW and its hours of use.[^3] It also says where each load is and how it runs.[^4]\nNext comes the load schedule, which you have built already. The connected load is 28.5 kW. With your shares, the maximum demand is 22.5 kW, or 32.5 A per line. That figure sizes the submain.[^5] The shares are your call as the designer, so write each reason beside it.[^6]\n\n**2. The submain, and a choice for the years ahead**\nWhat did the calculation pack give the submain? A 40 A fuse and 10 mm² cable, with a 3.7 V drop. Now weigh the years ahead. Going up to 16 mm² saves about £726 of losses over 40 years. Say the extra cable and glands cost less than that. Then 16 mm² gives the lower total, so you choose it.[^7]\nThat reopens the chain. Say 16 mm² gives 2.4 mV/A/m. The drop falls: 2.4 × 32.5 × 30 ÷ 1000 = 2.3 V. The resistance falls too, so the fault current rises. Recheck fault heat and discrimination before you go on.\nTwo small choices help whoever looks after it. A local isolator by the compressor lets them lock it off and work on it, with the lights on. A spare way in the board leaves room for later.\n\n**3. A final circuit: the compressor**\nHow big must the compressor's own circuit be? Diversity relaxes nothing here: it must carry the full current.[^8] Say its plate gives 21 A at full load, the current it draws. So Ib = 21 A.[^9]\n1. Pick the device. A motor draws a surge as it starts, so say a 25 A device made to ride through it. So 21 ≤ 25.\n2. Find the table figure needed. The cable runs alone, so only Ca applies. Say Ca is 0.94, as before. It ≥ 25 ÷ 0.94 = 26.6 A.\n3. Pick the cable. Say 2.5 mm² gives 26 A, just short. Say 4 mm² gives 35 A. Iz = 35 × 0.94 = 32.9 A, so 21 ≤ 25 ≤ 32.9.[^10]\n4. Check the drop. Say 4 mm² gives 9.5 mV/A/m over its 15 m. The drop is 9.5 × 21 × 15 ÷ 1000 = 3.0 V. That is inside the 14 V left for power circuits.\nWith the submain's 2.3 V, the compressor sees 5.3 V of drop in all.[^11]\n\n**4. Protection: fault heat, discrimination and Zs**\nWill the cable survive a fault, and will only its own device open?\n1. Check fault heat. Say the device clears a big fault in under 0.1 s, so use the maker's I²t.[^2] Say 10,000 A²s, with k = 115 as before. S = √10,000 ÷ 115 = 100 ÷ 115 = 0.87 mm². The 4 mm² protective core passes.\n2. Check discrimination. A compressor fault should open its 25 A device, not the 40 A submain fuse.[^12] Check the pair on the makers' data.\n3. Work the expected Zs. Say each protective core matches its line cores. At 20 °C, R = ρ × L ÷ A, for the line and protective cores, gives R1 + R2. It is 0.0645 Ω for the submain and 0.129 Ω for the compressor cable. Say Ze is 0.35 Ω. Zs = 0.35 + 0.0645 + 0.129 = 0.5435 Ω, about 0.54 Ω.[^13] That is the cold figure you expect to measure. Work it hot, then check it against the device's limit.\n\n**5. The simulation check**\nDoes a model agree with your sums? Build the earth fault loop as a netlist. A 230 V source, line to earth, feeds Ze and both cables' R1 + R2 in series. Put a short at the compressor, and work it by hand first.[^14]\n1. Cover I in the VIR triangle: V sits over R. Here R is Zs, so I = V ÷ Zs.\n2. Put in the numbers: I = 230 ÷ 0.5435.\n3. Divide: I = 423 A.\nThe simulator should give 423 A too. If it does not, check the netlist before you trust either. A model also lets you try faults you would never stage on site.[^15]\n\n**6. The test plan and the handover pack**\nHow will you prove the built workshop matches the design? Write a [[test plan]] before anyone picks up a tester. It lists the tests in order: inspect, dead tests, then live tests.[^16] For every circuit, it gives the reading the design predicts. For the compressor, expect R1 + R2 near 0.13 Ω and Zs near 0.54 Ω. Then come the functional checks, such as working the compressor's isolator.[^17]\nAt the end, hand over the certificate, with the inspection record and the results.[^18] Add the circuit chart.[^19] Add the calculation pack and the model too. Then whoever takes over can operate, maintain and replace parts, with the reasons in front of them.[^20]\n\n**One design, one chain: each milestone feeds the next, and the tests prove the lot.**"
+  },
+  "analogy": {
+   "text": "Think of building a house. The foundations are sized for the walls, and the walls for the roof. An inspector checks each stage before the next one covers it up. At the end, the owner gets the keys and the certificates. A design runs the same way: brief, schedule, cables, protection, model, tests and handover.",
+   "breaks": "On a house, you cannot change the foundations once the walls are up. On paper, you can change an early figure at any time. You just rework every milestone after it, as the 16 mm² choice did."
+  },
+  "practice": {
+   "text": "- Write the specification: the supply, every big load, its kW, its hours and where it is.[^3]\n- Build the load schedule. Give each share a reason, and find the maximum demand.[^6]\n- Size the submain from the maximum demand, through the whole chain.\n- Size each final circuit for its own full current.[^8] Add its drop to the submain's.[^11]\n- Check fault heat, discrimination and Zs for every circuit.[^21]\n- Weigh lifetime losses, spares, isolators and access. If a choice changes a cable, rework the chain after it.\n- Model the key circuits, and check the model against your hand sums and the specification.[^22]\n- Write the test plan, in test order, with the reading you expect for each circuit.[^16]\n- Plan the handover pack: the certificate, the results and the circuit chart.[^19] Add the calculation pack and the model.\n- Give the certificate to the person who ordered the work.[^23]\n\n**Rules of thumb:** change one figure, and rework every milestone after it. Write every expected reading before the test, so a wrong one stands out. Keep the drop budget in view: the submain's drop and each final circuit's add together.\n\n**Worked example: the heater circuit.** The heaters are 6 kW, balanced across the three lines. Heaters draw their power at a power factor of 1.\n1. Find Ib: I = P ÷ (√3 × V) = 6,000 ÷ (1.73 × 400) = 8.7 A.\n2. Pick the device. Say 10 A, so 8.7 ≤ 10.\n3. Find the table figure needed. Say it runs alone, so only Ca applies, 0.94 as before. It ≥ 10 ÷ 0.94 = 10.6 A. Say 1.5 mm² gives 17.5 A. Iz = 17.5 × 0.94 = 16.5 A. So 8.7 ≤ 10 ≤ 16.5.\n4. Check the drop. Say 1.5 mm² gives 25 mV/A/m, over 20 m. The drop is 25 × 8.7 × 20 ÷ 1000 = 4.35 V, inside the 14 V.\n5. Add the submain's 2.3 V: about 6.7 V in all. That is inside 20 V, which is 5% of 400 V.[^24]\n6. Then do fault heat, discrimination, the expected Zs, the test plan line and the chart entry, as for the compressor.\n\n**Common mistakes**\n- Treating each milestone as its own job. A change in one reopens every one after it.\n- Sizing a final circuit by its share of the demand. It must carry its load's full current.[^8]\n- Checking a final circuit's drop on its own. Add the submain's drop first.[^11]\n- Writing the test plan after the job. Without expected readings, a wrong reading can look normal.\n- Handing over certificates with no reasons. The next designer cannot tell which figures were choices."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-max-demand",
+   "ee-adiabatic"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Underground power cables | Engineering & Technology Reference",
+    "url": "https://digital-library.theiet.org/doi/full/10.1049/etr.2016.0171?doi=10.1049%2Fetr.2016.0171",
+    "quote": "Selection of cable size based solely on the minimum cross-section suitable for the required current will minimise the initial investment but does not take account of the cost of losses over the anticipated life of the cable, which would typically be 40 years."
+   },
+   {
+    "n": 2,
+    "title": "Protective Conductor Calculations and the Adiabatic Equation: Best Practice Guidance",
+    "url": "https://electrical.theiet.org/wiring-matters/years/2026/111-october-2026/the-adiabatic-equation-in-regulation-54313-of-bs-76712018plusa42026",
+    "quote": "Where the disconnection time of the protective device is less than 0.1 seconds, manufacturer’s data must be consulted to ascertain I²t values."
+   },
+   {
+    "n": 3,
+    "title": "Designer's Guide to Energy Efficient Electrical Installations Wiring ...",
+    "url": "https://electrical.theiet.org/media/2717/designers-guide-to-energy-efficient-electrical-installations-wiring-matters-series.pdf",
+    "quote": "The designer should use the consultation period to ensure that all major loads are identified in respect of their rating (kW) and their hours of operation."
+   },
+   {
+    "n": 4,
+    "title": "General rules of electrical installation design - Electrical Installation Guide",
+    "url": "https://www.electrical-installation.org/enwiki/General_rules_of_electrical_installation_design",
+    "quote": "The total power demand can be calculated based on the location and power of each load, together with the knowledge of the operating modes (steady state demand, starting conditions, non simultaneous operation, etc.)."
+   },
+   {
+    "n": 5,
+    "title": "Maximum Demand and Diversity for Homes Explained | OW Electric",
+    "url": "https://www.owelectric.co.uk/regulations/maximum-demand-diversity",
+    "quote": "Maximum demand is the most current an installation is likely to draw at one time. It decides the size of the supply, the main fuse, the meter tails and every distribution circuit."
+   },
+   {
+    "n": 6,
+    "title": "Estimation of actual maximum kVA demand - Electrical Installation Guide",
+    "url": "https://www.electrical-installation.org/enwiki/Estimation_of_actual_maximum_kVA_demand",
+    "quote": "The determination of ks factors is the responsibility of the designer, since it requires a detailed knowledge of the installation and the conditions in which the individual circuits are to be exploited."
+   },
+   {
+    "n": 7,
+    "title": "Principlesof Economic and Energy Efficient Cable Sizing",
+    "url": "https://copper.com.au/wordpress/wp-content/uploads/Principles-of-Economic-and-Energy-Efficient-Cable-Sizing-AusEng-Sep-...1.pdf",
+    "quote": "The most economical size of conductor is achieved when the sum of the future costs of energy losses and the initial cost of purchase and installation are minimised."
+   },
+   {
+    "n": 8,
+    "title": "Maximum Demand and Diversity for Homes Explained | OW Electric",
+    "url": "https://www.owelectric.co.uk/regulations/maximum-demand-diversity",
+    "quote": "A diversity allowance relaxes nothing else. Each cable and device must still suit the current it carries."
+   },
+   {
+    "n": 9,
+    "title": "Does the kW on the nameplate show power consumption or shaft…",
+    "url": "https://hemmotor.com/en/faq/electric-motor-selection-questions/does-the-kw-on-the-nameplate-show-power-consumption-or-shaft-power",
+    "quote": "generator, transformer and cable sizing use the input power and current."
+   },
+   {
+    "n": 10,
+    "title": "Electrical installation handbook",
+    "url": "https://library.e.abb.com/public/561a28a17753c444c125714f00360967/1SDC010001D0204.pdf",
+    "quote": "the rated current or the set current of the circuit-breaker shall be higher than the load current, but lower than the current carrying capacity of the conductor: Ib ≤ In ≤ Iz"
+   },
+   {
+    "n": 11,
+    "title": "Calculating Voltage Drop with NICEIC - Professional Electrician",
+    "url": "https://professional-electrician.com/technical/calculating-voltage-drop-with-niceic",
+    "quote": "Therefore, the total percentage voltage drop between the origin of the installation and the load is equal to the sum of the distribution circuit (1.65 %) and the final circuit (2.19 %), which is 3.84 %."
+   },
+   {
+    "n": 12,
+    "title": "Bussmann Selecting Protective Devices Handbook # 3002",
+    "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/technical-literature/bus-ele-an-3002-spd.pdf",
+    "quote": "When only the protective device nearest a faulted circuit opens and larger upstream fuses remain closed, the protective devices are “selectively” coordinated (they discriminate)."
+   },
+   {
+    "n": 13,
+    "title": "Minimizing unnecessary live testing for initial verification",
+    "url": "https://electrical.theiet.org/wiring-matters/years/2025/105-may-2025/minimizing-unnecessary-live-testing-for-initial-verification",
+    "quote": "To determine the earth fault loop impedance, it is simply a case of adding the measured R ₁ + R ₂ value for the circuit to the Z e value."
+   },
+   {
+    "n": 14,
+    "title": "This chapter introduces electronic circuit simulation using Spice - [1]",
+    "url": "https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html",
+    "quote": "By using approximate methods of analysis, designs can be configured and quickly analyzed by hand to determine if they have the potential for meeting the proposed specifications."
+   },
+   {
+    "n": 15,
+    "title": "Simscape Electrical - MATLAB",
+    "url": "https://www.mathworks.com/products/simscape-electrical.html",
+    "quote": "Minimize losses, equipment downtime, and costs by validating design under fault conditions."
+   },
+   {
+    "n": 16,
+    "title": "Initial Verification Test Sequence for New Work | OW Electric",
+    "url": "https://www.owelectric.co.uk/regulations/initial-verification-testing",
+    "quote": "Inspection comes first, normally with the supply off. The dead tests follow and show the wiring is continuous, insulated and connected the right way round. Live tests come last, once the dead results show it is safe to switch on."
+   },
+   {
+    "n": 17,
+    "title": "Initial Verification Test Sequence for New Work | OW Electric",
+    "url": "https://www.owelectric.co.uk/regulations/initial-verification-testing",
+    "quote": "Functional checks of switches, isolators, interlocks and RCD and AFDD test buttons."
+   },
+   {
+    "n": 18,
+    "title": "Paperwork: What You Should Be Aware Of - Professional Electrician",
+    "url": "https://professional-electrician.com/18th-edition/paperwork-what-you-should-be-aware-of",
+    "quote": "Section 644 states that, upon completion of new work, an Electrical Installation Certificate (EIC) must be provided together with a record of the inspection and the results of testing."
+   },
+   {
+    "n": 19,
+    "title": "Paperwork: What You Should Be Aware Of - Professional Electrician",
+    "url": "https://professional-electrician.com/18th-edition/paperwork-what-you-should-be-aware-of",
+    "quote": "Regulation 514.9.1 states that a legible diagram, chart or table, or equivalent form of information, must be provided and it also indicates the information required."
+   },
+   {
+    "n": 20,
+    "title": "The essentials of client handover documentation | NAPIT - Professional Electrician",
+    "url": "https://professional-electrician.com/technical/the-essentials-of-client-handover-documentation-napit/",
+    "quote": "This is to allow them to have the information to enable them to operate, maintain and replace any components."
+   },
+   {
+    "n": 21,
+    "title": "Protective Conductor Calculations and the Adiabatic Equation: Best Practice Guidance",
+    "url": "https://electrical.theiet.org/wiring-matters/years/2026/111-october-2026/the-adiabatic-equation-in-regulation-54313-of-bs-76712018plusa42026",
+    "quote": "The purpose of the adiabatic equation is to check the thermal withstand of the cable during fault conditions which takes into account factors such as fault current, operating time of the protective device and k values."
+   },
+   {
+    "n": 22,
+    "title": "This chapter introduces electronic circuit simulation using Spice - [1]",
+    "url": "https://www.ece.mcgill.ca/~grober4/SPICE/SPICE_Decks/1st_Edition/chapter1/Chapter%201%20Introduction%20web%20version.html",
+    "quote": "The behavior of the design, as simulated by Spice, is checked against the required specifications."
+   },
+   {
+    "n": 23,
+    "title": "Electrical handover checklist: free UK template — electrician.com",
+    "url": "https://www.electrician.com/electrical-handover-checklist",
+    "quote": "Give the inspection and test forms, such as the Electrical Installation Certificate, to the person who ordered the work."
+   },
+   {
+    "n": 24,
+    "title": "How voltage drop can affect EV charging point open PEN detection devices",
+    "url": "https://electrical.theiet.org/wiring-matters/years/2023/96-july-2023/how-voltage-drop-can-affect-ev-charging-point-open-pen-detection-devices",
+    "quote": "For low-voltage installations supplied directly from a public low-voltage distribution system, the recommended maximum voltage drop between the origin and any load point for a load other than lighting, is 5 %."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: wizard -->\n<style>\n/* The design wizard's drawing roles: every colour is a kit role, so dark mode follows. Red is a fail or a warning only;\n   green is \"done\" only (a test passed, a milestone ticked, the whole chain passing); amber is the asked tag and heat;\n   navy is the main thing and what is being checked now; teal is small labels; cat1 and cat2 tell the two curves apart. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .th { font-size: 16px; font-weight: 700; fill: var(--k-accent); letter-spacing: .01em; }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .tg { font-size: 16px; font-weight: 700; fill: var(--k-good); }\n#scene .tt { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .rd { font-size: 18px; font-weight: 700; fill: var(--k-ink); }\n#scene .rdw { font-size: 18px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .let { font-size: 17px; font-weight: 700; fill: var(--k-accent2); }\n#scene .bnum { font-size: 16px; font-weight: 800; fill: var(--k-on-accent2); }\n#scene .c1 { font-size: 16px; font-weight: 700; fill: var(--k-cat1); }\n#scene .c2 { font-size: 16px; font-weight: 700; fill: var(--k-cat2); }\n#scene .cbox { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.5; }\n#scene .cbox.focus { stroke: var(--k-accent2); stroke-width: 2.8; }\n#scene .cbox.fail { stroke: var(--k-warn); stroke-width: 2.6; }\n#scene .cbox.pulse { stroke: var(--k-accent2); stroke-width: 3.4; fill: var(--k-fill1); }\n#scene .cbox.wait { fill: var(--k-bg); stroke-dasharray: 6 5; }\n#scene .cbox.lit { stroke: var(--k-accent2); stroke-width: 3; fill: var(--k-fill1); }\n#scene .badge { fill: var(--k-accent2); }\n#scene .spine { stroke: var(--k-accent2); stroke-width: 2.2; }\n#scene .chip { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .chip.pick { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 2.6; }\n#scene .chip.fail { stroke: var(--k-warn); stroke-width: 2.4; }\n#scene .mk { fill: none; stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }\n#scene .mk.good { stroke: var(--k-good); }\n#scene .mk.warn { stroke: var(--k-warn); }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .band { fill: var(--k-fill1); }\n#scene .bar { fill: var(--k-accent2); }\n#scene .bar3 { fill: var(--k-fill3); stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .bar.warn { fill: var(--k-warn); }\n#scene .slot { fill: none; stroke: var(--k-strong); stroke-width: 1.4; stroke-dasharray: 5 4; }\n#scene .axis { fill: none; stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .rule { stroke: var(--k-line); stroke-width: 1.5; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }\n#scene .wire.thin { stroke-width: 2; }\n#scene .lead { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .node { fill: var(--k-ink); }\n#scene .nodel { fill: var(--k-accent2); }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .meter { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2.4; }\n#scene .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .boardbox { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; }\n#scene .case { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 3.4; }\n#scene .case.live { stroke: var(--k-warn); stroke-width: 4; }\n#scene .fault { fill: none; stroke: var(--k-warn); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }\n#scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 2.4; }\n#scene .look { fill: none; stroke: var(--k-accent2); stroke-width: 2; stroke-dasharray: 7 5; }\n#scene .lock { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .lock.shut { fill: var(--k-sunk); }\n#scene .lock.red { stroke: var(--k-warn); }\n#scene .shackle { fill: none; stroke: var(--k-ink); stroke-width: 3.4; stroke-linecap: round; }\n#scene .pbox { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.6; }\n#scene .curve1 { fill: none; stroke: var(--k-cat1); stroke-width: 2.6; stroke-linecap: round; }\n#scene .curve2 { fill: none; stroke: var(--k-cat2); stroke-width: 2.6; stroke-linecap: round; }\n#scene .arr { fill: var(--k-accent); }\n#scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .tlet { font-size: 28px; font-weight: 800; fill: var(--k-ink); }\n#scene .cover { fill: var(--k-accent2); }\n#scene .trule { font-size: 20px; font-weight: 700; fill: var(--k-accent2); }\n#scene .motor { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .mono { font-family: var(--k-mono); font-size: 16px; fill: var(--k-ink); }\n#scene .monob { font-family: var(--k-mono); font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The design wizard: Module 16's core canvas (Engineering design and capstone), lessons i1, i2, i4 and i6 =====\n   One small workshop on a 400 V three-phase supply, followed from brief to handover: its load schedule, the design chain\n   of one circuit (Ib ≤ In ≤ Iz, derating, voltage drop, fault heat, discrimination), the test sequence (dead tests before\n   live tests, with a padlock on the supply switch between them), the capstone's milestone checklist, and the earth fault\n   loop worked by hand beside a model. Every table figure is a labelled example (\"use your own tables\"); no BS 7671 table\n   is reproduced. I = P ÷ (√3 × V), Zs = Ze + (R1 + R2) and S = √(I²t) ÷ k are drawn as rules in one line, never as\n   triangles; the VIR triangle appears only for I = V ÷ Zs in the 'loop' view. Five views (state key `view`):\n   'schedule'   (i1, i6) the load schedule: a table with one row a load (lighting 2 kW, heaters 6 kW, hand tools on the\n                sockets 8 kW, the compressor's 11 kW plate turned into 11 ÷ 0.88 = 12.5 kW drawn from the supply), each with\n                its share running at once and the kW it adds; on the right, connected load and maximum demand as two bars\n                on one kW scale (28.5 kW and 22.5 kW at a sockets' share of 0.25); under them the current per line,\n                I = P ÷ (√3 × V) with the power factor taken as 1 (32.5 A). The 'share' slider sets the sockets' share.\n   'chain'      (i2, i6) one circuit's design chain as six boxes down the picture, joined by a spine: 1 design current Ib,\n                2 device In, 3 cable (Ca × Cg × Ci, the table figure It needed, the example cables as chips with the\n                smallest that passes picked, Iz, and Ib ≤ In ≤ Iz with its values), 4 voltage drop (mV/A/m × Ib × length ÷\n                1000 against a budget), 5 fault heat (S = √(I²t) ÷ k against the cable's protective core, the same size as\n                its line cores), 6 discrimination (a sketch of two time-current curves, not makers' curves). Each box has a\n                pass or fail mark: a fail is red; the marks turn green only when the whole chain passes (\"whole chain\n                passes\" in the header). When the picked cable changes, boxes 3 to 6 light up in turn (rechecked).\n                For the compressor circuit the header reads \"example table figures\" instead, and box 6 has no tick:\n                the chain has no Zs box, and its discrimination sketch is not a checked pass (after i6's review).\n                circuit 'submain' (default): Ib 32.5 A, a 40 A fuse, Ca 0.94, Cg from the 'cg' slider, Ci 1, example\n                cables 10 mm² (57 A, 3.8 mV/A/m), 16 mm² (76 A, 2.4) and 25 mm² (96 A, 1.5), length from the 'len'\n                slider, a 6 V budget (1.5% of 400 V), a 300 A fault cleared in 0.4 s, k = 115, rounded up to a standard\n                size. The cable jumps to 16 mm² past about 49 m and to 25 mm² past about 77 m (Cg 0.8), and off 10 mm²\n                below Cg 0.75 (30 m).\n                circuit 'compressor': Ib 21 A (its plate's full-load current), a 25 A device made to ride through the\n                start, Ca 0.94 alone (it runs alone), example cables 2.5 mm² (26 A: just short) and 4 mm² (35 A,\n                9.5 mV/A/m), 15 m, the 14 V left for power circuits, the submain's drop added (2.3 V at 16 mm², 3.7 V at\n                10 mm², from the 'sub' choice), the maker's I²t of 10,000 A²s, so S = 100 ÷ 115 = 0.87 mm² against 4 mm².\n   'tests'      (i4, i6) one circuit drawn at the top (a board with its breaker, a cable of three separate wires L, N and\n                cpc, a metal-clad socket), the handover pack beside it (certificate, test results, circuit chart, each\n                ticking as its tests pass), and under it the tests as cards in order: the dead row (Inspect, Continuity,\n                Insulation, Polarity), the supply switch with a padlock, and the live row (Ze and Zs, RCD, Functional,\n                Handover). The lit card's meter clips onto the drawing: continuity (R1 + R2, L linked to the cpc at the\n                board, read at the socket), insulation (500 V DC from L to the cpc, reads off the scale), polarity (the\n                breaker ringed: it sits in L), Ze at the origin, and the line under the cards works\n                Zs = Ze + (R1 + R2) = 0.35 + 0.48 = 0.83 Ω. The padlock opens only once continuity, insulation and\n                polarity have passed. With the fault on, the cpc breaks halfway along and, beyond the break, a nicked L\n                touches the socket's case: insulation still passes (its meter returns through the cpc, and the fault is\n                beyond the break); continuity first reads open and the padlock stays shut; skip continuity and nothing\n                warns you, the supply goes on, and the case is live with the breaker holding (red).\n                circuit 'compressor' (always a plan): the compressor circuit (workshop board, 4 mm² for 15 m, a local isolator,\n                the motor), every card showing the reading the design predicts: R1 + R2 0.13 Ω, Zs 0.35 + 0.0645 + 0.129\n                = 0.54 Ω (0.58 Ω with the 10 mm² submain).\n                The board's \"supply off\" / \"supply on\" (plan: \"board\") label sits inside the board box, clear of its\n                bottom edge and the cpc terminal (box 140 tall, label at y 162; after i4's review).\n   'milestones' (i6) seven milestone cards down the picture: Specification, Load schedule, Calculation pack, Protection,\n                Simulation, Test plan, Handover, each with its key figures and a green tick once it passes. Protection\n                reads \"fault heat 0.87 mm² ≤ 4 mm² · Zs 0.54 Ω cold, check hot\": the expected Zs is the cold figure, still\n                to be worked hot against the device's limit, so its tick is never a Zs pass (after i6's review). The 'sub'\n                choice picks the submain's cable, 10 or 16 mm²: change it and every tick from the calculation pack down\n                clears, then each card rechecks in turn, top to bottom, and ticks again (about 0.6 s apart). At 10 mm²:\n                drop 3.7 V, Zs 0.58 Ω, fault current 230 ÷ 0.5822 = 395 A; at 16 mm²: 2.3 V, 0.54 Ω, 423 A. The\n                specification and load schedule never reopen.\n   'loop'       (i6) the earth fault loop at the compressor as a series circuit: a 230 V source, line to earth, through\n                Ze 0.35 Ω, the submain's R1 + R2 (0.0645 Ω at 16 mm², 0.1032 Ω at 10 mm²) and the compressor cable's\n                0.129 Ω, closed by a fault at the compressor; the VIR triangle with I covered (I = V ÷ R, here R is Zs);\n                under it Zs added up, the fault current by hand and the model's answer side by side. With `netlist`, the\n                nodes are numbered (1 to 4 round the top, 0 the earth path) and the loop's netlist is listed under it:\n                V supply 1 0 230 V, R Ze 1 2, R submain 2 3, R compressor 3 4, R fault 4 0 0 Ω.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file). A kit slider's range is fixed when it is made,\n   so the ranges are set once per lesson here, each {min, max, step, value}:\n     share   the sockets' share running at once (default 0 to 1 in 0.05 steps, opening on 0.25)\n     len     the submain's run length in m (default 10 to 120 in 5 m steps, opening on 30)\n     cg      the grouping factor Cg (default 0.5 to 1 in 0.05 steps, opening on 0.8)\n     r12     the socket circuit's R1 + R2 reading in Ω (default 0.1 to 1.5 in 0.01 steps, opening on 0.48)\n   and:\n     view    the view for every step that does not name one (default 'schedule')\n     sub     the submain's cable on the 'sub' choice when the lesson opens, 10 or 16 (default 10)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     view       'schedule' | 'chain' | 'tests' | 'milestones' | 'loop' (default LESSON.view)\n     share, len, cg, r12, sub   set those controls on entering the step (left out: kept as they were)\n     controls   what Dan may use on this step (two sliders at most): any of 'share', 'len', 'cg', 'r12' (sliders),\n                'sub' (the submain cable choice, 10 or 16 mm²), 'fault' (the Fault switch: a broken cpc), 'order'\n                (Test order: Continuity first or Skip continuity), 'next' (a Next test button that lights the next card;\n                at the end it reads Start again). Default none. A slider whose quantity is asked hides until answered.\n     ask        what the open question asks; its place shows \"?\" and nothing else gives it away (no working line):\n                schedule: 'P1' (the compressor's input; its plate line keeps 11 kW and 0.88 only) | 'cl' (connected\n                load) | 'md' (maximum demand; the adds column empties) | 'I' (the current per line) | 'adds' (the\n                sockets' row adds). Every ask hides the bars' values and the current that would give it away.\n                chain: 'In' | 'need' (the table figure It needed) | 'Iz' | 'cable' (which cable is picked) | 'vd' (the\n                drop) | 'S' (the fault heat size) | 'pass' or 'link' (every mark and the verdict hide). Boxes after the\n                asked one show their titles only. Ask 'vd' or 'S' with `cable` pinned, so the pick gives nothing away.\n                tests: 'order' (the second and third dead cards' names) | 'next' (the card after the lit one) | 'R12'\n                (the continuity reading) | 'ins' (the insulation result) | 'lock' (the padlock, and the live cards'\n                locks) | 'Zs' (the Zs card; the line under the cards keeps the rule only) | 'case' (the live case warning)\n                milestones: 'md' | 'vd' (the submain's drop) | 'Zs' | 'If' (the fault current, hand and model) | 'S' |\n                'save' (the £726) | 'reopen' (every card's tick shows \"?\", all seven, so the marks never show which\n                reopen; after i6's review)\n                loop: 'Zs' | 'If'\n     focus      a box, row or card to outline in navy: chain 1 to 6; schedule 'light' | 'heat' | 'sock' | 'comp';\n                milestones 1 to 7\n     ---- schedule ----\n     parts      what shows besides the loads and their kW: any of 'share' (the share and adds columns), 'md' (the\n                maximum demand bar), 'current' (the current per line) (default all three)\n     plate      true: the compressor listed at its 11 kW plate figure, with a red note that the plate is the shaft's\n                output (the common mistake); the totals follow it (27 kW and 21 kW)\n     own        true: a note under the compressor's row that its own circuit is still sized for the full 12.5 kW\n    noinput    true: the compressor's input is not listed yet: its kW and adds read \"—\", its plate line reads \"plate\n               11 kW, efficiency 0.88\", and the bars carry no values (no scale is drawn, so a bar's height gives no\n               figure). For an opening step that comes before the plate question (i1, after review: a card may not\n               open on a quiz, because no control would be in reach when the page opens)\n     ---- chain ----\n     circuit    'submain' (default) | 'compressor'\n     cable      pin the cable (10, 16 or 25; compressor 2.5 or 4): the chain checks that cable, and a link it fails is\n                red (60 m on 10 mm²: 7.4 V, over the 6 V budget). Left out: the smallest cable that passes is picked.\n     upto       show boxes 1 to upto only (default 6)\n     ---- tests ----\n     circuit    'socket' (default) | 'compressor' (drawn as the test plan: plan is implied)\n     at         the lit card on entering the step: 'inspect' (default) | 'continuity' | 'insulation' | 'polarity' |\n                'switch' | 'zs' | 'rcd' | 'functional' | 'handover'. Cards before it show their results; it shows its\n                meter. A shut padlock stops the sequence at 'switch'; the live case stops it at 'zs'.\n     fault      true | false: set the Fault switch on entering the step (default false)\n     skip       true: set Test order to Skip continuity on entering the step (default Continuity first)\n     plan       true: no card lit and no meter; every card shows the reading the design predicts (the test plan)\n     ---- loop ----\n     netlist    true: the nodes numbered and the loop's netlist listed under the answers\n     ---- milestones ----\n     upto       milestones 1 to upto ticked (default 7); the next one is outlined as the one in hand (its figures\n                shown, no tick yet) and those after it read \"to come\"\n   Every number on the canvas is a control, an example value from the lessons, or worked by a rule the lessons show.\n   The figure is cropped to what it draws on each step.\n*/\nconst CANVAS = (function () {\n  // ---- constants: every number is an example from the lessons, or worked from them ----\n  var VLL = 400, VLE = 230, SQ3 = Math.sqrt(3);\n  var LOADS = [\n    { id: 'light', name: 'Lighting', kW: 2 },\n    { id: 'heat', name: 'Heaters', kW: 6 },\n    { id: 'sock', name: 'Sockets: hand tools', kW: 8, slider: true },\n    { id: 'comp', name: 'Compressor', plate: 11, eff: 0.88 },\n  ];\n  var KCU = 115;                 // k for a copper core in a PVC cable (check it in your own tables)\n  var RHO = 0.0172;              // copper's resistivity in Ω·mm²/m, at 20 °C\n  var ZE = 0.35;                 // Ze at the main board, an example\n  var SUBLEN = 30, SUBIB = 32.5; // the submain's length in m and its design current in A\n  var SUBMV = { 10: 3.8, 16: 2.4 };   // example mV/A/m of the two submain cables\n  var COMPLEN = 15, COMPS = 4;   // the compressor cable: 15 m of 4 mm²\n  var STD = [1, 1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95];\n  var HOURS = 2000, PRICE = 0.25, YEARS = 40, ILOSS = 25;   // i5's lifetime loss: 2,000 h a year, 25p a kWh, 40 years, 25 A\n  var CIRC = {\n    submain: { title: 'Submain: main board to workshop board', Ib: SUBIB, IbNote: 'the maximum demand', In: 40, InNote: 'next fuse size above Ib',\n      Ca: 0.94, Ci: 1, cg: true, cables: [{ S: 10, It: 57, mv: 3.8 }, { S: 16, It: 76, mv: 2.4 }, { S: 25, It: 96, mv: 1.5 }],\n      budget: 6, budgetNote: '1.5% of 400 V', fault: { I: 300, t: 0.4 }, round: true, down: 'final', up: '40 A fuse' },\n    compressor: { title: 'Compressor circuit from the workshop board', Ib: 21, IbNote: 'its plate full-load current', In: 25, InNote: 'rides through the start',\n      Ca: 0.94, Ci: 1, cg: false, cables: [{ S: 2.5, It: 26, mv: null }, { S: 4, It: 35, mv: 9.5 }], len: COMPLEN,\n      budget: 14, budgetNote: 'left for power circuits', fault: { I2t: 10000 }, round: false, down: '25 A', up: '40 A fuse', addSub: true },\n  };\n  var TESTS = [\n    { id: 'inspect', name: 'Inspect' }, { id: 'continuity', name: 'Continuity' }, { id: 'insulation', name: 'Insulation' }, { id: 'polarity', name: 'Polarity' },\n    { id: 'switch', name: 'Switch on' },\n    { id: 'zs', name: 'Ze and Zs' }, { id: 'rcd', name: 'RCD' }, { id: 'functional', name: 'Functional' }, { id: 'handover', name: 'Handover' },\n  ];\n  var TI = {}; TESTS.forEach(function (t, i) { TI[t.id] = i; });\n  var YL = 74, YN = 104, YE = 134, MY = 196;   // the test drawing: the L, N and cpc wires, and the meters' row\n\n  var cfg, card, svg, last = null, crop = null, anim = null;\n  var C = {};\n  var tcur = 0, tstart = 0;                  // the lit test card, and where this step started it\n  var pulse = null, lastPick = null;         // the chain's recheck cascade, and the cable it last picked\n  var recheck = null, lastSub = null;        // the milestones' recheck cascade (seconds since the change), the last submain\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function niceUp(x) { if (!(x > 0)) return 1; var e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return (m <= 1 ? 1 : m <= 1.5 ? 1.5 : m <= 2 ? 2 : m <= 3 ? 3 : m <= 4 ? 4 : m <= 5 ? 5 : 10) * e; }\n  function quiet() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('k-testing'); }\n  // Numbers as the canvas writes them: d decimals, trailing zeros dropped unless keep, thousands with commas.\n  function nf(v, d, keep) {\n    if (!isFinite(v)) return '—';\n    var s = K.fmt(v, { decimals: d == null ? 2 : d });\n    if (!keep && s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\\.$/, '');\n    return s;\n  }\n  function stdUp(s) { for (var i = 0; i < STD.length; i++) if (STD[i] >= s - 1e-9) return STD[i]; return STD[STD.length - 1]; }\n\n  // ---- the models (pure) ----\n  function schedOf(share, plate) {\n    var rows = LOADS.map(function (L) {\n      var kW = L.plate ? (plate ? L.plate : L.plate / L.eff) : L.kW, sh = L.slider ? share : 1;\n      return { id: L.id, name: L.name, kW: kW, share: sh, adds: kW * sh };\n    });\n    var cl = 0, md = 0;\n    rows.forEach(function (r) { cl += r.kW; md += r.adds; });\n    return { rows: rows, cl: cl, md: md, I: md * 1000 / (SQ3 * VLL) };\n  }\n  function subDrop(sub) { return (SUBMV[sub] || SUBMV[10]) * SUBIB * SUBLEN / 1000; }\n  function subR12(sub) { return 2 * RHO * SUBLEN / (+sub || 10); }\n  var COMPR12 = 2 * RHO * COMPLEN / COMPS;\n  function lossW(S, I) { return 3 * I * I * RHO * SUBLEN / S; }\n  function lifeCost(W) { return W * HOURS * YEARS / 1000 * PRICE; }\n  function chainOf(name, len, cg, pin, sub) {\n    var c = CIRC[name] || CIRC.submain, L = c.cg ? len : c.len, G = c.cg ? cg : 1, f = c.Ca * G * c.Ci, need = c.In / f;\n    var cands = c.cables.map(function (k) {\n      var Iz = k.It * f, okI = Iz >= c.In - 1e-9, vd = k.mv != null ? k.mv * c.Ib * L / 1000 : NaN, okV = isFinite(vd) && vd <= c.budget + 1e-9;\n      return { S: k.S, It: k.It, mv: k.mv, Iz: Iz, okI: okI, vd: vd, okV: okV, ok: okI && okV };\n    });\n    var pick = null, pinned = false;\n    if (pin != null) cands.forEach(function (k) { if (k.S === +pin) { pick = k; pinned = true; } });\n    if (!pick) for (var i = 0; i < cands.length; i++) if (cands[i].ok) { pick = cands[i]; break; }\n    var root = c.fault.I2t != null ? Math.sqrt(c.fault.I2t) : Math.sqrt(c.fault.I * c.fault.I * c.fault.t);\n    var Smin = root / KCU, Sneed = c.round ? stdUp(Smin) : Smin;\n    var links = [true, c.In >= c.Ib, !!pick && pick.okI, !!pick && pick.okV, !!pick && pick.S >= Sneed - 1e-9, true];\n    var failAt = 0; for (var j = 0; j < links.length; j++) if (!links[j]) { failAt = j + 1; break; }\n    return { c: c, L: L, G: G, f: f, need: need, cands: cands, pick: pick, pinned: pinned, root: root, Smin: Smin, Sneed: Sneed,\n      links: links, failAt: failAt, pass: !failAt, subVd: c.addSub ? subDrop(sub) : 0 };\n  }\n  function testsOf(circuit, fault, skip, r12, sub) {\n    var comp = circuit === 'compressor', R = comp ? COMPR12 : r12, out = comp ? ZE + subR12(sub) : ZE, zs = out + R;\n    var cont = skip ? 'skip' : fault ? 'fail' : 'pass', deadOk = cont !== 'fail', danger = !!fault && !!skip;\n    return { comp: comp, r12: R, outside: out, zs: zs, cont: cont, deadOk: deadOk, danger: danger, allOk: deadOk && !danger,\n      limit: !deadOk ? TI['switch'] : danger ? TI.zs : TESTS.length - 1 };\n  }\n  function milesOf(sub) {\n    var sc = schedOf(0.25, false), s16 = +sub === 16, R1 = subR12(sub), zs = ZE + R1 + COMPR12;\n    return { cl: sc.cl, md: sc.md, I: sc.I, sub: s16 ? 16 : 10, vd: subDrop(sub), comp: chainOf('compressor', 0, 1, null, sub),\n      S: Math.sqrt(10000) / KCU, subR12: R1, zs: zs, If: VLE / zs, save: lifeCost(lossW(10, ILOSS)) - lifeCost(lossW(16, ILOSS)) };\n  }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function tx(g, x, y, cls, s, anchor) { return add(g, 'text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }, s); }\n  function askTag(g, x, y, w, s, h) {\n    h = h || 28;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 7 });\n    tx(g, x, y + 7, 'q', s || '?', 'middle');\n  }\n  // A pass mark (a tick) or a fail mark (a cross), centred on (x, y).\n  function mark(g, x, y, ok, cls) {\n    if (ok) add(g, 'path', { class: 'mk' + (cls ? ' ' + cls : ''), d: 'M' + (x - 7) + ' ' + y + 'l5 6l10 -12' });\n    else add(g, 'path', { class: 'mk warn', d: 'M' + (x - 6) + ' ' + (y - 6) + 'l12 12M' + (x + 6) + ' ' + (y - 6) + 'l-12 12' });\n  }\n  function display(g, x, y, w, s, warn) {\n    add(g, 'rect', { class: 'disp', x: r1(x - w / 2), y: r1(y - 17), width: w, height: 34, rx: 6 });\n    tx(g, x, y + 6, warn ? 'rdw' : 'rd', s, 'middle');\n  }\n  function meterAt(g, x, y, letter) {\n    add(g, 'circle', { class: 'meter', cx: x, cy: y, r: 17 });\n    tx(g, x, y + 6, 'let', letter, 'middle');\n  }\n  function dot(g, x, y) { add(g, 'circle', { class: 'node', cx: x, cy: y, r: 3.6 }); }\n\n  // ---- the state ----\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function viewOf(s) { var v = s.view || cfg.view; return ['schedule', 'chain', 'tests', 'milestones', 'loop'].indexOf(v) >= 0 ? v : 'schedule'; }\n\n  // ==== the load schedule ====\n  function drawSchedule(L, s, p, ask) {\n    var sc = schedOf(p.share, !!s.plate), parts = Array.isArray(s.parts) ? s.parts : ['share', 'md', 'current'];\n    var showShare = parts.indexOf('share') >= 0, showMd = parts.indexOf('md') >= 0, showI = parts.indexOf('current') >= 0;\n    // What an open question hides: a bar whose value gives the answer away, and the current under them.\n    var hideCL = ask === 'cl' || ask === 'P1', hideMD = /^(P1|cl|md|adds)$/.test(ask), hideBars = hideMD, live = (s.controls || []).indexOf('share') >= 0;\n    var noIn = !!s.noinput && !s.plate;     // the compressor's input not given yet: no kW, no adds, no bar values\n    var XN = 12, XK = 212, XS = 282, XA = 356;\n    tx(L.labels, 8, 20, 'th', 'Workshop load schedule · 400 V three-phase');\n    tx(L.labels, XN, 54, 'tm', 'load');\n    tx(L.labels, XK, 54, 'tm', 'kW', 'end');\n    if (showShare) { tx(L.labels, XS, 54, 'tm', 'share', 'end'); tx(L.labels, XA, 54, 'tm', 'adds kW', 'end'); }\n    add(L.back, 'line', { class: 'rule', x1: 8, y1: 64, x2: 362, y2: 64 });\n    var y = 92;\n    sc.rows.forEach(function (r) {\n      var comp = r.id === 'comp', h = comp ? 54 + (s.own ? 22 : 0) : 32;\n      if ((r.id === 'sock' && live) || s.focus === r.id) add(L.back, 'rect', { class: 'band', x: 4, y: y - 22, width: 362, height: comp ? h - 2 : 32, rx: 6 });\n      tx(L.labels, XN, y, 't', r.name);\n      if (comp && ask === 'P1') askTag(L.labels, XK - 22, y - 6, 48, '?');\n      else if (comp && noIn) tx(L.labels, XK, y, 'tm', '—', 'end');\n      else tx(L.labels, XK, y, 'tb', nf(r.kW, 2));\n      if (showShare) {\n        tx(L.labels, XS, y, 't', nf(r.share, 2, r.id === 'sock'), 'end');\n        if ((ask === 'adds' && r.id === 'sock')) askTag(L.labels, XA - 22, y - 6, 48, '?');\n        else if (comp && noIn) tx(L.labels, XA, y, 'tm', '—', 'end');\n        else if (ask !== 'md' && !(comp && ask === 'P1')) tx(L.labels, XA, y, 'tb', nf(r.adds, 2), 'end');\n      }\n      if (comp) {\n        if (s.plate) tx(L.labels, XN, y + 24, 'tw', 'plate figure: the shaft\\'s output, too low');\n        else tx(L.labels, XN, y + 24, 'tm', ask === 'P1' || noIn ? 'plate 11 kW, efficiency 0.88' : 'plate 11 kW ÷ 0.88 efficiency');\n        if (s.own) tx(L.labels, XN, y + 46, 'tn', 'its own circuit: sized for the full ' + nf(r.kW, 2) + ' kW');\n      }\n      y += h;\n    });\n    var tableEnd = y - 22;\n\n    // The two bars on one kW scale.\n    var top = niceUp(schedOf(1, !!s.plate).cl), Yb = 258, Yt = 92, H = Yb - Yt, sy = function (v) { return Yb - H * Math.min(v, top) / top; };\n    var bars = [{ x: 394, v: sc.cl, l1: 'connected', l2: 'load', cls: 'bar3', hide: hideCL, q: ask === 'cl' }];\n    if (showMd) bars.push({ x: 478, v: sc.md, l1: 'maximum', l2: 'demand', cls: 'bar', hide: hideMD, q: ask === 'md' });\n    add(L.back, 'line', { class: 'axis', x1: 382, y1: Yb, x2: 548, y2: Yb });\n    bars.forEach(function (b) {\n      if (b.hide) {\n        add(L.back, 'rect', { class: 'slot', x: b.x, y: Yt, width: 60, height: H });\n        if (b.q) askTag(L.labels, b.x + 30, Yt + H / 2, 48, '?');\n      } else {\n        add(L.parts, 'rect', { class: b.cls, x: b.x, y: r1(sy(b.v)), width: 60, height: r1(Yb - sy(b.v)) });\n        if (!noIn) tx(L.labels, b.x + 30, sy(b.v) - 10, 'tb', nf(b.v, 2) + ' kW', 'middle');   // no scale is drawn, so a bar with no value gives no figure\n      }\n      tx(L.labels, b.x + 30, Yb + 24, 'tm', b.l1, 'middle');\n      tx(L.labels, b.x + 30, Yb + 44, 'tm', b.l2, 'middle');\n    });\n\n    // The current per line.\n    var yc = Math.max(tableEnd, Yb + 44) + 36;\n    if (showI && showMd) {\n      tx(L.labels, 8, yc, 'ta', 'current per line, I = P ÷ (√3 × V), power factor 1');\n      if (ask === 'I') { tx(L.labels, 8, yc + 28, 'tb', 'I = '); askTag(L.labels, 62, yc + 22, 48, '?'); }\n      else if (hideBars || ask === 'md' || noIn) tx(L.labels, 8, yc + 28, 'tm', noIn ? 'shown once the compressor is listed' : 'shown once you answer');\n      else tx(L.labels, 8, yc + 28, 'tb', nf(sc.md * 1000, 0) + ' W ÷ (√3 × 400 V) = ' + nf(sc.I, 1, true) + ' A');\n    }\n    return 'A load schedule for a workshop on 400 V three-phase: lighting 2 kW, heaters 6 kW, hand tools on the sockets 8 kW at a share of ' +\n      nf(p.share, 2) + ', a compressor of 11 kW at its shaft' + (s.plate ? ', listed at that plate figure.' : noIn ? ', its efficiency 0.88; its input is not listed yet.' : ', drawing 12.5 kW from the supply.') +\n      (noIn ? ' The bars show no values yet.' : hideBars ? ' The totals are hidden until you answer.' : ' Connected load ' + nf(sc.cl, 2) + ' kW' + (showMd ? ', maximum demand ' + nf(sc.md, 2) + ' kW' + (showI && ask !== 'I' ? ', ' + nf(sc.I, 1) + ' A per line.' : '.') : '.'));\n  }\n\n  // ==== the design chain ====\n  function chainBox(L, y, h, k, cls) {\n    add(L.back, 'rect', { class: 'cbox' + (cls ? ' ' + cls : ''), x: 8, y: y, width: 544, height: h, rx: 8 });\n    add(L.parts, 'circle', { class: 'badge', cx: 27, cy: y + 18, r: 12 });\n    tx(L.labels, 27, y + 24, 'bnum', String(k), 'middle');\n  }\n  function drawChain(L, s, p, ask) {\n    var name = s.circuit === 'compressor' ? 'compressor' : 'submain';\n    var ch = chainOf(name, p.len, p.cg, s.cable, p.sub), c = ch.c, pk = ch.pick;\n    var askBox = { In: 2, need: 3, Iz: 3, cable: 3, vd: 4, S: 5 }[ask] || 0, allMarks = ask === 'pass' || ask === 'link';\n    var upto = s.upto ? Math.max(1, Math.min(6, +s.upto)) : 6;\n    var hideFrom = askBox ? askBox + 1 : 99;        // boxes after the asked one show their titles only\n    var green = ch.pass && !askBox && !allMarks && upto === 6;\n    var mk = function (k, ok, y) { if (allMarks || (askBox && k >= askBox)) return; mark(L.marks, 536, y, ok, green ? 'good' : ''); };\n    var cls = function (k) { var x = []; if (+s.focus === k) x.push('focus'); if (!allMarks && !(askBox && k >= askBox) && !ch.links[k - 1] && (k < 3 || ch.pick || k === 3)) x.push('fail'); if (pulse && pulse.on(k)) x.push('pulse'); return x.join(' '); };\n    var gap = 8, y = 32, tops = [], hs = [36, 36, 102, 80, 58, 78];\n    // The header and the verdict.\n    tx(L.labels, 8, 20, 'th', c.title);\n    if (!askBox && !allMarks && upto === 6) {\n      if (ch.pass && name === 'compressor') tx(L.labels, 548, 20, 'tm', 'example table figures', 'end');   // no Zs box, and box 6 is a sketch\n      else if (ch.pass) {\n        var vt = tx(L.labels, 548, 20, 'tg', 'whole chain passes', 'end'), vw = 0;\n        try { vw = vt.getComputedTextLength(); } catch (e) { vw = 0; }\n        mark(L.marks, 548 - (vw > 0 ? vw : 150) - 16, 14, true, 'good');\n      }\n      else tx(L.labels, 548, 20, 'tw', 'fails at link ' + ch.failAt, 'end');\n    }\n    for (var k = 1; k <= upto; k++) { tops.push(y); y += hs[k - 1] + gap; }\n    // The spine joining the badges, between them so it crosses no number.\n    for (var j = 0; j < tops.length - 1; j++) add(L.back, 'line', { class: 'spine', x1: 27, y1: tops[j] + 30, x2: 27, y2: tops[j + 1] + 6 });\n    var hush = function (k) { return k >= hideFrom; };\n    var Lt = function (k, title) { tx(L.labels, 48, tops[k - 1] + 24, 'tb', title); };\n    var R = function (k, cl, s2) { tx(L.labels, 520, tops[k - 1] + 24, cl, s2, 'end'); };\n\n    // 1. Design current.\n    chainBox(L, tops[0], hs[0], 1, cls(1)); Lt(1, 'Design current');\n    tx(L.labels, 206, tops[0] + 24, 'tb', 'Ib = ' + nf(c.Ib, 1) + ' A'); R(1, 'tm', c.IbNote); mk(1, true, tops[0] + 18);\n    // 2. Device.\n    if (upto >= 2) {\n      chainBox(L, tops[1], hs[1], 2, cls(2)); Lt(2, 'Device');\n      if (ask === 'In') { tx(L.labels, 206, tops[1] + 24, 'tb', 'In = '); askTag(L.labels, 268, tops[1] + 18, 48, '?'); }\n      else { tx(L.labels, 206, tops[1] + 24, 'tb', 'In = ' + c.In + ' A'); R(2, 'tm', c.InNote); }\n      mk(2, ch.links[1], tops[1] + 18);\n    }\n    // 3. Cable: the factors, the table figure needed, the example cables, Iz and Ib ≤ In ≤ Iz.\n    if (upto >= 3) {\n      var t3 = tops[2];\n      chainBox(L, t3, hs[2], 3, cls(3)); Lt(3, 'Cable');\n      var fac = c.cg ? nf(c.Ca, 2, true) + ' × ' + nf(ch.G, 2, true) + ' × ' + nf(c.Ci, 0) : nf(c.Ca, 2, true) + ', runs alone';\n      if (ask === 'need') { tx(L.labels, 48, t3 + 48, 't', 'It ≥ ' + c.In + ' ÷ (' + fac + ') ='); askTag(L.labels, 360, t3 + 42, 48, '?'); }\n      else tx(L.labels, 48, t3 + 48, 't', 'It ≥ ' + c.In + ' ÷ ' + (c.cg ? '(' + fac + ')' : nf(c.Ca, 2, true)) + ' = ' + nf(ch.need, 1, true) + ' A');\n      var hideCable = ask === 'need' || ask === 'cable' || ask === 'Iz';\n      // The example cables, as chips: the picked one outlined, the smaller ones it passed over marked why.\n      var cx0 = 48, cw = 128;\n      ch.cands.forEach(function (k2, n) {\n        var x = cx0 + n * (cw + 8), picked = !hideCable && pk && k2.S === pk.S, failChip = picked && !k2.ok && ch.pinned && !allMarks;\n        add(L.parts, 'rect', { class: 'chip' + (picked ? ' pick' : '') + (failChip ? ' fail' : ''), x: x, y: t3 + 58, width: cw, height: 28, rx: 6 });\n        tx(L.labels, x + cw / 2, t3 + 78, picked ? 'tb' : 't', nf(k2.S, 1) + ' mm² · ' + k2.It + ' A', 'middle');\n      });\n      if (!hideCable && pk) {\n        var why = '';\n        if (!ch.pinned) ch.cands.forEach(function (k2) { if (k2.S < pk.S && !why) why = nf(k2.S, 1) + ' mm² ' + (!k2.okI ? 'too small' : 'drop too big'); });\n        else why = 'pinned to ' + nf(pk.S, 1) + ' mm²';\n        var x4 = cx0 + ch.cands.length * (cw + 8);\n        if (why && x4 + 100 < 552) tx(L.labels, 548, t3 + 78, 'tm', why, 'end');\n        // Ib ≤ In ≤ Iz with its values, and Iz worked.\n        R(3, 'tb', 'Iz = ' + pk.It + ' × ' + nf(ch.f, 3) + ' = ' + nf(pk.Iz, 1, true) + ' A');\n        tx(L.labels, 548, t3 + 48, pk.okI ? 'tn' : 'tw', nf(c.Ib, 1) + ' ≤ ' + c.In + ' ≤ ' + nf(pk.Iz, 1, true) + (pk.okI ? '' : ': fails'), 'end');\n        mk(3, ch.links[2], t3 + 18);\n      } else if (!hideCable && !pk) {\n        R(3, 'tw', 'no cable in the list passes');\n        mk(3, false, t3 + 18);\n      } else if (ask === 'Iz') { tx(L.labels, 330, t3 + 24, 'tb', 'Iz ='); askTag(L.labels, 400, t3 + 18, 48, '?'); }\n      else if (ask === 'cable') askTag(L.labels, 470, t3 + 18, 60, '?');\n    }\n    // 4. Voltage drop.\n    if (upto >= 4) {\n      var t4 = tops[3];\n      chainBox(L, t4, hs[3], 4, cls(4)); Lt(4, 'Voltage drop');\n      if (!hush(4)) {\n        R(4, 'tm', 'budget ' + c.budget + ' V: ' + c.budgetNote);\n        if (!pk) tx(L.labels, 48, t4 + 48, 'tm', 'not checked: no cable yet');\n        else if (!isFinite(pk.vd)) tx(L.labels, 48, t4 + 48, 'tm', 'no example drop figure for ' + nf(pk.S, 1) + ' mm²');\n        else if (ask === 'vd') { tx(L.labels, 48, t4 + 48, 't', pk.mv + ' mV/A/m × ' + nf(c.Ib, 1) + ' A × ' + ch.L + ' m ÷ 1000 ='); askTag(L.labels, 430, t4 + 42, 48, '?'); }\n        else {\n          tx(L.labels, 48, t4 + 48, pk.okV ? 't' : 'tw', pk.mv + ' mV/A/m × ' + nf(c.Ib, 1) + ' A × ' + ch.L + ' m ÷ 1000 = ' + nf(pk.vd, 1, true) + ' V');\n          if (c.addSub) tx(L.labels, 48, t4 + 70, 'tn', 'with the submain\\'s ' + nf(ch.subVd, 1, true) + ' V: ' + nf(pk.vd + ch.subVd, 1, true) + ' V in all');\n          else if (!ch.pinned) {\n            // A smaller cable that carried the current but dropped too much: why the pick jumped.\n            var over = null; ch.cands.forEach(function (k2) { if (k2.S < pk.S && k2.okI && !k2.okV && !over) over = k2; });\n            if (over) tx(L.labels, 48, t4 + 70, 'tm', nf(over.S, 1) + ' mm² would drop ' + nf(over.vd, 1, true) + ' V: over the budget');\n          }\n          mk(4, ch.links[3], t4 + 18);\n        }\n      }\n    }\n    // 5. Fault heat: S = √(I²t) ÷ k against the protective core.\n    if (upto >= 5) {\n      var t5 = tops[4];\n      chainBox(L, t5, hs[4], 5, cls(5)); Lt(5, 'Fault heat');\n      if (!hush(5)) {\n        var top5 = c.fault.I2t != null ? 'S = √' + nf(c.fault.I2t, 0) + ' ÷ ' + KCU : 'S = √(' + c.fault.I + ' × ' + c.fault.I + ' × ' + c.fault.t + ') ÷ ' + KCU;\n        if (ask === 'S') { tx(L.labels, 48, t5 + 48, 't', top5 + ' ='); askTag(L.labels, c.fault.I2t != null ? 260 : 330, t5 + 42, 48, '?'); }\n        else {\n          tx(L.labels, 48, t5 + 48, 't', top5 + ' = ' + nf(ch.Smin, 2, true) + ' mm²');\n          tx(L.labels, 548, t5 + 48, 'tm', c.fault.I2t != null ? 'maker\\'s I²t' : c.fault.I + ' A for ' + c.fault.t + ' s', 'end');\n          if (pk) {\n            R(5, ch.links[4] ? 'tb' : 'tw', 'needs ' + nf(ch.Sneed, 2) + ' mm², cpc ' + nf(pk.S, 1) + ' mm²');\n            mk(5, ch.links[4], t5 + 18);\n          }\n        }\n      }\n    }\n    // 6. Discrimination: a sketch of two time-current curves, the upstream one above and to the right.\n    if (upto >= 6) {\n      var t6 = tops[5];\n      chainBox(L, t6, hs[5], 6, cls(6)); Lt(6, 'Discrimination');\n      if (!hush(6)) {\n        tx(L.labels, 48, t6 + 48, 't', 'only the nearest device opens');\n        tx(L.labels, 48, t6 + 70, 'tm', 'sketch: check makers\\' curves');\n        var gx0 = 334, gy0 = t6 + 8, gy1 = t6 + 70;\n        add(L.back, 'path', { class: 'axis', d: 'M' + gx0 + ' ' + gy0 + 'V' + gy1 + 'H' + 532 });\n        add(L.parts, 'path', { class: 'curve1', d: 'M' + (gx0 + 8) + ' ' + (gy0 + 4) + 'C' + (gx0 + 14) + ' ' + (gy0 + 40) + ' ' + (gx0 + 30) + ' ' + (gy1 - 10) + ' ' + (gx0 + 70) + ' ' + (gy1 - 4) });\n        add(L.parts, 'path', { class: 'curve2', d: 'M' + (gx0 + 70) + ' ' + (gy0 + 2) + 'C' + (gx0 + 80) + ' ' + (gy0 + 34) + ' ' + (gx0 + 100) + ' ' + (gy1 - 14) + ' ' + (gx0 + 160) + ' ' + (gy1 - 6) });\n        tx(L.labels, gx0 - 6, gy0 + 16, 'c1', c.down, 'end');\n        tx(L.labels, gx0 + 92, gy0 + 20, 'c2', c.up);\n        if (name !== 'compressor') mk(6, true, t6 + 18);   // the compressor's pair is not checked here: no tick\n      }\n    }\n    if (ask === 'cable' || ask === 'need' || ask === 'Iz') { /* the pick and every box after it wait for the answer */ }\n    return 'The design chain for the ' + (name === 'compressor' ? 'compressor circuit' : 'submain') + ': design current ' + nf(c.Ib, 1) + ' A, device ' + c.In + ' A' +\n      (askBox || allMarks ? '; the rest is hidden until you answer.' : pk ? ', cable ' + nf(pk.S, 1) + ' mm² with Iz ' + nf(pk.Iz, 1) + ' A' + (isFinite(pk.vd) ? ', voltage drop ' + nf(pk.vd, 1) + ' V against ' + c.budget + ' V' : '') + ', fault heat needs ' + nf(ch.Sneed, 2) + ' mm². ' + (ch.pass ? (name === 'compressor' ? 'Boxes 1 to 5 pass on example table figures; discrimination is a sketch, to check on the makers\\' curves.' : 'The whole chain passes.') : 'It fails at link ' + ch.failAt + '.') : ', and no cable in the list passes.');\n  }\n\n  // ==== the test sequence ====\n  function drawCircuit(L, s, t, i, ask, plan) {\n    var comp = t.comp, yL = YL, yN = YN, yE = YE, xb0 = 12, xb1 = 104, xs0 = 300, xs1 = 372;\n    var on = !plan && i >= TI['switch'] && t.deadOk, danger = t.danger && on && ask !== 'case';\n    // The board.\n    add(L.back, 'rect', { class: 'boardbox', x: xb0, y: 30, width: xb1 - xb0, height: 140, rx: 6 });\n    tx(L.labels, (xb0 + xb1) / 2, 46, 'ta', comp ? 'workshop' : 'board', 'middle');\n    tx(L.labels, (xb0 + xb1) / 2, 162, plan ? 'tm' : on ? 'tb' : 'tm', plan ? 'board' : on ? 'supply on' : 'supply off', 'middle');\n    // The breaker in the line.\n    add(L.parts, 'rect', { class: 'res', x: 50, y: yL - 9, width: 30, height: 18 });\n    add(L.wires, 'line', { class: 'wire', x1: 34, y1: yL, x2: 50, y2: yL });\n    add(L.wires, 'line', { class: 'wire', x1: 80, y1: yL, x2: xb1, y2: yL });\n    add(L.parts, 'circle', { class: 'term', cx: 34, cy: yL, r: 4 });\n    if (!plan && i === TI.polarity && ask !== 'next') add(L.marks, 'circle', { class: 'ring', cx: 65, cy: yL, r: 20 });\n    if (comp) {\n      // Three line conductors drawn as one line with three strokes (IEC), and the cpc; a local isolator; the motor.\n      add(L.wires, 'line', { class: 'wire', x1: xb1, y1: yL, x2: 244, y2: yL });\n      [0, 1, 2].forEach(function (n) { add(L.wires, 'line', { class: 'wire thin', x1: 150 + n * 8, y1: yL + 7, x2: 158 + n * 8, y2: yL - 7 }); });\n      tx(L.labels, 116, yL - 12, 'tm', 'L1 L2 L3');\n      add(L.wires, 'line', { class: 'wire', x1: 244, y1: yL, x2: 266, y2: yL - 14 });\n      add(L.parts, 'circle', { class: 'term', cx: 244, cy: yL, r: 3.6 });\n      add(L.parts, 'circle', { class: 'term', cx: 270, cy: yL, r: 3.6 });\n      add(L.wires, 'line', { class: 'wire', x1: 270, y1: yL, x2: 306, y2: yL });\n      tx(L.labels, 256, yL + 30, 'tm', 'isolator', 'middle');\n      add(L.wires, 'line', { class: 'wire', x1: 34, y1: yE, x2: 338, y2: yE });\n      add(L.parts, 'circle', { class: 'term', cx: 34, cy: yE, r: 4 });\n      tx(L.labels, 116, yE - 10, 'tm', 'cpc');\n      tx(L.labels, 176, 186, 't', '4 mm², 15 m', 'middle');\n      add(L.parts, 'circle', { class: 'motor', cx: 338, cy: 104, r: 30 });\n      tx(L.labels, 338, 111, 'tt', 'M', 'middle');\n      add(L.wires, 'line', { class: 'wire', x1: 306, y1: yL, x2: 318, y2: 84 });\n      tx(L.labels, 338, 158, 'tm', 'compressor', 'middle');\n      return { on: on, danger: false };\n    }\n    add(L.wires, 'line', { class: 'wire', x1: xb1, y1: yL, x2: 322, y2: yL });\n    add(L.wires, 'line', { class: 'wire', x1: 34, y1: yN, x2: 322, y2: yN });\n    add(L.parts, 'circle', { class: 'term', cx: 34, cy: yN, r: 4 });\n    // The cpc, broken halfway when the fault is on.\n    var brk = !!t.fault;\n    if (brk) {\n      add(L.wires, 'line', { class: 'wire', x1: 34, y1: yE, x2: 196, y2: yE });\n      add(L.wires, 'line', { class: 'wire', x1: 214, y1: yE, x2: 322, y2: yE });\n      add(L.marks, 'path', { class: 'fault', d: 'M196 ' + (yE - 8) + 'V' + (yE + 8) + 'M214 ' + (yE - 8) + 'V' + (yE + 8) });\n      tx(L.labels, 205, yE + 26, 'tw', 'cpc broken', 'middle');\n    } else add(L.wires, 'line', { class: 'wire', x1: 34, y1: yE, x2: 322, y2: yE });\n    add(L.parts, 'circle', { class: 'term', cx: 34, cy: yE, r: 4 });\n    tx(L.labels, 118, yL - 9, 'tm', 'L');\n    tx(L.labels, 118, yN - 9, 'tm', 'N');\n    tx(L.labels, 118, yE - 9, 'tm', 'cpc');\n    // The metal-clad socket: its earth terminal bonded to the case.\n    add(L.back, 'rect', { class: 'case' + (danger ? ' live' : ''), x: xs0, y: 46, width: xs1 - xs0, height: 108, rx: 6 });\n    [yL, yN, yE].forEach(function (yy) { add(L.parts, 'circle', { class: 'term', cx: 322, cy: yy, r: 4.4 }); });\n    add(L.wires, 'line', { class: 'wire', x1: 326, y1: yE, x2: xs1, y2: yE });\n    tx(L.labels, 344, yL + 6, 'tm', 'L');\n    tx(L.labels, 344, yN + 6, 'tm', 'N');\n    tx(L.labels, 330, 40, 'ta', 'metal-clad socket', 'middle');\n    if (brk) {\n      // Beyond the break, a nicked line core touches the case.\n      add(L.marks, 'path', { class: 'fault', d: 'M288 ' + yL + 'l5 9l-6 4l13 10' });\n      tx(L.labels, 284, yL - 10, 'tw', 'nick', 'end');\n    }\n    if (danger) tx(L.labels, 336, 176, 'tw', 'case live, breaker holds', 'middle');\n    return { on: on, danger: danger };\n  }\n  function drawPack(L, t, i, ask, plan) {\n    var x0 = 410;\n    add(L.back, 'rect', { class: 'pbox', x: x0, y: 30, width: 142, height: 128, rx: 8 });\n    tx(L.labels, x0 + 10, 52, 'th', 'handover pack');\n    var got = {\n      cert: !plan && i >= TI.handover && t.allOk,\n      results: !plan && i >= TI.rcd && t.allOk,\n      chart: !plan && i >= TI.functional && t.allOk,\n    };\n    [['cert', 'certificate'], ['results', 'test results'], ['chart', 'circuit chart']].forEach(function (it, n) {\n      var y = 82 + n * 28;\n      add(L.parts, 'rect', { class: 'pbox', x: x0 + 10, y: y - 13, width: 16, height: 16, rx: 3 });\n      if (got[it[0]]) mark(L.marks, x0 + 18, y - 6, true, 'good');\n      tx(L.labels, x0 + 34, y, 't', it[1]);\n    });\n  }\n  function drawTests(L, s, p, ask) {\n    var circuit = s.circuit === 'compressor' ? 'compressor' : 'socket', plan = !!s.plan || circuit === 'compressor';\n    var t = testsOf(circuit, p.fault, p.order === 'skip', p.r12, p.sub);\n    t.fault = !!p.fault && circuit === 'socket';\n    var i = plan ? -1 : Math.min(tcur, t.limit);\n    var st = drawCircuit(L, s, t, i, ask, plan);\n    drawPack(L, t, i, ask, plan);\n    // The meter on the lit card's test.\n    if (!plan && i === TI.inspect) { add(L.back, 'rect', { class: 'look', x: 4, y: 22, width: 400, height: 154, rx: 10 }); tx(L.labels, 8, MY + 6, 'ta', 'look first, power off: cable, fittings, labels'); }\n    if (!plan && i === TI.continuity && t.cont !== 'skip') {\n      add(L.leads, 'path', { class: 'lead', d: 'M96 ' + YL + 'C118 ' + (YL + 16) + ' 118 ' + (YE - 16) + ' 96 ' + YE });\n      dot(L.leads, 96, YL); dot(L.leads, 96, YE);\n      tx(L.labels, 48, YE - 10, 'ta', 'link');\n      add(L.leads, 'path', { class: 'lead', d: 'M314 ' + YL + 'H292V' + (MY - 20) + 'H326V' + (MY - 15) });\n      add(L.leads, 'path', { class: 'lead', d: 'M314 ' + YE + 'H302V' + (MY - 26) + 'H346V' + (MY - 15) });\n      dot(L.leads, 314, YL); dot(L.leads, 314, YE);\n      meterAt(L.parts, 336, MY, 'Ω');\n      if (ask === 'R12') askTag(L.labels, 240, MY, 96, '?', 32);\n      else display(L.labels, 240, MY, 110, t.cont === 'fail' ? 'open' : nf(t.r12, 2, true) + ' Ω', t.cont === 'fail');\n    }\n    if (!plan && i === TI.insulation) {\n      add(L.leads, 'path', { class: 'lead', d: 'M160 ' + YL + 'V' + (MY - 16) });\n      add(L.leads, 'path', { class: 'lead', d: 'M136 ' + YE + 'V' + MY + 'H143' });\n      dot(L.leads, 160, YL); dot(L.leads, 136, YE);\n      meterAt(L.parts, 160, MY, 'MΩ');\n      tx(L.labels, 124, MY + 6, 'ta', '500 V DC', 'end');\n      if (ask === 'ins') askTag(L.labels, 262, MY, 96, '?', 32);\n      else display(L.labels, 262, MY, 120, 'off scale');\n    }\n    if (!plan && i === TI.zs && !t.danger) {\n      meterAt(L.parts, 34, MY, 'Ω');\n      add(L.leads, 'path', { class: 'lead', d: 'M34 ' + (MY - 17) + 'V170' });\n      display(L.labels, 132, MY, 140, 'Ze ' + nf(t.outside, 2, true) + ' Ω');\n    }\n    if (!plan && i === TI.rcd) {\n      add(L.leads, 'path', { class: 'lead', d: 'M314 ' + YL + 'H292V' + (MY - 20) + 'H326V' + (MY - 19) });\n      add(L.leads, 'path', { class: 'lead', d: 'M314 ' + YN + 'H302V' + (MY - 26) + 'H346V' + (MY - 19) });\n      dot(L.leads, 314, YL); dot(L.leads, 314, YN);\n      add(L.parts, 'rect', { class: 'meter', x: 312, y: MY - 19, width: 50, height: 34, rx: 8 });\n      tx(L.parts, 337, MY + 5, 'let', 'RCD', 'middle');\n      display(L.labels, 230, MY, 120, 'it trips');\n    }\n\n    // The cards: the dead row, the padlock, the live row.\n    var Y1 = 226, Y2 = 342, CW = 128, CH = 50, xs = [8, 144, 280, 416];\n    var resText = function (id) {\n      if (plan) return { comp: t.comp, txt: { inspect: 'look first', continuity: 'expect ' + nf(t.r12, 2, true) + ' Ω', insulation: 'off scale', polarity: 'devices in L',\n        zs: 'expect ' + nf(t.zs, 2, true) + ' Ω', rcd: t.comp ? 'if fitted' : 'it trips', functional: t.comp ? 'the isolator' : 'every switch', handover: 'the pack' }[id], ok: null };\n      switch (id) {\n        case 'inspect': return { txt: 'looks right', ok: true };\n        case 'continuity': return t.cont === 'skip' ? { txt: 'skipped', ok: null } : t.cont === 'fail' ? { txt: 'open', ok: false } : { txt: nf(t.r12, 2, true) + ' Ω', ok: true };\n        case 'insulation': return { txt: 'off scale', ok: true };\n        case 'polarity': return { txt: 'breaker in L', ok: true };\n        case 'zs': return t.danger ? { txt: 'open', ok: false } : { txt: 'Zs ' + nf(t.zs, 2, true) + ' Ω', ok: true };\n        case 'rcd': return { txt: 'it trips', ok: true };\n        case 'functional': return { txt: 'all work', ok: true };\n        case 'handover': return { txt: 'pack filled', ok: true };\n      }\n      return { txt: '', ok: null };\n    };\n    var locked = !plan && !(i >= TI['switch'] && t.deadOk);\n    var drawCard = function (n, x, y) {\n      var tt = TESTS[n], lit = n === i, done = !plan && n < i, r = resText(tt.id), live = n > TI['switch'];\n      var hideName = (ask === 'order' && (tt.id === 'continuity' || tt.id === 'insulation')) || (ask === 'next' && n === i + 1);\n      var c = lit ? 'lit' : (done || lit) && r.ok === false ? 'fail' : (tt.id === 'continuity' && t.cont === 'skip' && done) ? 'wait' : '';\n      if (ask === 'order' && (tt.id === 'continuity' || tt.id === 'insulation')) c = '';\n      add(L.back, 'rect', { class: 'cbox ' + c, x: x, y: y, width: CW, height: CH, rx: 7 });\n      if (hideName) { askTag(L.labels, x + CW / 2, y + CH / 2, 56, '?'); return; }\n      tx(L.labels, x + 10, y + 21, 'tb', tt.name);\n      var show = plan || done || lit, line = '', cls = 'tm';\n      if (show) {\n        var asked = (ask === 'R12' && tt.id === 'continuity') || (ask === 'ins' && tt.id === 'insulation') || (ask === 'Zs' && tt.id === 'zs') || (ask === 'case' && tt.id === 'zs') || (ask === 'lock' && live);\n        if (asked) { if (ask !== 'lock') askTag(L.labels, x + 40, y + 36, 48, '?', 22); else tx(L.labels, x + 10, y + 41, 'tm', '…'); return; }\n        line = r.txt; cls = r.ok === false ? 'tw' : plan ? 'tn' : 't';\n        if (r.ok === true) mark(L.marks, x + CW - 16, y + 16, true, 'good');\n        if (r.ok === false) mark(L.marks, x + CW - 16, y + 16, false);\n      } else if (live && locked && ask !== 'lock') line = 'locked';\n      else if (ask === 'lock' && live) line = '…';\n      else line = 'to do';\n      tx(L.labels, x + 10, y + 41, cls, line);\n    };\n    for (var n = 0; n < 4; n++) drawCard(n, xs[n], Y1);\n    for (var m = 5; m < 9; m++) drawCard(m, xs[m - 5], Y2);\n    // The supply switch's padlock, between the rows.\n    var py = 312, open = !plan && i >= TI['switch'] && t.deadOk, shutRed = !plan && i >= TI['switch'] && !t.deadOk;\n    tx(L.labels, 250, py + 6, 'ta', 'dead tests: supply off', 'end');\n    tx(L.labels, 312, py + 6, 'ta', 'live tests: supply on');\n    if (ask === 'lock') askTag(L.labels, 281, py, 40, '?', 30);\n    else {\n      add(L.parts, 'path', { class: 'shackle', d: open ? 'M273 ' + (py - 12) + 'V' + (py - 24) + 'a8 8 0 0 1 16 0V' + (py - 20) : 'M273 ' + (py - 4) + 'V' + (py - 14) + 'a8 8 0 0 1 16 0V' + (py - 4) });\n      add(L.parts, 'rect', { class: 'lock' + (open ? '' : ' shut') + (shutRed ? ' red' : ''), x: 268, y: py - 4, width: 26, height: 20, rx: 3 });\n    }\n    // The line under the cards: what the lit test does, or the plan's Zs.\n    var yi = Y2 + CH + 28, info = '', icls = 't';\n    if (plan) info = 'expected Zs = ' + (t.comp ? nf(ZE, 2, true) + ' + ' + nf(subR12(p.sub), 4) + ' + ' + nf(COMPR12, 3) : nf(ZE, 2, true) + ' + ' + nf(t.r12, 2, true)) + ' = ' + nf(t.zs, 2, true) + ' Ω';\n    else if (ask === 'order' || ask === 'next' || ask === 'case' || ask === 'lock' || ask === 'ins' || ask === 'R12') info = '';\n    else if (i === TI.inspect) info = 'Inspect first, with the supply off.';\n    else if (i === TI.continuity) { info = t.cont === 'skip' ? 'Continuity skipped: nobody sees the break.' : t.cont === 'fail' ? 'R1 + R2 reads open: the cpc is broken.' : 'R1 + R2 along the line and the cpc.'; icls = t.cont === 'fail' ? 'tw' : 't'; }\n    else if (i === TI.insulation) info = '500 V DC from L to the cpc: a pass.';\n    else if (i === TI.polarity) info = 'The breaker sits in L, so off really means off.';\n    else if (i === TI['switch']) { info = t.deadOk ? (t.danger ? 'Switched on: the case is now live.' : 'Dead tests passed: the padlock opens.') : 'Padlock stays shut: find the break first.'; icls = t.deadOk && !t.danger ? 't' : 'tw'; }\n    else if (i === TI.zs) {\n      if (t.danger) { info = 'No path back through the cpc: the breaker holds.'; icls = 'tw'; }\n      else if (ask === 'Zs') info = 'Zs = Ze + (R1 + R2)';\n      else info = 'Zs = Ze + (R1 + R2) = ' + nf(t.outside, 2, true) + ' + ' + nf(t.r12, 2, true) + ' = ' + nf(t.zs, 2, true) + ' Ω';\n    }\n    else if (i === TI.rcd) info = 'Test the RCD at its rated residual current.';\n    else if (i === TI.functional) info = 'Work every switch, isolator and interlock.';\n    else if (i === TI.handover) info = 'Certificate, test results and circuit chart.';\n    if (info) tx(L.labels, 8, yi, icls, info);\n    else add(L.back, 'line', { class: 'rule', x1: 8, y1: yi - 6, x2: 9, y2: yi - 6 });\n    return 'The ' + (t.comp ? 'compressor circuit' : 'socket circuit') + (t.fault ? ' with a broken cpc and a nicked line core touching the case' : '') +\n      ', and the tests in order: inspect, continuity, insulation, polarity, then the supply switch with its padlock, then Ze and Zs, RCD, functional checks and handover. ' +\n      (plan ? 'Each card shows the reading the design predicts.' : 'The lit test is ' + TESTS[i].name + '.') + (st.danger ? ' The socket\\'s case is live and the breaker holds.' : '');\n  }\n\n  // ==== the capstone's milestones ====\n  function drawMilestones(L, s, p, ask) {\n    var M = milesOf(p.sub), upto = s.upto != null ? Math.max(0, Math.min(7, +s.upto)) : 7, y = 4;\n    var subTxt = 'submain: 40 A fuse, ' + M.sub + ' mm², drop ';\n    var cards = [\n      { t: 'Specification', l: ['400 V three-phase · lighting, heaters, sockets, compressor'] },\n      { t: 'Load schedule', l: [ask === 'md' ? ['connected ' + nf(M.cl, 2) + ' kW · maximum demand ', '?'] : 'connected ' + nf(M.cl, 2) + ' kW · maximum demand ' + nf(M.md, 2) + ' kW, ' + nf(M.I, 1, true) + ' A a line'] },\n      { t: 'Calculation pack', re: true, l: [ask === 'vd' ? [subTxt, '?'] : subTxt + nf(M.vd, 1, true) + ' V',\n        'compressor: 21 ≤ 25 ≤ ' + nf(M.comp.pick.Iz, 1, true) + ' A, 4 mm², drop ' + nf(M.comp.pick.vd, 1, true) + ' V',\n        ask === 'save' ? ['16 mm² instead: less loss in 40 years, by £', '?'] : '16 mm² instead: £' + nf(M.save, 0) + ' less loss in 40 years'] },\n      { t: 'Protection', re: true, l: [ask === 'S' ? ['fault heat ', '?'] : ask === 'Zs' ? ['fault heat ' + nf(M.S, 2) + ' mm² ≤ 4 mm² · Zs ', '?'] : 'fault heat ' + nf(M.S, 2) + ' mm² ≤ 4 mm² · Zs ' + nf(M.zs, 2, true) + ' Ω cold, check hot'] },\n      { t: 'Simulation', re: true, l: [ask === 'If' || ask === 'Zs' ? ['fault current at the compressor: hand and model ', '?'] : 'fault current at the compressor: hand ' + nf(M.If, 0) + ' A, model ' + nf(M.If, 0) + ' A'] },\n      { t: 'Test plan', re: true, l: [ask === 'Zs' ? ['in order · expect R1 + R2 ' + nf(COMPR12, 2, true) + ' Ω and Zs ', '?'] : 'in order · expect R1 + R2 ' + nf(COMPR12, 2, true) + ' Ω and Zs ' + nf(M.zs, 2, true) + ' Ω'] },\n      { t: 'Handover', re: true, l: ['certificate · results · circuit chart · calc pack · model'] },\n    ];\n    cards.forEach(function (cd, n) {\n      var k = n + 1, h = 30 + 22 * cd.l.length, done = k <= upto, inHand = k === upto + 1, rechecking = cd.re && recheck && recheck.t < 0.6 * (k - 2);\n      add(L.back, 'rect', { class: 'cbox' + (+s.focus === k || inHand ? ' focus' : ''), x: 8, y: y, width: 544, height: h, rx: 8 });\n      add(L.parts, 'circle', { class: 'badge', cx: 27, cy: y + 18, r: 12 });\n      tx(L.labels, 27, y + 24, 'bnum', String(k), 'middle');\n      tx(L.labels, 48, y + 24, 'tb', cd.t);\n      if (n < 6) add(L.back, 'line', { class: 'spine', x1: 27, y1: y + 30, x2: 27, y2: y + h + 14 });\n      if (!done && !inHand) { tx(L.labels, 48, y + 46, 'tm', 'to come'); y += h + 8; return; }\n      if (rechecking) tx(L.labels, 48, y + 46, 'tm', 'rechecking…');\n      else cd.l.forEach(function (line, j) {\n        var yy = y + 46 + 22 * j;\n        if (Array.isArray(line)) {\n          var tnode = tx(L.labels, 48, yy, 't', line[0]);\n          var w = 0; try { w = tnode.getComputedTextLength(); } catch (e) { w = line[0].length * 8; }\n          if (!(w > 0)) w = line[0].length * 8;\n          askTag(L.labels, 48 + w + 26, yy - 6, 44, line[1], 24);\n        } else tx(L.labels, 48, yy, 't', line);\n      });\n      var asked = ask === 'reopen';   // all seven ask, so the ? marks never pick out the cards that reopen\n      if (asked) askTag(L.labels, 526, y + 18, 40, '?', 24);\n      else if (done && !rechecking && !(ask && cd.l.some(Array.isArray))) mark(L.marks, 532, y + 18, true, 'good');\n      y += h + 8;\n    });\n    return 'The capstone milestones from brief to handover, with the submain at ' + M.sub + ' mm²' +\n      (ask ? '; the asked figure is hidden.' : ': maximum demand ' + nf(M.md, 2) + ' kW, submain drop ' + nf(M.vd, 1) + ' V, expected Zs ' + nf(M.zs, 2) + ' Ω, fault current ' + nf(M.If, 0) + ' A by hand and in the model.') +\n      ' ' + Math.min(upto, 7) + ' of 7 ticked.';\n  }\n\n  // ==== the earth fault loop and the VIR triangle ====\n  function drawTriangle(g, cx, ty, cov) {\n    var w = 150, h = 128, mid = ty + h * 0.52, bot = ty + h, spots = { V: [cx, mid - 14], I: [cx - w * 0.2, bot - 18], R: [cx + w * 0.2, bot - 18] };\n    add(g, 'path', { class: 'tri', d: 'M' + cx + ' ' + ty + 'L' + (cx + w / 2) + ' ' + bot + 'L' + (cx - w / 2) + ' ' + bot + 'Z' });\n    add(g, 'line', { class: 'tri', x1: r1(cx - w * 0.27), y1: r1(mid), x2: r1(cx + w * 0.27), y2: r1(mid) });\n    add(g, 'line', { class: 'tri', x1: cx, y1: r1(mid), x2: cx, y2: bot });\n    ['V', 'I', 'R'].forEach(function (k) {\n      var at = spots[k];\n      if (k === cov) add(g, 'rect', { class: 'cover', x: r1(at[0] - 17), y: r1(at[1] - 24), width: 34, height: 32, rx: 6 });\n      else tx(g, at[0], at[1], 'tlet', k, 'middle');\n    });\n    tx(g, cx, bot + 32, 'trule', cov === 'I' ? 'I = V ÷ R' : cov === 'R' ? 'R = V ÷ I' : 'V = I × R', 'middle');\n    tx(g, cx, bot + 56, 'tm', cov === 'V' ? 'side by side: multiply' : 'one over: divide', 'middle');\n  }\n  function drawLoop(L, s, p, ask) {\n    var M = milesOf(p.sub), x0 = 40, x1 = 330, yT = 70, yB = 200;\n    tx(L.labels, 8, 20, 'th', 'Earth fault loop at the compressor');\n    // The source, line to earth.\n    add(L.wires, 'path', { class: 'wire', d: 'M' + x0 + ' ' + (yT + 58) + 'V' + yT + 'H' + x1 + 'V' + yB + 'H' + x0 + 'V' + (yT + 70) });\n    add(L.parts, 'line', { class: 'plate', x1: x0 - 18, y1: yT + 58, x2: x0 + 18, y2: yT + 58, 'stroke-width': 2.4 });\n    add(L.parts, 'line', { class: 'plate', x1: x0 - 9, y1: yT + 70, x2: x0 + 9, y2: yT + 70, 'stroke-width': 6 });\n    tx(L.labels, x0 + 24, yT + 70, 'tb', '230 V');\n    tx(L.labels, x0 + 24, yT + 92, 'tm', 'line to earth');\n    // The three resistances in series along the top.\n    var rs = [{ x: 112, a: 'Ze', v: nf(ZE, 2, true) + ' Ω' }, { x: 196, a: 'submain', v: nf(M.subR12, 4) + ' Ω' }, { x: 280, a: 'compressor', v: nf(COMPR12, 3) + ' Ω' }];\n    rs.forEach(function (r) {\n      add(L.parts, 'rect', { class: 'res', x: r.x - 24, y: yT - 10, width: 48, height: 20 });\n      tx(L.labels, r.x, yT - 20, 'tm', r.a, 'middle');\n      tx(L.labels, r.x, yT + 40, 't', r.v, 'middle');\n    });\n    tx(L.labels, 238, yT + 64, 'ta', 'R1 + R2 of each cable', 'middle');\n    // The fault at the compressor closes the loop.\n    add(L.marks, 'path', { class: 'fault', d: 'M' + x1 + ' ' + (yT + 66) + 'l-10 10l20 12l-10 10' });\n    tx(L.labels, x1 - 18, yT + 92, 'tw', 'fault', 'end');\n    tx(L.labels, 185, yB + 26, 'tm', 'back through the earth path to the source', 'middle');\n    drawTriangle(L.parts, 462, 44, 'I');\n    tx(L.labels, 462, 254, 'ta', 'here R is Zs', 'middle');\n    var y1 = yB + 70, y2 = y1 + 30;\n    if (ask === 'Zs') { tx(L.labels, 8, y1, 'tb', 'Zs = Ze + (R1 + R2) ='); askTag(L.labels, 226, y1 - 6, 48, '?'); }\n    else tx(L.labels, 8, y1, 'tb', 'Zs = ' + nf(ZE, 2, true) + ' + ' + nf(M.subR12, 4) + ' + ' + nf(COMPR12, 3) + ' = ' + nf(M.zs, 4) + ' Ω');\n    if (ask === 'Zs' || ask === 'If') {\n      tx(L.labels, 8, y2, 't', 'by hand:'); askTag(L.labels, 110, y2 - 6, 48, '?');\n      tx(L.labels, 300, y2, 't', 'model:'); askTag(L.labels, 386, y2 - 6, 48, '?');\n    } else {\n      tx(L.labels, 8, y2, 't', 'by hand: I = 230 ÷ ' + nf(M.zs, 4) + ' = ' + nf(M.If, 0) + ' A');\n      tx(L.labels, 360, y2, 't', 'model: ' + nf(M.If, 0) + ' A');\n      mark(L.marks, 500, y2 - 6, true, '');\n      tx(L.labels, 514, y2, 'tm', 'agree');\n    }\n    if (s.netlist) {\n      // The loop as the simulator reads it: one line a part, the two nodes it joins, its value.\n      [[64, '1'], [154, '2'], [238, '3']].forEach(function (n) { tx(L.labels, n[0], yT + 18, 'tn', n[1], 'middle'); });\n      tx(L.labels, x1 + 10, yT + 6, 'tn', '4');\n      tx(L.labels, x0 - 12, yB + 6, 'tn', '0', 'end');\n      var ny = y2 + 30, rows = [['V supply', '1 0', '230 V'], ['R Ze', '1 2', nf(ZE, 2, true) + ' Ω'], ['R submain', '2 3', nf(M.subR12, 4) + ' Ω'],\n        ['R compressor', '3 4', nf(COMPR12, 3) + ' Ω'], ['R fault', '4 0', '0 Ω']];\n      add(L.back, 'rect', { class: 'pbox', x: 8, y: ny, width: 544, height: 34 + 22 * rows.length, rx: 8 });\n      tx(L.labels, 18, ny + 22, 'th', 'netlist');\n      tx(L.labels, 540, ny + 22, 'tm', 'nodes   value', 'end');\n      rows.forEach(function (r, k) {\n        var yy = ny + 46 + 22 * k;\n        tx(L.labels, 18, yy, 'mono', r[0]);\n        tx(L.labels, 400, yy, 'mono', r[1], 'middle');\n        tx(L.labels, 540, yy, 'monob', r[2], 'end');\n      });\n    }\n    return 'The earth fault loop at the compressor: 230 V through Ze 0.35 Ω, the submain\\'s R1 + R2 and the compressor cable\\'s 0.129 Ω, closed by a fault. The VIR triangle with I covered: I = V ÷ R.' +\n      (ask ? ' The answer is hidden.' : ' Zs is ' + nf(M.zs, 4) + ' Ω, so ' + nf(M.If, 0) + ' A flows, by hand and in the model.');\n  }\n\n  // ---- drawing ----\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, s = S(), ask = askOf(), v = viewOf(s);\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var root = add(svg, 'g', {});\n    var L = { back: add(root, 'g', {}), wires: add(root, 'g', {}), parts: add(root, 'g', {}), leads: add(root, 'g', {}), marks: add(root, 'g', {}), labels: add(root, 'g', {}) };\n    var words;\n    if (v === 'chain') words = drawChain(L, s, p, ask);\n    else if (v === 'tests') words = drawTests(L, s, p, ask);\n    else if (v === 'milestones') words = drawMilestones(L, s, p, ask);\n    else if (v === 'loop') words = drawLoop(L, s, p, ask);\n    else words = drawSchedule(L, s, p, ask);\n    svg.setAttribute('aria-label', words);\n    fitView(root);\n  }\n  function fitView(root) {\n    var b = null;\n    try { b = root.getBBox(); } catch (e) { b = null; }\n    if (!b || b.height < 20) { svg.setAttribute('viewBox', '0 0 560 420'); return; }\n    var y0 = Math.floor(Math.min(0, b.y - 6)), y1 = Math.ceil(b.y + b.height + 10);\n    if (crop) { y0 = Math.min(y0, crop[0]); y1 = Math.max(y1, crop[1]); }\n    crop = [y0, y1];\n    svg.setAttribute('viewBox', '0 ' + y0 + ' 560 ' + (y1 - y0));\n  }\n\n  // ---- what the card shows around the canvas ----\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), want = s.controls || [], has = function (k) { return want.indexOf(k) >= 0; };\n    var hideAsk = { share: false, len: false, cg: false, r12: ask === 'R12' };\n    ['share', 'len', 'cg', 'r12'].forEach(function (k) { vis(C[k], has(k) && !hideAsk[k]); });\n    vis(C.sub, has('sub'));\n    vis(C.fault, has('fault'));\n    vis(C.order, has('order'));\n    vis(C.next, has('next'));\n    card.readouts.style.display = 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      share: deep({ min: 0, max: 1, step: 0.05, value: 0.25 }, lesson.share),\n      len: deep({ min: 10, max: 120, step: 5, value: 30 }, lesson.len),\n      cg: deep({ min: 0.5, max: 1, step: 0.05, value: 0.8 }, lesson.cg),\n      r12: deep({ min: 0.1, max: 1.5, step: 0.01, value: 0.48 }, lesson.r12),\n      view: lesson.view || 'schedule',\n      sub: +lesson.sub === 16 ? 16 : 10,\n    };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 420', width: '100%', role: 'img', 'aria-label': 'An electrical design, from load schedule to handover' });\n    card.fig.appendChild(svg);\n    var into = card.controls, two = function (v) { return K.fmt(v, { decimals: 2 }); };\n    C.share = K.control({ id: 'share', label: 'Sockets\\' share running at once', min: cfg.share.min, max: cfg.share.max, step: cfg.share.step, value: cfg.share.value, fmt: two, into: into });\n    C.len = K.control({ id: 'len', label: 'Run length', min: cfg.len.min, max: cfg.len.max, step: cfg.len.step, value: cfg.len.value, unit: 'm', into: into });\n    C.cg = K.control({ id: 'cg', label: 'Grouping factor Cg', min: cfg.cg.min, max: cfg.cg.max, step: cfg.cg.step, value: cfg.cg.value, fmt: two, into: into });\n    C.r12 = K.control({ id: 'r12', label: 'R1 + R2 reading', min: cfg.r12.min, max: cfg.r12.max, step: cfg.r12.step, value: cfg.r12.value, fmt: function (v) { return two(v) + ' Ω'; }, into: into });\n    C.sub = K.choice({ id: 'sub', label: 'Submain cable', options: [{ value: 10, label: '10 mm²' }, { value: 16, label: '16 mm²' }], value: cfg.sub, into: into });\n    C.fault = K.toggle({ id: 'fault', label: 'Fault: a broken cpc', value: false, into: into });\n    C.order = K.choice({ id: 'order', label: 'Test order', options: [{ value: 'first', label: 'Continuity first' }, { value: 'skip', label: 'Skip continuity' }], value: 'first', into: into });\n    C.next = K.button({ label: 'Next test', secondary: true, into: into, press: function () {\n      if (!last) return;\n      var t = testsOf(S().circuit === 'compressor' ? 'compressor' : 'socket', last.p.fault, last.p.order === 'skip', last.p.r12, last.p.sub);\n      if (tcur >= t.limit) tcur = tstart; else tcur++;\n      C.next.setLabel(tcur >= t.limit ? 'Start again' : 'Next test');\n    } });\n    lastSub = cfg.sub;\n    K.model(function (p) {\n      var sc = schedOf(p.share, false), ch = chainOf('submain', p.len, p.cg, null, p.sub), t = testsOf('socket', p.fault, p.order === 'skip', p.r12, p.sub), M = milesOf(p.sub);\n      return { md: sc.md, I: sc.I, cable: ch.pick ? ch.pick.S : 0, vd: ch.pick ? ch.pick.vd : 0, zs: t.zs, Ifault: M.If };\n    });\n    anim = K.anim({\n      button: false, into: card.controls,\n      step: function (dt) {\n        var going = false;\n        if (pulse) { pulse.t += dt; if (pulse.t > 2.2) pulse = null; else going = true; }\n        if (recheck) { recheck.t += dt; if (recheck.t > 0.6 * 6 + 0.2) recheck = null; else going = true; }\n        draw();\n        return going;\n      },\n    });\n    K.update(function (p, o) {\n      last = { p: p, o: o };\n      var s = S(), v = viewOf(s);\n      // The chain: a new cable lights boxes 3 to 6 in turn.\n      if (v === 'chain') {\n        var ch = chainOf(s.circuit === 'compressor' ? 'compressor' : 'submain', p.len, p.cg, s.cable, p.sub), now = ch.pick ? ch.pick.S : 0;\n        if (lastPick != null && now !== lastPick && !quiet()) {\n          pulse = { t: 0, on: function (k) { if (k < 3 || !pulse) return false; var a = (k - 3) * 0.3; return pulse.t >= a && pulse.t < a + 0.7; } };\n          anim.play();\n        }\n        lastPick = now;\n      }\n      // The milestones: a new submain clears the ticks from the calculation pack down, then each rechecks in turn.\n      if (+p.sub !== lastSub) { if (v === 'milestones' && !quiet()) { recheck = { t: 0 }; anim.play(); } lastSub = +p.sub; }\n      arrange();\n      draw();\n    });\n\n    // ---- known answers, worked by hand ----\n    K.check('The schedule: 11 ÷ 0.88 = 12.5 kW; connected 2 + 6 + 8 + 12.5 = 28.5 kW; at a sockets\\' share of 0.25 the maximum demand is 22.5 kW and 22,500 ÷ (√3 × 400) = 32.5 A; at 0, 20.5 kW and 29.6 A; at 0.5, 24.5 kW and 35.4 A; at 1, about 41 A', function () {\n      var a = schedOf(0.25), z = schedOf(0), h = schedOf(0.5), o = schedOf(1);\n      return K.near(a.rows[3].kW, 12.5, 1e-9) && K.near(a.cl, 28.5, 1e-9) && K.near(a.md, 22.5, 1e-9) && K.near(a.I, 32.476, 1e-3) &&\n        K.near(z.md, 20.5, 1e-9) && K.near(z.I, 29.59, 0.01) && K.near(h.md, 24.5, 1e-9) && K.near(h.I, 35.36, 0.01) && K.near(o.I, 41.1, 0.05) && K.near(o.cl, a.cl, 1e-12);\n    });\n    K.check('The submain chain at 30 m and Cg 0.8: It ≥ 40 ÷ 0.752 = 53.2 A, so 10 mm² (57 A) with Iz = 42.9 A; drop 3.8 × 32.5 × 30 ÷ 1000 = 3.7 V; S = √(300² × 0.4) ÷ 115 = 1.65 mm², rounded up to 2.5 mm²', function () {\n      var c = chainOf('submain', 30, 0.8);\n      return K.near(c.need, 53.19, 0.01) && c.pick.S === 10 && K.near(c.pick.Iz, 42.86, 0.01) && K.near(c.pick.vd, 3.705, 1e-9) && K.near(c.Smin, 1.6496, 1e-3) && c.Sneed === 2.5 && c.pass;\n    });\n    K.check('The cable jumps with length near 49 m and 77 m: 45 m keeps 10 mm² (5.6 V), 50 m takes 16 mm², 75 m keeps 16 mm², 80 m takes 25 mm²; Cg 0.75 keeps 10 mm², 0.7 takes 16 mm²; 10 mm² pinned at 60 m drops 7.4 V and fails at link 4; 25 mm² passes at 120 m and Cg 0.5', function () {\n      var at = function (l, g) { return chainOf('submain', l, g).pick.S; }, pin = chainOf('submain', 60, 0.8, 10), end = chainOf('submain', 120, 0.5);\n      return at(45, 0.8) === 10 && at(50, 0.8) === 16 && at(75, 0.8) === 16 && at(80, 0.8) === 25 && at(30, 0.75) === 10 && at(30, 0.7) === 16 &&\n        K.near(pin.pick.vd, 7.41, 1e-9) && pin.failAt === 4 && end.pass && end.pick.S === 25 && K.near(6000 / (3.8 * 32.5), 48.6, 0.05) && K.near(6000 / (2.4 * 32.5), 76.9, 0.05);\n    });\n    K.check('The compressor: It ≥ 25 ÷ 0.94 = 26.6 A, so 2.5 mm² (26 A) is short and 4 mm² gives Iz = 32.9 A; drop 9.5 × 21 × 15 ÷ 1000 = 3.0 V, 5.3 V with the 16 mm² submain\\'s 2.3 V; S = 100 ÷ 115 = 0.87 mm²; Zs = 0.35 + 0.0645 + 0.129 = 0.5435 Ω, so 423 A (0.58 Ω and 395 A on 10 mm²)', function () {\n      var c = chainOf('compressor', 0, 1, null, 16), m16 = milesOf(16), m10 = milesOf(10);\n      return K.near(c.need, 26.6, 0.01) && !c.cands[0].okI && c.pick.S === 4 && K.near(c.pick.Iz, 32.9, 1e-9) && K.near(c.pick.vd, 2.9925, 1e-9) && K.near(c.subVd + c.pick.vd, 5.33, 0.01) &&\n        K.near(c.Smin, 0.8696, 1e-3) && c.pass && K.near(m16.zs, 0.5435, 1e-9) && K.near(m16.If, 423.2, 0.1) && K.near(m10.zs, 0.5822, 1e-9) && K.near(m10.If, 395.05, 0.05) &&\n        K.near(m10.vd, 3.705, 1e-9) && K.near(m16.vd, 2.34, 1e-9) && K.near(m16.save, 725.6, 0.5);\n    });\n    K.check('The tests: Zs = 0.35 + 0.48 = 0.83 Ω (0.62 gives 0.97 Ω); a broken cpc with continuity first reads open and keeps the padlock shut; skip continuity and the padlock opens, then the case is live; with no fault every card passes', function () {\n      var ok = testsOf('socket', false, false, 0.48), nyou = testsOf('socket', false, false, 0.62), first = testsOf('socket', true, false, 0.48), skip = testsOf('socket', true, true, 0.48);\n      return K.near(ok.zs, 0.83, 1e-9) && K.near(nyou.zs, 0.97, 1e-9) && ok.allOk && ok.limit === TESTS.length - 1 &&\n        first.cont === 'fail' && !first.deadOk && first.limit === TI['switch'] && skip.deadOk && skip.danger && skip.limit === TI.zs && !skip.allOk && K.near(testsOf('compressor', false, false, 0, 16).zs, 0.5435, 1e-9);\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.share) return;\n    ['share', 'len', 'cg', 'r12'].forEach(function (k) { if (state[k] != null) C[k].set(state[k], true); });\n    if (state.sub != null) { C.sub.set(+state.sub === 16 ? 16 : 10, true); lastSub = +state.sub === 16 ? 16 : 10; }\n    else lastSub = +C.sub.get();\n    C.fault.set(!!state.fault, true);\n    C.order.set(state.skip ? 'skip' : 'first', true);\n    tstart = TI[state.at] != null ? TI[state.at] : 0;\n    tcur = tstart;\n    C.next.setLabel('Next test');\n    crop = null; pulse = null; recheck = null; lastPick = null;\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: wizard\n// Lesson i6: The capstone. The workshop from brief to handover: the load schedule (28.5 kW connected, 22.5 kW and\n// 32.5 A at a sockets' share of 0.25), the submain (40 A fuse, 10 mm² with 3.7 V of drop, then 16 mm² with 2.3 V for\n// about £726 less loss over 40 years), the compressor circuit (21 ≤ 25 ≤ 32.9 A on 4 mm², 3.0 V), fault heat\n// (0.87 mm²), the expected Zs (0.35 + 0.0645 + 0.129 = 0.5435 Ω), the fault current by hand and by model (423 A), the\n// test plan and the handover pack. The panel works every 16 mm² figure, so the card's own figure question keeps the\n// 10 mm² submain: Zs 0.5822 Ω and 395 A. No step before that question shows a 10 mm² Zs or fault current.\n// The heater circuit and the spare way are not drawn.\n// After review: the reopen question asks on all seven milestones, the Protection card gives Zs as the cold figure\n// (\"check hot\"), and the compressor's chain claims no discrimination pass.\nconst LESSON = { view: 'milestones', sub: 10 };\n\nconst STEPS = [\n  { name: 'The brief and the schedule', mode: 'explore', section: 1,\n    text: 'Where does a design start? With a written brief that says what the system must do. That is the [[specification]]: the supply, each big load, its kW and its hours.\\n\\nNext comes the load schedule. Slide the sockets\\' share. The maximum demand moves, and so does the current that sizes the submain.',\n    read: 'Where does a design start? With a written brief that says what the system must do. That is the [[specification]]: the supply, each big load, its kW and its hours.\\n\\nNext comes the load schedule. At a sockets\\' share of 0.25, the maximum demand is 22.5 kW, or 32.5 A per line. That current sizes the submain.',\n    state: { view: 'schedule', share: 0.25, controls: ['share'] },\n    foot: 'Example loads for one workshop. The shares are your call, so write each reason beside it.' },\n\n  { name: 'A choice for the years ahead', mode: 'explore', section: 2,\n    text: 'The calculation pack gave the submain a 40 A fuse and 10 mm², with a 3.7 V drop. Now count its running cost too.\\n\\nGoing up to 16 mm² saves about £726 of losses over 40 years. Say the extra cable and glands cost less than that. Then 16 mm² gives the lower total, so you choose it. Pick 16 mm²: the drop falls to 2.3 V.',\n    read: 'The calculation pack gave the submain a 40 A fuse and 10 mm², with a 3.7 V drop. Now count its running cost too.\\n\\nGoing up to 16 mm² saves about £726 of losses over 40 years. Say the extra cable and glands cost less than that. Then 16 mm² gives the lower total, so you choose it. On 16 mm², the drop falls to 2.3 V.',\n    state: { view: 'milestones', sub: 10, upto: 2, controls: ['sub'] },\n    foot: 'Say 40 years, a typical life for an underground power cable.' },\n\n  { name: 'Predict: what reopens?', mode: 'quiz', section: 2,\n    task: 'You switch the submain to 16 mm². Which milestones reopen?',\n    state: { view: 'milestones', sub: 16, upto: 7, ask: 'reopen' },\n    options: [\n      { label: 'From the calculation pack down', right: true,\n        why: 'Right. Each milestone takes its numbers from the one before. A new submain changes the drop, Zs, the fault current and the expected readings.' },\n      { label: 'Only the calculation pack',\n        why: 'The cable is chosen there, but its numbers run on down. A thicker submain has less resistance, so Zs falls and the fault current rises. Protection, the model and the test plan all change.' },\n      { label: 'Calculation pack and protection',\n        why: 'Those two change, but so does everything after them. The model\\'s fault current rises with the lower Zs. The test plan\\'s expected readings change too.' },\n      { label: 'All seven, specification too',\n        why: 'The specification and load schedule come before the submain. Neither depends on its size, so neither reopens.' },\n    ],\n    why: 'Each milestone takes its numbers from the one before. So **every milestone from the calculation pack down** reopens. The specification and load schedule stay, because neither depends on the submain.',\n    foot: 'Change one figure, and rework every milestone after it.' },\n\n  { name: 'The compressor\\'s own circuit', mode: 'explore', section: 3,\n    text: 'How big must the compressor\\'s own circuit be? Diversity does not apply to its own circuit. The cable must carry the full 21 A.\\n1. Size the device: Ib 21 A ≤ In 25 A.\\n2. Divide by Ca, the factor for air temperature: `It ≥ 25 ÷ 0.94 = 26.6 A`.\\n3. Take the cable: 2.5 mm² gives 26 A, just short, so 4 mm².\\n4. Check the drop: 3.0 V, plus the submain\\'s 2.3 V, is 5.3 V.\\nPick the other submain to see the total move.',\n    read: 'How big must the compressor\\'s own circuit be? Diversity does not apply to its own circuit. The cable must carry the full 21 A.\\n1. Size the device: Ib 21 A ≤ In 25 A.\\n2. Divide by Ca, the factor for air temperature: `It ≥ 25 ÷ 0.94 = 26.6 A`.\\n3. Take the cable: 2.5 mm² gives 26 A, just short, so 4 mm².\\n4. Check the drop: 3.0 V, plus the submain\\'s 2.3 V, is 5.3 V.',\n    state: { view: 'chain', circuit: 'compressor', sub: 16, controls: ['sub'] },\n    foot: 'Example cable figures. Use your own tables.' },\n\n  { name: 'Fault heat and discrimination', mode: 'explore', section: 4,\n    text: 'Will the cable survive a fault? And will only its own device open?\\n1. Check fault heat with `S = √(I²t) ÷ k`. Here I²t is 10,000 A²s and k is 115. S = √10,000 ÷ 115 = 0.87 mm². The 4 mm² protective core passes.\\n2. Check discrimination. A compressor fault should open its 25 A device, not the 40 A fuse. Check the pair on the makers\\' data.',\n    state: { view: 'chain', circuit: 'compressor', sub: 16, focus: 5 },\n    foot: 'Below 0.1 s, use the maker\\'s I²t figure. The 10,000 A²s here is an example.' },\n\n  { name: 'The expected Zs', mode: 'explore', section: 4,\n    text: 'What Zs do you expect at the compressor? A fault current runs through Ze, then both cables, one after the other.\\n\\nThe rule: `Zs = Ze + (R1 + R2)`, with both cables.\\n1. Put in the numbers: Zs = 0.35 + 0.0645 + 0.129.\\n2. Add: Zs = **0.5435 Ω**, about 0.54 Ω.\\nThat is the cold figure. Before you check it against the device\\'s limit, work it hot.',\n    state: { view: 'loop', sub: 16 },\n    foot: 'Each R1 + R2 is worked at 20 °C, from R = ρ × L ÷ A. Ze is an example.' },\n\n  { name: 'Check it with a model', mode: 'explore', section: 5,\n    text: 'Does a model agree with your sums? Cover I in the VIR triangle: V sits over R. Here R is Zs.\\n1. Write the rule: I = V ÷ Zs.\\n2. Put in the numbers. V is 230 V, line to earth: I = 230 ÷ 0.5435.\\n3. Divide: I = **423 A**.\\nThe [[netlist]] lists each part and the two nodes it joins. The model gives 423 A too. If they differ, check the netlist before you trust either.',\n    state: { view: 'loop', sub: 16, netlist: true },\n    foot: 'The model is one loop of resistances. A real loop has some reactance too.' },\n\n  { name: 'Now you: keep 10 mm²', mode: 'quiz', section: 5,\n    task: 'Say you had kept the 10 mm² submain. Its R1 + R2 is 0.1032 Ω. What fault current flows at the compressor?',\n    state: { view: 'loop', sub: 10, ask: 'Zs' },\n    answer: { value: 395, unit: 'A', decimals: 0, accept: [397], slips: [\n      { value: 423, why: 'That is the fault current with the 16 mm² submain. The thinner 10 mm² cable has more resistance. So Zs rises and the current falls.' },\n      { value: 657, why: 'That divides by Ze alone, 0.35 Ω. The fault current also runs through both cables. Add their R1 + R2 to Ze first.' },\n      { value: 0.58, why: 'That is Zs, the loop\\'s resistance in ohms. Now cover I in the VIR triangle: I = 230 ÷ Zs.' },\n      { value: 990.5, why: 'That leaves out Ze, the part of the loop outside the installation. Add 0.35 Ω to both cables first.' },\n    ] },\n    hint: 'First add the loop: Zs = Ze + both cables\\' R1 + R2. Then cover I in the VIR triangle: I = V ÷ Zs.',\n    why: '1. Write the loop: Zs = 0.35 + 0.1032 + 0.129.\\n2. Add: Zs = 0.5822 Ω.\\n3. Cover I in the VIR triangle: I = 230 ÷ 0.5822.\\n4. Divide: I = **395 A**, less than the 423 A on 16 mm².',\n    foot: 'One loop of resistances, worked at 20 °C.' },\n\n  { name: 'The test plan', mode: 'explore', section: 6,\n    text: 'How will you prove the built workshop matches the design? Write a [[test plan]] before anyone picks up a tester. It lists the tests in order: inspect, dead tests, then live tests.\\n\\nFor each circuit, it gives the reading the design predicts. For the compressor, expect R1 + R2 near 0.13 Ω and Zs near 0.54 Ω.',\n    state: { view: 'tests', circuit: 'compressor', sub: 16 },\n    foot: 'A local isolator lets someone lock the compressor off and work on it, with the lights on.' },\n\n  { name: 'Brief to handover', mode: 'synthesise', section: 6,\n    text: 'Put it together. Each milestone takes its numbers from the one before. Pick the other submain and watch.\\n\\nEvery tick from the calculation pack down clears. Then each card rechecks in turn and ticks again. The specification and load schedule stay: neither depends on the submain.',\n    read: 'Put it together. Each milestone takes its numbers from the one before.\\n\\nChange the submain, and every tick from the calculation pack down clears. Then each card rechecks in turn and ticks again. The specification and load schedule stay: neither depends on the submain.',\n    state: { view: 'milestones', sub: 16, upto: 7, controls: ['sub'] },\n    foot: 'Hand over the certificate, results and circuit chart, with the calculation pack and the model.' },\n\n  { name: 'Last one: what a match proves', mode: 'quiz', section: 6,\n    task: 'Hand and model give the same fault current. What does the match prove?',\n    state: { view: 'milestones', sub: 16, upto: 7, ask: 'If' },\n    options: [\n      { label: 'Only that sums and netlist agree', right: true,\n        why: 'Right. The model solves only what you typed. A match says your sums and your netlist agree. The built workshop is still proved by its tests.' },\n      { label: 'It is safe: no need to test it',\n        why: 'A model is only the circuit you typed, worked at 20 °C. It cannot see what was actually built. The built job is proved by testing, in order.' },\n      { label: 'The model is right: drop hand sums',\n        why: 'A typing slip in the netlist gives a wrong answer that looks just as sure. Your hand sum is what catches it. Keep both, and check one against the other.' },\n      { label: 'The cables fitted match the model',\n        why: 'The model knows only the cables you typed into it. What was actually installed is proved on site, against the readings in the test plan.' },\n    ],\n    why: 'The model solves only the netlist you typed. So a match means your sums and netlist agree. It says nothing about what was built. **The tests prove the build.**',\n    foot: 'One design, one chain: each milestone feeds the next, and the tests prove the lot.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "From brief to handover",
+  "brief": "The one thing you should see is every later milestone reopening when you change the submain from 10 to 16 mm².",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "The schedule: 11 ÷ 0.88 = 12.5 kW; connected 2 + 6 + 8 + 12.5 = 28.5 kW; at a sockets' share of 0.25 the maximum demand is 22.5 kW and 22,500 ÷ (√3 × 400) = 32.5 A; at 0, 20.5 kW and 29.6 A; at 0.5, 24.5 kW and 35.4 A; at 1, about 41 A",
+     "ok": true
+    },
+    {
+     "label": "The submain chain at 30 m and Cg 0.8: It ≥ 40 ÷ 0.752 = 53.2 A, so 10 mm² (57 A) with Iz = 42.9 A; drop 3.8 × 32.5 × 30 ÷ 1000 = 3.7 V; S = √(300² × 0.4) ÷ 115 = 1.65 mm², rounded up to 2.5 mm²",
+     "ok": true
+    },
+    {
+     "label": "The cable jumps with length near 49 m and 77 m: 45 m keeps 10 mm² (5.6 V), 50 m takes 16 mm², 75 m keeps 16 mm², 80 m takes 25 mm²; Cg 0.75 keeps 10 mm², 0.7 takes 16 mm²; 10 mm² pinned at 60 m drops 7.4 V and fails at link 4; 25 mm² passes at 120 m and Cg 0.5",
+     "ok": true
+    },
+    {
+     "label": "The compressor: It ≥ 25 ÷ 0.94 = 26.6 A, so 2.5 mm² (26 A) is short and 4 mm² gives Iz = 32.9 A; drop 9.5 × 21 × 15 ÷ 1000 = 3.0 V, 5.3 V with the 16 mm² submain's 2.3 V; S = 100 ÷ 115 = 0.87 mm²; Zs = 0.35 + 0.0645 + 0.129 = 0.5435 Ω, so 423 A (0.58 Ω and 395 A on 10 mm²)",
+     "ok": true
+    },
+    {
+     "label": "The tests: Zs = 0.35 + 0.48 = 0.83 Ω (0.62 gives 0.97 Ω); a broken cpc with continuity first reads open and keeps the padlock shut; skip continuity and the padlock opens, then the case is live; with no fault every card passes",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "share",
+    "len",
+    "cg",
+    "r12",
+    "sub",
+    "fault",
+    "order"
+   ],
+   "readouts": [],
+   "outputs": [
+    "md",
+    "I",
+    "cable",
+    "vd",
+    "zs",
+    "Ifault"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "steps": [
+      "The brief and the schedule",
+      "A choice for the years ahead",
+      "Predict: what reopens?",
+      "The compressor's own circuit",
+      "Fault heat and discrimination",
+      "The expected Zs",
+      "Check it with a model",
+      "Now you: keep 10 mm²",
+      "The test plan",
+      "Brief to handover",
+      "Last one: what a match proves"
+     ],
+     "value": 0
+    },
+    {
+     "id": "share",
+     "kind": "control",
+     "label": "Sockets' share running at once",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "log": false,
+     "value": 0.25,
+     "shown": true
+    },
+    {
+     "id": "len",
+     "kind": "control",
+     "label": "Run length",
+     "min": 10,
+     "max": 120,
+     "step": 5,
+     "log": false,
+     "value": 30,
+     "shown": false
+    },
+    {
+     "id": "cg",
+     "kind": "control",
+     "label": "Grouping factor Cg",
+     "min": 0.5,
+     "max": 1,
+     "step": 0.05,
+     "log": false,
+     "value": 0.8,
+     "shown": false
+    },
+    {
+     "id": "r12",
+     "kind": "control",
+     "label": "R1 + R2 reading",
+     "min": 0.1,
+     "max": 1.5,
+     "step": 0.01,
+     "log": false,
+     "value": 0.48,
+     "shown": false
+    },
+    {
+     "id": "sub",
+     "kind": "choice",
+     "label": "Submain cable",
+     "options": [
+      10,
+      16
+     ],
+     "labels": [
+      "10 mm²",
+      "16 mm²"
+     ],
+     "value": 10,
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "fault",
+     "kind": "toggle",
+     "label": "Fault: a broken cpc",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "order",
+     "kind": "choice",
+     "label": "Test order",
+     "options": [
+      "first",
+      "skip"
+     ],
+     "labels": [
+      "Continuity first",
+      "Skip continuity"
+     ],
+     "value": "first",
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Next test",
+    "Play"
+   ],
+   "answers": [
+    {
+     "id": "kc8",
+     "answer": 395,
+     "accept": [
+      397
+     ],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 3
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:48:34.280Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Table-type figures 2.4 mV/A/m and Ca 0.94 are stated flat, not as examples; R1 + R2 hides the cpc-size assumption; a 20 °C Zs checked straight against a device limit is wrong without working it hot; an isolator alone does not make work safe."
+   },
+   {
+    "path": "practice.text",
+    "problem": "The checklist drops the earth fault loop (Zs) check that every circuit needs; and the heater's Ca 0.94 appears as a flat figure, not as the example value it is."
+   },
+   {
+    "path": "interactive.ignores",
+    "problem": "Testing is not always at 20 °C; site temperatures vary, so 20 °C is only close to the temperature you test at."
+   }
+  ],
+  "notes": [
+   {
+    "path": "explain.text",
+    "problem": "Zs 0.54 Ω is left with no pass claimed, which is right: worked hot it is about 0.58 Ω, and a type D 25 A device would likely fail it while types B and C would usually pass. The wording does not imply a pass."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

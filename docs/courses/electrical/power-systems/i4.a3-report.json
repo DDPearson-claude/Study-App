@@ -1,0 +1,253 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Fault levels add: two 20 MVA sets give 40 MVA; at 440 V, I = S ÷ (√3 × VL) gives 26.2 kA for one and 52.5 kA for two (over 50 kA)",
+        "ok": true
+      },
+      {
+        "label": "250 MVA at 11 kV is 13.1 kA; 30 MVA at 440 V is 39.4 kA",
+        "ok": true
+      },
+      {
+        "label": "Standard inverse: 10 times setting at TMS 1 trips in 2.97 s (about 3 s); 6 times in 3.84 s; TMS 0.1 makes every time ten times shorter",
+        "ok": true
+      },
+      {
+        "label": "8000 A on the feeder: 400/1 and 2000/1 CTs set at 1 A see 20 A (20 times) and 4 A (4 times); the feeder trips first",
+        "ok": true
+      },
+      {
+        "label": "Grading at 3000 A: A (300 A, TMS 0.1) trips in 0.30 s; B (500 A) needs TMS 0.7 ÷ 3.84 = 0.18, so 0.2: 0.77 s, a gap of 0.47 s; at TMS 0.1 the gap is under 0.4 s",
+        "ok": true
+      },
+      {
+        "label": "Earth fault: 60 A leaking with 300 A load and 400/1 CTs: the phase relays see at most 0.9 A (under 1 A); the earth-fault relay 0.15 A, 1.5 times its 0.1 A",
+        "ok": true
+      },
+      {
+        "label": "Crossed curves: with the incomer on a lower TMS than the feeder, a big fault trips the incomer first and the whole board loses supply",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "fault",
+      "G2",
+      "medium",
+      "I",
+      "tA",
+      "tB",
+      "M",
+      "leak"
+    ],
+    "readouts": [],
+    "outputs": [],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "steps": [
+          "Open the breaker",
+          "Why the current flows on",
+          "A zero every 10 ms",
+          "Still hot",
+          "Air, vacuum or SF6",
+          "Breaking capacity",
+          "Worked example: one set",
+          "Now you: two sets",
+          "Two sets in parallel",
+          "Last one: the new breakers"
+        ],
+        "value": 0
+      },
+      {
+        "id": "fault",
+        "kind": "choice",
+        "label": "Fault on",
+        "options": [
+          "none",
+          "hv",
+          "board",
+          "bus",
+          "near",
+          "far",
+          "final",
+          "gen"
+        ],
+        "labels": [
+          "None",
+          "11 kV",
+          "Board",
+          "Busbar",
+          "Feeder",
+          "Further",
+          "Final",
+          "In G1"
+        ],
+        "value": "none",
+        "index": 0,
+        "shown": true
+      },
+      {
+        "id": "G2",
+        "kind": "toggle",
+        "label": "Second generator in parallel",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "medium",
+        "kind": "choice",
+        "label": "Breaker",
+        "options": [
+          "air",
+          "vacuum",
+          "sf6"
+        ],
+        "labels": [
+          "Air",
+          "Vacuum",
+          "SF6"
+        ],
+        "value": "air",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "I",
+        "kind": "control",
+        "label": "Fault current",
+        "min": 100,
+        "max": 10000,
+        "step": null,
+        "log": true,
+        "value": 3000,
+        "shown": false,
+        "snap": [
+          3000,
+          1000
+        ]
+      },
+      {
+        "id": "tA",
+        "kind": "control",
+        "label": "Relay A's TMS",
+        "min": 0.05,
+        "max": 1,
+        "step": 0.05,
+        "log": false,
+        "value": 0.1,
+        "shown": false
+      },
+      {
+        "id": "tB",
+        "kind": "control",
+        "label": "Relay B's TMS",
+        "min": 0.05,
+        "max": 1,
+        "step": 0.05,
+        "log": false,
+        "value": 0.2,
+        "shown": false
+      },
+      {
+        "id": "M",
+        "kind": "control",
+        "label": "Multiple of setting",
+        "min": 1.5,
+        "max": 50,
+        "step": null,
+        "log": true,
+        "value": 10,
+        "shown": false,
+        "snap": [
+          10,
+          20
+        ]
+      },
+      {
+        "id": "leak",
+        "kind": "toggle",
+        "label": "Leak to earth on L3",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Open",
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc4",
+        "answer": 40,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc8",
+        "answer": 52.5,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "fault = \"hv\"",
+    "G2 = true",
+    "medium = \"vacuum\"",
+    "I = 10000",
+    "tA = 0.7625",
+    "tB = 0.7625",
+    "M = 20.808957251439086",
+    "leak = false",
+    "pressed \"Open\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/power-systems/i4.a3-1280-light.png",
+    "/home/user/Study-App/build/electrical/power-systems/i4.a3-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/power-systems/i4.a3-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/power-systems/i4.a3-1280-dark.png",
+    "/home/user/Study-App/build/electrical/power-systems/i4.a3-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/power-systems/i4.a3-1280-dark-end.png"
+  ]
+}

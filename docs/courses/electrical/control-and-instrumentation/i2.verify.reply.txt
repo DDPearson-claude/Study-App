@@ -1,0 +1,21 @@
+{
+ "issues": [
+  {
+   "path": "practice.text",
+   "problem": "\"A bridge gives only millivolts\" is too absolute: a Pt100 bridge on 10 V gives about 0.8 V at 100 °C; and measuring an RTD's own voltage with a current source is the standard method, not a mistake. The real mistake is boosting the divider's 5 V too.",
+   "severity": "fix",
+   "now": "- Before you open a loop to put a meter in it, check what the controller does at 0 mA. It may raise an alarm or trip a pump.\n- Read the loop current with a meter in series.\n- Take off the 4 mA, then scale by the range over the 16 mA span.\n- If the range starts above zero, add the bottom of the range at the end.\n- At 0 mA, or well below 4 mA, suspect the wiring or the loop's power first.[^20]\n\n**Rules of thumb:** 4 mA is the bottom of the range, 12 mA the middle and 20 mA the top. Each mA is a sixteenth of the range. A bridge usually gives only millivolts. A typical load cell gives 1 to 3 mV for each volt of supply.[^6] So it usually needs an amplifier.[^15] A filter of one resistor and one capacitor has its cut-off at f_c = 1 ÷ (2πRC).[^30] With 10 kΩ and 10 µF, that is about 1.6 Hz, well below 50 Hz hum.\n\n**Worked example:** say a level transmitter on a tank is ranged 0 to 4 m. The loop reads 14 mA.\n1. Take off the 4 mA: 14 mA − 4 mA = 10 mA.\n2. Find the slope, rise over run: 4 m ÷ 16 mA = 0.25 m per mA.\n3. Multiply: 10 mA × 0.25 m per mA = 2.5 m.\n4. Check the controller's voltage, with the VIR triangle: 14 mA × 250 Ω = 3.5 V.\nNow you: what current means 3 m? You should get 16 mA.\n\n**Common mistakes**\n- Forgetting the 4 mA. On a 0 to 100 °C range, 12 mA is 50 °C, not 60 °C.\n- Dividing by 20 mA instead of the 16 mA span.\n- Reading 0 mA as the bottom of the range. It means no current is flowing at all.\n- Expecting volts from a bridge. It usually gives millivolts, so it needs an amplifier.\n- Boosting one divider's middle point on its own. Its 5 V gets boosted too, far past the supply. A bridge takes away the shared 5 V first."
+  },
+  {
+   "path": "contested.views[0].text",
+   "problem": "\"Many instrument makers\" overstates what two sources show; \"some\" matches the other view's wording and the evidence.",
+   "severity": "fix",
+   "now": "A healthy loop reads 4 mA at the bottom of its range. So a reading of 0 mA can only mean a fault, such as a broken wire or lost power. Some instrument makers stress this as the point of the live zero."
+  },
+  {
+   "path": "interactive.numbers",
+   "problem": "The number labelled \"Ships' mains hum, in hertz\" (60, source 5) adds \"ships\", which its quote lacks; no text uses it, so it is harmless, but the label should read \"Other mains hum\" in a later rebuild.",
+   "severity": "note"
+  }
+ ]
+}

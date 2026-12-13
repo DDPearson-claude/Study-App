@@ -1,0 +1,106 @@
+{
+  "scores": {
+    "plainWords": 4,
+    "ideaLands": 4,
+    "whyComplete": 3,
+    "canvasShowsCause": 3,
+    "tradeHonest": 5,
+    "nothingInvented": 4,
+    "pleasure": 4,
+    "claudeBreakdown": 4,
+    "blueprint": 4
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "canvas (canvas/slope.js, the average level), card steps 9 and 10 (indices 8 and 9)",
+      "problem": "On the heater's power graph the dashed 'average' level and its same-area rectangle are drawn on the zero line, not at 1 kW. The code divides the area in joules by the End in milliseconds: av = sp.A(e) / e gives 20 J / 20 = 1, which is drawn as 1 W on a 0 to 2.4 kW axis. The readout is right (1,000 W) because it divides by e / 1000. So step 9's words ('its average is half the peak: 1 kW') and step 10's Why ('The area under the curve equals the 1 kW rectangle') point at a level and a rectangle Dan cannot see; the label 'average' sits on the floor of the graph.",
+      "fix": "In the average block of drawArea, replace `var av = sp.A(e) / e, ya = Y(av);` with `var av = sp.kilo ? sp.A(e) / (e / 1000) : sp.A(e) / e, ya = Y(av);`. Rebuild the body and check on a sheet that steps 9 and 10 show the dashed level at the 1 k tick and a dashed 1 kW × 20 ms rectangle (the battery, sine, sin² and capacitor curves are unchanged, as sp.kilo is set only for 'power')."
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 4 (index 3) 'The rule: 1 − cos θ', text and read",
+      "problem": "The chain skips two links. 'The area grows fastest where the curve is tallest' jumps to 'Finding an area is just slope-finding, run backwards' without saying the area's own slope is the curve's height. Then the rule 1 − cos θ appears with no reason at all. A tired reader asks 'why that?'. Also θ is never read out.",
+      "fix": "text: 'How do you get an exact area without strips? Each new strip adds its height times its width. So the area so far grows at a rate set by the curve's height. So finding an area is slope-finding, run backwards.\\n\\nThe rule: up to angle θ, read \"theta\", the area under a sine of peak 1 is `1 − cos θ`. Why: the slope of 1 − cos θ is sin θ.\\n1. At 90°: area = 1 − cos 90° = 1 − 0 = **1**.\\n2. At 180°: area = 1 − cos 180° = 1 − (−1) = **2**.' (read: the same; there is no slider instruction to drop)."
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 9 (index 8) 'Energy is the area under power', text",
+      "problem": "'Its peak voltage is √2 × 230, so v² there is twice 230². So the power peaks at 2 kW.' The link between v² and power is missing: the card never says the heater's power goes with the voltage squared, or that it takes 1 kW at 230 V. A tired electrician has to read it twice to see why twice v² means 2 kW.",
+      "fix": "text: 'How much energy has a load used? Power is energy per second, so energy is the area under a power graph.\\n\\nTake a 1 kW heater on 230 V mains. Its power is v² ÷ R, so it goes with the voltage squared. At 230 V it takes 1 kW. Its peak voltage is √2 × 230, so v² there is twice 230². So the power peaks at twice 1 kW: 2 kW. It swings from 0 to 2 kW twice a cycle, shaped like sin². So its average is half the peak: **1 kW**.'"
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 3 (index 2) 'The area under one hump', why",
+      "problem": "The Why ends '3. So the area is **2**.' The two bounds only show the area lies between 1.57 and 3.14; they do not make it exactly 2. The missing link is that 2 is the only choice in that range (the right option's own why says so), and the exact 2 comes on the next step.",
+      "fix": "why: '1. It bulges past the triangle: more than 1.57.\\n2. It leaves gaps in the box: less than 3.14.\\n3. Of the four choices, only **2** sits between.\\nThe next step shows it is exactly 2.'"
+    },
+    {
+      "severity": "blocking",
+      "where": "explain part 3 (the 'Now you' line)",
+      "problem": "'Now you: a 110 V site supply peaks at 155.6 V. You should get about 99.1 V.' The arithmetic is right (110 × 1.414 = 155.6 V; 2 × 155.6 ÷ π = 99.06 and 0.637 × 155.6 = 99.12, so about 99.1 V), and 99.1 V is the half-cycle average, not the RMS (the RMS is the 110 V itself). But the line never says what to find, so 'get about 99.1 V' of what? It also gives 155.6 V without its rule, and does not say 110 V is the RMS.",
+      "fix": "'Now you: a 110 V site supply is 110 V RMS, so it peaks at 110 × 1.414 = 155.6 V. Find the average of one half-cycle. You should get about 99.1 V.'"
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 3 and card step 6 (index 5) foot: where the average is used",
+      "problem": "The half-cycle average is never tied to real electrical work. 207 V for mains is just a number; nothing says where an electrician meets it. Dan's rule is that each maths idea lives in electrical work. Its honest home is the DC output of a bridge (full-wave) rectifier before smoothing, as in a battery charger or DC supply.",
+      "fix": "Explain part 3, after the mains line: 'That is the DC level a bridge rectifier gives on mains, before any smoothing.[^10]' Add source 10: Full Wave Rectifier and Bridge Rectifier Theory, https://www.electronics-tutorials.ws/diode/diode_6.html, quote: 'The full-wave bridge rectifier however, gives us a greater mean DC value (0.637 Vmax) with less superimposed ripple while the output waveform is twice that of the frequency of the input supply frequency.' Card step 6 foot: 'Mains peaks at 325 V, so a bridge rectifier's unsmoothed DC averages 0.637 × 325 = 207 V. Pure sine only.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 2 (index 1) 'Strips for a curve', text and read",
+      "problem": "`Q = ∫ i dt` is never read out in words on the card; 'i dt' is left for Dan to decode.",
+      "fix": "After 'written `Q = ∫ i dt`.' add: 'Read it as: charge is the sum of current times each thin slice of time.' Keep 'The ∫ is a tall S, for sum.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 3 (index 2), option '1', why",
+      "problem": "'The hump is 3.14 wide, so its area is more than 1.' skips a link: being wide does not on its own make the area bigger than 1.",
+      "fix": "'That is the hump's height, its peak, not its area. Even the triangle inside the hump holds 1.57. So the hump holds more than 1.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 6 (index 5) 'The average of half a sine', text and read",
+      "problem": "'For one hump of peak Vpk ... that is 2 × Vpk ÷ π' skips why the area becomes 2 × Vpk.",
+      "fix": "'That steady level is the average. The rule: average = area ÷ width. A hump of peak Vpk, read \"V peak\", is Vpk times taller. So its area is 2 × Vpk, and its average is 2 × Vpk ÷ π = **0.637 × Vpk**.' Then the existing second paragraph."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 7 (index 6) 'The average of sin²', option '0.637' why and the Why",
+      "problem": "'the low parts shrink most' is true only as a share; by amount, the middle values (around 0.5) lose most. It echoes the removed 'spends much time low down' claim. The Why also states sin² + cos² = 1 with no reason on the card.",
+      "fix": "Option 0.637 why: 'That is the average of one hump of the sine itself. Squaring a number between 0 and 1 makes it smaller. So the squared wave sits lower, and averages less: ½.' Why line 1: '1. Pythagoras on a phasor of length 1: sin² + cos² = 1. Together they fill a box 1 high.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 8 (index 7) 'The RMS: 0.707', text",
+      "problem": "'then take the root' gives no reason for the root.",
+      "fix": "'So square the wave, take the average, then take the root to get back to volts.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 11 (index 10) 'Filling a capacitor', text",
+      "problem": "Step 4 takes 'the triangle's area' without saying why the power graph is a straight line. The working numbers carry no units (0.012 × 1).",
+      "fix": "'1. Find the charge, Q = I × t: Q = 0.012 A × 1 s = 0.012 C.\\n2. Find the voltage, V = Q ÷ C: V = 0.012 ÷ 0.001 = 12 V.\\n3. Find the power, P = V × I: P = 12 V × 0.012 A = 0.144 W.\\n4. The voltage climbs steadily, so the power climbs in a straight line. Take the triangle's area: E = ½ × 1 s × 0.144 W = **0.072 J**.'"
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 2 (the why of 1 − cos θ)",
+      "problem": "'the slope of a cosine is minus a sine ... So the slope of 1 − cos θ is sin θ' skips the sign flip.",
+      "fix": "'Why: the slope of a cosine is minus a sine. A cosine starts flat at its top, then falls. Take it from 1 and the minus flips. So the slope of 1 − cos θ is sin θ.'"
+    },
+    {
+      "severity": "polish",
+      "where": "canvas (canvas/slope.js), heater power axis, card steps 9 and 10",
+      "problem": "The axis is titled 'heater power, W' with ticks '1 k' and '2 k', which reads as '2 k W'.",
+      "fix": "Title it 'heater power, kW' with ticks 0, 1 and 2, or keep W and write the ticks 1000 and 2000."
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 1 and 10 (indices 0 and 9): the Q = It and E = Pt triangles",
+      "problem": "The words say 'Cover Q in the Q = It triangle' and 'Cover E in the E = Pt triangle', but no triangle is drawn (the slope canvas has none). Not a fault under the brief, since Dan knows the triangles, but CLAUDE.md wants them shown where they are used.",
+      "fix": "Optional: draw a small Q / I t triangle beside the battery graph on step 1, and an E / P t triangle in step 10's answer state."
+    }
+  ],
+  "summary": "i4 teaches the integral as an area well: charge under current (Q = It, 20 Ah), energy under power (E = Pt, 20 J), average = area ÷ width (0.637), RMS from the average of sin² (0.707), all tied to mains, a heater and a capacitor. Every number checks out (2 ÷ π = 0.637; 0.637 × 325 = 207 V; 0.707 × 325 = 230 V; 20 J; 0.072 J and 0.162 J). The false 'spends much time low down' claim is gone from the verified lesson, the card and the body; it survives only in the unshipped i4.lesson.final.json and i4.lesson.json. The 110 V 'Now you' is the half-cycle average, and its arithmetic is right (155.6 V peak, about 99.1 V), but the line never says what to find. Blocking: the power graph's average level and rectangle draw at 0 W, not 1 kW (a one-line unit fix in slope.js); step 4 states 1 − cos θ with no why; step 9 skips 'power goes with v²'; step 3's Why calls the area exactly 2 from bounds alone; and the 'Now you' wording. No triangle is drawn on a product or power. Every card fits under 650 px (largest 627). The panel never works a question's answer beside it. Step 7 asks part 4's sin² idea while tagged section 3, which works as a prediction."
+}

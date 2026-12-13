@@ -1,0 +1,220 @@
+{
+  "iid": "i4",
+  "title": "Commissioning and verification",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the insulation test passing a faulty circuit when you skip the continuity test before it.",
+    "title": "Dead tests before live tests",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "At the top is one circuit: a board, a cable and a metal-clad socket in a workshop. The line, neutral and cpc are drawn as three separate wires.\n\nBelow it, the tests sit in a row of cards, in order. Inspect, Continuity, Insulation and Polarity come first. Then comes the supply switch, with a padlock on it. After it come Ze and Zs, RCD, Functional and Handover.\n\nAs you step, one card lights up and a meter clips onto the drawing. Continuity reads R1 + R2 along the line and the cpc. Insulation puts 500 V DC between the wires and reads in megohms. Polarity checks that the breaker sits in the line.\n\nThe padlock opens only once continuity, insulation and polarity have passed. Then the live cards unlock. The Zs card adds Ze, 0.35 Ω, to the R1 + R2 reading, 0.48 Ω. That gives 0.83 Ω.\n\nOn some steps a Fault switch breaks the cpc halfway along. Beyond the break, a nicked line core touches the socket's metal case. With the fault on, the insulation card still shows a pass. Its meter tests from line to cpc, and the fault sits beyond the break. The continuity card reads open, so the padlock stays shut.\n\nThe last card fills the handover pack. The certificate, the test results and the circuit chart each tick as their tests pass.",
+    "ignores": "The padlock is a teaching aid. Nothing on a real board stops you switching on early: the person testing keeps the order. The drawing shows one radial circuit and one fault. A real board has many circuits, and other tests sit in the same sequence, such as ring continuity. The readings are clean example figures. Real readings vary a little with temperature and test leads. A direct Zs reading can also come in a little lower than Ze + (R1 + R2). Bonded metalwork adds extra paths beside the cpc.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Insulation test voltage, in volts DC",
+        "value": 500,
+        "kind": "constant",
+        "source": 10
+      },
+      {
+        "label": "Highest circuit voltage tested at 500 V DC, in volts",
+        "value": 500,
+        "kind": "constant",
+        "source": 10
+      },
+      {
+        "label": "Regulation number in the Electricity at Work Regulations",
+        "value": 14,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Ze at the origin, example, in ohms",
+        "value": 0.35,
+        "kind": "assumed"
+      },
+      {
+        "label": "R1 + R2 at the far end, example, in ohms",
+        "value": 0.48,
+        "kind": "assumed"
+      },
+      {
+        "label": "Zs worked out from Ze + (R1 + R2), in ohms",
+        "value": 0.83,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: R1 + R2, example, in ohms",
+        "value": 0.62,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: Zs worked out, in ohms",
+        "value": 0.97,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: socket radial R1 + R2, example, in ohms",
+        "value": 0.29,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: Ze on the day, example, in ohms",
+        "value": 0.21,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: Zs worked out, in ohms",
+        "value": 0.5,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Before a new installation goes into use, you prove two things. It is safe to switch on, and it does its job. Dead tests come first, because they prove it is safe to put power on. Live tests then measure it working. A pack of records hands over what you proved.\n\n**1. What commissioning has to prove**\nWhat has to be true before anyone uses a new circuit? It must be safe to switch on. And it must do the job it was designed for. [[Commissioning]] is the work that proves both, before the installation goes into use.\nYou know how to do each test. What matters here is their order. Each test relies on the ones before it.[^2] So the tests form a chain. A result only counts once the tests it leans on have passed.\n\n**2. The rule: dead tests first, then live**\nWhy test with the power off first? Because the circuit might be faulty, and testing must be safe even then.[^2] A live test on a circuit nobody has proved can expose you, or someone else, to a fault.[^4] The law points the same way. Regulation 14 of the Electricity at Work Regulations sets it out. No work on or near live conductors, unless it is unreasonable for them to be dead.[^5]\nThe rule to remember: inspect, then dead tests, then live tests. Read it as \"look first, test it dead, then switch on\". The dead tests show the wiring is continuous, insulated and connected the right way round.[^1] Only then is it safe to switch on.\n\n**3. What each dead test proves for the next**\nWhy does continuity come before insulation? An insulation test to earth uses the cpc as its return. So it only sees faults up to a break in the cpc. Picture a socket radial with its cpc broken halfway. Beyond the break, a nicked line core touches a metal-clad socket.\n1. Skip continuity. Nobody sees the break.\n2. Test insulation, line to earth. The fault is beyond the break, so the meter reads a pass.\n3. Switch on. The socket's case is now live. With the cpc broken, the fault current has no easy path back. So the breaker does not trip.\nTest continuity first, and R1 + R2 reads open. You find the break with the power off.\nPolarity comes before switch-on too. It proves every switch and breaker is in the line, so off really means off.\n\n**4. Fewer live tests: work Zs out from dead results**\nMust you measure Zs live on every circuit? Often you need not.[^8] Zs is the whole loop a fault current takes, and you measured most of it dead. R1 + R2 is the line conductor and the cpc, found by dead testing.[^7] Ze is the part of the loop outside the installation, measured at the origin.[^12] Add them and you have Zs.[^6]\nThe rule to remember: Zs = Ze + (R1 + R2). Read it as \"the loop is the outside part plus your circuit's line and cpc\". Say Ze is 0.35 Ω and R1 + R2 reads 0.48 Ω.\n1. Write the rule: Zs = Ze + (R1 + R2).\n2. Put in the numbers: Zs = 0.35 + 0.48.\n3. Add them: Zs = 0.83 Ω.\nThen check it against the limit for its device, as always. Now you: R1 + R2 reads 0.62 Ω. You should get 0.97 Ω.\n\n**5. Functional checks: does it do its job?**\nA circuit can pass every reading and still not do its job. A switch may work the wrong light. An interlock may not stop a machine. So the last checks work the kit for real. You work every switch, isolator and interlock, and press the RCD and AFDD test buttons.[^14] This is [[functional testing]].\nTake a lathe with a guard interlock. No insulation or Zs reading tells you the guard works. Only opening the guard and watching the lathe stop proves it. The readings prove it is safe. The functional checks prove it does what the design asked.\n\n**6. The handover pack: the proof, on paper**\nWhat do you hand over at the end? The proof. For new work, that is an Electrical Installation Certificate, with the inspection record and test results.[^15] Add a diagram, chart or table of the circuits.[^16] Larger jobs usually add drawings too.[^19] Together these make the [[handover pack]].\nIt lets people operate, maintain or alter the installation with reasonable safety.[^18] It tells them what they need to replace parts, too.[^17]\nThe pack closes the chain. The design said what each circuit should read. The tests proved it. The pack keeps that proof for the next person.\n\n**Prove it safe with the power off, then switch on and measure it, then hand over the record of what you proved.[^1]**"
+  },
+  "analogy": {
+    "text": "Think of safe isolation. You prove your tester on a proving unit, test the circuit, then prove the tester again. The dead reading only counts because the first step proved the tester works. The test sequence works the same way. The insulation reading only counts because continuity proved the cpc is there. And the live tests are only safe because the dead tests came first.",
+    "breaks": "In safe isolation, the extra steps check your instrument. In the test sequence, each step checks the circuit itself, and each one tells you something new. Safe isolation also ends with the circuit dead. Commissioning ends with it live and in use."
+  },
+  "practice": {
+    "text": "- Have the design's figures to hand first: the expected R1 + R2 and Zs for each circuit.\n- Inspect with the supply off.[^1]\n- Test the continuity of every protective conductor. Measure the resistance of the bonding too.[^9]\n- Test insulation resistance. First disconnect surge protection and any kit that could upset the test or be damaged.[^11] Up to 500 V, the test is at 500 V DC.[^10]\n- Check polarity: every switch and breaker in the line.\n- Switch on. Measure Ze at the origin.[^12]\n- Work out each Zs as Ze + (R1 + R2).[^6] Check it against the device's limit.\n- Test each RCD at its rated residual current.[^13]\n- Do the functional checks.[^14]\n- Build the handover pack: the certificate, the inspection record and the test results.[^15] Add the circuit chart.[^16]\n- Give the certificate and forms to the person who ordered the work.[^20]\n\n**Rules of thumb:** a reading only counts once the tests it relies on have passed. A perfect insulation reading means nothing until continuity is proved. Every live test you can swap for a dead one is one less time near live parts.\n\n**Worked example: a new workshop, before and after the supply arrives.** The wiring is finished, but the supply is not connected yet.\n1. Do everything dead now: inspection, continuity, insulation and polarity.\n2. Say the socket radial's R1 + R2 reads 0.29 Ω at its far end. Write it on the schedule.\n3. The supply is connected. Measure Ze at the origin: say 0.21 Ω.\n4. Work out Zs: Zs = 0.21 + 0.29 = 0.50 Ω. Check it against the breaker's limit.\n5. Test the RCD, then do the functional checks.\nSo most of the proof was done before the supply arrived.\n\n**Common mistakes**\n- Testing insulation before continuity. A broken cpc hides an earth fault, so the reading looks perfect.\n- Leaving surge protection or electronic kit connected for the insulation test. It can upset the reading or be damaged.[^11]\n- Testing live to save time, on a circuit nobody has proved.[^4]\n- Handing over a certificate with no circuit chart. The next person has to guess what each breaker feeds.[^16]\n- Calling it finished when the readings pass. Until the functional checks pass, nobody has proved it does its job."
+  },
+  "practiceSkills": [],
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "sources": [
+    {
+      "n": 1,
+      "title": "Initial Verification Test Sequence for New Work | OW Electric",
+      "url": "https://www.owelectric.co.uk/regulations/initial-verification-testing",
+      "quote": "Inspection comes first, normally with the supply off. The dead tests follow and show the wiring is continuous, insulated and connected the right way round. Live tests come last, once the dead results show it is safe to switch on."
+    },
+    {
+      "n": 2,
+      "title": "Initial Verification Test Sequence for New Work | OW Electric",
+      "url": "https://www.owelectric.co.uk/regulations/initial-verification-testing",
+      "quote": "Testing must not endanger people or damage property, even when the circuit under test is faulty. That is why the order matters: each test relies on the ones before it."
+    },
+    {
+      "n": 4,
+      "title": "Initial Verification Test Sequence for New Work | OW Electric",
+      "url": "https://www.owelectric.co.uk/regulations/initial-verification-testing",
+      "quote": "Live testing a circuit that has not been proved can expose you, or someone else, to a fault."
+    },
+    {
+      "n": 5,
+      "title": "Minimizing unnecessary live testing for initial verification",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2025/105-may-2025/minimizing-unnecessary-live-testing-for-initial-verification",
+      "quote": "Regulation 14 of the EAWR states that no work shall be carried out on or near live conductors unless it is unreasonable for them to be dead."
+    },
+    {
+      "n": 6,
+      "title": "Minimizing unnecessary live testing for initial verification",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2025/105-may-2025/minimizing-unnecessary-live-testing-for-initial-verification",
+      "quote": "To determine the earth fault loop impedance, it is simply a case of adding the measured R ₁ + R ₂ value for the circuit to the Z e value."
+    },
+    {
+      "n": 7,
+      "title": "Minimizing unnecessary live testing for initial verification",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2025/105-may-2025/minimizing-unnecessary-live-testing-for-initial-verification",
+      "quote": "The R ₁ + R ₂ value is the resistance of the line conductor (R ₁ ) and circuit protective conductor (R ₂ ), which are determined by dead testing."
+    },
+    {
+      "n": 8,
+      "title": "Minimizing unnecessary live testing for initial verification",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2025/105-may-2025/minimizing-unnecessary-live-testing-for-initial-verification",
+      "quote": "The information required for initial verification can often be obtained using dead testing."
+    },
+    {
+      "n": 9,
+      "title": "Inspection and Testing FAQs - IET BS 7671 guidance",
+      "url": "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/faqs/inspection-and-testing-faqs",
+      "quote": "Regulation 643.2.1 of BS 7671:2018 requires continuity of protective bonding conductors to be verified by measurement of resistance."
+    },
+    {
+      "n": 10,
+      "title": "Inspection and Testing FAQs - IET BS 7671 guidance",
+      "url": "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/faqs/inspection-and-testing-faqs",
+      "quote": "For a circuit with a nominal voltage up to and including 500 V, with the exception of SELV and PELV systems, it requires a test voltage of 500 V DC."
+    },
+    {
+      "n": 11,
+      "title": "Inspection and Testing FAQs - IET BS 7671 guidance",
+      "url": "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/faqs/inspection-and-testing-faqs",
+      "quote": "Where Surge Protective Devices (SPDs) or other equipment are likely to influence the verification test or be damaged, such equipment shall be disconnected before carrying out the insulation resistance test."
+    },
+    {
+      "n": 12,
+      "title": "Initial Verification Test Sequence for New Work | OW Electric",
+      "url": "https://www.owelectric.co.uk/regulations/initial-verification-testing",
+      "quote": "Earth fault loop impedance: Ze at the origin and Zs for each circuit, checked against the limit for its protective device."
+    },
+    {
+      "n": 13,
+      "title": "Initial Verification Test Sequence for New Work | OW Electric",
+      "url": "https://www.owelectric.co.uk/regulations/initial-verification-testing",
+      "quote": "RCD operation at the rated residual current."
+    },
+    {
+      "n": 14,
+      "title": "Initial Verification Test Sequence for New Work | OW Electric",
+      "url": "https://www.owelectric.co.uk/regulations/initial-verification-testing",
+      "quote": "Functional checks of switches, isolators, interlocks and RCD and AFDD test buttons."
+    },
+    {
+      "n": 15,
+      "title": "Paperwork: What You Should Be Aware Of - Professional Electrician",
+      "url": "https://professional-electrician.com/18th-edition/paperwork-what-you-should-be-aware-of",
+      "quote": "Section 644 states that, upon completion of new work, an Electrical Installation Certificate (EIC) must be provided together with a record of the inspection and the results of testing."
+    },
+    {
+      "n": 16,
+      "title": "Paperwork: What You Should Be Aware Of - Professional Electrician",
+      "url": "https://professional-electrician.com/18th-edition/paperwork-what-you-should-be-aware-of",
+      "quote": "Regulation 514.9.1 states that a legible diagram, chart or table, or equivalent form of information, must be provided and it also indicates the information required."
+    },
+    {
+      "n": 17,
+      "title": "The essentials of client handover documentation | NAPIT - Professional Electrician",
+      "url": "https://professional-electrician.com/technical/the-essentials-of-client-handover-documentation-napit/",
+      "quote": "This is to allow them to have the information to enable them to operate, maintain and replace any components."
+    },
+    {
+      "n": 18,
+      "title": "Paperwork: What You Should Be Aware Of - Professional Electrician",
+      "url": "https://professional-electrician.com/18th-edition/paperwork-what-you-should-be-aware-of",
+      "quote": "sufficient information should be provided to ensure that people can operate, maintain or alter an electrical installation with reasonable safety."
+    },
+    {
+      "n": 19,
+      "title": "Paperwork: What You Should Be Aware Of - Professional Electrician",
+      "url": "https://professional-electrician.com/18th-edition/paperwork-what-you-should-be-aware-of",
+      "quote": "For larger more complex electrical installations, it is the norm to produce CAD drawings with design details of the electrical installation."
+    },
+    {
+      "n": 20,
+      "title": "Electrical handover checklist: free UK template — electrician.com",
+      "url": "https://www.electrician.com/electrical-handover-checklist",
+      "quote": "Give the inspection and test forms, such as the Electrical Installation Certificate, to the person who ordered the work."
+    }
+  ]
+}

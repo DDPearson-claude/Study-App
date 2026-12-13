@@ -1,0 +1,886 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:51:47.358Z",
+ "startedAt": "2026-12-12T23:51:47.358Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i2",
+  "title": "Sensors and signal conditioning",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the current rising from 4 to 20 mA as you warm the sensor.",
+   "title": "From sensor to signal",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "First, a Wheatstone bridge on a 10 V supply. It is two dividers side by side. Three arms are fixed 100 Ω resistors. The bottom-left arm is a Pt100 RTD, drawn as a resistor crossed by a slanted line and marked θ, for temperature. A voltmeter joins the two middle points. Each middle point shows its voltage, and the meter shows their difference in mV.\n\nA slider sets the RTD's resistance from 100 Ω to 102 Ω, in 0.1 Ω steps. It opens on 100 Ω. There both middles read 5 V, and the meter reads 0 mV. Raise the RTD, and its side's middle rises, by the divider rule. At 101 Ω it reads about 5.025 V, and the meter about 25 mV. At 102 Ω it reads about 5.05 V, and the meter about 50 mV. The other middle stays at 5 V the whole time.\n\nThen a differential amplifier with a gain of 100 takes the meter's place. Its output is 100 times the bridge's output. At 102 Ω, about 50 mV becomes about 5 V.\n\nNext comes a 4–20 mA loop. A temperature transmitter is ranged 0 to 100 °C, with its probe in the process. Two wires run from it to the controller, through an ammeter and a 24 V supply. The cable's resistance is drawn as one resistor on the top wire. At the controller the current flows through a 250 Ω resistor, which shows its voltage. A graph under the loop plots temperature against current. It is a straight line, from 0 °C at 4 mA to 100 °C at 20 mA.\n\nA temperature slider runs from 0 to 100 °C, in 5 °C steps. The current follows the straight line, and a dot moves along it. At 50 °C the meter reads 12 mA, and the resistor 3 V. At 75 °C it reads 16 mA. While a value is asked, it shows as ?.\n\nA cable slider adds resistance to the wires, from 0 to 200 Ω in 20 Ω steps. The current stays the same, because the transmitter sets it. Only the cable's voltage drop changes, shown under it. At 25 °C, 8 mA through 200 Ω drops 1.6 V.\n\nA broken-wire switch opens the bottom wire. The meter falls to 0 mA and turns red, and the dot moves to 0 mA, left of any real reading. With the wire whole at 0 °C, the loop still carries 4 mA. A label shows that current also powering the transmitter.\n\nThen a low-pass filter of 10 kΩ and 10 µF. A trace shows 100 ms of the controller's voltage, 3 V with 50 Hz hum on top. A switch puts the filter in, and a second trace shows the voltage after it, almost smooth. The hum's size is just for show.\n\nLast, an ADC's staircase over 0 to 5 V: each step of voltage gives the next count. A bits slider runs from 2 to 8. With 2 bits there are 4 steps of 1.25 V, so anything from 2.5 V to 3.75 V gives a count of 2. With 8 bits there are 256 steps. The last question sets 10 bits: 1,024 steps of about 4.88 mV. A line at 3 V, the controller's voltage at 50 °C, shows the count it gives.",
+   "ignores": "The three fixed arms are exact, and the bridge's supply holds 10 V. Here you set the RTD's resistance by hand. The picture does not turn it into a temperature, because that needs the sensor's own calibration. The bridge's output is not quite a straight line. It bends a little as the RTD moves further from balance. The loop supply always has volts to spare here. A real loop works only while its supply covers the transmitter, the cable and the resistor. The filter and the ADC are ideal, and the hum's size is a sketch. Many real transmitters do the bridge, the amplifying and the scaling inside one box.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Pt100 resistance at 0 °C, in ohms",
+     "value": 100,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Pt100 change per °C, less than, in ohms",
+     "value": 0.4,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Strain-gauge factor, about",
+     "value": 2,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Example stretch, parts in 1,000",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Resistance rise for that stretch, parts in 1,000",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Bridge supply, in volts",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Each fixed arm, in ohms",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "RTD slider, opening and lowest, in ohms",
+     "value": 100,
+     "kind": "control"
+    },
+    {
+     "label": "RTD slider, highest, in ohms",
+     "value": 102,
+     "kind": "assumed"
+    },
+    {
+     "label": "RTD slider step, in ohms",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Each middle point when balanced, in volts",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Bridge output when balanced, in millivolts",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "RTD in the worked example, in ohms",
+     "value": 101,
+     "kind": "control"
+    },
+    {
+     "label": "Left divider total, in ohms",
+     "value": 201,
+     "kind": "computed"
+    },
+    {
+     "label": "RTD side's middle point, about, in volts",
+     "value": 5.025,
+     "kind": "computed"
+    },
+    {
+     "label": "Bridge output at 101 ohms, about, in millivolts",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Bridge output at 102 ohms, about, in millivolts",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Differential amplifier gain",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Amplifier output at 101 ohms, in volts",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Loop current at the bottom of the range, in mA",
+     "value": 4,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Loop current at the top of the range, in mA",
+     "value": 20,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Span of the loop, in mA",
+     "value": 16,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Transmitter range, bottom, in °C",
+     "value": 0,
+     "kind": "assumed"
+    },
+    {
+     "label": "Transmitter range, top, in °C",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Loop supply, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Controller's resistor, in ohms",
+     "value": 250,
+     "kind": "assumed"
+    },
+    {
+     "label": "Temperature slider step, in °C",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Slope, in °C per mA",
+     "value": 6.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Loop reading in the worked example, in mA",
+     "value": 12,
+     "kind": "control"
+    },
+    {
+     "label": "Reading less the 4 mA, in mA",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Temperature at 12 mA, in °C",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Resistor voltage at 4 mA, in volts",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Resistor voltage at 20 mA, in volts",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Resistor voltage at 12 mA, in volts",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Now-you pressure range top, in bar",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now-you loop reading, in mA",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now-you pressure, in bar",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Cable slider, highest, in ohms",
+     "value": 200,
+     "kind": "assumed"
+    },
+    {
+     "label": "Cable slider step, in ohms",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Broken-wire reading, in mA",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Mains hum, in hertz",
+     "value": 50,
+     "kind": "constant",
+     "source": 5
+    },
+    {
+     "label": "Mains hum at 60 Hz, in hertz",
+     "value": 60,
+     "kind": "constant",
+     "source": 5
+    },
+    {
+     "label": "Filter resistor, in kilohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Filter capacitor, in microfarads",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Filter cut-off, about, in hertz",
+     "value": 1.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Bits slider, lowest",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bits slider, highest",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Steps with 2 bits",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Step size with 2 bits, in volts",
+     "value": 1.25,
+     "kind": "computed"
+    },
+    {
+     "label": "ADC range, in volts",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Steps with 12 bits",
+     "value": 4096,
+     "kind": "computed"
+    },
+    {
+     "label": "Step size with 12 bits, about, in millivolts",
+     "value": 1.22,
+     "kind": "computed"
+    },
+    {
+     "label": "Load cell output per volt of supply, in mV, from",
+     "value": 1,
+     "kind": "constant",
+     "source": 6
+    },
+    {
+     "label": "Load cell output per volt of supply, in mV, to",
+     "value": 3,
+     "kind": "constant",
+     "source": 6
+    },
+    {
+     "label": "Practice: tank level range, top, in metres",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: loop reading, in mA",
+     "value": 14,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: slope, in metres per mA",
+     "value": 0.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: reading less the 4 mA, in mA",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: tank level, in metres",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: controller's voltage, in volts",
+     "value": 3.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice now-you level, in metres",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice now-you current, in mA",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Wrong answer from dividing by 20 mA, in °C",
+     "value": 60,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: RTD side's middle at 102 ohms, about, in volts",
+     "value": 5.05,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: amplifier output at 102 ohms, about, in volts",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: cable step, temperature, in °C",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: cable step, loop current, in mA",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: cable step, cable resistance, in ohms",
+     "value": 200,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: cable step, cable's voltage drop, in volts",
+     "value": 1.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: now-you loop reading, in mA",
+     "value": 16,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: now-you reading less the 4 mA, in mA",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: now-you temperature, in °C",
+     "value": 75,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: wrong answer from forgetting the 4 mA, in °C",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: wrong answer from 16 ÷ 20, in °C",
+     "value": 80,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: broken-wire step, temperature, in °C",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: level shown on the ADC, in volts",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: steps with 10 bits",
+     "value": 1024,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: step size with 10 bits, about, in millivolts",
+     "value": 4.88,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: hum trace, length, in milliseconds",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: steps with 8 bits",
+     "value": 256,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: lowest voltage giving a count of 2 with 2 bits, in volts",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: highest voltage giving a count of 2 with 2 bits, in volts",
+     "value": 3.75,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A sensor turns heat or strain into a tiny change in resistance. A bridge turns that change into a small voltage, and an op-amp boosts it. A 4–20 mA loop then carries it down a long cable, and a converter turns it into a number.\n\n**1. What a sensor gives you**\nHow does a controller know the temperature in a pipe? It reads a sensor. A sensor, or transducer, turns heat, strain or pressure into a voltage or a resistance.[^7]\nFor temperature, one common sensor is a resistor whose value changes with heat. It is a resistance temperature detector, or [[RTD]].[^8] A platinum RTD's resistance rises as it warms. The common Pt100 type is 100 Ω at 0 °C.[^1]\nThe problem is how little it changes. A Pt100 changes by less than 0.4 Ω for each °C.[^2]\nA strain gauge has the same problem. It is a metal foil whose resistance rises when stretched.[^9] Squash it, and its resistance falls.[^10] Stretch a metal gauge by 1 part in 1,000, and its resistance rises by only about 2 parts in 1,000.[^3]\nMost sensor signals must be made bigger and cleaner before a controller can read them reliably.[^11] That work is called signal conditioning.\n\n**2. The bridge: from a tiny change to a voltage**\nHow do you see a change of 1 Ω in 100 Ω? Put the sensor in a Wheatstone bridge.[^12] You know it from fault location. It is two dividers side by side, across one supply.[^13] Its output is the difference between their two middle points.[^14]\nSay the supply is 10 V. Three arms are fixed 100 Ω resistors, and the fourth is the RTD. At 0 °C all four are 100 Ω. Both middles sit at 5 V, so the output is 0 mV.\nNow the RTD warms a few degrees, to 101 Ω.\n1. Find the RTD side's middle. The RTD now holds just over half the resistance, so it takes just over half the volts. By the divider rule: 10 V × 101 ÷ 201 = about 5.025 V.\n2. Take away the fixed side's middle, still 5 V: 5.025 V − 5 V = 0.025 V, about 25 mV.\nOn its own, the RTD's side moves only from 5 V to 5.025 V. The bridge takes away the 5 V both sides share, and leaves just the change. A differential amplifier then boosts it, say 100 times, to 2.5 V.[^15]\n\n**3. Why send a current: the 4–20 mA loop**\nHow do you send that signal down a long cable to a control room? A voltage would shrink on the way, because the cable's resistance drops some of it.\nSo a transmitter near the sensor sends a current instead, from 4 to 20 mA.[^16] The loop is one series circuit: transmitter, cable, controller and supply. In a series circuit, the same current flows all the way round. The transmitter sets that current. So the cable's voltage drop does not change what the controller reads.[^17]\n4 mA means the bottom of the range, and 20 mA the top. That leaves a span of 16 mA.[^4]\nAt the controller, the current flows through a precision resistor, say 250 Ω.[^18] Cover V on the VIR triangle: 4 mA × 250 Ω = 1 V, and 20 mA × 250 Ω = 5 V. So the controller sees 1 to 5 V.\nThis loop is perhaps the most common way to send a sensor's reading to a PLC.[^19]\n\n**4. Reading the loop: rise over run**\nWhat temperature does 12 mA mean? Plot temperature against current. It is a straight line, from 4 mA at the bottom of the range to 20 mA at the top. So use rise over run.\nFor a range that starts at zero, the rule to remember: reading = (I − 4 mA) × range ÷ 16 mA. Read it as: take off the 4 mA, then scale by the range over the 16 mA span.\nSay a transmitter is ranged 0 to 100 °C, and the loop reads 12 mA.\n1. Take off the 4 mA: 12 mA − 4 mA = 8 mA.\n2. Find the slope, rise over run: 100 °C ÷ 16 mA = 6.25 °C per mA.\n3. Multiply: 8 mA × 6.25 °C per mA = 50 °C.\nQuick check: 8 mA is half the 16 mA span, so it is half the range.\nNow you: a 0 to 10 bar pressure transmitter reads 8 mA. You should get 2.5 bar.\n\n**5. Why 4 mA, not 0 mA: the live zero**\nWhy does the scale start at 4 mA? A zero that still carries current is called a [[live zero]]. It gives two things, and engineers disagree about which one is the real reason for it.\nFirst, a fault stands out. A healthy loop reads 4 mA at the bottom of its range, so 0 mA cannot be a real reading. It means a broken wire or lost power.[^20]\nSecond, the loop can power the transmitter. Even at the bottom of the range, 4 mA flows. A two-wire transmitter can run on that, if it needs no more than 4 mA.[^21] So the same two wires carry both its power and its signal.[^22]\nSome engineers say spotting faults is the reason. Others say power is the real reason, and call the fault story a myth. Either way, both effects are real.\n\n**6. Cleaning and counting: filters and ADCs**\nTwo jobs are left: clean the signal, then turn it into a number.\nCables pick up 50 or 60 Hz hum from power cables and machinery.[^5] A low-pass filter lets slow changes through and reduces fast ones.[^23] The capacitor needs time to charge through the resistor. It keeps up with slow changes, but not with fast wiggles. A temperature changes slowly, so it gets through, and the hum is cut down.\nAn ADC, an analogue-to-digital converter, turns a voltage into a count. Its [[resolution]] is its number of bits.[^24] Each extra bit doubles the count.[^25]\n1. Count the steps for 12 bits: 2¹² = 4,096.[^26]\n2. Share out a 5 V range: 5 V ÷ 4,096 = about 0.00122 V.\n3. Convert: about 1.22 mV for each step.[^27]\nA DAC does the reverse, turning a count into a voltage. More bits give smaller steps.[^28]\n\nA cruise control can only correct its speed once it has measured it.[^29] In a control loop, sensors and their signals do the measuring.\n\n**A bridge turns a sensor's tiny change into a voltage, and a 4–20 mA loop carries it down the cable.[^14]**"
+  },
+  "analogy": {
+   "text": "Think of a bike chain. Every link moves at the same speed, all the way round, however long the chain is. The pedals set that speed. A 4–20 mA loop is the same: one current flows all round, set by the transmitter. Now say the chain always creeps round a little, even at the slowest setting. If it ever stops dead, you know something has snapped. That is the live zero.",
+   "breaks": "A rider pushes the chain round with their own effort. In a two-wire loop, the transmitter does not push the current. The loop supply does, and the transmitter throttles it, like a valve."
+  },
+  "practice": {
+   "text": "- Before you open a loop to put a meter in it, check what the controller does at 0 mA. It may raise an alarm or trip a pump.\n- Read the loop current with a meter in series.\n- Take off the 4 mA, then scale by the range over the 16 mA span.\n- If the range starts above zero, add the bottom of the range at the end.\n- At 0 mA, or well below 4 mA, suspect the wiring or the loop's power first.[^20]\n\n**Rules of thumb:** 4 mA is the bottom of the range, 12 mA the middle and 20 mA the top. Each mA is a sixteenth of the range. A bridge usually gives only millivolts. A typical load cell gives 1 to 3 mV for each volt of supply.[^6] So it usually needs an amplifier.[^15] A filter of one resistor and one capacitor has its cut-off at f_c = 1 ÷ (2πRC).[^30] With 10 kΩ and 10 µF, that is about 1.6 Hz, well below 50 Hz hum.\n\n**Worked example:** say a level transmitter on a tank is ranged 0 to 4 m. The loop reads 14 mA.\n1. Take off the 4 mA: 14 mA − 4 mA = 10 mA.\n2. Find the slope, rise over run: 4 m ÷ 16 mA = 0.25 m per mA.\n3. Multiply: 10 mA × 0.25 m per mA = 2.5 m.\n4. Check the controller's voltage, with the VIR triangle: 14 mA × 250 Ω = 3.5 V.\nNow you: what current means 3 m? You should get 16 mA.\n\n**Common mistakes**\n- Forgetting the 4 mA. On a 0 to 100 °C range, 12 mA is 50 °C, not 60 °C.\n- Dividing by 20 mA instead of the 16 mA span.\n- Reading 0 mA as the bottom of the range. It means no current is flowing at all.\n- Expecting volts from a bridge. It usually gives millivolts, so it needs an amplifier.\n- Boosting one divider's middle point on its own. Its 5 V gets boosted too, far past the supply. A bridge takes away the shared 5 V first."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "contested",
+  "contested": {
+   "views": [
+    {
+     "label": "So a broken wire shows",
+     "text": "A healthy loop reads 4 mA at the bottom of its range. So a reading of 0 mA can only mean a fault, such as a broken wire or lost power. Some instrument makers stress this as the point of the live zero."
+    },
+    {
+     "label": "So the loop can power the transmitter",
+     "text": "The 4 mA is there so a two-wire transmitter can run on the loop's own current. Some instrument engineers call the broken-wire reason a myth. They point out that a faulty transmitter does not always fall to 0 mA."
+    }
+   ]
+  },
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-4-20"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Overview of Sensor Signal Paths | Analog Devices",
+    "url": "https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html",
+    "quote": "For Pt-RTDs, the most common values for nominal resistance at 0°C are 100Ω and 1kΩ, although other values are available."
+   },
+   {
+    "n": 2,
+    "title": "Signal Conditioning Tutorial — National Instruments",
+    "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+    "quote": "With relatively low resistance (100 Ω) that changes only slightly with temperature (less than 0.4 Ω/°C), RTDs require signal conditioners with high-precision excitation current sources, high-gain amplifiers"
+   },
+   {
+    "n": 3,
+    "title": "Measuring Strain with Strain Gages - NI",
+    "url": "https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html",
+    "quote": "The GF for metallic strain gages is usually around 2."
+   },
+   {
+    "n": 4,
+    "title": "4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments",
+    "url": "https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf",
+    "quote": "The zero-value process variable is represented by 4 mA. The full scale process variable is represented by 20 mA. Therefore, a 16-mA span is available to represent the entire measurement information range."
+   },
+   {
+    "n": 5,
+    "title": "Signal Conditioning Tutorial — National Instruments",
+    "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+    "quote": "Almost all DAQ applications are subject to some degree of 50 or 60 Hz noise picked up from power lines or machinery."
+   },
+   {
+    "n": 6,
+    "title": "A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900",
+    "quote": "A typical bridge load cell has a sensitivity of 1 mV/V to 3 mV/V"
+   },
+   {
+    "n": 7,
+    "title": "Signal Conditioning Tutorial — National Instruments",
+    "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+    "quote": "Transducers are devices that convert physical phenomena, such as temperature, strain, pressure, or light, into electrical properties, such as voltage or resistance."
+   },
+   {
+    "n": 8,
+    "title": "Overview of Sensor Signal Paths | Analog Devices",
+    "url": "https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html",
+    "quote": "Resistance temperature detectors (RTDs) are resistors whose resistance varies with temperature. Platinum is the most common, most accurate wire material; platinum RTDs are referred to as Pt-RTDs."
+   },
+   {
+    "n": 9,
+    "title": "A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900",
+    "quote": "A strain gauge is a wire or metallic foil whose resistance changes as the element deforms. When the strain gauge is tensioned (stretched), the foil elongates, causing the resistance to increase."
+   },
+   {
+    "n": 10,
+    "title": "A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900",
+    "quote": "When the strain gauge is compressed, the foil shortens, causing the resistance to decrease."
+   },
+   {
+    "n": 11,
+    "title": "Signal Conditioning Tutorial — National Instruments",
+    "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+    "quote": "However, most real-world sensors and transducers generate signals that you must condition before a DAQ device can reliably and accurately acquire the signal."
+   },
+   {
+    "n": 12,
+    "title": "Signal Conditioning Tutorial — National Instruments",
+    "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+    "quote": "Because strain measurement requires detecting very small changes in resistance, the Wheatstone bridge circuit is used predominantly."
+   },
+   {
+    "n": 13,
+    "title": "A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900",
+    "quote": "The circuit has two parallel resistive branches that act as voltage dividers for the excitation voltage, VEXCITATION."
+   },
+   {
+    "n": 14,
+    "title": "Driving Strain-Gauge Bridge Sensors with Signal-Conditioning ICs | Analog Devices",
+    "url": "https://www.analog.com/en/resources/technical-articles/driving-straingauge-bridge-sensors-with-signalconditioning-ics.html",
+    "quote": "The Wheatstone bridge converts the gauge's strain-induced resistance changes into a differential voltage (Figure 1)."
+   },
+   {
+    "n": 15,
+    "title": "Engineer’s Guide to Accurate Sensor Measurements — National Instruments",
+    "url": "https://www.ni.com/content/dam/web/pdfs/Engineers_Guide_to_Accurate_Sensor_Measurements_EN%20(1).pdf",
+    "quote": "Therefore, signal conditioners for bridge-based sensors usually include amplifiers to boost the signal level, increase measurement resolution, and improve signal-to-noise ratios."
+   },
+   {
+    "n": 16,
+    "title": "PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices",
+    "url": "https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html",
+    "quote": "The transmitter typically uses 4mA output to represent the calibrated zero input and 20mA output to depict the calibrated full-scale input signal."
+   },
+   {
+    "n": 17,
+    "title": "4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments",
+    "url": "https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf?ts=1788259360177",
+    "quote": "The key advantages of the current loop are that the accuracy of the signal is not affected by voltage drop in the interconnecting wiring and the loop can supply the operating power to the device."
+   },
+   {
+    "n": 18,
+    "title": "Signal Conditioning Tutorial — National Instruments",
+    "url": "https://www.ni.com/pdf/features/sigcontut.pdf",
+    "quote": "Signal conditioners convert current signals to a voltage signal by passing the input current signal through a precision resistor, as shown in Figure 8."
+   },
+   {
+    "n": 19,
+    "title": "PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices",
+    "url": "https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html",
+    "quote": "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+   },
+   {
+    "n": 20,
+    "title": "What Is a 4-20 mA Current Loop? | Fluke",
+    "url": "https://www.fluke.com/en-us/learn/blog/calibration/what-is-a-4-20-ma-current-loop",
+    "quote": "The 4 mA \"live zero\" allows the system to distinguish between a valid zero reading and a fault condition like a broken wire or power loss."
+   },
+   {
+    "n": 21,
+    "title": "4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments",
+    "url": "https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf",
+    "quote": "The residual 4-mA current at zero point also allows the transmitter to be powered up if the current requirement is within 4 mA."
+   },
+   {
+    "n": 22,
+    "title": "What is Live Zero in 4-20 mA Current Loop? - Inst Tools",
+    "url": "https://instrumentationtools.com/live-zero-in-4-20-ma-current-loop",
+    "quote": "A live zero provides a minimum current for the signal source which enables the device to be powered from the receiver."
+   },
+   {
+    "n": 23,
+    "title": "Bode Plot — Microchip",
+    "url": "https://skills.microchip.com/introduction-to-operational-amplifiers/691764",
+    "quote": "A low-pass filter is a filter that passes low frequencies well but attenuates (or reduces) frequencies higher than the cutoff frequency."
+   },
+   {
+    "n": 24,
+    "title": "Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits",
+    "quote": "Resolution is the number of binary bits output by the converter."
+   },
+   {
+    "n": 25,
+    "title": "Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits",
+    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits",
+    "quote": "An 11-bit ADC will have twice as many states to its output (2048, or 2 ¹¹ ), representing twice as many unique conditions of signal measurement between 0% and 100%."
+   },
+   {
+    "n": 26,
+    "title": "Analog-to-digital converters basics — Arrow Electronics",
+    "url": "https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html",
+    "quote": "Plug in 12 to n on equation 4 and N will be 4096. With that known and the voltage reference set to 5V, you’ll have: Step Size = 5V/4096."
+   },
+   {
+    "n": 27,
+    "title": "Analog-to-digital converters basics — Arrow Electronics",
+    "url": "https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html",
+    "quote": "You will find that the step size will be around 0.00122V (or 1.22mV)."
+   },
+   {
+    "n": 28,
+    "title": "Types of ADCs and DACs | Analog Devices",
+    "url": "https://www.analog.com/en/resources/technical-articles/types-of-adcs-and-dacs.html",
+    "quote": "For DACs, resolution is similar but reversed—incrementing the code applied to a higher resolution DAC produces smaller step sizes in the analog output."
+   },
+   {
+    "n": 29,
+    "title": "Feedback Systems — Caltech Computing + Mathematical Sciences",
+    "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+    "quote": "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+   },
+   {
+    "n": 30,
+    "title": "Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials",
+    "url": "https://www.electronics-tutorials.ws/filter/filter_2.html",
+    "quote": "The cut-off frequency or -3dB point, can be found using the standard formula, ƒc = 1/(2πRC)."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: sensor -->\n<style>\n/* Sensor to signal: every colour is a kit role, so dark mode follows. Navy for the main line and the filtered trace,\n   muted for the trace before the filter, red only for a broken wire, amber for the asked tag. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 600; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .th { font-size: 19px; font-weight: 700; fill: var(--k-ink); font-style: italic; }\n#scene .let { font-size: 19px; font-weight: 700; fill: var(--k-accent2); }\n#scene .pm { font-size: 20px; font-weight: 700; fill: var(--k-ink); }\n#scene .rd { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .rdw { font-size: 17px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .big { font-size: 19px; font-weight: 700; fill: var(--k-ink); }\n#scene .big .qq { font-weight: 800; fill: var(--k-amber-line); }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .var { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }\n#scene .oa { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .node { fill: var(--k-ink); }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .brk { fill: var(--k-bg); stroke: var(--k-warn); stroke-width: 2.4; }\n#scene .meter { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2.4; }\n#scene .box { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.8; }\n#scene .bulb { fill: var(--k-ink); }\n#scene .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .disp.warn { stroke: var(--k-warn); stroke-width: 2.2; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .grid { stroke: var(--k-line); stroke-width: 1; }\n#scene .curve { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linecap: round; }\n#scene .stair { fill: none; stroke: var(--k-accent2); stroke-width: 2.4; stroke-linejoin: miter; }\n#scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n#scene .dot { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n#scene .dotw { fill: var(--k-warn); stroke: var(--k-bg); stroke-width: 2; }\n#scene .raw { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-dasharray: 5 3; }\n#scene .smooth { fill: none; stroke: var(--k-accent2); stroke-width: 3; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== Sensor to signal: Module 14's canvas for lesson i2 (sensors and signal conditioning) =====\n   Four views of one measurement chain. The bridge: a Wheatstone bridge on a 10 V supply drawn as two dividers side by\n   side, three fixed 100 Ω arms and a Pt100 RTD (a resistor with the slanted line of a resistance that varies, marked θ)\n   at the bottom left; each middle point shows its voltage and a voltmeter between them reads the difference in mV (or a\n   differential amplifier of gain 100 takes the meter's place). The loop: a 4–20 mA temperature transmitter ranged 0 to\n   100 °C, two long wires with their cable resistance, a 24 V supply and the controller's 250 Ω resistor, an ammeter in\n   the loop, and a graph of temperature (up the side) against current (along the bottom), a straight line from 0 °C at\n   4 mA to 100 °C at 20 mA, so rise over run is 100 °C over 16 mA; a broken wire drops the meter to 0 mA in red. The filter: the controller's voltage with mains hum on it, before and after a\n   one-resistor, one-capacitor low-pass filter. The converter: an ADC's staircase over 0 to 5 V, its steps set by bits.\n   Fixes after review (12 Dec): the graph's axes swapped to temperature against current; the transmitter box says\n   \"transmitter\" (not the tag TT, which an electrician reads as an earthing system); the ammeter moved right so the\n   cable label clears its display; the filter's capacitor and earth moved up, clear of the legend; ask 'size' hides\n   the step count too; a step's `bits` above the slider's max still draws (the slider stays hidden).\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file). A kit slider's range is fixed when it is made:\n     Rrtd: {min, max, step, value}  the RTD slider in Ω (default 100 to 102 in 0.1 Ω steps, opening on 100)\n     T: {min, max, step, value}     the process temperature slider in °C (default 0 to 100 in 5 °C steps, opening on 50)\n     Rc: {min, max, step, value}    the cable slider in Ω, both wires together (default 0 to 200 in 20 Ω steps, on 0)\n     bits: {min, max, step, value}  the ADC's bits slider (default 2 to 12, opening on 12). A step's `bits` above max\n                                    draws that many bits anyway (show it with controls: [], so the slider stays hidden)\n     Vb      the bridge supply in V (default 10); arm: the fixed arms in Ω (default 100); amp: the amplifier's gain (100)\n     range   [bottom, top] of the transmitter's range in °C (default [0, 100])\n     Rs      the controller's resistor in Ω (default 250); supply: the loop supply in V (default 24)\n     span    the ADC's range in V (default 5); hum: the mains hum in Hz (default 50; 60 on many ships)\n     filt: {R, C}   the filter in kΩ and µF (default 10 kΩ and 10 µF: cut-off 1 ÷ (2πRC) ≈ 1.6 Hz)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     view       'bridge' (default) | 'loop' | 'filter' | 'adc'\n     Rrtd, T, Rc, bits   the sliders on entering the step (left out: kept as they were)\n     controls   what Dan may use, two sliders at most: any of 'Rrtd', 'T', 'Rc', 'broken' (a toggle: one wire open),\n                'bits', 'filter' (a toggle: the filter in) (default: the view's own slider, 'Rrtd', 'T' or 'bits').\n                A slider the open question needs is hidden until it is answered.\n     amp        true (bridge): a differential amplifier, gain 100, in the meter's place; its output shows in volts\n     broken     true (loop): the broken-wire toggle starts on (the bottom wire opens: 0 mA, the meter red, \"broken\")\n     graph      false (loop): no temperature-against-current graph under the loop (default true)\n     power      true (loop): the label \"4 mA powers the transmitter too\" by the transmitter; false: never. Default: shown\n                while the loop is whole at the bottom of the range.\n     filter     false (filter view): the filter toggle starts off, so only the trace before the filter shows (default on)\n     level      (adc) a voltage in V: a dashed line where it meets the staircase and the count it gives, written out\n                (\"3.00 V gives a count of 2457\")\n     ask        what the open question asks; its place shows \"?\" and nothing else gives it away:\n                'Vout' (the bridge meter) | 'Vmid' (the RTD side's middle) | 'Vamp' (the amplifier's output) |\n                'I' (the loop's meter; the 250 Ω's voltage and the cable drop hide too, and the graph's dot) |\n                'V' (the 250 Ω's voltage) | 'T' (the process temperature: its slider hides and the graph's dot too) |\n                'drop' (the cable's voltage drop) | 'steps' (the number of steps) | 'size' (each step's size; the\n                number of steps and the axis top hide too, since counting them is half the working) |\n                'count' (the count the level gives)\n*/\nconst CANVAS = (function () {\n  var cfg, card, svg, last = null, crop = null, cropKey = '', bitsOver = null;\n  var C = {};\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function neg(s) { return String(s).replace('-', '−'); }\n  function fx(v, d) { return neg((Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d)); }\n  function num(v) { return neg(String(+(+v).toPrecision(4))); }\n  function thou(n) { return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ','); }\n  function stepText(v) { return v >= 1 ? num(+v.toPrecision(3)) + ' V' : String(+(v * 1000).toPrecision(3)) + ' mV'; }\n\n  // ---- the model ----\n  function bridge(R) {   // the two middle points and the difference, in V\n    var a = cfg.Vb * R / (cfg.arm + R), b = cfg.Vb / 2;\n    return { A: a, B: b, out: a - b, amp: cfg.amp * (a - b) };\n  }\n  function loopOf(T, Rc, broken) {   // the loop current in mA, the controller's volts, the cable's drop\n    var lo = cfg.range[0], hi = cfg.range[1], I = broken ? 0 : 4 + 16 * (T - lo) / (hi - lo);\n    return { I: I, V: I * cfg.Rs / 1000, drop: I * Rc / 1000, need: I * (cfg.Rs + Rc) / 1000 };\n  }\n  function adcOf(n) { var steps = Math.pow(2, n); return { steps: steps, size: cfg.span / steps }; }\n  function countOf(v, n) { var a = adcOf(n); return K.clamp(Math.floor(v / a.size + 1e-9), 0, a.steps - 1); }\n  function fc() { return 1 / (2 * Math.PI * cfg.filt.R * 1e3 * cfg.filt.C * 1e-6); }\n  function passOf(f) { return 1 / Math.sqrt(1 + Math.pow(f / fc(), 2)); }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function pts(l) { return l.map(function (q) { return r1(q[0]) + ',' + r1(q[1]); }).join(' '); }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 32;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 8), 'text-anchor': 'middle' }, text);\n  }\n  function display(g, x, y, text, opt) {   // a reading in a small display centred on (x, y)\n    opt = opt || {};\n    var w = opt.w || 96;\n    if (opt.ask) { askTag(g, x, y, w, '?', 32); return; }\n    add(g, 'rect', { class: 'disp' + (opt.warn ? ' warn' : ''), x: r1(x - w / 2), y: r1(y - 16), width: w, height: 32, rx: 6 });\n    add(g, 'text', { class: opt.warn ? 'rdw' : 'rd', x: r1(x), y: r1(y + 6), 'text-anchor': 'middle' }, text);\n  }\n  function resV(g, x, y0, y1) { add(g, 'rect', { class: 'res', x: x - 11, y: y0, width: 22, height: y1 - y0 }); }\n  function resH(g, x0, x1, y) { add(g, 'rect', { class: 'res', x: x0, y: y - 11, width: x1 - x0, height: 22 }); }\n  function cellV(g, lab, x, y, text, side) {   // a cell across a vertical wire: long + plate up, short − plate down\n    add(g, 'line', { class: 'plate', x1: x - 18, y1: y - 6, x2: x + 18, y2: y - 6, 'stroke-width': 2.4 });\n    add(g, 'line', { class: 'plate', x1: x - 9, y1: y + 6, x2: x + 9, y2: y + 6, 'stroke-width': 6 });\n    add(lab, 'text', { class: 'tb', x: side < 0 ? x - 24 : x + 24, y: y + 6, 'text-anchor': side < 0 ? 'end' : 'start' }, text);\n  }\n  function meter(g, lab, x, y, letter) {\n    add(g, 'circle', { class: 'meter', cx: x, cy: y, r: 18 });\n    add(lab, 'text', { class: 'let', x: x, y: y + 7, 'text-anchor': 'middle' }, letter);\n  }\n  function node(g, x, y) { add(g, 'circle', { class: 'node', cx: x, cy: y, r: 4 }); }\n  function ground(g, x, y) {\n    add(g, 'line', { class: 'wire', x1: x - 13, y1: y, x2: x + 13, y2: y });\n    add(g, 'line', { class: 'wire', x1: x - 8, y1: y + 6, x2: x + 8, y2: y + 6 });\n    add(g, 'line', { class: 'wire', x1: x - 3, y1: y + 12, x2: x + 3, y2: y + 12 });\n  }\n\n  // ---- the bridge ----\n  function drawBridge(g, lab, p, ask) {\n    var s = S(), amp = !!s.amp, R = +p.Rrtd, b = bridge(R);\n    var T = 70, B = amp ? 364 : 330, XL = 190, XR = 410, MY = 200;\n    // Rails and the supply.\n    add(g, 'path', { class: 'wire', d: 'M56 ' + (MY - 6) + 'V' + T + 'H' + XR + 'V100M' + XR + ' 160V240M' + XR + ' 300V' + B + 'H56V' + (MY + 6) });\n    add(g, 'path', { class: 'wire', d: 'M' + XL + ' ' + T + 'V100M' + XL + ' 160V240M' + XL + ' 300V' + B });\n    cellV(g, lab, 56, MY, num(cfg.Vb) + ' V', 1);\n    resV(g, XL, 100, 160); resV(g, XR, 100, 160); resV(g, XL, 240, 300); resV(g, XR, 240, 300);\n    // The RTD: the slanted line of a resistance that changes with something, and θ for temperature.\n    add(g, 'path', { class: 'var', d: 'M' + (XL - 24) + ' 312H' + (XL - 16) + 'L' + (XL + 18) + ' 228' });\n    add(lab, 'text', { class: 'th', x: XL + 26, y: 232 }, 'θ');\n    add(lab, 'text', { class: 't', x: XL - 20, y: 136, 'text-anchor': 'end' }, num(cfg.arm) + ' Ω');\n    add(lab, 'text', { class: 'tb', x: XL - 30, y: 262, 'text-anchor': 'end' }, 'RTD');\n    add(lab, 'text', { class: 't', x: XL - 30, y: 284, 'text-anchor': 'end' }, R.toFixed(1) + ' Ω');\n    add(lab, 'text', { class: 't', x: XR + 20, y: 136 }, num(cfg.arm) + ' Ω');\n    add(lab, 'text', { class: 't', x: XR + 20, y: 276 }, num(cfg.arm) + ' Ω');\n    node(g, XL, MY); node(g, XR, MY);\n    add(g, 'path', { class: 'wire', d: 'M' + XL + ' 160V240M' + XR + ' 160V240' });\n    // The middles' voltages, over the wires that join them.\n    var hideMid = ask === 'Vmid';\n    display(lab, 250, 160, fx(b.A, 3) + ' V', { ask: hideMid, w: 92 });\n    display(lab, 350, 160, fx(b.B, 3) + ' V', { w: 92 });\n    add(lab, 'text', { class: 'ta', x: 250, y: 132, 'text-anchor': 'middle' }, 'RTD side');\n    add(lab, 'text', { class: 'ta', x: 350, y: 132, 'text-anchor': 'middle' }, 'fixed side');\n    if (!amp) {\n      add(g, 'path', { class: 'wire', d: 'M' + XL + ' ' + MY + 'H282M318 ' + MY + 'H' + XR });\n      meter(g, lab, 300, MY, 'V');\n      display(lab, 300, 250, fx(b.out * 1000, 1) + ' mV', { ask: ask === 'Vout', w: 104 });\n      add(lab, 'text', { class: 'ta', x: 300, y: 290, 'text-anchor': 'middle' }, 'bridge output');\n    } else {\n      // A differential amplifier pointing down: the RTD side into its plus input, the fixed side into its minus.\n      add(g, 'path', { class: 'wire', d: 'M' + XL + ' ' + MY + 'H276V218M' + XR + ' ' + MY + 'H324V218' });\n      add(g, 'path', { class: 'oa', d: 'M248 218H352L300 276Z' });\n      add(lab, 'text', { class: 'pm', x: 285, y: 240, 'text-anchor': 'middle' }, '+');\n      add(lab, 'text', { class: 'pm', x: 315, y: 240, 'text-anchor': 'middle' }, '−');\n      add(lab, 'text', { class: 'tb', x: 300, y: 214 - 8, 'text-anchor': 'middle' }, '×' + num(cfg.amp));\n      add(g, 'line', { class: 'wire', x1: 300, y1: 276, x2: 300, y2: 290 });\n      display(lab, 300, 306, fx(b.amp, 2) + ' V', { ask: ask === 'Vamp', w: 96 });\n      add(lab, 'text', { class: 'ta', x: 300, y: 344, 'text-anchor': 'middle' }, 'amplifier output');\n    }\n    return 'A Wheatstone bridge on ' + num(cfg.Vb) + ' V: three ' + num(cfg.arm) + ' Ω arms and an RTD at ' + R.toFixed(1) + ' Ω. The RTD side\\'s middle ' +\n      (hideMid ? 'is the question' : 'reads ' + fx(b.A, 3) + ' V') + ', the fixed side\\'s 5 V. ' +\n      (amp ? 'A differential amplifier of gain ' + num(cfg.amp) + (ask === 'Vamp' ? ' (its output is the question).' : ' gives ' + fx(b.amp, 2) + ' V.') :\n        'The meter between them ' + (ask === 'Vout' ? 'is the question.' : 'reads ' + fx(b.out * 1000, 1) + ' mV.'));\n  }\n\n  // ---- the 4–20 mA loop ----\n  function drawLoop(g, lab, p, ask) {\n    var s = S(), T = +p.T, Rc = +p.Rc, br = !!p.broken, L = loopOf(T, Rc, br);\n    var YT = 116, YB = 186, TX0 = 24, TX1 = 136, CX0 = 416, CX1 = 540, PX = (TX0 + TX1) / 2, MX = 290;\n    var hideI = ask === 'I';\n    // The transmitter: a box on the process, its probe in the pipe.\n    add(g, 'rect', { class: 'box', x: TX0, y: YT - 22, width: TX1 - TX0, height: YB - YT + 44, rx: 6 });\n    add(lab, 'text', { class: 'tb', x: (TX0 + TX1) / 2, y: (YT + YB) / 2 - 4, 'text-anchor': 'middle' }, 'transmitter');\n    add(lab, 'text', { class: 'tm', x: (TX0 + TX1) / 2, y: (YT + YB) / 2 + 18, 'text-anchor': 'middle' }, num(cfg.range[0]) + '–' + num(cfg.range[1]) + ' °C');\n    add(g, 'line', { class: 'wire', x1: PX, y1: YB + 22, x2: PX, y2: YB + 44 });\n    add(g, 'circle', { class: 'bulb', cx: PX, cy: YB + 50, r: 6 });\n    if (ask === 'T') askTag(lab, PX, YB + 84, 64, '?');\n    else add(lab, 'text', { class: 'tb', x: PX, y: YB + 88, 'text-anchor': 'middle' }, num(T) + ' °C');\n    // The loop's wires: top from the transmitter's + to the controller, bottom back through the supply.\n    var gap = br ? [196, 228] : null;\n    add(g, 'path', { class: 'wire', d: 'M' + TX1 + ' ' + YT + 'H152M200 ' + YT + 'H' + (MX - 18) + 'M' + (MX + 18) + ' ' + YT + 'H' + CX0 });\n    add(g, 'path', { class: 'wire', d: 'M' + TX1 + ' ' + YB + (gap ? 'H' + gap[0] + 'M' + gap[1] + ' ' + YB : '') + 'H312M324 ' + YB + 'H' + CX0 });\n    if (gap) {\n      add(g, 'circle', { class: 'brk', cx: gap[0], cy: YB, r: 3.5 }); add(g, 'circle', { class: 'brk', cx: gap[1], cy: YB, r: 3.5 });\n      add(lab, 'text', { class: 'tw', x: (gap[0] + gap[1]) / 2, y: YB + 26, 'text-anchor': 'middle' }, 'broken');\n    }\n    // The cable's resistance (both wires together), drawn once on the top wire.\n    resH(g, 152, 200, YT);\n    add(lab, 'text', { class: 't', x: 176, y: YT - 26, 'text-anchor': 'middle' }, 'cable ' + num(Rc) + ' Ω');\n    if (Rc > 0 && !br) {\n      if (ask === 'drop' || hideI) { if (ask === 'drop') askTag(lab, 176, YT + 34, 60, '?', 28); }\n      else add(lab, 'text', { class: 'ta', x: 176, y: YT + 40, 'text-anchor': 'middle' }, 'drop ' + fx(L.drop, 2) + ' V');\n    }\n    // The ammeter in the loop.\n    meter(g, lab, MX, YT, 'A');\n    display(lab, MX, YT - 42, fx(L.I, 1) + ' mA', { ask: hideI, warn: br, w: 96 });\n    // The supply in the bottom wire: plates across the wire, the long + plate on the right.\n    add(g, 'line', { class: 'plate', x1: 324, y1: YB - 18, x2: 324, y2: YB + 18, 'stroke-width': 2.4 });\n    add(g, 'line', { class: 'plate', x1: 312, y1: YB - 9, x2: 312, y2: YB + 9, 'stroke-width': 6 });\n    add(lab, 'text', { class: 'tb', x: 318, y: YB + 40, 'text-anchor': 'middle' }, num(cfg.supply) + ' V');\n    // The controller: the loop current through its resistor, read as a voltage.\n    add(g, 'rect', { class: 'box', x: CX0, y: YT - 30, width: CX1 - CX0, height: YB - YT + 60, rx: 6 });\n    add(lab, 'text', { class: 'tm', x: (CX0 + CX1) / 2, y: YB + 52, 'text-anchor': 'middle' }, 'controller');\n    add(g, 'path', { class: 'wire', d: 'M' + CX0 + ' ' + YT + 'H446V130M446 172V' + YB + 'H' + CX0 });\n    resV(g, 446, 130, 172);\n    add(lab, 'text', { class: 't', x: 466, y: YT - 8 }, num(cfg.Rs) + ' Ω');\n    display(lab, 498, (YT + YB) / 2 + 6, fx(L.V, 2) + ' V', { ask: ask === 'V' || hideI, w: 70 });\n    // The live zero powering the transmitter.\n    var pw = s.power != null ? !!s.power : (!br && T <= cfg.range[0]);\n    if (pw) add(lab, 'text', { class: 'tn', x: 108, y: YB + 70 }, num(L.I) + ' mA powers the transmitter too');\n    // The graph: current against temperature.\n    if (s.graph !== false) drawLine(g, lab, T, L, br, ask);\n    return 'A 4–20 mA loop: a temperature transmitter at ' + (ask === 'T' ? 'a temperature that is the question' : num(T) + ' °C') + ', ' + num(Rc) + ' Ω of cable, a ' + num(cfg.supply) + ' V supply and the controller\\'s ' + num(cfg.Rs) + ' Ω resistor. ' +\n      (br ? 'One wire is broken, so no current flows.' : 'The meter ' + (hideI ? 'is the question.' : 'reads ' + fx(L.I, 1) + ' mA.'));\n  }\n  function drawLine(g, lab, T, L, br, ask) {\n    // Temperature up the side, loop current along the bottom (0 to 20 mA): rise over run is 100 °C over 16 mA.\n    var X0 = 104, X1 = 520, Y0 = 300, Y1 = 452, lo = cfg.range[0], hi = cfg.range[1];\n    var sx = function (i) { return X0 + i / 20 * (X1 - X0); }, sy = function (t) { return Y1 - (t - lo) / (hi - lo) * (Y1 - Y0); };\n    add(g, 'rect', { class: 'gbox', x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0 });\n    [4, 12, 20].forEach(function (i) {\n      add(g, 'line', { class: 'grid', x1: r1(sx(i)), y1: Y0, x2: r1(sx(i)), y2: Y1 });\n      add(lab, 'text', { class: 'tm', x: r1(sx(i)), y: Y1 + 22, 'text-anchor': i === 20 ? 'end' : 'middle' }, i + ' mA');\n    });\n    add(lab, 'text', { class: 'tm', x: X0, y: Y1 + 22, 'text-anchor': 'middle' }, '0');\n    [lo, (lo + hi) / 2, hi].forEach(function (t) { add(lab, 'text', { class: 'tm', x: X0 - 14, y: r1(sy(t) + 5), 'text-anchor': 'end' }, num(t) + ' °C'); });\n    add(g, 'line', { class: 'curve', x1: r1(sx(4)), y1: Y1, x2: X1, y2: Y0 });\n    if (ask === 'I' || ask === 'T') return;\n    var x = r1(sx(L.I)), y = r1(sy(T));\n    if (Y1 - y > 3) add(g, 'line', { class: 'guide', x1: x, y1: y, x2: x, y2: Y1 });\n    if (x - X0 > 3) add(g, 'line', { class: 'guide', x1: X0, y1: y, x2: x, y2: y });\n    add(g, 'circle', { class: br ? 'dotw' : 'dot', cx: x, cy: y, r: 6.5 });\n    if (br) add(lab, 'text', { class: 'tw', x: X0 + 14, y: K.clamp(y - 12, Y0 + 18, Y1 - 8) }, '0 mA: no real reading here');\n  }\n\n  // ---- the filter ----\n  function drawFilter(g, lab, p) {\n    var on = !!p.filter, Y = 96, f = cfg.hum, A = 0.5, V0 = 3;\n    // The filter: in from the controller's resistor, R along the wire, C down to 0 V, out to the converter.\n    add(g, 'circle', { class: 'term', cx: 56, cy: Y, r: 4.5 });\n    add(lab, 'text', { class: 'tm', x: 48, y: Y - 16 }, 'from the 250 Ω');\n    add(g, 'path', { class: 'wire', d: 'M60 ' + Y + 'H190M250 ' + Y + 'H490M300 ' + Y + 'V120M300 132V152' });\n    resH(g, 190, 250, Y);\n    add(g, 'line', { class: 'plate', x1: 282, y1: 120, x2: 318, y2: 120, 'stroke-width': 3 });\n    add(g, 'line', { class: 'plate', x1: 282, y1: 132, x2: 318, y2: 132, 'stroke-width': 3 });\n    ground(g, 300, 152);\n    node(g, 300, Y);\n    add(g, 'circle', { class: 'term', cx: 494, cy: Y, r: 4.5 });\n    add(lab, 'text', { class: 'tm', x: 502, y: Y - 16, 'text-anchor': 'end' }, 'to the ADC');\n    add(lab, 'text', { class: 't', x: 220, y: Y + 34, 'text-anchor': 'middle' }, num(cfg.filt.R) + ' kΩ');\n    add(lab, 'text', { class: 't', x: 328, y: 133 }, num(cfg.filt.C) + ' µF');\n    // The traces: 100 ms of the controller's voltage.\n    var X0 = 90, X1 = 520, Y0 = 210, Y1 = 380, ms = 100;\n    var sx = function (t) { return X0 + t / ms * (X1 - X0); }, sy = function (v) { return Y1 - (v - 2) / 2 * (Y1 - Y0); };\n    add(g, 'rect', { class: 'gbox', x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0 });\n    [2, 3, 4].forEach(function (v) { add(lab, 'text', { class: 'tm', x: X0 - 8, y: r1(sy(v) + 5), 'text-anchor': 'end' }, v + ' V'); });\n    add(lab, 'text', { class: 'tm', x: X0, y: Y1 + 22, 'text-anchor': 'middle' }, '0');\n    add(lab, 'text', { class: 'tm', x: X1, y: Y1 + 22, 'text-anchor': 'middle' }, ms + ' ms');\n    add(lab, 'text', { class: 'tm', x: (X0 + X1) / 2, y: Y1 + 22, 'text-anchor': 'middle' }, 'time');\n    var raw = [], out = [], k = passOf(f), ph = -Math.atan(f / fc());\n    for (var i = 0; i <= 500; i++) {\n      var t = ms * i / 500, w = 2 * Math.PI * f * t / 1000;\n      raw.push([sx(t), sy(V0 + A * Math.sin(w))]);\n      out.push([sx(t), sy(V0 + A * k * Math.sin(w + ph))]);\n    }\n    add(g, 'polyline', { class: 'raw', points: pts(raw) });\n    if (on) add(g, 'polyline', { class: 'smooth', points: pts(out) });\n    var ky = Y0 - 16;\n    add(g, 'line', { class: 'raw', x1: X0, y1: ky - 5, x2: X0 + 26, y2: ky - 5 });\n    add(lab, 'text', { class: 'tm', x: X0 + 32, y: ky }, 'before the filter: ' + num(f) + ' Hz hum');\n    if (on) {\n      add(g, 'line', { class: 'smooth', x1: 380, y1: ky - 5, x2: 406, y2: ky - 5 });\n      add(lab, 'text', { class: 'tn', x: 412, y: ky }, 'after');\n    }\n    return 'A low-pass filter of ' + num(cfg.filt.R) + ' kΩ and ' + num(cfg.filt.C) + ' µF. Below, the controller\\'s 3 V with ' + num(f) + ' Hz hum on it' + (on ? ', and after the filter, almost smooth.' : '.');\n  }\n\n  // ---- the converter ----\n  function drawAdc(g, lab, p, ask) {\n    var s = S(), n = bitsOver != null ? bitsOver : Math.round(+p.bits), a = adcOf(n), hideSteps = ask === 'steps' || ask === 'size';\n    var X0 = 96, X1 = 520, Y0 = 96, Y1 = 352;\n    var sx = function (v) { return X0 + v / cfg.span * (X1 - X0); }, sy = function (c) { return Y1 - c / (a.steps - 1) * (Y1 - Y0); };\n    // What the bits give, over the graph.\n    var head = add(lab, 'text', { class: 'big', x: (X0 + X1) / 2, y: 52, 'text-anchor': 'middle' });\n    add(head, 'tspan', {}, n + ' bits: ');\n    add(head, 'tspan', { class: hideSteps ? 'qq' : '' }, hideSteps ? '?' : thou(a.steps));\n    add(head, 'tspan', {}, ' steps of ');\n    add(head, 'tspan', { class: ask === 'size' ? 'qq' : '' }, ask === 'size' ? '?' : stepText(a.size));\n    add(g, 'rect', { class: 'gbox', x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0 });\n    add(lab, 'text', { class: 'tm', x: X0 - 8, y: Y1 + 5, 'text-anchor': 'end' }, '0');\n    add(lab, 'text', { class: 'tm', x: X0 - 8, y: Y0 + 5, 'text-anchor': 'end' }, hideSteps ? '' : thou(a.steps - 1));\n    add(lab, 'text', { class: 'ta', x: X0 - 8, y: Y0 - 14, 'text-anchor': 'end' }, 'count');\n    [0, cfg.span / 2, cfg.span].forEach(function (v) { add(lab, 'text', { class: 'tm', x: r1(sx(v)), y: Y1 + 22, 'text-anchor': 'middle' }, num(v) + ' V'); });\n    add(lab, 'text', { class: 'ta', x: (X0 + X1) / 2, y: Y1 + 46, 'text-anchor': 'middle' }, 'voltage in');\n    // The staircase: each count holds for one step of voltage. Past about 300 steps it is drawn as the line it looks like.\n    var line = [];\n    if (a.steps <= 256) {\n      for (var c = 0; c < a.steps; c++) { line.push([sx(c * a.size), sy(c)]); line.push([sx((c + 1) * a.size), sy(c)]); }\n    } else line = [[sx(0), sy(0)], [sx(cfg.span), sy(a.steps - 1)]];\n    add(g, 'polyline', { class: 'stair', points: pts(line) });\n    if (s.level != null) {\n      var v = +s.level, cnt = countOf(v, n), x = r1(sx(v)), y = r1(sy(cnt));\n      add(g, 'line', { class: 'guide', x1: x, y1: Y1, x2: x, y2: y });\n      add(g, 'circle', { class: 'dot', cx: x, cy: y, r: 6 });\n      add(lab, 'text', { class: 'tn', x: X0 + 12, y: Y0 + 24 }, fx(v, 2) + ' V gives a count of ' + (ask === 'count' ? '?' : thou(cnt)));\n    }\n    return 'An ADC of ' + n + ' bits over 0 to ' + num(cfg.span) + ' V: ' + (hideSteps ? 'its number of steps is the question' : thou(a.steps) + ' steps') + ', each ' + (ask === 'size' ? 'of a size that is the question.' : stepText(a.size) + '.');\n  }\n\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, s = S(), ask = askOf(), view = s.view || 'bridge';\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var root = add(svg, 'g', {}), g = add(root, 'g', {}), lab = add(root, 'g', {});\n    var words = view === 'loop' ? drawLoop(g, lab, p, ask) : view === 'filter' ? drawFilter(g, lab, p) : view === 'adc' ? drawAdc(g, lab, p, ask) : drawBridge(g, lab, p, ask);\n    svg.setAttribute('aria-label', words);\n    fitView(root, view);\n  }\n  function fitView(root, view) {\n    var b = null;\n    try { b = root.getBBox(); } catch (e) { b = null; }\n    if (!b || b.height < 20) { svg.setAttribute('viewBox', '0 0 560 420'); return; }\n    var y0 = Math.floor(b.y - 10), y1 = Math.ceil(b.y + b.height + 10), key = view + '|' + card.index();\n    if (crop && cropKey === key) { y0 = Math.min(y0, crop[0]); y1 = Math.max(y1, crop[1]); }\n    crop = [y0, y1]; cropKey = key;\n    svg.setAttribute('viewBox', '0 ' + y0 + ' 560 ' + (y1 - y0));\n  }\n\n  // ---- what the card shows around the canvas ----\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), view = s.view || 'bridge';\n    var want = s.controls || [view === 'loop' ? 'T' : view === 'adc' ? 'bits' : view === 'filter' ? 'filter' : 'Rrtd'];\n    vis(C.Rrtd, want.indexOf('Rrtd') >= 0 && view === 'bridge' && ['Vout', 'Vmid', 'Vamp'].indexOf(ask) < 0);\n    vis(C.T, want.indexOf('T') >= 0 && view === 'loop' && ask !== 'T' && ask !== 'I' && ask !== 'V');\n    vis(C.Rc, want.indexOf('Rc') >= 0 && view === 'loop' && ask !== 'drop');\n    vis(C.broken, want.indexOf('broken') >= 0 && view === 'loop');\n    vis(C.bits, want.indexOf('bits') >= 0 && view === 'adc' && ask !== 'steps' && ask !== 'size' && ask !== 'count');\n    vis(C.filter, want.indexOf('filter') >= 0 && view === 'filter');\n    card.readouts.style.display = 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      Rrtd: deep({ min: 100, max: 102, step: 0.1, value: 100 }, lesson.Rrtd),\n      T: deep({ min: 0, max: 100, step: 5, value: 50 }, lesson.T),\n      Rc: deep({ min: 0, max: 200, step: 20, value: 0 }, lesson.Rc),\n      bits: deep({ min: 2, max: 12, step: 1, value: 12 }, lesson.bits),\n      Vb: lesson.Vb || 10, arm: lesson.arm || 100, amp: lesson.amp || 100,\n      range: lesson.range || [0, 100], Rs: lesson.Rs || 250, supply: lesson.supply || 24,\n      span: lesson.span || 5, hum: lesson.hum || 50, filt: deep({ R: 10, C: 10 }, lesson.filt),\n    };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 420', width: '100%', role: 'img', 'aria-label': 'A sensor and its signal' });\n    card.fig.appendChild(svg);\n    var unitT = function (v) { return num(v) + ' °C'; };\n    C.Rrtd = K.control({ id: 'Rrtd', label: 'RTD resistance', min: cfg.Rrtd.min, max: cfg.Rrtd.max, step: cfg.Rrtd.step, value: cfg.Rrtd.value, unit: 'Ω', snap: [101], into: card.controls });\n    C.T = K.control({ id: 'T', label: 'Process temperature', min: cfg.T.min, max: cfg.T.max, step: cfg.T.step, value: cfg.T.value, fmt: unitT, into: card.controls });\n    C.Rc = K.control({ id: 'Rc', label: 'Cable resistance', min: cfg.Rc.min, max: cfg.Rc.max, step: cfg.Rc.step, value: cfg.Rc.value, unit: 'Ω', into: card.controls });\n    C.broken = K.toggle({ id: 'broken', label: 'Break a wire', value: false, into: card.controls });\n    C.bits = K.control({ id: 'bits', label: 'ADC bits', min: cfg.bits.min, max: cfg.bits.max, step: cfg.bits.step, value: cfg.bits.value, unit: 'bits', into: card.controls });\n    C.filter = K.toggle({ id: 'filter', label: 'Filter in', value: true, into: card.controls });\n    K.model(function (p) {\n      var b = bridge(+p.Rrtd), L = loopOf(+p.T, +p.Rc, !!p.broken);\n      return { bridgeMv: b.out * 1000, loopMa: L.I };\n    });\n    K.update(function (p) { last = { p: p }; arrange(); draw(); });\n\n    // Known answers, worked by hand.\n    K.check('Balanced at 100 Ω, both middles sit at 5 V and the bridge gives 0 mV; at 101 Ω the RTD side is 10 × 101 ÷ 201 = 5.025 V, about 25 mV; at 102 Ω about 50 mV', function () {\n      var a = bridge(100), b = bridge(101), c = bridge(102);\n      return K.near(a.A, 5, 1e-12) && Math.abs(a.out) < 1e-12 && K.near(b.A, 1010 / 201, 1e-12) && K.near(b.out * 1000, 24.876, 0.001) && K.near(c.out * 1000, 49.505, 0.001);\n    });\n    K.check('A differential amplifier of gain 100 turns about 25 mV into about 2.5 V', function () { return K.near(bridge(101).amp, 2.4876, 0.0001); });\n    K.check('On a 0 to 100 °C range: 0 °C gives 4 mA, 50 °C gives 12 mA and 100 °C gives 20 mA; through 250 Ω that is 1 V, 3 V and 5 V', function () {\n      return K.near(loopOf(0, 0).I, 4, 1e-12) && K.near(loopOf(50, 0).I, 12, 1e-12) && K.near(loopOf(100, 0).I, 20, 1e-12) && K.near(loopOf(0, 0).V, 1, 1e-12) && K.near(loopOf(50, 0).V, 3, 1e-12) && K.near(loopOf(100, 0).V, 5, 1e-12);\n    });\n    K.check('200 Ω of cable leaves 12 mA at 12 mA (it drops 12 mA × 200 Ω = 2.4 V), and 20 mA through 250 Ω and 200 Ω needs only 9 V of the 24 V; a broken wire reads 0 mA', function () {\n      var a = loopOf(50, 200), b = loopOf(100, 200);\n      return K.near(a.I, 12, 1e-12) && K.near(a.drop, 2.4, 1e-12) && K.near(b.need, 9, 1e-12) && b.need < cfg.supply && loopOf(50, 0, true).I === 0;\n    });\n    K.check('2 bits give 4 steps of 1.25 V; 12 bits give 4,096 steps of 5 ÷ 4,096 ≈ 1.22 mV', function () {\n      return adcOf(2).steps === 4 && K.near(adcOf(2).size, 1.25, 1e-12) && adcOf(12).steps === 4096 && K.near(adcOf(12).size * 1000, 1.2207, 0.0001);\n    });\n    K.check('10 kΩ and 10 µF cut off at 1 ÷ (2π × 0.1 s) ≈ 1.6 Hz, so 50 Hz hum comes through at about 3% of its size', function () {\n      return K.near(fc(), 1.5915, 0.0001) && passOf(50) < 0.035 && passOf(50) > 0.03;\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.Rrtd) return;\n    if (state.Rrtd != null) C.Rrtd.set(state.Rrtd, true);\n    if (state.T != null) C.T.set(state.T, true);\n    if (state.Rc != null) C.Rc.set(state.Rc, true);\n    bitsOver = state.bits != null && +state.bits > cfg.bits.max ? Math.round(+state.bits) : null;\n    if (state.bits != null) C.bits.set(Math.min(+state.bits, cfg.bits.max), true);\n    C.broken.set(!!state.broken, true);\n    C.filter.set(state.filter !== false, true);\n    crop = null;\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: sensor\n// Lesson i2: Sensors and signal conditioning. The panel works the bridge at 101 Ω (5.025 V, about 25 mV, 2.5 V after\n// a gain of 100), the loop at 4 and 20 mA (1 V and 5 V across 250 Ω), 12 mA on a 0 to 100 °C range (50 °C; now you:\n// 8 mA on 0 to 10 bar, 2.5 bar) and 12 bits (4,096 steps of about 1.22 mV). So the card's questions use other\n// numbers: the bridge at 102 Ω (about 50 mV, about 5 V after the gain of 100); 200 Ω of cable at 25 °C (8 mA,\n// unchanged; the cable drops 1.6 V); 16 mA (75 °C); a broken wire at 50 °C (0 mA); 10 bits (1,024 steps of about\n// 4.88 mV). The live zero keeps the lesson's contested wording: two effects, and engineers disagree which is the reason.\n// Fixes after review (12 Dec): the graph is temperature against current, so rise over run is 100 °C over 16 mA; the\n// bits slider stops at 8, so step 11 never shows the 10-bit answer, and step 12 draws 10 bits with the step count\n// hidden; the bridge \"usually\" gives millivolts; why a voltage shrinks in a cable and how the filter cuts hum.\nconst LESSON = { bits: { min: 2, max: 8, step: 1, value: 2 } };\nconst STEPS = [\n  { name: 'A resistor that feels heat', mode: 'explore', section: 1,\n    text: 'How does a controller know the temperature in a pipe? It reads a sensor. Here that is an [[RTD]], bottom left. It is a resistor whose value rises as it warms. The common type, a Pt100, is 100 Ω at 0 °C.\\n\\nDrag it up to 101 Ω, a few degrees warmer. That is just a 1% change.',\n    read: 'How does a controller know the temperature in a pipe? It reads a sensor. Here that is an [[RTD]], bottom left. It is a resistor whose value rises as it warms. The common type, a Pt100, is 100 Ω at 0 °C.\\n\\nAt 101 Ω, a few degrees warmer, it has changed by just 1%.',\n    still: { Rrtd: 101 },\n    state: { view: 'bridge', Rrtd: 100, controls: ['Rrtd'] },\n    foot: 'A Pt100 changes by less than 0.4 Ω for each °C.' },\n\n  { name: 'The bridge', mode: 'explore', section: 2,\n    text: 'How do you see 1 Ω in 100 Ω? Use a [[Wheatstone bridge]], as in fault location. It is two dividers side by side. The meter reads the difference between their middles.\\n\\nAt 100 Ω each side is two equal resistors. So each middle sits at half of 10 V, 5 V, and the meter reads 0 mV. Raise the RTD. Only its side\\'s middle moves, so the meter shows just the change.',\n    read: 'How do you see 1 Ω in 100 Ω? Use a [[Wheatstone bridge]], as in fault location. It is two dividers side by side. The meter reads the difference between their middles.\\n\\nAt 100 Ω each side is two equal resistors. So each middle sits at half of 10 V, 5 V, and the meter reads 0 mV. As the RTD rises, only its side\\'s middle moves. So the meter shows just the change.',\n    state: { view: 'bridge', Rrtd: 100, controls: ['Rrtd'] },\n    foot: 'Example values: a 10 V supply and three fixed 100 Ω arms.' },\n\n  { name: 'Boost the difference', mode: 'quiz', section: 2,\n    task: 'The RTD warms to 102 Ω. A differential amplifier boosts the bridge\\'s output 100 times. About what does it give?',\n    options: [\n      { label: 'About 5 V', right: true, why: 'Right. The middles are about 50 mV apart, and 50 mV × 100 is about 5 V.' },\n      { label: 'About 505 V', why: 'That boosts the RTD side\\'s middle on its own: 5.05 V × 100. Its shared 5 V gets boosted too, far past any supply. The amplifier boosts only the difference.' },\n      { label: 'About 50 mV', why: 'That is the bridge\\'s output before the amplifier. The amplifier then boosts it 100 times.' },\n      { label: 'About 0.5 V', why: 'That boosts 50 mV only 10 times. The gain here is 100, so 50 mV becomes 5,000 mV, which is 5 V.' },\n    ],\n    why: '1. Take away the middles: 5.050 V − 5.000 V = 0.050 V, about 50 mV.\\n2. Boost it 100 times: 0.050 V × 100 = **about 5 V**.',\n    state: { view: 'bridge', Rrtd: 102, amp: true, ask: 'Vamp', controls: [] },\n    foot: 'A gain of 100, as an example. A bridge usually gives only millivolts, so it needs an amplifier.' },\n\n  { name: 'Send a current', mode: 'explore', section: 3,\n    text: 'How do you send that signal down a long cable? A voltage would shrink on the way, because the cable drops some of it. So a transmitter near the sensor sends a current, from 4 to 20 mA. Warm the process and watch it climb.\\n\\nAt the controller it flows through 250 Ω. Cover V on the VIR triangle: 4 mA × 250 Ω = **1 V**. At 20 mA it is 5 V.',\n    read: 'How do you send that signal down a long cable? A voltage would shrink on the way, because the cable drops some of it. So a transmitter near the sensor sends a current, from 4 to 20 mA. It climbs as the process warms.\\n\\nAt the controller it flows through 250 Ω. Cover V on the VIR triangle: 4 mA × 250 Ω = **1 V**. At 20 mA it is 5 V.',\n    state: { view: 'loop', T: 0, Rc: 0, graph: false, power: false, controls: ['T'] },\n    foot: 'This loop is perhaps the most common way to send a sensor\\'s reading to a PLC.' },\n\n  { name: 'Add some cable', mode: 'quiz', section: 3,\n    task: 'At 25 °C this loop carries 8 mA. Now the cable has 200 Ω of resistance. What does the meter read?',\n    options: [\n      { label: '8 mA, the same', right: true, why: 'Right. The transmitter sets the current. The cable only drops some volts: 8 mA × 200 Ω = 1.6 V.' },\n      { label: 'Less than 8 mA', why: 'That treats the cable like a load on a fixed voltage. Here the transmitter sets the current from the temperature. The supply has volts to spare to push it through the cable.' },\n      { label: 'More than 8 mA', why: 'That expects the transmitter to push extra to make up for the cable. It works like a valve on the supply, holding 8 mA. With more cable, it just opens a little wider.' },\n    ],\n    why: 'A series loop carries one current all the way round. The transmitter sets it from the temperature: 8 mA at 25 °C. The cable drops 8 mA × 200 Ω = 1.6 V. The meter still reads **8 mA**.',\n    state: { view: 'loop', T: 25, Rc: 200, graph: false, power: false, ask: 'I', controls: ['Rc'] },\n    foot: 'The cable is drawn as one resistor, for both wires together.' },\n\n  { name: 'Reading the loop', mode: 'explore', section: 4,\n    text: 'What temperature does a reading mean? The graph is a straight line, so use rise over run: 100 °C up, over 16 mA along.\\nThe rule, for a range from 0: `reading = (I − 4 mA) × range ÷ 16 mA`. Read it as: take off the 4 mA, then times the range over 16 mA.\\n1. Take off the 4 mA: 12 mA − 4 mA = 8 mA.\\n2. Find the slope: 100 °C ÷ 16 mA = 6.25 °C per mA.\\n3. Multiply: 8 mA × 6.25 °C per mA = **50 °C**.',\n    state: { view: 'loop', T: 50, Rc: 0, power: false, controls: ['T'] },\n    foot: 'Quick check: 8 mA is half the 16 mA span, so 50 °C is half the range.' },\n\n  { name: 'Now you: read the loop', mode: 'quiz', section: 4,\n    task: 'Now you. The loop reads 16 mA. What temperature is the process at?',\n    answer: { value: 75, unit: '°C', decimals: 0, slips: [\n      { value: 100, why: 'That multiplies all 16 mA by 6.25 °C per mA. Take off the 4 mA first: 16 mA − 4 mA = 12 mA.' },\n      { value: 80, why: 'That divides 16 mA by 20 mA. The span is 16 mA, from 4 to 20. So take off the 4 mA, then use 6.25 °C per mA.' },\n      { value: 60, why: 'That takes off the 4 mA, then divides by 20 mA. The span is 16 mA, so the slope is 100 °C ÷ 16 mA = 6.25 °C per mA.' },\n    ] },\n    hint: 'Take off the 4 mA. Then multiply by the slope, 6.25 °C per mA.',\n    why: '1. Take off the 4 mA: 16 mA − 4 mA = 12 mA.\\n2. Multiply by the slope: 12 mA × 6.25 °C per mA = **75 °C**.\\nQuick check: 12 mA is three quarters of the 16 mA span, so 75 °C is three quarters of the range.',\n    state: { view: 'loop', T: 75, Rc: 0, power: false, ask: 'T', controls: [] },\n    foot: 'A 0 to 100 °C transmitter, as an example.' },\n\n  { name: 'Why start at 4 mA?', mode: 'explore', section: 5,\n    text: 'Why does the scale start at 4 mA, not 0 mA? A zero that still carries current is a [[live zero]]. It gives two things. Engineers disagree about which one is the real reason.\\n\\nThe first: at 0 °C, 4 mA still flows. A two-wire transmitter can run on that. So the same two wires carry its power and its signal.',\n    state: { view: 'loop', T: 0, Rc: 0, controls: ['T'] },\n    foot: 'It works only if the transmitter needs no more than 4 mA.' },\n\n  { name: 'A broken wire', mode: 'quiz', section: 5,\n    task: 'The second thing: say a wire breaks at 50 °C. What does the meter read now?',\n    options: [\n      { label: '0 mA', right: true, why: 'Right. A break stops all current. Opening a loop to fit a meter is a break too. So first check what the controller does at 0 mA. It may raise an alarm or trip a pump.' },\n      { label: '4 mA', why: '4 mA is the bottom of the range, and it flows only round a whole loop. With a wire open there is no path. So no current flows at all.' },\n      { label: '12 mA', why: 'The transmitter sets the current only while the loop is whole. With a wire open there is no path for it. So no current flows at all.' },\n    ],\n    why: 'With one wire open, no current can flow: **0 mA**. A healthy loop reads 4 mA at the bottom of its range, so 0 mA stands out as a fault. Some engineers say this is the real reason for the live zero. Others say power is, and call the fault story a myth. Either way, both effects are real.',\n    state: { view: 'loop', T: 50, Rc: 0, broken: true, ask: 'I', controls: ['broken', 'T'] },\n    foot: 'A loop is like a bike chain: one current flows all the way round.' },\n\n  { name: 'Cut the hum', mode: 'explore', section: 6,\n    text: 'Two jobs are left: clean the signal, then count it. Cables pick up hum from power cables and machinery, 50 Hz here. A low-pass filter lets slow changes through and cuts fast ones down. The capacitor needs time to charge through the 10 kΩ. It keeps up with slow changes, but not with fast wiggles. A temperature changes slowly, so it gets through.\\n\\nTurn the filter on, and the hum almost disappears.',\n    read: 'Two jobs are left: clean the signal, then count it. Cables pick up hum from power cables and machinery, 50 Hz here. A low-pass filter lets slow changes through and cuts fast ones down. The capacitor needs time to charge through the 10 kΩ. It keeps up with slow changes, but not with fast wiggles. A temperature changes slowly, so it gets through.\\n\\nAfter the filter, the hum has almost disappeared.',\n    still: { filter: true },\n    state: { view: 'filter', filter: false, controls: ['filter'] },\n    foot: 'Example parts, 10 kΩ and 10 µF: cut-off 1 ÷ (2πRC), about 1.6 Hz. The hum\\'s size is just for show.' },\n\n  { name: 'Put together: count it', mode: 'synthesise', section: 6,\n    text: 'Here is the whole chain at 50 °C. The loop carries 12 mA, and the 250 Ω turns it into 3 V. An ADC, an analogue-to-digital converter, turns that into a count. Its [[resolution]] is its number of bits.\\n\\nWith 2 bits, anything from 2.5 V to 3.75 V gives the same count, 2. Slide the bits up from 2 to 8. Each extra bit doubles the steps, so they get finer.',\n    read: 'Here is the whole chain at 50 °C. The loop carries 12 mA, and the 250 Ω turns it into 3 V. An ADC, an analogue-to-digital converter, turns that into a count. Its [[resolution]] is its number of bits.\\n\\nWith 2 bits, anything from 2.5 V to 3.75 V gives the same count, 2. Each extra bit doubles the steps, so they get finer.',\n    state: { view: 'adc', bits: 2, level: 3, controls: ['bits'] },\n    foot: 'A DAC does the reverse, turning a count into a voltage.' },\n\n  { name: 'Now you: step size', mode: 'quiz', section: 6,\n    task: 'Now you. With 10 bits over the same 0 to 5 V, how big is each step?',\n    answer: { value: 4.88, unit: 'mV', decimals: 2, accept: [4.9], slips: [\n      { value: 500, why: 'That divides 5 V by 10, the number of bits. First count the steps: 2 to the power 10 is 1,024.' },\n      { value: 250, why: 'That counts 2 × 10 = 20 steps. Each bit doubles the count, so 10 bits give 2¹⁰ = 1,024 steps.' },\n      { value: 9.77, why: 'That uses 2⁹ = 512 steps. Ten bits give 2¹⁰ = 1,024 steps, so each step is half that size.' },\n      { value: 1.22, why: 'That is the step for 12 bits. Ten bits give fewer steps, 1,024, so each step is bigger.' },\n    ] },\n    hint: 'Count the steps first: 2 to the power 10. Then share 5 V among them.',\n    why: '1. Count the steps: 2¹⁰ = 1,024.\\n2. Share out 5 V: 5 V ÷ 1,024 = about 0.00488 V.\\n3. Convert: about **4.88 mV** a step.',\n    state: { view: 'adc', bits: 10, ask: 'size', controls: [] },\n    foot: 'Each extra bit doubles the count, so it halves the step.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "From sensor to signal",
+  "brief": "The one thing you should see is the current rising from 4 to 20 mA as you warm the sensor.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Balanced at 100 Ω, both middles sit at 5 V and the bridge gives 0 mV; at 101 Ω the RTD side is 10 × 101 ÷ 201 = 5.025 V, about 25 mV; at 102 Ω about 50 mV",
+     "ok": true
+    },
+    {
+     "label": "A differential amplifier of gain 100 turns about 25 mV into about 2.5 V",
+     "ok": true
+    },
+    {
+     "label": "On a 0 to 100 °C range: 0 °C gives 4 mA, 50 °C gives 12 mA and 100 °C gives 20 mA; through 250 Ω that is 1 V, 3 V and 5 V",
+     "ok": true
+    },
+    {
+     "label": "200 Ω of cable leaves 12 mA at 12 mA (it drops 12 mA × 200 Ω = 2.4 V), and 20 mA through 250 Ω and 200 Ω needs only 9 V of the 24 V; a broken wire reads 0 mA",
+     "ok": true
+    },
+    {
+     "label": "2 bits give 4 steps of 1.25 V; 12 bits give 4,096 steps of 5 ÷ 4,096 ≈ 1.22 mV",
+     "ok": true
+    },
+    {
+     "label": "10 kΩ and 10 µF cut off at 1 ÷ (2π × 0.1 s) ≈ 1.6 Hz, so 50 Hz hum comes through at about 3% of its size",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "Rrtd",
+    "T",
+    "Rc",
+    "broken",
+    "bits",
+    "filter"
+   ],
+   "readouts": [],
+   "outputs": [
+    "bridgeMv",
+    "loopMa"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "A resistor that feels heat",
+      "The bridge",
+      "Boost the difference",
+      "Send a current",
+      "Add some cable",
+      "Reading the loop",
+      "Now you: read the loop",
+      "Why start at 4 mA?",
+      "A broken wire",
+      "Cut the hum",
+      "Put together: count it",
+      "Now you: step size"
+     ],
+     "value": 0
+    },
+    {
+     "id": "Rrtd",
+     "kind": "control",
+     "label": "RTD resistance",
+     "min": 100,
+     "max": 102,
+     "step": 0.1,
+     "log": false,
+     "value": 100,
+     "shown": true,
+     "snap": [
+      101
+     ]
+    },
+    {
+     "id": "T",
+     "kind": "control",
+     "label": "Process temperature",
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "log": false,
+     "value": 50,
+     "shown": false
+    },
+    {
+     "id": "Rc",
+     "kind": "control",
+     "label": "Cable resistance",
+     "min": 0,
+     "max": 200,
+     "step": 20,
+     "log": false,
+     "value": 0,
+     "shown": false
+    },
+    {
+     "id": "broken",
+     "kind": "toggle",
+     "label": "Break a wire",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "bits",
+     "kind": "control",
+     "label": "ADC bits",
+     "min": 2,
+     "max": 8,
+     "step": 1,
+     "log": false,
+     "value": 2,
+     "shown": false
+    },
+    {
+     "id": "filter",
+     "kind": "toggle",
+     "label": "Filter in",
+     "options": [
+      false,
+      true
+     ],
+     "value": true,
+     "shown": false
+    }
+   ],
+   "actions": [],
+   "answers": [
+    {
+     "id": "kc7",
+     "answer": 75,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc12",
+     "answer": 4.88,
+     "accept": [
+      4.9
+     ],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 3
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:51:47.358Z",
+  "applied": [
+   {
+    "path": "practice.text",
+    "problem": "\"A bridge gives only millivolts\" is too absolute: a Pt100 bridge on 10 V gives about 0.8 V at 100 °C; and measuring an RTD's own voltage with a current source is the standard method, not a mistake. The real mistake is boosting the divider's 5 V too."
+   },
+   {
+    "path": "contested.views[0].text",
+    "problem": "\"Many instrument makers\" overstates what two sources show; \"some\" matches the other view's wording and the evidence."
+   }
+  ],
+  "notes": [
+   {
+    "path": "interactive.numbers",
+    "problem": "The number labelled \"Ships' mains hum, in hertz\" (60, source 5) adds \"ships\", which its quote lacks; no text uses it, so it is harmless, but the label should read \"Other mains hum\" in a later rebuild."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

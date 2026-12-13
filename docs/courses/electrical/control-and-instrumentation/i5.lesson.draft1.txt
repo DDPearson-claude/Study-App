@@ -1,0 +1,325 @@
+{
+  "iid": "i5",
+  "title": "PID control: three ways to read the error",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the gap below 1500 rpm closing when you turn up Ki.",
+    "title": "PID on the speed loop",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Next.\n\nThe picture is the same speed loop on a motor drive. The graph shows the speed against time, over 30 s. At time zero, the setpoint jumps from 0 to 1500 rpm. A dashed line marks it.\n\nThe motor and drive are the same teaching model: three equal lags in a row. Each lag is like a capacitor charging through a resistor. Its time constant is 1.1 s, chosen for the example. A steady demand gives an equal steady speed.\n\nThe controller is now a PID controller, with three sliders. Kp sets P, the push on the error now. Ki sets I, the push from the error added up over time. It is in units per second. Kd sets D, the push against how fast the error is changing. It is in seconds. The error is the setpoint minus the speed. Here D works from the measured speed only. So the jump in the setpoint gives it no sudden kick. Each step shows only the sliders it needs.\n\nKp runs from 0.5 to 5 and opens on 2. Ki runs from 0 to 1 per second, and Kd from 0 to 2 s. Both open on 0.\n\nWith P alone at Kp = 2, the speed settles at 1000 rpm. That is 500 rpm short, after a 30% overshoot. At Kp = 4, it settles at 1200 rpm, but overshoots by 54%.\n\nKeep Kp at 2 and add Ki = 0.6 per second. The gap closes, and the speed settles at 1500 rpm. It peaks near 1880 rpm, a 25% overshoot, and settles in about 9 s. At Ki = 0.2 per second, it never overshoots. But it takes about 25 s to settle.\n\nAdd Kd = 1 s as well. The overshoot falls to about 12%, and the speed settles in about 6 s.",
+    "ignores": "Three equal 1.1 s lags are a teaching model, not a measured drive and motor. The drive has no limit on speed, torque or current, so nothing caps the peaks. A real drive would. There is no noise on the speed reading, so the picture cannot show D's weak spot. There is no load change on the graph. The tank and the hill are worked in the explanation instead.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Setpoint before the jump, in rpm",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Setpoint after the jump, in rpm",
+        "value": 1500,
+        "kind": "assumed"
+      },
+      {
+        "label": "Graph's time axis, in s",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Number of equal lags in the model",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Each lag's time constant, in s",
+        "value": 1.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Kp slider, lowest",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Kp slider, highest",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Kp, opening setting",
+        "value": 2,
+        "kind": "control"
+      },
+      {
+        "label": "Ki slider, lowest, per second",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ki slider, highest, per second",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ki, opening setting, per second",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Kd slider, lowest, in s",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Kd slider, highest, in s",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Kd, opening setting, in s",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Cruise control setting, in mph",
+        "value": 70,
+        "kind": "assumed"
+      },
+      {
+        "label": "P alone, Kp 2: final speed, in rpm",
+        "value": 1000,
+        "kind": "computed"
+      },
+      {
+        "label": "P alone, Kp 2: error left, in rpm",
+        "value": 500,
+        "kind": "computed"
+      },
+      {
+        "label": "P alone, Kp 2: overshoot, in %",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "P alone: second gain",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "P alone, Kp 4: final speed, in rpm",
+        "value": 1200,
+        "kind": "computed"
+      },
+      {
+        "label": "P alone, Kp 4: overshoot, in %",
+        "value": 54,
+        "kind": "computed"
+      },
+      {
+        "label": "Kp at which this loop becomes unstable",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "PI: Ki, per second",
+        "value": 0.6,
+        "kind": "assumed"
+      },
+      {
+        "label": "PI, Ki 0.6: final speed, in rpm",
+        "value": 1500,
+        "kind": "computed"
+      },
+      {
+        "label": "PI, Ki 0.6: peak speed, about, in rpm",
+        "value": 1880,
+        "kind": "computed"
+      },
+      {
+        "label": "PI, Ki 0.6: overshoot, in %",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "PI, Ki 0.6: settling time, about, in s",
+        "value": 9,
+        "kind": "computed"
+      },
+      {
+        "label": "PI: small Ki, per second",
+        "value": 0.2,
+        "kind": "assumed"
+      },
+      {
+        "label": "PI, Ki 0.2: overshoot, in %",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "PI, Ki 0.2: settling time, about, in s",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "PID: Kd, in s",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "PID, Kd 1: overshoot, about, in %",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "PID, Kd 1: settling time, about, in s",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Tank: extra pump speed needed, % of full speed",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Tank: Kp, % of full speed per metre of error",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Tank: level error with P alone, in m",
+        "value": 0.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: conveyor setpoint, in rpm",
+        "value": 1200,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: extra drive output needed, in %",
+        "value": 8,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: Kp, % of output per rpm",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: speed error with P alone, in rpm",
+        "value": 80,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: belt speed with P alone, in rpm",
+        "value": 1120,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A PID controller reads one error in three ways. P looks at the error now. I looks at all the error so far, added up. D looks at how fast the error is changing. The controller adds the three pushes together.[^1]\n\n**1. Three ways to read one error**\nHow does a cruise control hold 70 mph up a long hill? It never sees the hill. It only measures the car's speed and works the throttle.[^13] The hill shows up as an error: the setpoint minus the speed.\nA [[PID controller]] reads that one error in three ways.[^1]\nP looks at the error now. How far off are you?\nI looks at the error so far, added up over time. How long have you been off, and by how much?\nD looks at how fast the error is changing. Where is it heading?\nThe rule to remember: output = Kp × error now + Ki × error added up + Kd × how fast the error changes.\nRead it as: the output is three pushes added together. Kp, Ki and Kd are the three gains, the settings you turn.\n\n**2. P: push in proportion to the error now**\nP is the gain you turned in the last lesson. Its push is Kp times the error now. A big error gives a big push. No error gives no push.\nThat is why P alone leaves an error. To keep pushing, it needs some error left.[^2] On the speed loop, Kp = 2 settles at 1000 rpm, 500 rpm short of 1500 rpm.[^3]\nMore Kp shrinks the error, but leaves some. It also swings more. At Kp = 4, the speed settles at 1200 rpm, but overshoots by 54%. At Kp = 8, this loop becomes unstable.[^4]\nSo with P alone, a smaller error costs bigger swings.\n\n**3. I: keep adding up the error until it is gone**\nI adds up the error over time.[^5] Remember the integrator? Its output keeps a running total of its input. I keeps a running total of the error, like amp-hours add up amps over time.\nWhile any error is left, the total keeps growing. So I's push keeps growing too. It stops growing only when the error is zero. Then I holds its push steady, with no error needed. That is how I removes the error that P leaves.[^2]\nOn the speed loop, keep Kp = 2 and add Ki = 0.6 per second. Now the speed settles at 1500 rpm, with no error left.[^9]\nThe cost is swing. By the time the error reaches zero, I has built up a big push. The lags carry the speed on past.[^6] Small Ki creeps up slowly. Bigger Ki gets there sooner, but swings more.[^8] Here Ki = 0.6 overshoots by 25%. Ki = 0.2 never overshoots, but takes about 25 s to settle.\n\n**4. Worked example: the steady sag in a tank**\nSay a pump empties a tank, and a level loop holds the level by setting the pump's speed.[^14] More water starts to flow in. To keep up, the pump's speed must rise by 10% of full speed. Kp is 50% of full speed for each metre of error. These are example values.\nWith P alone, the pump speeds up only while the level sits above the setpoint. How far above? The P push is Kp × error, three single values, so use the triangle. Put the push on top, with Kp and the error side by side below.\n1. Cover the error: error = push ÷ Kp.\n2. Put in the numbers: error = 10 ÷ 50.\n3. Work it out: error = 0.2 m. So the level settles 0.2 m high.\nNow add I.\n4. While the level sits high, the running total grows. So I speeds the pump up a little more.\n5. The level falls back. P's push shrinks as I's push grows.\n6. At the setpoint, the error is zero, so the total stops growing. I now gives the whole extra 10% on its own.\nI clears a steady error, even when a disturbance like this is present.[^7] The hill does the same to a cruise control: P leaves the sag, and I takes it away.\n\n**5. D: ease off as the error closes fast**\nD looks at how fast the error is changing.[^1] As the speed races up towards the setpoint, the error shrinks fast. So D's push works against the other two, and the controller eases off early. That brakes the approach, so the speed swings past less.[^10]\nD does nothing about a steady error. If the error is not changing, D gives no push.\nOn the speed loop, keep Kp = 2 and Ki = 0.6 per second, and add Kd = 1 s. The overshoot falls from 25% to about 12%. The speed settles in about 6 s, not 9 s.\nD has a weak spot. Remember the differentiator? Fast-changing noise came out large. Textbooks add that D does the same, so too much D makes the output jump about with noise.\n\n**6. What each one does to the step response**\nHere is the cruise control in one line each.\nP acts on the error now. More P gives a faster rise and less error, but more swing.\nI clears the steady sag, as on a hill.[^2] More I clears it sooner, but swings more.[^8]\nD tames the overshoot.[^10] More D gives less swing, but too much lets noise in.\nSo P is the error now, I the steady sag, and D the overshoot. Choosing the three numbers is called tuning. That is the next lesson.\n\n**P pushes on the error now, I on the error so far, and D on how fast it changes.[^1]**"
+  },
+  "analogy": {
+    "text": "Think of a cruise control set to 70 mph. On a long hill, the car slows. P opens the throttle in proportion to how slow it is now. That alone leaves the car a little slow all the way up. I notices the speed has been low for a while. It keeps opening the throttle until 70 mph comes back. D watches how fast the speed climbs back. It eases off early, so the car does not shoot past 70 mph.",
+    "breaks": "A driver sees the hill coming and presses early. The controller cannot see the hill. It acts only once the speed has started to drop. A real engine can also run out of throttle on a steep hill. No setting of P, I or D can fix that."
+  },
+  "practice": {
+    "text": "**Before you change a live controller**, agree it with whoever runs the plant. Write down the old settings first. Change one gain at a time, in small steps. Be ready to switch the loop to manual.\n- Make a small setpoint change, and watch the trend.\n- A steady gap that never closes: P alone, or too little I. Add I, or raise Ki a little.\n- A gap that closes, but very slowly: I is too weak. Raise Ki a little.\n- Big swings, or slow to settle: too much P or I. Lower one of them.\n- Still a big overshoot with P and I set well: try a little D.\n- An output that jumps about with noise: too much D. Lower Kd.\n\n**Rule of thumb:** P is the error now, I the steady sag, and D the overshoot.\n\n**Worked example:** a conveyor's speed loop holds 1200 rpm. A heavy load lands on the belt. To hold speed, the drive needs 8% more output. The controller is P only, with Kp = 0.1% of output per rpm of error. These are example values. How far does the belt slow?\n1. Use the P triangle: the push on top, with Kp and the error below.\n2. Cover the error: error = push ÷ Kp.\n3. Put in the numbers: error = 8 ÷ 0.1.\n4. Work it out: error = 80 rpm.\n5. Take it off the setpoint: 1200 − 80 = 1120 rpm. The belt runs 80 rpm slow.\n6. Add I. The running total grows while the belt is slow, until I gives the extra 8% itself. The speed comes back to 1200 rpm.\n\n**Common mistakes**\n- Turning up P to clear a steady error. It shrinks the error but leaves some, and the swings grow.\n- Turning up I to make the loop faster. It gets there sooner, but swings more.\n- Expecting D to fix a steady error. D acts only while the error is changing.\n- Adding D on a noisy measurement. The output jumps about.\n- Changing two gains at once. You cannot tell which one did what."
+  },
+  "practiceSkills": [],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Application Note - Introduction to PID Control — Yaskawa",
+      "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf",
+      "quote": "The PID controller looks at the current value of an error (ε), the integral of the error over a time interval (∫ε) and the rate of change of the error (Δε) to determinate how much of a correction to apply."
+    },
+    {
+      "n": 2,
+      "title": "Control Response at Different Feedback Structures - PID — Siemens",
+      "url": "https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures",
+      "quote": "A sustained control deviation is generated at controllers with proportional action only. This effect can be eliminated by means of an integral action in the controller."
+    },
+    {
+      "n": 3,
+      "title": "Feedback Systems - Caltech Computing + Mathematical Sciences",
+      "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf",
+      "quote": "In the absence of a feedforward term, the output never reaches the reference, and hence we are left with nonzero steady-state error."
+    },
+    {
+      "n": 4,
+      "title": "Feedback Systems - Caltech Computing + Mathematical Sciences",
+      "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf",
+      "quote": "The system becomes unstable for kp = 8."
+    },
+    {
+      "n": 5,
+      "title": "Control Response at Different Feedback Structures - PID — Siemens",
+      "url": "https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures",
+      "quote": "An integral action in the controller adds the control deviation as a function of the time. This means that the controller corrects the system until the control deviation is eliminated."
+    },
+    {
+      "n": 6,
+      "title": "CTM: PID Tutorial",
+      "url": "https://www3.diism.unisi.it/~control/ctm/PID/PID.html",
+      "quote": "An integral control (Ki) will have the effect of eliminating the steady-state error, but it may make the transient response worse."
+    },
+    {
+      "n": 7,
+      "title": "Control Tutorials for MATLAB and Simulink - Motor Position: PID Controller Design — University of Michigan",
+      "url": "https://ctms.engin.umich.edu/CTMS?example=MotorPosition&section=ControlPID",
+      "quote": "The integral control has reduced the steady-state error to zero, even when a step disturbance is present; that was the goal for adding the integral term."
+    },
+    {
+      "n": 8,
+      "title": "Feedback Systems - Caltech Computing + Mathematical Sciences",
+      "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf",
+      "quote": "The response creeps slowly toward the reference for small values of ki and converges more quickly for larger integral gains, but the system also becomes more oscillatory."
+    },
+    {
+      "n": 9,
+      "title": "Feedback Systems - Caltech Computing + Mathematical Sciences",
+      "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf",
+      "quote": "The steady-state error is eliminated when integral gain action is used."
+    },
+    {
+      "n": 10,
+      "title": "CTM: PID Tutorial",
+      "url": "https://www3.diism.unisi.it/~control/ctm/PID/PID.html",
+      "quote": "A derivative control (Kd) will have the effect of increasing the stability of the system, reducing the overshoot, and improving the transient response."
+    },
+    {
+      "n": 13,
+      "title": "Feedback Systems — Caltech Computing + Mathematical Sciences",
+      "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+      "quote": "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+    },
+    {
+      "n": 14,
+      "title": "CONTROLLING FLOW RATE AND FLUID LEVEL BY VARIABLE FREQUENCY DRIVE UNIT 1. Introduction 1.1. Energy efficiency with motor speed control",
+      "url": "https://journals.pan.pl/Content/107417/PDF/157.pdf",
+      "quote": "With this application, the water level (PID set point) must be kept constant in the water tank, irrespectively of the amount of water that flows into the tank."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

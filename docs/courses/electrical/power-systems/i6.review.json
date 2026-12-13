@@ -1,0 +1,100 @@
+{
+  "scores": {
+    "plainWords": 4,
+    "ideaLands": 5,
+    "whyComplete": 4,
+    "canvasShowsCause": 4,
+    "tradeHonest": 5,
+    "nothingInvented": 4,
+    "pleasure": 4,
+    "claudeBreakdown": 4,
+    "blueprint": 4
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "interactive (canvas/protection.js): card step 1",
+      "problem": "The known Fault on bug, confirmed in the page and reachable. Step 1 is the only i6 step that shows the Fault on buttons, and its words tell Dan to press them. The kit's own button click sets C.fault but never calls setFault, so the fault current stays where it was. Pressing Further moves the flash down the cable, but '3000 A' stays beside it. The red line stays at 3000 A and the readouts stay at A 0.30 s, B 0.77 s, gap 0.47 s: exactly the Feeder picture. (Measured: Feeder, Further, Feeder all read 3000 A, 0.30 s, 0.77 s.) It also works the other way. Click the further point on the diagram, which does call setFault and gives 1000 A, then press Feeder: the feeder fault now shows 1000 A. Step 1's own words give no current, so they do not clash with the picture. But the picture contradicts step 8 ('Slide the fault current down, as for a fault further out. The gap grows'), its foot, and explain part 5 ('Further out, the cable's impedance cuts the current'). Each step resets the current from its state, so the wrong value does not carry into later steps.",
+      "fix": "In protection.js mount(), right after C.fault is made, add: `['none', 'hv', 'board', 'bus', 'near', 'far', 'final', 'gen'].forEach(function (v, i) { var b = C.fault.el.querySelectorAll('button')[i]; if (b) b.addEventListener('click', function () { if (cfg.faults[v]) C.I.set(cfg.faults[v]); }); });`. The kit's own click handler runs first, so the fault is already set when this runs. show() is untouched, so a step's own `I` (step 6's 2000 A) still wins. No card change. i5 uses the same buttons, so re-run its sheet too."
+    },
+    {
+      "severity": "polish",
+      "where": "interactive (canvas/protection.js onHit): card steps 5, 7, 8, 9, 11 and every quiz once answered",
+      "problem": "The fault points are hit targets with a pointer cursor on every chain step. onHit checks only card.asking(), not whether the step offers 'fault'. Dan can click them where nothing invites it. Clicking Further on step 9 moves the worked example to 1000 A (A 0.57 s, B 2.01 s) while the words say 'at 3000 A'. Clicking Final on step 7 opens only the MCB, and then B's TMS slider changes nothing the step talks about.",
+      "fix": "In drawChain, add the hit circles only when `(S().controls || []).indexOf('fault') >= 0`. In onHit, after the asking() check, return for any k other than 'why' when the step does not offer 'fault'. Step 1 keeps its clickable points."
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 12",
+      "problem": "Three things give the answer away before Dan answers, and the numbers do not follow the shown rule. (1) The picture shows the change already made. A's curve sits just under B's, and the readouts say 'A trips in 0.59 s' and 'B trips in 0.77 s'. Only the gap is hidden, so the answer is one subtraction. (2) The step's section 6 puts part 6 beside it, and part 6's now-you works the same change: 'set A to TMS 0.2. Answer: A takes 0.6 s and B needs 1.0 s ... so TMS 0.3'. That already says B at 0.2 is no longer enough. (3) The why's 0.59 s and 0.18 s come from the exact curve. The rule Dan was taught gives 0.2 × 3 = 0.6 s and 0.77 − 0.6 = 0.17 s. Also, the wrong option's why 'A slower A sits closer to B' makes him read it twice ('A' the word or A the relay?).",
+      "fix": "Ask about A turned up to 0.15. The panel does not work that value, and the rule and the chart agree on it (0.15 × 3 = 0.45; 0.15 × 2.97 = 0.45). Also show the graded picture until he answers. task: 'B is graded at TMS 0.2, with A at 0.1. Someone turns A up to TMS 0.15 and leaves B alone. What happens at 3000 A?' state: { fault: 'near', tms: { A: 0.1, B: 0.2 }, ask: 'gap', controls: ['tA'] }. Right option why: 'A now waits 0.15 × 3 = 0.45 s, closer behind B's 0.77 s. The gap is 0.32 s, under the 0.4 s margin.' 'B now trips before A' why: 'A, at 0.45 s, still beats B at 0.77 s. So the feeder breaker still opens first. But the gap is too small to be sure B waits.' 'The gap grows' why: 'Relay A now waits longer. Its curve moves up towards B's. So the space between them shrinks.' 'Nothing' why: unchanged. why: 'A now trips in 0.45 s, B still in 0.77 s. The gap is only **0.32 s**, under the 0.4 s margin. Change one relay, and set the one above it again. Slide A's TMS to 0.15 to see it.' Update the card file's header comment, and interactive.numbers 57 to 59 (A's TMS 0.15; A's time 0.45 s; gap 0.32 s). Re-measure step 12 answered: it is 639 px now, and the tA slider replaces tB, so it should hold."
+    },
+    {
+      "severity": "blocking",
+      "where": "explain part 2",
+      "problem": "The IEC 60255 formula sits in the body of the part that teaches the simple rule: 'Both come from the standard inverse formula in IEC 60255. It reads t = TMS × 0.14 ÷ (M^0.02 − 1), where t is the trip time. At M = 10 it gives 2.97 s, which rounds to the 3 s above. You will rarely need to work it by hand.' That is a four-sentence detour, which CLAUDE.md calls a fault even when correct. It also means the formula appears twice where Dan reads; the plan is once, in the card's step 3 footnote, which already has it.",
+      "fix": "Replace those four sentences with: 'Both come from one standard formula.[^17] You will not need to work it by hand.' The card's step 3 foot stays the formula's one place. Source 1 is still cited by interactive.numbers."
+    },
+    {
+      "severity": "blocking",
+      "where": "card step 7",
+      "problem": "'The margin covers A's breaker still opening, B timing on for a moment, and small errors.' A tired reader cannot tell what 'B timing on' means. The link that makes the margin needed is missing: until A's breaker has opened, the fault current still flows through B, so B keeps timing. (The ? note on the chart has the right idea, but only after he breaks the grading.)",
+      "fix": "text and read: replace that sentence with 'Why that much? After relay A finishes, its breaker takes a moment to open. Until then, the current still flows through B, so B keeps timing. B's timer can also run on a moment after the current stops. And relays have small errors.' (Step 7 is 516 px, so there is room.)"
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 4",
+      "problem": "The same missing link: 'After its relay trips, the downstream breaker still takes time to open.' This never says why that matters. Also, 'With faster modern breakers, 0.4 s is reasonable' comes straight after '0.3 to 0.4 s is a common target'. It leaves him asking 'faster than what?'",
+      "fix": "After 'still takes time to open.' add 'Until it opens, the fault current still flows through the upstream relay, so that relay keeps timing.' Replace 'With faster modern breakers, 0.4 s is reasonable.[^5]' with 'It used to be 0.5 s. Modern breakers open faster, so 0.4 s is enough.[^5]'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 9",
+      "problem": "'3. B sees 3000 ÷ 500 = 6 times its setting: 3.84 s at TMS 1.' The 3.84 s arrives from nowhere. This step's chart is against current, so he cannot read it there. 'Turn the rule round' also skips writing the rule turned round (CLAUDE.md point 5: the rule in its general form).",
+      "fix": "Line 3: '3. B sees 3000 ÷ 500 = 6 times its setting. Its TMS 1 curve, or a table, gives 3.84 s.' Line 4: '4. Turn the rule round: TMS = time needed ÷ time at TMS 1 = 0.7 ÷ 3.84 = 0.18.' (536 px now, so one more line fits.)"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 10",
+      "problem": "After the right answer (0.15) or Why?, the picture still shows B at TMS 0.05, 'gap 0.04 s', 'could trip too' and 'under the 0.4 s margin'. The why beside it says 0.15 gives a gap of 0.43 s. The slider is free, but nothing tells him to use it.",
+      "fix": "End the why with a new line: 'Slide B's TMS to 0.15 to check it.' (Answered height is 555 px.)"
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 5 and 6 (canvas/protection.js drawTcc)",
+      "problem": "The readout under the chart already says 'margin 0.4 s: they grade' on steps 5 and 6. The grading margin is only explained on step 7, so a term arrives before it is earned.",
+      "fix": "Add a state key to drawTcc, e.g. `verdict: false`, that leaves out the margin line (keep the gap line). Set it on steps 5 and 6."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 3",
+      "problem": "'Every time on the curve scales the same way.' is abstract. 'Scales' does not say by what, or what he will see.",
+      "fix": "text: 'Slide the TMS. Every time on the curve is multiplied by it, so the whole curve moves.' read: 'Every time on the curve is multiplied by the TMS, so the whole curve moves.'"
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 3",
+      "problem": "'Each half of that gap multiplies by about 3.16.' needs reading twice: which gap, and which halves?",
+      "fix": "'From 100 A to 316 A is × 3.16. From 316 A to 1000 A is × 3.16 again.'"
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 6",
+      "problem": "'Settings are in line amps.' 'Line amps' is not a term he uses for this. The point is primary amps against CT amps.",
+      "fix": "'All these currents are the amps in the cable itself, not the smaller current from the CT.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 2, 5 and 9 (foot)",
+      "problem": "Relay A's 300 A setting (step 2), relay B's 500 A setting (step 9) and the 3000 A fault (step 5) are never called example values on the card. The 2000 A, TMS 0.15 and TMS 0.05 figures are.",
+      "fix": "Step 2 foot: 'The standard inverse curve at TMS 1, the most common kind. The 300 A setting is an example.' Step 9 foot: 'Say the relay sets its TMS in steps of 0.05. The 500 A setting and the 3000 A fault are examples.'"
+    },
+    {
+      "severity": "polish",
+      "where": "practice (app/src/js/56-drill.js ee-grading, level 3)",
+      "problem": "Level 3 prints t = TMS × 0.14 ÷ (M^0.02 − 1) in the question. Its worked solution raises M to the power 0.02 by hand (siLines). The lesson tells Dan he will not need to work the formula by hand, and the simplest method is to read the TMS 1 time off the curve.",
+      "fix": "At level 3, keep the step that finds each multiple, then give the TMS 1 times as read off the curve ('At these multiples the curve gives A x s and B y s at TMS 1'), using siT for x and y. Drop siLines from the solution. Re-run the drill tests."
+    }
+  ],
+  "summary": "A clear, well-built lesson. One idea a step, the simple rule (time = TMS × time at TMS 1) used throughout, and intuition (the race) before the algebra. Every figure checks against the shown rule: 0.1 × 3 = 0.3 s; TMS 0.15 gives 0.45 s; M = 6 gives 3.84 s; 0.7 ÷ 3.84 = 0.18, rounded up to 0.2, gives 0.77 s and a gap of 0.47 s; B at 0.1 leaves 0.08 s; B at 0.15 leaves 0.28 s; at 1000 A the gap is 1.4 s; A at 0.05 gives 0.15 s, so B needs 0.55 ÷ 3.84 = 0.14, which rounds up to 0.15 (0.58 s, a 0.43 s gap); 2000 A gives B about 1.00 s. The 0.4 s margin is named as this lesson's value, with 0.3 to 0.4 s as the common range in the foot, cited in the panel. No triangle anywhere, so none with a product or power in a corner. No source narration. The card is 361 to 639 px tall. Blocking: (1) the canvas's Fault on buttons do not change the current: Further shows 3000 A, the same as Feeder, on step 1, which contradicts step 8 and part 5; (2) step 12's answer is in the picture (A 0.59 s beside B 0.77 s) and in part 6's now-you beside it, and its 0.59/0.18 do not follow the taught rule (0.6/0.17): ask about A at 0.15 from the graded picture instead; (3) the IEC formula is in the body of part 2 as well as the step 3 foot; (4) step 7's 'B timing on for a moment' is unclear, and the reason the margin is needed is missing. The rest is polish."
+}

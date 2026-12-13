@@ -1,0 +1,70 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 5,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card step 8 (STEPS[7] 'Why feedback is worth it'), text and read",
+   "problem": "The chain skips its middle link. \"With a big GH, the gain is almost 1 ÷ H. The sensor sets the answer.\" never says why it becomes 1 ÷ H, and \"the answer\" is vague. A tired reader cannot get from G ÷ (1 + GH) to 1 ÷ H without the panel.",
+   "fix": "In both text and read, replace \"With a big GH, the gain is almost 1 ÷ H. The sensor sets the answer.\" with \"With a big GH, the 1 in 1 + GH hardly counts. So G ÷ (1 + GH) is almost G ÷ GH, which is 1 ÷ H. Only H, the sensor, is left to set the speed.\" (The right column sets this card's height, so the extra line does not make it taller.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 9 (STEPS[8] 'G halves')",
+   "problem": "The panel beside it (part 5) works the same idea: halving G from 100 to 50 costs only about 10 rpm, and an open loop would halve the speed. So the three options (952, 976, 488) can be sorted by reading the panel, without using the rule. The number itself is not in the panel.",
+   "fix": "Make it a typed answer. Task: \"With G = 40, the speed settles near 976 rpm. Say G halves to 20. Where does the speed settle now, to the nearest rpm?\" answer: {value: 952, unit: 'rpm', decimals: 0, slips: [{value: 488, why: 'That halves the speed, as an open loop would. Closed, the error grows a little, and G pushes on it. So the loop wins most of the speed back.'}, {value: 976, why: 'That says nothing changes. But this loop needs some error left to push. With less G it needs a bit more error, so the speed drops a little.'}, {value: 1000, why: 'That forgets the 1 in 1 + GH, so 20 ÷ 20 = 1. The bottom line is 1 + 20 = 21.'}, {value: 48, why: 'That is the error left over, 1,000 − 952. The question asks for the speed.'}]}, hint: 'Work out 20 ÷ (1 + 20 × 1), then multiply by 1,000 rpm.' Keep the why."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 2 (STEPS[1] 'Predict: close the loop'), task",
+   "problem": "It uses G (first explained on step 4) and, in its option whys, the error (first explained on step 3) before either is explained. The picture labels them, but the words do not.",
+   "fix": "Task: \"Now the loop is closed. G = 9 pushes the motor harder when the speed falls short. The same load arrives. What happens to the speed?\" Re-measure: this step after Why is 609 px and must stay under about 650."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 3 (STEPS[2] 'Measure, compare, correct'), text and read",
+   "problem": "From step 2 on, the closed loop sits at 900 rpm before the load, while the open loop sat on 1,000. Nothing says why until the footnote of step 6, so Dan is left wondering why closing the loop seems to lose 100 rpm.",
+   "fix": "Add at the end of text and read: \"It sits at 900 rpm before the load, not 1,000. This simple loop needs some error left to keep pushing.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 6 (STEPS[5] 'The closed-loop rule'), text",
+   "problem": "\"How does closing the loop change the gain?\" does not say what the gain of a whole loop is. The formula also wraps mid-expression, with \"(1 +\" on one line and \"GH)\" on the next.",
+   "fix": "Text start: \"Closing the loop gives a new gain: the speed you get for each rpm of setpoint. The rule:\\n`closed-loop gain = G ÷ (1 + GH)`\\nRead it as G over one plus G times H.\\n1. Multiply round the loop: ...\" (the rest unchanged). On its own line the formula fits the column."
+  },
+  {
+   "severity": "polish",
+   "where": "card step 11 (STEPS[10] 'Last one: why inside first?'), task",
+   "problem": "No ? on the picture is right, because the question asks for a reason, not a value. But nothing turns his eye to the outer loop's forward path, which the right option is about (\"Its G holds a loop\"). As a cold question on the unfolded diagram, it is harder to start than it needs to be.",
+   "fix": "Task: \"Look at the outer loop's path from its circle to out. Why can't you fold the outer loop first?\" Or, in the canvas, with ask 'whole' at fold 0, draw a bracket over that path labelled \"outer loop's G\"."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 6 and practice",
+   "problem": "The panel says \"shrink\" (\"6. Shrinking a bigger diagram\", \"Shrink the inner loop\"), while the card, its button and the canvas's sums say \"fold\". He sees both words side by side for the same move.",
+   "fix": "In explain part 6: \"**6. Folding a bigger diagram**\", \"A loop folds into one box of G ÷ (1 + GH)\", \"1. Fold the inner loop: ...\", \"3. Fold the outer loop: ...\". In practice: \"- Fold any inner loop first.[^12]\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 1 (STEPS[0] 'Open loop: set it and leave it'), text",
+   "problem": "\"Halfway along, a load arrives\" does not say halfway along what.",
+   "fix": "\"Halfway along the graph, a load arrives, say a pump working harder.\""
+  },
+  {
+   "severity": "polish",
+   "where": "explain, opening paragraph",
+   "problem": "\"Closing the loop changes the gain from G to G ÷ (1 + GH).\" uses G and H before part 3 explains them.",
+   "fix": "Delete that sentence. The closing bold line states the rule once G and H are known."
+  }
+ ],
+ "summary": "A clear, well-built lesson. The open loop against the closed loop, with a load, lands at once. The block diagram's live arrow values and the check line show the cause. Every number checks against the shown rule and the 1,000 rpm setpoint: G = 3 gives 750 rpm, so 250 rpm of error. G = 7 gives 7 ÷ 8 = 0.875, so 875 rpm. G = 40 gives about 976 rpm, and G = 20 about 952 rpm, 24 rpm less. The load costs 20 rpm at G = 9 and about 2 rpm at G = 100. The nest folds to 0.8, 8 and 1.6. No triangle is drawn, rightly, since the rule has a sum in it. The rule is read out in words on step 6. The fold steps work and write each sum under the diagram. Cards measure 338 to 609 px, all under 650. One blocking fault: step 8 says the gain is almost 1 ÷ H without the link (the 1 in 1 + GH stops counting). On the builder's note: step 9 (G halves) can be answered from the idea in panel part 5, so make it a typed answer. Step 11's missing ? is fine for a 'why' question, but point his eye at the outer loop's path. The panel's 'shrink' should match the card's 'fold'."
+}

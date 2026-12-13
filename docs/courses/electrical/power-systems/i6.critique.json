@@ -1,0 +1,49 @@
+{
+  "lesson": "i6",
+  "drafts": 8,
+  "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+    "brief.md lesson 6: time-current characteristics on log-log axes; grading margins; setting a relay's time multiplier so an MCB or MCCB downstream and an ACB upstream discriminate",
+    "WRITE.md: Plain words, the first rule (Dan, 12 Dec); format steps; 3 to 6 numbered parts of about 120 words; practiceSkills ee-grading; a plain rule, never a triangle, for the IDMT curve; log-log axes, each grid line ten times the last; the module canvas (not yet built: described from brief.md section 3)",
+    "CLAUDE.md: How to explain (Dan, 7 Dec), the easiest method (Dan, 8 Dec), Explain in your own words (Dan, 20 Oct), the laptop lesson format",
+    "coordinator's notes: the IEC 60255 standard inverse curve stated once, footnoted, and checked against the 3/10 characteristic (2.97 s at M = 10) and the 3.84 x TMS example (TMS 0.25 gives 0.96 s); the easy method first (read the TMS 1 time off the curve, then multiply by TMS); the grading margin as a plain rule",
+    "prior lessons: none was finalised when this lesson was started; i1 and i4 were finalised and i5 was at draft 2 while it was written, and were read so as not to re-teach i5's discrimination chain, CTs and the 3 s point",
+    "research: research.json had no quote for the IEC formula's constants or for where to grade; added through research.reply.txt and sources.mjs (sources 153-156, 161, 162; i6 notes), all on pages the tools returned",
+    "validator: ok, no problems, no warnings, on every draft"
+  ],
+  "rounds": [
+    {
+      "draft": 1,
+      "faults": [
+        {"fault": "part too long for one laptop screen", "where": "explain parts 3 and 5", "finding": "Part 3 held the TMS rule, the chart slide and the IEC formula (156 words); the worked example ran to 206.", "fix": "Reordered: TMS rule and formula in one part, the chart in the next; the margin split into 'how big' and 'where to check'; six parts, each about 120 words of prose."},
+        {"fault": "skipped causal step", "where": "explain part 1", "finding": "'The same fault current flows through all three. So each one must be slower' skips why: the quickest opens and stops the current for the others.", "fix": "'The quickest opens first, and the current stops for all three. So each device must be slower than the one below it.'"},
+        {"fault": "skipped causal step", "where": "explain part 3", "finding": "'TMS slides the curve down' with no reason.", "fix": "'TMS 0.1 makes every time ten times shorter. On a log axis, ten times is one main grid line. So the curve drops one line and keeps its shape.'"},
+        {"fault": "Plain words: figure of speech", "where": "explain part 2", "finding": "'Read between the lines with care' is an idiom that reads as a pun on the grid lines.", "fix": "State the fact: 'Halfway from 100 A to 1000 A is about 316 A, not 550 A. Each half of that gap multiplies by about 3.16.'"},
+        {"fault": "Plain words: sentence over 20 words", "where": "interactive brief", "finding": "32 words.", "fix": "'The one thing you should see is the trip-time gap shrink below the margin when you lower relay B's TMS.' (20)"},
+        {"fault": "footnote on words its quote does not support", "where": "explain part 2", "finding": "[^10] (coordination studies on log-log paper) sat on 'each main grid line is ten times the last'.", "fix": "[^8] on 'Makers use log-log axes'; the ten-times definition left as plain maths."},
+        {"fault": "footnote on words its quote does not support", "where": "explain part 3 (draft 1)", "finding": "The time = TMS x TMS 1 time rule had no quote; the IEC constants had none in research.json.", "fix": "Added the IEC 60255 prose quote and the IEC standard inverse constants row to research; the rule is shown on the 3/10 point and the 3.84 x 0.25 = 0.96 s example."}
+      ]
+    },
+    {
+      "draft": 3,
+      "faults": [
+        {"fault": "false absolute", "where": "explain part 4", "finding": "'Both curves fall as the current rises, so the gap is smallest at high current' is not true of every pair.", "fix": "'...and the gap usually closes up. So grade at the biggest fault current both relays see. Then check the smaller currents too.' (the source's own two-stage rule)"},
+        {"fault": "misconception not shown failing", "where": "practice", "finding": "'Round up' given with no case of rounding down.", "fix": "Common mistakes: 'In the example above, TMS 0.1 gives 0.43 s, a gap of only 0.28 s.'"},
+        {"fault": "where-to-check not shown on the example", "where": "explain part 6", "finding": "The reason for grading at the biggest current was told, never seen.", "fix": "Step 8: 'Check a smaller fault. At 1000 A, the curves give A 0.57 s and B 2.0 s. The gap grows to 1.4 s.'"},
+        {"fault": "quote qualifier dropped", "where": "explain part 4", "finding": "The margin split's 0.10 s overtravel applies to electromechanical relays only.", "fix": "'That run-on figure is for electromechanical relays.'"},
+        {"fault": "everyday question missing", "where": "explain part 4", "finding": "Part opened on the rule.", "fix": "'How much later must the upstream relay trip?' then the rule."},
+        {"fault": "tie to what he knows", "where": "explain part 5", "finding": "Why the biggest fault is just past the downstream breaker was bare.", "fix": "'Further out, the cable's impedance cuts the current, as with Zs.'"}
+      ]
+    },
+    {
+      "draft": 6,
+      "faults": [
+        {"fault": "re-teaching an earlier lesson", "where": "explain part 1", "finding": "i5 (at draft 2) teaches that every relay on the path starts timing and the nearest finishes first; part 1 retold it at length.", "fix": "Two-sentence recap, then what grading adds: 'Grading is choosing settings that make this true at every fault current.'"},
+        {"fault": "one name for each thing", "where": "explain part 6", "finding": "Settings in line amps while i5 also uses relay amps through a CT.", "fix": "'Settings are in line amps.' in the setup; the ignores panel says a real relay sees the CT's smaller current."},
+        {"fault": "Plain words: awkward phrasing", "where": "explain part 4", "finding": "'0.1 s of run-on on electromechanical relays' (20 words, 'on on').", "fix": "'One split is breaker 0.08 s, run-on 0.1 s and safety 0.12 to 0.22 s.' and the qualifier as its own sentence."}
+      ]
+    }
+  ],
+  "remaining": "None blocking. The formula's footnote quotes the constants row of a table (the IEC form t = TMS x 0.14 / (M^0.02 - 1) itself has no prose quote); it is checked in the text against the cited 3 s at ten times setting."
+}

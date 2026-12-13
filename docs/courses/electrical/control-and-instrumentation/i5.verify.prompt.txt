@@ -1,0 +1,502 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Control systems and instrumentation
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i5 "PID control" — A PID controller acts on the error now, the error so far and how fast the error is changing. [mechanism]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i6 Tuning a loop — Ziegler-Nichols is a rule of thumb that sets the three PID gains from one simple test on the loop.
+- i7 PLCs — A PLC, a plant's programmable controller, repeats one scan: read the inputs, solve the ladder rungs in order, set the outputs.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The PID controller looks at the current value of an error (ε), the integral of the error over a time interval (∫ε) and the rate of change of the error (Δε) to determinate how much of a correction to apply."
+[R2] Control Response at Different Feedback Structures - PID — Siemens — https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures
+    "A sustained control deviation is generated at controllers with proportional action only. This effect can be eliminated by means of an integral action in the controller."
+[R3] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "In the absence of a feedforward term, the output never reaches the reference, and hence we are left with nonzero steady-state error."
+[R4] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The system becomes unstable for kp = 8."
+[R5] Control Response at Different Feedback Structures - PID — Siemens — https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures
+    "An integral action in the controller adds the control deviation as a function of the time. This means that the controller corrects the system until the control deviation is eliminated."
+[R6] CTM: PID Tutorial — https://www3.diism.unisi.it/~control/ctm/PID/PID.html
+    "An integral control (Ki) will have the effect of eliminating the steady-state error, but it may make the transient response worse."
+[R7] Control Tutorials for MATLAB and Simulink - Motor Position: PID Controller Design — University of Michigan — https://ctms.engin.umich.edu/CTMS?example=MotorPosition&section=ControlPID
+    "The integral control has reduced the steady-state error to zero, even when a step disturbance is present; that was the goal for adding the integral term."
+[R8] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The response creeps slowly toward the reference for small values of ki and converges more quickly for larger integral gains, but the system also becomes more oscillatory."
+[R9] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The steady-state error is eliminated when integral gain action is used."
+[R10] CTM: PID Tutorial — https://www3.diism.unisi.it/~control/ctm/PID/PID.html
+    "A derivative control (Kd) will have the effect of increasing the stability of the system, reducing the overshoot, and improving the transient response."
+[R11] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The system attempts to maintain a constant velocity in the presence of disturbances primarily caused by changes in the slope of a road."
+[R12] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "In our example at the beginning, the disturbance to the cruise control regulation was any hill (or valley) that may be encountered on the road the car is traveling."
+[R13] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+[R14] CONTROLLING FLOW RATE AND FLUID LEVEL BY VARIABLE FREQUENCY DRIVE UNIT 1. Introduction 1.1. Energy efficiency with motor speed control — https://journals.pan.pl/Content/107417/PDF/157.pdf
+    "With this application, the water level (PID set point) must be kept constant in the water tank, irrespectively of the amount of water that flows into the tank."
+[R15] EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley — https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf
+    "Has poor sensitivity to disturbances, i.e., it cannot compensate for disturbances that add at the input nor output of the plant"
+[R16] EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley — https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf
+    "Motor voltage speed control (input: voltage, output: speed)"
+[R17] EE C128 / ME C134 – Feedback Control Systems - Lecture – Chapter 1 – Introduction — UC Berkeley — https://bayen.berkeley.edu/sites/default/files/ee_c128_chapter_1_0.pdf
+    "Corrects for disturbances by gathering measurements, feeding measurements back through a feedback (FB) path, and comparing measurements to previous and future inputs"
+[R18] Transient Response, Stability and Steady-State Values – Control Systems — University of Kansas — https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error
+    "C(s) (1+ G (s) H (s)) = G (s)R(s)"
+[R19] Lecture 13 Feedback: static and dynamic — Stanford — https://web.stanford.edu/class/ee102/lectures/feedback.pdf
+    "is called the closed-loop system gain ( A is called open-loop system gain)"
+[R20] Transient Response, Stability and Steady-State Values – Control Systems — University of Kansas — https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error
+    "Inner loops should be solved first."
+[R21] Feedback Systems — Caltech Computing + Mathematical Sciences — http://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-principles_24Jul2020.pdf
+    "A comparison with equation (2.6) shows that negative feedback with gain k reduces the sensitivity to gain variations by a factor of k+1."
+[R22] Feedback Systems — Caltech Computing + Mathematical Sciences — http://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-principles_24Jul2020.pdf
+    "Combining these three sets of analyses, we see that negative feedback increases the range of linearity of the system, decreases the sensitivity of the system to parameter uncertainty, and attenuates load disturbances."
+[R23] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The rise time, Tr, is the amount of time required for the signal to go from 10% of its final value to 90% of its final value."
+[R24] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The overshoot, Mp, is the percentage of the final value by which the signal initially rises above the final value."
+[R25] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The settling time, Ts, is the amount of time required for the signal to stay within 5% of its final value for all future times."
+[R26] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The steady state value, yss, of a step response is the final level of the output, assuming it converges."
+[R27] 2.04A Lecture Notes – Lecture 10 — MIT OpenCourseWare — https://ocw.mit.edu/courses/2-04a-systems-and-controls-spring-2013/e1a7408acfaa5b79f0b3147e84d93bdd_MIT2_04AS13_Lecture10.pdf
+    "Unit step input: Steady-state error = unit step – output as t→∞"
+[R28] Feedback Systems: An Introduction for Scientists and Engineers — Caltech — http://www.cds.caltech.edu/~murray/books/AM05/pdf/am06-complete_16Sep06.pdf
+    "The settling time is also sometimes defined as reaching 1% or 2% of the final value (see Exercise 5)."
+[R29] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "The Bode plot describes the output response of a frequency-dependent system for a sine wave input. It is a combination of a Bode magnitude plot and Bode phase plot."
+[R30] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "A Bode magnitude plot is a graph of log magnitude against log frequency."
+[R31] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "A Bode phase plot is a graph of phase against log frequency, usually used in conjunction with the magnitude plot, to evaluate how much a frequency will be phase-shifted."
+[R32] Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials — https://www.electronics-tutorials.ws/filter/filter_2.html
+    "The Bode Plot shows the Frequency Response of the filter to be nearly flat for low frequencies and all of the input signal is passed directly to the output"
+[R33] Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials — https://www.electronics-tutorials.ws/filter/filter_2.html
+    "After this cut-off frequency point the response of the circuit decreases to zero at a slope of -20dB/ Decade or (-6dB/Octave) “roll-off”."
+[R34] Control Tutorials for MATLAB and Simulink - Introduction: Frequency Domain Methods for Controller Design — University of Michigan — https://ctms.engin.umich.edu/CTMS?example=Introduction&section=ControlFrequency
+    "The gain margin is defined as the change in open-loop gain required to make the closed-loop system unstable."
+[R35] Control Tutorials for MATLAB and Simulink - Introduction: Frequency Domain Methods for Controller Design — University of Michigan — https://ctms.engin.umich.edu/CTMS?example=Introduction&section=ControlFrequency
+    "The phase margin is defined as the change in open-loop phase shift required to make the closed-loop system unstable."
+[R36] Gain and phase margins — MIT OpenCourseWare (2.004) — https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/8c15f4312a7b9030915dfd84710aa644_lecture32.pdf
+    "A system is stable if the gain and phase margins are both positive"
+[R37] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The setpoint can be thought of as WHERE I WANT TO BE and the feedback can be thought of as WHERE I REALLY AM."
+[R38] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The difference between the setpoint and feedback is called the error (ε). The job of the controller is to eliminate the error."
+[R39] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+Notes (claims, and the sources that support them):
+- A PID controller acts on the present error, the integral of the error over time, and the rate of change of the error. [R1]
+- With proportional action only, a sustained control deviation remains; integral action removes it. [R2][R3]
+- In one worked example the proportional-only loop becomes unstable at kp = 8. [R4]
+- Integral action adds up the error over time and corrects the system until the control deviation is eliminated. [R5]
+- Integral action eliminates steady-state error, even with a step disturbance present, but may make the transient response worse and more oscillatory. [R6][R7][R8][R9]
+- Derivative action reacts to how fast the error is changing: a derivative controller increases stability, reduces overshoot and improves the transient response. [R10]
+- For cruise control the disturbance is the slope of the road, such as a hill; the controller measures the car's speed and adjusts the throttle. [R11][R12][R13]
+- A level loop on a water tank keeps the level at its set point whatever the inflow, by changing the pump speed. [R14]
+- An open-loop system has poor sensitivity to disturbances: it cannot compensate for disturbances added at the plant's input or output. A motor speed set by voltage alone is an open-loop example. [R15][R16]  (from an idea this one builds on)
+- A closed-loop system measures its output, feeds the measurement back, and corrects for disturbances; cruise control is the standard example. [R17][R13]  (from an idea this one builds on)
+- For a loop with forward block G and feedback block H, the algebra C = G(R − CH) gives C(1 + GH) = G·R, so the closed-loop transfer function is G ÷ (1 + GH). [R18][R19]  (from an idea this one builds on)
+- When reducing block diagrams, inner loops are solved first. [R20]  (from an idea this one builds on)
+- In Caltech's worked example, negative feedback with gain k reduces the sensitivity of the output to gain variations by a factor of k + 1. [R21]  (from an idea this one builds on)
+- Negative feedback also widens the range over which a system behaves linearly and reduces the effect of load disturbances. [R22]  (from an idea this one builds on)
+- A step response is described by rise time (10% to 90% of final value), overshoot (percentage above the final value), settling time (time to stay within 5% of final value) and steady-state value. [R23][R24][R25][R26]  (from an idea this one builds on)
+- Steady-state error for a step is the step minus the output as time goes to infinity; with proportional control alone and no feedforward the output never reaches the reference. [R27][R3]  (from an idea this one builds on)
+- Settling time is commonly taken as staying within 5% of the final value, but is also defined as reaching 1% or 2% of the final value. [R25][R28]  (from an idea this one builds on)
+- A Bode plot describes the output of a frequency-dependent system for a sine-wave input as two graphs: magnitude against log frequency and phase against log frequency. [R29][R30][R31]  (from an idea this one builds on)
+- A first-order low-pass filter's Bode plot is flat at low frequencies, with a gain of nearly 1, until the cutoff, after which gain falls at 20 dB per decade. [R32][R33]  (from an idea this one builds on)
+- Gain margin is the change in open-loop gain that makes the closed loop unstable, and phase margin is the change in open-loop phase shift that does so. [R34][R35]  (from an idea this one builds on)
+- A system is stable if both its gain margin and its phase margin are positive. [R36]  (from an idea this one builds on)
+- In a worked proportional-only example the loop becomes unstable at kp = 8, and without a feedforward term the output never reaches the reference. [R4][R3]  (from an idea this one builds on)
+- A control loop compares where you want to be (the setpoint) with where you are (the measured feedback). The difference is the error, and the controller's job is to remove it. [R37][R38]  (whole topic)
+- A car's cruise control is a feedback system: it measures the car's speed and adjusts the throttle to hold a constant speed against disturbances such as changes in the slope of the road. [R11][R13][R12]  (whole topic)
+- The 4–20 mA current loop is perhaps the most common analog standard in industry for sending sensor data from the field to a PLC. [R39]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i5",
+ "title": "PID control: three ways to read the error",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the gap below 1500 rpm closing when you turn up Ki.",
+  "title": "PID on the speed loop",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Next.\n\nThe picture is the same speed loop on a motor drive. The graph shows the speed against time, over 30 s. At time zero, the setpoint jumps from 0 to 1500 rpm. A dashed line marks it.\n\nThe motor and drive are the same teaching model: three equal lags in a row. Each lag is like a capacitor charging through a resistor. Its time constant is 1.1 s, chosen for the example. A steady demand gives an equal steady speed.\n\nThe controller is now a PID controller, with three sliders. Kp sets P, the push on the error now. Ki sets I, the push from the error added up over time. Kd sets D, the push against how fast the error is changing. Ki is set per second, and Kd in seconds. The error is the setpoint minus the speed. Here D works from the measured speed only. So the jump in the setpoint gives it no sudden kick. Each step shows only the sliders it needs.\n\nKp runs from 0.5 to 5 and opens on 2. Ki runs from 0 to 1 per second, and Kd from 0 to 2 s. Both open on 0.\n\nWith P alone at Kp = 2, the speed settles at 1000 rpm, 500 rpm short. At Kp = 4, it settles at 1200 rpm, but overshoots by 54%.\n\nKeep Kp at 2 and add Ki = 0.6 per second. The gap closes, and the speed settles at 1500 rpm. It peaks near 1880 rpm, a 25% overshoot, and settles in about 9 s. At Ki = 0.2 per second, it never overshoots. But it takes about 25 s to settle.\n\nAdd Kd = 1 s as well. The overshoot falls to about 12%, and the speed settles in about 6 s.",
+  "ignores": "Three equal 1.1 s lags are a teaching model, not a measured drive and motor. The drive has no limit on speed, torque or current, so nothing caps the peaks. A real drive would. There is no noise on the speed reading, so the picture cannot show D's weak spot. There is no load change on the graph. The tank and the hill are worked in the explanation instead.",
+  "numbers": [
+   {
+    "label": "Step (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Setpoint before the jump, in rpm",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Setpoint after the jump, in rpm",
+    "value": 1500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Graph's time axis, in s",
+    "value": 30,
+    "kind": "assumed"
+   },
+   {
+    "label": "Number of equal lags in the model",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Each lag's time constant, in s",
+    "value": 1.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Kp slider, lowest",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Kp slider, highest",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Kp, opening setting",
+    "value": 2,
+    "kind": "control"
+   },
+   {
+    "label": "Ki slider, lowest, per second",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Ki slider, highest, per second",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Ki, opening setting, per second",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Kd slider, lowest, in s",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Kd slider, highest, in s",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Kd, opening setting, in s",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Cruise control setting, in mph",
+    "value": 70,
+    "kind": "assumed"
+   },
+   {
+    "label": "P alone, Kp 2: final speed, in rpm",
+    "value": 1000,
+    "kind": "computed"
+   },
+   {
+    "label": "P alone, Kp 2: error left, in rpm",
+    "value": 500,
+    "kind": "computed"
+   },
+   {
+    "label": "P alone: second gain",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "P alone, Kp 4: final speed, in rpm",
+    "value": 1200,
+    "kind": "computed"
+   },
+   {
+    "label": "P alone, Kp 4: overshoot, in %",
+    "value": 54,
+    "kind": "computed"
+   },
+   {
+    "label": "Kp at which this loop becomes unstable",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "PI: Ki, per second",
+    "value": 0.6,
+    "kind": "assumed"
+   },
+   {
+    "label": "PI, Ki 0.6: final speed, in rpm",
+    "value": 1500,
+    "kind": "computed"
+   },
+   {
+    "label": "PI, Ki 0.6: peak speed, about, in rpm",
+    "value": 1880,
+    "kind": "computed"
+   },
+   {
+    "label": "PI, Ki 0.6: overshoot, in %",
+    "value": 25,
+    "kind": "computed"
+   },
+   {
+    "label": "PI, Ki 0.6: settling time, about, in s",
+    "value": 9,
+    "kind": "computed"
+   },
+   {
+    "label": "PI: small Ki, per second",
+    "value": 0.2,
+    "kind": "assumed"
+   },
+   {
+    "label": "PI, Ki 0.2: overshoot, in %",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "PI, Ki 0.2: settling time, about, in s",
+    "value": 25,
+    "kind": "computed"
+   },
+   {
+    "label": "PID: Kd, in s",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "PID, Kd 1: overshoot, about, in %",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "PID, Kd 1: settling time, about, in s",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Tank: extra pump speed needed, % of full speed",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Tank: Kp, % of full speed per metre of error",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Tank: level error with P alone, in m",
+    "value": 0.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Now you: Kp, % of full speed per metre",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Now you: level error with P alone, in m",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: conveyor setpoint, in rpm",
+    "value": 1200,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: extra drive output needed, in %",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: Kp, % of output per rpm",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice: speed error with P alone, in rpm",
+    "value": 80,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice: belt speed with P alone, in rpm",
+    "value": 1120,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A PID controller adds three pushes. One is for the error now. One is for the error built up so far. One is for how fast the error is changing.[^1]\n\n**1. Three ways to read one error**\nHow does a cruise control hold 70 mph up a long hill? It never sees the hill. It only measures the car's speed and works the throttle.[^2] The hill shows up as an error, the setpoint minus the speed.\nA [[PID controller]] reads that one error in three ways.[^1]\nP, for proportional, asks: how far off is it now?\nI, for integral, asks: how much error has built up so far?\nD, for derivative, asks: how fast is the error changing?\nThe rule to remember: output = Kp × error now + Ki × error added up + Kd × how fast the error changes.\nRead it as: three pushes, added together. Kp, Ki and Kd are the gains, the three settings you turn.\n\n**2. P: push in proportion to the error now**\nP is the gain you turned in the last lesson. Its push is Kp times the error now. A big error gives a big push. No error gives no push.\nThat is why P alone leaves an error.[^3] To keep pushing, it needs some error left. On the speed loop, with Kp = 2, the speed settles at 1000 rpm. That is 500 rpm short of 1500 rpm.[^4]\nMore Kp shrinks the error, but leaves some. It also swings more. At Kp = 4, the speed settles at 1200 rpm, but overshoots by 54%. At Kp = 8, this loop becomes unstable.[^5]\nSo with P alone, a smaller error costs bigger swings.\n\n**3. I: keep adding up the error until it is gone**\nI adds up the error over time.[^6] It keeps a running total, the way a battery meter counts amp-hours. That is [[integral action]].\nWhile any error is left, the total keeps growing, so I's push keeps growing too. It stops growing only when the error is zero. Then I holds its push steady, with no error needed. That is how I clears the error that P leaves.[^3]\nOn the speed loop, keep Kp = 2 and add Ki = 0.6 per second. Now the speed settles at 1500 rpm, with no error left.[^7]\nIntegral action can make the swing worse.[^8] By the time the error reaches zero, I has built up a big push. The lags carry the speed on past. Small Ki creeps up slowly, and bigger Ki gets there sooner but swings more.[^9] Here Ki = 0.6 overshoots by 25%. Ki = 0.2 never overshoots, but takes about 25 s to settle.\n\n**4. Worked example: the steady sag in a tank**\nSay a pump empties a tank, and a level loop holds the level by setting the pump's speed.[^10] More water starts to flow in. To keep up, the pump's speed must rise by 10% of full speed. Kp is 50% of full speed for each metre of error. These are example values.\nWith P alone, the pump runs faster only while the level sits above the setpoint. How far above? Use the triangle for push = Kp × error: push on top, Kp and error side by side.\n1. Cover the error: error = push ÷ Kp.\n2. Put in the numbers: error = 10 ÷ 50.\n3. Work it out: error = 0.2 m. So the level settles 0.2 m high.\nNow add I.\n4. While the level sits high, the running total grows. So I speeds the pump up a little more.\n5. The level falls back. P's push shrinks as I's push grows.\n6. At the setpoint, the error is zero, so the total stops growing. I now gives the whole extra 10% on its own.\nI clears the steady error, even while the extra inflow carries on.[^11]\nNow you: make Kp 100% of full speed per metre. With P alone, the level settles 10 ÷ 100 = 0.1 m high.\n\n**5. D: ease off as the error closes fast**\nD looks at how fast the error is changing.[^1] That is [[derivative action]]. As the speed races up towards the setpoint, the error shrinks fast. So D pulls the output back, and the controller eases off early. That brakes the approach, so the speed swings past less.[^12]\nD does nothing about a steady error. If the error is not changing, D gives no push.\nOn the speed loop, keep Kp = 2 and Ki = 0.6 per second, and add Kd = 1 s. The overshoot falls from 25% to about 12%. The speed settles in about 6 s, not 9 s.\nD has a weak spot. Remember the differentiator? Fast-changing noise came out large. Textbooks add that D does the same, so too much D makes the output jump about with noise.\n\n**6. What each one does to the step response**\nHere is the cruise control in one line each.\nP acts on the error now. More P gives a faster rise and less error, but more swing.\nI clears the steady sag, as on a hill.[^3] More I clears it sooner, but swings more.[^9]\nD tames the overshoot.[^12] More D gives less swing, but too much lets noise in.\nSo P is the error now, I the steady sag, and D the overshoot. Choosing the three numbers is called tuning. That is the next lesson.\nA real drive adds limits and noise, so its numbers will differ from the picture's.\n\n**P pushes on the error now, I on the error so far, and D on how fast it changes.[^1]**"
+ },
+ "analogy": {
+  "text": "Think of a cruise control set to 70 mph. On a long hill, the car slows. P opens the throttle in proportion to how slow it is now. That alone leaves the car a little slow all the way up. I notices the speed has been low for a while. It keeps opening the throttle until 70 mph comes back. D watches how fast the speed climbs back. It eases off early, so the car does not shoot past 70 mph.",
+  "breaks": "A driver sees the hill coming and presses early. The controller cannot see the hill. It acts only once the speed has started to drop. A real engine can also run out of throttle on a steep hill. No setting of P, I or D can fix that."
+ },
+ "practice": {
+  "text": "**Before you change a live controller**, agree it with whoever runs the plant. Write down the old settings first. Change one gain at a time, in small steps. Be ready to switch the loop to manual.\n- Make a small setpoint change, and watch the trend.\n- A steady gap that never closes: P alone, or too little I. Add I, or raise Ki a little.\n- A gap that closes, but very slowly: I is too weak. Raise Ki a little.\n- Big swings, or slow to settle: too much P or I. Lower one of them.\n- Still a big overshoot with P and I set well: try a little D.\n- An output that jumps about with noise: too much D. Lower Kd.\n\n**Rule of thumb:** P is the error now, I the steady sag, and D the overshoot.\n\n**Worked example:** a conveyor's speed loop holds 1200 rpm. A heavy load lands on the belt. To hold speed, the drive needs 8% more output. The controller is P only, with Kp = 0.1% of output per rpm of error. These are example values. How far does the belt slow?\n1. Use the P triangle: the push on top, with Kp and the error below.\n2. Cover the error: error = push ÷ Kp.\n3. Put in the numbers: error = 8 ÷ 0.1.\n4. Work it out: error = 80 rpm.\n5. Take it off the setpoint: 1200 − 80 = 1120 rpm. The belt runs 80 rpm slow.\n6. Add I. The running total grows while the belt is slow, until I gives the extra 8% itself. The speed comes back to 1200 rpm.\n\n**Common mistakes**\n- Turning up P to clear a steady error. It shrinks the error but leaves some, and the swings grow.\n- Turning up I to make the loop faster. It gets there sooner, but swings more.\n- Expecting D to fix a steady error. D acts only while the error is changing.\n- Adding D on a noisy measurement. The output jumps about.\n- Changing two gains at once. You cannot tell which one did what."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "practiceSkills": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Application Note - Introduction to PID Control — Yaskawa",
+   "url": "https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf",
+   "quote": "The PID controller looks at the current value of an error (ε), the integral of the error over a time interval (∫ε) and the rate of change of the error (Δε) to determinate how much of a correction to apply."
+  },
+  {
+   "n": 2,
+   "title": "Feedback Systems — Caltech Computing + Mathematical Sciences",
+   "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+   "quote": "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+  },
+  {
+   "n": 3,
+   "title": "Control Response at Different Feedback Structures - PID — Siemens",
+   "url": "https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures",
+   "quote": "A sustained control deviation is generated at controllers with proportional action only. This effect can be eliminated by means of an integral action in the controller."
+  },
+  {
+   "n": 4,
+   "title": "Feedback Systems - Caltech Computing + Mathematical Sciences",
+   "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf",
+   "quote": "In the absence of a feedforward term, the output never reaches the reference, and hence we are left with nonzero steady-state error."
+  },
+  {
+   "n": 5,
+   "title": "Feedback Systems - Caltech Computing + Mathematical Sciences",
+   "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf",
+   "quote": "The system becomes unstable for kp = 8."
+  },
+  {
+   "n": 6,
+   "title": "Control Response at Different Feedback Structures - PID — Siemens",
+   "url": "https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures",
+   "quote": "An integral action in the controller adds the control deviation as a function of the time. This means that the controller corrects the system until the control deviation is eliminated."
+  },
+  {
+   "n": 7,
+   "title": "Feedback Systems - Caltech Computing + Mathematical Sciences",
+   "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf",
+   "quote": "The steady-state error is eliminated when integral gain action is used."
+  },
+  {
+   "n": 8,
+   "title": "CTM: PID Tutorial",
+   "url": "https://www3.diism.unisi.it/~control/ctm/PID/PID.html",
+   "quote": "An integral control (Ki) will have the effect of eliminating the steady-state error, but it may make the transient response worse."
+  },
+  {
+   "n": 9,
+   "title": "Feedback Systems - Caltech Computing + Mathematical Sciences",
+   "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf",
+   "quote": "The response creeps slowly toward the reference for small values of ki and converges more quickly for larger integral gains, but the system also becomes more oscillatory."
+  },
+  {
+   "n": 10,
+   "title": "CONTROLLING FLOW RATE AND FLUID LEVEL BY VARIABLE FREQUENCY DRIVE UNIT 1. Introduction 1.1. Energy efficiency with motor speed control",
+   "url": "https://journals.pan.pl/Content/107417/PDF/157.pdf",
+   "quote": "With this application, the water level (PID set point) must be kept constant in the water tank, irrespectively of the amount of water that flows into the tank."
+  },
+  {
+   "n": 11,
+   "title": "Control Tutorials for MATLAB and Simulink - Motor Position: PID Controller Design — University of Michigan",
+   "url": "https://ctms.engin.umich.edu/CTMS?example=MotorPosition&section=ControlPID",
+   "quote": "The integral control has reduced the steady-state error to zero, even when a step disturbance is present; that was the goal for adding the integral term."
+  },
+  {
+   "n": 12,
+   "title": "CTM: PID Tutorial",
+   "url": "https://www3.diism.unisi.it/~control/ctm/PID/PID.html",
+   "quote": "A derivative control (Kd) will have the effect of increasing the stability of the system, reducing the overshoot, and improving the transient response."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

@@ -1,0 +1,76 @@
+{
+  "scores": {
+    "ideaLands": 4,
+    "whyComplete": 4,
+    "canvasShowsCause": 5,
+    "tradeComparisonHonest": 4,
+    "nothingInvented": 4,
+    "readsAsPleasure": 4,
+    "brokenDownClaudeWay": 4,
+    "blueprint": 4,
+    "plainWords": 4
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card step 7",
+      "problem": "The rule sentence states the method wrongly. 'Now add the three small dets, with the signs plus, minus, plus' leaves out that each small det is first multiplied by its top-row number. Then line 1 suddenly shows 6 × 75, (−3) × (−40) and (−2) × 35. A tired reader following the sentence would add 75, −40 and 35.",
+      "fix": "text, first paragraph: 'Now multiply each small det by its top-row number. Then add them, with the signs plus, minus, plus. With the 5 Ω link the small dets are 75, −40 and 35.' Keep the numbered lines as they are."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 1",
+      "problem": "The loop rule is split across two sentences. 'The EMF equals the mesh's own current times all its ohms.' is false on its own, and the next sentence corrects it.",
+      "fix": "Replace those two sentences with: 'The rule: EMF = your current × all your mesh's ohms, minus each neighbour's current × the ohms you share.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 3",
+      "problem": "'Keep I₁, I₂ and I₃ in the same order in every row' uses 'row' before the grid exists. At this point there are only equations.",
+      "fix": "'Keep I₁, I₂ and I₃ in the same order in every equation.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 5",
+      "problem": "The determinant arrives with no purpose given. He has just been told the calculator does the job, and nothing says why he now needs one number from a grid.",
+      "fix": "After the first sentence, add: 'You need it to check the calculator by hand, with Cramer's rule.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 6",
+      "problem": "While the question is open, the band under the drawing already shows the crossed-out 2 by 2 and the whole sum: '(−3) × 10 − (−5) × (−2) = ?'. The cross-out he is asked to do is done for him, leaving only the arithmetic.",
+      "fix": "In canvas/mesh.js, while ask is 'minor', show only 'cross out row 1, column 2' and the ringed numbers in the band. Show the written sum once he has answered. Or accept it as a scaffold, since the slips only test the signs."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 8",
+      "problem": "In 'The zeros under the 24 make the other two small dets 0', the reason is compressed. It skips expanding along the top row, and that the other two small grids each keep a column of zeros.",
+      "fix": "'2. Expand along the top row. The other two small grids each keep a column of zeros, so they come to 0. So det = 24 × 75 = 1800.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 10",
+      "problem": "The direction 'from load B to load C' is asserted without its reason: along the link, I₂ runs B to C and I₃ runs back. The 9 V and 8 V appear with no working on the card. The first paragraph's last sentence is 21 words.",
+      "fix": "text: 'Which way does the link's current flow? Along the link, I₂ runs from B to C and I₃ runs back. So it carries the difference: I₂ − I₃ = 4 − 3 = 1 A, from B to C.\\n\\nCheck it with volts. The terminals sit at 24 − 7 × 1 = 17 V. Load B gets 17 − 4 × 2 = 9 V. Load C gets 17 − 3 × 3 = 8 V. So 1 V drives 1 A through the 1 Ω link. It agrees.' (the card is 377 px tall, so there is room)"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 11",
+      "problem": "The '6.92 A' option's why says adding I₂ and I₃ 'gives the supply's current'. That is true only in this network, because meshes 2 and 3 add up to it. Read as a rule, it is false.",
+      "fix": "why: 'That adds I₂ and I₃. In this network that happens to equal the supply's current. In the shared link the two mesh currents run opposite ways. So take one from the other: 3.69 − 3.23.'"
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 1",
+      "problem": "'Then use the rule you know: EMF your way = your current × the whole mesh's ohms − each neighbour's current × the ohms you share.' The sentence is 26 words, and 'EMF your way' is cryptic.",
+      "fix": "'Then use the rule you know. Take your current times all your mesh's ohms. Take away each neighbour's current times the ohms you share. That equals the EMF pushing round your mesh.'"
+    },
+    {
+      "severity": "polish",
+      "where": "explain part 6",
+      "problem": "The closing line before the summary is forced and vague: 'A drive's lumpy current shares out through networks too, and grids like this keep those sums in order.' It is an electrical link the lesson never shows.",
+      "fix": "Delete the sentence. Or say plainly: 'Any network with three or more meshes, DC or AC, is solved the same way.'"
+    }
+  ],
+  "summary": "The lesson does what Dan asked. The simplest tool comes first: the calculator's EQN mode solves the grid in step 4. There is no elimination anywhere. Determinants and Cramer's rule follow as the hand method, and the step 9 footnote says EQN mode gives the same I₃. The three-mesh DC network is honest about its tidy example values. The canvas rings the four places the link changes, crosses out rows and swaps columns, so it shows the cause. Every figure checks: det 120 and 260, small dets 35, −20, 15 and 75, −40, 35, Cramer's 840, 480 and 360 and 1800 and 840, currents 7, 4, 3 A and 6.92, 3.69, 3.23 A, the link's 1 A and 0.46 A, the 17, 9 and 8 V check, the 'now you' det 155 and 0.77 A, and the practice tab's 48 V network. The two-supply grid (6, −4 over −4, 8, det 32, I_A 4 A) matches Module 6's lesson. One blocking point: step 7's rule sentence leaves out 'multiply each small det by its top-row number'. Polish: the step 1 rule wording, the purpose of the det, the step 6 band doing the cross-out, the compressed zeros sentence, and the link-direction reason. All cards are within 650 px; the tallest is step 11 at 627 px after Why?. 'card step N' means 'Step N of 11' on screen."
+}

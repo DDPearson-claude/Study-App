@@ -1,0 +1,803 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:51:47.358Z",
+ "startedAt": "2026-12-12T23:51:47.358Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i1",
+  "title": "Op-amps",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the output moving until both inputs match, when you change a resistor.",
+   "title": "Feedback holds the inputs equal",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "An op-amp, drawn as a triangle pointing right. Its minus input is at the top left and its plus input at the bottom left. Its output is the point on the right. Each of these three points shows its voltage in a small display. R_f, the feedback resistor, runs along the top from the output back to the minus input. From the golden-rules step on, arrows on the wires show the current, each labelled in mA. A small 0 mA at each input pin shows rule 1: no current goes in.\n\nFirst the op-amp is wired as a non-inverting amplifier. The input, V_in, goes to the plus input. R_1 runs from the minus input down to 0 V. With V_in at 0.5 V, R_1 at 10 kΩ and R_f at 90 kΩ, the minus input reads 0.5 V, the same as the plus input. That is rule 2 at work. The output reads 5 V.\n\nWhy 5 V? R_1 is 10 kΩ of the 100 kΩ divider, a tenth. So the minus input gets a tenth of the output. A tenth of 5 V is 0.5 V, which matches the plus input.\n\nSliders set R_f from 0 to 190 kΩ in 10 kΩ steps, R_1 from 10 to 100 kΩ in 10 kΩ steps, and V_in from 0 to 1 V in 0.05 V steps. A gain readout shows the gain with its sign, 1 + R_f ÷ R_1 here. At 190 kΩ the gain is +20 and the output reads 10 V. At 0 Ω, R_f is drawn as a plain wire and the gain is 1: a buffer.\n\nThen the circuit becomes an inverting amplifier. V_in goes in through R_1, and the plus input goes to 0 V. The minus input reads 0 V and is labelled virtual earth. With 0.5 V in, R_1 at 10 kΩ and R_f at 100 kΩ, the same 0.05 mA flows through R_1 and on through R_f, so the two arrows match. The output reads −5 V, and the gain readout −10. While a value is asked, it shows as ?.\n\nA ratio step starts with both resistors at 10 kΩ, a gain of 2 and 1 V out. Set both to 100 kΩ and the arrows shrink to a tenth, but the gain stays 2.\n\nThe last steps show three more circuits, each with example values. A differential amplifier takes 5 V and 5.05 V, with 10 kΩ and 100 kΩ in each pair. It boosts their 0.05 V difference 10 times, so it gives 0.5 V. Both its inputs sit at 4.59 V. An integrator swaps R_f for a 10 µF capacitor, with 100 kΩ in front. A graph under it plots input and output against time. With 1 V in, the output falls 1 V each second. At −15 V it stops, at the example supply. Then the supply pins appear, the output turns red with the words supply limit, and the minus input drifts off 0 V. A summing amplifier takes 0.5 V and 0.3 V, each through 10 kΩ, into R_f of 10 kΩ. Arrows of 0.05 mA and 0.03 mA join at the virtual earth, and 0.08 mA flows on through R_f. The output reads −0.8 V.",
+   "ignores": "This is an ideal op-amp. No current at all enters its inputs, and they sit at exactly the same voltage. A real chip takes a tiny input current and leaves a tiny gap. For the amplifiers here, both are too small to see. The output here changes the moment you move a slider. A real op-amp takes a short time, and it boosts fast signals less. The supply is an example of +15 V and −15 V. Its pins are drawn only when the output reaches it, and only the integrator does. The resistors and the capacitor are exact, and the wires have no resistance.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Input voltage V_in, in volts",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "R_1, in kilohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "R_f in the non-inverting amplifier, opening setting, in kilohms",
+     "value": 90,
+     "kind": "control"
+    },
+    {
+     "label": "R_f slider, lowest, in kilohms",
+     "value": 0,
+     "kind": "assumed"
+    },
+    {
+     "label": "R_f slider, highest, in kilohms",
+     "value": 190,
+     "kind": "assumed"
+    },
+    {
+     "label": "R_f slider step, in kilohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Whole divider, R_f plus R_1, in kilohms",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "R_1's share of the divider",
+     "value": "a tenth",
+     "kind": "computed"
+    },
+    {
+     "label": "Minus input voltage, in volts",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Non-inverting output, in volts",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Non-inverting gain",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Now-you R_f, non-inverting, in kilohms",
+     "value": 40,
+     "kind": "control"
+    },
+    {
+     "label": "Now-you gain, non-inverting",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Now-you output, non-inverting, in volts",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Gain with R_f at 190 kilohms",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Output with R_f at 190 kilohms, in volts",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Buffer gain, with R_f at 0 ohms",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "R_f in the inverting amplifier, in kilohms",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Virtual earth voltage, in volts",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Current through R_1 and R_f, in milliamps",
+     "value": 0.05,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage across R_f, in volts",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Inverting output, in volts",
+     "value": -5,
+     "kind": "computed"
+    },
+    {
+     "label": "Inverting gain",
+     "value": -10,
+     "kind": "computed"
+    },
+    {
+     "label": "Now-you input, inverting, in volts",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now-you R_f, inverting, in kilohms",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now-you gain, inverting",
+     "value": -2,
+     "kind": "computed"
+    },
+    {
+     "label": "Now-you output, inverting, in volts",
+     "value": -2,
+     "kind": "computed"
+    },
+    {
+     "label": "Ratio step: both resistors, first, in kilohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ratio step: both resistors, second, in kilohms",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ratio step: gain both times",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Ratio step: output both times, in volts",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: sensor's top output, in volts",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: drive input's top, in volts",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: gain needed",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: R_f over R_1",
+     "value": 19,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: R_1, in kilohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice: R_f, in kilohms",
+     "value": 190,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: R_1 slider, lowest, in kilohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: R_1 slider, highest, in kilohms",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: V_in slider, lowest, in volts",
+     "value": 0,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: V_in slider, highest, in volts",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: V_in slider step, in volts",
+     "value": 0.05,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: example supply, each way, in volts",
+     "value": 15,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: predict step, input, in volts",
+     "value": 0.3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: predict step, R_f, in kilohms",
+     "value": 140,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: predict step, output, in volts",
+     "value": 4.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: predict step, minus input, in volts",
+     "value": 0.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: non-inverting now-you, R_1, in kilohms",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: non-inverting now-you, R_f, in kilohms",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: non-inverting now-you, input, in volts",
+     "value": 0.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: non-inverting now-you, gain",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: non-inverting now-you, output, in volts",
+     "value": 2.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: inverting now-you, input, in volts",
+     "value": 0.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: inverting now-you, R_f, in kilohms",
+     "value": 150,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: inverting now-you, gain",
+     "value": -15,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: inverting now-you, output, in volts",
+     "value": -3,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: doubling step, R_f before, in kilohms",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: doubling step, R_1 before, in kilohms",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: doubling step, R_f after, in kilohms",
+     "value": 120,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: doubling step, R_1 after, in kilohms",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: doubling step, gain both times",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: doubling step, input, in volts",
+     "value": 0.25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: doubling step, output, in volts",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: differential, first input, in volts",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: differential, second input, in volts",
+     "value": 5.05,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: differential, R_1, in kilohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: differential, R_f, in kilohms",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: differential, gain",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: differential, output, in volts",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: differential, both inputs, about, in volts",
+     "value": 4.59,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: integrator, resistor, in kilohms",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: integrator, capacitor, in microfarads",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: integrator, input, in volts",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: integrator, fall each second, in volts",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: integrator, where it stops, in volts",
+     "value": -15,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: summing, first input, in volts",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: summing, second input, in volts",
+     "value": 0.3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: summing, each input resistor and R_f, in kilohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card: summing, first current, in milliamps",
+     "value": 0.05,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: summing, second current, in milliamps",
+     "value": 0.03,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: summing, current through R_f, in milliamps",
+     "value": 0.08,
+     "kind": "computed"
+    },
+    {
+     "label": "Card: summing, output, in volts",
+     "value": -0.8,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "An op-amp is a small chip that boosts the difference between two voltages. Feed part of its output back to its minus input, and it holds its two inputs equal. Then the ratio of two resistors sets how much it boosts a signal.\n\n**1. What an op-amp does**\nWhat does an op-amp actually do? Its full name is operational amplifier. It is a chip with two inputs, marked plus and minus, and one output. It boosts the difference between its two inputs.\nThat boost is huge. So on its own, even a tiny difference sends the output as far as it can go.\nSo you wire part of the output back to the minus input. Say the plus input sits a little above the minus input. The chip boosts that difference, so the output rises. The rising output lifts the minus input, so the difference shrinks. The output stops moving once the difference is almost nothing.[^1]\nFeeding the output back so it shrinks the difference is called [[negative feedback]].\n\n**2. The two golden rules**\nTwo rules are all you need to work out the circuits below. Remember them.\nRule 1: no current flows into either input.[^2]\nRule 2: the output does whatever makes the two inputs equal.[^3]\nIn symbols, rule 2 is V+ = V−. Read it as: the plus input's voltage equals the minus input's voltage.\nRule 2 needs negative feedback. Rule 1 holds either way.\nThese rules describe an ideal op-amp, a teaching model. A real chip takes a tiny input current and leaves a tiny difference. For the amplifiers here, both are small enough to ignore.\n\n**3. Making a signal bigger: the non-inverting amplifier**\nHow do you make a small voltage bigger, the same way up? Feed it into the plus input. R_f, the feedback resistor, runs from the output to the minus input. R_1 runs on from the minus input to 0 V.\nSay the input, V_in, is 0.5 V, with R_f at 90 kΩ and R_1 at 10 kΩ.\n1. Use rule 2: the minus input sits at 0.5 V too.[^4]\n2. Use rule 1: no current leaves at the minus input. So R_f and R_1 are a plain divider across the output.[^5]\n3. Find R_1's share: 10 kΩ out of 100 kΩ is a tenth. So the minus input gets a tenth of the output.\n4. Scale up: a tenth of the output is 0.5 V, so the output is 5 V.\nThe gain is how many times bigger the output is. The rule to remember: gain = 1 + R_f ÷ R_1. Read it as: one plus R_f divided by R_1. Here, 1 + 90 ÷ 10 = 10.\nNow you: make R_f 40 kΩ. You should get 2.5 V out.\n\n**4. Bigger and flipped: the inverting amplifier**\nWhat if the input goes in through R_1, and the plus input goes to 0 V? Rule 2 holds the minus input at 0 V too. It sits at 0 V, yet no current flows into it.[^6] That point is a [[virtual earth]].\nSay V_in is 0.5 V, R_1 is 10 kΩ and R_f is 100 kΩ.\n1. Find the current in R_1. It has 0.5 V across it, from the input down to the virtual earth. Cover I on the VIR triangle: I = 0.5 V ÷ 10 kΩ = 0.05 mA.\n2. Send it all on through R_f, by rule 1.[^7] Cover V: V = 0.05 mA × 100 kΩ = 5 V.\n3. Find the output. Current flows from higher voltage to lower. It flows from the virtual earth, at 0 V, through R_f to the output. So the output sits 5 V below 0 V: −5 V.\nThe rule to remember: gain = −R_f ÷ R_1. Read it as: minus R_f divided by R_1. Here, −100 ÷ 10 = −10. The minus sign means the output is flipped, opposite in sign to the input.[^8]\nNow you: put in 1 V, with R_f at 20 kΩ. You should get −2 V out.\n\n**5. Ratio, not size, and the buffer**\nDo bigger resistors give more gain? No. Only their ratio counts.[^9]\nWith R_f and R_1 both 10 kΩ, the non-inverting gain is 1 + 1 = 2. Make them both 100 kΩ and it is still 2.[^10] Bigger resistors carry less current. But the divider still shares the voltage in the same proportion.\nA non-inverting gain never falls below 1.[^11] Make R_f a plain wire, 0 Ω, and the gain is 1 + 0 = 1. The output then copies the input. That circuit is called a buffer.\nA buffer takes no current from what feeds it, yet it can drive a load.[^12] A load on a divider pulls its output down. A buffer between them stops that.\n\n**6. Four more circuits, in words**\nThe same two rules run four more circuits.\nA summing amplifier feeds several inputs into the virtual earth, each through its own resistor.[^13] By rule 1, their currents all flow on through R_f. So the output adds the inputs, flipped. A smaller input resistor gives that input more weight.[^14]\nA [[differential amplifier]] boosts the difference between two inputs.[^15] So it can pick a small sensor signal off a large voltage both wires share.[^16]\nAn integrator swaps R_f for a capacitor. A steady input pushes a steady current into it, so its voltage climbs steadily. One side sits at the virtual earth, so the output falls steadily. The longer the input lasts, the further the output falls. So the output adds up the input over time, flipped.[^17] A differentiator puts the capacitor in place of R_1. It passes current only while the input changes. So the output follows how fast the input changes, again flipped.[^18] Noise changes fast, so it comes out large.[^19]\n\nNegative feedback is also how a cruise control holds its speed. It measures its speed and corrects any difference from the setting.[^20]\n\n**With negative feedback, an op-amp holds its two inputs equal, so the ratio of two resistors sets the gain.[^21]**"
+  },
+  "analogy": {
+   "text": "Think of a pinch bar on a pivot, with arms of 10 cm and 100 cm. Push the short end down 1 cm. The long end rises 10 cm. How far it rises depends only on the ratio of the arms. A bar ten times longer, with the same ratio, moves just the same. The inverting amplifier works like this. The virtual earth is the pivot, and R_1 and R_f are the arms. The output moves the opposite way to the input.",
+   "breaks": "Your push supplies the work that lifts the far end of the bar. In the amplifier, the output's power comes from the chip's own supply. The input only sets where the output goes. And a real pivot is a fixed pin. The virtual earth stays at 0 V only because the output keeps correcting it. That holds only while the output stays inside its supply."
+  },
+  "practice": {
+   "text": "- Check for negative feedback: a path from the output back to the minus input. Without it, rule 2 does not hold.\n- Use rule 2: the minus input sits at the plus input's voltage.\n- Use rule 1: no current enters either input. So the resistors meeting at the minus input carry the same current.\n- Find that current with the VIR triangle, or the share with the divider rule.\n- Find the output, then check its sign.\n- Check the output is inside the chip's supply.\n\n**Rules of thumb:** Non-inverting: gain = 1 + R_f ÷ R_1, and never below 1.[^11] Inverting: gain = −R_f ÷ R_1, and the output is flipped.[^8] Only the ratio of the resistors counts.[^9] The output cannot go past the chip's supply voltages.\n\n**Worked example:** say a sensor gives 0 to 0.5 V. A drive's speed input wants 0 to 10 V. You choose a non-inverting amplifier, so the signal stays the same way up.\n1. Find the gain: 10 V ÷ 0.5 V = 20.\n2. Take away the 1: R_f ÷ R_1 = 20 − 1 = 19.\n3. Pick R_1 = 10 kΩ.\n4. Scale up: R_f = 19 × 10 kΩ = 190 kΩ.\n5. Check: 1 + 190 ÷ 10 = 20, and 20 × 0.5 V = 10 V.\n\n**Common mistakes**\n- Forgetting the 1. With 90 kΩ and 10 kΩ, the non-inverting gain is 10, not 9.\n- Dropping the minus sign. An inverting amplifier flips the signal.\n- Thinking bigger resistors give more gain. Only their ratio counts.\n- Using rule 2 with no feedback path. Without feedback the inputs are not held equal.\n- Asking for more than the supply. The output stops at its limit, however big the gain."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-opamp"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/sboa092b/sboa092b.pdf",
+    "quote": "When the amplifier output is fed back to the inverting input, the output voltage will always take on the value required to drive the signal between the inputs toward zero."
+   },
+   {
+    "n": 2,
+    "title": "Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/sboa092b/sboa092b.pdf",
+    "quote": "No current flows into either input terminal of the ideal operational amplifier."
+   },
+   {
+    "n": 3,
+    "title": "Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/sboa092b/sboa092b.pdf",
+    "quote": "When negative feedback is applied around the ideal operational amplifier, the differential input voltage approaches zero."
+   },
+   {
+    "n": 4,
+    "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+    "quote": "The op amp output drives current into RF until the negative input is at the voltage, VIN. This action causes VIN to appear across RG."
+   },
+   {
+    "n": 5,
+    "title": "Handbook of Operational Amplifier Applications (Rev. B) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/sboa092b/sboa092b.pdf",
+    "quote": "Since no current flows into the inverting input, RO and RI form a simple voltage divider (figure 16)."
+   },
+   {
+    "n": 6,
+    "title": "Microsoft Word - op-amps1.doc — MIT OpenCourseWare (6.071J)",
+    "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/e7b81789ae20fd3cac8c1855359b3e10_22_op_amps1.pdf",
+    "quote": "It simply implies that the inverting terminal is at ground potential (zero volts) but it does not provide a current path to ground."
+   },
+   {
+    "n": 7,
+    "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+    "quote": "The current flow in the input leads is assumed to be zero, hence the current flowing through RG equals the current flowing through RF."
+   },
+   {
+    "n": 8,
+    "title": "6.200 Notes: Ideal Op-Amp Circuits — MIT",
+    "url": "https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf",
+    "quote": "One of the most common and useful op-amp circuits is the inverting amplifier. This circuit has negative gain, meaning the output voltage has opposite sign to the input."
+   },
+   {
+    "n": 9,
+    "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+    "quote": "The impedance level does not set the gain; the ratio of RF/RG does."
+   },
+   {
+    "n": 10,
+    "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+    "quote": "If RF = 10K and RG = 10K the gain is two as shown in equation 2, and if RF = 100K and RG = 100K the gain is still two."
+   },
+   {
+    "n": 11,
+    "title": "Non-inverting Operational Amplifier Circuit Configuration — Electronics Tutorials",
+    "url": "https://www.electronics-tutorials.ws/opamp/opamp_3.html",
+    "quote": "We can see from the equation above, that the overall closed-loop gain of a non-inverting amplifier will always be greater but never less than one (unity)."
+   },
+   {
+    "n": 12,
+    "title": "[PDF] 2.004 Dynamics and Control II - MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/5d1ec7c7f9c99fa7a5c3e8e3693b6497_lecture_12.pdf",
+    "quote": "The unity gain amplifier is used as a buffer to minimize loading on a circuit, because it has a very high input impedance (draws no current) yet provides a low output resistance output."
+   },
+   {
+    "n": 13,
+    "title": "6.200 Notes: Ideal Op-Amp Circuits — MIT",
+    "url": "https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf",
+    "quote": "However, adding two voltages referenced to ground is a bit trickier. To accomplish this, we can use an op-amp."
+   },
+   {
+    "n": 14,
+    "title": "6.200 Notes: Ideal Op-Amp Circuits — MIT",
+    "url": "https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf",
+    "quote": "If we wish to pre-weight any of the inputs, we can adjust their resistor values down (to increase the weight) or up (to decrease the weight)."
+   },
+   {
+    "n": 15,
+    "title": "[PDF] 2.004 Dynamics and Control II - MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/5d1ec7c7f9c99fa7a5c3e8e3693b6497_lecture_12.pdf",
+    "quote": "A differential amplifier produces an output that is proportional to the difference between two inputs."
+   },
+   {
+    "n": 16,
+    "title": "6.200 Notes: Ideal Op-Amp Circuits — MIT",
+    "url": "https://circuits.mit.edu/_static/S23/handouts/lec06b/lecture06b.pdf",
+    "quote": "Often, one finds oneself trying to find the difference between two signals. This comes up when, for example, a small sensor is picking up a signal but in the background some large noise signal is affecting the overall system."
+   },
+   {
+    "n": 17,
+    "title": "Operational Amplifier Circuits — MIT OpenCourseWare (6.071J)",
+    "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf",
+    "quote": "The output voltage is thus the integral of the input."
+   },
+   {
+    "n": 18,
+    "title": "Operational Amplifier Circuits — MIT OpenCourseWare (6.071J)",
+    "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf",
+    "quote": "The output is thus proportional to the derivative of the input."
+   },
+   {
+    "n": 19,
+    "title": "Operational Amplifier Circuits — MIT OpenCourseWare (6.071J)",
+    "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/5bc88e4af14bc9c72e63f48cd2a44613_23_op_amps2.pdf",
+    "quote": "As the integrator is sensitive to DC drifts, the differentiator is sensitive to high frequency noise."
+   },
+   {
+    "n": 20,
+    "title": "Feedback Systems — Caltech Computing + Mathematical Sciences",
+    "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+    "quote": "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+   },
+   {
+    "n": 21,
+    "title": "Understanding Basic Analog – Ideal Op Amps (Rev. B) — Texas Instruments",
+    "url": "https://www.ti.com/lit/an/slaa068b/slaa068b.pdf?ref_url=https%253A%252F%252Fwww.google.com%252F&ts=1795455765600",
+    "quote": "Notice that the gain is only a function of the feedback and gain resistors, so the feedback has accomplished its function of making the gain independent of the op amp parameters."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: opamp -->\n<style>\n/* The op-amp bench's drawing roles: every colour is a kit role, so dark mode follows. Teal for small labels and the\n   current arrows, navy for the output trace, red only for the supply limit, amber for the asked tag. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tz { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 600; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .pm { font-size: 22px; font-weight: 700; fill: var(--k-ink); }\n#scene .rd { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .rdw { font-size: 17px; font-weight: 700; fill: var(--k-warn); }\n#scene .q { font-size: 22px; font-weight: 800; fill: var(--k-ink); }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .plate { stroke: var(--k-ink); stroke-linecap: butt; }\n#scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .oa { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.6; stroke-linejoin: round; }\n#scene .node { fill: var(--k-ink); }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .disp.warn { stroke: var(--k-warn); stroke-width: 2.2; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n#scene .arr { fill: var(--k-accent); }\n#scene .gbox { fill: none; stroke: var(--k-line); stroke-width: 1.5; }\n#scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .tin { fill: none; stroke: var(--k-accent); stroke-width: 2.4; stroke-linejoin: round; }\n#scene .tout { fill: none; stroke: var(--k-accent2); stroke-width: 2.8; stroke-linejoin: round; }\n#scene .cur { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The op-amp bench: Module 14's canvas for lesson i1 (op-amps) =====\n   An ideal op-amp drawn as a triangle pointing right: its minus input at the top left, its plus input at the bottom left,\n   its output at the tip. Each of the three points shows its voltage in a small display. R_f, the feedback resistor, runs\n   along the top from the output back to the minus input. Teal arrows on the wires show the current, sized by how much\n   flows, each labelled in mA; a small \"0 mA\" at each input pin shows rule 1 (no current goes in). With negative feedback\n   the output moves until the two inputs read the same (rule 2), unless it reaches the supply limit: then it stops there,\n   the supply pins and their voltages appear, the output display and a \"supply limit\" label turn red, and the minus input\n   no longer matches the plus input. The integrator and differentiator add a trace of input and output against time.\n   Fixes after review (12 Dec): in the non-inverting drawing the V_in label sits below its terminal, so R1's earth and\n   its mA label no longer stack on top of it.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file). A kit slider's range is fixed when it is made:\n     Rf: {min, max, step, value}    the R_f slider in kΩ (default 0 to 190 in 10 kΩ steps, opening on 90)\n     R1: {min, max, step, value}    the R_1 slider in kΩ (default 10 to 100 in 10 kΩ steps, opening on 10)\n     Vin: {min, max, step, value}   the input slider in V (default 0 to 1 V in 0.05 V steps, opening on 0.5)\n     supply   the chip's supply in V, either way (default 15: +15 V and −15 V, an example value the card names as one).\n              The output can never go past it.\n     sum: {V1, V2, R1, R2, Rf}      the summing amplifier (default 0.5 V and 0.3 V in through 10 kΩ each, R_f 10 kΩ:\n                                    out −0.8 V; the 0.05 mA and 0.03 mA join into 0.08 mA through R_f)\n     diff: {V1, V2, R1, Rf}         the differential amplifier (default 5 V and 5.05 V, R_1 10 kΩ, R_f 100 kΩ, both\n                                    pairs: out = R_f ÷ R_1 × (V2 − V1) = 10 × 0.05 = 0.5 V; both inputs at 4.59 V)\n     cap: {R, C}                    the integrator's and differentiator's resistor in kΩ and capacitor in µF\n                                    (default 100 kΩ and 10 µF: RC = 1 s)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     circuit    'noninv' (default: V_in on the plus input; R_1 from the minus input to 0 V; R_f from the output back to\n                the minus input. Gain = 1 + R_f ÷ R_1. At R_f = 0 the resistor is drawn as a plain wire: a buffer) |\n                'inv' (V_in through R_1 into the minus input; the plus input to 0 V; gain = −R_f ÷ R_1) |\n                'buffer' (the output wired straight back to the minus input, no R_1: gain 1) |\n                'summing' (two inputs, each through its own resistor, join at the virtual earth: out = −R_f × (V1 ÷ R1\n                + V2 ÷ R2)) | 'diff' (V1 through R_1 to the minus input, V2 through R_1 to the plus input with R_f from\n                there to 0 V: out = R_f ÷ R_1 × (V2 − V1)) |\n                'integrator' (R_f swapped for a capacitor: a steady input pushes a steady current into it, so the output\n                creeps down steadily, −V_in ÷ RC volts a second, until it stops at the supply limit) |\n                'differentiator' (the capacitor at the input, R in the feedback: the input ramps up, holds, ramps down\n                and holds, every 8 s; the output is −RC × how fast the input changes, so it sits at −0.5 V on the way up,\n                0 V on the holds, +0.5 V on the way down)\n     Rf, R1, Vin   the sliders on entering the step, in kΩ, kΩ and V (left out: kept as they were). V_in may be minus.\n     controls   what Dan may use, two sliders at most: any of 'Rf', 'R1', 'Vin', 'circuit' (a choice: Non-inverting |\n                Inverting), 'noise' (a toggle: noise on the differentiator's input), 'reset' (a button that empties the\n                integrator's capacitor and starts the clock again) (default ['Rf']). A slider the open question needs is\n                hidden until it is answered.\n     currents   false: no current arrows or mA labels (default true)\n     rule1      false: no \"0 mA\" tags at the input pins (default true)\n     ve         true: the minus input is tagged \"virtual earth\" (default true for 'inv', 'summing' and 'integrator')\n     rails      true: the supply pins drawn with their voltages (default false; they show anyway while the output sits at\n                the supply limit)\n     noise      true: the noise toggle starts on (the differentiator's input gets a small fast wiggle, 0.01 V at 5 Hz, and\n                the output a large one, RC × 2π × 5 × 0.01 = 0.31 V)\n     t          the integrator's or differentiator's clock on entering the step, in s (default 0; the clock then runs).\n                While a question is open the clock holds at t.\n     readouts   the card's readouts: 'gain' (the closed-loop gain, from the rule shown: 1 + R_f ÷ R_1 or −R_f ÷ R_1)\n                (default none). Every voltage and current has its home on the canvas.\n     ask        what the open question asks; its place shows \"?\" and nothing else gives it away:\n                'Vout' (the output display; the mA labels and the trace's output hide too) | 'Vminus' | 'Vplus' |\n                'I' (every mA label; the output display hides too) | 'gain' (its readout, and the output display)\n*/\nconst CANVAS = (function () {\n  var IREF = 0.05;   // mA: the current that draws a full-size arrow (the lessons' 0.05 mA)\n  var DPER = 8;      // the differentiator's input repeats every 8 s: up for 2 s, hold 2 s, down 2 s, hold 2 s\n  var cfg, card, svg, last = null, anim = null, crop = null, cookey = '';\n  var C = {}, RO = {};\n  var clock = { t: 0 };\n\n  function deep(a, b) { var o = {}; Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b || {}).forEach(function (k) { if (b[k] != null) o[k] = b[k]; }); return o; }\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function quiet() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('k-testing'); }\n  function neg(s) { return String(s).replace('-', '−'); }\n  function v2(v) { return neg((Math.abs(v) < 0.005 ? 0 : v).toFixed(2)) + ' V'; }\n  function mA(v) { var a = Math.abs(v); return a < 1e-9 ? '0 mA' : neg(String(+a.toPrecision(2))) + ' mA'; }\n  function kohm(v) { return v === 0 ? '0 Ω' : String(+(+v).toPrecision(3)) + ' kΩ'; }\n  function g3(v) { return neg(String(+(+v).toPrecision(3))); }\n\n  // ---- the model: an ideal op-amp whose output cannot pass the supply ----\n  function clampV(v) { return K.clamp(v, -cfg.supply, cfg.supply); }\n  function circuitOf(p) { var s = S(); return s.circuit === 'noninv' || s.circuit === 'inv' ? p.circuit : (s.circuit || p.circuit || 'noninv'); }\n  // Node voltages and currents for the steady circuits (mA, with kΩ and V). For the two with a capacitor, at time t.\n  function solve(p, ckt, t) {\n    var Rf = +p.Rf, R1 = +p.R1, Vin = +p.Vin, o = { Vp: 0, Vm: 0, Vout: 0, I1: 0, I2: 0, If: 0, gain: 0, lim: false, Vin: Vin };\n    if (ckt === 'noninv' || ckt === 'buffer') {\n      var gain = ckt === 'buffer' ? 1 : 1 + Rf / R1, ideal = Vin * gain;\n      o.gain = gain; o.Vp = Vin; o.Vout = clampV(ideal); o.lim = Math.abs(ideal) > cfg.supply + 1e-9;\n      o.Vm = ckt === 'buffer' ? o.Vout : (o.lim ? o.Vout * R1 / (R1 + Rf) : Vin);\n      o.I1 = ckt === 'buffer' ? 0 : o.Vm / R1;                       // down through R_1 to 0 V\n      o.If = ckt === 'buffer' ? 0 : (Rf > 0 ? (o.Vout - o.Vm) / Rf : o.I1);   // from the output back to the minus input\n    } else if (ckt === 'inv') {\n      var gi = -Rf / R1, id = Vin * gi;\n      o.gain = gi; o.Vp = 0; o.Vout = clampV(id); o.lim = Math.abs(id) > cfg.supply + 1e-9;\n      o.Vm = o.lim ? (Vin * Rf + o.Vout * R1) / (R1 + Rf) : 0;\n      o.I1 = (Vin - o.Vm) / R1;                                      // from the input into the minus input's node\n      o.If = Rf > 0 ? (o.Vm - o.Vout) / Rf : o.I1;                   // on through R_f to the output\n    } else if (ckt === 'summing') {\n      var sm = cfg.sum, idl = -sm.Rf * (sm.V1 / sm.R1 + sm.V2 / sm.R2);\n      o.Vout = clampV(idl); o.lim = Math.abs(idl) > cfg.supply + 1e-9; o.Vm = 0; o.Vp = 0;\n      o.I1 = sm.V1 / sm.R1; o.I2 = sm.V2 / sm.R2; o.If = o.I1 + o.I2; o.gain = -sm.Rf / sm.R1;\n    } else if (ckt === 'diff') {\n      var df = cfg.diff, k = df.Rf / df.R1, idd = k * (df.V2 - df.V1);\n      o.Vout = clampV(idd); o.lim = Math.abs(idd) > cfg.supply + 1e-9;\n      o.Vp = df.V2 * df.Rf / (df.R1 + df.Rf); o.Vm = o.Vp; o.gain = k;\n      o.I1 = (df.V1 - o.Vm) / df.R1; o.If = (o.Vm - o.Vout) / df.Rf; o.I2 = (df.V2 - o.Vp) / df.R1;\n    } else if (ckt === 'integrator') {\n      var RC = cfg.cap.R * cfg.cap.C / 1000, ramp = -Vin * t / RC, tc = Vin !== 0 ? cfg.supply * RC / Math.abs(Vin) : Infinity;\n      o.Vout = clampV(ramp); o.lim = Math.abs(ramp) > cfg.supply + 1e-9; o.Vp = 0;\n      o.Vm = o.lim ? Vin * (1 - Math.exp(-(t - tc) / RC)) : 0;       // stuck: the capacitor charges on from the input\n      o.I1 = (Vin - o.Vm) / cfg.cap.R; o.If = o.I1; o.rate = -Vin / RC;\n    } else if (ckt === 'differentiator') {\n      var RCd = cfg.cap.R * cfg.cap.C / 1000, w = wave(t, !!p.noise);\n      var idf = -RCd * w.d;\n      o.Vin = w.v; o.Vout = clampV(idf); o.lim = Math.abs(idf) > cfg.supply + 1e-9; o.Vm = 0; o.Vp = 0;\n      o.I1 = cfg.cap.C * w.d / 1000; o.If = o.I1;   // C × how fast V changes: µF × V/s is µA, ÷ 1000 for mA\n    }\n    return o;\n  }\n  // The differentiator's input: up 0.5 V/s for 2 s, hold at 1 V for 2 s, down for 2 s, hold at 0 V for 2 s.\n  function wave(t, noisy) {\n    var u = ((t % DPER) + DPER) % DPER, v, d;\n    if (u < 2) { v = 0.5 * u; d = 0.5; } else if (u < 4) { v = 1; d = 0; } else if (u < 6) { v = 1 - 0.5 * (u - 4); d = -0.5; } else { v = 0; d = 0; }\n    if (noisy) { var a = 0.01, f = 5; v += a * Math.sin(2 * Math.PI * f * t); d += a * 2 * Math.PI * f * Math.cos(2 * Math.PI * f * t); }\n    return { v: v, d: d };\n  }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 32;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 8 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 8), 'text-anchor': 'middle' }, text);\n  }\n  function display(g, x, y, text, warn, ask, w) {   // a node's voltage in a small display, centred on (x, y)\n    w = w || 84;\n    if (ask) { askTag(g, x, y, w, '?', 32); return; }\n    add(g, 'rect', { class: 'disp' + (warn ? ' warn' : ''), x: r1(x - w / 2), y: r1(y - 16), width: w, height: 32, rx: 6 });\n    add(g, 'text', { class: warn ? 'rdw' : 'rd', x: r1(x), y: r1(y + 6), 'text-anchor': 'middle' }, text);\n  }\n  function label(g, x, y, name, value, anchor, cls) {   // \"R1 10 kΩ\" with the 1 or f set low\n    var t = add(g, 'text', { class: cls || 't', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' });\n    var m = /^([A-Z])([0-9a-z]+)?$/.exec(name);\n    if (m) {\n      add(t, 'tspan', {}, m[1]);\n      if (m[2]) add(t, 'tspan', { dy: 4 }, m[2]);\n      add(t, 'tspan', { dy: m[2] ? -4 : 0 }, value ? ' ' + value : '');\n    } else t.textContent = name + (value ? ' ' + value : '');\n    return t;\n  }\n  function resH(g, x0, x1, y) { add(g, 'rect', { class: 'res', x: x0, y: y - 11, width: x1 - x0, height: 22 }); }\n  function resV(g, x, y0, y1) { add(g, 'rect', { class: 'res', x: x - 11, y: y0, width: 22, height: y1 - y0 }); }\n  function capH(g, xc, y) {   // a capacitor across a horizontal wire: two plates\n    add(g, 'line', { class: 'plate', x1: xc - 6, y1: y - 16, x2: xc - 6, y2: y + 16, 'stroke-width': 3 });\n    add(g, 'line', { class: 'plate', x1: xc + 6, y1: y - 16, x2: xc + 6, y2: y + 16, 'stroke-width': 3 });\n  }\n  function ground(g, x, y) {   // 0 V: three shortening bars\n    add(g, 'line', { class: 'wire', x1: x - 13, y1: y, x2: x + 13, y2: y });\n    add(g, 'line', { class: 'wire', x1: x - 8, y1: y + 6, x2: x + 8, y2: y + 6 });\n    add(g, 'line', { class: 'wire', x1: x - 3, y1: y + 12, x2: x + 3, y2: y + 12 });\n  }\n  function term(g, x, y) { add(g, 'circle', { class: 'term', cx: x, cy: y, r: 4.5 }); }\n  function node(g, x, y) { add(g, 'circle', { class: 'node', cx: x, cy: y, r: 4 }); }\n  // A current arrow at (x, y) pointing along (dx, dy), sized by the current (a tiny current still shows a small one).\n  function arrow(g, x, y, dx, dy, I) {\n    var s = K.clamp(13 * Math.abs(I) / IREF, 6, 20), w = s * 0.62;\n    add(g, 'path', { class: 'arr', d: 'M' + r1(x + dx * s / 2) + ' ' + r1(y + dy * s / 2) + 'L' + r1(x - dx * s / 2 - dy * w) + ' ' + r1(y - dy * s / 2 + dx * w) + 'L' + r1(x - dx * s / 2 + dy * w) + ' ' + r1(y - dy * s / 2 - dx * w) + 'Z' });\n  }\n\n  // ---- the op-amp ----\n  var X0 = 300, YM = 170, YP = 230, XT = 400, YT = 200;   // input side, minus and plus pins, the tip\n  function opamp(g, lab) {\n    add(g, 'path', { class: 'oa', d: 'M' + X0 + ' 140L' + X0 + ' 260L' + XT + ' ' + YT + 'Z' });\n    add(lab, 'text', { class: 'pm', x: X0 + 12, y: YM + 7 }, '−');\n    add(lab, 'text', { class: 'pm', x: X0 + 12, y: YP + 7 }, '+');\n  }\n\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, s = S(), ask = askOf(), ckt = circuitOf(p), timed = ckt === 'integrator' || ckt === 'differentiator';\n    var t = timed ? clock.t : 0, o = solve(p, ckt, t);\n    var showI = s.currents !== false, rule1 = s.rule1 !== false;\n    var ve = s.ve != null ? !!s.ve : (ckt === 'inv' || ckt === 'summing' || ckt === 'integrator');\n    var hideOut = ask === 'Vout' || ask === 'I' || ask === 'gain', hideI = hideOut;\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var root = add(svg, 'g', {}), g = add(root, 'g', {}), parts = add(root, 'g', {}), lab = add(root, 'g', {});\n    var TOP = ckt === 'summing' ? 70 : 90, JX = 450, OUTX = 470;   // the feedback wire's height, the output junction, the output's end\n    opamp(parts, lab);\n    // The output: from the tip to its display, with the feedback taken off at JX.\n    add(g, 'path', { class: 'wire', d: 'M' + XT + ' ' + YT + 'H' + OUTX });\n    node(parts, JX, YT);\n    if (s.rails || o.lim) {   // the supply pins, on the triangle's sloping sides\n      add(g, 'line', { class: 'wire', x1: 350, y1: 175, x2: 350, y2: 150 });\n      add(g, 'line', { class: 'wire', x1: 350, y1: 225, x2: 350, y2: 250 });\n      add(lab, 'text', { class: 'ta', x: 360, y: 154 }, '+' + cfg.supply + ' V');\n      add(lab, 'text', { class: 'ta', x: 360, y: 260 }, '−' + cfg.supply + ' V');\n    }\n    display(lab, 514, YT, v2(o.Vout), o.lim, hideOut);\n    add(lab, 'text', { class: 'ta', x: 514, y: YT - 26, 'text-anchor': 'middle' }, 'output');\n    if (o.lim && !hideOut) add(lab, 'text', { class: 'tw', x: 514, y: YT + 40, 'text-anchor': 'middle' }, 'supply limit');\n\n    var M = [250, YM];   // the minus input's node\n    var vmShow = function (x, y, name) {\n      display(lab, x, y, v2(o.Vm), false, ask === 'Vminus');\n      if (name !== false) add(lab, 'text', { class: 'ta', x: x, y: y - 26, 'text-anchor': 'middle' }, 'minus input');\n    };\n    var vpShow = function (x, y) {\n      display(lab, x, y, v2(o.Vp), false, ask === 'Vplus');\n      add(lab, 'text', { class: 'ta', x: x, y: y + 36, 'text-anchor': 'middle' }, 'plus input');\n    };\n    var curLab = function (x, y, I, anchor) { if (showI && !hideI) add(lab, 'text', { class: 'ta', x: x, y: y, 'text-anchor': anchor || 'middle' }, mA(I)); };\n    var arr = function (x, y, dx, dy, I) { if (showI && Math.abs(I) > 1e-12) arrow(parts, x, y, dx * Math.sign(I), dy * Math.sign(I), I); };\n    // The feedback path along the top: R_f (a box, a plain wire at 0 Ω, or the integrator's capacitor).\n    function feedback(kind, name, value) {\n      if (kind === 'wire') add(g, 'path', { class: 'wire', d: 'M' + M[0] + ' ' + M[1] + 'V' + TOP + 'H' + JX + 'V' + YT });\n      else {\n        add(g, 'path', { class: 'wire', d: 'M' + M[0] + ' ' + M[1] + 'V' + TOP + 'H' + (kind === 'cap' ? 344 : 320) + 'M' + (kind === 'cap' ? 356 : 380) + ' ' + TOP + 'H' + JX + 'V' + YT });\n        if (kind === 'cap') capH(parts, 350, TOP); else resH(parts, 320, 380, TOP);\n      }\n      if (name) label(lab, 350, TOP + 34, name, value);\n      node(parts, M[0], M[1]);\n      add(g, 'line', { class: 'wire', x1: M[0], y1: M[1], x2: X0, y2: YM });\n    }\n    function pins0() {   // rule 1: no current into either input\n      if (!rule1) return;\n      add(lab, 'text', { class: 'tz', x: 275, y: YM - 9, 'text-anchor': 'middle' }, '0 mA');\n      add(lab, 'text', { class: 'tz', x: 275, y: YP - 9, 'text-anchor': 'middle' }, '0 mA');\n    }\n    function inTerm(x, y, name, value, below) {   // an input terminal, its name and voltage above it (or below it)\n      term(parts, x, y);\n      label(lab, x - 8, below ? y + 28 : y - 14, name, value, 'start');\n    }\n    function plusToEarth() {   // the plus input straight to 0 V\n      add(g, 'path', { class: 'wire', d: 'M' + X0 + ' ' + YP + 'H268V258' });\n      ground(parts, 268, 258);\n    }\n\n    if (ckt === 'noninv' || ckt === 'buffer') {\n      var Rf = +p.Rf, R1 = +p.R1;\n      if (ckt === 'buffer') feedback('wire');\n      else if (Rf === 0) feedback('wire', 'Rf', '0 Ω: a plain wire');\n      else feedback('res', 'Rf', kohm(Rf));\n      if (ckt === 'noninv') {\n        // R_1 from the minus input's node, left, down to 0 V.\n        add(g, 'path', { class: 'wire', d: 'M' + M[0] + ' ' + YM + 'H210M150 ' + YM + 'H110V198' });\n        resH(parts, 150, 210, YM);\n        ground(parts, 110, 198);\n        label(lab, 180, YM + 32, 'R1', kohm(R1));\n        arr(110, 186, 0, 1, o.I1); curLab(98, 192, o.I1, 'end');\n        arr(420, TOP, -1, 0, o.If); curLab(420, TOP - 12, o.If);\n      }\n      add(g, 'path', { class: 'wire', d: 'M' + X0 + ' ' + YP + 'H64' });\n      inTerm(60, YP, 'Vin', '', true);   // below the wire, clear of R1's earth and its mA label above\n      vmShow(196, 120);\n      vpShow(196, YP + 40);\n      pins0();\n    } else if (ckt === 'inv' || ckt === 'integrator' || ckt === 'differentiator') {\n      var cap = ckt === 'integrator', dif = ckt === 'differentiator';\n      if (cap) feedback('cap', 'C', num(cfg.cap.C) + ' µF');\n      else feedback('res', dif ? 'R' : 'Rf', kohm(dif ? cfg.cap.R : +p.Rf));\n      if (dif) {\n        add(g, 'path', { class: 'wire', d: 'M44 ' + YM + 'H154M166 ' + YM + 'H' + M[0] });\n        capH(parts, 160, YM);\n        label(lab, 160, YM + 38, 'C', num(cfg.cap.C) + ' µF');\n      } else {\n        add(g, 'path', { class: 'wire', d: 'M44 ' + YM + 'H130M190 ' + YM + 'H' + M[0] });\n        resH(parts, 130, 190, YM);\n        label(lab, 154, YM + 32, cap ? 'R' : 'R1', kohm(cap ? cfg.cap.R : +p.R1));\n      }\n      inTerm(40, YM, 'Vin', dif ? '' : v2(+p.Vin));\n      plusToEarth();\n      arr(88, YM, 1, 0, o.I1); curLab(74, YM + 26, o.I1);\n      arr(420, TOP, 1, 0, o.If); curLab(420, TOP - 12, o.If);\n      vmShow(196, 120);\n      if (ve) add(lab, 'text', { class: 'tn', x: 247, y: 204, 'text-anchor': 'middle' }, 'virtual earth');\n      vpShow(334, 292);\n      pins0();\n    } else if (ckt === 'summing') {\n      var sm = cfg.sum;\n      feedback('res', 'Rf', kohm(sm.Rf));\n      add(g, 'path', { class: 'wire', d: 'M44 110H130M190 110H' + M[0] + 'V' + YM + 'M44 250H130M190 250H' + M[0] + 'V' + YM });\n      resH(parts, 130, 190, 110); resH(parts, 130, 190, 250);\n      label(lab, 160, 142, 'R1', kohm(sm.R1)); label(lab, 160, 230, 'R2', kohm(sm.R2));\n      inTerm(40, 110, 'V1', v2(sm.V1)); inTerm(40, 250, 'V2', v2(sm.V2));\n      plusToEarth();\n      arr(212, 110, 1, 0, o.I1); curLab(206, 96, o.I1);\n      arr(212, 250, 1, 0, o.I2); curLab(206, 276, o.I2);\n      arr(420, TOP, 1, 0, o.If); curLab(420, TOP - 12, o.If);\n      vmShow(196, YM, false);\n      if (ve) add(lab, 'text', { class: 'tn', x: 196, y: 206, 'text-anchor': 'middle' }, 'virtual earth');\n      vpShow(334, 300);\n      pins0();\n    } else if (ckt === 'diff') {\n      var df = cfg.diff;\n      feedback('res', 'Rf', kohm(df.Rf));\n      add(g, 'path', { class: 'wire', d: 'M44 ' + YM + 'H130M190 ' + YM + 'H' + M[0] });\n      resH(parts, 130, 190, YM);\n      add(g, 'path', { class: 'wire', d: 'M44 ' + YP + 'H130M190 ' + YP + 'H' + X0 + 'M250 ' + YP + 'V256M250 316V332' });\n      resH(parts, 130, 190, YP); resV(parts, 250, 256, 316);\n      node(parts, 250, YP);\n      ground(parts, 250, 332);\n      label(lab, 160, YM + 32, 'R1', kohm(df.R1)); label(lab, 160, YP + 32, 'R1', kohm(df.R1));\n      label(lab, 236, 292, 'Rf', kohm(df.Rf), 'end');\n      inTerm(40, YM, 'V1', v2(df.V1)); inTerm(40, YP, 'V2', v2(df.V2));\n      arr(88, YM, 1, 0, o.I1); curLab(74, YM + 26, o.I1);\n      arr(420, TOP, 1, 0, o.If); curLab(420, TOP - 12, o.If);\n      vmShow(196, 112);\n      vpShow(334, 292);\n      pins0();\n    }\n\n    if (timed) drawTrace(root, p, ckt, t, ask);\n\n    // What it says to a screen reader.\n    var names = { noninv: 'a non-inverting amplifier', inv: 'an inverting amplifier', buffer: 'a buffer', summing: 'a summing amplifier', diff: 'a differential amplifier', integrator: 'an integrator', differentiator: 'a differentiator' };\n    var words = 'An op-amp wired as ' + names[ckt] + '. Minus input ' + (ask === 'Vminus' ? 'asked' : v2(o.Vm)) + ', plus input ' + (ask === 'Vplus' ? 'asked' : v2(o.Vp)) + ', output ' + (hideOut ? 'asked' : v2(o.Vout)) + '.';\n    if (o.lim && !hideOut) words += ' The output has stopped at the supply limit, so the two inputs no longer match.';\n    svg.setAttribute('aria-label', words);\n    fitView(root);\n  }\n  function num(v) { return String(+(+v).toPrecision(3)); }\n\n  // ---- the trace under the integrator and differentiator: input and output against time ----\n  function drawTrace(root, p, ckt, t, ask) {\n    var g = add(root, 'g', {}), lab = add(root, 'g', {});\n    var X1 = 90, X2 = 520, Y1 = 372, Y2 = 492;\n    var integ = ckt === 'integrator', span = integ ? 40 : 2 * DPER;\n    var vmin = integ ? -cfg.supply - 1 : -1.2, vmax = integ ? 2 : 1.6;\n    var sx = function (u) { return X1 + u / span * (X2 - X1); }, sy = function (v) { return Y2 - (v - vmin) / (vmax - vmin) * (Y2 - Y1); };\n    add(g, 'rect', { class: 'gbox', x: X1, y: Y1, width: X2 - X1, height: Y2 - Y1 });\n    add(g, 'line', { class: 'axis', x1: X1, y1: r1(sy(0)), x2: X2, y2: r1(sy(0)) });\n    add(lab, 'text', { class: 'tm', x: X1 - 8, y: r1(sy(0) + 5), 'text-anchor': 'end' }, '0 V');\n    if (integ) add(lab, 'text', { class: 'tm', x: X1 - 8, y: r1(sy(-cfg.supply) + 5), 'text-anchor': 'end' }, '−' + cfg.supply + ' V');\n    else { add(lab, 'text', { class: 'tm', x: X1 - 8, y: r1(sy(1) + 5), 'text-anchor': 'end' }, '1 V'); }\n    add(lab, 'text', { class: 'tm', x: X1, y: Y2 + 22, 'text-anchor': 'middle' }, '0');\n    add(lab, 'text', { class: 'tm', x: X2, y: Y2 + 22, 'text-anchor': 'middle' }, span + ' s');\n    add(lab, 'text', { class: 'tm', x: (X1 + X2) / 2, y: Y2 + 22, 'text-anchor': 'middle' }, 'time');\n    var now = integ ? Math.min(t, span) : ((t % span) + span) % span;\n    var inPts = [], outPts = [], upto = integ ? now : span;\n    for (var k = 0; k <= 400; k++) {\n      var u = span * k / 400; if (u > upto + 1e-9) break;\n      var tt = integ ? u : u;\n      var q = solve(p, ckt, tt);\n      inPts.push([sx(u), sy(integ ? +p.Vin : q.Vin)]); outPts.push([sx(u), sy(q.Vout)]);\n    }\n    var pts = function (l) { return l.map(function (z) { return r1(z[0]) + ',' + r1(z[1]); }).join(' '); };\n    if (inPts.length > 1) add(g, 'polyline', { class: 'tin', points: pts(inPts) });\n    var hideOut = ask === 'Vout' || ask === 'I' || ask === 'gain';\n    if (outPts.length > 1 && !hideOut) add(g, 'polyline', { class: 'tout', points: pts(outPts) });\n    if (!integ) add(g, 'line', { class: 'cur', x1: r1(sx(now)), y1: Y1, x2: r1(sx(now)), y2: Y2 });\n    // The key.\n    var ky = Y1 - 14;\n    add(g, 'line', { class: 'tin', x1: X1, y1: ky - 5, x2: X1 + 24, y2: ky - 5 });\n    add(lab, 'text', { class: 'ta', x: X1 + 30, y: ky }, 'input');\n    add(g, 'line', { class: 'tout', x1: X1 + 110, y1: ky - 5, x2: X1 + 134, y2: ky - 5 });\n    add(lab, 'text', { class: 'tn', x: X1 + 140, y: ky }, 'output');\n    if (integ && !hideOut) {\n      var o = solve(p, ckt, t);\n      add(lab, 'text', { class: 'tm', x: X2, y: ky, 'text-anchor': 'end' }, o.lim ? 'stopped at the limit' : 'falls ' + num(Math.abs(o.rate)) + ' V each second');\n    }\n  }\n\n  function fitView(root) {\n    var b = null;\n    try { b = root.getBBox(); } catch (e) { b = null; }\n    if (!b || b.height < 20) { svg.setAttribute('viewBox', '0 0 560 420'); return; }\n    var y0 = Math.floor(b.y - 10), y1 = Math.ceil(b.y + b.height + 10);\n    var key = String(S().circuit || '') + '|' + card.index();\n    if (crop && cookey === key) { y0 = Math.min(y0, crop[0]); y1 = Math.max(y1, crop[1]); }\n    crop = [y0, y1]; cookey = key;\n    svg.setAttribute('viewBox', '0 ' + y0 + ' 560 ' + (y1 - y0));\n  }\n\n  // ---- what the card shows around the canvas ----\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange(p) {\n    var s = S(), ask = askOf(), want = s.controls || ['Rf'], ckt = circuitOf(p);\n    var steady = ckt === 'noninv' || ckt === 'inv';\n    vis(C.Rf, want.indexOf('Rf') >= 0 && steady && ask !== 'gain');\n    vis(C.R1, want.indexOf('R1') >= 0 && steady && ask !== 'gain');\n    vis(C.Vin, want.indexOf('Vin') >= 0 && ckt !== 'summing' && ckt !== 'diff' && ckt !== 'differentiator');\n    vis(C.circuit, want.indexOf('circuit') >= 0 && steady);\n    vis(C.noise, want.indexOf('noise') >= 0 && ckt === 'differentiator');\n    vis(C.reset, want.indexOf('reset') >= 0 && ckt === 'integrator');\n    var ro = s.readouts || [], any = false;\n    Object.keys(RO).forEach(function (k) { var on = ro.indexOf(k) >= 0; RO[k].el.style.display = on ? '' : 'none'; any = any || on; });\n    card.readouts.style.display = any ? '' : 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    cfg = {\n      Rf: deep({ min: 0, max: 190, step: 10, value: 90 }, lesson.Rf),\n      R1: deep({ min: 10, max: 100, step: 10, value: 10 }, lesson.R1),\n      Vin: deep({ min: 0, max: 1, step: 0.05, value: 0.5 }, lesson.Vin),\n      supply: lesson.supply || 15,\n      sum: deep({ V1: 0.5, V2: 0.3, R1: 10, R2: 10, Rf: 10 }, lesson.sum),\n      diff: deep({ V1: 5, V2: 5.05, R1: 10, Rf: 100 }, lesson.diff),\n      cap: deep({ R: 100, C: 10 }, lesson.cap),\n    };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 420', width: '100%', role: 'img', 'aria-label': 'An op-amp circuit' });\n    card.fig.appendChild(svg);\n    C.Rf = K.control({ id: 'Rf', label: 'Feedback resistor Rf', min: cfg.Rf.min, max: cfg.Rf.max, step: cfg.Rf.step, value: cfg.Rf.value, unit: 'kΩ', into: card.controls });\n    C.R1 = K.control({ id: 'R1', label: 'Resistor R1', min: cfg.R1.min, max: cfg.R1.max, step: cfg.R1.step, value: cfg.R1.value, unit: 'kΩ', into: card.controls });\n    C.Vin = K.control({ id: 'Vin', label: 'Input voltage Vin', min: cfg.Vin.min, max: cfg.Vin.max, step: cfg.Vin.step, value: cfg.Vin.value, unit: 'V', into: card.controls });\n    C.circuit = K.choice({ id: 'circuit', label: 'Circuit', options: [{ value: 'noninv', label: 'Non-inverting' }, { value: 'inv', label: 'Inverting' }], value: 'noninv', into: card.controls });\n    C.noise = K.toggle({ id: 'noise', label: 'Noise on the input', value: false, into: card.controls });\n    C.reset = K.button({ label: 'Empty the capacitor', secondary: true, into: card.controls, press: function () { if (card.asking()) return; clock.t = 0; if (anim && !anim.playing()) anim.play(); } });\n    RO.gain = K.readout({ id: 'gain', label: 'Gain', fmt: function (v) { return (v > 0 ? '+' : '') + g3(v); }, into: card.readouts });\n    // A readout the step does not show reads 0, so no label elsewhere ever echoes it.\n    K.model(function (p) { var ckt = circuitOf(p), on = (S().readouts || []).indexOf('gain') >= 0; return { gain: on && (ckt === 'noninv' || ckt === 'inv' || ckt === 'buffer') ? solve(p, ckt, 0).gain : 0 }; });\n    anim = K.anim({\n      label: 'Run', button: false, into: card.controls,\n      step: function (dt) {\n        if (!last) return false;\n        var ckt = circuitOf(last.p);\n        if (ckt !== 'integrator' && ckt !== 'differentiator') return false;\n        if (card.asking()) { draw(); return false; }\n        clock.t += dt;\n        if (ckt === 'integrator' && clock.t > 40) { clock.t = 40; draw(); return false; }\n        draw();\n        return true;\n      },\n    });\n    K.update(function (p) { last = { p: p }; arrange(p); draw(); });\n\n    // Known answers, worked by hand.\n    var base = { Rf: 90, R1: 10, Vin: 0.5, circuit: 'noninv', noise: false };\n    var at = function (x, ckt, t) { var q = {}; Object.keys(base).forEach(function (k) { q[k] = base[k]; }); Object.keys(x || {}).forEach(function (k) { q[k] = x[k]; }); return solve(q, ckt || 'noninv', t || 0); };\n    K.check('Non-inverting, 0.5 V in, R1 10 kΩ, Rf 90 kΩ: gain 1 + 90 ÷ 10 = 10, so 5 V out, the minus input held at 0.5 V, 0.05 mA through both resistors', function () {\n      var o = at(); return K.near(o.gain, 10, 1e-12) && K.near(o.Vout, 5, 1e-12) && K.near(o.Vm, 0.5, 1e-12) && K.near(o.I1, 0.05, 1e-12) && K.near(o.If, 0.05, 1e-12) && !o.lim;\n    });\n    K.check('Inverting, 0.5 V in, R1 10 kΩ, Rf 100 kΩ: the minus input sits at 0 V, 0.05 mA flows on through Rf, the output is −5 V (gain −10)', function () {\n      var o = at({ Rf: 100 }, 'inv'); return K.near(o.Vm, 0, 1e-12) && K.near(o.I1, 0.05, 1e-12) && K.near(o.If, 0.05, 1e-12) && K.near(o.Vout, -5, 1e-12) && K.near(o.gain, -10, 1e-12);\n    });\n    K.check('Ratio, not size: 10 kΩ and 10 kΩ, or 100 kΩ and 100 kΩ, both give a gain of 2 and 1 V out; the current drops to a tenth', function () {\n      var a = at({ Rf: 10, R1: 10 }), b = at({ Rf: 100, R1: 100 });\n      return K.near(a.Vout, 1, 1e-12) && K.near(b.Vout, 1, 1e-12) && K.near(b.I1 / a.I1, 0.1, 1e-12);\n    });\n    K.check('Rf at 190 kΩ gives a gain of 20 (10 V out); Rf at 0 Ω gives 1, a buffer; 1 V at a gain of 20 asks for 20 V, so the output stops at the 15 V supply and the inputs no longer match', function () {\n      var hi = at({ Rf: 190 }), buf = at({ Rf: 0 }), lim = at({ Rf: 190, Vin: 1 });\n      return K.near(hi.Vout, 10, 1e-12) && K.near(buf.Vout, 0.5, 1e-12) && K.near(buf.gain, 1, 1e-12) && lim.lim && lim.Vout === cfg.supply && lim.Vm < lim.Vp - 0.1;\n    });\n    K.check('Summing 0.5 V and 0.3 V through 10 kΩ each into Rf 10 kΩ: 0.05 + 0.03 = 0.08 mA through Rf, out −0.8 V; the differential amplifier gives 10 × (5.05 − 5) = 0.5 V; the integrator falls 0.5 V a second (RC = 1 s) and stops at −15 V', function () {\n      var s1 = at({}, 'summing'), d1 = at({}, 'diff'), i1 = at({}, 'integrator', 4), i2 = at({}, 'integrator', 35);\n      return K.near(s1.If, 0.08, 1e-12) && K.near(s1.Vout, -0.8, 1e-12) && K.near(d1.Vout, 0.5, 1e-9) && K.near(i1.Vout, -2, 1e-9) && i2.Vout === -cfg.supply && i2.lim;\n    });\n    K.check('The differentiator gives −RC × the rate: −0.5 V while the input climbs 0.5 V a second, 0 V while it holds, +0.5 V on the way down', function () {\n      return K.near(at({}, 'differentiator', 1).Vout, -0.5, 1e-12) && Math.abs(at({}, 'differentiator', 3).Vout) < 1e-12 && K.near(at({}, 'differentiator', 5).Vout, 0.5, 1e-12);\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.Rf) return;\n    if (state.Rf != null) C.Rf.set(state.Rf, true);\n    if (state.R1 != null) C.R1.set(state.R1, true);\n    if (state.Vin != null) C.Vin.set(state.Vin, true);\n    if (state.circuit === 'noninv' || state.circuit === 'inv') C.circuit.set(state.circuit, true);\n    C.noise.set(!!state.noise, true);\n    crop = null;\n    clock.t = +state.t || 0;\n    var timed = state.circuit === 'integrator' || state.circuit === 'differentiator';\n    if (timed && !quiet()) Promise.resolve().then(function () { if (anim && !anim.playing() && !card.asking()) anim.play(); });\n    else if (timed) clock.t = state.t != null ? +state.t : (state.circuit === 'integrator' ? 12 : 1);\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: opamp\n// Lesson i1: Op-amps. The panel works the non-inverting amplifier at 0.5 V, R1 10 kΩ, Rf 90 kΩ (5 V out; now you:\n// Rf 40 kΩ, 2.5 V) and the inverting one at 0.5 V, 10 kΩ, 100 kΩ (−5 V; now you: 1 V, Rf 20 kΩ, −2 V). So the card's\n// questions use other numbers: the minus input at 0.3 V with Rf 140 kΩ; non-inverting 0.4 V, R1 20 kΩ, Rf 100 kΩ\n// (gain 6, 2.4 V); inverting 0.2 V, R1 10 kΩ, Rf 150 kΩ (gain −15, −3 V); both resistors doubled from 60 and 20 kΩ\n// to 120 and 40 kΩ (gain 4 both times); the summing amplifier's example 0.5 V and 0.3 V through 10 kΩ each into\n// Rf 10 kΩ (0.05 + 0.03 = 0.08 mA, −0.8 V). The integrator's example parts, 100 kΩ and 10 µF, make it fall 1 V each\n// second with 1 V in, until it stops at the example −15 V supply.\n// Fixes after review (12 Dec): step 1 says why the minus input comes back (the chip boosts the difference and the\n// rising output lifts it); step 6 says why the output goes below 0 V and reads the rule out; step 11 gives the\n// integrator's chain (the capacitor charges steadily, one side at 0 V, so the output falls steadily); \"difference\",\n// not \"gap\"; the summing task names Rf and its working gives units and the VIR triangle.\nconst STEPS = [\n  { name: 'Feedback holds the inputs equal', mode: 'explore', section: 1,\n    text: 'What does an op-amp do? It boosts the difference between its two inputs, plus and minus. Here part of the output is fed back to the minus input. That is [[negative feedback]].\\n\\nMove Rf. If the minus input slips below 0.5 V, the chip boosts that difference. The output rises and lifts the minus input back up. It stops when both inputs read 0.5 V.',\n    read: 'What does an op-amp do? It boosts the difference between its two inputs, plus and minus. Here part of the output is fed back to the minus input. That is [[negative feedback]].\\n\\nIf the minus input slips below the plus input, the chip boosts that difference. The output rises and lifts the minus input back up. It stops when both inputs read 0.5 V.',\n    state: { circuit: 'noninv', Rf: 90, R1: 10, Vin: 0.5, currents: false, rule1: false, controls: ['Rf'] },\n    foot: 'Negative feedback is also how a cruise control holds its speed.' },\n\n  { name: 'Predict the minus input', mode: 'quiz', section: 1,\n    task: 'Now Rf is 140 kΩ, and the plus input sits at 0.3 V. What does the minus input read?',\n    options: [\n      { label: '0.3 V', right: true, why: 'Right. Feedback moves the output until the minus input matches the plus input.' },\n      { label: '0 V', why: 'That treats the minus input as tied to 0 V, because R1 runs down to 0 V. But R1 is only the bottom half of a divider. Feedback lifts the minus input to match the plus input\\'s 0.3 V.' },\n      { label: '4.5 V', why: 'That is the output. The minus input gets only part of it, through Rf and R1. That part is just enough to match the plus input.' },\n    ],\n    why: 'The output moves until the difference between the inputs is almost nothing. So the minus input settles at the plus input\\'s voltage: **0.3 V**.',\n    state: { circuit: 'noninv', Rf: 140, R1: 10, Vin: 0.3, currents: false, rule1: false, ask: 'Vminus', controls: [] },\n    foot: 'This is an ideal op-amp, a teaching model of the real chip.' },\n\n  { name: 'The two golden rules', mode: 'explore', section: 2,\n    text: 'Two rules are all you need for every circuit here.\\n\\nRule 1: no current flows into either input. See the 0 mA at each pin.\\nRule 2: the output does whatever makes the inputs equal, `V+ = V−`. Move Vin and watch the minus input follow.\\n\\nRule 2 needs negative feedback. Rule 1 holds either way.',\n    read: 'Two rules are all you need for every circuit here.\\n\\nRule 1: no current flows into either input. See the 0 mA at each pin.\\nRule 2: the output does whatever makes the inputs equal, `V+ = V−`. Whatever Vin is, the minus input follows it.\\n\\nRule 2 needs negative feedback. Rule 1 holds either way.',\n    state: { circuit: 'noninv', Rf: 90, R1: 10, Vin: 0.5, controls: ['Vin'] },\n    foot: 'A real chip takes a tiny input current and leaves a tiny difference. Here both are too small to matter.' },\n\n  { name: 'Making a signal bigger', mode: 'explore', section: 3,\n    text: 'How do you make a small voltage bigger, the same way up? Feed it into the plus input, as here. The [[gain]] is how many times bigger the output is.\\nThe rule to remember: `gain = 1 + Rf ÷ R1`. Read it as one plus Rf divided by R1.\\n1. Put in the numbers: gain = 1 + 190 ÷ 10.\\n2. Divide: gain = 1 + 19 = 20.\\n3. Times the input: 20 × 0.5 V = **10 V**.',\n    state: { circuit: 'noninv', Rf: 190, R1: 10, Vin: 0.5, controls: ['Rf'], readouts: ['gain'] },\n    foot: 'A gain of 20 turns a 0 to 0.5 V sensor signal into a drive\\'s 0 to 10 V input.' },\n\n  { name: 'Now you: the same way up', mode: 'quiz', section: 3,\n    task: 'Now you. R1 is 20 kΩ, Rf is 100 kΩ, and the input is 0.4 V. What does the output read?',\n    answer: { value: 2.4, unit: 'V', decimals: 1, slips: [\n      { value: 2, why: 'That uses Rf ÷ R1 = 5 as the gain. The rule adds 1 to it: gain = 1 + 5 = 6.' },\n      { value: 6, why: 'That is the gain. Multiply it by the 0.4 V input to get the output.' },\n      { value: -2, why: 'That uses the inverting rule. Here the input goes into the plus input, so the output keeps its sign. Use gain = 1 + Rf ÷ R1.' },\n      { value: 0.48, why: 'That turns the ratio upside down: R1 ÷ Rf = 0.2. Use Rf ÷ R1 = 100 ÷ 20 = 5.' },\n    ] },\n    hint: 'Find the gain first: 1 + Rf ÷ R1. Then multiply it by the input.',\n    why: '1. Write the rule: gain = 1 + Rf ÷ R1.\\n2. Put in the numbers: gain = 1 + 100 ÷ 20.\\n3. Divide and add: gain = 1 + 5 = 6.\\n4. Times the input: 6 × 0.4 V = **2.4 V**.',\n    state: { circuit: 'noninv', Rf: 100, R1: 20, Vin: 0.4, ask: 'Vout', controls: [] },\n    foot: 'With feedback, the gain depends only on the two resistors, not on the chip.' },\n\n  { name: 'Bigger and flipped', mode: 'explore', section: 4,\n    text: 'What if the input goes in through R1, and the plus input goes to 0 V? Rule 2 holds the minus input at 0 V too. Yet no current flows into it. That point is a [[virtual earth]].\\n\\nThe current in R1 flows on through Rf, so the two arrows match. It flows from the 0 V point to the output. Current flows from higher voltage to lower, so the output sits below 0 V. The rule: `gain = −Rf ÷ R1`, read as minus Rf divided by R1. The minus means flipped.',\n    state: { circuit: 'inv', Rf: 100, R1: 10, Vin: 0.5, controls: ['Vin'], readouts: ['gain'] },\n    foot: 'Example values: 0.5 V in, R1 at 10 kΩ and Rf at 100 kΩ.' },\n\n  { name: 'Now you: flipped', mode: 'quiz', section: 4,\n    task: 'Now you. 0.2 V goes in through R1 = 10 kΩ, with Rf at 150 kΩ. What does the output read?',\n    answer: { value: -3, unit: 'V', decimals: 1, slips: [\n      { value: 3, why: 'That drops the minus sign. An inverting amplifier flips the signal, so a plus input gives a minus output.' },\n      { value: -15, why: 'That is the gain. Multiply it by the 0.2 V input to get the output.' },\n      { value: -3.2, why: 'That adds 1, as the non-inverting rule does. The inverting rule has no 1: gain = −150 ÷ 10 = −15.' },\n      { value: 3.2, why: 'That uses the non-inverting rule. Here the input goes in through R1, so use gain = −Rf ÷ R1.' },\n    ] },\n    hint: 'Gain = −Rf ÷ R1. Then multiply it by the input.',\n    why: '1. Write the rule: gain = −Rf ÷ R1.\\n2. Put in the numbers: gain = −150 ÷ 10 = −15.\\n3. Times the input: −15 × 0.2 V = **−3 V**.',\n    state: { circuit: 'inv', Rf: 150, R1: 10, Vin: 0.2, ask: 'Vout', controls: [] },\n    foot: 'An ideal op-amp: its minus input sits at exactly 0 V here.' },\n\n  { name: 'Ratio, not size', mode: 'explore', section: 5,\n    text: 'Do bigger resistors give more gain? No. Only their ratio counts. Here both are 10 kΩ, a gain of 2. Set both to 100 kΩ: the gain stays 2, and only the arrows shrink.\\n\\nNow drag Rf to 0 Ω, a plain wire. The gain is 1 + 0 = 1, so the output copies the input. That is a [[buffer]].',\n    read: 'Do bigger resistors give more gain? No. Only their ratio counts. Both at 10 kΩ give a gain of 2. Both at 100 kΩ still give 2, and only the current shrinks.\\n\\nWith Rf at 0 Ω, a plain wire, the gain is 1 + 0 = 1. The output copies the input. That is a [[buffer]].',\n    state: { circuit: 'noninv', Rf: 10, R1: 10, Vin: 0.5, controls: ['R1', 'Rf'], readouts: ['gain'] },\n    foot: 'A buffer takes no current from what feeds it, yet it can drive a load.' },\n\n  { name: 'Both doubled', mode: 'quiz', section: 5,\n    task: 'Rf and R1 were 60 kΩ and 20 kΩ, a gain of 4. Now both are doubled. What is the gain now?',\n    options: [\n      { label: '4', right: true, why: 'Right. 120 ÷ 40 = 3, the same ratio as before. So the gain is still 1 + 3 = 4.' },\n      { label: '8', why: 'That expects bigger resistors to give more gain. Both doubled, so Rf ÷ R1 is still 120 ÷ 40 = 3. The gain stays 1 + 3 = 4.' },\n      { label: '2', why: 'That expects bigger resistors to weaken the signal. They only carry less current. The ratio is still 3, so the gain stays 4.' },\n      { label: '3', why: 'That is Rf ÷ R1 on its own. The non-inverting rule adds 1 to it: 1 + 3 = 4.' },\n    ],\n    why: '1. Find the ratio: Rf ÷ R1 = 120 ÷ 40 = 3.\\n2. Add 1: gain = 1 + 3 = **4**, the same as before.',\n    state: { circuit: 'noninv', Rf: 120, R1: 40, Vin: 0.25, ask: 'gain', readouts: ['gain'], controls: [] },\n    foot: 'Example values, with 0.25 V on the plus input.' },\n\n  { name: 'Boosting a difference', mode: 'explore', section: 6,\n    text: 'What if a tiny signal rides on a big voltage both wires share? A [[differential amplifier]] boosts only the difference between its two inputs.\\n\\nHere 5 V and 5.05 V go in, just 0.05 V apart. Rf ÷ R1 = 100 ÷ 10 = 10, so it boosts that 10 times. Out comes **0.5 V**. The shared 5 V is left out.',\n    state: { circuit: 'diff', controls: [] },\n    foot: 'Example values. Rule 2 still holds: both inputs sit at 4.59 V.' },\n\n  { name: 'Put together: the integrator', mode: 'synthesise', section: 6,\n    text: 'What if a capacitor takes Rf\\'s place? That makes an integrator. A steady input pushes a steady current into the capacitor. So it charges, and its voltage climbs steadily. Its left side sits at the virtual earth, 0 V. So the output, on its right side, falls steadily. With these example parts it falls 1 V each second.\\n\\nIt cannot pass the supply, an example −15 V. There it stops, and rule 2 fails: the minus input drifts off 0 V. Empty the capacitor to watch again.',\n    read: 'What if a capacitor takes Rf\\'s place? That makes an integrator. A steady input pushes a steady current into the capacitor. So it charges, and its voltage climbs steadily. Its left side sits at the virtual earth, 0 V. So the output, on its right side, falls steadily. With these example parts it falls 1 V each second.\\n\\nIt cannot pass the supply, an example −15 V. There it stops, and rule 2 fails: the minus input drifts off 0 V.',\n    state: { circuit: 'integrator', Vin: 1, t: 18, currents: false, controls: ['Vin', 'reset'] },\n    foot: 'Example parts: 100 kΩ and 10 µF, on a ±15 V supply.' },\n\n  { name: 'Adding two signals', mode: 'quiz', section: 6,\n    task: '0.5 V and 0.3 V go in through 10 kΩ each. Rf is 10 kΩ. What is the output?',\n    options: [\n      { label: '−0.8 V', right: true, why: 'Right. 0.05 mA and 0.03 mA join at the virtual earth. Then 0.08 mA through 10 kΩ drops 0.8 V, below 0 V.' },\n      { label: '+0.8 V', why: 'That adds the inputs but forgets the flip. The current flows from the virtual earth, at 0 V, through Rf to the output. So the output sits below 0 V.' },\n      { label: '−0.2 V', why: 'That takes the difference, as a differential amplifier does. Here both currents flow into the virtual earth together. So they add.' },\n    ],\n    why: '1. Cover I on the VIR triangle: 0.5 V ÷ 10 kΩ = 0.05 mA, 0.3 V ÷ 10 kΩ = 0.03 mA.\\n2. Add them, by rule 1: 0.08 mA.\\n3. Cover V: 0.08 mA × 10 kΩ = 0.8 V.\\n4. Current flows from 0 V to the output: **−0.8 V**.',\n    state: { circuit: 'summing', ask: 'Vout', controls: [] },\n    foot: 'A smaller input resistor would give that input more weight.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Feedback holds the inputs equal",
+  "brief": "The one thing you should see is the output moving until both inputs match, when you change a resistor.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Non-inverting, 0.5 V in, R1 10 kΩ, Rf 90 kΩ: gain 1 + 90 ÷ 10 = 10, so 5 V out, the minus input held at 0.5 V, 0.05 mA through both resistors",
+     "ok": true
+    },
+    {
+     "label": "Inverting, 0.5 V in, R1 10 kΩ, Rf 100 kΩ: the minus input sits at 0 V, 0.05 mA flows on through Rf, the output is −5 V (gain −10)",
+     "ok": true
+    },
+    {
+     "label": "Ratio, not size: 10 kΩ and 10 kΩ, or 100 kΩ and 100 kΩ, both give a gain of 2 and 1 V out; the current drops to a tenth",
+     "ok": true
+    },
+    {
+     "label": "Rf at 190 kΩ gives a gain of 20 (10 V out); Rf at 0 Ω gives 1, a buffer; 1 V at a gain of 20 asks for 20 V, so the output stops at the 15 V supply and the inputs no longer match",
+     "ok": true
+    },
+    {
+     "label": "Summing 0.5 V and 0.3 V through 10 kΩ each into Rf 10 kΩ: 0.05 + 0.03 = 0.08 mA through Rf, out −0.8 V; the differential amplifier gives 10 × (5.05 − 5) = 0.5 V; the integrator falls 0.5 V a second (RC = 1 s) and stops at −15 V",
+     "ok": true
+    },
+    {
+     "label": "The differentiator gives −RC × the rate: −0.5 V while the input climbs 0.5 V a second, 0 V while it holds, +0.5 V on the way down",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "Rf",
+    "R1",
+    "Vin",
+    "circuit",
+    "noise"
+   ],
+   "readouts": [
+    "gain"
+   ],
+   "outputs": [
+    "gain"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Feedback holds the inputs equal",
+      "Predict the minus input",
+      "The two golden rules",
+      "Making a signal bigger",
+      "Now you: the same way up",
+      "Bigger and flipped",
+      "Now you: flipped",
+      "Ratio, not size",
+      "Both doubled",
+      "Boosting a difference",
+      "Put together: the integrator",
+      "Adding two signals"
+     ],
+     "value": 0
+    },
+    {
+     "id": "Rf",
+     "kind": "control",
+     "label": "Feedback resistor Rf",
+     "min": 0,
+     "max": 190,
+     "step": 10,
+     "log": false,
+     "value": 90,
+     "shown": true
+    },
+    {
+     "id": "R1",
+     "kind": "control",
+     "label": "Resistor R1",
+     "min": 10,
+     "max": 100,
+     "step": 10,
+     "log": false,
+     "value": 10,
+     "shown": false
+    },
+    {
+     "id": "Vin",
+     "kind": "control",
+     "label": "Input voltage Vin",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "log": false,
+     "value": 0.5,
+     "shown": false
+    },
+    {
+     "id": "circuit",
+     "kind": "choice",
+     "label": "Circuit",
+     "options": [
+      "noninv",
+      "inv"
+     ],
+     "labels": [
+      "Non-inverting",
+      "Inverting"
+     ],
+     "value": "noninv",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "noise",
+     "kind": "toggle",
+     "label": "Noise on the input",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Empty the capacitor",
+    "Run"
+   ],
+   "answers": [
+    {
+     "id": "kc5",
+     "answer": 2.4,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc7",
+     "answer": -3,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 4
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:51:47.358Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Says where a fact comes from (\"Textbooks add\"), and the basic op-amp integrator and differentiator both invert, which the summing amplifier's \"flipped\" already says but these two leave out."
+   },
+   {
+    "path": "practice.text",
+    "problem": "\"Textbooks add\" narrates a source; the supply limit is plain textbook knowledge and can be said directly."
+   }
+  ],
+  "notes": [
+   {
+    "path": "interactive.numbers",
+    "problem": "The practice's R_f of 190 kΩ is not a standard resistor value (E96 has 191 kΩ); fine as worked arithmetic, but a builder would pick the nearest standard value."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

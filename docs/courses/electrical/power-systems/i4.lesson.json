@@ -1,0 +1,296 @@
+{
+  "iid": "i4",
+  "title": "Switchgear and arcs",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the arc carrying current until a current zero, when you open the breaker.",
+    "title": "Opening a breaker on a fault",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A short lesson in ten steps on one picture, with Back and Continue.\n\nOn the left is a single-line diagram. One line stands for all three phases. An 11 kV supply feeds a transformer down to a 440 V main switchboard. A generator can feed the board too, and a switch puts a second one in parallel. Feeders run from the board to distribution boards. Each breaker carries a tag with its breaking capacity, in kA. Tap a busbar to put a three-phase fault on it. A readout then shows the prospective fault current there, in kA.\n\nOn the right is one breaker, opened up. Press Open. The contacts part, and an arc bridges the gap between them. Below it, the current wave runs on against time, in milliseconds. The arc carries the current until the wave reaches zero. There the arc goes out, and the trace stays flat at zero. On 50 Hz a zero comes every 10 ms.\n\nIf the fault current at a breaker is bigger than its breaking capacity, its tag turns red. That breaker is not fit to break that fault.\n\nThe worked example turns a fault level into a current: I = S ÷ (√3 × VL). S is the fault level in MVA. VL is the voltage between lines, in kV. I then comes out in kA. For 250 MVA at 11 kV, that is 13.1 kA.",
+    "ignores": "The fault current is drawn as a steady sine wave. A real fault current often starts lopsided, with an offset that dies away over a few cycles. The arc is drawn as if it took no voltage. A real arc has a voltage of its own, which pulls the current down a little. The arc goes out at the first zero after the contacts part. A real breaker may need one more half cycle, if the gap is still too hot. The breaker opens as soon as you press Open. A real one takes some milliseconds to trip and part its contacts. Only the sources drawn feed the fault. Running motors also feed a fault for a short time.",
+    "numbers": [
+      {
+        "label": "Step (the stepper), opening setting",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Arc core temperature in one high-voltage breaker, low end, K",
+        "value": 20000,
+        "kind": "constant",
+        "source": 18
+      },
+      {
+        "label": "Arc core temperature in one high-voltage breaker, high end, K",
+        "value": 25000,
+        "kind": "constant",
+        "source": 18
+      },
+      {
+        "label": "UK supply frequency, in hertz",
+        "value": 50,
+        "kind": "constant"
+      },
+      {
+        "label": "One cycle at 50 Hz, in milliseconds",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Time between current zeros at 50 Hz, in ms",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Supply frequency on many ships, in hertz",
+        "value": 60,
+        "kind": "constant"
+      },
+      {
+        "label": "Time between current zeros at 60 Hz, in ms",
+        "value": 8.3,
+        "kind": "computed"
+      },
+      {
+        "label": "A common MCB breaking capacity, in kA",
+        "value": 6,
+        "kind": "constant"
+      },
+      {
+        "label": "MCB rated current in the mistakes list, in amps",
+        "value": 32,
+        "kind": "assumed"
+      },
+      {
+        "label": "Square root of 3",
+        "value": 1.732,
+        "kind": "constant"
+      },
+      {
+        "label": "Design fault level of one 11 kV network, in MVA",
+        "value": 250,
+        "kind": "constant",
+        "source": 17
+      },
+      {
+        "label": "That network's voltage between lines, in kV",
+        "value": 11,
+        "kind": "constant",
+        "source": 17
+      },
+      {
+        "label": "1.732 × 11, rounded",
+        "value": 19.05,
+        "kind": "computed"
+      },
+      {
+        "label": "Fault current at 250 MVA and 11 kV, in kA",
+        "value": 13.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: switchboard voltage, in volts",
+        "value": 440,
+        "kind": "assumed"
+      },
+      {
+        "label": "Now you: fault level, in MVA",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "1.732 × 0.44, rounded",
+        "value": 0.762,
+        "kind": "computed"
+      },
+      {
+        "label": "Now you: fault current, in kA",
+        "value": 39.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: fault level with one generator, in MVA",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: breakers' breaking capacity, in kA",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Practice: fault current with one generator, in kA",
+        "value": 26.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: fault level with two generators, in MVA",
+        "value": 40,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: fault current with two generators, in kA",
+        "value": 52.5,
+        "kind": "computed"
+      },
+      {
+        "label": "kA per MVA of fault level at 440 V, about",
+        "value": 1.31,
+        "kind": "computed"
+      },
+      {
+        "label": "kA per MVA of fault level at 400 V, about",
+        "value": 1.44,
+        "kind": "computed"
+      },
+      {
+        "label": "Amps per MVA of fault level at 11 kV, about",
+        "value": 52.5,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Opening a breaker on a fault does not stop the current at once. The current jumps the gap between the parting contacts, as an arc.[^1] On AC, the arc goes out as the current passes through zero, if the gap has cooled.[^3] A breaker's breaking capacity is the biggest fault current it can do this for. So it must be at least the fault current the system can send to it.\n\n**1. Why the current jumps the gap**\nWhat happens between a breaker's contacts as they part on a fault? You have seen the spark when a plug is pulled out under load. This is the same thing, far bigger.\nJust after the contacts part, the gap is tiny. The voltage across that tiny gap makes a very strong electric field. The field tears electrons off the gas atoms. Gas with free electrons conducts. So the current carries on through a glowing channel, the arc.[^4]\nWhy does the current not just stop? The transformers, generators and cables in the circuit have inductance. Like any coil, they fight a sudden change in current. So the current flows on, through the arc.[^2] In a high-voltage breaker, the arc's core can reach 20 000 K to 25 000 K.[^18]\n\n**2. Why an AC arc goes out at a current zero**\nWhen can a breaker stop the arc? AC flows one way, then the other. So it passes through zero twice in each cycle. At 50 Hz a cycle takes 1 ÷ 50 s, which is 20 ms. Two zeros in 20 ms means a [[current zero]] every 10 ms.\nAt a zero no current flows, so nothing heats the arc. The gap cools, and the free electrons rejoin their atoms.[^6] The gas stops conducting.[^5] The supply voltage now sits across the gap. If the gap has cooled enough, that voltage cannot push current across again. The fault is cleared.[^3]\nIf the gap is still hot at the zero, it still conducts. Then the current flows on to the next zero. So a breaker's real job is to cool the gap fast.\n\n**3. Three ways to cool the gap: air, vacuum and SF6**\nHow does a breaker cool the gap? It depends on what fills it.\nAir. A low-voltage main switchboard's incomer is often an air circuit breaker, or ACB. A magnetic field drives its arc deep into an [[arc chute]], which stretches and cools it.[^8] A longer, cooler arc has more resistance. So its current falls, until it has too little energy to stay lit.[^7]\nVacuum. With no gas in the gap, the arc burns in metal vapour from the contacts.[^10] At a zero the vapour stops, and the arc goes out.[^11] The vapour settles on a metal shield.[^10] Then nothing is left in the gap to conduct.\nSF6. Sulphur hexafluoride is a man-made gas that insulates very well.[^12] So the gap soon insulates again after a zero. The arc is put out in a chamber of this gas, under pressure.[^13] Leaks are a worry for the environment.[^14]\n\n**4. Breaking capacity: the biggest fault it can clear**\nHow big a fault can a breaker clear? Its [[breaking capacity]] is the largest prospective current it can break, at a stated voltage.[^15] Prospective current is the PFC you measure at a board. It is the current through a perfect short, with the supply unchanged.[^21]\nThe rule to remember: breaking capacity must be at least the prospective fault current at the breaker.[^20] You already use this rule when you choose an MCB rated 6 kA.\nOn a big system, the fault current is often given as a fault level, in MVA. It works like a load's kVA: S = √3 × VL × I. Read it as root three, times the line voltage, times the fault current. Turn it round for the current: I = S ÷ (√3 × VL).\nA fault level above the breaker's rating can cause a catastrophic failure.[^19]\n\n**5. Worked example: is the breaker big enough?**\nSay a breaker sits on an 11 kV network with a design fault level of 250 MVA.[^17] What breaking capacity does it need? You do not need the network's impedances: the fault level is given.\n1. Write the rule: I = S ÷ (√3 × VL).\n2. Put in the MVA and the kV: I = 250 ÷ (1.732 × 11).\n3. Multiply out the bottom: I = 250 ÷ 19.05.\n4. Divide. MVA over kV gives kA: I = 13.1 kA.\nSo it must break at least 13.1 kA at 11 kV. Switchgear there is usually rated right at this limit.[^17]\nNow you: a 440 V switchboard has a fault level of 30 MVA. What must its breakers break? Check: I = 30 ÷ (1.732 × 0.44) = 30 ÷ 0.762 = 39.4 kA.\n\n**An opening breaker draws an arc, and on AC the arc goes out at a current zero.[^3] Its breaking capacity must be at least the prospective fault current at its point.[^20]**"
+  },
+  "analogy": {
+    "text": "Think of stopping a child's swing. Grab it at the bottom, moving fast, and it drags you along. Wait for the top of its swing instead. For an instant it is still, and you can catch it with ease. Even then it wants to fall back, so you must hold firm. A breaker works the same way. It waits for a current zero, the still moment. Then the cooled gap must hold back the voltage that tries to restart the current.",
+    "breaks": "You choose when to grab a swing. A breaker cannot choose. It opens when it is told to, then waits for the next zero. A swing slows gently towards the top, but a current zero passes in an instant. And DC is no swing at all: it never has a still moment."
+  },
+  "practice": {
+    "text": "**Safety first:** a fault level above a breaker's rating can cause a catastrophic failure, with supply lost and people hurt.[^19] So recheck the breaking capacity before you add a source, such as a second generator in parallel. A bigger transformer counts too.\n\n- Find the fault level at the board, in MVA or kA. The design or the fault study gives it.\n- Turn MVA into kA: I = S ÷ (√3 × VL), with S in MVA and VL in kV.\n- Read the breaker's breaking capacity off its rating plate, at your system's voltage.[^15]\n- Check: breaking capacity ≥ prospective fault current.[^20]\n- Do the check with the most sources that can run together.\n\n**Rules of thumb:** MVA over kV gives kA. At 440 V, each MVA of fault level is about 1.31 kA. At 400 V it is about 1.44 kA. At 11 kV it is only about 52.5 A. A current zero comes every 10 ms on 50 Hz, and every 8.3 ms on 60 Hz.\n\n**Worked example:** a 440 V switchboard runs on one generator. Say its fault level is 20 MVA, and every breaker is rated 50 kA. Can a second, identical set run in parallel?\n1. Work out one set: I = 20 ÷ (1.732 × 0.44).\n2. Multiply out the bottom: I = 20 ÷ 0.762.\n3. Divide: I = 26.2 kA. That is under 50 kA, so one set is fine.\n4. Add the second set. By product over sum, two equal sets give half the impedance: Z × Z ÷ (Z + Z) = Z ÷ 2.\n5. Half the impedance means about twice the fault level, if the sets make up most of the impedance. So it is about 40 MVA.\n6. Work out two sets: I = 40 ÷ 0.762 = 52.5 kA.\n7. Compare: 52.5 kA is more than 50 kA.\nSo the breakers are not fit for two sets in parallel. They need a breaking capacity above 52.5 kA.\n\n**Common mistakes**\n- Thinking the current stops when the contacts part. It flows on through the arc.\n- Mixing up a breaker's rated current and its breaking capacity. A 32 A MCB may be rated to break 6 kA.\n- Using the voltage to neutral in I = S ÷ (√3 × VL). Use the voltage between lines.\n- Checking with one generator, when two can run in parallel.\n- Mixing units. Put MVA with kV, and the answer comes out in kA.\n- Trusting an AC breaking capacity on DC. DC never passes through zero, so read the breaker's DC rating."
+  },
+  "practiceSkills": [],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers.",
+      "url": "https://www.nrc.gov/docs/ML1123/ML11238A225.pdf",
+      "quote": "All circuit breakers have contacts, and when the contacts separate during an opening operation they draw an arc, assuming that power is flowing through the device."
+    },
+    {
+      "n": 2,
+      "title": "AC High Voltage Circuit Breakers — IEEE PES Switchgear Committee tutorial",
+      "url": "https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf",
+      "quote": "When a circuit breaker is opened in a circuit where current is flowing, current is carried through an electric arc after contacts separation."
+    },
+    {
+      "n": 3,
+      "title": "Live Tank Circuit Breakers Application Guide — ABB",
+      "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/documenti_abb/ABB_Live_Tank_Circuit_Breaker_Application_Guide%20Ed1.1.pdf",
+      "quote": "When the circuit breaker contacts separate, an electric arc will be established, and current will continue to flow through the arc. Interruption will take place at an instant when the alternating current reaches zero."
+    },
+    {
+      "n": 4,
+      "title": "https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf",
+      "url": "https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf",
+      "quote": "The high electric field causes any gas between the contacts to ionize and support current flow through it, or arc."
+    },
+    {
+      "n": 5,
+      "title": "Live Tank Circuit Breakers Application Guide — ABB",
+      "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/documenti_abb/ABB_Live_Tank_Circuit_Breaker_Application_Guide%20Ed1.1.pdf",
+      "quote": "Thermal regime: The hot arc channel has to be cooled down to a temperature low enough that it ceases to be electrically conducting."
+    },
+    {
+      "n": 6,
+      "title": "AC High Voltage Circuit Breakers — IEEE PES Switchgear Committee tutorial",
+      "url": "https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf",
+      "quote": "When the arc temperature decreases, ions and electrons recombine and the medium resumes its isolating properties."
+    },
+    {
+      "n": 7,
+      "title": "https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf",
+      "url": "https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER5.pdf",
+      "quote": "This causes the arc resistance to rise, thus the arc current to drop, the arc temperature to decrease, and ultimately results in insufficient energy in the arc to keep it ionized."
+    },
+    {
+      "n": 8,
+      "title": "DS 5-19 Switchgear and Circuit Breakers (Data Sheet) — FM",
+      "url": "https://www.fm.com/FMAApi/data/ApprovalStandardsDownload?itemId=%7B292B92CA-650D-4ACF-A051-81864DBC7CE1%7D",
+      "quote": "This type of circuit breaker makes use of a magnetic field to force the arc deep into a specially designed arc chute. The chute cools and lengthens the arc to the point of extinction."
+    },
+    {
+      "n": 10,
+      "title": "Instructions for the use, operation, and maintenance of VCP-WG/VCP-WRG vacuum circuit breakers — Eaton",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/medium-voltage-vacuum-circuit-breakers/mv-vcp-wg-vaccum-circuit-breakers/5-15kv-vcp-wg-instruction-booklet.pdf",
+      "quote": "The arc burns in an ionized metal vapor which continually leaves the contact area and condenses on the surrounding metal shield."
+    },
+    {
+      "n": 11,
+      "title": "Instructions for the use, operation, and maintenance of VCP-WG/VCP-WRG vacuum circuit breakers — Eaton",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/medium-voltage-vacuum-circuit-breakers/mv-vcp-wg-vaccum-circuit-breakers/5-15kv-vcp-wg-instruction-booklet.pdf",
+      "quote": "At current zero, the arc is extinguished and vapor production ceases."
+    },
+    {
+      "n": 12,
+      "title": "— Technical Application Papers No. 26 Medium voltage switching devices: technologies and applications",
+      "url": "https://library.e.abb.com/public/619009ca06434972a40b3479a1ed3c69/AP_Apparecchi-manovra-MT(EN)C_1VCP000735.pdf",
+      "quote": "Sulfur hexafluoride or SF6 is a synthetic gas with excellent insulating capabilities and optimum thermal and chemical stability."
+    },
+    {
+      "n": 13,
+      "title": "1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers.",
+      "url": "https://www.nrc.gov/docs/ML1123/ML11238A225.pdf",
+      "quote": "The arc generated during opening is extinguished in a chamber filled with pressurized sulfur hexafluoride gas."
+    },
+    {
+      "n": 14,
+      "title": "1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers.",
+      "url": "https://www.nrc.gov/docs/ML1123/ML11238A225.pdf",
+      "quote": "There are environmental concerns with the SF6 gas if it leaks."
+    },
+    {
+      "n": 15,
+      "title": "— Technical Application Papers No. 26 Medium voltage switching devices: technologies and applications",
+      "url": "https://library.e.abb.com/public/619009ca06434972a40b3479a1ed3c69/AP_Apparecchi-manovra-MT(EN)C_1VCP000735.pdf",
+      "quote": "The breaking capacity of a circuit breaker is defined as the maximum prospective current the apparatus is able to break at a given voltage and in a given circuit."
+    },
+    {
+      "n": 17,
+      "title": "SPM 11kV Network Group Fault Level Mitigation — SP Energy Networks",
+      "url": "https://www.spenergynetworks.co.uk/userfiles/file/ED2-LRE-SPM-007-CV3-EJP%20-%20SPM%2011kV%20Network%20Group%20Fault%20Level%20Mitigation%20-%20Issue%202.pdf",
+      "quote": "The design fault level limit for 11kV network is 250MVA/13.12kV (RMS Break) and the 11kV switchgear is usually rated equal to the design limits."
+    },
+    {
+      "n": 18,
+      "title": "AC High Voltage Circuit Breakers — IEEE PES Switchgear Committee tutorial",
+      "url": "https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf",
+      "quote": "The arc core that has a very high temperature of 20 000 K to 25 000 K."
+    },
+    {
+      "n": 19,
+      "title": "GUIDELINES FOR THE SUBMISSION OF THE FINAL PAPER",
+      "url": "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/2033",
+      "quote": "If the fault level on a system exceeds the ratings of any connected equipment, this can cause catastrophic failures leading to loss of customer power supplies and potential injury to the public and personnel."
+    },
+    {
+      "n": 20,
+      "title": "Microsoft PowerPoint - Unit 3 Symmetrical Fault Analysis — SRM Institute of Science and Technology",
+      "url": "https://webstor.srmist.edu.in/web_assets/srm_mainsite/files/2018/symmetrical_fault_analysis.pdf",
+      "quote": "The circuit breaker breaking capacity must be equal to or greater than the short circuit MVA."
+    },
+    {
+      "n": 21,
+      "title": "3 Calculation of Short-Circuit Currents in Three-Phase Systems — ABB Switchgear Manual",
+      "url": "http://at.dii.unipd.it/renato.gobbo/didattica/corsi/Componenti_tecnologie_elettrici/ABB_swithgear_manual_E11/ABB_11_E_03_druck.pdf",
+      "quote": "Prospective (available) short-circuit current: the short-circuit current which would arise if the short circuit were replaced by an ideal connection having negligible impedance without alteration of the incoming supply."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

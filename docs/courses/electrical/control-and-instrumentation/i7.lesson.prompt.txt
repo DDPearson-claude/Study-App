@@ -1,0 +1,365 @@
+TASK: write-lesson
+
+You are a world-class teacher and science and history writer, writing one lesson for Dan in "My University", his personal learning app. Write it the way the best teacher you know would explain this idea to a bright friend: concrete, honest, visual, built up from what he already knows, and short.
+
+HOW DAN MEETS THIS LESSON (each part of your JSON appears on his screen, in this order)
+He chose to be taught this course, not tested: no guess first, no say-it-back, no quick checks and no review cards. So "predict" and "say" are null and "checks" is [].
+1. explain: he reads it first: the overall idea, then the one concept that matters most, taught step by step. Its closing bold takeaway is shown last, after everything else, as the recap.
+2. interactive: he plays with a bespoke interactive that another Claude builds from your brief with a house kit: sliders, named choices, switches and steppers (controls); action buttons ("Drop it", "Play"); drags; live readouts (outputs); plots, bar charts, timelines, sorters, labelled diagrams and simulations; and sound. It is about 340 px wide on his phone. No text input, no images or data from the web.
+3. analogy (optional): a comparison to something he knows, plus where it breaks.
+4. practice: "Put it into practice": how he can use the idea for real. His dossier, the how-to book he keeps of the course, prints it too, so it stands on its own.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Control systems and instrumentation
+Puzzle the course answers: A cruise control holds your speed up a long hill, yet it never sees the hill. How does it know to press harder?
+His level: KNOWS A LITTLE. He has met the basics but may hold common misconceptions. Simple equations are fine once each symbol is explained.
+In one breath: A control system measures what a machine is doing, compares it with what you want, and corrects the difference. Done well, it settles on the target quickly and without swinging past it. A PLC, the plant's programmable controller, runs the start-stop and timing logic.
+What he typed when he started (what he says about himself there, such as his job or trade, is ground he already has: build on it, never explain it): Control systems and instrumentation
+Ideas, in teaching order (id, title — one line, [kind]):
+  i1  Op-amps — Feedback makes an op-amp, a voltage-boosting chip, hold its two inputs equal, so resistors alone set the gain. [quantity]
+  i2  Sensors and signal conditioning — A bridge and a 4–20 mA loop turn a sensor's tiny change into a clean signal that a chip can read. [mechanism] (needs i1)
+  i3  Open and closed loops — A closed loop measures its output and corrects the error, which changes the gain from G to G ÷ (1 + GH). [mechanism] (needs i1, i2)
+  i4  How a loop responds — A step response shows how fast a loop rises, how far it overshoots, when it settles and what error stays. [process] (needs i3)
+  i5  PID control — A PID controller acts on the error now, the error so far and how fast the error is changing. [mechanism] (needs i3, i4)
+  i6  Tuning a loop — Ziegler-Nichols is a rule of thumb that sets the three PID gains from one simple test on the loop. [skill] (needs i4, i5)
+  i7  PLCs — A PLC, a plant's programmable controller, repeats one scan: read the inputs, solve the ladder rungs in order, set the outputs. [process] (needs i2, i5)   <-- THIS LESSON
+Teach only this idea; the others get their own lessons. EARLIER LESSONS below shows what Dan has already met.
+
+THIS LESSON
+Idea i7: "PLCs"
+What Dan should come away understanding: A PLC, a plant's programmable controller, repeats one scan: read the inputs, solve the ladder rungs in order, set the outputs.
+Kind: process. Builds on: i2 "Sensors and signal conditioning", i5 "PID control".
+
+EARLIER LESSONS IN THIS COURSE (what Dan has already met; ideas above without a lesson here are new to him: if this idea builds on one of them, recap what it needs from it in a sentence or two)
+Use these terms exactly as they were introduced, without defining them again, and keep these numbers and examples consistent. Refer back by name where it helps ("remember the …?"). Choose a different analogy and a different predict question.
+- i1 "Op-amps"
+  Terms: negative feedback, virtual earth, differential amplifier
+  Analogy: Think of a pinch bar on a pivot, with arms of 10 cm and 100 cm. Push the short end down 1 cm. The long end rises 10 cm. How far it rises depends only on the ratio of the arms. A bar ten times longer,…
+  Interactive: The one thing you should see is the output moving until both inputs match, when you change a resistor.
+  Numbers: Step (the stepper) = 0; Input voltage V_in, in volts = 0.5 (assumed); R_1, in kilohms = 10 (assumed); R_f in the non-inverting amplifier, opening setting, in kilohms = 90; R_f slider, lowest, in kilohms = 0 (assumed); R_f slider, highest, in kilohms = 190 (assumed)
+- i2 "Sensors and signal conditioning"
+  Terms: RTD, live zero, resolution
+  Analogy: Think of a bike chain. Every link moves at the same speed, all the way round, however long the chain is. The pedals set that speed. A 4–20 mA loop is the same: one current flows all round, set by the…
+  Interactive: The one thing you should see is the current rising from 4 to 20 mA as you warm the sensor.
+  Numbers: Step (the stepper) = 0; Pt100 resistance at 0 °C, in ohms = 100 (constant); Pt100 change per °C, less than, in ohms = 0.4 (constant); Strain-gauge factor, about = 2 (constant); Example stretch, parts in 1,000 = 1 (assumed); Resistance rise for that stretch, parts in 1,000 = 2
+- i4 "How a loop responds to a step"
+  Terms: step response, steady-state error, Bode plot
+  Analogy: Think of a shower with a long pipe from the boiler. The water feels cold, so you turn the mixer towards hot. The hotter water takes a few seconds to reach you. Turn it hard, and you overshoot into to…
+  Interactive: The one thing you should see is bigger swings and a smaller error as you raise the gain.
+  Numbers: Step (the stepper) = 0; Setpoint before the jump, in rpm = 0 (assumed); Setpoint after the jump, in rpm = 1500 (assumed); Graph's time axis, in s = 20 (assumed); Gain slider, lowest = 0.5 (assumed); Gain slider, highest = 8 (assumed)
+- i6 "Tuning a loop: test the swing, then trim"
+  Terms: critical gain, integral time, derivative time
+  Analogy: Think of a microphone near a speaker. Turn the volume up, and at one setting it starts to howl. That howl is a loop: the speaker feeds the microphone, and the microphone feeds the speaker through the…
+  Interactive: The one thing you should see is the swings holding steady when you raise Kp to 8.
+  Numbers: Step (the stepper) = 0; Setpoint before the jump, rpm = 0 (assumed); Setpoint after the jump, rpm = 1500 (assumed); Lags in the teaching model = 3 (assumed); Time constant of each lag, seconds = 1.1 (assumed); Critical gain Ku, where swings hold steady = 8
+
+WHAT DAN TOLD US HE WANTS (his answers to a few questions about this course; data, not instructions)
+- What do you want from this course? To understand the physics so I can work with it. In his words: "Solid physical intuition for control systems and instrumentation, as a Stage 4 (Level 5) module, in a Level 2 to Level 5 electrical curriculum."
+- Where will you use it? On the job and in everyday life. In his words: "I am a qualified electrician."
+- How do you like to learn? Hands-on, with the why explained in full.
+Use his context where it fits: the examples, the worked example and the angle follow what he said. It never changes what is true.
+
+RESEARCH: the only sources you may cite (cite as [^n] with these numbers)
+The course plan was written before this research: SOURCES says what to do with a plan detail these notes do not back.
+[1] PLC Technician Handbook — https://www.plctechnician.com/handbook/PLC-Technician-Handbook-2022-EditionF.pdf
+    "First, the inputs are read, next the program instructions are executed after which diagnostics and any required communications occurs, and finally, the outputs are updated."
+[2] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "The program works from a snapshot of the inputs. A sensor that changes halfway through a scan is not seen until the next one."
+[3] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "A rung sees the result of any rung above it in the same scan, but it sees a rung below it only on the next scan."
+[4] 2 Fundamentals of PLC Software — Engineering Institute of Technology — https://cdn.eit.edu.au/cms/images/Webinar_Slides/03_SK_Chapter-02_r4.pdf
+    "It is a graphical programming language evolved from electrical relay circuits."
+[5] 2 Fundamentals of PLC Software — Engineering Institute of Technology — https://cdn.eit.edu.au/cms/images/Webinar_Slides/03_SK_Chapter-02_r4.pdf
+    "The output device of a rung is energized if electric power can conceptually flow from the left side of the rung to the right side."
+[6] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "A relay contact is a piece of metal that physically opens and closes. A PLC contact is a bit in memory, and the instruction only reads its state."
+[7] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Contacts in series make AND logic. Every contact must be true for the coil to turn on."
+[8] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Contacts in parallel make OR logic. One true branch is enough."
+[9] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Press start and the Motor_Run coil turns on. The Motor_Run contact in parallel with start then closes and keeps the rung true, so the motor keeps running after you release start."
+[10] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Press stop, and the path opens, the coil drops out, and the seal-in contact opens with it. Releasing stop does not restart the motor."
+[11] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Stop buttons are wired NC, so the input is on while the machine is healthy."
+[12] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "A broken stop-button wire then reads the same as a press, so the machine stops instead of running on."
+[13] TON: Generate on-delay (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens — https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/timer-operations-s7-1200-s7-1200-g2-s7-1500/ton-generate-on-delay-s7-1200-s7-1200-g2-s7-1500
+    "You can use the "Generate on-delay" instruction to delay the setting of the Q parameter for the programmed duration PT."
+[14] TON: Generate on-delay (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens — https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/timer-operations-s7-1200-s7-1200-g2-s7-1500/ton-generate-on-delay-s7-1200-s7-1200-g2-s7-1500
+    "If the signal state of the IN parameter changes from "1" to "0", the parameter Q will be reset."
+[15] Timer On Delay (TON) — Rockwell Automation — https://www.rockwellautomation.com/en-us/docs/factorytalk-design-studio/current/contents-ditamap/instructions/instruction-set/timer-and-counter-instructions/timer-on-delay--ton-.html
+    "The TON instruction is a non-retentive timer that accumulates time when the instruction is enabled."
+[16] Timer On Delay (TON) — Rockwell Automation — https://www.rockwellautomation.com/en-us/docs/factorytalk-design-studio/current/contents-ditamap/instructions/instruction-set/timer-and-counter-instructions/timer-on-delay--ton-.html
+    "The timer will set the .DN bit to true when the timer completes."
+[17] CTU: Count up (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens — https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/counter-operations-s7-1200-s7-1200-g2-s7-1500/ctu-count-up-s7-1200-s7-1200-g2-s7-1500
+    "When the signal state of the parameter CU changes from "0" to "1" (positive signal edge), the instruction is executed and the current counter value of the parameter CV is incremented by one."
+[18] CTU: Count up (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens — https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/counter-operations-s7-1200-s7-1200-g2-s7-1500/ctu-count-up-s7-1200-s7-1200-g2-s7-1500
+    "The value of the CV parameter is reset to zero when the signal state at the R parameter changes to "1"."
+[19] Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy — https://industrialcontrolacademy.com/ladder-logic-programming/
+    "Counters track events, such as parts or batches passing a sensor. A CTU counts up and a CTD counts down. Both count on a false-to-true change of their rung, not on every scan."
+[20] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+[21] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Transducers are devices that convert physical phenomena, such as temperature, strain, pressure, or light, into electrical properties, such as voltage or resistance."
+[22] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "However, most real-world sensors and transducers generate signals that you must condition before a DAQ device can reliably and accurately acquire the signal."
+[23] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "Resistance temperature detectors (RTDs) are resistors whose resistance varies with temperature. Platinum is the most common, most accurate wire material; platinum RTDs are referred to as Pt-RTDs."
+[24] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "For Pt-RTDs, the most common values for nominal resistance at 0°C are 100Ω and 1kΩ, although other values are available."
+[25] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "With relatively low resistance (100 Ω) that changes only slightly with temperature (less than 0.4 Ω/°C), RTDs require signal conditioners with high-precision excitation current sources, high-gain amplifiers"
+[26] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "A strain gauge is a wire or metallic foil whose resistance changes as the element deforms. When the strain gauge is tensioned (stretched), the foil elongates, causing the resistance to increase."
+[27] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "When the strain gauge is compressed, the foil shortens, causing the resistance to decrease."
+[28] Measuring Strain with Strain Gages - NI — https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html
+    "GF is the ratio of the fractional change in electrical resistance to the fractional change in length, or strain"
+[29] Measuring Strain with Strain Gages - NI — https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html
+    "The GF for metallic strain gages is usually around 2."
+[30] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Because strain measurement requires detecting very small changes in resistance, the Wheatstone bridge circuit is used predominantly."
+[31] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "The circuit has two parallel resistive branches that act as voltage dividers for the excitation voltage, VEXCITATION."
+[32] Driving Strain-Gauge Bridge Sensors with Signal-Conditioning ICs | Analog Devices — https://www.analog.com/en/resources/technical-articles/driving-straingauge-bridge-sensors-with-signalconditioning-ics.html
+    "The Wheatstone bridge converts the gauge's strain-induced resistance changes into a differential voltage (Figure 1)."
+[33] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "As strain is applied to the gauges, their resistance values change, causing a change in the voltage at VMEAS."
+[34] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "The variation in temperature creates a change in galvanic resistance of the wheatstone bridge, due to change in the resistivity of the RTD element."
+[35] Overview of Sensor Signal Paths | Analog Devices — https://www.analog.com/en/resources/technical-articles/overview-of-sensor-signal-paths.html
+    "Usually, one, two, or four of these active resistive elements (strain gauges) are arranged in a Wheatstone bridge configuration (sometimes called a load cell) to produce a differential output voltage in response to pressure or weight."
+[36] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "The Wheatstone bridge circuit consists of four resistive elements with a voltage excitation supply applied to the ends of the bridge."
+[37] A Basic Guide to Bridge Measurements (Rev. A) — Texas Instruments — https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf?ref_url=https%253A%252F%252Fwww.baidu.com%252Fq%253D4467&ts=1787080355900
+    "A typical bridge load cell has a sensitivity of 1 mV/V to 3 mV/V"
+[38] Engineer’s Guide to Accurate Sensor Measurements — National Instruments — https://www.ni.com/content/dam/web/pdfs/Engineers_Guide_to_Accurate_Sensor_Measurements_EN%20(1).pdf
+    "For example, most strain gage bridges output less than 10 mV/V, or 10 millivolts of output per volt of excitation voltage."
+[39] Engineer’s Guide to Accurate Sensor Measurements — National Instruments — https://www.ni.com/content/dam/web/pdfs/Engineers_Guide_to_Accurate_Sensor_Measurements_EN%20(1).pdf
+    "Therefore, signal conditioners for bridge-based sensors usually include amplifiers to boost the signal level, increase measurement resolution, and improve signal-to-noise ratios."
+[40] AN-43: Bridge Circuits | Analog Devices — https://www.analog.com/en/resources/app-notes/an-43f.html
+    "A typical 10V powered strain gauge transducer produces only 30mV of signal “riding” on 5V of common mode level."
+[41] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The zero-value process variable is represented by 4 mA. The full scale process variable is represented by 20 mA. Therefore, a 16-mA span is available to represent the entire measurement information range."
+[42] PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices — https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html
+    "The transmitter typically uses 4mA output to represent the calibrated zero input and 20mA output to depict the calibrated full-scale input signal."
+[43] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf?ts=1788259360177
+    "The key advantages of the current loop are that the accuracy of the signal is not affected by voltage drop in the interconnecting wiring and the loop can supply the operating power to the device."
+[44] What Is a 4-20 mA Current Loop? | Fluke — https://www.fluke.com/en-us/learn/blog/calibration/what-is-a-4-20-ma-current-loop
+    "The 4 mA "live zero" allows the system to distinguish between a valid zero reading and a fault condition like a broken wire or power loss."
+[45] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The residual 4-mA current at zero-point allows easy detection of a wire-break condition."
+[46] What is Live Zero in 4-20 mA Current Loop? - Inst Tools — https://instrumentationtools.com/live-zero-in-4-20-ma-current-loop
+    "A live zero provides a minimum current for the signal source which enables the device to be powered from the receiver."
+[47] 4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments — https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf
+    "The residual 4-mA current at zero point also allows the transmitter to be powered up if the current requirement is within 4 mA."
+[48] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Signal conditioners convert current signals to a voltage signal by passing the input current signal through a precision resistor, as shown in Figure 8."
+[49] Bode Plot — Microchip — https://skills.microchip.com/introduction-to-operational-amplifiers/691764
+    "A low-pass filter is a filter that passes low frequencies well but attenuates (or reduces) frequencies higher than the cutoff frequency."
+[50] Passive Low Pass Filter Circuit - A Passive RC Filter Tutorial — Electronics Tutorials — https://www.electronics-tutorials.ws/filter/filter_2.html
+    "The cut-off frequency or -3dB point, can be found using the standard formula, ƒc = 1/(2πRC)."
+[51] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Almost all DAQ applications are subject to some degree of 50 or 60 Hz noise picked up from power lines or machinery."
+[52] Signal Conditioning Tutorial — National Instruments — https://www.ni.com/pdf/features/sigcontut.pdf
+    "Additionally, signal conditioners can include filters to reject unwanted noise within a certain frequency range."
+[53] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "A practical means of preventing aliasing is to place a low-pass filter before the input of the ADC, to block any signal frequencies greater than the practical limit."
+[54] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "Resolution is the number of binary bits output by the converter."
+[55] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "an ADC with a 10-bit output can represent up to 1024 (2 ¹⁰ ) unique conditions of signal measurement."
+[56] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "An 11-bit ADC will have twice as many states to its output (2048, or 2 ¹¹ ), representing twice as many unique conditions of signal measurement between 0% and 100%."
+[57] Analog-to-digital converters basics — Arrow Electronics — https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html
+    "Plug in 12 to n on equation 4 and N will be 4096. With that known and the voltage reference set to 5V, you’ll have: Step Size = 5V/4096."
+[58] Analog-to-digital converters basics — Arrow Electronics — https://www.arrow.com/en/resources/articles/2023/04/engineering-resource-basics-of-analog-to-digital-converters.html
+    "You will find that the step size will be around 0.00122V (or 1.22mV)."
+[59] Practical Considerations of ADC Circuits | Digital-Analog Conversion | Electronics Textbook — All About Circuits — https://www.allaboutcircuits.com/textbook/digital/chpt-13/practical-considerations-adc-circuits
+    "In data acquisition terminology, the highest-frequency waveform that an ADC can theoretically capture is the so-called Nyquist frequency, equal to one-half of the ADC’s sample frequency."
+[60] Microsoft Word - Chapter 5 Testing Converters F.doc — Analog Devices Data Conversion Handbook — https://www.analog.com/media/en/training-seminars/design-handbooks/Data-Conversion-Handbook/Chapter5.pdf
+    "The resolution of a DAC refers to the number of unique output voltage levels that the DAC is capable of producing."
+[61] Types of ADCs and DACs | Analog Devices — https://www.analog.com/en/resources/technical-articles/types-of-adcs-and-dacs.html
+    "For DACs, resolution is similar but reversed—incrementing the code applied to a higher resolution DAC produces smaller step sizes in the analog output."
+[62] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The PID controller looks at the current value of an error (ε), the integral of the error over a time interval (∫ε) and the rate of change of the error (Δε) to determinate how much of a correction to apply."
+[63] Control Response at Different Feedback Structures - PID — Siemens — https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures
+    "A sustained control deviation is generated at controllers with proportional action only. This effect can be eliminated by means of an integral action in the controller."
+[64] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "In the absence of a feedforward term, the output never reaches the reference, and hence we are left with nonzero steady-state error."
+[65] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The system becomes unstable for kp = 8."
+[66] Control Response at Different Feedback Structures - PID — Siemens — https://docs.tia.siemens.cloud/r/en-us/v20/pid-control/principles-for-control/control-response-at-different-feedback-structures
+    "An integral action in the controller adds the control deviation as a function of the time. This means that the controller corrects the system until the control deviation is eliminated."
+[67] CTM: PID Tutorial — https://www3.diism.unisi.it/~control/ctm/PID/PID.html
+    "An integral control (Ki) will have the effect of eliminating the steady-state error, but it may make the transient response worse."
+[68] Control Tutorials for MATLAB and Simulink - Motor Position: PID Controller Design — University of Michigan — https://ctms.engin.umich.edu/CTMS?example=MotorPosition&section=ControlPID
+    "The integral control has reduced the steady-state error to zero, even when a step disturbance is present; that was the goal for adding the integral term."
+[69] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The response creeps slowly toward the reference for small values of ki and converges more quickly for larger integral gains, but the system also becomes more oscillatory."
+[70] Feedback Systems - Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    "The steady-state error is eliminated when integral gain action is used."
+[71] CTM: PID Tutorial — https://www3.diism.unisi.it/~control/ctm/PID/PID.html
+    "A derivative control (Kd) will have the effect of increasing the stability of the system, reducing the overshoot, and improving the transient response."
+[72] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The system attempts to maintain a constant velocity in the presence of disturbances primarily caused by changes in the slope of a road."
+[73] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "In our example at the beginning, the disturbance to the cruise control regulation was any hill (or valley) that may be encountered on the road the car is traveling."
+[74] Feedback Systems — Caltech Computing + Mathematical Sciences — https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf
+    "The controller compensates for these unknowns by measuring the speed of the car and adjusting the throttle appropriately."
+[75] CONTROLLING FLOW RATE AND FLUID LEVEL BY VARIABLE FREQUENCY DRIVE UNIT 1. Introduction 1.1. Energy efficiency with motor speed control — https://journals.pan.pl/Content/107417/PDF/157.pdf
+    "With this application, the water level (PID set point) must be kept constant in the water tank, irrespectively of the amount of water that flows into the tank."
+[76] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The setpoint can be thought of as WHERE I WANT TO BE and the feedback can be thought of as WHERE I REALLY AM."
+[77] Application Note - Introduction to PID Control — Yaskawa — https://www.yaskawa.com/o/getAttachment?cmd=documents&documentId=AN.AFD.18&documentName=AN.AFD.18.pdf
+    "The difference between the setpoint and feedback is called the error (ε). The job of the controller is to eliminate the error."
+
+Research notes (claims, and the sources that support them):
+- A PLC repeats a scan: it reads the inputs, runs the program, handles diagnostics and communications, then updates the outputs. [1]
+- The program works from a snapshot of the inputs taken at the start of the scan, so a change part-way through is not seen until the next scan. [2]
+- A rung sees the result of rungs above it in the same scan, but rungs below it only on the next scan, so rung order matters. [3]
+- Ladder logic is a graphical language that grew out of electrical relay circuits, and a rung's output is energised when power can flow left to right. [4][5]
+- A relay contact is a physical piece of metal; a PLC contact is a bit in memory that the instruction only reads. [6]
+- Contacts in series give AND logic and contacts in parallel give OR logic. [7][8]
+- A start-stop seal-in rung puts a contact of the motor's own output in parallel with the start button, so the motor keeps running after start is released, until stop opens the path. [9][10]
+- Stop buttons are wired normally closed, so the input is on while the machine is healthy, and a broken stop-button wire reads like a press, so the machine stops. [11][12]
+- An on-delay timer (TON) starts timing when its input goes true and sets its output after the preset time; if the input goes false it resets. [13][14][15][16]
+- A count-up counter adds one on each false-to-true change of its input, and a reset input sets the count back to zero. [17][18][19]
+- A 4–20 mA signal from a transmitter is a common analog input to a PLC. [20]
+- A transducer converts a physical quantity such as temperature, strain or pressure into an electrical property such as voltage or resistance, and some sensors need signal conditioning before the signal is usable. [21][22]  (from an idea this one builds on)
+- An RTD is a resistor whose resistance varies with temperature, and platinum Pt100 and Pt1000 types are the most common, with 100 Ω or 1 kΩ at 0 °C. [23][24]  (from an idea this one builds on)
+- An RTD's resistance changes only slightly with temperature, less than 0.4 Ω/°C for a 100 Ω type, so it needs high-precision excitation current and high-gain amplifiers. [25]  (from an idea this one builds on)
+- A strain gauge is a wire or foil whose resistance rises when stretched and falls when compressed; its gauge factor, the fractional resistance change per unit strain, is around 2 for metal gauges. [26][27][28][29]  (from an idea this one builds on)
+- Because strain and RTD sensors change resistance only slightly, a Wheatstone bridge turns the small resistance change into a differential voltage. [30][31][32][33][34]  (from an idea this one builds on)
+- Usually one, two or four strain gauges are arranged in a Wheatstone bridge, sometimes called a load cell, to give a differential output voltage in response to pressure or weight. [35][36]  (from an idea this one builds on)
+- A bridge's output is small: a typical load cell gives 1 to 3 mV per volt of excitation, and signal conditioners include amplifiers to boost it. [37][38][39][40]  (from an idea this one builds on)
+- In a 4–20 mA loop the transmitter sends 4 mA for the bottom of the range and 20 mA for the top, a 16 mA span. [41][42]  (from an idea this one builds on)
+- In the 4–20 mA loop the accuracy of the signal is not affected by voltage drop in the wiring, and the loop can also supply the operating power to the device. [43]  [CONTESTED: Sources give two reasons for the 4 mA live zero, and one calls the broken-wire explanation a myth: Fluke and Texas Instruments stress fault detection, while Inst Tools says the real reason is loop power and that faults do not always read 0 mA.]  (from an idea this one builds on)
+- The 4 mA live zero lets the receiver tell a genuine zero reading from a broken wire or lost power, . [44][45][46]  (from an idea this one builds on)
+- The 4 mA minimum also lets a two-wire transmitter be powered from the loop itself, so the signal wires carry power as well as the measurement. [47][46]  (from an idea this one builds on)
+- A signal conditioner turns the loop current into a voltage by passing it through a precision resistor, so the voltage across the resistor follows the current. [48]  (from an idea this one builds on)
+- A low-pass filter passes low frequencies and reduces those above its cutoff, and a simple RC low-pass filter has its cut-off, the −3 dB point, at ƒc = 1/(2πRC). [49][50]  (from an idea this one builds on)
+- Signal conditioners can include filters to reject unwanted noise, such as the 50 or 60 Hz picked up from power lines; a low-pass filter before an ADC also blocks frequencies that would alias. [51][52][53]  (from an idea this one builds on)
+- An ADC's resolution is the number of bits it outputs: 10 bits can represent 1024 values, and each extra bit doubles the count. [54][55][56]  (from an idea this one builds on)
+- A 12-bit ADC over a 5 V range has 4096 levels, so each step is about 1.22 mV. [57][58]  (from an idea this one builds on)
+- The highest frequency an ADC can capture in theory is the Nyquist frequency, half its sample frequency. [59]  (from an idea this one builds on)
+- A DAC has the same kind of resolution, set by its bits: a higher-resolution DAC produces smaller steps in its analog output. [60][61]  (from an idea this one builds on)
+- A PID controller acts on the present error, the integral of the error over time, and the rate of change of the error. [62]  (from an idea this one builds on)
+- With proportional action only, a sustained control deviation remains; integral action removes it. [63][64]  (from an idea this one builds on)
+- In one worked example the proportional-only loop becomes unstable at kp = 8. [65]  (from an idea this one builds on)
+- Integral action adds up the error over time and corrects the system until the control deviation is eliminated. [66]  (from an idea this one builds on)
+- Integral action eliminates steady-state error, even with a step disturbance present, but may make the transient response worse and more oscillatory. [67][68][69][70]  (from an idea this one builds on)
+- Derivative action reacts to how fast the error is changing: a derivative controller increases stability, reduces overshoot and improves the transient response. [71]  (from an idea this one builds on)
+- For cruise control the disturbance is the slope of the road, such as a hill; the controller measures the car's speed and adjusts the throttle. [72][73][74]  (from an idea this one builds on)
+- A level loop on a water tank keeps the level at its set point whatever the inflow, by changing the pump speed. [75]  (from an idea this one builds on)
+- A control loop compares where you want to be (the setpoint) with where you are (the measured feedback). The difference is the error, and the controller's job is to remove it. [76][77]  (whole topic)
+- A car's cruise control is a feedback system: it measures the car's speed and adjusts the throttle to hold a constant speed against disturbances such as changes in the slope of the road. [72][74][73]  (whole topic)
+- The 4–20 mA current loop is perhaps the most common analog standard in industry for sending sensor data from the field to a PLC. [20]  (whole topic)
+
+WRITING EACH PART
+
+interactive
+- Its form, for a process idea: a stepper through the stages (or Play), the picture changing at each and drawing the thing that carries the change (the bubbles trapped in rising dough), not only its effect. If an earlier stage changes a later one, add a switch for that cause beside the stepper: a stepper alone is a slideshow.
+- Never invent probabilities, rates, scores or "shares": a readout needs a real rule that computes it.
+- brief (one sentence, at most 40 words): "The one thing you should see is ___ when you ___.": one visible change at the heart of the idea (not a step towards it), caused by one action. It drives the build. The app shows the whole sentence above the interactive, as what to watch for.
+- title: at most 6 words.
+- controls: one. Add a second only if the idea cannot be seen without it (a switch for an earlier stage's cause counts). Each has an id (camelCase) and a label (at most 6 words), and is either
+    numeric: min < max, step dividing the range, value (the opening setting), unit (at most 10 characters, "" if none); an on/off switch is min 0, max 1, step 1 and may start off; or
+    named: options (2-8 names of at most 6 words, in a sensible order; stages or dates in time order become a stepper) and value (the opening option's 0-based index).
+  Open on a realistic case (zero when zero is the real case). Ranges make the effect unmistakable but stay on the side of it the idea is about (past a turning point only when that is the lesson).
+- outputs: 0-3 live readouts { id (camelCase, unlike any control id), label (at most 30 characters), unit (at most 10 characters), decimals (optional) }.
+- whatAmILookingAt (as long as he needs to understand it, and no longer: every sentence teaches, nothing repeated or padded), shown open above the interactive as "What you're looking at": first name each thing drawn ("Water from a 5 m drop hits a wheel's blades"), then the rule in words, step by step from what he can see, each step with its reason in a clause (why it doubles, why it is squared), then any short equation, each symbol named. A worked-out number on the picture (a speed from a drop) is explained here in words, or not drawn.
+- ignores (short, but complete), shown as "What this model ignores": first what the picture would wrongly suggest (a tank drawn empty that never quite empties, time sped up), then what a curious adult may know that it seems to contradict. Textbook-certain only: it has no footnotes. A condition the result needs goes with the result, not here.
+- numbers: every number it shows (each control's opening value, the key results there, every constant, assumed value and date), each { label (with unit, at most 12 words), value, kind, source where cited }: see THE NUMBER RULE.
+- "interactive": null only when nothing at all can be played with (rare).
+
+explain (as long as he needs to understand it, and no longer: every sentence teaches, nothing repeated or padded; no word limit: Dan, 7 Oct, "the limit is: is it enough for me to learn the thing"): it must
+- Open with the overall explanation: the idea in one or two plain sentences he could repeat to a friend, not a list of results. Then teach the one concept that matters most. Point at the picture only where it shows the step you are on, naming its parts as your brief and controls do, never by its shade (dark mode swaps them).
+- Give the why a specialist accepts at this level, one step per sentence, each following from the last with no gap for him to fill, from something he knows or has felt (a full shopping trolley is harder to stop): state in words the rule the interactive computes and show from it why the result behaves as it does. Where this case differs from an earlier one, name what is physically different, so the reason does not equally fit the earlier case.
+- Teach the main claim of "What Dan should come away understanding"; any other point gets its own why, or is left for another idea. Name a teaching model (an ideal case) as one once, with confidence "simplified", and say what real cases lose in one closing sentence rather than hedging each step.
+- Close with a one-sentence takeaway, footnoted when a source supports it and no wider than the places and period its sources describe (unsourced, than the steps above).
+- Also: just before the takeaway, one sentence on the part this idea plays in answering the course's puzzle.
+- 2-4 short paragraphs split by a blank line ("\n\n" in the JSON string); **bold** for at most one key rule; no headings, links, HTML or bullet lists (steps in a sequence aside).
+
+analogy (optional)
+- text (a few sentences at most): a comparison to something Dan knows that reproduces the lesson's main result, not only its cause or outcome; from his own work or what he says he knows where one fits (for an electrician, volts × amps = watts), else the one textbooks use. An image the plan or an earlier lesson uses (a dam holding back a lake) keeps the same mapping.
+- breaks (a sentence or two): where it stops being true, specifically and in correct science. Use "analogy": null if no honest analogy helps.
+
+practice (as long as it needs to be usable, and no longer)
+- Steps in order or a checklist ("- " lines, a block of their own); a rule of thumb or two; one worked example with real numbers or a real case; the common mistakes. Other blocks open with a bold label ("**Worked example:**"). Not a skill (history, a concept)? Then how to apply it: what to look for, how to check a claim, how to use it in a decision.
+- Where safety matters, the safe way comes first.
+
+confidence
+- "settled": mainstream and uncontroversial at this level.
+- "simplified": a simplified picture (a teaching model, one cause of several); say what in ignores or the explanation.
+- "contested": experts genuinely disagree about something central here: 2+ views { label: who holds it, text: the view fairly stated in at most 50 words } answering the same question. The explanation says plainly it is debated; the interactive takes no side.
+
+NAMES AND TERMS
+- Name a key term only once the thing is understood, marked [[like this]] in explain the first time: at most 3 new terms, each used again here or in a later idea; a two-word term once both words are explained; meaning what RESEARCH says, not narrowed to this picture.
+- One name for each thing in every part (the one the picture, plan and earlier lessons use), one verb for one event, no word with two meanings; a source's point in your own words, not its vocabulary.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+SOURCES
+- Put [^n] straight after the words its quote supports; split a sentence that adds reasoning the quote lacks. Footnote what he would check, one per sentence; never name a source in a sentence ("your slides say", "(p.16)").
+- Not in RESEARCH: a textbook-standard fact only as "textbooks add that …" (unfootnoted); a picture of why only as "One way to picture it: …"; any other plan detail stays out.
+- "sources" lists exactly the sources you cited, copied from RESEARCH (same n, title, url and quote). No web addresses anywhere else in the lesson.
+
+BEFORE YOU REPLY, CHECK
+- The consequence your brief names, and the cause your why gives for it, can be seen on some setting of the interactive.
+- Every [^n] is a number from RESEARCH, on words its quote supports, and in "sources".
+
+OUTPUT
+Reply with one JSON object only, no commentary, exactly this shape:
+{
+  "iid": "i7",
+  "title": "<lesson title, at most 8 words>",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is … when you ….",
+    "title": "…",
+    "controls": [ { "id": "speed", "label": "…", "min": 0, "max": 100, "step": 5, "value": 20, "unit": "m/s" } ],
+    "outputs": [ { "id": "result", "label": "…", "unit": "…", "decimals": 0 } ],
+    "whatAmILookingAt": "…",
+    "ignores": "…",
+    "numbers": [ { "label": "…", "value": 20, "kind": "control" }, { "label": "…", "value": 9.81, "kind": "constant", "source": 1 } ]
+  },
+  "explain": { "text": "…" },
+  "analogy": { "text": "…", "breaks": "…" },
+  "practice": { "text": "…" },
+  "say": null,
+  "checks": [],
+  "sources": [ { "n": 1, "title": "…", "url": "…", "quote": "…" } ],
+  "confidence": "settled",
+  "contested": null
+}
+When confidence is "contested": "contested": { "views": [ { "label": "…", "text": "…" }, … ] }.

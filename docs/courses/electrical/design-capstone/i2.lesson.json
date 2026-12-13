@@ -1,0 +1,328 @@
+{
+  "iid": "i2",
+  "title": "One calculation pack",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the cable jump up a size when you drag the run longer.",
+    "title": "The submain's design chain",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "A design chain for one circuit: the submain from the main board to the workshop board. Six boxes run down the picture in chain order. Each box shows one check, its working and a pass or fail mark.\n\n1. Design current: Ib = 32.5 A, the workshop's maximum demand.\n2. Device: In = 40 A, the next standard size above Ib.\n3. Cable: 40 A ÷ (Ca × Cg × Ci) gives the table figure It the cable must reach. Ca is 0.94 and Ci is 1, held fixed. The box picks the smallest of three example cables that passes. They are 10 mm² at 57 A, 16 mm² at 76 A and 25 mm² at 96 A. It shows the cable's Iz, its table figure times the three factors.\n4. Voltage drop: the cable's mV/A/m × 32.5 A × the length ÷ 1000. The budget is 6 V, 1.5% of 400 V. The example figures are 3.8 mV/A/m for 10 mm², 2.4 for 16 mm² and 1.5 for 25 mm².\n5. Fault heat: S = √(300 × 300 × 0.4) ÷ 115 = 1.65 mm², rounded up to 2.5 mm². It is compared with the cable's protective core, the same size as its line cores.\n6. Discrimination: a sketch of two time-current curves. The 40 A fuse's curve sits above and to the right of the curve for a final circuit's device.\n\nTwo sliders change the inputs. Run length goes from 10 m to 120 m in 5 m steps, opening on 30 m. Cg goes from 0.5 to 1 in steps of 0.05, opening on 0.8.\n\nThe cable box picks the smallest cable that passes both the current check and the voltage drop check. Lengthen the run and the drop grows in step with the length. Near 49 m, the 10 mm² cable's drop goes over 6 V. So the cable box jumps to 16 mm², and every box after it uses the new cable. Near 77 m it jumps again, to 25 mm². Lower Cg and the table figure needed rises. Below about 0.75 the 10 mm² cable fails, and the cable jumps for that reason instead.",
+    "ignores": "The fault current and clearing time are held at one example pair. In a real design both change with the cable's length and size, so you would recheck them. The cable figures are example values for one type of cable installed one way. Use your own tables. Ca and Ci are held fixed. The device is chosen from Ib alone, though a motor's starting current can need a larger one. The discrimination box is a sketch, not real makers' curves.",
+    "numbers": [
+      {
+        "label": "Step (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Design current Ib, the maximum demand, in amps",
+        "value": 32.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Supply voltage, line to line, in volts",
+        "value": 400,
+        "kind": "constant"
+      },
+      {
+        "label": "Device rating In, in amps",
+        "value": 40,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ca, ambient temperature factor",
+        "value": 0.94,
+        "kind": "assumed"
+      },
+      {
+        "label": "Cg, grouping factor, opening setting",
+        "value": 0.8,
+        "kind": "control"
+      },
+      {
+        "label": "Cg slider, lowest",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Cg slider, highest",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Cg slider, step",
+        "value": 0.05,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ci, thermal insulation factor",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ca × Cg × Ci at the opening setting",
+        "value": 0.752,
+        "kind": "computed"
+      },
+      {
+        "label": "Table figure It needed, opening setting, in amps",
+        "value": 53.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Example 10 mm² cable table figure, in amps",
+        "value": 57,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example 16 mm² cable table figure, in amps",
+        "value": 76,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example 25 mm² cable table figure, in amps",
+        "value": 96,
+        "kind": "assumed"
+      },
+      {
+        "label": "Iz of the 10 mm² cable, opening setting, in amps",
+        "value": 42.9,
+        "kind": "computed"
+      },
+      {
+        "label": "Run length, opening setting, in metres",
+        "value": 30,
+        "kind": "control"
+      },
+      {
+        "label": "Run length slider, lowest, in metres",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Run length slider, highest, in metres",
+        "value": 120,
+        "kind": "assumed"
+      },
+      {
+        "label": "Run length slider, step, in metres",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example 10 mm² voltage drop, in mV/A/m",
+        "value": 3.8,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example 16 mm² voltage drop, in mV/A/m",
+        "value": 2.4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Example 25 mm² voltage drop, in mV/A/m",
+        "value": 1.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Millivolts in a volt",
+        "value": 1000,
+        "kind": "constant"
+      },
+      {
+        "label": "Submain's voltage drop budget, in per cent",
+        "value": 1.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Submain's voltage drop budget, in volts",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Voltage drop at the opening setting, in volts",
+        "value": 3.7,
+        "kind": "computed"
+      },
+      {
+        "label": "Length where 10 mm² fails the drop, about, in metres",
+        "value": 49,
+        "kind": "computed"
+      },
+      {
+        "label": "Length where 16 mm² fails the drop, about, in metres",
+        "value": 77,
+        "kind": "computed"
+      },
+      {
+        "label": "Cg below which 10 mm² fails, about",
+        "value": 0.75,
+        "kind": "computed"
+      },
+      {
+        "label": "Fault current at the board, in amps",
+        "value": 300,
+        "kind": "assumed"
+      },
+      {
+        "label": "Clearing time of the 40 A fuse, in seconds",
+        "value": 0.4,
+        "kind": "assumed"
+      },
+      {
+        "label": "k for a copper core in a PVC cable",
+        "value": 115,
+        "kind": "constant"
+      },
+      {
+        "label": "Smallest safe protective conductor, worked, in mm²",
+        "value": 1.65,
+        "kind": "computed"
+      },
+      {
+        "label": "Next standard size up, in mm²",
+        "value": 2.5,
+        "kind": "constant"
+      }
+    ]
+  },
+  "explain": {
+    "text": "You know every check that sizes a circuit. At design level, the skill is joining them into one chain. Each check takes its input from the one before. So when one link changes, you recheck every link after it. And every number carries its reason.\n\n**1. One circuit, one chain**\nWhy does one cable need so many checks? Because each check guards against a different harm. Too much current heats the cable slowly. A long run leaves too little voltage at the load. A fault heats the conductors fast. And if the wrong device trips, a whole board goes dark.\nSo the checks run in order: design current, device, cable rating, voltage drop, fault heat, discrimination.\nRemember the workshop's 32.5 A maximum demand? Follow the submain that carries it. It runs from the main board to the workshop board, 30 m away, say. Its design current, Ib, is that 32.5 A.\n\n**2. Device and cable: Ib ≤ In ≤ Iz**\nThe rule to remember: Ib ≤ In ≤ Iz.[^1] Read it as: Ib, the design current, is no more than In, the device rating. In is no more than Iz, what the cable can carry as installed.\nIn sits above Ib, so the device does not trip in normal use.[^14] In stays at or below Iz, so the device guards the cable against overload.[^2]\nIz is the cable's table figure, It, times the rating factors Ca, Cg and Ci.[^4] So It must reach In ÷ (Ca × Cg × Ci).\n1. Pick the device, a fuse here. The next standard size above 32.5 A is 40 A.\n2. Divide by the factors. Say Ca = 0.94, Cg = 0.8 and Ci = 1. It ≥ 40 ÷ (0.94 × 0.8 × 1) = 40 ÷ 0.752 = 53.2 A.\n3. Pick the cable. Say your table gives a 10 mm² cable at 57 A. Iz = 57 × 0.752 = 42.9 A. So 32.5 ≤ 40 ≤ 42.9, and it passes.\n\n**3. Voltage drop: when length beats current**\nCan a cable carry the current and still be too small? Yes, on a long run. Every metre drops a little voltage, so the drop grows with length.\nThe rule to remember: voltage drop = mV/A/m × Ib × length ÷ 1000. The mV/A/m is the drop for 1 A over 1 m.[^8]\nOn a public supply, lighting should drop at most 3%.[^10] Other loads should drop at most 5%, counted from the origin.[^12] These are guides, because the equipment decides what it needs.[^11] And the submain's drop adds to each final circuit's.[^13]\n1. Set a budget. Say the submain may use 1.5% of 400 V, which is 6 V. That leaves 1.5% for lighting circuits and 3.5% for the rest.\n2. Work the drop. Say the table gives 3.8 mV/A/m. 3.8 × 32.5 × 30 ÷ 1000 = 3.7 V.\n3. Compare. 3.7 V is under 6 V, so it passes.\nOn a longer run, voltage drop alone can force a bigger cable.[^9]\n\n**4. Fault heat: the adiabatic check**\nWill the protective conductor survive a fault until the device opens? That is what the adiabatic check asks.[^15] The fault is cleared so fast that almost no heat escapes. All of it goes into warming the conductor.\nThe rule to remember: S = √(I²t) ÷ k. S is the smallest safe size in mm². I is the fault current, and t is the clearing time. k is a factor for the conductor's material and its start and finish temperatures.[^16]\n1. Read the inputs. Say a fault draws 300 A, and the 40 A fuse clears it in 0.4 s.\n2. Work the top. √(300 × 300 × 0.4) = √36,000 = 190.\n3. Divide by k. For a copper core in a PVC cable, k is 115. 190 ÷ 115 = 1.65 mm².\n4. Round up to a standard size: 2.5 mm².[^17] Say the cable's protective core is 10 mm², so it passes.\nUnder 0.1 s, use the maker's I²t figure instead.[^18]\n\n**5. Discrimination: only the nearest device opens**\nSay a fault hits one final circuit in the workshop. Which device should open? Only that circuit's own device. The 40 A fuse feeding the whole board should stay closed.[^21]\nThat is [[discrimination]], also called selectivity.[^20] It keeps the rest of the board working while you find the fault.\nDiscrimination can come from current or from time.[^22] The upstream device needs more current, or more time, before it opens.\nCheck it on the makers' curves or selectivity tables. Look at every fault current up to the biggest one at the board. Two devices may discriminate on a small fault yet both open on a big one.\n\n**6. The pack, and what a change does**\nA [[calculation pack]] lists each number with its reason, in chain order:\n1. Ib = 32.5 A: the maximum demand.\n2. In = 40 A: the next size above Ib.\n3. 10 mm²: the smallest cable with Iz of at least 40 A.\n4. Voltage drop 3.7 V: inside the 6 V budget.\n5. Protective core 10 mm²: above the 2.5 mm² the fault needs.\n6. Discrimination: checked on the makers' data.\nNow say the run is 60 m. 3.8 × 32.5 × 60 ÷ 1000 = 7.4 V, over budget. Say 16 mm² gives 2.4 mV/A/m. 2.4 × 32.5 × 60 ÷ 1000 = 4.7 V, so it passes. But the new cable has a different resistance, so the fault current changes. Redo links 5 and 6.\nNow you: at 30 m, say Cg falls to 0.7. What must It reach? You should find 60.8 A. So 10 mm² at 57 A fails.\n\n**A circuit's checks form one chain, so give each choice its reason and recheck every link after any change.**"
+  },
+  "analogy": {
+    "text": "A plumber running a pipe to a far tap works the same chain. The pipe must carry the flow. Over a long run the pressure falls, so a bigger pipe may go in. The stop valve nearest a burst should shut, not the one at the mains. Change the pipe size and the plumber rechecks the rest.",
+    "breaks": "Pressure lost in a pipe usually grows faster than the flow does. Voltage drop grows in step with the current. And a pipe has nothing like the fault check: a burst does not overheat the pipe before a valve shuts."
+  },
+  "practice": {
+    "text": "- Start from the design current, Ib. For a submain it comes from the maximum demand. For one load it is that load's input current.\n- Pick the device: the next standard rating at or above Ib.\n- Divide In by Ca × Cg × Ci. That gives the table figure the cable must reach. Pick the smallest cable that reaches it.\n- Work the voltage drop from the table's mV/A/m. Add the submain's drop to each final circuit's.\n- Find the fault current, and the clearing time from the device's curve. Work S = √(I²t) ÷ k and round up.\n- Check discrimination between the upstream and downstream devices on the makers' data.\n- If any check fails, change the cable or device. Then redo every check after it.\n- Write each number with its reason beside it.\n\n**Rules of thumb:** Set a voltage drop budget before you start. Split the 3% or 5% between the submain and the final circuits. On a long run, check the voltage drop early, because it may decide the size.[^9] For a device that clears in under 0.1 s, compare energies instead. The energy it lets through must be less than the cable can stand.[^19]\n\n**Worked example:** a 230 V single-phase submain runs 40 m to a garage workshop. Say its maximum demand is 25 A, and Ca, Cg and Ci are all 1.\n1. Pick the device. The next standard size above 25 A is 32 A.\n2. Find the table figure needed. It ≥ 32 ÷ (1 × 1 × 1) = 32 A. Say your table gives 4 mm² at 36 A. So 25 ≤ 32 ≤ 36.\n3. Set a budget. Say this submain may use 2% of 230 V, which is 4.6 V.\n4. Work the drop. Say 4 mm² gives 11 mV/A/m. 11 × 25 × 40 ÷ 1000 = 11 V. That fails.\n5. Go up until it passes. Say 6 mm² gives 7.3 mV/A/m: 7.3 × 25 × 40 ÷ 1000 = 7.3 V, still over. Say 10 mm² gives 4.4 mV/A/m: 4.4 × 25 × 40 ÷ 1000 = 4.4 V, under. Voltage drop, not current, set this cable.\n6. Check fault heat. Say a fault draws 250 A, cleared in 0.4 s. √(250 × 250 × 0.4) = √25,000 = 158. Then 158 ÷ 115 = 1.37 mm², so at least 1.5 mm².\n7. Check the protective conductor. Say the 10 mm² cable's is 4 mm². That is more than 1.5 mm², so it passes.\n8. Check discrimination. Each garage circuit's device must open before the 32 A device at the house. Check it on the makers' data.\n\n**Common mistakes**\n- Treating each check as a separate box. A bigger cable changes the fault current, so redo the fault heat and discrimination.\n- Giving the submain the whole 3% or 5%. Its drop and the final circuit's drop add together.\n- Putting a clearing time under 0.1 s into the adiabatic sum. Use the maker's I²t figure instead.\n- Writing a number with no reason. Nobody checking your pack can follow it."
+  },
+  "practiceSkills": [
+    "ee-adiabatic"
+  ],
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Electrical installation handbook",
+      "url": "https://library.e.abb.com/public/561a28a17753c444c125714f00360967/1SDC010001D0204.pdf",
+      "quote": "the rated current or the set current of the circuit-breaker shall be higher than the load current, but lower than the current carrying capacity of the conductor: Ib ≤ In ≤ Iz"
+    },
+    {
+      "n": 2,
+      "title": "Co-ordination of electrical devices and auxiliary circuits",
+      "url": "https://electrical.theiet.org/media/1529/co-ordination-of-electrical-devices-and-auxiliary-circuits.pdf",
+      "quote": "the rated current or current setting of the protective device (In) does not exceed the lowest of the current-carrying capacities (Iz) of any of the conductors of the circuit"
+    },
+    {
+      "n": 4,
+      "title": "2008 28 Autumn Wiring Matters",
+      "url": "https://electrical.theiet.org/media/1617/appendix-4-of-bs-7671.pdf",
+      "quote": "A rating factor to be applied where the installation conditions differ from those for which values of current-carrying capacity are tabulated in this appendix."
+    },
+    {
+      "n": 8,
+      "title": "Calculating Voltage Drop with NICEIC - Professional Electrician",
+      "url": "https://professional-electrician.com/technical/calculating-voltage-drop-with-niceic",
+      "quote": "The tabulated voltage drop values are for a current of one ampere for a one metre run along the route taken by the cables."
+    },
+    {
+      "n": 9,
+      "title": "Calculating Voltage Drop with NICEIC - Professional Electrician",
+      "url": "https://professional-electrician.com/technical/calculating-voltage-drop-with-niceic",
+      "quote": "To achieve this circuit conductors larger than that needed to carry the load current may have to be installed to compensate for voltage drop."
+    },
+    {
+      "n": 10,
+      "title": "How to determine voltage drop limits within electrical installations | NAPIT - Professional Electrician",
+      "url": "https://professional-electrician.com/technical/how-to-determine-voltage-drop-limits-within-electrical-installations-napit",
+      "quote": "for a DNO supply, lighting circuits are at 3% of the nominal 230 V single-phase supply voltage, and the voltage drop must not exceed 6.9 V."
+    },
+    {
+      "n": 11,
+      "title": "How voltage drop can affect EV charging point open PEN detection devices",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2023/96-july-2023/how-voltage-drop-can-affect-ev-charging-point-open-pen-detection-devices",
+      "quote": "These values are informative because the actual values of voltage drop depend on the requirements of the connected equipment."
+    },
+    {
+      "n": 12,
+      "title": "How voltage drop can affect EV charging point open PEN detection devices",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2023/96-july-2023/how-voltage-drop-can-affect-ev-charging-point-open-pen-detection-devices",
+      "quote": "For low-voltage installations supplied directly from a public low-voltage distribution system, the recommended maximum voltage drop between the origin and any load point for a load other than lighting, is 5 %."
+    },
+    {
+      "n": 13,
+      "title": "Calculating Voltage Drop with NICEIC - Professional Electrician",
+      "url": "https://professional-electrician.com/technical/calculating-voltage-drop-with-niceic",
+      "quote": "Therefore, the total percentage voltage drop between the origin of the installation and the load is equal to the sum of the distribution circuit (1.65 %) and the final circuit (2.19 %), which is 3.84 %."
+    },
+    {
+      "n": 14,
+      "title": "Electrical installation handbook",
+      "url": "https://library.e.abb.com/public/561a28a17753c444c125714f00360967/1SDC010001D0204.pdf",
+      "quote": "higher than the load current, to prevent unwanted tripping;"
+    },
+    {
+      "n": 15,
+      "title": "Protective Conductor Calculations and the Adiabatic Equation: Best Practice Guidance",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2026/111-october-2026/the-adiabatic-equation-in-regulation-54313-of-bs-76712018plusa42026",
+      "quote": "The purpose of the adiabatic equation is to check the thermal withstand of the cable during fault conditions which takes into account factors such as fault current, operating time of the protective device and k values."
+    },
+    {
+      "n": 16,
+      "title": "Protective Conductor Calculations and the Adiabatic Equation: Best Practice Guidance",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2026/111-october-2026/the-adiabatic-equation-in-regulation-54313-of-bs-76712018plusa42026",
+      "quote": "a factor taking account of the resistivity, temperature coefficient and heat capacity of the conductor material, and the appropriate initial and final temperatures."
+    },
+    {
+      "n": 17,
+      "title": "Protective Conductor Calculations and the Adiabatic Equation: Best Practice Guidance",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2026/111-october-2026/the-adiabatic-equation-in-regulation-54313-of-bs-76712018plusa42026",
+      "quote": "Where cables are used as protective conductors and the application of the formula produces a non-standard size, a conductor having a larger standard CSA shall be used."
+    },
+    {
+      "n": 18,
+      "title": "Protective Conductor Calculations and the Adiabatic Equation: Best Practice Guidance",
+      "url": "https://electrical.theiet.org/wiring-matters/years/2026/111-october-2026/the-adiabatic-equation-in-regulation-54313-of-bs-76712018plusa42026",
+      "quote": "Where the disconnection time of the protective device is less than 0.1 seconds, manufacturer’s data must be consulted to ascertain I²t values."
+    },
+    {
+      "n": 19,
+      "title": "Electrical installation handbook",
+      "url": "https://library.e.abb.com/public/561a28a17753c444c125714f00360967/1SDC010001D0204.pdf",
+      "quote": "the specific let-through energy by the circuit breaker under short-circuit conditions shall be lower than the specific let-through energy which can be withstood by the cable"
+    },
+    {
+      "n": 20,
+      "title": "Co-ordination of electrical devices and auxiliary circuits",
+      "url": "https://electrical.theiet.org/media/1529/co-ordination-of-electrical-devices-and-auxiliary-circuits.pdf",
+      "quote": "Selectivity is the ability of a protective device to operate in preference to another protective device in series."
+    },
+    {
+      "n": 21,
+      "title": "Bussmann Selecting Protective Devices Handbook # 3002",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/technical-literature/bus-ele-an-3002-spd.pdf",
+      "quote": "When only the protective device nearest a faulted circuit opens and larger upstream fuses remain closed, the protective devices are “selectively” coordinated (they discriminate)."
+    },
+    {
+      "n": 22,
+      "title": "Co-ordination of electrical devices and auxiliary circuits",
+      "url": "https://electrical.theiet.org/media/1529/co-ordination-of-electrical-devices-and-auxiliary-circuits.pdf",
+      "quote": "Selectivity can be by current or time."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

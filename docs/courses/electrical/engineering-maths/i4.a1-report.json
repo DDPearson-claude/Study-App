@@ -1,0 +1,209 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Rise over run: 0 V to 12 V in 0.1 s is 120 V each second; on 470 µF that drives 0.00047 × 120 = 56 mA; held at 12 V the slope and the current are 0",
+        "ok": true
+      },
+      {
+        "label": "The mains peaks at 325 V; its slope is steepest crossing zero, ω × 325 = 314 × 325, about 102,000 V/s, zero at the peak (5 ms) and most negative at 10 ms; the measured slope agrees",
+        "ok": true
+      },
+      {
+        "label": "The slope of a sine is a cosine, a quarter cycle (5 ms) ahead: at every instant the slope at t equals ω × 325 × sin(ω(t + 5 ms))",
+        "ok": true
+      },
+      {
+        "label": "i = C × dv/dt: 10 µF on the mains peaks at 0.00001 × 102,000 = 1.02 A, RMS 0.72 A, the same as 230 V ÷ 318 Ω; a 0.5 H coil with a 2.07 A peak: di/dt up to 650 A/s, so v = 0.5 × 650, about 325 V",
+        "ok": true
+      },
+      {
+        "label": "Areas: the battery's 5 A for 4 h is 20 Ah; a sine of peak 1 encloses 1 up to a quarter cycle and 2 under one hump (between the triangle's 1.57 and the box's 3.14), so its half-cycle average is 2 ÷ π = 0.637; a whole cycle comes to 0; the strips agree",
+        "ok": true
+      },
+      {
+        "label": "sin² averages ½ over a cycle (sin² + cos² = 1 everywhere), so the RMS is √½ = 0.707; a 1 kW heater on 230 V swings 0 to 2 kW and averages 1 kW (20 J a cycle at 50 Hz); 1000 µF on 12 mA holds 12 V and 0.072 J after 1 s (½CV²), 24 V and 0.288 J after 2 s",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "eh",
+      "ed",
+      "em",
+      "es",
+      "n"
+    ],
+    "readouts": [
+      "slope",
+      "value",
+      "below",
+      "secant",
+      "area",
+      "width",
+      "avg",
+      "rms",
+      "strips",
+      "Vc",
+      "P"
+    ],
+    "outputs": [
+      "ready"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Charge is an area",
+          "Strips for a curve",
+          "The area under one hump",
+          "The rule: 1 − cos θ",
+          "The steady level",
+          "The average of half a sine",
+          "The average of sin²",
+          "The RMS: 0.707",
+          "Energy is the area under power",
+          "Energy in one cycle",
+          "Filling a capacitor",
+          "Now you: stop at 1.5 s"
+        ],
+        "value": 0
+      },
+      {
+        "id": "eh",
+        "kind": "control",
+        "label": "End",
+        "min": 0,
+        "max": 4,
+        "step": 0.25,
+        "log": false,
+        "value": 4,
+        "shown": true
+      },
+      {
+        "id": "ed",
+        "kind": "control",
+        "label": "End, θ",
+        "min": 0,
+        "max": 360,
+        "step": 5,
+        "log": false,
+        "value": 180,
+        "shown": false,
+        "snap": [
+          90,
+          180,
+          270,
+          360
+        ]
+      },
+      {
+        "id": "em",
+        "kind": "control",
+        "label": "End",
+        "min": 0,
+        "max": 20,
+        "step": 0.5,
+        "log": false,
+        "value": 20,
+        "shown": false
+      },
+      {
+        "id": "es",
+        "kind": "control",
+        "label": "End",
+        "min": 0,
+        "max": 2,
+        "step": 0.05,
+        "log": false,
+        "value": 1,
+        "shown": false,
+        "snap": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "n",
+        "kind": "control",
+        "label": "Strips",
+        "min": 2,
+        "max": 24,
+        "step": 1,
+        "log": false,
+        "value": 6,
+        "shown": false
+      }
+    ],
+    "actions": [],
+    "answers": [
+      {
+        "id": "kc5",
+        "answer": 0.637,
+        "accept": [
+          0.64,
+          0.6366
+        ],
+        "ok": true
+      },
+      {
+        "id": "kc10",
+        "answer": 20,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "kc12",
+        "answer": 0.162,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "eh = 3",
+    "ed = 270",
+    "em = 15",
+    "es = 1.5",
+    "n = 18.5"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/engineering-maths/i4.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/engineering-maths/i4.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/engineering-maths/i4.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/engineering-maths/i4.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/engineering-maths/i4.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/engineering-maths/i4.a1-1280-dark-end.png"
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "On 440 V each line is 440 ÷ 1.732 = 254 V to earth; an IT first fault takes L1 to 0 V and lifts L2 and L3 to 440 V (√3 times), and only alarms",
+        "ok": true
+      },
+      {
+        "label": "TN-S: 254 V round a 0.5 Ω loop drives 508 A and disconnects; TT: round 50 Ω about 5 A, so the RCD does it",
+        "ok": true
+      },
+      {
+        "label": "IT second fault on another phase: 440 ÷ 0.5 = 880 A, over 10 × 63 = 630 A, trips at once; at 0.4 Ω it is 1100 A",
+        "ok": true
+      },
+      {
+        "label": "No fault, no current: every line sits at its phase voltage to earth, in every system",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "sys",
+      "fault",
+      "second",
+      "Z2"
+    ],
+    "readouts": [],
+    "outputs": [],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "step",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "steps": [
+          "Where does it go?",
+          "Predict: no link to earth",
+          "The voltages shift",
+          "The insulation monitor",
+          "A second fault",
+          "Worked example: 880 A",
+          "Now you: a 0.55 Ω loop",
+          "A longer loop",
+          "Insulated or earthed?",
+          "Last one: left for a week"
+        ],
+        "value": 0
+      },
+      {
+        "id": "sys",
+        "kind": "choice",
+        "label": "Earthing",
+        "options": [
+          "TN-S",
+          "TN-C-S",
+          "TT",
+          "IT"
+        ],
+        "labels": [
+          "TN-S",
+          "TN-C-S",
+          "TT",
+          "IT"
+        ],
+        "value": "TN-S",
+        "index": 0,
+        "shown": true
+      },
+      {
+        "id": "fault",
+        "kind": "toggle",
+        "label": "Earth fault on L1",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": true
+      },
+      {
+        "id": "second",
+        "kind": "toggle",
+        "label": "Second fault, on L2",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "Z2",
+        "kind": "control",
+        "label": "Second loop",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.05,
+        "log": false,
+        "value": 0.5,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Play"
+    ],
+    "answers": [
+      {
+        "id": "kc7",
+        "answer": 800,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 680,
+        "ok": true
+      },
+      {
+        "width": 800,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "sys = \"TN-C-S\"",
+    "fault = false",
+    "second = true",
+    "Z2 = 1.525",
+    "pressed \"Play\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/power-systems/i7.a3-1280-light.png",
+    "/home/user/Study-App/build/electrical/power-systems/i7.a3-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/power-systems/i7.a3-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/power-systems/i7.a3-1280-dark.png",
+    "/home/user/Study-App/build/electrical/power-systems/i7.a3-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/power-systems/i7.a3-1280-dark-end.png"
+  ]
+}

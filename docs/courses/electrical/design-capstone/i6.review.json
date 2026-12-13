@@ -1,0 +1,76 @@
+{
+  "scores": {
+    "plainWords": 4,
+    "ideaLands": 4,
+    "whyComplete": 4,
+    "canvasShowsCause": 4,
+    "tradeHonest": 5,
+    "nothingInvented": 3,
+    "pleasure": 4,
+    "claudeBreakdown": 4,
+    "blueprint": 3
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "where": "card step 3 (canvas/wizard.js drawMilestones)",
+      "problem": "'Predict: what reopens?' gives its answer away in the picture. While the question is open, Specification and Load schedule keep their green ticks. A ? sits on exactly the five cards that reopen, Calculation pack to Handover. He can read 'From the calculation pack down' straight off the canvas.",
+      "fix": "In drawMilestones, change `var asked = ask === 'reopen' && cd.re;` to `var asked = ask === 'reopen';`. Then all seven cards carry a ?, and none a tick, until he answers. After Why the real ticks return, as now."
+    },
+    {
+      "severity": "blocking",
+      "where": "canvas milestones view (card steps 3, 10, 11) and interactive.whatAmILookingAt",
+      "problem": "The Protection milestone shows 'fault heat 0.87 mm² ≤ 4 mm² core · expected Zs 0.54 Ω' with a green tick. The lesson says a card ticks 'once it passes', so this reads as a Zs pass. But 0.5435 Ω is the cold figure, and the device type is never given. A type D 25 A device could fail at about 0.58 Ω hot. Step 6's words get this right: 'the cold figure ... work it hot'. The picture contradicts them three steps later.",
+      "fix": "In drawMilestones, write the Protection line as 'fault heat 0.87 mm² ≤ 4 mm² · Zs ' + nf(M.zs, 2, true) + ' Ω cold, check hot'. This is no longer than now, so it stays on one line. The ask 'Zs' variant becomes ['fault heat 0.87 mm² ≤ 4 mm² · Zs ', '?']. In interactive.whatAmILookingAt, after 'Each card shows its key figures, and a tick once it passes.' add: 'The Protection card gives the expected Zs as the cold figure, still to be worked hot and checked against the device's limit.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card steps 4 and 5 (canvas chain view, circuit 'compressor')",
+      "problem": "The header says 'whole chain passes', and the Discrimination box has a green tick, though the box is a sketch that says 'check makers' curves'. That claims a discrimination pass nobody has checked. The chain also has no Zs box, so 'whole chain passes' can read as the circuit being proved.",
+      "fix": "For circuit 'compressor' only, since i2 shares this view: draw 'example table figures' in the header in place of 'whole chain passes', and draw no tick on box 6, leaving 'sketch: check makers' curves'."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 4",
+      "problem": "'Diversity relaxes nothing here' is stiff. Bare numbers: '21 ≤ 25' does not say which is Ib and which is In, and '25 ÷ 0.94' never says that 0.94 is Ca. '2.5 mm² is just short' does not say short of what.",
+      "fix": "text: 'How big must the compressor's own circuit be? Diversity does not apply to its own circuit. The cable must carry the full 21 A.\\n1. Pick the device: Ib 21 A ≤ In 25 A.\\n2. Divide by Ca, 0.94 as before: It ≥ 25 ÷ 0.94 = 26.6 A.\\n3. Take the cable: 2.5 mm² gives 26 A, just short, so 4 mm².\\n4. Check the drop: 3.0 V, plus the submain's 2.3 V, is 5.3 V.\\nPick the other submain to see the total move.' (read: the same without the last line. Step 4 measures 566 px, so this fits.)"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 5",
+      "problem": "'S = √10,000 ÷ 115' never says that 10,000 is I²t in A²s or that 115 is k.",
+      "fix": "'1. Check fault heat with `S = √(I²t) ÷ k`. Here I²t is 10,000 A²s and k is 115. S = √10,000 ÷ 115 = 0.87 mm². The 4 mm² protective core passes.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 7",
+      "problem": "'I = 230 ÷ 0.5435': the words do not say that 230 is the voltage, line to earth.",
+      "fix": "'2. Put in the numbers. V is 230 V, line to earth: I = 230 ÷ 0.5435.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 2 (foot and text)",
+      "problem": "The foot 'A cable typically lasts about 40 years' goes beyond its source, which gives 40 years as typical for an underground power cable. 'Now weigh the years ahead' is vague.",
+      "fix": "foot: 'Say 40 years, a typical life for an underground power cable.' text: replace 'Now weigh the years ahead.' with 'Now count its running cost too.'"
+    },
+    {
+      "severity": "polish",
+      "where": "card step 11 (option 'It is safe: skip the live Zs test')",
+      "problem": "i4 taught that Zs can often be worked from dead results, so skipping a live Zs measurement can be legitimate. The option muddles the misconception it targets: that a model replaces testing the build.",
+      "fix": "label: 'It is safe: no need to test it'. The why stays as it is."
+    },
+    {
+      "severity": "polish",
+      "where": "practice",
+      "problem": "practiceSkills is empty, though the panel works maximum demand and the loop's fault current. Both drills already exist in the module's set.",
+      "fix": "practiceSkills: ['ee-max-demand', 'ee-adiabatic'] (ee-adiabatic's hint covers I = U0 ÷ Zs by the VIR triangle)."
+    },
+    {
+      "severity": "polish",
+      "where": "card step 9 (canvas tests view, plan)",
+      "problem": "The 'board' label sits on the box's bottom edge and the cpc terminal, as in i4.",
+      "fix": "Same fix as i4's drawCircuit finding: move the label clear of the box edge."
+    }
+  ],
+  "summary": "A good capstone that reads as one chain from brief to handover, and its figures check out. Connected load 28.5 kW, maximum demand 22.5 kW, 32.5 A. Compressor: 21 ≤ 25 ≤ 32.9 A on 4 mm², with 3.0 V + 2.3 V = 5.3 V of drop. Fault heat needs 0.87 mm². Expected Zs is 0.35 + 0.0645 + 0.129 = 0.5435 Ω, and I = 230 ÷ 0.5435 = 423 A, worked with the VIR triangle drawn and I covered. The typed question keeps the 10 mm² submain: Zs 0.5822 Ω and 395 A (397 A also accepted). The panel works only the 16 mm² figures, and no step before the question shows a 10 mm² Zs or fault current. The words call 0.5435 Ω the cold figure and say 'work it hot' before checking the limit. Every table figure is labelled an example, and no BS 7671 table is reproduced. The last question says plainly what a model match proves: only that the sums and the netlist agree. Two blocking faults, both in the canvas. First, the 'what reopens?' question puts its ? marks on exactly the cards that reopen. Second, the Protection milestone ticks beside 'expected Zs 0.54 Ω', which reads as a Zs pass the lesson never proves. The rest is polish: bare numbers on step 4, the chain header claiming a discrimination pass, and an empty practiceSkills. Heights are fine: the tallest is 637 px, on step 3 after Why. Builder notes: the test plan's line always shows the expected Zs, but no question asks Zs in that view, so it is not a problem. The netlist-versus-drawing check is not used here. The reliability label limit belongs to i5 and holds."
+}

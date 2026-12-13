@@ -1,0 +1,454 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-12T23:51:47.358Z",
+ "startedAt": "2026-12-12T23:51:47.358Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i7",
+  "title": "PLCs: read, solve, write, repeat",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the seal-in contact holding the coil on when you release start.",
+   "title": "Start and stop, scan by scan",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in twelve steps on one picture, with Back and Continue.\n\nOn the left is the field wiring. Two push buttons, Start and Stop, are wired from +24 V to the PLC's inputs. Start is normally open. Stop is normally closed, so its input is on until you press it. Below them is the motor's contactor, K1, wired from one of the PLC's outputs to 0 V. A shaded band shows which wires are live. Words under the contactor say whether the motor is running.\n\nOn the right, inside the PLC, is the ladder. Two upright rails stand at the left and right. Rung 1 runs between them. It has a Stop contact, then a Start contact with a Motor_Run contact in parallel. The Motor_Run coil is at the right. Each contact is drawn open, so it is true when its bit is 1. Wherever a path of true contacts reaches from the left rail, the rung is shaded up to there. If the path reaches the coil, the coil fills in.\n\nAlong the top, a strip shows three stages of a scan: read the inputs, solve the rungs, write the outputs, and round again. The stage just done is filled. Buttons press and release Start and Stop, and move the scan on one stage at a time. On some steps the scan runs by itself instead. A table under the ladder shows each bit as 1 or 0: Start, Stop and Motor_Run. You can press a button at any stage. But its bit in the table changes only at the read stage. The contactor changes only at the write stage.\n\nOn two steps, an emergency stop is drawn in the field wiring, outside the PLC. It is hard-wired, so it works even if the PLC fails. One of its contacts is in the contactor coil's wire, so pressing it drops the contactor at once, whatever the PLC does. Its second contact is in series with Stop. So the PLC reads Stop as 0 and lets go. When the E-stop is reset, the motor stays off until someone presses Start.\n\nOn the timer steps, rung 2 holds an on-delay timer, TON, started by a Motor_Run contact. Its preset is 5 s, chosen for the example. Its time counts up while its rung is true and the scan runs. It resets when the rung goes false. Rung 3 turns on a second motor's coil, Motor_2, from the timer's output, Done. The table then shows Done and Motor_2 too. A count-up counter is described in words only.\n\nOn the last steps, a 0 to 10 bar pressure transmitter sends 4 to 20 mA to an analog input. The picture shows the current in mA and the reading in bar, with the working under them: (current − 4 mA) × 10 bar ÷ 16 mA. So 4, 8, 12, 16 and 20 mA read 0, 2.5, 5, 7.5 and 10 bar. On the last question the current changes just after the read stage. The wire's new current is written under it, while the PLC's box keeps the copy the read stage took.",
+   "ignores": "The scan is slowed to one stage a step, so you can follow it. A real PLC repeats its scan many times a second. The PLC's power supply, input and output cards and their wiring are left out. The strip leaves out the PLC's own checks and communications, which also run in each scan. Some PLCs can also read an input or write an output straight away, outside the normal order, for urgent jobs. The 4 to 20 mA reading is shown exact. A real analog input rounds it to the steps its converter can show.",
+   "numbers": [
+    {
+     "label": "Step (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Bit value for on",
+     "value": 1,
+     "kind": "constant"
+    },
+    {
+     "label": "Bit value for off",
+     "value": 0,
+     "kind": "constant"
+    },
+    {
+     "label": "Timer preset, seconds",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Timer example: rung goes true at, seconds",
+     "value": 0,
+     "kind": "assumed"
+    },
+    {
+     "label": "Timer example: rung drops at, seconds",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Loop current at the bottom of range, mA",
+     "value": 4,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Loop current at the top of range, mA",
+     "value": 20,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Span of the loop, mA",
+     "value": 16,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Transmitter range bottom, bar",
+     "value": 0,
+     "kind": "assumed"
+    },
+    {
+     "label": "Transmitter range top, bar",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: loop current, mA",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: current above live zero, mA",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: current above zero times range",
+     "value": 80,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: share of the span, a half",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: pressure reading, bar",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Now you: loop current, mA",
+     "value": 16,
+     "kind": "assumed"
+    },
+    {
+     "label": "Now you: pressure reading, bar",
+     "value": 7.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Card timer question: motor stopped at, seconds",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card timer question: motor started again at, seconds",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card timer question: Motor_2 starts at, seconds",
+     "value": 11,
+     "kind": "computed"
+    },
+    {
+     "label": "Card last question: loop current at the read, mA",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card last question: current just after the read, mA",
+     "value": 16,
+     "kind": "assumed"
+    },
+    {
+     "label": "Card last question: reading used on that scan, bar",
+     "value": 2.5,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A PLC is the computer that runs a plant's control logic. It repeats one scan over and over: read every input, work through its rungs in order, then set every output. Each rung reads just like the control circuits you already wire.\n\n**1. What a PLC does: one scan, over and over**\nWhat does a PLC do, moment to moment? PLC stands for programmable logic controller.[^2] Wires from buttons and sensors land on its inputs. Its outputs switch contactor coils, lamps and valves.\nIt repeats one cycle, called a [[scan]]:\n1. Read the inputs.\n2. Run the program.\n3. Do its own checks and any communications.\n4. Update the outputs.[^3]\nThe program works from a snapshot of the inputs, a copy taken at the read stage. A sensor that changes halfway through a scan is not seen until the next one.[^4]\nThe program's rungs are solved in order, from the top. A rung sees the result of any rung above it in the same scan. It sees a rung below it only on the next scan.[^5]\nThe rule to remember: read, solve, write, repeat.\n\n**2. Reading a rung: a control circuit you already know**\nHow do you read a PLC program? It is often drawn as [[ladder logic]], which grew out of relay circuits.[^6] Two upright rails stand left and right, like the two supply lines on a control-circuit drawing. Each rung runs across between them.\nA rung's coil turns on if power could flow from the left rail to the right.[^7] Contacts in series make AND: every one must be true.[^8] Contacts in parallel make OR: one true branch is enough.[^9]\nA relay contact is a piece of metal that opens and closes. A PLC contact is a bit in memory, a 1 or a 0, and the rung only reads it.[^10]\nA ladder has two basic kinds of contact. One drawn open is true when its bit is 1. One drawn with a slash is true when its bit is 0.\n\n**3. The start-stop rung, built from your holding circuit**\nHow does a PLC keep a motor running after you let go of start? The same way your hard-wired circuit does. There, stop is in series with start. An auxiliary contact of the contactor sits across start, and holds the coil in after you let go.\nThe rung is the same shape. The buttons become the Stop and Start contacts, in series. The auxiliary contact becomes a Motor_Run contact, in parallel with Start.[^11] The contactor's coil becomes the Motor_Run coil. That parallel contact is called the [[seal-in]].\nThe stop button is wired normally closed, so its input is on while all is well.[^12] That is why the rung's Stop contact is drawn open. It reads 1, true, until someone presses stop. A broken stop wire then reads like a press, so the machine stops.[^13] An emergency stop is also hard-wired, so it works even if the PLC fails. Resetting it must not start the machine again.[^21]\n\n**4. Worked example: start and stop, scan by scan**\nWhat does the rung do on each scan? Write it as logic: Motor_Run = Stop AND (Start OR Motor_Run). In words: the motor runs when stop is healthy, and start is pressed or the motor is already running.\n1. Start at rest: Motor_Run = 1 AND (0 OR 0) = 0. The motor is off.\n2. Press start. The next scan reads Start = 1: Motor_Run = 1 AND (1 OR 0) = 1.\n3. Release start: Motor_Run = 1 AND (0 OR 1) = 1. The coil's own bit, set on the scan before, holds it on.\n4. Press stop. Stop reads 0: Motor_Run = 0 AND (0 OR 1) = 0. The coil drops out, and the seal-in opens with it.\n5. Release stop: Motor_Run = 1 AND (0 OR 0) = 0. Releasing stop does not restart the motor.[^14]\nNow you: someone holds start and presses stop. You should find Motor_Run = 0 AND (1 OR 1) = 0. Stop wins.\n\n**5. Timers and counters**\nHow does a PLC wait, or count? With timer and counter blocks on a rung.\nAn on-delay timer, written TON, starts timing when its rung goes true. After its preset time, its output turns on.[^15] If the rung goes false, its output resets.[^16] You know this as the timer relay in a star-delta starter.\nSay the preset is 5 s. The rung goes true at 0 s, and the output turns on at 5 s. If the rung drops at 3 s instead, the timer resets. It keeps none of those 3 s.[^17]\nA count-up counter, CTU, adds one each time its rung changes from false to true.[^18] It does not add one on every scan.[^19] A box can sit in front of a sensor for many scans, yet it is one box. A reset input sets the count back to zero.[^20]\n\n**6. The 4–20 mA input: the measurement comes in**\nHow does a measurement reach the PLC? Often on the 4–20 mA loop you met with sensors. It is perhaps the most common way to send a reading to a PLC.[^2]\nRemember: 4 mA is the bottom of the range and 20 mA the top, a 16 mA span.[^1] Each scan reads the loop current along with the other inputs. The same rule turns it into a reading. For a range that starts at zero, reading = (I − 4 mA) × range ÷ 16 mA.\nSay a 0 to 10 bar pressure transmitter sends 12 mA.\n1. Take off the live zero: reading = (12 − 4) × 10 ÷ 16 = 8 × 10 ÷ 16.\n2. Multiply: reading = 80 ÷ 16.\n3. Divide: reading = 5 bar. Check: 8 mA is half the span, so it is half the range.\nNow you: 16 mA from the same transmitter should give 7.5 bar.\n\nLike the cruise control that never sees the hill, a PLC never sees why the pressure changed. It just reads the measurement each scan and acts on it.\n\n**A PLC repeats one scan: read the inputs, solve the rungs in order, then set the outputs.[^3]**"
+  },
+  "analogy": {
+   "text": "Think of doing a round of a plant room with a clipboard. First you note every gauge and switch. Back at the desk, you work down your checklist line by line, using only your notes. Then you go out and set every valve and switch in one go. Then you start the next round. That is a scan: read, solve, write, repeat.",
+   "breaks": "A round on foot takes minutes, while a PLC repeats its scan many times a second. And you might act at once on something you spot on the way. In its basic scan, a PLC waits: it sets its outputs only at the write stage."
+  },
+  "practice": {
+   "text": "**Safety first:** a PLC's outputs switch real contactors and valves. Emergency stops are hard-wired. Never rely on the program alone to make a machine safe. Isolate and prove dead before you work on its wiring, as on any control panel. A change to the program can start a machine, so make sure everyone is clear first.\n\n**Finding a fault on a rung**\n- Find the rung that drives the output that is misbehaving.\n- Read it left to right, like a control circuit: series is AND, parallel is OR.\n- Check each contact's bit, 1 or 0, on the programming laptop.\n- Find the first contact that breaks the path to the coil.\n- Trace that contact's bit back to its input. Test the device and the field wiring there.\n\n**Rules of thumb:** a coil turns on when a path of true contacts reaches it.[^7] A normally closed stop button reads 1 while all is well.[^12] So if the stop input reads 0 and nobody is pressing stop, look for a break in the stop circuit.[^13] Inputs are read once a scan, so a change shows up on the next scan.[^4]\n\n**Worked example:** say a pump runs while you hold start, but stops when you let go. The seal-in is not holding.\n1. Write the rung: Pump_Run = Stop AND (Start OR X). X is the contact in parallel with start.\n2. Hold start: Pump_Run = 1 AND (1 OR X) = 1. The pump runs.\n3. Let go: Pump_Run = 1 AND (0 OR X). To stay on, X must be 1.\n4. Check X's address. Say it was copied from the start contact, so X = Start = 0: Pump_Run = 1 AND (0 OR 0) = 0.\n5. Fix it: address X to Pump_Run, the coil's own bit. Now Pump_Run = 1 AND (0 OR 1) = 1, and it holds.\n\n**Common mistakes**\n- Drawing a normally closed stop button as a slashed contact. Its input reads 1 while all is well, so the slashed contact is false. The rung then works backwards: the motor can run only while stop is held down. Use the open contact.\n- Expecting the program to see a change part-way through a scan. It works from the snapshot taken at the start.[^4]\n- Using a result above the rung that makes it. The upper rung then sees it one scan late.[^5]\n- Testing a PLC contact with a meter. It is a bit in memory, not metal.[^10] Test the input wiring instead.\n- Expecting a counter to add one every scan. It adds one only when its rung changes from false to true.[^19]\n- Expecting an on-delay timer to keep its time when its rung drops. Its output resets.[^16] The next run starts from zero.[^17]"
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "practiceSkills": [
+   "ee-4-20"
+  ],
+  "sources": [
+   {
+    "n": 1,
+    "title": "4- to 20-mA Current Loop Transmitter Reference Design — Texas Instruments",
+    "url": "https://www.ti.com/lit/ug/tiduam6/tiduam6.pdf",
+    "quote": "The zero-value process variable is represented by 4 mA. The full scale process variable is represented by 20 mA. Therefore, a 16-mA span is available to represent the entire measurement information range."
+   },
+   {
+    "n": 2,
+    "title": "PIXI MAX11300 4-20mA Current Control Loop Transmitter | Analog Devices",
+    "url": "https://analog.com/en/resources/technical-articles/pixi-max11300-420ma-current-control-loop-transmitter.html",
+    "quote": "4–20mA current control loop is perhaps the most common analog transmission standard used in industry for transmitting the data from remote sensors to a programmable logic controller (PLC) in a central control center over a twisted-pair cable."
+   },
+   {
+    "n": 3,
+    "title": "PLC Technician Handbook",
+    "url": "https://www.plctechnician.com/handbook/PLC-Technician-Handbook-2022-EditionF.pdf",
+    "quote": "First, the inputs are read, next the program instructions are executed after which diagnostics and any required communications occurs, and finally, the outputs are updated."
+   },
+   {
+    "n": 4,
+    "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+    "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+    "quote": "The program works from a snapshot of the inputs. A sensor that changes halfway through a scan is not seen until the next one."
+   },
+   {
+    "n": 5,
+    "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+    "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+    "quote": "A rung sees the result of any rung above it in the same scan, but it sees a rung below it only on the next scan."
+   },
+   {
+    "n": 6,
+    "title": "2 Fundamentals of PLC Software — Engineering Institute of Technology",
+    "url": "https://cdn.eit.edu.au/cms/images/Webinar_Slides/03_SK_Chapter-02_r4.pdf",
+    "quote": "It is a graphical programming language evolved from electrical relay circuits."
+   },
+   {
+    "n": 7,
+    "title": "2 Fundamentals of PLC Software — Engineering Institute of Technology",
+    "url": "https://cdn.eit.edu.au/cms/images/Webinar_Slides/03_SK_Chapter-02_r4.pdf",
+    "quote": "The output device of a rung is energized if electric power can conceptually flow from the left side of the rung to the right side."
+   },
+   {
+    "n": 8,
+    "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+    "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+    "quote": "Contacts in series make AND logic. Every contact must be true for the coil to turn on."
+   },
+   {
+    "n": 9,
+    "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+    "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+    "quote": "Contacts in parallel make OR logic. One true branch is enough."
+   },
+   {
+    "n": 10,
+    "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+    "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+    "quote": "A relay contact is a piece of metal that physically opens and closes. A PLC contact is a bit in memory, and the instruction only reads its state."
+   },
+   {
+    "n": 11,
+    "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+    "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+    "quote": "Press start and the Motor_Run coil turns on. The Motor_Run contact in parallel with start then closes and keeps the rung true, so the motor keeps running after you release start."
+   },
+   {
+    "n": 12,
+    "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+    "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+    "quote": "Stop buttons are wired NC, so the input is on while the machine is healthy."
+   },
+   {
+    "n": 13,
+    "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+    "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+    "quote": "A broken stop-button wire then reads the same as a press, so the machine stops instead of running on."
+   },
+   {
+    "n": 14,
+    "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+    "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+    "quote": "Press stop, and the path opens, the coil drops out, and the seal-in contact opens with it. Releasing stop does not restart the motor."
+   },
+   {
+    "n": 15,
+    "title": "TON: Generate on-delay (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+    "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/timer-operations-s7-1200-s7-1200-g2-s7-1500/ton-generate-on-delay-s7-1200-s7-1200-g2-s7-1500",
+    "quote": "You can use the \"Generate on-delay\" instruction to delay the setting of the Q parameter for the programmed duration PT."
+   },
+   {
+    "n": 16,
+    "title": "TON: Generate on-delay (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+    "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/timer-operations-s7-1200-s7-1200-g2-s7-1500/ton-generate-on-delay-s7-1200-s7-1200-g2-s7-1500",
+    "quote": "If the signal state of the IN parameter changes from \"1\" to \"0\", the parameter Q will be reset."
+   },
+   {
+    "n": 17,
+    "title": "Timer On Delay (TON) — Rockwell Automation",
+    "url": "https://www.rockwellautomation.com/en-us/docs/factorytalk-design-studio/current/contents-ditamap/instructions/instruction-set/timer-and-counter-instructions/timer-on-delay--ton-.html",
+    "quote": "The TON instruction is a non-retentive timer that accumulates time when the instruction is enabled."
+   },
+   {
+    "n": 18,
+    "title": "CTU: Count up (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+    "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/counter-operations-s7-1200-s7-1200-g2-s7-1500/ctu-count-up-s7-1200-s7-1200-g2-s7-1500",
+    "quote": "When the signal state of the parameter CU changes from \"0\" to \"1\" (positive signal edge), the instruction is executed and the current counter value of the parameter CV is incremented by one."
+   },
+   {
+    "n": 19,
+    "title": "Ladder Logic Programming for Beginners: Rungs and Examples — Industrial Control Academy",
+    "url": "https://industrialcontrolacademy.com/ladder-logic-programming/",
+    "quote": "Counters track events, such as parts or batches passing a sensor. A CTU counts up and a CTD counts down. Both count on a false-to-true change of their rung, not on every scan."
+   },
+   {
+    "n": 20,
+    "title": "CTU: Count up (S7-1200, S7-1200 G2, S7-1500) - STEP 7 — Siemens",
+    "url": "https://docs.tia.siemens.cloud/r/en-us/v21.1/scl-s7-1200-s7-1200-g2-s7-1500/counter-operations-s7-1200-s7-1200-g2-s7-1500/ctu-count-up-s7-1200-s7-1200-g2-s7-1500",
+    "quote": "The value of the CV parameter is reset to zero when the signal state at the R parameter changes to \"1\"."
+   },
+   {
+    "n": 21,
+    "title": "Group Safety Standard: IEC 60204-1: 2016 — IDEC",
+    "url": "https://www.idec.com/en-eu/solutions/safety/law/iso-iec/iec60204",
+    "quote": "Resetting an emergency stop shall not initiate a restart."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: card; canvas: ladder -->\n<style>\n/* The PLC bench: every colour is a kit role, so dark mode follows. Navy for the stage being done, a coil that is on\n   and a 1 in the table; the main thing's fill for a wire or rung path that carries power or truth; red only for the\n   emergency stop; amber for the asked tag. */\n#scene text { font-family: var(--k-font); }\n#scene .t { font-size: 16px; fill: var(--k-ink); }\n#scene .tb { font-size: 16px; font-weight: 700; fill: var(--k-ink); }\n#scene .tm { font-size: 16px; fill: var(--k-muted); }\n#scene .ta { font-size: 16px; font-weight: 600; fill: var(--k-accent); }\n#scene .tn { font-size: 16px; font-weight: 700; fill: var(--k-accent2); }\n#scene .tw { font-size: 16px; font-weight: 700; fill: var(--k-warn); }\n#scene .tonav { font-size: 16px; font-weight: 700; fill: var(--k-on-accent2); }\n#scene .q { font-size: 18px; font-weight: 800; fill: var(--k-ink); }\n#scene .rd { font-size: 17px; font-weight: 700; fill: var(--k-ink); }\n#scene .bit1 { font-size: 20px; font-weight: 800; fill: var(--k-accent2); }\n#scene .bit0 { font-size: 20px; font-weight: 800; fill: var(--k-ink); }\n#scene .h { paint-order: stroke; stroke: var(--k-bg); stroke-width: 5px; stroke-linejoin: round; }\n#scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n#scene .live { fill: none; stroke: var(--k-fill1); stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }\n#scene .bar { fill: none; stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }\n#scene .rail { stroke: var(--k-ink); stroke-width: 3.4; stroke-linecap: round; }\n#scene .coilon { fill: var(--k-accent2); }\n#scene .stg { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.6; }\n#scene .stg.on { fill: var(--k-accent2); stroke: var(--k-accent2); }\n#scene .ret { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-linejoin: round; }\n#scene .ahd { fill: var(--k-ink); }\n#scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n#scene .nd { fill: var(--k-ink); }\n#scene .stem { stroke: var(--k-ink); stroke-width: 2; stroke-dasharray: 3 3; }\n#scene .link { stroke: var(--k-ink); stroke-width: 1.6; stroke-dasharray: 3 3; }\n#scene .mush { fill: var(--k-warn); stroke: var(--k-ink); stroke-width: 1.6; }\n#scene .kcoil { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.4; }\n#scene .kcoil.on { fill: var(--k-accent2); }\n#scene .tonbox { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; }\n#scene .tonbox.done { stroke: var(--k-accent2); stroke-width: 3.4; }\n#scene .plc { fill: none; stroke: var(--k-strong); stroke-width: 1.8; stroke-dasharray: 8 5; }\n#scene .tbl { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.4; }\n#scene .grid { stroke: var(--k-line); stroke-width: 1.2; }\n#scene .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n#scene .tx { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; }\n#scene .askbox { fill: var(--k-amber); stroke: var(--k-amber-line); stroke-width: 2; }\n.lad-btns .k-btn { flex: 1 1 8rem; }\n</style>\n<div id=\"card\"></div>\n<script>\n/* ===== The PLC bench: Module 14's canvas for lesson i7 (PLCs) =====\n   Along the top, the scan as a strip of three stages: 1 Read inputs, 2 Solve rungs, 3 Write outputs, then round again;\n   the stage just done is filled. On the left, the field wiring: a +24 V line feeding a Start push button (normally\n   open) and a Stop push button (normally closed) into the PLC's inputs, and one of its outputs driving the motor's\n   contactor coil back to 0 V. On the right, inside the PLC, the ladder: two upright rails and rung 1, a Stop contact,\n   then a Start contact with a Motor_Run contact in parallel (the seal-in), and the Motor_Run coil. Every contact is\n   drawn open, true when its bit is 1. Wherever a path of true contacts reaches from the left rail, the rung is shaded\n   up to there; the coil is filled while its bit is 1. Under the ladder, a table of the bits as 1 or 0.\n   Pressing a button changes its wire at once, but its bit in the table changes only at the read stage; the rung is\n   solved, in order from the top, only at the solve stage (Motor_Run = Stop AND (Start OR Motor_Run), using the coil's\n   bit from the scan before); the contactor changes only at the write stage. Rungs 2 and 3 add an on-delay timer\n   (TON, preset 5 s) started by a Motor_Run contact, and a second motor's coil from the timer's output. A 4–20 mA\n   pressure transmitter can feed an analog input. An emergency stop, when drawn, is hard-wired outside the PLC.\n   Fixes after review (12 Dec): the `live` key draws the wire's current now beside the read stage's copy.\n\n   LESSON (optional `const LESSON = {...}` in the lesson's card file):\n     preset   the timer's preset in s (default 5)\n     mA: {min, max, step, value}   the transmitter's current slider in mA (default 4 to 20 in 0.5 mA steps, on 12)\n     range    the transmitter's range in bar, [bottom, top] (default [0, 10])\n     pace     seconds each stage shows while the scan runs by itself (default 0.4; a drawing pace: a real PLC scans many\n              times a second)\n\n   STEP STATE KEYS (each step's `state`; a key left out takes its default):\n     start, stop   true: that button is held down on entering the step (default both released)\n     bits       the bits on entering, any of {Start, Stop, Motor_Run, Done, Motor_2} as 1 or 0 (default: what the\n                buttons give, Start 0 and Stop 1, and Motor_Run 0; Done and Motor_2 follow the timer)\n     out        the outputs on entering: 1 or 0 for the contactor's output (default: Motor_Run's bit; Motor_2's follows\n                its bit)\n     stage      'read' | 'solve' | 'write': the stage just done on entering (default 'write': a whole scan done)\n     scans      a number of whole scans to run on entering, from the buttons and bits given (default 0)\n     rungs      1 (default) | 3: rungs 2 and 3, the on-delay timer and the second motor\n     timer      the timer's time on entering, in s (default 0). It counts only while the scan runs.\n     run        true: the scan runs by itself on entering, one stage every 0.4 s (the timer then counts in real time)\n     estop      true: an emergency stop drawn in the field wiring, outside the PLC: one of its contacts in the contactor\n                coil's wire (pressed, the contactor drops at once, whatever the PLC's output says), its other contact in\n                series with the Stop button (so the PLC also reads Stop as 0, unlatches, and the motor stays off when the\n                E-stop is reset)\n     estopped   true: the E-stop starts pressed\n     analog     true: a 0 to 10 bar pressure transmitter sends 4 to 20 mA to an analog input; the PLC shows the current\n                in mA and the reading in bar, worked out as (current − 4 mA) × 10 bar ÷ 16 mA, written out\n     mA         the transmitter's current on entering, in mA\n     live       (analog) the current on the wire now, in mA, when it has changed since the read stage: written under\n                the wire as \"now 16 mA\", while the PLC's box keeps the read stage's copy (mA)\n     table      false: no bit table (default true)\n     controls   what Dan may use: any of 'start' (a button, Press Start / Release Start), 'stop' (Press Stop /\n                Release Stop), 'next' (a button, \"Next stage: solve\", naming the stage it does;\n                just \"Next stage\" while the question asks which comes next), 'run' (Run the scan / Pause: the scan\n                runs by itself), 'estop' (Press E-stop / Reset E-stop), 'mA' (the current slider) (default\n                ['start', 'stop', 'next'])\n     ask        what the open question asks; its place shows \"?\" and nothing else gives it away:\n                'Motor_Run' (the coil, its bit in the table and the contactor wait, and the rung's shading) |\n                'Start' | 'Stop' (that bit in the table) | 'contactor' (the contactor and motor) | 'stage' (no stage\n                filled: which comes next) | 'timer' (its time and its output bit) | 'Motor_2' | 'bar' (the reading in\n                bar, and its working) | 'mA' (the current)\n*/\nconst CANVAS = (function () {\n  var cfg, card, svg, last = null, crop = null, cropKey = '', anim = null;\n  var C = {};\n  var ST = ['read', 'solve', 'write'];\n  // The bench: the buttons, the PLC's memory and its outputs.\n  var B = { start: false, stop: false, estop: false, img: { Start: 0, Stop: 1 }, mem: { Motor_Run: 0, Done: 0, Motor_2: 0 }, out: { Motor: 0, Motor_2: 0 }, stage: 2, acc: 0, clock: 0 };\n\n  function S() { return card ? card.state() || {} : {}; }\n  function askOf() { return card && card.asking() ? String(S().ask || '') : ''; }\n  function quiet() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('k-testing'); }\n  function num(v) { return String(+(+v).toPrecision(4)).replace('-', '−'); }\n\n  // ---- the model: field wiring, then one stage of the scan at a time ----\n  function wires() {   // what each input terminal sees now: Start is normally open, Stop normally closed (and the E-stop in series)\n    return { Start: B.start ? 1 : 0, Stop: !B.stop && !B.estop ? 1 : 0 };\n  }\n  function solveRungs(img, mem, dt) {   // the rungs in order, from the top; the coil's own bit is from the scan before\n    var m = { Motor_Run: img.Stop && (img.Start || mem.Motor_Run) ? 1 : 0, Done: mem.Done, Motor_2: mem.Motor_2 };\n    var acc = m.Motor_Run ? B.acc + (dt || 0) : 0;   // rung 2: the on-delay timer, reset when its rung goes false\n    m.Done = acc >= cfg.preset - 1e-9 ? 1 : 0;\n    m.Motor_2 = m.Done;                               // rung 3\n    return { mem: m, acc: acc };\n  }\n  function doStage(k, dt) {\n    if (k === 0) { var w = wires(); B.img = { Start: w.Start, Stop: w.Stop }; }\n    else if (k === 1) { var r = solveRungs(B.img, B.mem, dt); B.mem = r.mem; B.acc = r.acc; }\n    else B.out = { Motor: B.mem.Motor_Run, Motor_2: B.mem.Motor_2 };\n    B.stage = k;\n  }\n  function nextStage(dt) { doStage((B.stage + 1) % 3, dt); }\n  function contactor() { return B.out.Motor && !B.estop ? 1 : 0; }   // the E-stop's contact in the coil wire is hard-wired\n  function reading(mA) { return (mA - 4) * (cfg.range[1] - cfg.range[0]) / 16 + cfg.range[0]; }\n\n  // ---- drawing helpers ----\n  function add(parent, tag, attrs, text) { var n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  function r1(v) { return Math.round(v * 10) / 10; }\n  function askTag(g, x, y, w, text, h) {\n    h = h || 28;\n    add(g, 'rect', { class: 'askbox', x: r1(x - w / 2), y: r1(y - h / 2), width: w, height: h, rx: 7 });\n    add(g, 'text', { class: 'q', x: r1(x), y: r1(y + 7), 'text-anchor': 'middle' }, text);\n  }\n  function live(g, d) { add(g, 'path', { class: 'live', d: d }); }   // a shaded band under a wire that carries power or truth\n  function contact(g, x, y) {   // a ladder contact drawn open: two upright bars, 16 apart\n    add(g, 'line', { class: 'bar', x1: x, y1: y - 13, x2: x, y2: y + 13 });\n    add(g, 'line', { class: 'bar', x1: x + 16, y1: y - 13, x2: x + 16, y2: y + 13 });\n  }\n  function coil(g, x, y, on, ask) {   // a ladder coil: ( ), filled while its bit is 1\n    if (on && !ask) add(g, 'circle', { class: 'coilon', cx: x, cy: y, r: 13 });\n    add(g, 'path', { class: 'bar', d: 'M' + (x - 6) + ' ' + (y - 14) + 'a16 16 0 0 0 0 28M' + (x + 6) + ' ' + (y - 14) + 'a16 16 0 0 1 0 28' });\n  }\n\n  // ---- the scan strip ----\n  function drawStrip(g, lab, ask) {\n    var boxes = [[12, 'Read inputs'], [200, 'Solve rungs'], [388, 'Write outputs']];\n    boxes.forEach(function (b, k) {\n      var on = B.stage === k && ask !== 'stage';\n      add(g, 'rect', { class: on ? 'stg on' : 'stg', x: b[0], y: 14, width: 160, height: 40, rx: 8 });\n      add(lab, 'text', { class: on ? 'tonav' : 'tb', x: b[0] + 80, y: 40, 'text-anchor': 'middle' }, (k + 1) + ' ' + b[1]);\n      if (k < 2) { add(g, 'line', { class: 'wire', x1: b[0] + 160, y1: 34, x2: b[0] + 184, y2: 34 }); head(g, b[0] + 186, 34, 1, 0); }\n    });\n    add(g, 'path', { class: 'ret', d: 'M468 54V70H352M208 70H92V60' }); head(g, 92, 56, 0, -1);\n    add(lab, 'text', { class: 'tm', x: 280, y: 76, 'text-anchor': 'middle' }, 'and round again');\n  }\n  function head(g, x, y, dx, dy) {\n    var s = 9, w = 5;\n    add(g, 'path', { class: 'ahd', d: 'M' + r1(x) + ' ' + r1(y) + 'L' + r1(x - dx * s - dy * w) + ' ' + r1(y - dy * s + dx * w) + 'L' + r1(x - dx * s + dy * w) + ' ' + r1(y - dy * s - dx * w) + 'Z' });\n  }\n\n  // ---- the field wiring, left of the PLC ----\n  var TX = 232;   // the PLC's edge, where the field wires land on its terminals\n  function pushButton(g, lab, x, y, nc, pressed, name) {   // terminals at x and x + 36 on a wire at y\n    add(g, 'circle', { class: 'term', cx: x, cy: y, r: 3.5 }); add(g, 'circle', { class: 'term', cx: x + 36, cy: y, r: 3.5 });\n    var closed = nc ? !pressed : pressed, by = closed ? y : (nc ? y + 12 : y - 12), hy = pressed ? y - 14 : y - 26;\n    add(g, 'line', { class: 'wire', x1: x - 2, y1: by, x2: x + 38, y2: by });\n    add(g, 'line', { class: 'stem', x1: x + 18, y1: by, x2: x + 18, y2: hy });\n    add(g, 'line', { class: 'wire', x1: x + 8, y1: hy, x2: x + 28, y2: hy });\n    add(lab, 'text', { class: 'tb', x: x + 18, y: y - 36, 'text-anchor': 'middle' }, name);\n    add(lab, 'text', { class: 'tm', x: x + 18, y: y + 32, 'text-anchor': 'middle' }, pressed ? 'pressed' : nc ? 'closed at rest' : 'open at rest');\n  }\n  function eContact(g, x, y, open) {   // one of the E-stop's normally closed contacts\n    add(g, 'circle', { class: 'term', cx: x, cy: y, r: 3 }); add(g, 'circle', { class: 'term', cx: x + 28, cy: y, r: 3 });\n    add(g, 'line', { class: 'wire', x1: x - 2, y1: open ? y + 10 : y, x2: x + 30, y2: open ? y + 10 : y });\n  }\n  function drawField(g, lab, ask, Y) {\n    var s = S(), es = !!s.estop, x0 = 24, EX = 150;\n    var yS = Y.r1, yP = Y.stop, yO = Y.out;\n    add(lab, 'text', { class: 'tb', x: 8, y: yS - 50 }, '+24 V');\n    // What is live: the +24 V line, and each wire as far as a closed contact lets it.\n    live(g, 'M' + x0 + ' ' + (yS - 42) + 'V' + yP);\n    if (B.start) live(g, 'M' + x0 + ' ' + yS + 'H' + TX);\n    if (!B.stop) live(g, 'M' + x0 + ' ' + yP + 'H' + (B.estop ? EX : TX));\n    add(g, 'line', { class: 'wire', x1: x0, y1: yS - 42, x2: x0, y2: yP });\n    add(g, 'path', { class: 'wire', d: 'M' + x0 + ' ' + yS + 'H64M100 ' + yS + 'H' + TX });\n    pushButton(g, lab, 64, yS, false, B.start, 'Start');\n    add(g, 'path', { class: 'wire', d: 'M' + x0 + ' ' + yP + 'H64M100 ' + yP + (es ? 'H' + EX + 'M' + (EX + 28) + ' ' + yP : '') + 'H' + TX });\n    pushButton(g, lab, 64, yP, true, B.stop, 'Stop');\n    add(g, 'circle', { class: 'nd', cx: x0, cy: yS, r: 3.5 });\n    // The output: the PLC's output terminal, (the E-stop), the contactor's coil, 0 V.\n    var on = contactor(), hide = ask === 'Motor_Run' || ask === 'contactor';\n    if (B.out.Motor && !hide) live(g, 'M' + TX + ' ' + yO + 'H' + (B.estop ? EX + 28 : x0));\n    add(g, 'path', { class: 'wire', d: 'M' + TX + ' ' + yO + (es ? 'H' + (EX + 28) + 'M' + EX + ' ' + yO : '') + 'H124M84 ' + yO + 'H' + x0 });\n    add(g, 'rect', { class: on && !hide ? 'kcoil on' : 'kcoil', x: 84, y: yO - 11, width: 40, height: 22 });\n    add(lab, 'text', { class: 'tb', x: 104, y: yO - 20, 'text-anchor': 'middle' }, 'contactor K1');\n    add(lab, 'text', { class: 'tb', x: 8, y: yO + 32 }, '0 V');\n    if (hide) askTag(lab, 112, yO + 32, 120, 'motor ?');\n    else add(lab, 'text', { class: on ? 'tn' : 'tm', x: 52, y: yO + 32 }, on ? 'motor running' : 'motor stopped');\n    if (es) {   // the E-stop: hard-wired, outside the PLC, one contact in each line, linked\n      var d = B.estop ? 10 : 0, lx = EX + 14;\n      eContact(g, EX, yP, B.estop); eContact(g, EX, yO, B.estop);\n      add(g, 'line', { class: 'link', x1: lx, y1: yP + d, x2: lx, y2: yO + d });\n      add(g, 'line', { class: 'stem', x1: lx, y1: yP + d, x2: lx, y2: yP - 28 });\n      add(g, 'path', { class: 'mush', d: 'M' + (lx - 13) + ' ' + (yP - 28) + 'a13 13 0 0 1 26 0Z' });\n      add(lab, 'text', { class: 'tw', x: lx - 8, y: yP + 56, 'text-anchor': 'end' }, B.estop ? 'E-stop, pressed' : 'E-stop');\n      add(lab, 'text', { class: 'tm', x: lx - 8, y: yP + 75, 'text-anchor': 'end' }, 'hard-wired');\n    }\n  }\n\n  // ---- the ladder, inside the PLC ----\n  var LR = 270, RR = 546;\n  function drawLadder(g, lab, ask, Y, rungs) {\n    var img = B.img, mem = B.mem, hideHl = ask === 'Motor_Run';\n    var y1 = Y.r1, yb = y1 + 46;\n    add(g, 'line', { class: 'rail', x1: LR, y1: y1 - 24, x2: LR, y2: Y.bottom });\n    add(g, 'line', { class: 'rail', x1: RR, y1: y1 - 24, x2: RR, y2: Y.bottom });\n    // Rung 1: Stop, then Start with Motor_Run in parallel, then the coil.\n    var sX = 296, aX = 362, J1 = 336, J2 = 408, cX = 494;\n    if (!hideHl) {\n      var d = 'M' + LR + ' ' + y1 + 'H' + sX;\n      if (img.Stop) {\n        d += 'H' + J1;\n        if (img.Start) d += 'M' + J1 + ' ' + y1 + 'H' + J2;\n        if (mem.Motor_Run) d += 'M' + J1 + ' ' + y1 + 'V' + yb + 'H' + J2 + 'V' + y1;\n        if (img.Start || mem.Motor_Run) d += 'M' + J2 + ' ' + y1 + 'H' + (cX - 16);\n        if (!img.Start) d += 'M' + J1 + ' ' + y1 + 'H' + aX;\n        if (!mem.Motor_Run) d += 'M' + J1 + ' ' + y1 + 'V' + yb + 'H' + aX;\n      }\n      live(g, d);\n    }\n    add(g, 'path', { class: 'wire', d: 'M' + LR + ' ' + y1 + 'H' + sX + 'M' + (sX + 16) + ' ' + y1 + 'H' + aX + 'M' + (aX + 16) + ' ' + y1 + 'H' + (cX - 16) + 'M' + (cX + 16) + ' ' + y1 + 'H' + RR });\n    add(g, 'path', { class: 'wire', d: 'M' + J1 + ' ' + y1 + 'V' + yb + 'H' + aX + 'M' + (aX + 16) + ' ' + yb + 'H' + J2 + 'V' + y1 });\n    add(g, 'circle', { class: 'nd', cx: J1, cy: y1, r: 3.5 }); add(g, 'circle', { class: 'nd', cx: J2, cy: y1, r: 3.5 });\n    contact(g, sX, y1); contact(g, aX, y1); contact(g, aX, yb);\n    coil(g, cX, y1, mem.Motor_Run, hideHl);\n    add(lab, 'text', { class: 't', x: sX + 8, y: y1 - 22, 'text-anchor': 'middle' }, 'Stop');\n    add(lab, 'text', { class: 't', x: aX + 8, y: y1 - 22, 'text-anchor': 'middle' }, 'Start');\n    add(lab, 'text', { class: 't', x: aX + 8, y: yb + 32, 'text-anchor': 'middle' }, 'Motor_Run');\n    add(lab, 'text', { class: 'tb', x: cX, y: y1 - 24, 'text-anchor': 'middle' }, 'Motor_Run');\n    if (hideHl) askTag(lab, cX, y1 + 36, 40, '?', 26);\n    add(lab, 'text', { class: 'tm', x: LR - 8, y: y1 + 6, 'text-anchor': 'end' }, '1');\n    if (rungs >= 3) {\n      // Rung 2: Motor_Run starts the on-delay timer.\n      var y2 = Y.r2, y3 = Y.r3, kX = 320, tX = 380, tW = 124;\n      if (mem.Motor_Run && !hideHl) live(g, 'M' + LR + ' ' + y2 + 'H' + tX);\n      add(g, 'path', { class: 'wire', d: 'M' + LR + ' ' + y2 + 'H' + kX + 'M' + (kX + 16) + ' ' + y2 + 'H' + tX + 'M' + (tX + tW) + ' ' + y2 + 'H' + RR });\n      contact(g, kX, y2);\n      add(lab, 'text', { class: 't', x: kX + 8, y: y2 - 22, 'text-anchor': 'middle' }, 'Motor_Run');\n      add(g, 'rect', { class: 'tonbox' + (mem.Done && ask !== 'timer' ? ' done' : ''), x: tX, y: y2 - 20, width: tW, height: 66, rx: 4 });\n      add(lab, 'text', { class: 'tb', x: tX + tW / 2, y: y2 + 2, 'text-anchor': 'middle' }, 'TON');\n      add(lab, 'text', { class: 't', x: tX + 10, y: y2 + 22 }, 'preset ' + num(cfg.preset) + ' s');\n      if (ask === 'timer') askTag(lab, tX + tW / 2, y2 + 60, 80, 'time ?', 24);\n      else add(lab, 'text', { class: 'tn', x: tX + 10, y: y2 + 40 }, 'time ' + Math.min(B.acc, cfg.preset).toFixed(1) + ' s');\n      add(lab, 'text', { class: 'tm', x: LR - 8, y: y2 + 6, 'text-anchor': 'end' }, '2');\n      // Rung 3: the timer's output turns on Motor_2.\n      var hid3 = ask === 'timer' || ask === 'Motor_2';\n      if (mem.Done && !hid3) live(g, 'M' + LR + ' ' + y3 + 'H' + (cX - 16));\n      add(g, 'path', { class: 'wire', d: 'M' + LR + ' ' + y3 + 'H' + kX + 'M' + (kX + 16) + ' ' + y3 + 'H' + (cX - 16) + 'M' + (cX + 16) + ' ' + y3 + 'H' + RR });\n      contact(g, kX, y3);\n      coil(g, cX, y3, mem.Motor_2, hid3);\n      add(lab, 'text', { class: 't', x: kX + 8, y: y3 - 22, 'text-anchor': 'middle' }, 'Done');\n      add(lab, 'text', { class: 'tb', x: cX, y: y3 - 24, 'text-anchor': 'middle' }, 'Motor_2');\n      add(lab, 'text', { class: 'tm', x: LR - 8, y: y3 + 6, 'text-anchor': 'end' }, '3');\n    }\n  }\n\n  // ---- the bit table ----\n  function drawTable(g, lab, ask, y, rungs) {\n    var cols = [['Start', B.img.Start], ['Stop', B.img.Stop], ['Motor_Run', B.mem.Motor_Run]];\n    if (rungs >= 3) cols.push(['Done', B.mem.Done], ['Motor_2', B.mem.Motor_2]);\n    var x0 = 240, x1 = 550, want = cols.map(function (c) { return Math.max(40, c[0].length * 8.8) + 10; });\n    var sum = want.reduce(function (a, b) { return a + b; }, 0), sc = (x1 - x0) / sum, xs = x0;\n    add(g, 'rect', { class: 'tbl', x: x0, y: y, width: x1 - x0, height: 58, rx: 6 });\n    add(lab, 'text', { class: 'ta', x: x0, y: y - 10 }, 'bits in the PLC\\'s memory');\n    cols.forEach(function (c, k) {\n      var w = want[k] * sc, cx = xs + w / 2;\n      if (k) add(g, 'line', { class: 'grid', x1: r1(xs), y1: y + 4, x2: r1(xs), y2: y + 54 });\n      add(lab, 'text', { class: 'tm', x: r1(cx), y: y + 22, 'text-anchor': 'middle' }, c[0]);\n      var hid = ask === c[0] || (ask === 'timer' && (c[0] === 'Done' || c[0] === 'Motor_2'));\n      if (hid) askTag(lab, r1(cx), y + 40, 34, '?', 22);\n      else add(lab, 'text', { class: c[1] ? 'bit1' : 'bit0', x: r1(cx), y: y + 47, 'text-anchor': 'middle' }, String(c[1]));\n      xs += w;\n    });\n  }\n\n  // ---- the 4–20 mA input ----\n  function drawAnalog(g, lab, p, ask, y) {\n    var mA = +p.mA, bar = reading(mA);\n    add(g, 'circle', { class: 'tx', cx: 52, cy: y, r: 20 });\n    add(lab, 'text', { class: 'tb', x: 52, y: y + 6, 'text-anchor': 'middle' }, 'PT');\n    add(lab, 'text', { class: 'tm', x: 52, y: y + 42, 'text-anchor': 'middle' }, num(cfg.range[0]) + '–' + num(cfg.range[1]) + ' bar');\n    add(g, 'path', { class: 'wire', d: 'M72 ' + y + 'H' + TX });\n    add(lab, 'text', { class: 'ta', x: 150, y: y - 10, 'text-anchor': 'middle' }, '4–20 mA');\n    if (S().live != null) add(lab, 'text', { class: 'tn', x: 150, y: y + 24, 'text-anchor': 'middle' }, 'now ' + num(+S().live) + ' mA');\n    add(lab, 'text', { class: 'ta', x: 246, y: y - 26 }, 'analog input');\n    var dsp = function (x, text, asked) {\n      if (asked) { askTag(lab, x, y, 92, '?', 30); return; }\n      add(g, 'rect', { class: 'disp', x: x - 46, y: y - 15, width: 92, height: 30, rx: 6 });\n      add(lab, 'text', { class: 'rd', x: x, y: y + 6, 'text-anchor': 'middle' }, text);\n    };\n    dsp(296, mA.toFixed(1) + ' mA', ask === 'mA');\n    add(lab, 'text', { class: 'tb', x: 360, y: y + 6, 'text-anchor': 'middle' }, '→');\n    dsp(424, bar.toFixed(1) + ' bar', ask === 'bar');\n    if (ask !== 'bar' && ask !== 'mA') add(lab, 'text', { class: 'tn', x: 246, y: y + 40 }, '(' + num(mA) + ' − 4) × ' + num(cfg.range[1] - cfg.range[0]) + ' ÷ 16 = ' + bar.toFixed(1) + ' bar');\n  }\n\n  function draw() {\n    if (!svg || !last) return;\n    var p = last.p, s = S(), ask = askOf(), rungs = +s.rungs >= 3 ? 3 : 1;\n    while (svg.firstChild) svg.removeChild(svg.firstChild);\n    var root = add(svg, 'g', {}), g = add(root, 'g', {}), lab = add(root, 'g', {});\n    drawStrip(g, lab, ask);\n    var Y = { r1: 146 };\n    Y.r2 = Y.r1 + 130; Y.r3 = Y.r2 + 86;\n    Y.bottom = rungs >= 3 ? Y.r3 + 24 : Y.r1 + 80;\n    Y.stop = Y.r1 + 100; Y.out = Y.stop + 122;\n    var tableY = Y.bottom + 40, end = s.table === false ? Y.bottom : tableY + 58;\n    var aY = s.analog ? Math.max(end + 62, Y.out + 92) : null, boxEnd = Math.max(s.analog ? aY + 52 : end + 12, Y.out + 12);\n    add(g, 'rect', { class: 'plc', x: TX, y: 92, width: 554 - TX, height: boxEnd - 92, rx: 8 });\n    add(lab, 'text', { class: 'ta', x: TX + 8, y: 112 }, 'PLC');\n    drawField(g, lab, ask, Y);\n    drawLadder(g, lab, ask, Y, rungs);\n    if (s.table !== false) drawTable(g, lab, ask, tableY, rungs);\n    if (s.analog) drawAnalog(g, lab, p, ask, aY);\n    var bits = 'Start ' + B.img.Start + ', Stop ' + B.img.Stop + ', Motor_Run ' + (ask === 'Motor_Run' ? 'asked' : B.mem.Motor_Run);\n    svg.setAttribute('aria-label', 'A PLC scan: ' + (ask === 'stage' ? 'which stage comes next is the question' : 'stage ' + (B.stage + 1) + ', ' + ['read the inputs', 'solve the rungs', 'write the outputs'][B.stage] + ', just done') +\n      '. Start is ' + (B.start ? 'held' : 'released') + ', Stop ' + (B.stop ? 'pressed' : 'released') + '. Bits: ' + bits + '. The motor is ' + (ask === 'Motor_Run' || ask === 'contactor' ? 'the question' : contactor() ? 'running' : 'stopped') + '.');\n    fitView(root);\n  }\n  function fitView(root) {\n    var b = null;\n    try { b = root.getBBox(); } catch (e) { b = null; }\n    if (!b || b.height < 20) { svg.setAttribute('viewBox', '0 0 560 420'); return; }\n    var y0 = Math.floor(b.y - 8), y1 = Math.ceil(b.y + b.height + 8), key = String(card.index());\n    if (crop && cropKey === key) { y0 = Math.min(y0, crop[0]); y1 = Math.max(y1, crop[1]); }\n    crop = [y0, y1]; cropKey = key;\n    svg.setAttribute('viewBox', '0 ' + y0 + ' 560 ' + (y1 - y0));\n  }\n\n  // ---- what the card shows around the canvas ----\n  function vis(c, on) { if (c && c.el) c.el.style.display = on ? '' : 'none'; }\n  function arrange() {\n    var s = S(), ask = askOf(), want = s.controls || ['start', 'stop', 'next'];\n    vis(C.start, want.indexOf('start') >= 0);\n    vis(C.stop, want.indexOf('stop') >= 0);\n    vis(C.next, want.indexOf('next') >= 0);\n    vis(C.estop, want.indexOf('estop') >= 0 && !!s.estop);\n    vis(C.mA, want.indexOf('mA') >= 0 && !!s.analog && ask !== 'mA' && ask !== 'bar');\n    if (anim && anim.el) anim.el.style.display = want.indexOf('run') >= 0 ? '' : 'none';\n    var any = ['start', 'stop', 'next', 'estop'].some(function (k) { return want.indexOf(k) >= 0; });\n    C.row.style.display = any ? '' : 'none';\n    C.start.setLabel(B.start ? 'Release Start' : 'Press Start');\n    C.stop.setLabel(B.stop ? 'Release Stop' : 'Press Stop');\n    C.estop.setLabel(B.estop ? 'Reset E-stop' : 'Press E-stop');\n    C.next.setLabel(ask === 'stage' ? 'Next stage' : 'Next stage: ' + ['solve', 'write', 'read'][B.stage]);\n    card.readouts.style.display = 'none';\n  }\n\n  function mount(c, lesson) {\n    card = c;\n    lesson = lesson || {};\n    var mAr = lesson.mA || {};\n    cfg = { preset: lesson.preset || 5, range: lesson.range || [0, 10], pace: lesson.pace || 0.4,\n      mA: { min: mAr.min != null ? mAr.min : 4, max: mAr.max != null ? mAr.max : 20, step: mAr.step || 0.5, value: mAr.value != null ? mAr.value : 12 } };\n    svg = K.svg('svg', { id: 'scene', viewBox: '0 0 560 420', width: '100%', role: 'img', 'aria-label': 'A PLC scan and a ladder rung' });\n    card.fig.appendChild(svg);\n    C.row = K.el('div', { class: 'row lad-btns' });\n    card.controls.appendChild(C.row);\n    C.start = K.button({ label: 'Press Start', into: C.row, press: function () { if (!card.asking()) B.start = !B.start; } });\n    C.stop = K.button({ label: 'Press Stop', into: C.row, press: function () { if (!card.asking()) B.stop = !B.stop; } });\n    C.next = K.button({ label: 'Next stage', secondary: true, into: C.row, press: function () { if (!card.asking()) nextStage(0); } });\n    C.estop = K.button({ label: 'Press E-stop', secondary: true, into: C.row, press: function () { if (!card.asking()) B.estop = !B.estop; } });\n    C.mA = K.control({ id: 'mA', label: 'Transmitter current', min: cfg.mA.min, max: cfg.mA.max, step: cfg.mA.step, value: cfg.mA.value, unit: 'mA', into: card.controls });\n    anim = K.anim({\n      label: 'Run the scan', into: card.controls,\n      step: function (dt) {\n        if (!last) return false;\n        if (card.asking()) return false;\n        B.clock += dt;\n        if (B.mem.Motor_Run) B.acc += dt;   // rung 2's timer counts in real time while its rung is true\n        if (B.clock >= cfg.pace) { B.clock = 0; nextStage(0); }\n        draw();\n        return true;\n      },\n    });\n    K.model(function (p) { return { bar: reading(+p.mA) }; });\n    K.update(function (p) { last = { p: p }; arrange(); draw(); });\n\n    // Known answers, worked by hand (Motor_Run = Stop AND (Start OR Motor_Run)).\n    var sim = function (steps) {   // from rest, a list of [start, stop] held states, one whole scan each\n      var keep = JSON.stringify(B), out = [];\n      B.start = false; B.stop = false; B.estop = false; B.img = { Start: 0, Stop: 1 }; B.mem = { Motor_Run: 0, Done: 0, Motor_2: 0 }; B.out = { Motor: 0, Motor_2: 0 }; B.stage = 2; B.acc = 0;\n      steps.forEach(function (st) { B.start = st[0]; B.stop = st[1]; B.estop = !!st[2]; doStage(0); doStage(1, st[3] || 0); doStage(2); out.push({ run: B.mem.Motor_Run, k: contactor(), done: B.mem.Done, acc: B.acc }); });\n      B = JSON.parse(keep);\n      return out;\n    };\n    K.check('At rest Motor_Run = 1 AND (0 OR 0) = 0; press Start: 1 AND (1 OR 0) = 1; release it: 1 AND (0 OR 1) = 1, the seal-in holds', function () {\n      var r = sim([[false, false], [true, false], [false, false]]);\n      return r[0].run === 0 && r[1].run === 1 && r[2].run === 1 && r[2].k === 1;\n    });\n    K.check('Press Stop: 0 AND (0 OR 1) = 0, the coil drops; release Stop: 1 AND (0 OR 0) = 0, no restart; Start held with Stop pressed: 0 AND (1 OR 1) = 0, Stop wins', function () {\n      var r = sim([[true, false], [false, false], [false, true], [false, false], [true, false], [true, true]]);\n      return r[2].run === 0 && r[3].run === 0 && r[4].run === 1 && r[5].run === 0;\n    });\n    K.check('A press reaches the table only at the read stage, and the contactor only at the write stage', function () {\n      var keep = JSON.stringify(B), ok;\n      B.start = true; B.stop = false; B.estop = false; B.img = { Start: 0, Stop: 1 }; B.mem = { Motor_Run: 0, Done: 0, Motor_2: 0 }; B.out = { Motor: 0, Motor_2: 0 }; B.stage = 2; B.acc = 0;\n      var a = B.img.Start; doStage(0); var b = B.img.Start; doStage(1); var c1 = contactor(); doStage(2); var d = contactor();\n      ok = a === 0 && b === 1 && B.mem.Motor_Run === 1 && c1 === 0 && d === 1;\n      B = JSON.parse(keep);\n      return ok;\n    });\n    K.check('The on-delay timer: its output turns on 5 s after its rung goes true; dropped at 3 s, it resets and keeps none of the time', function () {\n      var on = [[true, false, false, 0]], k;\n      for (k = 0; k < 60; k++) on.push([false, false, false, 0.1]);\n      var r = sim(on), at = function (t) { return r[Math.round(t * 10)]; };\n      var r2 = sim([[true, false, false, 0]].concat(Array.apply(null, Array(30)).map(function () { return [false, false, false, 0.1]; })).concat([[false, true, false, 0.1]]));\n      return at(4.8).done === 0 && r[r.length - 1].done === 1 && r2[r2.length - 1].acc === 0 && r2[r2.length - 1].done === 0 && K.near(r2[r2.length - 2].acc, 3, 1e-9);\n    });\n    K.check('The E-stop drops the contactor at once, hard-wired, and once reset the motor stays off', function () {\n      var keep = JSON.stringify(B), ok;\n      B.start = false; B.stop = false; B.estop = false; B.img = { Start: 0, Stop: 1 }; B.mem = { Motor_Run: 1, Done: 0, Motor_2: 0 }; B.out = { Motor: 1, Motor_2: 0 }; B.stage = 2; B.acc = 0;\n      B.estop = true; var a = contactor(); doStage(0); doStage(1); doStage(2); B.estop = false; doStage(0); doStage(1); doStage(2);\n      ok = a === 0 && contactor() === 0 && B.mem.Motor_Run === 0;\n      B = JSON.parse(keep);\n      return ok;\n    });\n    K.check('On a 0 to 10 bar transmitter, 4 mA reads 0 bar, 12 mA reads (12 − 4) × 10 ÷ 16 = 5 bar, 16 mA reads 7.5 bar and 20 mA 10 bar', function () {\n      return K.near(reading(4), 0, 1e-12) && K.near(reading(12), 5, 1e-12) && K.near(reading(16), 7.5, 1e-12) && K.near(reading(20), 10, 1e-12);\n    });\n  }\n\n  function show(state) {\n    state = state || {};\n    if (!C.start) return;\n    if (anim && anim.playing()) anim.pause();\n    B.start = !!state.start; B.stop = !!state.stop; B.estop = !!state.estopped;\n    var bits = state.bits || {};\n    B.img = { Start: bits.Start != null ? +bits.Start : 0, Stop: bits.Stop != null ? +bits.Stop : (state.estopped ? 0 : 1) };\n    B.acc = +state.timer || 0;\n    var run = bits.Motor_Run != null ? +bits.Motor_Run : 0;\n    B.mem = { Motor_Run: run, Done: bits.Done != null ? +bits.Done : (B.acc >= cfg.preset ? 1 : 0), Motor_2: bits.Motor_2 != null ? +bits.Motor_2 : 0 };\n    if (bits.Motor_2 == null) B.mem.Motor_2 = B.mem.Done;\n    B.out = { Motor: state.out != null ? +state.out : run, Motor_2: B.mem.Motor_2 };\n    B.stage = Math.max(0, ST.indexOf(state.stage || 'write'));\n    B.clock = 0;\n    for (var k = 0; k < (+state.scans || 0); k++) { doStage(0); doStage(1); doStage(2); }\n    if (state.mA != null) C.mA.set(state.mA, true);\n    crop = null;\n    if (state.run && !quiet()) Promise.resolve().then(function () { if (anim && !anim.playing() && !card.asking()) anim.play(); });\n  }\n\n  return { mount: mount, show: show };\n})();\n\n// canvas: ladder\n// Lesson i7: PLCs. The rung is Motor_Run = Stop AND (Start OR Motor_Run). A press reaches the table only at the read\n// stage, and the contactor changes only at the write stage. The E-stop is drawn hard-wired outside the PLC: one\n// contact in the contactor coil's wire, one in series with Stop, so the PLC lets go and a reset never restarts the\n// motor. The timer counts only while the scan runs (run: true); the CTU counter is words only. The panel works the\n// start-stop scans with a \"now you\" of Start held and Stop pressed, a 3 s drop on the 5 s timer, and 12 mA (5 bar)\n// with a \"now you\" of 16 mA (7.5 bar). So the card asks Start pressed again while running, a stop at 2 s and a\n// restart at 6 s (Motor_2 at 11 s), and 8 mA (2.5 bar) taken at the read stage, all named as example values.\n// Fixes after review (12 Dec): step 4 says why Stop is drawn open (true while its bit is 1) and why it is wired\n// normally closed (a broken wire stops the motor); \"rung\", \"bit\", \"true\" and \"preset\" explained before use; step 5\n// no longer gives away step 6; the E-stop \"never relies on the PLC's program\" and interlocks are named; step 11\n// recalls the live zero and says the program turns the current into a reading; step 12 shows the wire's 16 mA now.\nconst STEPS = [\n  { name: 'One scan', mode: 'explore', section: 1,\n    text: 'What does a PLC do, moment to moment? A PLC, a programmable logic controller, repeats one cycle, called a [[scan]]. It reads the inputs, runs the program, then writes the outputs.\\n\\nPress Start, then step through a scan. Start\\'s 1 or 0 in the table changes only at the read stage. The contactor changes only at the write stage.',\n    read: 'What does a PLC do, moment to moment? A PLC, a programmable logic controller, repeats one cycle, called a [[scan]]. It reads the inputs, runs the program, then writes the outputs.\\n\\nA button\\'s 1 or 0 in the table changes only at the read stage. The contactor changes only at the write stage.',\n    state: { controls: ['start', 'stop', 'next'] },\n    foot: 'The scan is slowed to one stage a press. A real PLC repeats it many times a second.' },\n\n  { name: 'Pressed after the read', mode: 'quiz', section: 1,\n    task: 'Start is pressed just after the read stage. Now the PLC solves the rung. What does Motor_Run become?',\n    state: { start: true, bits: { Start: 0, Stop: 1, Motor_Run: 0 }, stage: 'read', ask: 'Motor_Run', controls: ['start', 'stop', 'next'] },\n    options: [\n      { label: '0: the table still holds Start = 0', right: true, why: 'Right. The press missed this read. The rung is solved from the table, so Start counts as 0 until the next read.' },\n      { label: '1: Start is held, so the path is complete', why: 'The button is held, and its wire is live. But the rung never looks at the wire. It uses the copy taken at the read stage, where Start is still 0.' },\n      { label: '1, but the contactor waits for the write', why: 'The contactor does wait for the write stage. But Motor_Run stays 0 on this scan. The rung uses the table\\'s Start bit, still 0, until the next read.' },\n    ],\n    why: 'The rung is solved from the table, not the wires. The press came after the read, so the table still holds Start = 0. So Motor_Run stays **0** on this scan.',\n    foot: 'Each scan also runs the PLC\\'s own checks and communications. The strip leaves them out.' },\n\n  { name: 'Reading a rung', mode: 'explore', section: 2,\n    text: 'How do you read a PLC program? It is often drawn as [[ladder logic]]: two rails, with rungs across. A contact drawn open, like these, is true when its bit is 1. Contacts in series make AND: every one must be true. Contacts in parallel make OR: one true branch is enough.\\n\\nThe coil turns on when a path of true contacts reaches it. Press Start and step through to see it.',\n    read: 'How do you read a PLC program? It is often drawn as [[ladder logic]]: two rails, with rungs across. A contact drawn open, like these, is true when its bit is 1. Contacts in series make AND: every one must be true. Contacts in parallel make OR: one true branch is enough.\\n\\nThe coil turns on when a path of true contacts reaches it.',\n    state: { controls: ['start', 'stop', 'next'] },\n    foot: 'A PLC contact is a bit in memory, a 1 or a 0. It is not metal, so you cannot test it with a meter.' },\n\n  { name: 'The seal-in', mode: 'explore', section: 3,\n    text: 'How does a PLC keep a motor running after you let go of start? Just as your holding circuit does. A Motor_Run contact sits across Start, in place of the contactor\\'s auxiliary contact. That is the [[seal-in]]. Release Start, and the coil\\'s own bit holds it on.\\n\\nWhy is Stop drawn open, when the button is normally closed? The button holds its input at 1 until someone presses it. An open contact is true while its bit is 1. So Stop lets the rung through until someone presses it.',\n    read: 'How does a PLC keep a motor running after you let go of start? Just as your holding circuit does. A Motor_Run contact sits across Start, in place of the contactor\\'s auxiliary contact. That is the [[seal-in]]. Release Start, and the coil\\'s own bit holds it on.\\n\\nWhy is Stop drawn open, when the button is normally closed? The button holds its input at 1 until someone presses it. An open contact is true while its bit is 1. So Stop lets the rung through until someone presses it.',\n    state: { start: true, bits: { Start: 1, Stop: 1, Motor_Run: 1 }, out: 1, controls: ['start', 'stop', 'next'] },\n    foot: 'A broken stop wire also reads 0, just like a press. So the motor stops. That is why stop buttons are wired normally closed.' },\n\n  { name: 'The E-stop', mode: 'explore', section: 3,\n    text: 'An emergency stop never relies on the PLC\\'s program. Here it is hard-wired, outside the PLC, so it works even if the PLC fails. One contact breaks the contactor\\'s coil wire, so the motor stops at once. A second contact opens the Stop input, so the PLC lets go too.\\n\\nPress the E-stop, then reset it. Watch what the motor does.',\n    read: 'An emergency stop never relies on the PLC\\'s program. Here it is hard-wired, outside the PLC, so it works even if the PLC fails. One contact breaks the contactor\\'s coil wire, so the motor stops at once. A second contact opens the Stop input, so the PLC lets go too.\\n\\nWhen the E-stop is pressed, the motor stops at once, whatever the PLC does.',\n    state: { estop: true, bits: { Start: 0, Stop: 1, Motor_Run: 1 }, out: 1, run: true, controls: ['estop', 'start', 'run'] },\n    foot: 'Safety interlocks follow the same rule. Never rely on the program alone to make a machine safe.' },\n\n  { name: 'After the E-stop', mode: 'quiz', section: 3,\n    task: 'The E-stop stopped the motor. Now it has been reset, and the PLC has scanned again. Is the motor running?',\n    state: { estop: true, bits: { Start: 0, Stop: 1, Motor_Run: 0 }, out: 0, ask: 'Motor_Run', controls: ['estop', 'start', 'next'] },\n    options: [\n      { label: 'No: the PLC let go, so it waits for Start', right: true, why: 'Right. While the E-stop was pressed, Stop read 0 and Motor_Run dropped. Resetting it does not start the machine again.' },\n      { label: 'Yes: the coil wire is whole again', why: 'The hard-wired contact has closed again. But the PLC\\'s output is now off. While the E-stop was pressed, Stop read 0 and the rung let go. So nothing feeds the coil.' },\n      { label: 'Yes: the seal-in still holds the coil on', why: 'The seal-in holds only while Stop reads 1. The E-stop opened the Stop input too, so Stop read 0. Motor_Run dropped, and the seal-in opened with it.' },\n    ],\n    why: 'While the E-stop was pressed, its second contact made Stop read 0. So the rung let go, and Motor_Run dropped to 0. After the reset, nobody has pressed Start. So the motor stays **off**. Resetting an E-stop must never start a machine again.',\n    foot: 'The E-stop sits outside the PLC, so it works even if the PLC fails.' },\n\n  { name: 'Worked: scan by scan', mode: 'explore', section: 4,\n    text: 'What does the rung do on each scan? Write it as logic: `Motor_Run = Stop AND (Start OR Motor_Run)`.\\n1. At rest: 1 AND (0 OR 0) = 0.\\n2. Start pressed: 1 AND (1 OR 0) = 1.\\n3. Start released: 1 AND (0 OR 1) = 1.\\n4. Stop pressed: 0 AND (0 OR 1) = 0.\\n5. Stop released: 1 AND (0 OR 0) = 0.',\n    state: { controls: ['start', 'stop', 'next'] },\n    foot: 'In words: the motor runs when Stop is healthy, and Start is pressed or the motor is already running.' },\n\n  { name: 'Now you: Start again', mode: 'quiz', section: 4,\n    task: 'The motor is running. Someone presses Start again. What does Motor_Run become on the next scan?',\n    state: { start: true, bits: { Start: 1, Stop: 1, Motor_Run: 1 }, out: 1, stage: 'read', ask: 'Motor_Run', controls: ['start', 'stop', 'next'] },\n    options: [\n      { label: '1: the motor keeps running', right: true, why: 'Right. 1 AND (1 OR 1) = 1. OR needs just one true branch, and here both are true.' },\n      { label: '0: a second press of Start stops it', why: 'That treats Start as a switch that flips on each press. A rung has no memory of presses. With Stop at 1 and a branch true, the coil stays on.' },\n      { label: '0: two true branches cancel out', why: 'Parallel contacts make OR: one true branch is enough. Two true branches still make a complete path, so the coil stays on.' },\n    ],\n    why: '1. Put in the bits: Motor_Run = 1 AND (1 OR 1).\\n2. Work the bracket: Motor_Run = 1 AND 1.\\n3. Motor_Run = **1**: the motor keeps running.',\n    foot: 'Only Stop can drop the coil here, because it is in series with everything.' },\n\n  { name: 'The on-delay timer', mode: 'explore', section: 5,\n    text: 'How does a PLC wait? With a timer block on a rung. An on-delay timer, TON, starts timing when its rung goes true. Its output turns on after a set time, called the preset: 5 s here. It does the job of the timer relay in a star-delta starter. If the rung goes false first, the timer resets and keeps none of the time.\\n\\nStart the motor, and Motor_2 starts 5 s later.',\n    read: 'How does a PLC wait? With a timer block on a rung. An on-delay timer, TON, starts timing when its rung goes true. Its output turns on after a set time, called the preset: 5 s here. It does the job of the timer relay in a star-delta starter. If the rung goes false first, the timer resets and keeps none of the time.\\n\\nSo once the motor starts, Motor_2 starts 5 s later.',\n    state: { rungs: 3, run: true, controls: ['start', 'stop', 'run'] },\n    foot: 'A counter, CTU, adds one each time its rung goes from false to true, not on every scan.' },\n\n  { name: 'Stopped, then started', mode: 'quiz', section: 5,\n    task: 'The motor starts at 0 s. It is stopped at 2 s, then started again at 6 s. When does Motor_2 start?',\n    state: { rungs: 3, bits: { Start: 0, Stop: 1, Motor_Run: 1 }, out: 1, timer: 2, ask: 'Motor_2', controls: [] },\n    answer: { value: 11, unit: 's', decimals: 0, slips: [\n      { value: 9, why: 'That keeps the first 2 s: 6 + 3. When the rung drops, the timer resets. It times the whole 5 s again from 6 s.' },\n      { value: 5, why: 'That counts from the first start. The stop at 2 s reset the timer. So it starts timing again at 6 s.' },\n      { value: 3, why: 'That is the time left from the first run, 5 − 2. The timer keeps none of it. It needs its whole 5 s from 6 s.' },\n      { value: 7, why: 'That counts from the stop at 2 s. While the rung is false, the timer does not count. It starts again at 6 s.' },\n    ] },\n    hint: 'When the rung drops at 2 s, the timer resets. When does it start timing again, and for how long?',\n    why: '1. The rung drops at 2 s, so the timer resets to 0.\\n2. It starts timing again at 6 s.\\n3. It needs its whole preset: 6 + 5 = **11 s**.',\n    foot: 'The picture shows the timer at 2 s, just before the stop. The times are examples.' },\n\n  { name: 'The measurement comes in', mode: 'synthesise', section: 6,\n    text: 'How does a measurement reach the PLC? Often on a 4–20 mA loop. 4 mA, the [[live zero]], is the bottom of the range. 20 mA is the top: a 16 mA span. Each scan reads the current with the other inputs. Then the program turns it into a reading. For a range that starts at 0: `reading = (I − 4 mA) × range ÷ 16 mA`.\\n\\nSlide the current, and the working follows.',\n    read: 'How does a measurement reach the PLC? Often on a 4–20 mA loop. 4 mA, the [[live zero]], is the bottom of the range. 20 mA is the top: a 16 mA span. Each scan reads the current with the other inputs. Then the program turns it into a reading. For a range that starts at 0: `reading = (I − 4 mA) × range ÷ 16 mA`.',\n    state: { analog: true, mA: 12, table: false, controls: ['mA'] },\n    foot: 'The transmitter is an example: 0 to 10 bar for 4 to 20 mA.' },\n\n  { name: 'Last one: a change mid-scan', mode: 'quiz', section: 6,\n    task: 'The read stage takes 8 mA from the same transmitter. Just after, the pressure rises and the current goes to 16 mA. What reading does the program use on this scan?',\n    state: { analog: true, mA: 8, live: 16, table: false, stage: 'read', ask: 'bar', controls: [] },\n    answer: { value: 2.5, unit: 'bar', decimals: 1, slips: [\n      { value: 7.5, why: 'That uses the new 16 mA. The program works from the snapshot taken at the read stage, 8 mA. The 16 mA shows up on the next scan.' },\n      { value: 5, why: 'That leaves in the live zero: 8 × 10 ÷ 16 = 5. Take off the 4 mA first: (8 − 4) × 10 ÷ 16.' },\n      { value: 4, why: 'That is 8 − 4, the current above the live zero, in mA. Scale it to bar: × 10 ÷ 16.' },\n    ] },\n    hint: 'Use the current the read stage took. Then reading = (I − 4) × 10 ÷ 16.',\n    why: '1. The program uses the snapshot from the read stage: 8 mA.\\n2. Take off the live zero: reading = (8 − 4) × 10 ÷ 16 = 4 × 10 ÷ 16.\\n3. Multiply: reading = 40 ÷ 16.\\n4. Divide: reading = **2.5 bar**. Check: 4 mA is a quarter of the span, so it is a quarter of the range.',\n    foot: 'The transmitter is the same example: 0 to 10 bar for 4 to 20 mA.' },\n];\n\nconst card = K.lessonCard({ into: '#card', steps: STEPS, show: function (state, step, i) { CANVAS.show(state, step, i); } });\nCANVAS.mount(card, typeof LESSON === 'object' && LESSON ? LESSON : {});\nK.ready();\n</script>",
+  "title": "Start and stop, scan by scan",
+  "brief": "The one thing you should see is the seal-in contact holding the coil on when you release start.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "At rest Motor_Run = 1 AND (0 OR 0) = 0; press Start: 1 AND (1 OR 0) = 1; release it: 1 AND (0 OR 1) = 1, the seal-in holds",
+     "ok": true
+    },
+    {
+     "label": "Press Stop: 0 AND (0 OR 1) = 0, the coil drops; release Stop: 1 AND (0 OR 0) = 0, no restart; Start held with Stop pressed: 0 AND (1 OR 1) = 0, Stop wins",
+     "ok": true
+    },
+    {
+     "label": "A press reaches the table only at the read stage, and the contactor only at the write stage",
+     "ok": true
+    },
+    {
+     "label": "The on-delay timer: its output turns on 5 s after its rung goes true; dropped at 3 s, it resets and keeps none of the time",
+     "ok": true
+    },
+    {
+     "label": "The E-stop drops the contactor at once, hard-wired, and once reset the motor stays off",
+     "ok": true
+    },
+    {
+     "label": "On a 0 to 10 bar transmitter, 4 mA reads 0 bar, 12 mA reads (12 − 4) × 10 ÷ 16 = 5 bar, 16 mA reads 7.5 bar and 20 mA 10 bar",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "mA"
+   ],
+   "readouts": [],
+   "outputs": [
+    "bar"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "One scan",
+      "Pressed after the read",
+      "Reading a rung",
+      "The seal-in",
+      "The E-stop",
+      "After the E-stop",
+      "Worked: scan by scan",
+      "Now you: Start again",
+      "The on-delay timer",
+      "Stopped, then started",
+      "The measurement comes in",
+      "Last one: a change mid-scan"
+     ],
+     "value": 0
+    },
+    {
+     "id": "mA",
+     "kind": "control",
+     "label": "Transmitter current",
+     "min": 4,
+     "max": 20,
+     "step": 0.5,
+     "log": false,
+     "value": 12,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Press Start",
+    "Press Stop",
+    "Next stage",
+    "Press E-stop",
+    "Run the scan"
+   ],
+   "answers": [
+    {
+     "id": "kc10",
+     "answer": 11,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "kc12",
+     "answer": 2.5,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 680,
+     "ok": true
+    },
+    {
+     "width": 800,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 3
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-12T23:51:47.358Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Part 3 discusses the stop but never says an emergency stop is hard-wired and does not depend on the PLC program; also 'a ladder has two kinds of contact' is a false absolute (edge and other contacts exist)."
+   },
+   {
+    "path": "practice.text",
+    "problem": "'A coil is on only when a path reaches it' is false for latching coils; a stop input at 0 can come from any break in the stop circuit, not only a broken wire; the safety note should say e-stops are hard-wired, not left to the program."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

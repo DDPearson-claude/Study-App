@@ -1,0 +1,151 @@
+{
+  "lesson": "i7",
+  "drafts": 7,
+  "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+    "brief.md lesson 7: inputs, outputs and the scan cycle; ladder rungs read like the control circuits he wires; a start-stop latch rung; timers and counters",
+    "WRITE.md: Plain words, the first rule (Dan, 12 Dec); format steps; 3 to 6 numbered parts, about 120 words each; practiceSkills []; the module canvas (not yet built: described from brief.md section 3, a power-rail ladder rung with start and stop buttons that energise the coil scan by scan, and its 4-20 mA mode)",
+    "CLAUDE.md: How to explain (Dan, 7 Dec), the easiest method (Dan, 8 Dec), the 4-20 mA loop as scaling a ratio, ladder rungs read like his start-stop circuits, Explain in your own words (Dan, 20 Oct), the laptop lesson format",
+    "coordinator's notes: start-stop seal-in and timer rungs; the scan cycle (read inputs, run the rungs in order, write outputs); the snapshot, rung-order and seal-in points kept to what the trainer pages say; the seal-in built from the hard-wired contactor holding circuit; the 4-20 mA input from i2 feeding a PLC as the module's close",
+    "prior lessons (--prior): i1 (op-amps) and i6 (tuning) when this lesson was started; after i2 and i4 were finalised, the prompt was regenerated with --prior i1, i2, i4, i6 and the lesson checked against them (drafts 6 and 7); a different analogy from i1 (pinch bar), i2 (bike chain), i4 (shower) and i6 (microphone howl)",
+    "the prompt's last-idea rule: one sentence on the course's puzzle just before the takeaway",
+    "validator: ok, no problems, no warnings, on every draft and on the final"
+  ],
+  "rounds": [
+    {
+      "draft": 1,
+      "faults": [
+        {
+          "fault": "laptop format: about 120 words a part",
+          "where": "explain parts 2 to 6",
+          "finding": "135 to 150 prose words a part; part 4 carried the rung-order point as well as the five scans.",
+          "fix": "Rung order moved to part 1 beside the scan, where it belongs; part 3's stop sequence left to part 4's steps 4 and 5, with its footnote; the non-retentive sentence folded into the timer example."
+        },
+        {
+          "fault": "Plain words: none over 20",
+          "where": "brief, whatAmILookingAt",
+          "finding": "Three sentences of 21 to 26 words.",
+          "fix": "Brief cut to 18 words; the rung description and the scaling sentence split."
+        },
+        {
+          "fault": "skipped causal step",
+          "where": "explain part 3",
+          "finding": "It said the stop button is wired normally closed, but not why the rung's Stop contact is then drawn open, the step a reader trips on.",
+          "fix": "'That is why the rung's Stop contact is drawn open. It reads 1, true, until someone presses stop.'"
+        },
+        {
+          "fault": "false absolute",
+          "where": "practice mistakes",
+          "finding": "'The motor then never starts' with a slashed stop contact is untrue: it would run while stop is held down.",
+          "fix": "'The rung then works backwards: the motor can run only while stop is held down.'"
+        }
+      ]
+    },
+    {
+      "draft": 2,
+      "faults": [
+        {
+          "fault": "build from what he knows (coordinator's note)",
+          "where": "explain part 3",
+          "finding": "The hard-wired holding circuit was described, but the rung was not mapped onto it part by part.",
+          "fix": "'The buttons become the Stop and Start contacts, in series. The auxiliary contact becomes a Motor_Run contact, in parallel with Start. The contactor's coil becomes the Motor_Run coil.'"
+        },
+        {
+          "fault": "How to explain: the rule in one line before the example",
+          "where": "explain part 6",
+          "finding": "The scaling was worked without first stating the rule.",
+          "fix": "'For a range that starts at zero, scale it as a ratio: P = (I − 4) ÷ 16 × the range. I is the current in mA.'"
+        },
+        {
+          "fault": "Plain words: read twice",
+          "where": "explain part 6",
+          "finding": "'perhaps the most common analog standard for it': 'it' points nowhere.",
+          "fix": "Two sentences, the second saying 'for sending readings to a PLC'."
+        },
+        {
+          "fault": "one footnote, one claim",
+          "where": "practice mistakes",
+          "finding": "The timer mistake put 'the next run starts from zero' under the quote that only says the output resets.",
+          "fix": "Split: output resets [14]; the next run starts from zero [15], the non-retentive quote."
+        },
+        {
+          "fault": "talks about what is not drawn",
+          "where": "ignores",
+          "finding": "'Real PLCs also run their own checks' did not say the picture's strip leaves them out.",
+          "fix": "'The strip leaves out the PLC's own checks and communications, which also run in each scan.'"
+        },
+        {
+          "fault": "plain step names",
+          "where": "explain part 4",
+          "finding": "'Sit at rest' is an odd imperative.",
+          "fix": "'Start at rest'."
+        }
+      ]
+    },
+    {
+      "draft": 3,
+      "faults": [
+        {
+          "fault": "padding",
+          "where": "explain parts 1 and 6",
+          "finding": "'Then it starts again' repeated the opening; 'half way up the range' repeated 'range'.",
+          "fix": "Cut."
+        },
+        {
+          "fault": "every number listed",
+          "where": "interactive.numbers",
+          "finding": "The timer example's 0 s start was not listed.",
+          "fix": "Added as assumed."
+        }
+      ]
+    },
+    {
+      "draft": 4,
+      "faults": [
+        {
+          "fault": "jargon unexplained",
+          "where": "ignores",
+          "finding": "'read or write a point' uses the trade word 'point' for an input or output.",
+          "fix": "'read an input or write an output straight away'."
+        }
+      ]
+    },
+    {
+      "draft": 5,
+      "faults": [],
+      "notes": [
+        "Lower-authority trainer page (Industrial Control Academy) kept to its own words: the snapshot, rung order, series AND and parallel OR, the seal-in, the normally closed stop and counting on the change.",
+        "Unsourced, said plainly as his trade or as textbook: the hard-wired holding circuit (his own work), the star-delta timer relay as an on-delay timer (his own work), 'Textbooks add that a ladder has two kinds of contact', and the Boolean form Motor_Run = Stop AND (Start OR Motor_Run), which follows from the cited series-AND and parallel-OR rules.",
+        "The counter is taught in words only; the canvas brief names no counter, so whatAmILookingAt describes only the start-stop rung, a timer rung and the 4-20 mA input.",
+        "Part 6 runs to about 157 words because it carries the course-puzzle sentence the prompt asks for just before the takeaway; its teaching is about 130.",
+        "Draft 5 passed and was finalised before i2 existed; drafts 6 and 7 are the consistency pass below."
+      ]
+    },
+    {
+      "draft": 6,
+      "faults": [
+        {
+          "fault": "refer back instead of re-teaching; same rule, same form",
+          "where": "explain part 6",
+          "finding": "i2 teaches the loop as reading = (I − 4 mA) × range ÷ 16 mA, with 'live zero' as its term and a quick 'half the span is half the range' check; this lesson wrote its own form, P = (I − 4) ÷ 16 × the range.",
+          "fix": "Refer back to Sensors and signal conditioning by name and use its rule exactly; steps 'Take off the live zero', 'Multiply', 'Divide', with i2's half-span check. Numbers differ from i2's own example and 'now you' (12 mA on 0 to 100 °C; 8 mA on 0 to 10 bar)."
+        }
+      ]
+    },
+    {
+      "draft": 7,
+      "faults": [
+        {
+          "fault": "Plain words: none over 20",
+          "where": "explain part 6",
+          "finding": "The rule sentence ran to 22 tokens.",
+          "fix": "Split: 'The same rule turns it into a reading. For a range that starts at zero, reading = (I − 4 mA) × range ÷ 16 mA.'"
+        }
+      ],
+      "notes": [
+        "Validator ok on drafts 6 and 7 and on the final."
+      ]
+    }
+  ]
+}

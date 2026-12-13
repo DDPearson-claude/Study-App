@@ -1,0 +1,86 @@
+{
+  "lesson": "i3",
+  "draft": 1,
+  "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (idea in one line, rule in words, one worked example, misconception shown failing, trade analogy with where it breaks, practice, recap)",
+    "WRITE.md 'Plain words: the first rule'",
+    "brief.md lesson 3: open loop against feedback; block diagrams and reducing them; G ÷ (1 + GH) as a rule",
+    "caller's notes: cruise control as the hook; a motor-speed loop and a tank level loop as the examples",
+    "i1 and i2 (finalised, --prior): negative feedback reused by name; the op-amp's non-inverting amplifier tied back as G ÷ (1 + GH) with H = 0.1; a different analogy (a bath)",
+    "CLAUDE.md: a plain rule, never a triangle, for G ÷ (1 + GH); state the rule directly, at most one short sentence of why",
+    "validator: ok, no problems, no warnings"
+  ],
+  "faults": [
+    {
+      "fault": "plain words: sentence over 20 words",
+      "where": "interactive.brief (21 words)",
+      "fix": "'The one thing you should see is a load slowing the motor far less when you close the loop.'"
+    },
+    {
+      "fault": "false absolute",
+      "where": "part 2: 'so the loop always pushes back towards the setpoint'",
+      "fix": "Drop 'always': a drive at its limit cannot push back."
+    },
+    {
+      "fault": "vague why",
+      "where": "part 4: 'the error depends on the output. Put them together, and you get the rule.'",
+      "finding": "Says there is a reason without giving it. CLAUDE.md allows one short sentence of why, so make it a real one and let the numbers show it.",
+      "fix": "'It is just the two lines from part 3 put together. The check below shows them balance.'"
+    },
+    {
+      "fault": "skipped causal step",
+      "where": "part 5: 'When GH is large, 1 + GH is almost GH. So the gain is almost 1 ÷ H.'",
+      "fix": "'So G ÷ (1 + GH) is almost G ÷ GH, which is 1 ÷ H.'"
+    },
+    {
+      "fault": "a puzzle left for Dan",
+      "where": "parts 4 and 5 and the canvas",
+      "finding": "With no load, the open loop gives 1,000 rpm and the closed loop at G = 9 only 900 rpm. Without a word, closing the loop looks worse.",
+      "fix": "Part 5: 'An open loop is only right while nothing changes.' Then the halving and the load show why the closed loop wins."
+    },
+    {
+      "fault": "made-up cause",
+      "where": "part 5: 'say the motor weakens and G halves'",
+      "fix": "'Now say G halves to 50.' A plain what-if, no invented cause."
+    },
+    {
+      "fault": "brief.md example missing from the explanation",
+      "where": "part 2",
+      "fix": "Add the tank level loop: 'A tank level loop does the same three jobs. Its level transmitter measures, and a valve corrects.'"
+    },
+    {
+      "fault": "wrong kit",
+      "where": "part 1: 'How does a drive hold a motor's speed? ... set the voltage'",
+      "finding": "A VFD sets frequency; the source's example is a motor set by voltage.",
+      "fix": "'How do you set a motor's speed? The simplest way is to set its supply voltage and leave it.'"
+    }
+  ],
+  "kept": [
+    "Cruise control frames the lesson and the puzzle sentence answers the hook: it sees the speed fall, not the hill.",
+    "The rule worked as four one-action steps, then checked round the loop (900 out, 100 error, 9 × 100 = 900).",
+    "The 100 rpm gap explained from output = G × error, without teaching integral action.",
+    "The op-amp tie: H = 0.1 and a large G give 9.999, almost 1 ÷ H = 10.",
+    "Inner loops first, worked with different numbers (0.8, 8, 1.6)."
+  ],
+  "draft2": {
+    "faults": [
+      {
+        "fault": "unclear comparison",
+        "where": "part 5: 'the loop gets closer'",
+        "fix": "'the speed gets closer to the setpoint'"
+      },
+      {
+        "fault": "hard to follow",
+        "where": "part 4: 'The plus comes from the minus at the circle.'",
+        "fix": "'The plus in 1 + GH comes from the minus at the circle, where the feedback is taken away.'"
+      },
+      {
+        "fault": "plain words",
+        "where": "part 4: 'shows them balance'",
+        "fix": "'shows the two lines agree'"
+      }
+    ],
+    "result": "draft3 validated ok; copied to i3.lesson.json and finalised (ok, no problems, no warnings)"
+  }
+}

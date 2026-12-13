@@ -1,0 +1,70 @@
+{
+ "scores": {
+  "plainWords": 4,
+  "ideaLands": 5,
+  "whyComplete": 4,
+  "canvasShowsCause": 4,
+  "tradeHonest": 5,
+  "nothingInvented": 5,
+  "pleasure": 4,
+  "claudeBreakdown": 4,
+  "blueprint": 4
+ },
+ "findings": [
+  {
+   "severity": "blocking",
+   "where": "card steps 1 and 2 (STEPS[0] 'Jump the setpoint', STEPS[1] 'Predict: where it settles')",
+   "problem": "The answer is given away before he is asked. Step 1's picture draws the K = 2 curve settling at 1,000 rpm, well under the dashed 1,500 rpm setpoint. Then step 2 asks where it will settle. Step 1's \"So it climbs, swings past, then settles.\" also does not say past what. It swings past where it ends up, never past the setpoint.",
+   "fix": "Swap the two steps. New STEPS[0] is the predict quiz: section 1, the same state (Kp 2, strip 'gain K', marks final and error, ask 'curve'), options, why and foot unchanged, with the task: \"Here a speed loop's setpoint jumps from 0 to 1,500 rpm. The controller just multiplies the error by its gain, K = 2. Where will the speed settle?\" New STEPS[1] is the explore: section 1, the same state as the old step 1 (controls ['play']) and the same foot, with the text: \"How do you tell how well a loop works? Jump its setpoint in one go, and watch. Here it jumps from 0 to 1,500 rpm.\\n\\nThe speed cannot jump with it. The motor takes time to speed up. So it climbs, swings past where it ends up, then settles 500 rpm short.\" Re-run guide.mjs afterwards."
+  },
+  {
+   "severity": "blocking",
+   "where": "card step 11 (STEPS[10] 'The edge, and the gain margin'), text",
+   "problem": "The chain skips why K = 8 is the edge. \"Each correction comes back half a swing late. So it pushes the way the speed is already going.\" is true at any gain, so it does not explain why the swings hold at 8, die away below it and grow above it. The missing link is size: the three lags shrink each swing 8 times, and K = 8 makes that back.",
+   "fix": "Text: \"At K = 8 the swings never die away. Each correction comes back half a swing late, so it pushes the way the speed is already going. The three lags also shrink each swing 8 times. K = 8 makes it 8 times bigger again, so each swing comes back as big as it left. Above 8, the swings grow.\\n\\nThe [[gain margin]] is how much more gain would make a loop unstable. At K = 2 it is 8 ÷ 2 = **4 times**.\" (The card is 435 px here, so there is room.)"
+  },
+  {
+   "severity": "polish",
+   "where": "card step 8 (STEPS[7] 'Now you: K = 1.5'), and card step 7 / explain part 4",
+   "problem": "Not the simplest method. Dan, 8 Dec: \"I always want the easiest, simplest method every time\". The why takes three steps: 1,500 × 1.5 = 2,250, then ÷ 2.5 = 900, then 1,500 − 900 = 600. The error alone is just setpoint ÷ (1 + K). The setpoint shares into 1 + K equal parts: the speed takes K of them and the error keeps 1. At K = 2 that is 3 parts of 500 rpm, so 1,000 + 500 = 1,500. This follows straight from the shown rule.",
+   "fix": "Step 7 text: after \"Here: 1,500 × 2 ÷ 3 = **1,000 rpm**.\" add \"So the error is just `setpoint ÷ (1 + K)`: 1,500 ÷ 3 = 500 rpm.\" Explain part 4: after \"Here: 1500 × 2 ÷ 3 = 3000 ÷ 3 = 1000 rpm.\" add \"So the error that stays is just setpoint ÷ (1 + K): 1500 ÷ 3 = 500 rpm.\" Step 8 hint: \"Error = setpoint ÷ (1 + K).\" Step 8 why: \"1. Add 1: 1 + K = 1 + 1.5 = 2.5.\\n2. Divide the setpoint: 1,500 ÷ 2.5 = **600 rpm**.\\n3. Check: the speed is 1,500 − 600 = 900 rpm, and 1.5 × 600 = 900.\" Slip 2250's why: \"That is 1,500 × 1.5. The error is just the setpoint ÷ (1 + K): 1,500 ÷ 2.5.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 7 (STEPS[6] 'Why some error stays'), text",
+   "problem": "The rule is not read out in words. Its formula also wraps mid-expression, with \"÷\" at a line end and \"(1 + K)\" on the next line.",
+   "fix": "Replace \"The rule: `final value = setpoint × K ÷ (1 + K)`.\" with \"The rule:\\n`final value = setpoint × K ÷ (1 + K)`\\nRead it as the setpoint times K, over one plus K.\""
+  },
+  {
+   "severity": "polish",
+   "where": "card step 5 (STEPS[4] 'Read the curve at K = 2'), text",
+   "problem": "\"Read the four numbers\" leads into a list of rise, overshoot, band and settling. The band is not one of the four, and the fourth number, the error, comes two steps later.",
+   "fix": "\"Read three of the four numbers off the example model.\""
+  },
+  {
+   "severity": "polish",
+   "where": "canvas marks on card steps 3, 5, 9 and 12 (K = 2, K = 4 and the K = 8 ghost)",
+   "problem": "On the K = 2 marks, \"5% band\" sits at the band's left end. The rising curve runs through it, and it touches the overshoot arrow. The falling curve runs through \"30% over\". At K = 4, \"54% over\" sits on the dashed K = 2 curve, and on step 12 on the K = 8 swings. All are readable, but the left of the graph is crowded.",
+   "fix": "In canvas/tuner.js: draw the \"5% band\" label above the band's right-hand part, right-aligned near 14 s, where the curve is flat inside the band. Give every mark label a background halo (stroke var(--bg), stroke-width about 4, paint-order: stroke) so no curve runs through text."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 3, and interactive.numbers 'Time to pass 100 rpm at gain 2'",
+   "problem": "The panel says 100 rpm \"at about 0.75 s\" and \"2.25 − 0.75 = 1.5 s\". The graph beside it prints 0.76 s, and the card works 2.25 − 0.76. The model gives 0.764 s.",
+   "fix": "Explain part 3: \"2. Read the times off the graph: 100 rpm at about 0.76 s, and 900 rpm at about 2.25 s.\" and \"3. Subtract: rise time = 2.25 − 0.76 = 1.49, about 1.5 s.\" Set that numbers entry to 0.76."
+  },
+  {
+   "severity": "polish",
+   "where": "explain part 6",
+   "problem": "\"A loop is stable when both are positive.\" mixes units. The gain margin here is a ratio (\"4 times\"), and a ratio of 0.5 is positive yet unstable. The card's own last question says a margin under 1 means past the edge.",
+   "fix": "\"A loop is stable when both margins are positive: the gain margin more than 1 times, the phase margin more than 0°.[^17]\" Keep the next sentence."
+  },
+  {
+   "severity": "polish",
+   "where": "practice",
+   "problem": "\"Overshoot = (peak − final) ÷ change × 100\" and \"Mark 10% and 90% of the change\" leave \"change\" open. It could be read as the setpoint's change, which differs from the measured value's change whenever an error is left.",
+   "fix": "\"- If it started from a steady value, work with the change: the final value minus where it started.\""
+  }
+ ],
+ "summary": "A strong lesson on reading a step response. Every figure checks against the tuner's model (re-run here): K = 2 passes 10% at 0.764 s and 90% at 2.249 s, so a rise of 1.5 s. It peaks at 1,299 rpm, 30% over, and settles at 8.0 s. K = 1 rises in 2.06 s, about 2.1 s. K = 1.5 settles at 900 rpm, leaving 600 rpm of error. K = 3 peaks at 1,610 rpm against 1,125 rpm, 43% over. K = 4 is 54% over and settles in 15.7 s. K = 8 swings steadily, one swing every 4.0 s, so the margin at K = 4 is 8 ÷ 4 = 2 times. The 0.76 s on the card is what the graph prints. The panel's 0.75 s should match it. Two faults block. Step 1's picture already shows the curve settling under the setpoint, which gives away step 2's prediction, so swap the steps. Step 11 says why the correction pushes the wrong way but not why K = 8 is the edge. The K = 2 labels ('5% band' against the overshoot bracket) are crowded but readable: fix with a halo and by moving '5% band' right. Cards measure 335 to 649 px. Step 12 after Why is 649 px, at the limit, so add no words there. The error at K = 1.5 is simpler as setpoint ÷ (1 + K)."
+}
